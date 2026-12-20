@@ -23,6 +23,23 @@ LIGAS_AV = {  # liga -> (id Pinnacle, listView Kambi ao vivo, minutos por quarto
                    10, "EuroLeague", "basketball_euroleague"),
 }
 ESPN_ID = {}   # evento Kambi -> id ESPN (ou None)
+from pathlib import Path
+PLAN_QUASE = Path(__file__).resolve().parent / "dados" / "planilha_quase.json"  # EV+ barradas por UM filtro (não vão ao Telegram)
+
+
+def quase(avisados, chave, linha, motivo):
+    """Registra uma quase entrada (para calibrar os filtros no fim do teste)."""
+    k = "q|" + chave
+    if k in avisados:
+        return
+    avisados.append(k)
+    linha = dict(linha, filtro=motivo)
+    plan = (json.loads(PLAN_QUASE.read_text(encoding='utf-8')) if PLAN_QUASE.exists() else [])
+    plan.append(linha)
+    PLAN_QUASE.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+
 PRE_TOTAL = {}  # evento Kambi -> linha de total do 1º momento visto (expectativa de pontos)
 
 
@@ -282,12 +299,13 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 linha, (lado, lado_t) = float(rot.split()[-1]), lado
                 pt = proj_h if lado_t == "home" else proj_a
                 folga = (pt - linha) if lado == "Over" else (linha - pt)
+            filtro = None
             if folga is not None and folga < 0:
-                continue  # ritmo + perfil não sustentam a entrada
+                filtro = "projeção de ritmo contra a aposta"  # ritmo + perfil não sustentam a entrada
             # LINHA DESAJUSTADA: odd muito acima da Pinnacle (EV 8-25%) com a projeção a favor,
             # ou linha longe da projeção (>= 8 pts no jogo / 5 no time) com algum valor (EV >= 1%)
             limiar = cfg.get("nba_desajuste_pontos", 8) if merc == "totals" else cfg.get("nba_desajuste_pontos_time", 5)
-            desaj = folga is not None and ((cfg.get("desajuste_ev_minimo", 0.08) <= evp <= cfg.get("desajuste_ev_maximo", 0.25))
+            desaj = folga is not None and not filtro and ((cfg.get("desajuste_ev_minimo", 0.08) <= evp <= cfg.get("desajuste_ev_maximo", 0.25))
                                           or (folga >= limiar and cfg.get("nba_desajuste_ev_min", 0.01) <= evp <= ev_max))
             if not desaj and not (ev_min <= evp <= ev_max):
                 continue
@@ -300,17 +318,15 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             if folga is not None:
                 pass
             elif nec.get(lado) and nec[lado]["sem_objetivo"]:
-                continue  # não aposta em time que não disputa nada (tanking/poupando)
+                filtro = "time sem objetivo na tabela"  # tanking/poupando
             elif esp and esp["amostra_min"] >= 3:
                 contra = (esp["ult3_fora"] - esp["ult3_casa"]) if lado == "home" else (esp["ult3_casa"] - esp["ult3_fora"])
                 if contra >= 10:
-                    continue  # não entra contra um run forte em andamento
+                    filtro = "run forte contra em andamento"
             q_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
             chave = f"nba|{e['id']}|{merc}|{rot}|Q{q}"
             if chave in avisados:
                 continue
-            avisados.append(chave)
-            por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
             un = _stake_un(evp)
             stake = un * cfg.get("unidade", 100)
             leitura = (f"Ritmo: {ritmo_jogo * TOT:.0f} pts/{TOT}min no jogo | projeção final {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']} = {projecao:.0f} ({base_perfil})"
@@ -324,6 +340,11 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                           "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                           "placar_alerta": f"{pc} x {pf}", "momento": leitura, "placar": "", "resultado": "pendente",
                           "lucro": 0.0, "lucro_unidade": 0.0}
+            if filtro:
+                quase(avisados, chave, linha_plan, filtro)
+                continue
+            avisados.append(chave)
+            por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
             alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · {NOME}", True),
                                          (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
                                          (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),

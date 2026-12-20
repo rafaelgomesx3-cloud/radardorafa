@@ -27,6 +27,8 @@ FAVORITOS = RAIZ / "dados" / "favoritos.json"
 AVISADOS = RAIZ / "dados" / "aovivo_avisados.json"
 PLAN_AV = RAIZ / "dados" / "planilha_aovivo.json"
 PLAN_AV_CSV = RAIZ / "dados" / "planilha_aovivo.csv"
+PLAN_QUASE = aovivo_nba.PLAN_QUASE
+quase = aovivo_nba.quase
 KAMBI_LIVE = f"{coletor.KAMBI}/listView/football/all/all/all/in-play.json?lang=en_GB&market=GB"
 CAMINHOS = {l[2]: l[0] for l in coletor.LIGAS}
 
@@ -404,11 +406,12 @@ def salvar_av(plan):
     PLAN_AV_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
 
 
-def liquidar_av():
+def liquidar_av(arq=None):
     """Confere pela ESPN (grátis) o resultado das entradas ao vivo de jogos já terminados."""
     import analista
     from datetime import timedelta
-    plan = _ler(PLAN_AV, [])
+    arq = arq or PLAN_AV
+    plan = _ler(arq, [])
     agora, feitas = datetime.now(timezone.utc), 0
     for p in plan:
         if p["resultado"] != "pendente":
@@ -429,7 +432,10 @@ def liquidar_av():
             p["resultado"] = "sem placar"
             feitas += 1
     if feitas:
-        salvar_av(plan)
+        if arq == PLAN_AV:
+            salvar_av(plan)
+        else:
+            arq.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     return feitas
 
 
@@ -513,15 +519,14 @@ def checar(cfg, fav, avisados):
         reage = bool(atras and (precisa[atras] or lado_fav_pre == atras or (bom_reacao and abs(gc - gf) == 1)))
         # motivação: 3+ gols de diferença = jogo decidido (perdedor desanima, vencedor administra);
         # 2 gols só segue se quem perde precisa do resultado ou é favorito/super favorito
-        if abs(gc - gf) >= 3 or (abs(gc - gf) == 2 and not reage):
-            continue
+        decidido = abs(gc - gf) >= 3 or (abs(gc - gf) == 2 and not reage)  # não alerta; só registra quase entrada
 
         # ---- INTERVALO: relógio parado no fim do 1º tempo -> lê o 1º tempo inteiro (rendimento, expulsões),
         #      tabela, mando e favorito; alerta se houver EV+ (ou odd desajustada) contra a Pinnacle
         clock = live.get("matchClock") or {}
         pid = str(clock.get("periodId", "")).upper()
         if pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False):
-            if cfg.get("aovivo_intervalo", True):
+            if cfg.get("aovivo_intervalo", True) and not decidido:
                 alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao)
             continue
 
@@ -587,6 +592,7 @@ def checar(cfg, fav, avisados):
                                                  f"gol depois dos 70' em {mc_['jogos_gol_70']:.0%} (casa) e {mf_['jogos_gol_70']:.0%} (fora) dos jogos; liga {ml_['jogos_gol_70']:.0%}")))
 
             melhores = {}  # (campo, lado) -> melhor linha por EV: um alerta por mercado e placar, não um por linha
+            melhores_q = {}  # idem para as quase entradas
             for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")):
                 for linha, k in K[campo].items():
                     pl = P[campo].get(linha)
@@ -602,16 +608,28 @@ def checar(cfg, fav, avisados):
                             continue
                         if not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
                             continue
+                        motivos = []
                         if not momento_ok(mom, campo, lado):
-                            continue  # o momento do jogo não confirma a entrada
+                            motivos.append("momento do jogo")  # chutes/defesas/posse/cruzamentos não confirmam
                         if lado == "Under" and pressao_tabela:
-                            continue  # alguém precisa do resultado e vai se expor: não é cenário de Under
+                            motivos.append("tabela (alguém precisa do resultado)")
+                        if decidido:
+                            motivos.append("placar decidido")
                         estado = f"{gc}-{gf}" if campo == "gols" else f"{P['cantos']}"
                         chave_av = f"{ev.get('id')}|{campo}|{lado}|{estado}"
                         if chave_av in avisados:
                             continue
+                        if motivos:
+                            if (len(motivos) == 1 and mom and not (mom["verm_c"] or mom["verm_f"])  # sem histórico não conta
+                                    and ((campo, lado) not in melhores_q or evp > melhores_q[(campo, lado)][0])):
+                                melhores_q[(campo, lado)] = (evp, chave_av, _linha(cfg, e, liga, nome_m.capitalize(), "totals" if campo == "gols" else "escanteios",
+                                                                                    f"{lado} {linha:g}", odd, justa[lado], evp, minuto, gc, gf, mom), motivos[0])
+                            continue
                         if (campo, lado) not in melhores or evp > melhores[(campo, lado)][0]:
                             melhores[(campo, lado)] = (evp, linha, lado, odd, justa, chave_av, campo, nome_m)
+            for (campo_q, lado_q), (evq, chq, lq, mq) in melhores_q.items():
+                if (campo_q, lado_q) not in melhores:  # só se não houve alerta de verdade no mesmo mercado
+                    quase(avisados, chq, lq, mq)
             for evp, linha, lado, odd, justa, chave_av, campo, nome_m in melhores.values():
                         avisados.append(chave_av)
                         cantos = P.get("cantos")
@@ -635,11 +653,16 @@ def checar(cfg, fav, avisados):
             continue
         if not (gc < gf if lado_fav == "casa" else gf < gc):
             continue
+        motivos_fav = []
+        if mom and mom[f"verm_{'c' if lado_fav == 'casa' else 'f'}"]:
+            continue  # favorito com expulsão
         if not momento_ok(mom, "favorito", None, lado_fav):
-            continue  # favorito perdendo mas sem pressão (ou com expulsão): não entra
+            motivos_fav.append("momento do favorito (posse/pressão/goleiro)")
         nec_fav = nec_c if lado_fav == "casa" else nec_f
         if nec_fav and nec_fav["sem_objetivo"]:
-            continue  # favorito sem nada a disputar no campeonato: pode não reagir
+            motivos_fav.append("favorito sem objetivo na tabela")
+        if len(motivos_fav) > 1:
+            continue
         tipo = "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
         time_fav = casa if lado_fav == "casa" else fora
         bo = next((b for b in e.get("betOffers", []) if b.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
@@ -663,6 +686,13 @@ def checar(cfg, fav, avisados):
                 continue
             k = f"{ev.get('id')}|{s_}|{gc}-{gf}"  # um aviso por placar
             if k in avisados:
+                continue
+            if motivos_fav:
+                if not mom:
+                    continue  # sem histórico do momento: não dá para dizer que "quase" entrou
+                quase(avisados, k, _linha(cfg, e, liga, f"{tipo.capitalize()} perdendo", "h2h",
+                                          (casa if s_ == "home" else fora) if s_ != "draw" else "Draw", odd, justa[s_], evp, minuto, gc, gf, mom),
+                      motivos_fav[0])
                 continue
             avisados.append(k)
             alertas.append((_linha(cfg, e, liga, f"{tipo.capitalize()} perdendo", "h2h",
@@ -733,13 +763,17 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
     return out[:1]
 
 
+def liquidar_quase():
+    return liquidar_av(PLAN_QUASE)
+
+
 def guardar_no_github():
     """No GitHub Actions: salva a planilha ao vivo no repositório a cada ~30 min (o site a publica na rodada seguinte)."""
     import os
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -765,6 +799,10 @@ def main(minutos):
         if time.monotonic() - ult_liq > 15 * 60:
             try:
                 n = liquidar_av()
+                try:
+                    liquidar_quase()
+                except Exception as ex:
+                    print(f"quase: {ex}", flush=True)
                 if n:
                     print(f"planilha ao vivo: {n} resultado(s)", flush=True)
             except Exception as e:
