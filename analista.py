@@ -25,6 +25,8 @@ from xml.etree import ElementTree as ET
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
 AGORA = datetime.now(timezone.utc)
+INICIO = time.monotonic()
+LIMITE_SEG = 15 * 60  # o analista inteiro nunca passa de ~15 min
 
 # The Odds API -> ESPN e football-data.co.uk
 ESPN = {"soccer_epl": "soccer/eng.1", "soccer_efl_champ": "soccer/eng.2", "soccer_spain_la_liga": "soccer/esp.1",
@@ -351,21 +353,23 @@ def gemini(prompt):
     modelos = [m for m in os.environ.get("GEMINI_MODEL", "gemini-3.5-flash,gemini-flash-latest,gemini-3.5-flash-lite").split(",") if m]
     ultimo = None
     for modelo_ in modelos:
-        for tentativa in range(3):
+        for tentativa in range(2):
+            if time.monotonic() - INICIO > LIMITE_SEG:
+                raise RuntimeError("tempo do analista esgotado")
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo_}:generateContent",
                                          corpo, {"x-goog-api-key": chave, "Content-Type": "application/json"})
             try:
-                with urllib.request.urlopen(req, timeout=150) as r:
+                with urllib.request.urlopen(req, timeout=75) as r:
                     d = json.load(r)
                 txt = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
                 return _json_da_resposta(txt), f"Gemini ({modelo_})"
             except urllib.error.HTTPError as e:
                 ultimo = e
                 if e.code in (500, 502, 503, 504):  # sobrecarregado: espera e tenta de novo
-                    time.sleep(10 * (tentativa + 1))
+                    time.sleep(8)
                     continue
                 break  # 429 (cota) ou 404: passa para o próximo modelo
-            except Exception as e:
+            except Exception as e:  # timeout: servidor travado, tenta o próximo modelo
                 ultimo = e
                 break
     raise RuntimeError(f"Gemini falhou: {ultimo}")
@@ -379,7 +383,7 @@ def github_models(prompt):
     corpo = {"model": modelo_, "temperature": 0.2, "messages": [{"role": "user", "content": prompt}]}
     req = urllib.request.Request("https://models.github.ai/inference/chat/completions", json.dumps(corpo).encode(),
                                  {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=150) as r:
+    with urllib.request.urlopen(req, timeout=75) as r:
         d = json.load(r)
     return _json_da_resposta(d["choices"][0]["message"]["content"]), f"GitHub Models ({modelo_})"
 
@@ -448,6 +452,9 @@ def enriquecer(res, cfg):
     fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
     n = int(cfg.get("analises_por_busca", 5))
     for i, k in enumerate(fila[:n]):
+        if time.monotonic() - INICIO > LIMITE_SEG:
+            print("  tempo do analista esgotado; o resto fica sem parecer")
+            break
         a, info = unicas[k], resumo[k]
         print(f"  analisando {a['jogo']} - {a['selecao']} ...", flush=True)
         try:
@@ -462,9 +469,11 @@ def enriquecer(res, cfg):
             info["noticias"] = []
             print(f"    notícias: {e}")
         try:
+            t0 = time.monotonic()
             p, fonte_ia = parecer(montar_prompt(a, info))
             info["parecer"] = p
             info["ia"] = fonte_ia
+            print(f"    {fonte_ia} em {time.monotonic() - t0:.0f}s: {p.get('veredito')} | notícias {len(info.get('noticias') or [])}, lesões {len(info.get('lesoes') or [])}")
         except Exception as e:
             info["parecer_erro"] = str(e)[:300]
             print(f"    IA: {e}")
