@@ -427,6 +427,8 @@ de titular importante, técnico novo, escalação reserva). EV = prob_final x od
 Mando de campo pesa: use os números do mandante EM CASA e do visitante FORA (não só a média geral); torcida grande
 empurra o mandante. Árbitro que apita muito (mais faltas/paradas) tende a jogo picado, com menos tempo de bola rolando.
 Time que faz muitos gols depois dos 75' (acréscimos incluídos) costuma decidir no fim.
+Ambas marcam (método): confirme mandante que marca em casa, visitante ofensivo que sofre na mesma proporção, e pese
+desfalques na defesa/ataque, time reserva/poupado e clima ruim (chuva forte/vento reduzem gols).
 Contexto do campeonato pesa: time que precisa vencer (título, vaga, fuga do rebaixamento/eliminação) se expõe mais
 (mais chutes, gols dos dois lados); time sem objetivo ou já classificado tende a poupar e render menos; empate que serve
 aos dois favorece jogo travado (Under). Cruze isso com a odd antes de decidir.
@@ -767,6 +769,9 @@ def resultado_espn(p):
     if merc == "h2h":
         venc = p["casa_time"] if gc > gf else p["fora_time"] if gf > gc else "Draw"
         return placar, ("ganhou" if sel == venc else "perdeu")
+    if merc == "btts":
+        ambos = gc > 0 and gf > 0
+        return placar, ("ganhou" if (sel == "Sim") == ambos else "perdeu")
     if merc == "spreads":
         time_, linha = sel.rsplit(" ", 1)
         meu, outro = (gc, gf) if time_ == p["casa_time"] else (gf, gc)

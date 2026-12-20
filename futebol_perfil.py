@@ -117,6 +117,42 @@ def reacao(lg, nome, lado):
     return m["recuperou"] / m["atras"] >= 0.5, f"{m['time']} buscou {m['recuperou']} de {m['atras']} jogos em que saiu atrás ({'casa' if lado == 'casa' else 'fora'})"
 
 
+def metodo_btts(lg, casa, fora, h2h, nec):
+    """Método Ambas Marcam.
+    Passo 1 (obrigatório): mandante marcou em casa em mais da metade dos últimos 10 jogos em casa (mín. 5 jogos);
+    visitante ofensivo fora (>= 1,2 gol/jogo) e que sofre na mesma proporção que faz (sofridos/feitos entre 0,7 e 1,4).
+    + pelo menos um reforço: visitante é o melhor time (favorito na Pinnacle) | os dois precisam do resultado |
+    algum time já classificado/eliminado (sem objetivo, elenco rodado e postura exposta)."""
+    if not lg:
+        return None
+    jogos = _jogos(lg)
+    import contexto
+    times = list({j[1] for j in jogos} | {j[2] for j in jogos})
+    kc = contexto.achar(casa, times) or analista.casar(casa, times, 0.8)
+    kf = contexto.achar(fora, times) or analista.casar(fora, times, 0.8)
+    if not kc or not kf:
+        return None
+    em_casa = sorted([j for j in jogos if j[1] == kc], key=lambda j: j[0])[-10:]
+    fora_j = [j for j in jogos if j[2] == kf]
+    if len(em_casa) < 5 or len(fora_j) < 4:
+        return None
+    marcou = sum(1 for j in em_casa if j[3] > 0)
+    pro_f = sum(j[4] for j in fora_j) / len(fora_j)
+    con_f = sum(j[3] for j in fora_j) / len(fora_j)
+    p1_casa = marcou > len(em_casa) / 2
+    p1_fora = pro_f >= 1.2 and pro_f > 0 and 0.7 <= con_f / pro_f <= 1.4
+    reforcos = []
+    if h2h.get("away") and h2h.get("home") and h2h["away"] < h2h["home"]:
+        reforcos.append("visitante é o melhor time")
+    if nec[0] and nec[1] and nec[0].get("precisa") and nec[1].get("precisa"):
+        reforcos.append("os dois precisam do resultado")
+    if any(n and n.get("sem_objetivo") for n in nec):
+        reforcos.append("time sem objetivo (classificado/eliminado): postura mais exposta")
+    txt = (f"{kc} marcou em {marcou} dos últimos {len(em_casa)} jogos em casa; {kf} fora: {pro_f:.2f} gols feitos x "
+           f"{con_f:.2f} sofridos por jogo" + (f"; {'; '.join(reforcos)}" if reforcos else "; sem reforço de contexto"))
+    return {"ok": bool(p1_casa and p1_fora and reforcos), "txt": txt}
+
+
 def media_liga(lg):
     jogos = _jogos(lg)
     if not jogos:

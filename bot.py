@@ -340,7 +340,7 @@ def salvar_planilha(plan):
             num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["placar"], p["resultado"],
             num(p["lucro"]), num(p["lucro_unidade"])]))
     PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
-MERCADOS_PT = {"h2h": "Vencedor (1x2)", "totals": "Total (gols/pontos)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time", "pontos_time": "Pontos do time", "pontos_1t": "Pontos 1º tempo", "pontos_1t_time": "Pontos do time 1º tempo", "pontos_q1": "Pontos 1º quarto", "pontos_q1_time": "Pontos do time 1º quarto", "pontos_q2": "Pontos 2º quarto", "pontos_q3": "Pontos 3º quarto", "pontos_q4": "Pontos 4º quarto"}
+MERCADOS_PT = {"btts": "Ambas marcam", "h2h": "Vencedor (1x2)", "totals": "Total (gols/pontos)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time", "pontos_time": "Pontos do time", "pontos_1t": "Pontos 1º tempo", "pontos_1t_time": "Pontos do time 1º tempo", "pontos_q1": "Pontos 1º quarto", "pontos_q1_time": "Pontos do time 1º quarto", "pontos_q2": "Pontos 2º quarto", "pontos_q3": "Pontos 3º quarto", "pontos_q4": "Pontos 4º quarto"}
 TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)
 
 

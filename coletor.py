@@ -70,12 +70,23 @@ def pinnacle(liga_id):
         ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
         if "home" in ps and "away" in ps:
             jogos[m["id"]] = {"casa": ps["home"], "fora": ps["away"], "inicio": m.get("startTime"),
-                              "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {}, "parciais": {}}
+                              "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {}, "parciais": {}, "btts": {}}
+    btts = {}  # especial "Both Teams To Score?": matchupId -> (jogo pai, {participantId: "Sim"/"Não"})
     for m in ms:  # escanteios vêm como um "jogo filho" (units = Corners)
         if m.get("type") == "matchup" and m.get("units") == "Corners" and m.get("parentId") in jogos:
             filhos[m["id"]] = m["parentId"]
+        if (m.get("type") == "special" and (m.get("special") or {}).get("description") == "Both Teams To Score?"
+                and m.get("parentId") in jogos):
+            btts[m["id"]] = (m["parentId"], {p["id"]: {"Yes": "Sim", "No": "Não"}.get(p.get("name")) for p in m.get("participants", [])})
     for mk in _json(f"{PIN}/leagues/{liga_id}/markets/straight"):
         mid = mk.get("matchupId")
+        if mid in btts:
+            if mk.get("status", "open") == "open" and mk.get("period") == 0:  # especiais vêm sem "status"
+                pai, nomes = btts[mid]
+                pr = {nomes.get(p.get("participantId")): _dec(p["price"]) for p in mk.get("prices", [])}
+                if pr.get("Sim") and pr.get("Não"):
+                    jogos[pai]["btts"] = {"Sim": pr["Sim"], "Não": pr["Não"]}
+            continue
         j = jogos.get(mid) or jogos.get(filhos.get(mid))
         if j and mid not in filhos and mk.get("status") == "open" and (mk.get("type") == "team_total" or (mk.get("type") == "total" and mk.get("period"))):
             # totais parciais (basquete): por período (1 = 1º tempo, 3-6 = quartos) e por time (team_total)
@@ -112,12 +123,16 @@ def kambi_ofertas(evento):
     d = _json(f"{KAMBI}/betoffer/event/{evento['id']}.json?lang=en_GB&market=GB")
     casa, fora = evento.get("homeName"), evento.get("awayName")
     out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": {}, "parciais": {},
-           "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}}
+           "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}, "btts": {}}
     for b in d.get("betOffers", []):
         rotulo = b.get("criterion", {}).get("label", "")
         if b.get("suspended"):
             continue
         res = [o for o in b.get("outcomes", []) if o.get("status", "OPEN") == "OPEN" and o.get("odds")]
+        if rotulo == "Both Teams To Score":
+            m = {"Yes": "Sim", "No": "Não"}
+            out["btts"] = {m[o["label"]]: o["odds"] / 1000 for o in res if o.get("label") in m}
+            continue
         if rotulo == "Full Time":
             m = {"OT_ONE": casa, "OT_CROSS": "Draw", "OT_TWO": fora}
             out["h2h"] = {m[o["type"]]: o["odds"] / 1000 for o in res if o.get("type") in m}
@@ -373,6 +388,22 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                         pj_ = {"Over": po, "Under": 1 - po}
                     for lado, odd in k.items():
                         cand.append((campo, f"{lado} {linha:g}", odd, pj_[lado], info, False))
+            # AMBAS MARCAM (método): só "Sim", e só quando o cenário do método se confirma; preço justo = Pinnacle
+            if esporte == "Futebol" and pj and len(pj.get("btts") or {}) == 2 and len(of.get("btts") or {}) == 2 and cfg.get("btts", True):
+                try:
+                    import futebol_perfil
+                    from analista import ESPN
+                    import contexto as ctx_
+                    nec = [ctx_.necessidade(sport_key, casa), ctx_.necessidade(sport_key, fora)]
+                    met = futebol_perfil.metodo_btts(ESPN.get(sport_key), casa, fora, pj.get("h2h") or {}, nec)
+                except Exception:
+                    met = None
+                if met and met["ok"]:
+                    pj_ = _shin(pj["btts"])
+                    info = {"referencia": "Pinnacle", "n_casas": 2, "odds_referencia": dict(pj["btts"]),
+                            "prob_justa": {k: round(v, 4) for k, v in pj_.items()}, "metodo_btts": met["txt"],
+                            "melhores": {k: {"odd": v, "casa": casa_nome} for k, v in of["btts"].items()}}
+                    cand.append(("btts", "Sim", of["btts"]["Sim"], pj_["Sim"], info, False))
             if pj and pj.get("spreads") and of["spreads"]:  # handicap (basquete): referência Pinnacle
                 for linha, lados in pj["spreads"].items():
                     k = of["spreads"].get(linha)
