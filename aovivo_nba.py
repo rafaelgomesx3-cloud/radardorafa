@@ -43,6 +43,9 @@ def quase(avisados, chave, linha, motivo):
 PRE_TOTAL = {}  # evento Kambi -> linha de total do 1º momento visto (expectativa de pontos)
 
 
+PLACAR_PIN = {}  # (casa, fora) -> placar ao vivo na Pinnacle
+
+
 def pinnacle_nba(liga_pin=None):
     """{(casa, fora): {"h2h": {home, away}, "spreads": {pontos_mandante: {home, away}}, "totals": {linha: {over, under}}}}"""
     reg = {}
@@ -52,6 +55,8 @@ def pinnacle_nba(liga_pin=None):
         ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
         if "home" in ps and "away" in ps:
             reg[m["id"]] = (ps["home"], ps["away"])
+            st = {p.get("alignment"): (p.get("state") or {}).get("score") for p in m.get("participants", [])}
+            PLACAR_PIN[(ps["home"], ps["away"])] = (st.get("home"), st.get("away"))
     out = {}
     if not reg:
         return out
@@ -160,6 +165,9 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         chave_pin = next((k for k in pin if analista.casar(e["homeName"], [k[0]], 0.6) and analista.casar(e["awayName"], [k[1]], 0.6)), None)
         if not chave_pin or dec < 6 or restante < 2:
             continue
+        pl_pin = PLACAR_PIN.get(chave_pin)
+        if pl_pin and None not in pl_pin and abs(pl_pin[0] - pc) + abs(pl_pin[1] - pf) > 3:
+            continue  # Pinnacle em outro momento do jogo (ou outro jogo): preço não comparável
         if q == 4 and abs(pc - pf) >= 20:
             continue  # garbage time
         if por_jogo.get(e["id"], 0) >= 2:
@@ -302,6 +310,15 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             filtro = None
             if folga is not None and folga < 0:
                 filtro = "projeção de ritmo contra a aposta"  # ritmo + perfil não sustentam a entrada
+            if merc in ("spreads", "h2h") and lado in ("home", "away"):
+                # vencedor/handicap: a projeção do placar final tem que cobrir a aposta (time vence ou cobre o handicap)
+                margem = (proj_h - proj_a) if lado == "home" else (proj_a - proj_h)
+                try:
+                    hcp = float(rot.split()[-1]) if merc == "spreads" else 0.0
+                except ValueError:
+                    hcp = 0.0
+                if margem + hcp < 0:
+                    filtro = f"projeção contra ({margem:+.0f} pts para o time)"
             # LINHA DESAJUSTADA: odd muito acima da Pinnacle (EV 8-25%) com a projeção a favor,
             # ou linha longe da projeção (>= 8 pts no jogo / 5 no time) com algum valor (EV >= 1%)
             limiar = cfg.get("nba_desajuste_pontos", 8) if merc == "totals" else cfg.get("nba_desajuste_pontos_time", 5)
