@@ -507,7 +507,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
         cota = None
     dias_rest = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
     reserva = dias_rest * int(cfg.get("cota_reserva_por_dia", 12)) + 15
-    excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])]
+    excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])] + ["pinnacle"]  # Pinnacle é a referência, não a casa
     agora = datetime.now(timezone.utc)
     from analista import casar
     # agrupa por jogo; prioridade: método Ambas Marcam, depois o que ficou mais perto do EV mínimo
@@ -662,8 +662,9 @@ if __name__ == "__main__":
             r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
             r["erros"] = r.get("erros", []) + errs
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
-            # roda em toda rodada; o teto diário (5 consultas) controla a cota
-            print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR)}")
+            # só nas duas buscas do dia (08:00 e 17:00); as revisões de 2 em 2 h não gastam cota
+            if not sem_odds:
+                print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR)}")
         except Exception as e:
             print(f"API grátis falhou: {e}")
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:

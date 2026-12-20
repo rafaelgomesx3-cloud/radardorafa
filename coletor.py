@@ -408,7 +408,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                             "prob_justa": {k: round(v, 4) for k, v in pj_.items()}, "metodo_btts": met["txt"],
                             "melhores": {k: {"odd": v, "casa": casa_nome} for k, v in of["btts"].items()}}
                     cand.append(("btts", "Sim", of["btts"]["Sim"], pj_["Sim"], info, False))
-                    METODO_BTTS.append({"base": dict(base), "p_sim": pj_["Sim"], "info": info})
+                    if pj_["Sim"] * of["btts"]["Sim"] - 1 < cfg["ev_minimo"]:  # Kambi já paga valor? então não gasta cota
+                        METODO_BTTS.append({"base": dict(base), "p_sim": pj_["Sim"], "info": info})
             if pj and pj.get("spreads") and of["spreads"]:  # handicap (basquete): referência Pinnacle
                 for linha, lados in pj["spreads"].items():
                     k = of["spreads"].get(linha)
