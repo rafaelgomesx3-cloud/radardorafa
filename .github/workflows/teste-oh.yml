@@ -8,8 +8,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q oddsharvester && playwright install --with-deps chromium > /dev/null
       - run: |
-          oddsharvester upcoming -s football -l england-premier-league -m 1x2 --kickoff-within-hours 48 --headless -f json -o epl.json || true
-          oddsharvester upcoming -s basketball -l nba -m home_away --kickoff-within-hours 24 --headless -f json -o nba.json || true
-          ls -la
+          oddsharvester upcoming -s football -l england-premier-league -m 1x2 --kickoff-within-hours 30 --bookies-filter all --headless -f json -o epl_all.json || true
+          oddsharvester upcoming -s football -l england-premier-league -m 1x2 --kickoff-within-hours 30 --locale en-GB --timezone Europe/London --headless -f json -o epl_gb.json || true
+          oddsharvester upcoming -s basketball -l nba -m moneyline --kickoff-within-hours 12 --headless -f json -o nba.json || true
+          for f in *.json; do python -c "import json,sys;d=json.load(open('$f'));print('$f', len(d), 'jogos', sorted({b['bookmaker_name'] for m in d for k,v in m.items() if k.endswith('_market') for b in v}))"; done
       - uses: actions/upload-artifact@v4
         with: { name: saida, path: "*.json" }
