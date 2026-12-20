@@ -25,6 +25,7 @@
   .aviso { padding:10px 14px; border-radius:8px; border:1px solid var(--warn); color:var(--warn); margin-bottom:12px }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px } .grid label { display:flex; flex-direction:column; gap:4px; font-weight:600 }
   .grid small { font-weight:400; color:var(--mut) } .tw { overflow-x:auto } .hid { display:none }
+  .area { width:100%; font:12px/1.45 ui-monospace,Consolas,monospace; background:var(--card); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px; box-sizing:border-box }
   dialog { border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--tx); width:min(860px,94vw); padding:16px }
   dialog::backdrop { background:#0008 } dialog textarea { width:100%; height:48vh; font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px }
 </style>
@@ -32,7 +33,7 @@
 <body>
 <header>
   <h1>Value Bets</h1>
-  <nav><button data-aba="apostas" class="on">Apostas</button><button data-aba="planilha">Planilha automática</button><button data-aba="historico">Meu histórico</button><button data-aba="criterios">Critérios</button></nav>
+  <nav><button data-aba="apostas" class="on">Apostas</button><button data-aba="planilha">Planilha automática</button><button data-aba="analista">Analista IA</button><button data-aba="historico">Meu histórico</button><button data-aba="criterios">Critérios</button></nav>
   <div class="acoes"><span id="status" class="mut"></span>
     <button class="b" id="bDemo">Testar com demo</button><button class="b p" id="bBuscar">Buscar odds agora</button></div>
 </header>
@@ -61,6 +62,42 @@
     <p class="mut">O bot anota sozinho toda value bet nova (uma por jogo, mercado e seleção, com a melhor odd) e preenche o resultado pelos placares oficiais depois do jogo. É um teste no papel: nenhum dinheiro é apostado. “Lucro (1 unid.)” simula apostar o mesmo valor em todas.</p>
   </section>
 
+  <section id="analista" class="hid">
+    <div class="filtros">
+      <select id="aJogo" style="min-width:min(560px,100%)"></select>
+      <button class="b" id="aManualBtn">Jogo fora da lista</button>
+    </div>
+    <div id="aManual" class="grid hid" style="margin-bottom:10px">
+      <label>Jogo<input id="mJogo" placeholder="Ex.: Flamengo x Palmeiras"></label>
+      <label>Competição e data/hora<input id="mComp" placeholder="Ex.: Brasileirão, 25/01 16:00"></label>
+      <label>Mercados e odds<input id="mOdds" placeholder="Ex.: 1X2 2,10 / 3,30 / 3,60 (Betano); Over 2.5 1,95 / Under 1,90"></label>
+    </div>
+    <div class="tiles" id="aResumo"></div>
+    <label class="mut" for="aPrompt">Prompt pronto (pode editar antes de copiar)</label>
+    <textarea id="aPrompt" class="area" style="height:42vh"></textarea>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="b p" id="aDadosClaude" title="Copia só os dados do jogo para colar no seu Analista no Claude">Copiar dados para o Claude</button>
+      <a class="b" href="https://claude.ai/artifact/Y7SdxnbsKrnd9UWxQxgzWp" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)"><b>Abrir meu Analista no Claude</b></a>
+      <button class="b" id="aCopiar">Copiar prompt completo</button>
+      <a class="b" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)">Abrir Claude</a>
+      <a class="b" href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)">Abrir ChatGPT</a>
+      <span id="aMsg" class="mut"></span></p>
+    <p class="mut"><b>Sem abrir outra IA:</b> escolha a aposta, clique em “Copiar dados para o Claude”, abra o seu Analista no Claude, cole e clique em Analisar (usa o seu plano, com busca na web). Ou copie o prompt completo para usar em qualquer IA. Use a IA com busca na web ligada: o bot não traz escalações, desfalques nem xG, e o prompt pede isso.</p>
+    <details id="aModeloBox" style="margin:14px 0"><summary style="cursor:pointer;font-weight:600">Instruções do analista (modelo do prompt)</summary>
+      <textarea id="aModelo" class="area" style="height:36vh;margin-top:8px"></textarea>
+      <p><button class="b p" id="aModeloSalvar">Salvar modelo</button> <button class="b" id="aModeloPadrao">Restaurar padrão</button>
+        <span class="mut">Fica salvo só neste navegador.</span></p></details>
+    <h3 style="margin:18px 0 8px">Registrar o veredito da IA</h3>
+    <div class="filtros">
+      <select id="aVeredito"><option>APOSTAR</option><option>APOSTAR SE A ODD FOR ≥ X</option><option>NÃO APOSTAR</option></select>
+      <label class="mut">Odd mínima <input id="aOddMin" style="width:80px" placeholder="ex.: 2,05"></label>
+      <label class="mut">Confiança <select id="aConf"><option>baixa</option><option selected>média</option><option>alta</option></select></label>
+    </div>
+    <textarea id="aResposta" class="area" style="height:90px" placeholder="Cole aqui o resumo ou o veredito da IA (opcional)"></textarea>
+    <p><button class="b p" id="aSalvar">Salvar análise</button> <span class="mut">As análises ficam salvas neste navegador.</span></p>
+    <div class="tw"><table><thead><tr><th>Data</th><th>Jogo</th><th>Aposta</th><th class="n">Odd</th><th class="n">EV bot</th><th>Veredito</th><th class="n">Odd mín.</th><th>Confiança</th><th>Resumo</th><th></th></tr></thead><tbody id="ab"></tbody></table></div>
+  </section>
+
   <section id="historico" class="hid">
     <div class="tiles" id="hTiles"></div>
     <div class="tw"><table><thead><tr><th>Data</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class="n">Odd</th><th class="n">EV</th><th class="n">Stake</th><th>Resultado</th><th class="n">Lucro</th><th></th></tr></thead><tbody id="hb"></tbody></table></div>
@@ -71,44 +108,97 @@
     <p><button class="b p" id="bSalvar">Salvar critérios</button> <button class="b" id="bZap">Testar alertas</button> <span id="cfgMsg" class="mut"></span></p>
   </section>
 </main>
-<dialog id="dIA">
-  <h3 style="margin:0 0 6px">Analisar com IA</h3>
-  <p class="mut" style="margin:0 0 8px">O prompt com os dados desta aposta já foi copiado. Cole no Claude ou no ChatGPT (de preferência com busca na web ligada, para escalações e desfalques).</p>
-  <textarea id="tIA" readonly></textarea>
-  <p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0">
-    <button class="b p" id="bCopiarIA">Copiar de novo</button>
-    <a class="b" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)">Abrir Claude</a>
-    <a class="b" href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)">Abrir ChatGPT</a>
-    <button class="b" onclick="this.closest('dialog').close()" style="margin-left:auto">Fechar</button></p>
-</dialog>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct = (x, d=1) => (x*100).toFixed(d).replace(".", ",") + "%", brl = x => "R$ " + Number(x).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
 const dt = s => new Date(s).toLocaleString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
 const MERC = {h2h:"Vencedor", totals:"Total", spreads:"Handicap"};
-let PROMPT_IA = null;
-const nomeSel = n => n === "Draw" ? "Empate" : n;
-async function analisarIA(a) {
-  if (!PROMPT_IA) PROMPT_IA = await (await fetch("prompt-analista.md", {cache:"no-store"})).text();
-  const mi = a.mercado_info || {}, f2 = x => Number(x).toFixed(2).replace(".", ",");
-  const lados = Object.keys(mi.prob_justa || {});
-  const linhas = [
-    "", "=== DADOS DO MEU BOT (The Odds API) ===",
+const MKEY = "valuebets_prompt_modelo", AKEY = "valuebets_analises";
+let PROMPT_PADRAO = null, aSel = null;
+const nomeSel = n => n === "Draw" ? "Empate" : n, f2 = x => Number(x).toFixed(2).replace(".", ",");
+async function modeloPrompt() {
+  if (!PROMPT_PADRAO) PROMPT_PADRAO = await (await fetch("prompt-analista.md", {cache:"no-store"})).text();
+  return localStorage.getItem(MKEY) || PROMPT_PADRAO;
+}
+function blocoAposta(a) {
+  const mi = a.mercado_info || {}, lados = Object.keys(mi.prob_justa || {});
+  const l = ["", "=== DADOS DO MEU BOT (The Odds API) ===",
     `Data/hora desta coleta: ${new Date(dados.atualizado).toLocaleString("pt-BR")}`,
     `Jogo: ${a.jogo} | ${a.esporte} - ${a.liga} | início ${new Date(a.inicio).toLocaleString("pt-BR")} (horário de Brasília)`,
     `Mercado: ${MERC[a.mercado] || a.mercado} | casas cotando este mercado: ${mi.n_casas ?? a.n_casas}`,
-    `Referência da prob. justa do bot: ${mi.referencia || a.referencia} (margem removida por divisão proporcional)`,
-  ];
-  if (mi.odds_referencia) linhas.push("Odds da Pinnacle (todos os lados): " + Object.entries(mi.odds_referencia).map(([n, o]) => `${nomeSel(n)} ${f2(o)}`).join(" | "));
-  else linhas.push("Odds da Pinnacle: não disponíveis para este jogo.");
-  if (mi.melhores) linhas.push("Melhor odd do mercado por lado: " + Object.entries(mi.melhores).map(([n, m]) => `${nomeSel(n)} ${f2(m.odd)} (${m.casa})`).join(" | "));
-  if (lados.length) linhas.push("Prob. justa calculada pelo bot: " + lados.map(n => `${nomeSel(n)} ${pct(mi.prob_justa[n])}`).join(" | "));
-  linhas.push(`Aposta apontada pelo bot: ${nomeSel(a.selecao)} @ ${f2(a.odd)} na ${a.casa} | EV do bot ${pct(a.ev)} | stake sugerida ${pct(a.stake_pct)} da banca`);
-  linhas.push("Não disponível no bot: odd de abertura, escalações, desfalques, xG, árbitro, mercados de props.", "",
+    `Referência da prob. justa do bot: ${mi.referencia || a.referencia} (margem removida por divisão proporcional)`];
+  l.push(mi.odds_referencia ? "Odds da Pinnacle (todos os lados): " + Object.entries(mi.odds_referencia).map(([n, o]) => `${nomeSel(n)} ${f2(o)}`).join(" | ") : "Odds da Pinnacle: não disponíveis para este jogo.");
+  if (mi.melhores) l.push("Melhor odd do mercado por lado: " + Object.entries(mi.melhores).map(([n, m]) => `${nomeSel(n)} ${f2(m.odd)} (${m.casa})`).join(" | "));
+  if (lados.length) l.push("Prob. justa calculada pelo bot: " + lados.map(n => `${nomeSel(n)} ${pct(mi.prob_justa[n])}`).join(" | "));
+  l.push(`Aposta apontada pelo bot: ${nomeSel(a.selecao)} @ ${f2(a.odd)} na ${a.casa} | EV do bot ${pct(a.ev)} | stake sugerida ${pct(a.stake_pct)} da banca`,
+    "Não disponível no bot: odd de abertura, escalações, desfalques, xG, árbitro, mercados de props.", "",
     "Analise este jogo seguindo as instruções acima. Recalcule a prob. justa pelo método da potência ou de Shin e diga se o EV se mantém.");
-  const texto = PROMPT_IA.trim() + "\n" + linhas.join("\n");
-  $("#tIA").value = texto; $("#dIA").showModal();
-  try { await navigator.clipboard.writeText(texto); } catch { $("#tIA").select(); }
+  return l.join("\n");
+}
+function blocoManual() {
+  const v = id => $(id).value.trim() || "não informado";
+  return ["", "=== DADOS INFORMADOS POR MIM ===", `Data de hoje: ${new Date().toLocaleString("pt-BR")}`,
+    `Jogo: ${v("#mJogo")}`, `Competição e data/hora: ${v("#mComp")}`, `Mercados e odds: ${v("#mOdds")}`,
+    "Odds da Pinnacle: não informadas.", "", "Analise este jogo seguindo as instruções acima."].join("\n");
+}
+async function montarPrompt() {
+  const m = await modeloPrompt();
+  $("#aPrompt").value = m.trim() + "\n" + (aSel ? blocoAposta(aSel) : blocoManual());
+  const a = aSel;
+  $("#aResumo").innerHTML = a ? [["Aposta", `${nomeSel(a.selecao)} @ ${f2(a.odd)}`], ["Casa", a.casa], ["EV do bot", pct(a.ev)],
+    ["Odd justa", f2(a.odd_justa)], ["Referência", a.mercado_info?.referencia || a.referencia]]
+    .map(([l, v]) => `<div class="tile"><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("") : "";
+  $("#aMsg").textContent = "";
+}
+function preencherJogos() {
+  const ap = dados?.apostas || [], v = $("#aJogo").value;
+  const idx = ap.map((a, i) => i).sort((i, j) => ap[j].ev - ap[i].ev);
+  $("#aJogo").innerHTML = `<option value="">${ap.length ? "Escolha uma aposta do bot…" : "Nenhuma aposta do bot agora"}</option>` +
+    idx.map(i => { const a = ap[i]; return `<option value="${i}">${pct(a.ev)} · ${esc(a.jogo)} · ${esc(nomeSel(a.selecao))} @ ${f2(a.odd)} (${esc(a.casa)})</option>`; }).join("");
+  if (v && ap[v]) $("#aJogo").value = v;
+}
+async function copiarPrompt() {
+  try { await navigator.clipboard.writeText($("#aPrompt").value); $("#aMsg").textContent = "Copiado ✓ Cole no Claude ou no ChatGPT."; }
+  catch { $("#aPrompt").select(); document.execCommand("copy"); $("#aMsg").textContent = "Copiado."; }
+}
+async function abrirAnalista(i) {
+  document.querySelector('nav button[data-aba="analista"]').click();
+  $("#aJogo").value = String(i); aSel = dados.apostas[i]; $("#aManual").classList.add("hid");
+  await montarPrompt(); copiarPrompt();
+}
+function renderAnalises() {
+  const h = JSON.parse(localStorage.getItem(AKEY) || "[]");
+  $("#ab").innerHTML = h.length ? h.slice().reverse().map(x => `<tr><td>${new Date(x.data).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"})}</td>
+    <td>${esc(x.jogo)}</td><td>${esc(x.aposta)}</td><td class="n">${x.odd ? f2(x.odd) : "—"}</td><td class="n">${x.ev != null ? pct(x.ev) : "—"}</td>
+    <td class="${x.veredito === "NÃO APOSTAR" ? "bad" : "ok"}">${esc(x.veredito)}</td><td class="n">${esc(x.odd_min || "—")}</td><td>${esc(x.conf)}</td>
+    <td style="white-space:normal;max-width:360px" title="${esc(x.resposta)}">${esc((x.resposta || "").slice(0, 160))}${(x.resposta || "").length > 160 ? "…" : ""}</td>
+    <td><button class="b" data-rma="${x.id}">×</button></td></tr>`).join("")
+    : `<tr><td colspan="10" class="mut">Nenhuma análise salva ainda.</td></tr>`;
+  $("#ab").querySelectorAll("button[data-rma]").forEach(b => b.onclick = () => {
+    if (!confirm("Remover esta análise?")) return;
+    localStorage.setItem(AKEY, JSON.stringify(JSON.parse(localStorage.getItem(AKEY) || "[]").filter(x => x.id !== b.dataset.rma))); renderAnalises();
+  });
+}
+function iniciarAnalista() {
+  $("#aJogo").onchange = () => { aSel = dados?.apostas?.[$("#aJogo").value] || null; $("#aManual").classList.add("hid"); montarPrompt(); };
+  $("#aManualBtn").onclick = () => { aSel = null; $("#aJogo").value = ""; $("#aManual").classList.remove("hid"); $("#mJogo").focus(); montarPrompt(); };
+  ["#mJogo", "#mComp", "#mOdds"].forEach(id => $(id).oninput = montarPrompt);
+  $("#aCopiar").onclick = copiarPrompt;
+  $("#aDadosClaude").onclick = async () => {
+    const t = (aSel ? blocoAposta(aSel) : blocoManual()).trim();
+    try { await navigator.clipboard.writeText(t); $("#aMsg").textContent = "Dados copiados ✓ Abra o Analista no Claude, cole e clique em Analisar."; }
+    catch { $("#aPrompt").value = t; $("#aPrompt").select(); document.execCommand("copy"); $("#aMsg").textContent = "Dados copiados."; }
+  };
+  $("#aModeloBox").ontoggle = async () => { if ($("#aModeloBox").open) $("#aModelo").value = await modeloPrompt(); };
+  $("#aModeloSalvar").onclick = () => { localStorage.setItem(MKEY, $("#aModelo").value); montarPrompt(); $("#aMsg").textContent = "Modelo salvo."; };
+  $("#aModeloPadrao").onclick = async () => { localStorage.removeItem(MKEY); $("#aModelo").value = await modeloPrompt(); montarPrompt(); };
+  $("#aSalvar").onclick = () => {
+    const a = aSel, h = JSON.parse(localStorage.getItem(AKEY) || "[]");
+    h.push({id: Math.random().toString(16).slice(2, 10), data: new Date().toISOString(),
+      jogo: a ? a.jogo : ($("#mJogo").value.trim() || "jogo manual"), aposta: a ? `${nomeSel(a.selecao)} (${MERC[a.mercado] || a.mercado}) - ${a.casa}` : ($("#mOdds").value.trim() || "—"),
+      odd: a?.odd, ev: a?.ev, veredito: $("#aVeredito").value, odd_min: $("#aOddMin").value.trim(), conf: $("#aConf").value, resposta: $("#aResposta").value.trim()});
+    localStorage.setItem(AKEY, JSON.stringify(h)); $("#aResposta").value = ""; $("#aOddMin").value = ""; renderAnalises();
+  };
 }
 let dados = null, cfg = {}, ord = {k:"ev", d:-1};
 
@@ -139,6 +229,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("main section").forEach(s => s.classList.toggle("hid", s.id !== b.dataset.aba));
   if (b.dataset.aba === "historico") carregarHist();
   if (b.dataset.aba === "planilha") carregarPlanilha();
+  if (b.dataset.aba === "analista") { preencherJogos(); renderAnalises(); if (!$("#aPrompt").value) montarPrompt(); }
 });
 
 async function buscar(demo) {
@@ -180,7 +271,7 @@ function renderTabela() {
     <td class="n"><b>${a.odd.toFixed(2)}</b></td><td class="n mut">${a.odd_justa.toFixed(2)}</td><td class="n">${pct(a.prob)}</td><td class="n">${brl(a.stake)}</td>
     <td style="display:flex;gap:6px"><button class="b" data-ia="${dados.apostas.indexOf(a)}" title="Monta o prompt de análise com os dados deste jogo">Analisar com IA</button><button class="b" data-i="${dados.apostas.indexOf(a)}">Registrar</button></td></tr>`).join("")
     : `<tr><td colspan="11" class="mut">Nenhuma aposta passa nos critérios agora.</td></tr>`;
-  $("#tb").querySelectorAll("button[data-ia]").forEach(b => b.onclick = () => analisarIA(dados.apostas[b.dataset.ia]));
+  $("#tb").querySelectorAll("button[data-ia]").forEach(b => b.onclick = () => abrirAnalista(b.dataset.ia));
   $("#tb").querySelectorAll("button[data-i]").forEach(b => b.onclick = async () => {
     const a = dados.apostas[b.dataset.i];
     const stake = prompt(`Quanto você apostou em ${a.selecao} @ ${a.odd} (${a.casa})?`, a.stake); if (stake === null) return;
@@ -190,7 +281,6 @@ function renderTabela() {
   });
 }
 
-$("#bCopiarIA").onclick = async () => { try { await navigator.clipboard.writeText($("#tIA").value); $("#bCopiarIA").textContent = "Copiado ✓"; } catch { $("#tIA").select(); document.execCommand("copy"); } };
 let planilha = [];
 async function carregarPlanilha() {
   planilha = await api("/api/planilha"); renderPlanilha();
@@ -275,6 +365,7 @@ $("#bZap").onclick = async () => { $("#cfgMsg").textContent = "enviando…"; try
 async function carregarCfg() { cfg = await api("/api/config"); renderCfg(); $("#fEv").placeholder = +(cfg.ev_minimo * 100).toFixed(1); }
 
 (async () => {
+  iniciarAnalista();
   await carregarCfg(); dados = await api("/api/apostas"); render();
   if (ESTATICO) {
     ["#bBuscar", "#bDemo", "#bSalvar", "#bZap"].forEach(s => $(s).style.display = "none");

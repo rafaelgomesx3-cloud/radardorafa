@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analista de value bets</title>
+<meta name="claude:search" content="Ferramenta pessoal que analisa uma aposta esportiva com o Claude. Você cola os dados do jogo e das odds, clica em Analisar e recebe a análise de valor esperado com busca na web, fontes e um veredito. Parecida com um assistente de análise pré-jogo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:#4fb3e8;--band:light-dark(#4fb3e8,#12304d);--bandink:light-dark(#10223a,#e8f1fa);--or:#ff7a1a;--mut:light-dark(#4a5d75,#9fb3c8);--line:light-dark(#d6e6f2,#1f3a57);--card:light-dark(#f4f9fd,#0f2136)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink);padding:22px 16px 18px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+h1{font:600 clamp(30px,5vw,44px)/1.05 Outfit,Inter,sans-serif;margin:0 0 6px}
+header p{margin:0;max-width:70ch}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;padding:22px 0 40px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+h2{font:600 22px/1.2 Outfit,Inter,sans-serif;margin:0 0 10px}
+label{font-weight:600;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:300px;font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+textarea:focus,button:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+button,select{font:600 16px Inter,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer}
+button.go{background:var(--or);border-color:var(--or);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400}
+.chk input{width:20px;height:20px}
+.mut{color:var(--mut);font-size:14px}
+#verdito{display:none;font:600 26px/1.1 Outfit,Inter,sans-serif;padding:14px 16px;border-radius:8px;margin-bottom:12px;color:#fff}
+#verdito.sim{display:block;background:#1a8f4c}#verdito.cond{display:block;background:var(--or)}#verdito.nao{display:block;background:#c23a2b}
+.out{contain:paint;overflow:auto;border-top:4px solid var(--sky);background:var(--card);border-radius:8px;padding:4px 16px 14px;min-height:300px}
+#src{margin:10px 0 0;padding-left:18px;font-size:14px}#src a{color:var(--ink)}
+#hist{list-style:none;padding:0;margin:0}#hist li{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#hist button{min-height:36px;font-size:14px}
+.erro{color:#c23a2b;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <h1>Analista de value bets</h1>
+  <p>Cole os dados do jogo, clique em <b>Analisar</b> e o Claude faz a análise de EV com busca na web, usando o seu plano. Os dados vêm da aba <b>Analista IA</b> do seu site (botão “Copiar dados para o Claude”) ou podem ser digitados.</p>
+</div></header>
+<div class="w"><main>
+  <section>
+    <h2>Dados do jogo</h2>
+    <label for="dados">Jogo, competição, data, mercados e odds</label>
+    <textarea id="dados" placeholder="Cole aqui o bloco “DADOS DO MEU BOT” copiado do site, ou escreva, por exemplo:&#10;Jogo: Arsenal x Chelsea, Premier League, 26/12 12:30&#10;1X2: 2,10 / 3,40 / 3,60 (Pinnacle: 2,05 / 3,50 / 3,85)&#10;Over 2.5: 1,85 / Under 2.5: 2,00"></textarea>
+    <div class="row">
+      <label class="chk" for="web"><input type="checkbox" id="web" checked> Buscar na web (escalações, desfalques, odds)</label>
+    </div>
+    <div class="row">
+      <label class="chk" for="prof" style="margin:0">Profundidade
+        <select id="prof"><option value="default">Padrão</option><option value="complex">Profunda (mais lenta)</option></select></label>
+    </div>
+    <div class="row">
+      <button class="go" id="bGo">Analisar</button>
+      <button id="bStop" disabled>Parar</button>
+      <button id="bEx">Exemplo</button>
+    </div>
+    <p id="st" class="mut">Conectando ao Claude…</p>
+    <h2 style="margin-top:22px">Análises anteriores</h2>
+    <p class="mut">As 20 últimas ficam salvas só neste navegador.</p>
+    <ul id="hist"></ul>
+  </section>
+  <section>
+    <h2>Análise</h2>
+    <div id="verdito"></div>
+    <div class="out"><div id="res"><p class="mut">A análise aparece aqui.</p></div></div>
+    <ol id="src"></ol>
+    <div class="row"><button id="bCopy" disabled>Copiar análise</button><span id="cm" class="mut"></span></div>
+  </section>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
+<script>
+{
+const PROMPT = __PROMPT__;
+const EXEMPLO = "Jogo: Arsenal x Chelsea | Futebol - Premier League | início 26/12 12:30 (horário de Brasília)\nMercado: Vencedor (1X2)\nOdds da Pinnacle: Arsenal 2,05 | Empate 3,50 | Chelsea 3,85\nMelhor odd do mercado: Arsenal 2,12 (Betsson) | Empate 3,60 (1xBet) | Chelsea 4,00 (Unibet)\nAposta apontada pelo bot: Arsenal @ 2,12 na Betsson";
+const $ = i => document.getElementById(i);
+const HK = "analista_hist_v1";
+let sample = null, ctrl = null, ultimo = "";
+
+const host = document.createElement("div"); $("res").replaceWith(host); host.id = "res";
+const shadow = host.attachShadow({mode: "open"});
+shadow.innerHTML = "<style>:host{display:block}*{max-width:100%}h1,h2,h3{font:600 20px/1.25 Outfit,Inter,sans-serif;margin:16px 0 6px}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #8aa3bd55;padding:4px 8px;text-align:left}code{overflow-wrap:anywhere}p,li{line-height:1.55}</style><div id='c'></div>";
+const alvo = shadow.getElementById("c");
+function mostrar(md) {
+  const html = window.marked && window.DOMPurify
+    ? DOMPurify.sanitize(marked.parse(md), {FORBID_TAGS: ["style", "form", "input", "button", "select", "textarea"], FORBID_ATTR: ["style", "color", "bgcolor"]})
+    : null;
+  if (html !== null) alvo.innerHTML = html; else alvo.textContent = md;
+}
+alvo.textContent = "A análise aparece aqui.";
+
+function veredito(md) {
+  const m = md.match(/VEREDITO:\s*(.+)/i), v = $("verdito");
+  v.className = ""; v.textContent = "";
+  if (!m) return "";
+  const t = m[1].replace(/[*_`]/g, "").trim();
+  v.textContent = t;
+  v.className = /^n[ãa]o/i.test(t) ? "nao" : /≥|>=|se a odd/i.test(t) ? "cond" : "sim";
+  return t;
+}
+
+function lerHist() { try { return JSON.parse(localStorage.getItem(HK) || "[]"); } catch { return []; } }
+function salvarHist(h) { try { localStorage.setItem(HK, JSON.stringify(h.slice(-20))); } catch {} }
+function desenharHist() {
+  const h = lerHist();
+  const ul = $("hist"); ul.textContent = "";
+  if (!h.length) { const li = document.createElement("li"); li.className = "mut"; li.textContent = "Nenhuma ainda."; ul.append(li); return; }
+  h.slice().reverse().forEach((x, i) => {
+    const li = document.createElement("li");
+    const t = document.createElement("span"); t.style.flex = "1"; t.textContent = `${x.quando} · ${x.titulo} · ${x.veredito || "sem veredito"}`;
+    const b = document.createElement("button"); b.textContent = "Abrir";
+    b.addEventListener("click", () => { $("dados").value = x.dados; ultimo = x.texto; mostrar(x.texto); veredito(x.texto); fontes(x.fontes || []); $("bCopy").disabled = false; });
+    li.append(t, b); ul.append(li);
+  });
+}
+function fontes(lista) {
+  const ol = $("src"); ol.textContent = "";
+  for (const f of lista) {
+    if (!/^https?:\/\//.test(f.url || "")) continue;
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = f.url; a.textContent = f.title || f.url; a.target = "_blank"; a.rel = "noopener";
+    li.append(a); ol.append(li);
+  }
+}
+
+async function analisar() {
+  const dados = $("dados").value.trim();
+  if (!dados) { $("st").textContent = "Cole ou escreva os dados do jogo primeiro."; return; }
+  if (!sample) { $("st").textContent = "O Claude não está disponível nesta visualização."; return; }
+  ctrl = new AbortController();
+  $("bGo").disabled = true; $("bStop").disabled = false; $("bCopy").disabled = true;
+  $("verdito").className = ""; fontes([]); alvo.textContent = "Pensando…";
+  $("st").textContent = $("web").checked ? "Analisando com busca na web… pode levar um ou dois minutos." : "Analisando…";
+  const hoje = new Date().toLocaleString("pt-BR");
+  const input = PROMPT.trim() + "\n\n=== DADOS ===\nData e hora de agora (Brasil): " + hoje + "\n" + dados +
+    "\n\n=== FORMATO DA RESPOSTA ===\nResponda em português do Brasil, em Markdown, com títulos curtos e tabelas onde ajudar. " +
+    "Se não tiver acesso a algum dado, diga isso em vez de inventar. Termine com uma última linha exatamente neste formato:\n" +
+    "VEREDITO: APOSTAR em <mercado> @ <odd> | APOSTAR SE A ODD FOR ≥ <x> | NÃO APOSTAR";
+  let pend = false, atual = "";
+  try {
+    const r = await sample(input, {
+      webSearch: $("web").checked && !$("web").disabled,
+      modelTier: $("prof").value, cache: false, signal: ctrl.signal,
+      onText: ({text}) => { atual = text; if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; mostrar(atual); }); } }
+    });
+    ultimo = r.text || atual;
+    mostrar(ultimo);
+    const v = veredito(ultimo);
+    fontes(r.sources || []);
+    $("st").textContent = r.truncated ? "A resposta foi cortada por ser longa demais." : "Pronto.";
+    const h = lerHist();
+    h.push({quando: new Date().toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}),
+      titulo: (dados.match(/Jogo:\s*([^|\n]+)/i)?.[1] || dados.split("\n")[0]).trim().slice(0, 60),
+      veredito: v, dados, texto: ultimo, fontes: (r.sources || []).filter(f => /^https?:\/\//.test(f.url || ""))});
+    salvarHist(h); desenharHist();
+    $("bCopy").disabled = false;
+  } catch (e) {
+    if (atual) { ultimo = atual; mostrar(atual); $("bCopy").disabled = false; }
+    const msg = e?.code === "rate_limited" ? "Limite de uso do seu plano atingido. Tente de novo mais tarde."
+      : e?.code === "not_granted" ? "Permissão para usar o Claude não concedida."
+      : e?.name === "AbortError" ? "Análise interrompida." : "Erro: " + (e?.message || e);
+    $("st").textContent = msg; $("st").className = e?.name === "AbortError" ? "mut" : "erro";
+    setTimeout(() => { $("st").className = "mut"; }, 8000);
+  } finally {
+    $("bGo").disabled = false; $("bStop").disabled = true; ctrl = null;
+  }
+}
+
+$("bGo").addEventListener("click", analisar);
+$("bStop").addEventListener("click", () => ctrl?.abort());
+$("bEx").addEventListener("click", () => { $("dados").value = EXEMPLO; });
+$("bCopy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(ultimo); $("cm").textContent = "Copiado."; }
+  catch { $("cm").textContent = "Não deu para copiar; selecione o texto da análise."; }
+});
+desenharHist();
+
+(async () => {
+  try {
+    sample = await window.claude?.use?.("sample");
+    if (!sample) { $("st").textContent = "O Claude não está disponível aqui. Abra esta página no claude.ai."; $("bGo").disabled = true; return; }
+    const lim = await sample.limits?.().catch(() => null);
+    if (lim && !lim.webSearch) { $("web").checked = false; $("web").disabled = true; $("st").textContent = "Pronto. A busca na web não está disponível nesta conta; a análise usa só os dados colados."; }
+    else $("st").textContent = "Pronto. Cole os dados e clique em Analisar.";
+  } catch { $("st").textContent = "Não foi possível conectar ao Claude."; }
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
