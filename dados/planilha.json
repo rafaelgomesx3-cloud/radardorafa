@@ -838,5 +838,33 @@
   "veredito_ia": "",
   "origem": "coletor",
   "desajustada": false
+ },
+ {
+  "evento_id": "4d243c3c96b31d13fc381239e6cec042",
+  "sport_key": "basketball_nba",
+  "esporte": "Basquete",
+  "liga": "NBA",
+  "jogo": "Miami Heat x Sacramento Kings",
+  "casa_time": "Miami Heat",
+  "fora_time": "Sacramento Kings",
+  "inicio": "2026-12-20T23:10:00Z",
+  "mercado": "h2h",
+  "selecao": "Sacramento Kings",
+  "casa": "Betfair",
+  "odd": 6.8,
+  "odd_justa": 6.12,
+  "prob": 0.1634,
+  "ev": 0.1112,
+  "stake": 95.84,
+  "detectada": "2026-12-20T20:31:32.059526+00:00",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "selo": "confirmada",
+  "ev_ajustado": 0.0616,
+  "veredito_ia": "NAO APOSTAR",
+  "origem": "odds_api",
+  "desajustada": true
  }
 ]

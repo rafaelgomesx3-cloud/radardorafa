@@ -66,7 +66,22 @@
     "p_final": 0.1561,
     "ev_ajustado": 0.0616,
     "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
+    "parecer": {
+     "fatos_chave": [
+      "Kings têm saldo de -11.2 pts/100 posses, campanha 2-9 fora e desfalque de Keegan Murray [alta - ESPN]",
+      "Modelo BPI da ESPN projeta apenas 12.1% de probabilidade de vitória para Sacramento [média - ESPN]",
+      "Heat é dominante em casa (11-3), saldo +2.3/100 posses e venceu o confronto direto recente [alta - ESPN]"
+     ],
+     "analise": "Apesar da odd de 6.8 oferecer um EV aparente baseado apenas no mercado puro de Shin (15.6%), a ponderação com o modelo BPI (12.1%) e o desfalque confirmado do titular Keegan Murray reduzem a probabilidade real dos Kings para a faixa de 14%. O abismo na eficiência líquida (-11.2 contra +2.3) e o retrospecto de 2-9 fora de casa tornam Sacramento extremamente frágil em Miami. A cotação está fora do perfil operacional (1.50 a 3.50) e não compensa a enorme assimetria técnica entre as equipes.",
+     "prob_final": 0.14,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 7.14,
+     "confianca": "media",
+     "resumo": "Sem valor (14.0%): Kings desfalcados e com 2-9 fora não oferecem margem real de valor contra o Heat a 6.8."
+    },
+    "ia": "Gemini (gemini-flash-latest)",
+    "analisado_em": "2026-12-20T21:05:40.955987+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Miami Heat: 2026-12-11 W 139-89 casa vs Cleveland Cavaliers; 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers",
      "Sacramento Kings: 2026-12-07 L 115-102 fora vs Denver Nuggets; 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans"
@@ -80,9 +95,19 @@
      "Sacramento Kings: Ben Simmons - Out (Achilles)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (18-9, 27/82 jogos)",
-     "Sacramento Kings: 15º no Western Conf. (4-22, 26/82 jogos)"
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Yahoo Sports] Kings vs. Heat Injury Report: 2 Players Ruled Out",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[média] [20/12 | Sports Illustrated] Mitchell, Wiggins' & Murray's status for Heat-Kings: Injuries, Odds, Starters & How to Watch",
+     "[média] [20/12 | Yahoo Sports] Brandon Ingram Blames Giannis Antetokounmpo For Injury After Heat Win",
+     "[média] [19/12 | Yahoo Sports] Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury",
+     "[média] [19/12 | Yahoo Sports] Kings Defense Improving Under Interim Coach Woodson",
+     "[média] [18/12 | Sports Illustrated] Kings Starter Keegan Murray Headlines Injury Report vs. Pelicans",
+     "[alta] [19/12 | Reuters] Led by Zach LaVine's 24 points, Kings defeat Pelicans for rare win",
+     "[alta] [19/12 | NBA.com] The Sacramento Kings outpace New Orleans with dominant paint execution.",
+     "[alta] [19/12 | NBA.com] Jalen Green Highlights vs. Sacramento Kings 12/18/2026"
     ],
     "basq_eficiencia": [
      "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.2 pts/100 posses | defesa 111.9 sofridos/100 | saldo +2.3/100 | eFG 55.5% | TS 58.9% | 3PT 35.6% | perdas 13.8% das posses | reb. ofensivos 11.1 | lances livres tentados 28.1/jogo",
@@ -104,40 +129,15 @@
      "Série da temporada: MIA leads series 1-0 (2 jogos previstos)",
      "2026-11-09: Sacramento Kings 108 x Miami Heat 114"
     ],
+    "contexto_tabela": [
+     "Miami Heat: 3º no Eastern Conf. (18-9, 27/82 jogos)",
+     "Sacramento Kings: 15º no Western Conf. (4-22, 26/82 jogos)"
+    ],
     "basq_quartos": [
      "Miami Heat (em casa, 14 jogos): marca Q1 31.5 Q2 28.8 Q3 32.3 Q4 30.2 | sofre Q1 27.1 Q2 27.9 Q3 28.9 Q4 30.6 | melhor quarto Q1 (+4.4 de saldo), pior Q4 (-0.4) | 1º tempo 60.3 x 2º tempo 62.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 11 jogos): marca Q1 25.0 Q2 28.1 Q3 26.9 Q4 27.4 | sofre Q1 30.0 Q2 32.2 Q3 30.4 Q4 26.5 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.0) | 1º tempo 53.1 x 2º tempo 54.3 pts (liga: 56.3 x 55.9)"
     ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [20/12 | Yahoo Sports] Kings vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
-     "[média] [20/12 | Sports Illustrated] Mitchell, Wiggins' & Murray's status for Heat-Kings: Injuries, Odds, Starters & How to Watch",
-     "[média] [20/12 | Yahoo Sports] Brandon Ingram Blames Giannis Antetokounmpo For Injury After Heat Win",
-     "[média] [19/12 | Yahoo Sports] Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury",
-     "[média] [19/12 | Yahoo Sports] Kings Defense Improving Under Interim Coach Woodson",
-     "[média] [18/12 | Sports Illustrated] Kings Starter Keegan Murray Headlines Injury Report vs. Pelicans",
-     "[alta] [19/12 | Reuters] Led by Zach LaVine's 24 points, Kings defeat Pelicans for rare win",
-     "[alta] [19/12 | NBA.com] The Sacramento Kings outpace New Orleans with dominant paint execution.",
-     "[alta] [19/12 | NBA.com] Jalen Green Highlights vs. Sacramento Kings 12/18/2026"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Sacramento Kings apresenta saldo de -11.2 pts/100 posses e campanha frágil de 4-22 (2-9 fora) [alta - ESPN]",
-      "Desfalque confirmado do titular Keegan Murray enfraquece ainda mais a rotação dos Kings [alta - ESPN]",
-      "Modelo BPI da ESPN projeta apenas 12.1% de chance de vitória para Sacramento, contrariando o valor da linha [média - ESPN]"
-     ],
-     "analise": "O Sacramento Kings apresenta métricas de quatro fatores muito deficitárias, sofrendo 117.0 pontos por 100 posses e convertendo apenas 51.5% de eFG%. O Miami Heat é extremamente dominante em casa (11-3) e venceu 8 dos últimos 10 jogos, sustentando saldo positivo consistente. Ponderando o mercado Shin (15.6%) com o modelo BPI (12.1%) e o desfalque de Keegan Murray, a probabilidade real dos Kings situa-se em torno de 13.5%, tornando a odd de 6.8 de EV negativo e fora do perfil operacional do apostador (1,50 a 3,50).",
-     "prob_final": 0.135,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 7.41,
-     "confianca": "alta",
-     "resumo": "Sem valor (<55%): Kings com 13.5% de chance e odd 6.8 sem EV positivo diante do forte Heat em Miami."
-    },
-    "ia": "Gemini (gemini-flash-latest)",
-    "analisado_em": "2026-12-20T20:32:51.013667+00:00",
-    "com_escalacao": false
+    "fonte": "ESPN (basketball/nba)"
    }
   },
   {
@@ -191,7 +191,22 @@
     "p_final": 0.1561,
     "ev_ajustado": 0.0616,
     "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
+    "parecer": {
+     "fatos_chave": [
+      "Kings têm saldo de -11.2 pts/100 posses, campanha 2-9 fora e desfalque de Keegan Murray [alta - ESPN]",
+      "Modelo BPI da ESPN projeta apenas 12.1% de probabilidade de vitória para Sacramento [média - ESPN]",
+      "Heat é dominante em casa (11-3), saldo +2.3/100 posses e venceu o confronto direto recente [alta - ESPN]"
+     ],
+     "analise": "Apesar da odd de 6.8 oferecer um EV aparente baseado apenas no mercado puro de Shin (15.6%), a ponderação com o modelo BPI (12.1%) e o desfalque confirmado do titular Keegan Murray reduzem a probabilidade real dos Kings para a faixa de 14%. O abismo na eficiência líquida (-11.2 contra +2.3) e o retrospecto de 2-9 fora de casa tornam Sacramento extremamente frágil em Miami. A cotação está fora do perfil operacional (1.50 a 3.50) e não compensa a enorme assimetria técnica entre as equipes.",
+     "prob_final": 0.14,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 7.14,
+     "confianca": "media",
+     "resumo": "Sem valor (14.0%): Kings desfalcados e com 2-9 fora não oferecem margem real de valor contra o Heat a 6.8."
+    },
+    "ia": "Gemini (gemini-flash-latest)",
+    "analisado_em": "2026-12-20T21:05:40.955987+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Miami Heat: 2026-12-11 W 139-89 casa vs Cleveland Cavaliers; 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers",
      "Sacramento Kings: 2026-12-07 L 115-102 fora vs Denver Nuggets; 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans"
@@ -205,9 +220,19 @@
      "Sacramento Kings: Ben Simmons - Out (Achilles)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (18-9, 27/82 jogos)",
-     "Sacramento Kings: 15º no Western Conf. (4-22, 26/82 jogos)"
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Yahoo Sports] Kings vs. Heat Injury Report: 2 Players Ruled Out",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[média] [20/12 | Sports Illustrated] Mitchell, Wiggins' & Murray's status for Heat-Kings: Injuries, Odds, Starters & How to Watch",
+     "[média] [20/12 | Yahoo Sports] Brandon Ingram Blames Giannis Antetokounmpo For Injury After Heat Win",
+     "[média] [19/12 | Yahoo Sports] Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury",
+     "[média] [19/12 | Yahoo Sports] Kings Defense Improving Under Interim Coach Woodson",
+     "[média] [18/12 | Sports Illustrated] Kings Starter Keegan Murray Headlines Injury Report vs. Pelicans",
+     "[alta] [19/12 | Reuters] Led by Zach LaVine's 24 points, Kings defeat Pelicans for rare win",
+     "[alta] [19/12 | NBA.com] The Sacramento Kings outpace New Orleans with dominant paint execution.",
+     "[alta] [19/12 | NBA.com] Jalen Green Highlights vs. Sacramento Kings 12/18/2026"
     ],
     "basq_eficiencia": [
      "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.2 pts/100 posses | defesa 111.9 sofridos/100 | saldo +2.3/100 | eFG 55.5% | TS 58.9% | 3PT 35.6% | perdas 13.8% das posses | reb. ofensivos 11.1 | lances livres tentados 28.1/jogo",
@@ -229,453 +254,15 @@
      "Série da temporada: MIA leads series 1-0 (2 jogos previstos)",
      "2026-11-09: Sacramento Kings 108 x Miami Heat 114"
     ],
+    "contexto_tabela": [
+     "Miami Heat: 3º no Eastern Conf. (18-9, 27/82 jogos)",
+     "Sacramento Kings: 15º no Western Conf. (4-22, 26/82 jogos)"
+    ],
     "basq_quartos": [
      "Miami Heat (em casa, 14 jogos): marca Q1 31.5 Q2 28.8 Q3 32.3 Q4 30.2 | sofre Q1 27.1 Q2 27.9 Q3 28.9 Q4 30.6 | melhor quarto Q1 (+4.4 de saldo), pior Q4 (-0.4) | 1º tempo 60.3 x 2º tempo 62.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 11 jogos): marca Q1 25.0 Q2 28.1 Q3 26.9 Q4 27.4 | sofre Q1 30.0 Q2 32.2 Q3 30.4 Q4 26.5 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.0) | 1º tempo 53.1 x 2º tempo 54.3 pts (liga: 56.3 x 55.9)"
     ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [20/12 | Yahoo Sports] Kings vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
-     "[média] [20/12 | Sports Illustrated] Mitchell, Wiggins' & Murray's status for Heat-Kings: Injuries, Odds, Starters & How to Watch",
-     "[média] [20/12 | Yahoo Sports] Brandon Ingram Blames Giannis Antetokounmpo For Injury After Heat Win",
-     "[média] [19/12 | Yahoo Sports] Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury",
-     "[média] [19/12 | Yahoo Sports] Kings Defense Improving Under Interim Coach Woodson",
-     "[média] [18/12 | Sports Illustrated] Kings Starter Keegan Murray Headlines Injury Report vs. Pelicans",
-     "[alta] [19/12 | Reuters] Led by Zach LaVine's 24 points, Kings defeat Pelicans for rare win",
-     "[alta] [19/12 | NBA.com] The Sacramento Kings outpace New Orleans with dominant paint execution.",
-     "[alta] [19/12 | NBA.com] Jalen Green Highlights vs. Sacramento Kings 12/18/2026"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Sacramento Kings apresenta saldo de -11.2 pts/100 posses e campanha frágil de 4-22 (2-9 fora) [alta - ESPN]",
-      "Desfalque confirmado do titular Keegan Murray enfraquece ainda mais a rotação dos Kings [alta - ESPN]",
-      "Modelo BPI da ESPN projeta apenas 12.1% de chance de vitória para Sacramento, contrariando o valor da linha [média - ESPN]"
-     ],
-     "analise": "O Sacramento Kings apresenta métricas de quatro fatores muito deficitárias, sofrendo 117.0 pontos por 100 posses e convertendo apenas 51.5% de eFG%. O Miami Heat é extremamente dominante em casa (11-3) e venceu 8 dos últimos 10 jogos, sustentando saldo positivo consistente. Ponderando o mercado Shin (15.6%) com o modelo BPI (12.1%) e o desfalque de Keegan Murray, a probabilidade real dos Kings situa-se em torno de 13.5%, tornando a odd de 6.8 de EV negativo e fora do perfil operacional do apostador (1,50 a 3,50).",
-     "prob_final": 0.135,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 7.41,
-     "confianca": "alta",
-     "resumo": "Sem valor (<55%): Kings com 13.5% de chance e odd 6.8 sem EV positivo diante do forte Heat em Miami."
-    },
-    "ia": "Gemini (gemini-flash-latest)",
-    "analisado_em": "2026-12-20T20:32:51.013667+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:36:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754383",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Houston Rockets Under 115.5",
-   "odd": 2.05,
-   "odd_justa": 1.932,
-   "prob": 0.5177,
-   "ev": 0.0612,
-   "stake": 291.43,
-   "stake_pct": 0.0291,
-   "unidades": 2.91,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Houston Rockets Over 115.5": 1.909,
-     "Houston Rockets Under 115.5": 1.943
-    },
-    "prob_justa": {
-     "Houston Rockets Over 115.5": 0.4823,
-     "Houston Rockets Under 115.5": 0.5177
-    },
-    "melhores": {
-     "Houston Rockets Over 115.5": {
-      "odd": 1.72,
-      "casa": "Unibet (Kambi)"
-     },
-     "Houston Rockets Under 115.5": {
-      "odd": 2.05,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 113.5,
-     "prob_over_perfil": 0.4304
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4954,
-    "p_modelo": null,
-    "p_final": 0.4954,
-    "ev_ajustado": 0.0156,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:36:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754383",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Houston Rockets Under 113.5",
-   "odd": 2.38,
-   "odd_justa": 2.243,
-   "prob": 0.4458,
-   "ev": 0.0609,
-   "stake": 220.65,
-   "stake_pct": 0.0221,
-   "unidades": 2.21,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Houston Rockets Over 113.5": 1.667,
-     "Houston Rockets Under 113.5": 2.25
-    },
-    "prob_justa": {
-     "Houston Rockets Over 113.5": 0.5542,
-     "Houston Rockets Under 113.5": 0.4458
-    },
-    "melhores": {
-     "Houston Rockets Over 113.5": {
-      "odd": 1.53,
-      "casa": "Unibet (Kambi)"
-     },
-     "Houston Rockets Under 113.5": {
-      "odd": 2.38,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 113.5,
-     "prob_over_perfil": 0.4995
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4223,
-    "p_modelo": null,
-    "p_final": 0.4223,
-    "ev_ajustado": 0.005,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:36:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754383",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Houston Rockets Under 114.5",
-   "odd": 2.2,
-   "odd_justa": 2.076,
-   "prob": 0.4816,
-   "ev": 0.0596,
-   "stake": 248.35,
-   "stake_pct": 0.0248,
-   "unidades": 2.48,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Houston Rockets Over 114.5": 1.775,
-     "Houston Rockets Under 114.5": 2.08
-    },
-    "prob_justa": {
-     "Houston Rockets Over 114.5": 0.5184,
-     "Houston Rockets Under 114.5": 0.4816
-    },
-    "melhores": {
-     "Houston Rockets Over 114.5": {
-      "odd": 1.62,
-      "casa": "Unibet (Kambi)"
-     },
-     "Houston Rockets Under 114.5": {
-      "odd": 2.2,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 113.5,
-     "prob_over_perfil": 0.4648
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4587,
-    "p_modelo": null,
-    "p_final": 0.4587,
-    "ev_ajustado": 0.0091,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:36:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754383",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Houston Rockets Under 116.5",
-   "odd": 1.9,
-   "odd_justa": 1.805,
-   "prob": 0.5541,
-   "ev": 0.0528,
-   "stake": 293.19,
-   "stake_pct": 0.0293,
-   "unidades": 2.93,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Houston Rockets Over 116.5": 2.05,
-     "Houston Rockets Under 116.5": 1.806
-    },
-    "prob_justa": {
-     "Houston Rockets Over 116.5": 0.4459,
-     "Houston Rockets Under 116.5": 0.5541
-    },
-    "melhores": {
-     "Houston Rockets Over 116.5": {
-      "odd": 1.83,
-      "casa": "Unibet (Kambi)"
-     },
-     "Houston Rockets Under 116.5": {
-      "odd": 1.9,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 113.5,
-     "prob_over_perfil": 0.3966
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.533,
-    "p_modelo": null,
-    "p_final": 0.533,
-    "ev_ajustado": 0.0126,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:36:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754383",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Houston Rockets Under 117.5",
-   "odd": 1.78,
-   "odd_justa": 1.696,
-   "prob": 0.5897,
-   "ev": 0.0496,
-   "stake": 318.18,
-   "stake_pct": 0.0318,
-   "unidades": 3.18,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Houston Rockets Over 117.5": 2.21,
-     "Houston Rockets Under 117.5": 1.69
-    },
-    "prob_justa": {
-     "Houston Rockets Over 117.5": 0.4103,
-     "Houston Rockets Under 117.5": 0.5897
-    },
-    "melhores": {
-     "Houston Rockets Over 117.5": {
-      "odd": 1.95,
-      "casa": "Unibet (Kambi)"
-     },
-     "Houston Rockets Under 117.5": {
-      "odd": 1.78,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 113.5,
-     "prob_over_perfil": 0.3635
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5696,
-    "p_modelo": null,
-    "p_final": 0.5696,
-    "ev_ajustado": 0.0139,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_q1_time",
-   "selecao": "Oklahoma City Thunder Over 28.5",
-   "odd": 1.96,
-   "odd_justa": 1.873,
-   "prob": 0.5339,
-   "ev": 0.0465,
-   "stake": 242.27,
-   "stake_pct": 0.0242,
-   "unidades": 2.42,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Oklahoma City Thunder Over 28.5": 1.917,
-     "Oklahoma City Thunder Under 28.5": 1.917
-    },
-    "prob_justa": {
-     "Oklahoma City Thunder Over 28.5": 0.5339,
-     "Oklahoma City Thunder Under 28.5": 0.4661
-    },
-    "melhores": {
-     "Oklahoma City Thunder Over 28.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     },
-     "Oklahoma City Thunder Under 28.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 30.4,
-     "prob_over_perfil": 0.6131
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5,
-    "p_modelo": null,
-    "p_final": 0.5,
-    "ev_ajustado": -0.02,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Memphis Grizzlies x Phoenix Suns",
-   "inicio": "2026-12-20T21:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754380",
-   "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "Phoenix Suns",
-   "origem": "coletor",
-   "mercado": "pontos_q1_time",
-   "selecao": "Memphis Grizzlies Under 29.5",
-   "odd": 1.93,
-   "odd_justa": 1.884,
-   "prob": 0.5309,
-   "ev": 0.0246,
-   "stake": 132.21,
-   "stake_pct": 0.0132,
-   "unidades": 1.32,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Memphis Grizzlies Over 29.5": 1.99,
-     "Memphis Grizzlies Under 29.5": 1.847
-    },
-    "prob_justa": {
-     "Memphis Grizzlies Over 29.5": 0.4691,
-     "Memphis Grizzlies Under 29.5": 0.5309
-    },
-    "melhores": {
-     "Memphis Grizzlies Over 29.5": {
-      "odd": 1.79,
-      "casa": "Unibet (Kambi)"
-     },
-     "Memphis Grizzlies Under 29.5": {
-      "odd": 1.93,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 28.6,
-     "prob_over_perfil": 0.4425
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5195,
-    "p_modelo": null,
-    "p_final": 0.5195,
-    "ev_ajustado": 0.0025,
-    "selo": "descartada"
+    "fonte": "ESPN (basketball/nba)"
    }
   }
  ],
@@ -683,10 +270,10 @@
  "cota_usada": "128",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-20T20:31:32.088528+00:00",
-  "revisao": false,
+  "rodou": "2026-12-20T21:05:15.725428+00:00",
+  "revisao": true,
   "analisadas": 1,
   "confirmadas": 1,
-  "descartadas": 7
+  "descartadas": 0
  }
 }
