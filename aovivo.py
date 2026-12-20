@@ -220,6 +220,63 @@ def momento_ok(m, tipo, lado, lado_fav=None):
     return False
 
 
+# ---------------------------------------------------------------- jogo de trocação
+_PERFIL = {}  # liga ESPN -> (hora, {time: (jogos, gols_pro, gols_contra)}, media_gols_por_time)
+
+
+def perfil_times(liga_nome, casa, fora):
+    """Ataque/defesa da temporada (tabela ESPN): força = gols por jogo / média da liga.
+    Devolve None sem dados, ou {"cenario": "dois ataques fortes"|"ataque forte x defesa fraca"|None, "txt": [...]}."""
+    import analista
+    lg = analista.ESPN.get(SPORT.get(liga_nome, ""))
+    if not lg:
+        return None
+    agora = time.monotonic()
+    if lg not in _PERFIL or agora - _PERFIL[lg][0] > 6 * 3600:
+        try:
+            st = json.loads(analista._get(f"https://site.api.espn.com/apis/v2/sports/{lg}/standings"))
+            tab = {}
+            for ch in st.get("children") or [st]:
+                for en in ch.get("standings", {}).get("entries", []):
+                    v = {x["name"]: x.get("value") for x in en.get("stats", [])}
+                    if v.get("gamesPlayed"):
+                        tab[en["team"]["displayName"]] = (v["gamesPlayed"], v.get("pointsFor") or 0, v.get("pointsAgainst") or 0)
+            j = sum(t[0] for t in tab.values())
+            _PERFIL[lg] = (agora, tab, sum(t[1] for t in tab.values()) / j if j else None)
+        except Exception:
+            _PERFIL[lg] = (agora, {}, None)
+    _, tab, media = _PERFIL[lg]
+    if not tab or not media:
+        return None
+    def achar(nome):
+        k = casar(nome, list(tab), 0.6)
+        return (k, tab[k]) if k and tab[k][0] >= 5 else (None, None)
+    (nc, tc), (nf, tf) = achar(casa), achar(fora)
+    if not tc or not tf:
+        return None
+    atq = lambda t: t[1] / t[0] / media   # 1,0 = média da liga
+    dfr = lambda t: t[2] / t[0] / media   # quanto maior, pior a defesa
+    lim_a, lim_d = 1.25, 1.2
+    forte_c, forte_f = atq(tc) >= lim_a, atq(tf) >= lim_a
+    fraca_c, fraca_f = dfr(tc) >= lim_d, dfr(tf) >= lim_d
+    cen = ("dois ataques fortes" if forte_c and forte_f else
+           "ataque forte x defesa fraca" if (forte_c and fraca_f) or (forte_f and fraca_c) else None)
+    txt = [f"{n}: {t[1] / t[0]:.2f} gols feitos e {t[2] / t[0]:.2f} sofridos por jogo (média da liga {media:.2f})"
+           for n, t in ((nc, tc), (nf, tf))]
+    return {"cenario": cen, "txt": txt}
+
+
+def trocacao_ok(m):
+    """Os dois times estão atacando agora (últimos ~10 min) e ninguém foi expulso."""
+    if not m or m["verm_c"] or m["verm_f"]:
+        return False
+    cc, cf = m.get("chutes_c"), m.get("chutes_f")
+    if cc is None or cf is None:
+        return False  # sem chutes da ESPN não dá para afirmar que é trocação
+    gol = (m.get("gol_c") or 0) + (m.get("gol_f") or 0)
+    return cc >= 2 and cf >= 2 and (cc + cf >= 5 or gol >= 2)
+
+
 # ---------------------------------------------------------------- planilha ao vivo
 def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, gf, mom):
     ev = e["event"]
@@ -322,6 +379,39 @@ def checar(cfg, fav, avisados):
                 time.sleep(0.1)
             except Exception:
                 K = {"gols": {}, "escanteios": {}}
+            # ---- JOGO DE TROCAÇÃO: empate + perfil ofensivo + os dois atacando agora -> over de gols com valor
+            m_tr = cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70)
+            if cfg.get("aovivo_trocacao", True) and gc == gf and m_tr and trocacao_ok(mom) and f"{ev['id']}|trocacao|{gc}-{gf}" not in avisados:
+                perf = perfil_times(liga, casa, fora)
+                if perf and perf["cenario"]:
+                    melhor = None
+                    for linha, k in K["gols"].items():
+                        pl = P["gols"].get(linha)
+                        if linha <= gc + gf or not pl or "Over" not in k or "over" not in pl or "under" not in pl or len(k) != 2:
+                            continue
+                        justa = coletor._shin({"Over": pl["over"], "Under": pl["under"]})
+                        if abs(coletor._shin(k)["Over"] - justa["Over"]) > cfg.get("aovivo_divergencia_max", 0.10):
+                            continue
+                        odd = k["Over"]
+                        evp = justa["Over"] * odd - 1
+                        if (cfg.get("trocacao_ev_minimo", 0.02) <= evp <= cfg.get("ev_maximo", 0.15)
+                                and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
+                                and (not melhor or evp > melhor[2])):
+                            melhor = (linha, odd, evp, justa["Over"])
+                    if melhor:
+                        linha, odd, evp, pj = melhor
+                        avisados.append(f"{ev['id']}|trocacao|{gc}-{gf}")
+                        avisados.append(f"{ev.get('id')}|gols|Over{linha}|{gc}-{gf}")  # não repete como alerta comum de gols
+                        alertas.append((_linha(cfg, e, liga, "Trocação", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
+                                        [("", False), (f"🔴⚔️ AO VIVO | JOGO DE TROCAÇÃO ({liga})", True),
+                                         (f"{casa} {gc} x {gf} {fora} | {minuto}' | cenário: {perf['cenario']}", False),
+                                         *[(t, False) for t in perf["txt"]],
+                                         (_txt_momento(mom, casa, fora), False),
+                                         (f"Aposta: Mais de {linha:g} gols @ {odd:.2f} na Unibet (Kambi)", True),
+                                         (f"Pinnacle ao vivo: odd justa {1 / pj:.2f} | EV {evp * 100:.1f}%", False),
+                                         (_stake(cfg, evp, odd), True),
+                                         ("Odd ao vivo muda rápido: confira antes de apostar.", False)]))
+
             for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")):
                 for linha, k in K[campo].items():
                     pl = P[campo].get(linha)
