@@ -274,6 +274,11 @@ def resolver_conflitos(apostas, plan=()):
     return out
 
 
+def dia_br(p):
+    """Dia do jogo no horário de Brasília (jogo da NBA às 00:00 UTC conta no dia anterior)."""
+    return (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - timedelta(hours=3)).date().isoformat()
+
+
 def equilibrar_exposicao(plan, cfg, agora=None):
     """Equilíbrio de capital: no máximo exposicao_max_jogo da banca por jogo (linhas do mesmo jogo são correlacionadas)
     e exposicao_max_dia por dia. Quando passa, o stake é dividido proporcional ao Kelly de cada linha (que já pesa o EV).
@@ -299,9 +304,9 @@ def equilibrar_exposicao(plan, cfg, agora=None):
             p["stake"] = round(p["stake"] * f, 2)
     dias = defaultdict(list)
     for p in fut:
-        dias[p["inicio"][:10]].append(p)
+        dias[dia_br(p)].append(p)
     for d, ps in dias.items():
-        fixo = sum(p["stake"] for p in pend if p not in fut and p["inicio"][:10] == d)
+        fixo = sum(p["stake"] for p in pend if p not in fut and dia_br(p) == d)
         tot = sum(p["stake"] for p in ps)
         f = max(0.0, min(1.0, (cap_d - fixo) / tot)) if tot else 1.0
         for p in ps:

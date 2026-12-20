@@ -859,13 +859,18 @@ def main(minutos):
                 plan = _ler(PLAN_AV, [])
             pre = bot.ler_planilha() if al else []
             cap_j = cfg["banca"] * cfg.get("exposicao_max_jogo", 0.05)
+            cap_d = cfg["banca"] * cfg.get("exposicao_max_dia", 0.30)
             for linha, linhas in al:
                 # equilíbrio de capital: pré-jogo + ao vivo do mesmo jogo somados não passam do teto por jogo
                 ch = bot.chave_jogo(linha)
-                usado = sum(p["stake"] for p in pre + plan if p.get("resultado") == "pendente" and bot.chave_jogo(p) == ch)
-                livre = round(cap_j - usado, 2)
+                pend = [p for p in pre + plan if p.get("resultado") == "pendente"]
+                usado = sum(p["stake"] for p in pend if bot.chave_jogo(p) == ch)
+                dia = bot.dia_br(linha)
+                usado_dia = sum(p["stake"] for p in pend if bot.dia_br(p) == dia)
+                livre = round(min(cap_j - usado, cap_d - usado_dia), 2)
                 if livre < cfg.get("unidade", 100) * 0.2:
-                    print(f"teto do jogo atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+                    qual = "do jogo" if cap_j - usado <= cap_d - usado_dia else "do dia"
+                    print(f"teto {qual} atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
                     continue
                 if linha["stake"] > livre:
                     linha["stake_kelly"], linha["stake"] = linha["stake"], livre
