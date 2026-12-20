@@ -68,13 +68,20 @@ def pinnacle(liga_id):
         ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
         if "home" in ps and "away" in ps:
             jogos[m["id"]] = {"casa": ps["home"], "fora": ps["away"], "inicio": m.get("startTime"),
-                              "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {}}
+                              "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {}, "parciais": {}}
     for m in ms:  # escanteios vêm como um "jogo filho" (units = Corners)
         if m.get("type") == "matchup" and m.get("units") == "Corners" and m.get("parentId") in jogos:
             filhos[m["id"]] = m["parentId"]
     for mk in _json(f"{PIN}/leagues/{liga_id}/markets/straight"):
         mid = mk.get("matchupId")
         j = jogos.get(mid) or jogos.get(filhos.get(mid))
+        if j and mid not in filhos and mk.get("status") == "open" and (mk.get("type") == "team_total" or (mk.get("type") == "total" and mk.get("period"))):
+            # totais parciais (basquete): por período (1 = 1º tempo, 3-6 = quartos) e por time (team_total)
+            pr = {p["designation"]: p for p in mk.get("prices", [])}
+            if "over" in pr and "under" in pr and pr["over"].get("points") is not None:
+                chave = (mk.get("period"), mk.get("side") if mk["type"] == "team_total" else None)
+                j["parciais"].setdefault(chave, {})[float(pr["over"]["points"])] = {"over": _dec(pr["over"]["price"]), "under": _dec(pr["under"]["price"])}
+            continue
         if not j or mk.get("period") != 0 or mk.get("status") != "open":
             continue
         campo = "escanteios" if mid in filhos else "totals"
@@ -102,7 +109,7 @@ def kambi_ofertas(evento):
     """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
     d = _json(f"{KAMBI}/betoffer/event/{evento['id']}.json?lang=en_GB&market=GB")
     casa, fora = evento.get("homeName"), evento.get("awayName")
-    out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": {},
+    out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": {}, "parciais": {},
            "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}}
     for b in d.get("betOffers", []):
         rotulo = b.get("criterion", {}).get("label", "")
@@ -122,6 +129,23 @@ def kambi_ofertas(evento):
             dois = next((o for o in res if o.get("type") == "OT_TWO"), None)
             if um and dois:
                 out["spreads"][um["line"] / 1000] = {"home": um["odds"] / 1000, "away": dois["odds"] / 1000}
+            continue
+        if rotulo.startswith("Total Points") and rotulo != "Total Points - Including Overtime" and " - " in rotulo:
+            # basquete: "Total Points by X - Including Overtime", "Total Points - 1st Half", "Total Points by X - Quarter 1"
+            corpo, per_txt = rotulo.rsplit(" - ", 1)
+            per = {"Including Overtime": 0, "1st Half": 1, "Quarter 1": 3, "Quarter 2": 4, "Quarter 3": 5, "Quarter 4": 6}.get(per_txt)
+            lado = None
+            if corpo.startswith("Total Points by "):
+                nome_t = corpo[len("Total Points by "):]
+                lado = "home" if nome_t == casa else "away" if nome_t == fora else "?"
+            elif corpo != "Total Points":
+                per = None
+            if per is None or lado == "?" or (per == 0 and lado is None):
+                continue
+            for o in res:
+                if o.get("type") in ("OT_OVER", "OT_UNDER") and o.get("line") is not None:
+                    out["parciais"].setdefault((per, lado), {}).setdefault(o["line"] / 1000, {})[
+                        "Over" if o["type"] == "OT_OVER" else "Under"] = o["odds"] / 1000
             continue
         alvo = None
         if rotulo in ("Total Goals", "Total Points - Including Overtime"):
@@ -247,6 +271,26 @@ def _shin(odds):
         return {k: v / t for k, v in inv.items()}
 
 
+PER_NBA = {0: "jogo", 1: "1t", 3: "q1", 4: "q2", 5: "q3", 6: "q4"}
+
+
+def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info):
+    """Combina a Pinnacle (70%) com o perfil da temporada por quarto/tempo e casa/fora (30%).
+    Devolve a prob. de Over final, ou None se o perfil discordar demais do mercado (aí não entra)."""
+    try:
+        import nba_perfil
+        p_mod, mu = nba_perfil.prob_over(casa, fora, PER_NBA[per], linha, lado_t)
+    except Exception:
+        p_mod = None
+    if p_mod is None:
+        return p_pin_over
+    if abs(p_mod - p_pin_over) > cfg.get("modelo_divergencia_max", 0.12):
+        return None
+    info["referencia"] = "Pinnacle 70% + perfil por quarto 30%"
+    info["perfil_quartos"] = {"pontos_esperados": round(mu, 1), "prob_over_perfil": round(p_mod, 4)}
+    return 0.7 * p_pin_over + 0.3 * p_mod
+
+
 def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     """Coleta as 20 ligas e devolve (apostas, eventos, erros) no formato do bot.py."""
     from analista import casar
@@ -320,6 +364,11 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                             "odds_referencia": {f"Over {linha:g}": ref["Over"], f"Under {linha:g}": ref["Under"]},
                             "prob_justa": {f"{l} {linha:g}": round(p, 4) for l, p in pj_.items()},
                             "melhores": {f"{l} {linha:g}": {"odd": o, "casa": casa_nome} for l, o in k.items()}}
+                    if esporte == "Basquete" and nome == "NBA" and campo == "totals":
+                        po = _mistura_nba(cfg, casa, fora, 0, linha, None, pj_["Over"], info)
+                        if po is None:
+                            continue
+                        pj_ = {"Over": po, "Under": 1 - po}
                     for lado, odd in k.items():
                         cand.append((campo, f"{lado} {linha:g}", odd, pj_[lado], info, False))
             if pj and pj.get("spreads") and of["spreads"]:  # handicap (basquete): referência Pinnacle
@@ -335,6 +384,34 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                             "melhores": {nomes[l]: {"odd": o, "casa": casa_nome} for l, o in k.items()}}
                     for lado, odd in k.items():
                         cand.append(("spreads", nomes[lado], odd, pj_[lado], info, False))
+            if esporte == "Basquete" and pj and pj.get("parciais") and of["parciais"]:
+                # totais por time, 1º tempo e quartos: referência Pinnacle
+                PER = {0: ("pontos_time", ""), 1: ("pontos_1t", ""), 3: ("pontos_q1", ""), 4: ("pontos_q2", ""),
+                       5: ("pontos_q3", ""), 6: ("pontos_q4", "")}
+                for (per, lado_t), linhas in pj["parciais"].items():
+                    k_l = of["parciais"].get((per, lado_t))
+                    if per not in PER or not k_l:
+                        continue
+                    merc = PER[per][0] + ("_time" if lado_t and per != 0 else "")
+                    time_ = (casa if lado_t == "home" else fora) if lado_t else None
+                    for linha, lados in linhas.items():
+                        k = k_l.get(linha)
+                        if not k or len(k) != 2:
+                            continue
+                        pj_ = _shin({"Over": lados["over"], "Under": lados["under"]})
+                        rot = lambda l: (f"{time_} " if time_ else "") + f"{l} {linha:g}"
+                        info0 = {}
+                        if nome == "NBA":
+                            po = _mistura_nba(cfg, casa, fora, per, linha, lado_t, pj_["Over"], info0)
+                            if po is None:
+                                continue  # perfil por quarto contradiz o mercado: fica de fora
+                            pj_ = {"Over": po, "Under": 1 - po}
+                        info = {"referencia": "Pinnacle", "n_casas": 2,
+                                "odds_referencia": {rot("Over"): lados["over"], rot("Under"): lados["under"]},
+                                "prob_justa": {rot(l): round(p, 4) for l, p in pj_.items()},
+                                "melhores": {rot(l): {"odd": o, "casa": casa_nome} for l, o in k.items()}, **info0}
+                        for lado, odd in k.items():
+                            cand.append((merc, rot(lado), odd, pj_[lado], info, False))
             com_pin_esc = bool(pj and pj["escanteios"])
             # chutes ao gol, finalizações (e escanteios sem Pinnacle): modelo ancorado no mercado
             tipos = ["chutes_gol", "finalizacoes"] + ([] if com_pin_esc else ["escanteios"])

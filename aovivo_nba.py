@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import analista
 import coletor
 import contexto
+import nba_perfil
 
 LIGA_PIN = 487
 KAMBI_NBA = f"{coletor.KAMBI}/listView/basketball/nba/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true"
@@ -36,7 +37,13 @@ def pinnacle_nba():
         mid = mk.get("matchupId")
         if mid not in reg or mk.get("period") != 0 or mk.get("status") != "open":
             continue
-        j = out.setdefault(reg[mid], {"h2h": {}, "spreads": {}, "totals": {}})
+        if mk["type"] == "team_total" and mk.get("side") in ("home", "away"):
+            d = {p["designation"]: p for p in mk.get("prices", [])}
+            if "over" in d and "under" in d and d["over"].get("points") is not None:
+                j = out.setdefault(reg[mid], {"h2h": {}, "spreads": {}, "totals": {}, "times": {"home": {}, "away": {}}})
+                j["times"][mk["side"]][float(d["over"]["points"])] = {"over": coletor._dec(d["over"]["price"]), "under": coletor._dec(d["under"]["price"])}
+            continue
+        j = out.setdefault(reg[mid], {"h2h": {}, "spreads": {}, "totals": {}, "times": {"home": {}, "away": {}}})
         pr = mk.get("prices", [])
         if mk["type"] == "moneyline" and not mk.get("isAlternate"):
             j["h2h"] = {p["designation"]: coletor._dec(p["price"]) for p in pr}
@@ -162,6 +169,16 @@ def checar(cfg, avisados, por_jogo):
             nomes = {"home": f"{e['homeName']} {linha:+g}", "away": f"{e['awayName']} {-linha:+g}"}
             for lado, odd in k.items():
                 cands.append(("spreads", "Handicap", nomes[lado], odd, pj[lado], pk[lado], lado))
+        for lado_t in ("home", "away"):
+            for linha, lados in P["times"][lado_t].items():
+                k = of["parciais"].get((0, lado_t), {}).get(linha)
+                if not k or len(k) != 2:
+                    continue
+                pj = coletor._shin({"Over": lados["over"], "Under": lados["under"]})
+                pk = coletor._shin(k)
+                nome_t = e["homeName"] if lado_t == "home" else e["awayName"]
+                for lado, odd in k.items():
+                    cands.append(("pontos_time", "Pontos do time", f"{nome_t} {lado} {linha:g}", odd, pj[lado], pk[lado], (lado, lado_t)))
         if len(P["h2h"]) == 2 and len(of["h2h"]) == 2:
             pj = coletor._shin(P["h2h"])
             kk = {"home": of["h2h"].get(e["homeName"]), "away": of["h2h"].get(e["awayName"])}
@@ -169,11 +186,35 @@ def checar(cfg, avisados, por_jogo):
                 pk = coletor._shin(kk)
                 for lado, odd in kk.items():
                     cands.append(("h2h", "Vencedor", e["homeName"] if lado == "home" else e["awayName"], odd, pj[lado], pk[lado], lado))
-        # ritmo: pontos por minuto do jogo misturados com a expectativa (linha do 1º momento visto)
+        # projeção: 50% ritmo real do jogo + 50% perfil da temporada nos quartos que faltam (casa/fora);
+        # sem perfil, usa a linha do 1º momento visto como expectativa
         esperado = PRE_TOTAL.get(e["id"]) or tot_pin
         ritmo_jogo = (pc + pf) / dec
-        ritmo = 0.5 * ritmo_jogo + 0.5 * (esperado / 48 if esperado else ritmo_jogo)
-        projecao = pc + pf + ritmo * restante
+        resta_q = [(i, max(0.0, min(12.0, (i + 1) * 12 - dec)) / 12) for i in range(4)]
+        def perfil_resto(nome, adv, lado):
+            try:
+                return sum(f * nba_perfil.esperado_time(nome, adv, lado, f"q{i + 1}") for i, f in resta_q if f > 0)
+            except Exception:
+                return None
+        rh, ra = perfil_resto(e["homeName"], e["awayName"], "casa"), perfil_resto(e["awayName"], e["homeName"], "fora")
+        if rh is not None and ra is not None:
+            proj_h = pc + 0.5 * (pc / dec) * restante + 0.5 * rh
+            proj_a = pf + 0.5 * (pf / dec) * restante + 0.5 * ra
+            base_perfil = "ritmo do jogo + perfil por quarto"
+        else:
+            ritmo = 0.5 * ritmo_jogo + 0.5 * (esperado / 48 if esperado else ritmo_jogo)
+            proj_h = pc + ritmo * restante * (pc / max(pc + pf, 1))
+            proj_a = pf + ritmo * restante * (pf / max(pc + pf, 1))
+            base_perfil = "ritmo do jogo + linha pré-jogo"
+        projecao = proj_h + proj_a
+        fortes = []
+        for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
+            try:
+                qs = [(i, nba_perfil.esperado_time(nome, e["awayName"] if lado == "casa" else e["homeName"], lado, f"q{i + 1}")) for i, f in resta_q if f > 0]
+                i, v = max(qs, key=lambda x: x[1])
+                fortes.append(f"{nome} costuma fazer {v:.0f} no Q{i + 1}")
+            except Exception:
+                pass
         for merc, tipo, rot, odd, pj, pk, lado in cands:
             evp = pj * odd - 1
             if not (ev_min <= evp <= ev_max) or not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
@@ -184,6 +225,11 @@ def checar(cfg, avisados, por_jogo):
                 linha = float(rot.split()[-1])
                 if (lado == "Over" and projecao < linha) or (lado == "Under" and projecao > linha):
                     continue  # ritmo do jogo não sustenta a entrada
+            elif merc == "pontos_time":
+                linha, (lado, lado_t) = float(rot.split()[-1]), lado
+                pt = proj_h if lado_t == "home" else proj_a
+                if (lado == "Over" and pt < linha) or (lado == "Under" and pt > linha):
+                    continue
             elif nec.get(lado) and nec[lado]["sem_objetivo"]:
                 continue  # não aposta em time que não disputa nada (tanking/poupando)
             elif esp and esp["amostra_min"] >= 3:
@@ -198,7 +244,8 @@ def checar(cfg, avisados, por_jogo):
             por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
             un = _stake_un(evp)
             stake = un * cfg.get("unidade", 100)
-            leitura = (f"Ritmo: {ritmo_jogo * 48:.0f} pts/48min no jogo | projeção final {projecao:.0f}"
+            leitura = (f"Ritmo: {ritmo_jogo * 48:.0f} pts/48min no jogo | projeção final {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']} = {projecao:.0f} ({base_perfil})"
+                       + (f" | {'; '.join(fortes)}" if fortes else "")
                        + (f" | últimos 3 min: {e['homeName']} {esp['ult3_casa']} x {esp['ult3_fora']} {e['awayName']}" if esp else "")
                        + (f" | faltas: {', '.join(esp['faltas'][:3])}" if esp and esp["faltas"] else ""))
             linha_plan = {"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": "NBA",

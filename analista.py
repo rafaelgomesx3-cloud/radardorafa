@@ -256,7 +256,7 @@ def basquete_espn(a):
             _tab_nba[liga] = {}
     tab = _tab_nba[liga]
     ultimos = {t.get("team", {}).get("displayName"): t.get("events", []) for t in s.get("lastFiveGames", [])}
-    eficiencia, descanso, contexto = [], [], []
+    eficiencia, descanso, contexto, num = [], [], [], {}
     for c in comp.get("competitors", []):
         nome, tid, lado = c["team"]["displayName"], c["team"]["id"], c.get("homeAway")
         try:
@@ -272,6 +272,8 @@ def basquete_espn(a):
                      + f" | eFG {efg:.1%} | TS {ts:.1%} | 3PT {v.get('threePointPct', 0):.1f}% | perdas {v['avgTurnovers'] / poss:.1%} das posses"
                      + f" | reb. ofensivos {v['avgOffensiveRebounds']:.1f} | lances livres tentados {v['avgFreeThrowsAttempted']:.1f}/jogo")
             eficiencia.append(linha)
+            num[lado] = {"nome": nome, "poss": poss, "ortg": v["avgPoints"] / poss * 100,
+                         "drtg": (sofre / poss * 100) if sofre == sofre else None}
         except Exception:
             pass
         datas = sorted(datetime.fromisoformat(e["gameDate"].replace("Z", "+00:00")) for e in ultimos.get(nome, []) if e.get("gameDate"))
@@ -286,6 +288,14 @@ def basquete_espn(a):
             contexto.append(f"{nome} ({'mandante' if lado == 'home' else 'visitante'}): {t.get('overall')} | em casa {t.get('Home')} | fora {t.get('Road')}"
                             f" | últimos 10 {t.get('Last Ten Games')} | sequência {t.get('streak')} | {t.get('avgPointsFor')} feitos x {t.get('avgPointsAgainst')} sofridos"
                             f" | posição para playoffs {t.get('playoffSeed')}")
+    if "home" in num and "away" in num and num["home"]["drtg"] and num["away"]["drtg"]:
+        h, w = num["home"], num["away"]
+        posses = (h["poss"] + w["poss"]) / 2
+        pts_h = posses * (h["ortg"] + w["drtg"]) / 2 / 100
+        pts_w = posses * (w["ortg"] + h["drtg"]) / 2 / 100
+        eficiencia.append(f"PACE do jogo: ~{posses:.1f} posses projetadas ({h['nome']} {h['poss']:.1f} x {w['nome']} {w['poss']:.1f}; "
+                          f"{'jogo rápido' if posses >= 101 else 'jogo lento' if posses <= 97 else 'ritmo médio'}) -> "
+                          f"projeção {h['nome']} {pts_h:.0f} x {pts_w:.0f} {w['nome']} = {pts_h + pts_w:.0f} pts (ataque de um x defesa do outro, por posse)")
     out = {"basq_eficiencia": eficiencia, "basq_descanso": descanso, "basq_contexto": contexto}
     pr = s.get("predictor") or {}
     if pr.get("homeTeam"):
@@ -298,6 +308,11 @@ def basquete_espn(a):
                 pl = " x ".join(f"{c.get('team', {}).get('displayName')} {c.get('score')}" for c in e.get("competitors", []))
                 serie.append(f"{e.get('date', '')[:10]}: {pl}")
     out["basq_h2h"] = serie
+    try:
+        import nba_perfil
+        out["basq_quartos"] = [x for x in (nba_perfil.perfil_txt(a["casa_time"], "casa"), nba_perfil.perfil_txt(a["fora_time"], "fora")) if x]
+    except Exception:
+        out["basq_quartos"] = []
     return out
 
 
@@ -483,6 +498,8 @@ def parecer(prompt):
 INSTRUCOES_BASQ = """Análise de BASQUETE (estilo analista quantitativo). Use eficiência por posse, não médias brutas:
 - Ritmo (posses) dos dois times -> posses projetadas do jogo -> efeito no total de pontos.
 - Ataque e defesa por 100 posses, saldo por 100 posses, eFG%, TS%, perdas e rebote ofensivo (four factors).
+- Quarto e tempo mais fortes de cada time (em casa/fora): pesam nos totais de 1º tempo, de quarto e por time.
+- Pace: posses projetadas do jogo = média do ritmo dos dois; jogo rápido infla totais, lento derruba.
 - Cansaço: BACK-TO-BACK e muitos jogos em poucos dias pesam (menos eficiência, rotação curta), sobretudo fora de casa.
 - Desfalques: titular fora ou "Questionable"/"Day-To-Day" muda handicap e total; avalie o impacto.
 - Casa x fora, últimos 10 e sequência; regressão à média quando a fase recente destoa muito da temporada.
@@ -510,6 +527,7 @@ def montar_prompt(a, info):
     if a.get("esporte") == "Basquete":
         linhas[1:1] = ["", INSTRUCOES_BASQ]
         for titulo, chave in (("[alta] Eficiência da temporada (ESPN; posses estimadas pela fórmula FGA-ORB+TOV+0,44xFTA)", "basq_eficiencia"),
+                              ("[alta] Pontos por quarto na temporada, no mando de hoje (placares ESPN)", "basq_quartos"),
                               ("[alta] Descanso e sequência de jogos (calendário ESPN)", "basq_descanso"),
                               ("[alta] Campanha, casa x fora e momento (ESPN)", "basq_contexto"),
                               ("[média] Projeção de modelo", "basq_bpi"), ("[alta] Confronto direto na temporada (ESPN)", "basq_h2h")):
@@ -559,7 +577,7 @@ def enriquecer(res, cfg, revisao=False):
     # mantém o parecer anterior de quem não for reanalisado agora
     for k, info in resumo.items():
         for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias",
-                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela"):
+                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
     fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
@@ -662,6 +680,23 @@ def resultado_espn(p):
         time_, linha = sel.rsplit(" ", 1)
         meu, outro = (gc, gf) if time_ == p["casa_time"] else (gf, gc)
         diff = meu + float(linha) - outro
+        return placar, ("ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada")
+    if merc.startswith("pontos_"):  # basquete: total por time, 1º tempo e quartos (placar por quarto da ESPN)
+        qs = {k: [float(x.get("displayValue") or x.get("value") or 0) for x in c.get("linescores", [])] for k, c in lados.items()}
+        per = merc.replace("pontos_", "").replace("_time", "")
+        idx = {"time": None, "1t": [0, 1], "q1": [0], "q2": [1], "q3": [2], "q4": [3]}.get(per, "x")
+        if idx == "x" or (idx and any(len(v) < max(idx) + 1 for v in qs.values())):
+            return None
+        pts = {k: (sum(v[i] for i in idx) if idx else (gc if k == "home" else gf)) for k, v in qs.items()}
+        resto, linha = sel.rsplit(" ", 1)
+        if merc.endswith("_time") or per == "time":
+            time_, lado_txt = resto.rsplit(" ", 1)
+            valor = pts["home" if casar(time_, [p["casa_time"], p["fora_time"]]) == p["casa_time"] else "away"]
+        else:
+            lado_txt, valor = resto, pts["home"] + pts["away"]
+        placar += f" | {per}: {valor:g}"
+        diff = valor - float(linha)
+        diff = diff if lado_txt == "Over" else -diff
         return placar, ("ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada")
     base = merc.replace("_time", "")
     if merc == "totals":

@@ -44,7 +44,9 @@ def achar(nome, opcoes):
     import difflib
     formas = {analista._norm(nome), analista._norm(analista.ALIAS.get(analista._norm(nome), nome))}
     palavras = lambda s: [t for t in s.split() if t not in analista.STOP] or s.split()
-    cobre = lambda a, b: all(any(y.startswith(x) or x.startswith(y) for y in b) for x in a)
+    # palavra igual, ou abreviação de 3+ letras (Man -> Manchester); letra solta não casa ("W" != Wizards)
+    igual = lambda x, y: x == y or (min(len(x), len(y)) >= 3 and (y.startswith(x) or x.startswith(y)))
+    cobre = lambda a, b: all(any(igual(x, y) for y in b) for x in a)
     melhor, nota = None, 0.0
     for o in opcoes:
         on = analista._norm(o)
