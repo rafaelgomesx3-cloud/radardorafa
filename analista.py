@@ -193,6 +193,19 @@ def espn_evento(a):
             nomes = [c.get("team", {}).get("displayName", "") for c in comp]
             if casar(a["casa_time"], nomes, 0.7) and casar(a["fora_time"], nomes, 0.7):
                 return liga, ev["id"]
+            # 2ª chance: mesmo horário (±90 min), um time casa bem e o outro divide uma palavra forte
+            # (ex.: "Nacional Madeira" x "C.D. Nacional")
+            try:
+                hora_ok = abs((datetime.fromisoformat(ev["date"].replace("Z", "+00:00")) - ini).total_seconds()) <= 5400
+            except Exception:
+                hora_ok = False
+            if hora_ok and len(nomes) == 2:
+                tok = lambda x: {t for t in re.sub(r"[^a-z ]", " ", unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()).split() if len(t) >= 4}
+                for a1, a2 in ((a["casa_time"], a["fora_time"]), (a["fora_time"], a["casa_time"])):
+                    k = casar(a1, nomes, 0.7)
+                    outro = nomes[1] if k == nomes[0] else nomes[0] if k == nomes[1] else None
+                    if outro and tok(a2) & tok(outro):
+                        return liga, ev["id"]
     return liga, None
 
 
