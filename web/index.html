@@ -112,7 +112,7 @@
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct = (x, d=1) => (x*100).toFixed(d).replace(".", ",") + "%", brl = x => "R$ " + Number(x).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
 const dt = s => new Date(s).toLocaleString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
-const MERC = {h2h:"Vencedor", totals:"Total", spreads:"Handicap"};
+const MERC = {h2h: "Vencedor (1x2)", "totals": "Gols (total)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time"};
 const MKEY = "valuebets_prompt_modelo", AKEY = "valuebets_analises";
 let PROMPT_PADRAO = null, aSel = null;
 const nomeSel = n => n === "Draw" ? "Empate" : n, f2 = x => Number(x).toFixed(2).replace(".", ",");

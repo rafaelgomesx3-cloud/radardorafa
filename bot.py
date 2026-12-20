@@ -133,7 +133,9 @@ def analisar_evento(ev, cfg, grupo):
                 # odd desajustada: casa pagando bem acima do preço justo (erro de preço), mesmo fora da faixa
                 desaj = (ev_pct >= cfg.get("desajuste_ev_minimo", 0.08)
                          and cfg.get("desajuste_odd_minima", 1.2) <= odd <= cfg.get("desajuste_odd_maxima", 10))
-                if not ((na_faixa and ev_pct >= cfg["ev_minimo"]) or desaj):
+                if desaj and ev_pct > cfg.get("desajuste_ev_maximo", 0.25):
+                    desaj = False  # EV irreal: quase sempre erro de dado (linha/jogo diferente), não oportunidade
+                if not ((na_faixa and cfg["ev_minimo"] <= ev_pct <= cfg.get("ev_maximo", 0.15)) or desaj):
                     continue
                 kelly = ev_pct / (odd - 1)
                 teto = cfg["aposta_maxima_pct"] if na_faixa else cfg.get("desajuste_aposta_maxima_pct", 0.02)
@@ -305,7 +307,7 @@ def salvar_planilha(plan):
             num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["placar"], p["resultado"],
             num(p["lucro"]), num(p["lucro_unidade"])]))
     PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
-MERCADOS_PT = {"h2h": "Vencedor", "totals": "Total", "spreads": "Handicap"}
+MERCADOS_PT = {"h2h": "Vencedor (1x2)", "totals": "Gols (total)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time"}
 TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)
 
 
@@ -477,6 +479,21 @@ if __name__ == "__main__":
         print(f"{a['ev']*100:5.1f}%  {a['odd']:>5}  (justa {a['odd_justa']})  {a['selecao']:<20} {a['jogo']:<35} {a['casa']}  R$ {a['stake']}")
     for e in r["erros"]:
         print("ERRO", e)
+    if cfg.get("coletor_gratis") and not r["demo"]:  # nossa API grátis: Pinnacle + Kambi, 20 ligas, sem cota
+        try:
+            import coletor
+            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True))
+            antigas = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") for a in r["apostas"] if a.get("origem") == "coletor"}
+            for a in extra:  # guarda a análise já feita do mesmo palpite
+                if antigas.get((a["jogo"], a["mercado"], a["selecao"])):
+                    a["analise"] = antigas[(a["jogo"], a["mercado"], a["selecao"])]
+            r["apostas"] = [a for a in r["apostas"] if a.get("origem") != "coletor"] + extra
+            r["apostas"].sort(key=lambda a: a["ev"], reverse=True)
+            r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
+            r["erros"] = r.get("erros", []) + errs
+            print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
+        except Exception as e:
+            print(f"API grátis falhou: {e}")
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
         import analista
         analista.enriquecer(r, cfg, revisao=sem_odds)
@@ -484,6 +501,12 @@ if __name__ == "__main__":
         print(f"Analista: {r['analista']}")
     if not r["demo"]:
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
+    if not r["demo"] and cfg.get("coletor_gratis"):
+        try:  # odds pré-jogo da Pinnacle para o monitor ao vivo saber quem é o favorito
+            import aovivo
+            aovivo.atualizar_favoritos(aovivo._ler(aovivo.FAVORITOS, {}))
+        except Exception as e:
+            print(f"favoritos: {e}")
     if "--publicar" in sys.argv:
         publicar(r, cfg, sys.argv[sys.argv.index("--publicar") + 1])
     if ("--alertar" in sys.argv or "--whatsapp" in sys.argv) and not r["demo"]:

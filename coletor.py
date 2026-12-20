@@ -1,0 +1,357 @@
+"""Nossa API de odds grátis (sem cota): Pinnacle (referência sharp) + Kambi (Unibet/LeoVegas, onde apostar).
+
+Mercados:
+  1x2 e gols (total)          -> preço justo da Pinnacle (Shin), odd da Kambi
+  chutes ao gol e finalizações -> preço justo do nosso modelo (histórico de chutes, football-data.co.uk), odd da Kambi
+Saída no mesmo formato das apostas do bot.py, para o site, o analista, a planilha e o Telegram.
+Fontes não oficiais (endpoints públicos dos sites): podem mudar ou bloquear sem aviso; se falharem, o bot segue só com a The Odds API.
+"""
+import csv
+import io
+import json
+import math
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
+PIN = "https://guest.api.arcadia.pinnacle.com/0.1"
+KAMBI = "https://eu-offering-api.kambicdn.com/offering/v2018/ub"
+TZ_BR = timezone(timedelta(hours=-3))
+
+# 20 principais ligas: nome, id na Pinnacle, caminho na Kambi, chave da The Odds API (p/ analista/ESPN), código football-data
+LIGAS = [
+    ("Premier League", 1980, "football/england/premier_league", "soccer_epl", "E0"),
+    ("Championship", 1977, "football/england/the_championship", "soccer_efl_champ", "E1"),
+    ("La Liga", 2196, "football/spain/la_liga", "soccer_spain_la_liga", "SP1"),
+    ("Serie A (Itália)", 2436, "football/italy/serie_a", "soccer_italy_serie_a", "I1"),
+    ("Bundesliga", 1842, "football/germany/bundesliga", "soccer_germany_bundesliga", "D1"),
+    ("Ligue 1", 2036, "football/france/ligue_1", "soccer_france_ligue_one", "F1"),
+    ("Eredivisie", 1928, "football/netherlands/eredivisie", "soccer_netherlands_eredivisie", "N1"),
+    ("Primeira Liga", 2386, "football/portugal/primeira_liga", "soccer_portugal_primeira_liga", "P1"),
+    ("Pro League (Bélgica)", 1817, "football/belgium/jupiler_pro_league", "soccer_belgium_first_div", "B1"),
+    ("Süper Lig", 2592, "football/turkey/super_lig", "soccer_turkey_super_league", "T1"),
+    ("Premiership (Escócia)", 2421, "football/scotland/scottish_premiership", "soccer_spl", "SC0"),
+    ("Brasileirão Série A", 1834, "football/brazil/brasileirao_serie_a", "soccer_brazil_campeonato", None),
+    ("Brasileirão Série B", 1835, "football/brazil/brasileirao_serie_b", "soccer_brazil_serie_b", None),
+    ("Liga Profesional (Argentina)", 210697, "football/argentina/liga_profesional", "soccer_argentina_primera_division", None),
+    ("MLS", 2663, "football/usa/mls", "soccer_usa_mls", None),
+    ("Liga MX", 2242, "football/mexico/liga_mx", "soccer_mexico_ligamx", None),
+    ("Champions League", 2627, "football/champions_league", "soccer_uefa_champs_league", None),
+    ("Europa League", 2630, "football/europa_league", "soccer_uefa_europa_league", None),
+    ("Conference League", 214101, "football/conference_league", "soccer_uefa_europa_conference_league", None),
+    ("Libertadores", 1875, "football/copa_libertadores", "soccer_conmebol_copa_libertadores", None),
+]
+
+
+def _json(url, timeout=25):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        return json.load(r)
+
+
+def _dec(americano):
+    return round(1 + americano / 100, 3) if americano > 0 else round(1 + 100 / -americano, 3)
+
+
+# ---------------------------------------------------------------- Pinnacle
+def pinnacle(liga_id):
+    """{matchupId: {casa, fora, inicio, h2h:{home,draw,away}, totals:{linha:{over,under}}}} (só linhas principais)."""
+    jogos, filhos = {}, {}
+    ms = _json(f"{PIN}/leagues/{liga_id}/matchups")
+    for m in ms:
+        if m.get("type") != "matchup" or m.get("units") != "Regular" or m.get("parentId"):
+            continue
+        ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
+        if "home" in ps and "away" in ps:
+            jogos[m["id"]] = {"casa": ps["home"], "fora": ps["away"], "inicio": m.get("startTime"),
+                              "h2h": {}, "totals": {}, "escanteios": {}}
+    for m in ms:  # escanteios vêm como um "jogo filho" (units = Corners)
+        if m.get("type") == "matchup" and m.get("units") == "Corners" and m.get("parentId") in jogos:
+            filhos[m["id"]] = m["parentId"]
+    for mk in _json(f"{PIN}/leagues/{liga_id}/markets/straight"):
+        mid = mk.get("matchupId")
+        j = jogos.get(mid) or jogos.get(filhos.get(mid))
+        if not j or mk.get("period") != 0 or mk.get("status") != "open":
+            continue
+        campo = "escanteios" if mid in filhos else "totals"
+        if mk["type"] == "moneyline" and campo == "totals" and not mk.get("isAlternate"):
+            j["h2h"] = {p["designation"]: _dec(p["price"]) for p in mk["prices"]}
+        elif mk["type"] == "total":  # linha principal e alternativas (todas com preço sharp)
+            lados = {p["designation"]: _dec(p["price"]) for p in mk["prices"]}
+            linha = mk["prices"][0].get("points")
+            if linha is not None and len(lados) == 2:
+                j[campo][float(linha)] = lados
+    return jogos
+
+
+# ---------------------------------------------------------------- Kambi
+def kambi_eventos(caminho):
+    d = _json(f"{KAMBI}/listView/{caminho}.json?lang=en_GB&market=GB&useCombined=true")
+    return [e["event"] for e in d.get("events", []) if e["event"].get("state") == "NOT_STARTED"]
+
+
+def kambi_ofertas(evento):
+    """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
+    d = _json(f"{KAMBI}/betoffer/event/{evento['id']}.json?lang=en_GB&market=GB")
+    casa, fora = evento.get("homeName"), evento.get("awayName")
+    out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {},
+           "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}}
+    for b in d.get("betOffers", []):
+        rotulo = b.get("criterion", {}).get("label", "")
+        if b.get("suspended"):
+            continue
+        res = [o for o in b.get("outcomes", []) if o.get("status", "OPEN") == "OPEN" and o.get("odds")]
+        if rotulo == "Full Time":
+            m = {"OT_ONE": casa, "OT_CROSS": "Draw", "OT_TWO": fora}
+            out["h2h"] = {m[o["type"]]: o["odds"] / 1000 for o in res if o.get("type") in m}
+            continue
+        alvo = None
+        if rotulo == "Total Goals":
+            alvo = ("totals", None)
+        elif rotulo == "Total Corners":
+            alvo = ("escanteios", None)
+        elif rotulo.startswith("Total Corners by "):
+            alvo = ("escanteios_time", rotulo[len("Total Corners by "):].split(" (")[0])
+        elif rotulo.startswith("Total Shots on Target"):
+            alvo = ("chutes_gol", None) if " by " not in rotulo else ("chutes_gol_time", rotulo.split(" by ", 1)[1].split(" (")[0])
+        elif rotulo.startswith("Total Shots"):
+            alvo = ("finalizacoes", None) if " by " not in rotulo else ("finalizacoes_time", rotulo.split(" by ", 1)[1].split(" (")[0])
+        if not alvo:
+            continue
+        for o in res:
+            if o.get("type") not in ("OT_OVER", "OT_UNDER") or o.get("line") is None:
+                continue
+            linha = o["line"] / 1000
+            lado = "Over" if o["type"] == "OT_OVER" else "Under"
+            chave = linha if alvo[1] is None else (alvo[1], linha)
+            out[alvo[0]].setdefault(chave, {})[lado] = o["odds"] / 1000
+    return out
+
+
+# ---------------------------------------------------------------- modelo de chutes (football-data.co.uk)
+_hist = {}
+
+
+def historico(fd):
+    if fd in _hist:
+        return _hist[fd]
+    agora = datetime.now(timezone.utc)
+    a = agora.year % 100 if agora.month >= 7 else agora.year % 100 - 1
+    linhas = []
+    for t in (f"{a - 1:02d}{a:02d}", f"{a:02d}{a + 1:02d}"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"https://www.football-data.co.uk/mmz4281/{t}/{fd}.csv", headers=UA), timeout=25) as r:
+                txt = r.read().decode("utf-8-sig", "replace")
+            for x in csv.DictReader(io.StringIO(txt)):
+                if x.get("HS") and x.get("HST") and x.get("HC") and x.get("HomeTeam"):
+                    linhas.append(x)
+        except Exception:
+            pass
+    _hist[fd] = linhas
+    return linhas
+
+
+def _nb_acima(media, disp, linha):
+    """P(X > linha) numa binomial negativa com variância = média x (1 + disp)."""
+    r = media / disp
+    p = r / (r + media)
+    k_max = int(math.floor(linha))
+    cdf = sum(math.exp(math.lgamma(k + r) - math.lgamma(r) - math.lgamma(k + 1) + r * math.log(p) + k * math.log(1 - p))
+              for k in range(k_max + 1))
+    return max(0.0, min(1.0, 1 - cdf))
+
+
+def modelo_chutes(fd, casa, fora, casar):
+    """Médias esperadas de finalizações, chutes ao gol e escanteios de cada time.
+
+    - times: ataque de um x defesa do outro, com mando de campo (casa/fora)
+    - estilo de jogo: quanto cada time finaliza e cede (perfil ofensivo/defensivo)
+    - momento: últimos 5 jogos (qualquer mando) pesam 50% junto com a temporada
+    """
+    h = historico(fd)
+    if len(h) < 100:
+        return None
+    times = {x["HomeTeam"] for x in h} | {x["AwayTeam"] for x in h}
+    tc, tf = casar(casa, times), casar(fora, times)
+    if not tc or not tf or tc == tf:
+        return None
+    rec = h[-380:]  # cerca de uma temporada, com a atual
+
+    def media(v):
+        v = [float(x) for x in v if x not in ("", None)]
+        return sum(v) / len(v) if v else None
+
+    def pro_contra(t, ch, ca, n=None, mando=None):
+        """Média de chutes a favor e contra do time t (opcional: só em casa/fora, só últimos n)."""
+        jogos = [x for x in rec if (mando != "fora" and x["HomeTeam"] == t) or (mando != "casa" and x["AwayTeam"] == t)]
+        jogos = jogos[-n:] if n else jogos
+        a = media([x[ch] if x["HomeTeam"] == t else x[ca] for x in jogos])
+        c = media([x[ca] if x["HomeTeam"] == t else x[ch] for x in jogos])
+        return a, c, len(jogos)
+
+    res, contexto = {}, []
+    for tipo, (ch, ca), rot in (("finalizacoes", ("HS", "AS"), "finalizações"), ("chutes_gol", ("HST", "AST"), "chutes ao gol"),
+                                ("escanteios", ("HC", "AC"), "escanteios")):
+        liga_casa, liga_fora = media([x[ch] for x in rec]), media([x[ca] for x in rec])
+        ac_t, dc_t, _ = pro_contra(tc, ch, ca, 10, "casa")     # mandante jogando em casa (temporada)
+        af_t, df_t, _ = pro_contra(tf, ch, ca, 10, "fora")     # visitante jogando fora (temporada)
+        ac_m, dc_m, _ = pro_contra(tc, ch, ca, 5)              # momento: últimos 5 jogos
+        af_m, df_m, _ = pro_contra(tf, ch, ca, 5)
+        if None in (liga_casa, liga_fora, ac_t, dc_t, af_t, df_t, ac_m, dc_m, af_m, df_m):
+            return None
+        liga_media = (liga_casa + liga_fora) / 2
+        # mistura temporada (com mando) e momento (ajustado ao mando pela proporção da liga)
+        ataque_casa = 0.5 * ac_t + 0.5 * ac_m * liga_casa / liga_media
+        defesa_casa = 0.5 * dc_t + 0.5 * dc_m * liga_fora / liga_media
+        ataque_fora = 0.5 * af_t + 0.5 * af_m * liga_fora / liga_media
+        defesa_fora = 0.5 * df_t + 0.5 * df_m * liga_casa / liga_media
+        # força relativa encolhida 40% rumo à média da liga (evita médias exageradas)
+        mc = liga_casa * (1 + 0.6 * (ataque_casa / liga_casa * defesa_fora / liga_casa - 1))
+        mf = liga_fora * (1 + 0.6 * (ataque_fora / liga_fora * defesa_casa / liga_fora - 1))
+        # dispersão: variância ~ 1,25 x média (a variância bruta da liga criava EV falso nas linhas extremas)
+        res[tipo] = {"casa": mc, "fora": mf, "total": mc + mf, "disp": 0.25, "nomes": (tc, tf)}
+        contexto += [f"{tc} ({rot}): em casa {ac_t:.1f} a favor / {dc_t:.1f} contra; últimos 5: {ac_m:.1f} / {dc_m:.1f}",
+                     f"{tf} ({rot}): fora {af_t:.1f} a favor / {df_t:.1f} contra; últimos 5: {af_m:.1f} / {df_m:.1f}",
+                     f"Esperado no jogo ({rot}): {tc} {mc:.1f}, {tf} {mf:.1f}, total {mc + mf:.1f} | média da liga {liga_casa + liga_fora:.1f}"]
+    res["contexto"] = contexto
+    return res
+
+
+# ---------------------------------------------------------------- montagem
+def _shin(odds):
+    try:
+        from penaltyblog.implied import calculate_implied
+        ks = list(odds)
+        return dict(zip(ks, calculate_implied([odds[k] for k in ks], method="shin").probabilities))
+    except Exception:
+        inv = {k: 1 / v for k, v in odds.items()}
+        t = sum(inv.values())
+        return {k: v / t for k, v in inv.items()}
+
+
+def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
+    """Coleta as 20 ligas e devolve (apostas, eventos, erros) no formato do bot.py."""
+    from analista import casar
+    inicio_t = time.monotonic()
+    agora = datetime.now(timezone.utc)
+    fim_dia = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59).astimezone(timezone.utc)
+    apostas, eventos, erros = [], 0, []
+    casa_nome = "Unibet (Kambi)"
+    for nome, pin_id, kpath, sport_key, fd in LIGAS:
+        if time.monotonic() - inicio_t > limite_seg:
+            erros.append("coletor: tempo esgotado")
+            break
+        try:
+            kev = kambi_eventos(kpath)
+        except Exception:
+            continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
+        kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (fim_dia if so_hoje else agora + timedelta(days=7))]
+        if not kev:
+            continue
+        try:
+            pin = pinnacle(pin_id)
+        except Exception as e:
+            erros.append(f"pinnacle {nome}: {e}")
+            pin = {}
+        for ke in kev:
+            ini = datetime.fromisoformat(ke["start"].replace("Z", "+00:00"))
+            pj = None
+            for j in pin.values():
+                try:
+                    pi = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))
+                except Exception:
+                    continue
+                if abs((pi - ini).total_seconds()) <= 3 * 3600 and casar(ke["homeName"], [j["casa"]], 0.6) and casar(ke["awayName"], [j["fora"]], 0.6):
+                    pj = j
+                    break
+            try:
+                of = kambi_ofertas(ke)
+                time.sleep(0.15)
+            except Exception as e:
+                erros.append(f"kambi {ke.get('name')}: {e}")
+                continue
+            eventos += 1
+            casa, fora = ke["homeName"], ke["awayName"]
+            base = {"esporte": "Futebol", "liga": nome, "jogo": f"{casa} x {fora}", "inicio": ini.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "casa": casa_nome, "referencia": "Pinnacle", "n_casas": 2, "e_melhor_odd": True,
+                    "evento_id": f"k{ke['id']}", "sport_key": sport_key, "casa_time": casa, "fora_time": fora, "origem": "coletor"}
+            cand = []  # (mercado, selecao, odd_kambi, prob_justa, info, por_modelo)
+            # 1x2 e gols: referência Pinnacle
+            if pj and pj["h2h"] and of["h2h"]:
+                ref = {casa: pj["h2h"].get("home"), "Draw": pj["h2h"].get("draw"), fora: pj["h2h"].get("away")}
+                ref = {k: v for k, v in ref.items() if v}
+                if len(ref) == 3:
+                    pj_ = _shin(ref)
+                    info = {"referencia": "Pinnacle", "n_casas": 2, "odds_referencia": ref,
+                            "prob_justa": {k: round(v, 4) for k, v in pj_.items()},
+                            "melhores": {k: {"odd": v, "casa": casa_nome} for k, v in of["h2h"].items()}}
+                    for sel, odd in of["h2h"].items():
+                        if sel in pj_:
+                            cand.append(("h2h", sel, odd, pj_[sel], info, False))
+            for campo in ("totals", "escanteios"):  # gols e escanteios: referência Pinnacle (sharp)
+                if not pj or not pj[campo]:
+                    continue
+                for linha, lados in pj[campo].items():
+                    k = of[campo].get(linha)
+                    ref = {"Over": lados.get("over"), "Under": lados.get("under")}
+                    if not k or None in ref.values():
+                        continue
+                    pj_ = _shin(ref)
+                    info = {"referencia": "Pinnacle", "n_casas": 2,
+                            "odds_referencia": {f"Over {linha:g}": ref["Over"], f"Under {linha:g}": ref["Under"]},
+                            "prob_justa": {f"{l} {linha:g}": round(p, 4) for l, p in pj_.items()},
+                            "melhores": {f"{l} {linha:g}": {"odd": o, "casa": casa_nome} for l, o in k.items()}}
+                    for lado, odd in k.items():
+                        cand.append((campo, f"{lado} {linha:g}", odd, pj_[lado], info, False))
+            com_pin_esc = bool(pj and pj["escanteios"])
+            # chutes ao gol, finalizações (e escanteios sem Pinnacle): modelo ancorado no mercado
+            tipos = ["chutes_gol", "finalizacoes"] + ([] if com_pin_esc else ["escanteios"])
+            if fd and any(of[t] or of[f"{t}_time"] for t in tipos):
+                mod = modelo_chutes(fd, casa, fora, casar)
+                if mod:
+                    peso_mod = cfg.get("modelo_peso", 0.4)
+                    for tipo in tipos:
+                        m = mod[tipo]
+                        linhas = [(None, linha, lados, m["total"]) for linha, lados in of[tipo].items()]
+                        if not com_pin_esc or tipo != "escanteios":
+                            for (time_, linha), lados in of[f"{tipo}_time"].items():
+                                lado_t = "casa" if casar(time_, [casa, fora]) == casa else "fora"
+                                linhas.append((time_, linha, lados, m[lado_t]))
+                        for time_, linha, lados, media in linhas:
+                            if len(lados) != 2:
+                                continue  # sem os dois lados não dá para tirar a margem do mercado
+                            pm = _shin(lados)
+                            po = _nb_acima(media, m["disp"], linha)
+                            if abs(po - pm["Over"]) > cfg.get("modelo_divergencia_max", 0.12):
+                                continue  # modelo muito longe do mercado: o mais provável é o modelo estar errado
+                            for lado, odd in lados.items():
+                                p = (1 - peso_mod) * pm[lado] + peso_mod * (po if lado == "Over" else 1 - po)
+                                merc = tipo if time_ is None else f"{tipo}_time"
+                                sel = f"{lado} {linha:g}" if time_ is None else f"{time_} {lado} {linha:g}"
+                                cand.append((merc, sel, odd, p, {"referencia": "Mercado 60% + modelo 40%",
+                                                                 "contexto": mod["contexto"],
+                                                                 "media_esperada": round(media, 2),
+                                                                 "prob_modelo": round(po if lado == "Over" else 1 - po, 4),
+                                                                 "prob_mercado": round(pm[lado], 4)}, True))
+            for mercado, sel, odd, p, info, por_modelo in cand:
+                ev = p * odd - 1
+                na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
+                minimo = cfg.get("chutes_ev_minimo", 0.08) if por_modelo else cfg["ev_minimo"]
+                desaj = (not por_modelo and ev >= cfg.get("desajuste_ev_minimo", 0.08)
+                         and cfg.get("desajuste_odd_minima", 1.2) <= odd <= cfg.get("desajuste_odd_maxima", 10))
+                maximo = cfg.get("chutes_ev_maximo", 0.20) if por_modelo else cfg.get("ev_maximo", 0.15)
+                if desaj and ev > cfg.get("desajuste_ev_maximo", 0.25):
+                    desaj = False  # EV irreal: provável erro de dado
+                if not ((na_faixa and minimo <= ev <= maximo) or desaj):
+                    continue
+                teto = cfg["aposta_maxima_pct"] if na_faixa else cfg.get("desajuste_aposta_maxima_pct", 0.02)
+                if por_modelo:
+                    teto = min(teto, cfg.get("chutes_aposta_maxima_pct", 0.02))
+                frac = min(ev / (odd - 1) * cfg["fracao_kelly"], teto)
+                apostas.append({**base, "mercado": mercado, "selecao": sel, "odd": odd, "odd_justa": round(1 / p, 3),
+                                "prob": round(p, 4), "ev": round(ev, 4), "stake": round(cfg["banca"] * frac, 2),
+                                "stake_pct": round(frac, 4),
+                                "unidades": round(cfg["banca"] * frac / cfg.get("unidade", cfg["banca"] / 100), 2),
+                                "referencia": info["referencia"], "mercado_info": info, "desajustada": desaj,
+                                "por_modelo": por_modelo})
+    return apostas, eventos, erros

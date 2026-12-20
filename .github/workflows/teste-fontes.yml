@@ -1,9 +1,0 @@
-name: Teste de fontes de odds
-on: workflow_dispatch
-jobs:
-  testar:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          curl -s -m 20 -o p.json -w "pinnacle: %{http_code} %{size_download}\n" -A "Mozilla/5.0" "https://guest.api.arcadia.pinnacle.com/0.1/leagues/1980/markets/straight"
-          for op in ub leose; do curl -s -m 20 -o /dev/null -w "kambi $op: %{http_code} %{size_download}\n" -A "Mozilla/5.0" "https://eu-offering-api.kambicdn.com/offering/v2018/$op/listView/football/england/premier_league.json?lang=en_GB&market=GB"; done

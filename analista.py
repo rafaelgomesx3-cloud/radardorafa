@@ -328,6 +328,8 @@ Não precisa checar nem reescrever as informações: confie no grau dado e vá d
 Não invente nada que não esteja abaixo.
 Parta da probabilidade de MERCADO (Shin) e ajuste só por fatos de confiança alta/média que mudem o jogo (lesão/suspensão
 de titular importante, técnico novo, escalação reserva). EV = prob_final x odd - 1.
+Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto cada time finaliza e cede), mando e momento
+(últimos 5 x temporada); jogo decisivo, time poupando titulares ou com goleador fora mudam o volume de chutes.
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). Com EV+ e confiança média, pode recomendar APOSTAR;
 reserve "NAO APOSTAR" para EV negativo ou fato grave contra a aposta.
 Responda APENAS com JSON válido, em português do Brasil:
@@ -419,6 +421,9 @@ def montar_prompt(a, info):
               + (f"{info['p_modelo']:.1%}" if info.get("p_modelo") is not None else "não disponível para este jogo"),
               f"Prob. combinada (70% mercado + 30% modelo): {info['p_final']:.1%} -> EV ajustado {info['ev_ajustado']:+.1%}", "",
               "=== DADOS COLETADOS ==="]
+    if mi.get("contexto"):  # mercados de chutes/escanteios: perfil dos times (estilo de jogo e momento)
+        linhas.append("[alta] Perfil de chutes/escanteios (football-data.co.uk):" + "".join(f"\n- {x}" for x in mi["contexto"]))
+        linhas.append(f"[média] Prob. do modelo para esta linha: {mi.get('prob_modelo', 0):.1%} | mercado (casa sem margem): {mi.get('prob_mercado', 0):.1%}")
     for titulo, chave in (("[alta] Últimos 5 jogos (ESPN)", "ultimos_5"), ("[alta] Tabela (ESPN)", "tabela"),
                           ("[alta] Lesões (ESPN)", "lesoes"), ("[alta] Escalações confirmadas (ESPN)", "escalacoes"),
                           ("[alta] Gols e xG recentes (football-data.co.uk)", "xg"), ("[média] Força Elo (clubelo.com)", "elo"),
@@ -442,7 +447,7 @@ def enriquecer(res, cfg, revisao=False):
     for k, a in unicas.items():
         mi = a.get("mercado_info") or {}
         base = mi.get("odds_referencia") or {n: m["odd"] for n, m in (mi.get("melhores") or {}).items()}
-        p_merc = prob_shin(base).get(a["selecao"]) or a["prob"]
+        p_merc = a["prob"] if a.get("por_modelo") else (prob_shin(base).get(a["selecao"]) or a["prob"])
         try:
             p_mod, pares = prob_modelo(a)
         except Exception as e:
