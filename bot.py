@@ -64,6 +64,9 @@ def escolher_esportes(cfg):
     escolhidos = [k for k in cfg["esportes_fixos"] if k in ativos]
     if cfg.get("incluir_tenis_ativo"):
         escolhidos += [k for k in ativos if k.startswith("tennis_") and k not in escolhidos]
+    # ligas de reserva ocupam as vagas das principais que estão de férias; saem sozinhas quando elas voltam
+    vagas = cfg["max_esportes_por_busca"] - len(escolhidos)
+    escolhidos += [k for k in cfg.get("esportes_reserva", []) if k in ativos and k not in escolhidos][: max(vagas, 0)]
     return escolhidos[: cfg["max_esportes_por_busca"]], ativos
 
 

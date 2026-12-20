@@ -16,7 +16,7 @@ WEB = bot.RAIZ / "web"
 HIST = bot.RAIZ / "dados" / "historico.json"
 EDITAVEIS = {"ev_minimo", "odd_minima", "odd_maxima", "min_casas", "banca", "fracao_kelly",
              "aposta_maxima_pct", "casa_referencia", "regioes", "mercados", "minhas_casas",
-             "esportes_fixos", "incluir_tenis_ativo", "max_esportes_por_busca", "api_key",
+             "esportes_fixos", "esportes_reserva", "incluir_tenis_ativo", "max_esportes_por_busca", "api_key",
              "whatsapp_numero", "whatsapp_apikey", "telegram_token", "telegram_chat_id", "alerta_ev_minimo", "max_alertas", "busca_automatica_horas"}
 SEGREDOS = ("api_key", "whatsapp_apikey", "telegram_token")
 
