@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Value Bets</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --tx:#1b1f24; --mut:#667085; --bd:#e3e6ea; --ac:#1f6feb; --ok:#1a7f37; --bad:#c2362b; --warn:#9a6700; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1216; --card:#171b21; --tx:#e6e8eb; --mut:#8b949e; --bd:#2a3038; --ac:#4c8dff; --ok:#3fb950; --bad:#f0625a; --warn:#d29922; } }
+  * { box-sizing:border-box } body { margin:0; font:14px/1.45 system-ui,Segoe UI,sans-serif; background:var(--bg); color:var(--tx) }
+  header { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:14px 20px; border-bottom:1px solid var(--bd); background:var(--card); position:sticky; top:0; z-index:2 }
+  h1 { font-size:18px; margin:0 12px 0 0 } nav button { background:none; border:0; color:var(--mut); font:inherit; padding:6px 10px; border-radius:6px; cursor:pointer }
+  nav button.on { color:var(--tx); background:var(--bg); font-weight:600 }
+  .acoes { margin-left:auto; display:flex; gap:8px; align-items:center }
+  button.b { border:1px solid var(--bd); background:var(--card); color:var(--tx); padding:7px 12px; border-radius:6px; font:inherit; cursor:pointer }
+  button.p { background:var(--ac); border-color:var(--ac); color:#fff } button:disabled { opacity:.5; cursor:wait }
+  main { padding:18px 20px; max-width:1300px; margin:auto } .mut { color:var(--mut) } .ok { color:var(--ok) } .bad { color:var(--bad) }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px }
+  .tile { background:var(--card); border:1px solid var(--bd); border-radius:8px; padding:10px 14px } .tile b { display:block; font-size:20px; font-variant-numeric:tabular-nums }
+  .filtros { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px } select,input { background:var(--card); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:6px 8px; font:inherit }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--bd); border-radius:8px; overflow:hidden }
+  th,td { padding:8px 10px; border-bottom:1px solid var(--bd); text-align:left; white-space:nowrap } th { font-size:12px; color:var(--mut); font-weight:600; cursor:pointer; user-select:none }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums } tr:last-child td { border-bottom:0 }
+  .pill { display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:var(--bg); border:1px solid var(--bd) }
+  .aviso { padding:10px 14px; border-radius:8px; border:1px solid var(--warn); color:var(--warn); margin-bottom:12px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px } .grid label { display:flex; flex-direction:column; gap:4px; font-weight:600 }
+  .grid small { font-weight:400; color:var(--mut) } .tw { overflow-x:auto } .hid { display:none }
+</style>
+</head>
+<body>
+<header>
+  <h1>Value Bets</h1>
+  <nav><button data-aba="apostas" class="on">Apostas</button><button data-aba="planilha">Planilha automática</button><button data-aba="historico">Meu histórico</button><button data-aba="criterios">Critérios</button></nav>
+  <div class="acoes"><span id="status" class="mut"></span>
+    <button class="b" id="bDemo">Testar com demo</button><button class="b p" id="bBuscar">Buscar odds agora</button></div>
+</header>
+<main>
+  <section id="apostas">
+    <div id="avisos"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="filtros">
+      <select id="fEsporte"><option value="">Todos os esportes</option></select>
+      <select id="fCasa"><option value="">Todas as casas</option></select>
+      <label class="mut">EV mín. % <input id="fEv" type="number" step="0.5" style="width:70px"></label>
+      <label class="mut"><input type="checkbox" id="fMelhor"> só a melhor odd do jogo</label>
+    </div>
+    <div class="tw"><table><thead><tr>
+      <th data-s="ev" class="n">EV</th><th data-s="inicio">Início</th><th data-s="esporte">Esporte</th><th>Jogo</th><th>Aposta</th>
+      <th data-s="casa">Casa</th><th data-s="odd" class="n">Odd</th><th data-s="odd_justa" class="n">Odd justa</th><th data-s="prob" class="n">Prob.</th><th data-s="stake" class="n">Stake sugerida</th><th></th>
+    </tr></thead><tbody id="tb"></tbody></table></div>
+    <p class="mut">EV = probabilidade justa × odd − 1. A probabilidade justa vem da Pinnacle sem margem (ou do consenso das casas, quando a Pinnacle não cobre o jogo). Stake = Kelly fracionado sobre a banca, com teto.</p>
+  </section>
+
+  <section id="planilha" class="hid">
+    <div class="tiles" id="pTiles"></div>
+    <div class="filtros"><a class="b" id="pCsv" href="planilha.csv" download="planilha-value-bets.csv" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)">Baixar planilha (Excel / Google Planilhas)</a>
+      <select id="pFiltro"><option value="">Todos os resultados</option><option>pendente</option><option>ganhou</option><option>perdeu</option><option>anulada</option><option>sem placar</option></select></div>
+    <div class="tw"><table><thead><tr><th>Início</th><th>Esporte</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class="n">Odd</th><th class="n">EV</th><th class="n">Stake</th><th>Placar</th><th>Resultado</th><th class="n">Lucro</th></tr></thead><tbody id="pb"></tbody></table></div>
+    <p class="mut">O bot anota sozinho toda value bet nova (uma por jogo, mercado e seleção, com a melhor odd) e preenche o resultado pelos placares oficiais depois do jogo. É um teste no papel: nenhum dinheiro é apostado. “Lucro (1 unid.)” simula apostar o mesmo valor em todas.</p>
+  </section>
+
+  <section id="historico" class="hid">
+    <div class="tiles" id="hTiles"></div>
+    <div class="tw"><table><thead><tr><th>Data</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class="n">Odd</th><th class="n">EV</th><th class="n">Stake</th><th>Resultado</th><th class="n">Lucro</th><th></th></tr></thead><tbody id="hb"></tbody></table></div>
+  </section>
+
+  <section id="criterios" class="hid">
+    <form id="fCfg" class="grid"></form>
+    <p><button class="b p" id="bSalvar">Salvar critérios</button> <button class="b" id="bZap">Testar WhatsApp</button> <span id="cfgMsg" class="mut"></span></p>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (x, d=1) => (x*100).toFixed(d).replace(".", ",") + "%", brl = x => "R$ " + Number(x).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
+const dt = s => new Date(s).toLocaleString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+const MERC = {h2h:"Vencedor", totals:"Total", spreads:"Handicap"};
+let dados = null, cfg = {}, ord = {k:"ev", d:-1};
+
+// No GitHub Pages (site estático) não há servidor Python: lê os JSON gerados pelo GitHub Actions e guarda o histórico no navegador.
+const ESTATICO = !["localhost", "127.0.0.1"].includes(location.hostname);
+const HKEY = "valuebets_historico";
+async function apiEstatica(p, corpo) {
+  if (p === "/api/apostas") { const r = await fetch("apostas.json", {cache:"no-store"}); return r.ok ? r.json() : null; }
+  if (p === "/api/config") { const r = await fetch("criterios.json", {cache:"no-store"}); return r.ok ? r.json() : {}; }
+  if (p === "/api/planilha") { const r = await fetch("planilha.json", {cache:"no-store"}); return r.ok ? r.json() : []; }
+  if (p === "/api/historico") {
+    let h = JSON.parse(localStorage.getItem(HKEY) || "[]");
+    if (corpo?.acao === "adicionar") h.push({...corpo.aposta, id: Math.random().toString(16).slice(2, 10), resultado: "pendente"});
+    if (corpo?.acao === "resultado") h.forEach(a => { if (a.id === corpo.id) a.resultado = corpo.resultado; });
+    if (corpo?.acao === "remover") h = h.filter(a => a.id !== corpo.id);
+    localStorage.setItem(HKEY, JSON.stringify(h)); return h;
+  }
+  throw new Error("No site público a busca é automática (1x por dia, pelo GitHub).");
+}
+async function api(p, corpo) {
+  if (ESTATICO) return apiEstatica(p, corpo);
+  const r = await fetch(p, corpo === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(corpo)});
+  const j = await r.json(); if (j && j.erro) throw new Error(j.erro); return j;
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("hid", s.id !== b.dataset.aba));
+  if (b.dataset.aba === "historico") carregarHist();
+  if (b.dataset.aba === "planilha") carregarPlanilha();
+});
+
+async function buscar(demo) {
+  $("#bBuscar").disabled = $("#bDemo").disabled = true; $("#status").textContent = "buscando…";
+  try { dados = await api("/api/buscar" + (demo ? "?demo=1" : ""), {}); render(); if (!demo) carregarPlanilha(); $("#status").textContent = ""; }
+  catch (e) { $("#status").innerHTML = `<span class="bad">${esc(e.message)}</span>`; }
+  $("#bBuscar").disabled = $("#bDemo").disabled = false;
+}
+$("#bBuscar").onclick = () => buscar(false); $("#bDemo").onclick = () => buscar(true);
+["#fEsporte","#fCasa","#fEv","#fMelhor"].forEach(s => $(s).oninput = renderTabela);
+document.querySelectorAll("th[data-s]").forEach(th => th.onclick = () => { ord = {k:th.dataset.s, d: ord.k === th.dataset.s ? -ord.d : -1}; renderTabela(); });
+
+function render() {
+  const av = [];
+  if (!cfg.tem_chave && ESTATICO) av.push("Sem chave da The Odds API no GitHub (segredo ODDS_API_KEY). Por enquanto o site mostra dados de demonstração.");
+  else if (!cfg.tem_chave) av.push("Sem chave da The Odds API. Cadastre-se grátis em the-odds-api.com e cole a chave na aba Critérios. Enquanto isso, use “Testar com demo”.");
+  if (dados?.demo) av.push("Mostrando DADOS FICTÍCIOS (demo). Não aposte com base neles.");
+  if (dados?.alertas_enviados) av.push(`${dados.alertas_enviados} aposta(s) enviada(s) para o seu WhatsApp.`);
+  (dados?.erros || []).forEach(e => av.push("Erro: " + e));
+  $("#avisos").innerHTML = av.map(a => `<div class="aviso">${esc(a)}</div>`).join("");
+  if (!dados) { $("#tiles").innerHTML = ""; $("#tb").innerHTML = `<tr><td colspan="11" class="mut">Nenhuma busca ainda. Clique em “Buscar odds agora”.</td></tr>`; return; }
+  const ap = dados.apostas, mEv = ap.length ? ap[0].ev : 0;
+  $("#tiles").innerHTML = [["Value bets", ap.length], ["Melhor EV", ap.length ? pct(mEv) : "—"], ["Eventos analisados", dados.eventos_analisados],
+    ["Cota da API restante", dados.cota_restante ?? "—"], ["Atualizado", new Date(dados.atualizado).toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"})]]
+    .map(([l, v]) => `<div class="tile"><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("");
+  const opts = (sel, arr, rot) => { const v = $(sel).value; $(sel).innerHTML = `<option value="">${rot}</option>` + [...new Set(arr)].sort().map(x => `<option>${esc(x)}</option>`).join(""); $(sel).value = v; };
+  opts("#fEsporte", ap.map(a => a.esporte), "Todos os esportes"); opts("#fCasa", ap.map(a => a.casa), "Todas as casas");
+  renderTabela();
+}
+
+function renderTabela() {
+  if (!dados) return;
+  const fe = $("#fEsporte").value, fc = $("#fCasa").value, fev = parseFloat($("#fEv").value) / 100 || 0, fm = $("#fMelhor").checked;
+  const ap = dados.apostas.filter(a => (!fe || a.esporte === fe) && (!fc || a.casa === fc) && a.ev >= fev && (!fm || a.e_melhor_odd))
+    .sort((a, b) => (a[ord.k] > b[ord.k] ? 1 : a[ord.k] < b[ord.k] ? -1 : 0) * ord.d);
+  $("#tb").innerHTML = ap.length ? ap.map((a, i) => `<tr>
+    <td class="n ${a.ev >= .05 ? "ok" : ""}"><b>${pct(a.ev)}</b></td><td>${dt(a.inicio)}</td><td><span class="pill">${esc(a.esporte)}</span> <span class="mut">${esc(a.liga)}</span></td>
+    <td>${esc(a.jogo)}</td><td>${esc(a.selecao === "Draw" ? "Empate" : a.selecao)} <span class="mut">${MERC[a.mercado] || a.mercado}</span></td><td>${esc(a.casa)}</td>
+    <td class="n"><b>${a.odd.toFixed(2)}</b></td><td class="n mut">${a.odd_justa.toFixed(2)}</td><td class="n">${pct(a.prob)}</td><td class="n">${brl(a.stake)}</td>
+    <td><button class="b" data-i="${dados.apostas.indexOf(a)}">Registrar</button></td></tr>`).join("")
+    : `<tr><td colspan="11" class="mut">Nenhuma aposta passa nos critérios agora.</td></tr>`;
+  $("#tb").querySelectorAll("button[data-i]").forEach(b => b.onclick = async () => {
+    const a = dados.apostas[b.dataset.i];
+    const stake = prompt(`Quanto você apostou em ${a.selecao} @ ${a.odd} (${a.casa})?`, a.stake); if (stake === null) return;
+    const odd = prompt("Odd que você pegou:", a.odd); if (odd === null) return;
+    await api("/api/historico", {acao:"adicionar", aposta:{...a, stake:parseFloat(String(stake).replace(",", ".")), odd:parseFloat(String(odd).replace(",", ".")), registrada:new Date().toISOString(), demo:dados.demo}});
+    b.textContent = "✓"; b.disabled = true;
+  });
+}
+
+let planilha = [];
+async function carregarPlanilha() {
+  planilha = await api("/api/planilha"); renderPlanilha();
+}
+$("#pFiltro").oninput = () => renderPlanilha();
+function renderPlanilha() {
+  const fech = planilha.filter(p => p.resultado === "ganhou" || p.resultado === "perdeu" || p.resultado === "anulada");
+  const g = fech.filter(p => p.resultado === "ganhou").length, pe = fech.filter(p => p.resultado === "perdeu").length;
+  const stake = fech.reduce((s, p) => s + p.stake, 0), lucro = fech.reduce((s, p) => s + p.lucro, 0);
+  const lu = fech.reduce((s, p) => s + p.lucro_unidade, 0), evU = fech.reduce((s, p) => s + p.ev, 0);
+  $("#pTiles").innerHTML = [["Apostas anotadas", planilha.length], ["Pendentes", planilha.filter(p => p.resultado === "pendente").length],
+    ["Acertos", g + pe ? `${g}/${g + pe} (${pct(g / (g + pe), 0)})` : "—"], ["Lucro (stake sugerida)", brl(lucro)], ["ROI", stake ? pct(lucro / stake) : "—"],
+    ["Lucro (1 unid.)", fech.length ? lu.toFixed(2).replace(".", ",") + " u" : "—"], ["Lucro esperado (1 unid.)", fech.length ? evU.toFixed(2).replace(".", ",") + " u" : "—"]]
+    .map(([l, v]) => `<div class="tile"><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("");
+  const f = $("#pFiltro").value, linhas = planilha.filter(p => !f || p.resultado === f).slice().reverse();
+  $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${dt(p.inicio)}</td><td><span class="pill">${esc(p.esporte)}</span> <span class="mut">${esc(p.liga)}</span></td>
+    <td>${esc(p.jogo)}</td><td>${esc(p.selecao === "Draw" ? "Empate" : p.selecao)} <span class="mut">${MERC[p.mercado] || p.mercado}</span></td><td>${esc(p.casa)}</td>
+    <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td><td>${esc(p.placar)}</td>
+    <td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td>
+    <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
+    : `<tr><td colspan="11" class="mut">Nada anotado ainda. A planilha começa a encher na primeira busca com odds reais (dados de demonstração não entram).</td></tr>`;
+}
+
+async function carregarHist() {
+  const h = await api("/api/historico");
+  const luc = a => a.resultado === "ganhou" ? a.stake * (a.odd - 1) : a.resultado === "perdeu" ? -a.stake : 0;
+  const fech = h.filter(a => a.resultado === "ganhou" || a.resultado === "perdeu");
+  const apost = fech.reduce((s, a) => s + a.stake, 0), lucro = fech.reduce((s, a) => s + luc(a), 0);
+  const evEsp = fech.reduce((s, a) => s + a.stake * a.ev, 0);
+  $("#hTiles").innerHTML = [["Apostas", h.length], ["Pendentes", h.filter(a => a.resultado === "pendente").length], ["Total apostado (fechadas)", brl(apost)],
+    ["Lucro", brl(lucro)], ["ROI", apost ? pct(lucro / apost) : "—"], ["Lucro esperado (EV)", brl(evEsp)]]
+    .map(([l, v]) => `<div class="tile"><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("");
+  $("#hb").innerHTML = h.length ? h.slice().reverse().map(a => `<tr>
+    <td>${dt(a.inicio)}${a.demo ? ' <span class="pill">demo</span>' : ""}</td><td>${esc(a.jogo)}</td><td>${esc(a.selecao === "Draw" ? "Empate" : a.selecao)}</td><td>${esc(a.casa)}</td>
+    <td class="n">${a.odd.toFixed(2)}</td><td class="n">${pct(a.ev)}</td><td class="n">${brl(a.stake)}</td>
+    <td><select data-id="${a.id}">${["pendente","ganhou","perdeu","anulada"].map(r => `<option ${r === a.resultado ? "selected" : ""}>${r}</option>`).join("")}</select></td>
+    <td class="n ${luc(a) > 0 ? "ok" : luc(a) < 0 ? "bad" : ""}">${brl(luc(a))}</td><td><button class="b" data-rm="${a.id}">×</button></td></tr>`).join("")
+    : `<tr><td colspan="10" class="mut">Nenhuma aposta registrada. Use “Registrar” na aba Apostas.</td></tr>`;
+  $("#hb").querySelectorAll("select").forEach(s => s.onchange = async () => { await api("/api/historico", {acao:"resultado", id:s.dataset.id, resultado:s.value}); carregarHist(); });
+  $("#hb").querySelectorAll("button[data-rm]").forEach(b => b.onclick = async () => { if (confirm("Remover esta aposta do histórico?")) { await api("/api/historico", {acao:"remover", id:b.dataset.rm}); carregarHist(); } });
+}
+
+const CAMPOS = [
+  ["api_key", "Chave da The Odds API", "text", "Deixe em branco para manter a atual."],
+  ["whatsapp_numero", "Seu WhatsApp (com DDI e DDD)", "text", "Ex.: +5596991234567. Recebe os alertas."],
+  ["whatsapp_apikey", "Chave do CallMeBot", "text", "Deixe em branco para manter a atual. Veja como obter no LEIAME."],
+  ["alerta_ev_minimo", "EV mínimo para alertar no WhatsApp (%)", "pct", "Só manda no WhatsApp as apostas acima disso. Cada aposta é avisada uma vez só."],
+  ["max_alertas", "Máx. de apostas por mensagem", "num", ""],
+  ["busca_automatica_horas", "Busca automática a cada (horas)", "num", "0 desliga. 24h gasta ~450 das 500 consultas grátis por mês. O site precisa estar aberto no PC."],
+  ["ev_minimo", "EV mínimo (%)", "pct", "Só mostra apostas com valor esperado acima disso. 2–5% é o usual."],
+  ["odd_minima", "Odd mínima", "num", ""], ["odd_maxima", "Odd máxima", "num", "Odds altas têm mais variância e mais erro de estimativa."],
+  ["min_casas", "Mínimo de casas no mercado", "num", "Mercados com poucas casas dão probabilidade justa menos confiável."],
+  ["banca", "Banca (R$)", "num", ""], ["fracao_kelly", "Fração de Kelly", "num", "0,25 = quarto de Kelly (conservador)."],
+  ["aposta_maxima_pct", "Stake máxima (% da banca)", "pct", ""],
+  ["casa_referencia", "Casa de referência (odd justa)", "text", "Chave da API. Padrão: pinnacle."],
+  ["regioes", "Regiões da API", "text", "eu, uk, us, au (separadas por vírgula). Cada região a mais multiplica o gasto de cota."],
+  ["mercados", "Mercados", "text", "h2h (vencedor), totals, spreads. Cada mercado a mais multiplica o gasto de cota."],
+  ["minhas_casas", "Só estas casas (opcional)", "lista", "Chaves da API separadas por vírgula, ex.: betfair_ex_eu, marathonbet. Vazio = todas."],
+  ["esportes_fixos", "Ligas monitoradas", "lista", "Chaves da API (ex.: soccer_epl, basketball_nba)."],
+  ["incluir_tenis_ativo", "Incluir torneios de tênis em andamento", "bool", ""],
+  ["max_esportes_por_busca", "Máx. de ligas por busca", "num", "Cada liga custa 1 requisição por região × mercado."],
+];
+function renderCfg() {
+  $("#fCfg").innerHTML = CAMPOS.map(([k, l, t, d]) => {
+    const v = cfg[k], val = t === "pct" ? +(v * 100).toFixed(2) : t === "lista" ? (v || []).join(", ") : v ?? "";
+    const inp = t === "bool" ? `<input type="checkbox" name="${k}" ${v ? "checked" : ""}>` : `<input name="${k}" type="${t === "text" || t === "lista" ? "text" : "number"}" step="any" value="${esc(val)}" ${k === "api_key" ? `placeholder="${cfg.tem_chave ? "chave salva ✓" : "cole a chave aqui"}"` : k === "whatsapp_apikey" ? `placeholder="${cfg.tem_whatsapp ? "chave salva ✓" : "cole a chave aqui"}"` : ""}>`;
+    return `<label>${l}${inp}<small>${d}</small></label>`;
+  }).join("");
+}
+$("#bSalvar").onclick = async () => {
+  const novo = {};
+  for (const [k, , t] of CAMPOS) {
+    const el = $(`#fCfg [name="${k}"]`);
+    novo[k] = t === "bool" ? el.checked : t === "lista" ? el.value.split(",").map(s => s.trim()).filter(Boolean) : t === "num" ? parseFloat(el.value) : t === "pct" ? parseFloat(el.value) / 100 : el.value.trim();
+  }
+  try { await api("/api/config", novo); await carregarCfg(); $("#cfgMsg").textContent = "Salvo. Clique em “Buscar odds agora” para aplicar."; } catch (e) { $("#cfgMsg").textContent = e.message; }
+};
+$("#bZap").onclick = async () => { $("#cfgMsg").textContent = "enviando…"; try { await api("/api/testar-whatsapp", {}); $("#cfgMsg").textContent = "Mensagem enviada. Confira o WhatsApp."; } catch (e) { $("#cfgMsg").textContent = e.message; } };
+async function carregarCfg() { cfg = await api("/api/config"); renderCfg(); $("#fEv").placeholder = +(cfg.ev_minimo * 100).toFixed(1); }
+
+(async () => {
+  await carregarCfg(); dados = await api("/api/apostas"); render();
+  if (ESTATICO) {
+    ["#bBuscar", "#bDemo", "#bSalvar", "#bZap"].forEach(s => $(s).style.display = "none");
+    $("#fCfg").querySelectorAll("input").forEach(i => i.disabled = true);
+    $("#cfgMsg").textContent = "Somente leitura. Para mudar, edite config.json no GitHub. O histórico fica salvo só neste navegador.";
+    $("#status").textContent = "busca automática diária";
+  }
+})();
+</script>
+</body>
+</html>

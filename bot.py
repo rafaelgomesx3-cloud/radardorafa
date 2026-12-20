@@ -1,0 +1,365 @@
+"""Bot de value bets: busca odds na The Odds API e aponta apostas com valor esperado positivo.
+
+Uso direto:  python bot.py          (busca e imprime o ranking)
+             python bot.py --demo   (usa dados fictícios, sem gastar requisições)
+"""
+import json
+import os
+import random
+import sys
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+RAIZ = Path(__file__).parent
+CONFIG = RAIZ / "config.json"
+CACHE = RAIZ / "dados" / "ultima_busca.json"
+API = "https://api.the-odds-api.com/v4"
+
+NOMES_GRUPO = {
+    "Soccer": "Futebol", "Basketball": "Basquete", "Tennis": "Tênis",
+    "Mixed Martial Arts": "MMA", "Ice Hockey": "Hóquei", "American Football": "Futebol americano",
+    "Baseball": "Beisebol", "Volleyball": "Vôlei", "Esports": "E-sports",
+}
+
+
+SEGREDOS_ENV = {"api_key": "ODDS_API_KEY", "whatsapp_numero": "WHATSAPP_NUMERO", "whatsapp_apikey": "WHATSAPP_APIKEY"}
+
+
+def carregar_config():
+    """Lê config.json; variáveis de ambiente (segredos do GitHub) têm prioridade sobre as chaves."""
+    cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
+    for campo, env in SEGREDOS_ENV.items():
+        if os.environ.get(env):
+            cfg[campo] = os.environ[env].strip()
+    return cfg
+
+
+def publicar(res, cfg, pasta):
+    """Grava os arquivos do site estático (GitHub Pages): resultado e critérios sem segredos."""
+    pasta = Path(pasta)
+    (pasta / "apostas.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+    publico = {k: v for k, v in cfg.items() if k not in SEGREDOS_ENV}
+    publico.update(tem_chave=bool(cfg.get("api_key")), tem_whatsapp=bool(cfg.get("whatsapp_apikey")))
+    (pasta / "criterios.json").write_text(json.dumps(publico, ensure_ascii=False), encoding="utf-8")
+    (pasta / "planilha.json").write_text(json.dumps(ler_planilha(), ensure_ascii=False), encoding="utf-8")
+    if PLANILHA_CSV.exists():
+        (pasta / "planilha.csv").write_bytes(PLANILHA_CSV.read_bytes())
+
+
+def _get(caminho, params):
+    url = f"{API}{caminho}?{urllib.parse.urlencode(params)}"
+    with urllib.request.urlopen(url, timeout=30) as r:
+        restantes = r.headers.get("x-requests-remaining")
+        usadas = r.headers.get("x-requests-used")
+        return json.loads(r.read().decode("utf-8")), restantes, usadas
+
+
+def escolher_esportes(cfg):
+    """Lista de esportes ativos (essa chamada não gasta cota) cruzada com a config."""
+    esportes, _, _ = _get("/sports", {"apiKey": cfg["api_key"]})
+    ativos = {e["key"]: e for e in esportes if e.get("active") and not e.get("has_outrights")}
+    escolhidos = [k for k in cfg["esportes_fixos"] if k in ativos]
+    if cfg.get("incluir_tenis_ativo"):
+        escolhidos += [k for k in ativos if k.startswith("tennis_") and k not in escolhidos]
+    return escolhidos[: cfg["max_esportes_por_busca"]], ativos
+
+
+def prob_justa(outcomes):
+    """Remove a margem da casa (normalização proporcional). outcomes: {nome: odd}."""
+    inv = {n: 1 / o for n, o in outcomes.items() if o and o > 1}
+    total = sum(inv.values())
+    return {n: v / total for n, v in inv.items()} if total else {}
+
+
+def analisar_evento(ev, cfg, grupo):
+    """Devolve as value bets de um evento."""
+    ref_key = cfg["casa_referencia"]
+    minhas = set(cfg.get("minhas_casas") or [])
+    apostas = []
+    por_mercado = {}
+    for bk in ev.get("bookmakers", []):
+        for m in bk.get("markets", []):
+            odds = {}
+            for o in m.get("outcomes", []):
+                nome = o["name"] + (f" {o['point']:+g}" if "point" in o and m["key"] == "spreads"
+                                    else f" {o['point']:g}" if "point" in o else "")
+                odds[nome] = o["price"]
+            por_mercado.setdefault(m["key"], {})[bk["key"]] = {"titulo": bk["title"], "odds": odds}
+
+    for mercado, casas in por_mercado.items():
+        if len(casas) < cfg["min_casas"]:
+            continue
+        # probabilidade justa: Pinnacle sem margem, ou consenso de todas as casas sem margem
+        if ref_key in casas and len(casas[ref_key]["odds"]) >= 2:
+            justa = prob_justa(casas[ref_key]["odds"])
+            fonte = casas[ref_key]["titulo"]
+        else:
+            soma, cont = {}, {}
+            for c in casas.values():
+                for n, p in prob_justa(c["odds"]).items():
+                    soma[n] = soma.get(n, 0) + p
+                    cont[n] = cont.get(n, 0) + 1
+            justa = {n: soma[n] / cont[n] for n in soma if cont[n] >= cfg["min_casas"]}
+            tot = sum(justa.values())
+            justa = {n: p / tot for n, p in justa.items()} if tot else {}
+            fonte = "Consenso"
+        if not justa:
+            continue
+        for ck, c in casas.items():
+            if ck == ref_key or (minhas and ck not in minhas):
+                continue
+            for nome, odd in c["odds"].items():
+                p = justa.get(nome)
+                if not p or not (cfg["odd_minima"] <= odd <= cfg["odd_maxima"]):
+                    continue
+                ev_pct = p * odd - 1
+                if ev_pct < cfg["ev_minimo"]:
+                    continue
+                kelly = ev_pct / (odd - 1)
+                frac = min(kelly * cfg["fracao_kelly"], cfg["aposta_maxima_pct"])
+                melhor_outras = max((x["odds"].get(nome, 0) for x in casas.values()), default=odd)
+                apostas.append({
+                    "esporte": grupo, "liga": ev.get("sport_title", ""),
+                    "jogo": f"{ev['home_team']} x {ev['away_team']}",
+                    "inicio": ev["commence_time"], "mercado": mercado, "selecao": nome,
+                    "casa": c["titulo"], "odd": odd, "odd_justa": round(1 / p, 3),
+                    "prob": round(p, 4), "ev": round(ev_pct, 4),
+                    "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4),
+                    "referencia": fonte, "n_casas": len(casas),
+                    "e_melhor_odd": odd >= melhor_outras,
+                    "evento_id": ev.get("id", ""), "sport_key": ev.get("sport_key", ""),
+                    "casa_time": ev["home_team"], "fora_time": ev["away_team"],
+                })
+    return apostas
+
+
+def buscar(cfg):
+    if not cfg.get("api_key"):
+        raise RuntimeError("Coloque sua chave da The Odds API em config.json (campo api_key).")
+    chaves, ativos = escolher_esportes(cfg)
+    apostas, eventos, restantes, usadas, erros = [], 0, None, None, []
+    for k in chaves:
+        try:
+            dados, restantes, usadas = _get(f"/sports/{k}/odds", {
+                "apiKey": cfg["api_key"], "regions": cfg["regioes"], "markets": cfg["mercados"],
+                "oddsFormat": "decimal", "dateFormat": "iso",
+            })
+        except Exception as e:  # um esporte com erro não derruba a busca
+            erros.append(f"{k}: {e}")
+            continue
+        grupo = NOMES_GRUPO.get(ativos[k].get("group", ""), ativos[k].get("group", ""))
+        for ev in dados:
+            eventos += 1
+            apostas += analisar_evento(ev, cfg, grupo)
+    return montar_resultado(apostas, eventos, chaves, restantes, usadas, erros, demo=False)
+
+
+def montar_resultado(apostas, eventos, chaves, restantes, usadas, erros, demo):
+    apostas.sort(key=lambda a: a["ev"], reverse=True)
+    res = {
+        "atualizado": datetime.now(timezone.utc).isoformat(), "demo": demo,
+        "eventos_analisados": eventos, "esportes": chaves, "apostas": apostas,
+        "cota_restante": restantes, "cota_usada": usadas, "erros": erros,
+    }
+    CACHE.parent.mkdir(exist_ok=True)
+    CACHE.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
+
+
+ALERTADOS = RAIZ / "dados" / "alertados.json"
+PLANILHA = RAIZ / "dados" / "planilha.json"
+PLANILHA_CSV = RAIZ / "dados" / "planilha.csv"
+
+
+def ler_planilha():
+    return json.loads(PLANILHA.read_text(encoding="utf-8")) if PLANILHA.exists() else []
+
+
+def registrar_planilha(res):
+    """Anota cada value bet nova (uma linha por jogo + mercado + seleção, com a melhor odd encontrada)."""
+    if res.get("demo"):
+        return 0
+    plan = ler_planilha()
+    vistos = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
+    novas = 0
+    for a in sorted(res["apostas"], key=lambda x: (-x["odd"], -x["ev"])):
+        chave = (a.get("evento_id"), a["mercado"], a["selecao"])
+        if not a.get("evento_id") or chave in vistos:
+            continue
+        vistos.add(chave)
+        plan.append({**{k: a[k] for k in ("evento_id", "sport_key", "esporte", "liga", "jogo", "casa_time", "fora_time",
+                                          "inicio", "mercado", "selecao", "casa", "odd", "odd_justa", "prob", "ev", "stake")},
+                     "detectada": res["atualizado"], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0})
+        novas += 1
+    salvar_planilha(plan)
+    return novas
+
+
+def _resultado(p, placar):
+    """Decide ganhou/perdeu/anulada a partir do placar final {time: pontos}."""
+    h, f = placar.get(p["casa_time"]), placar.get(p["fora_time"])
+    if h is None or f is None:
+        return None
+    sel, merc = p["selecao"], p["mercado"]
+    if merc == "h2h":
+        venc = p["casa_time"] if h > f else p["fora_time"] if f > h else "Draw"
+        return "ganhou" if sel == venc else "perdeu"
+    if merc == "totals":
+        lado, linha = sel.rsplit(" ", 1)
+        diff = (h + f) - float(linha)
+        diff = diff if lado == "Over" else -diff
+    elif merc == "spreads":
+        time_, linha = sel.rsplit(" ", 1)
+        meu, outro = (h, f) if time_ == p["casa_time"] else (f, h)
+        diff = meu + float(linha) - outro
+    else:
+        return None
+    return "ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada"
+
+
+def liquidar(cfg):
+    """Busca placares (endpoint /scores, 2 créditos por liga) e preenche o resultado das apostas pendentes."""
+    plan = ler_planilha()
+    agora = datetime.now(timezone.utc)
+    pend = [p for p in plan if p["resultado"] == "pendente"
+            and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) < agora - timedelta(hours=2)]
+    if not pend or not cfg.get("api_key"):
+        return 0
+    # placares ficam 3 dias na API: buscar a cada N horas (padrão 48) basta e economiza cota
+    marca = RAIZ / "dados" / "ultima_liquidacao.txt"
+    intervalo = float(cfg.get("placares_a_cada_horas", 48))
+    if marca.exists() and (agora - datetime.fromisoformat(marca.read_text().strip())).total_seconds() < intervalo * 3600:
+        return 0
+    marca.write_text(agora.isoformat())
+    feitas = 0
+    for sk in sorted({p["sport_key"] for p in pend}):
+        try:
+            jogos, _, _ = _get(f"/sports/{sk}/scores", {"apiKey": cfg["api_key"], "daysFrom": 3, "dateFormat": "iso"})
+        except Exception as e:
+            print(f"placares {sk}: {e}")
+            continue
+        fim = {j["id"]: {s["name"]: float(s["score"]) for s in (j.get("scores") or [])} for j in jogos if j.get("completed")}
+        for p in pend:
+            if p["sport_key"] != sk or p["evento_id"] not in fim:
+                continue
+            r = _resultado(p, fim[p["evento_id"]])
+            if not r:
+                continue
+            pl = fim[p["evento_id"]]
+            p["placar"] = f"{pl.get(p['casa_time'], 0):g} x {pl.get(p['fora_time'], 0):g}"
+            p["resultado"] = r
+            p["lucro_unidade"] = round(p["odd"] - 1, 4) if r == "ganhou" else -1.0 if r == "perdeu" else 0.0
+            p["lucro"] = round(p["stake"] * p["lucro_unidade"], 2)
+            feitas += 1
+    # jogos muito antigos sem placar (API só guarda 3 dias): marca para não ficar pendente para sempre
+    for p in pend:
+        if p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) < agora - timedelta(days=3):
+            p["resultado"] = "sem placar"
+    salvar_planilha(plan)
+    return feitas
+
+
+def salvar_planilha(plan):
+    """Grava JSON e CSV (separador ; e vírgula decimal, abre direto no Excel/Google Planilhas em PT-BR)."""
+    PLANILHA.parent.mkdir(exist_ok=True)
+    PLANILHA.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    num = lambda x: f"{x:.2f}".replace(".", ",") if isinstance(x, (int, float)) else x
+    cab = ["Detectada", "Início", "Esporte", "Liga", "Jogo", "Mercado", "Seleção", "Casa", "Odd", "Odd justa",
+           "EV %", "Stake R$", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)"]
+    linhas = [";".join(cab)]
+    for p in plan:
+        dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone().strftime("%d/%m/%Y %H:%M")
+        linhas.append(";".join(str(x).replace(";", ",") for x in [
+            dt(p["detectada"]), dt(p["inicio"]), p["esporte"], p["liga"], p["jogo"],
+            MERCADOS_PT.get(p["mercado"], p["mercado"]), "Empate" if p["selecao"] == "Draw" else p["selecao"], p["casa"],
+            num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["placar"], p["resultado"],
+            num(p["lucro"]), num(p["lucro_unidade"])]))
+    PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
+MERCADOS_PT = {"h2h": "Vencedor", "totals": "Total", "spreads": "Handicap"}
+
+
+def enviar_whatsapp(cfg, texto):
+    """Envia mensagem para o seu próprio WhatsApp via CallMeBot (grátis, uso pessoal)."""
+    num, chave = cfg.get("whatsapp_numero", "").strip(), cfg.get("whatsapp_apikey", "").strip()
+    if not num or not chave:
+        raise RuntimeError("Preencha whatsapp_numero e whatsapp_apikey na aba Critérios.")
+    url = "https://api.callmebot.com/whatsapp.php?" + urllib.parse.urlencode(
+        {"phone": num, "text": texto, "apikey": chave})
+    with urllib.request.urlopen(url, timeout=30) as r:
+        resp = r.read().decode("utf-8", "replace")
+    if r.status != 200 or "error" in resp.lower()[:300]:
+        raise RuntimeError("CallMeBot recusou: " + resp[:200])
+
+
+def alertar(cfg, res):
+    """Manda no WhatsApp as value bets novas acima do EV de alerta. Retorna quantas enviou."""
+    if not cfg.get("whatsapp_numero") or not cfg.get("whatsapp_apikey"):
+        return 0
+    ja = set(json.loads(ALERTADOS.read_text(encoding="utf-8"))) if ALERTADOS.exists() else set()
+    novas = []
+    for a in res["apostas"]:
+        chave = f"{a['jogo']}|{a['mercado']}|{a['selecao']}|{a['casa']}"
+        if a["ev"] >= cfg.get("alerta_ev_minimo", 0.04) and chave not in ja:
+            novas.append(a)
+            ja.add(chave)
+    novas = novas[: cfg.get("max_alertas", 5)]
+    if not novas:
+        return 0
+    linhas = ["*Value bets" + (" (DEMO, dados falsos)" if res.get("demo") else "") + "*"]
+    for a in novas:
+        ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone()
+        sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]
+        linhas.append(f"\n{a['esporte']} - {a['liga']}\n{a['jogo']} ({ini:%d/%m %H:%M})\n"
+                      f"{MERCADOS_PT.get(a['mercado'], a['mercado'])}: *{sel}* @ {a['odd']:.2f} na {a['casa']}\n"
+                      f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f} | stake R$ {a['stake']:.2f}")
+    enviar_whatsapp(cfg, "\n".join(linhas))
+    if not res.get("demo"):
+        ALERTADOS.write_text(json.dumps(sorted(ja)[-2000:], ensure_ascii=False), encoding="utf-8")
+    return len(novas)
+
+
+def demo(cfg):
+    """Gera eventos fictícios no mesmo formato da API, para testar o site."""
+    rnd = random.Random()
+    casas = ["pinnacle", "betfair_ex_eu", "williamhill", "unibet_eu", "marathonbet",
+             "onexbet", "betsson", "nordicbet", "sport888", "betonlineag"]
+    jogos = [("Futebol", "Brasileirão", "Flamengo", "Palmeiras", 3), ("Futebol", "Premier League", "Arsenal", "Chelsea", 3),
+             ("Futebol", "La Liga", "Sevilla", "Betis", 3), ("Futebol", "Serie A", "Roma", "Lazio", 3),
+             ("Basquete", "NBA", "Celtics", "Knicks", 2), ("Basquete", "NBA", "Lakers", "Suns", 2),
+             ("Tênis", "ATP", "Sinner", "Alcaraz", 2), ("Tênis", "WTA", "Swiatek", "Gauff", 2),
+             ("MMA", "UFC", "Lutador A", "Lutador B", 2)]
+    apostas = []
+    agora = datetime.now(timezone.utc)
+    for i, (grupo, liga, casa_t, fora_t, n) in enumerate(jogos):
+        nomes = [casa_t, fora_t] + (["Draw"] if n == 3 else [])
+        bruto = [rnd.uniform(0.2, 1) for _ in nomes]
+        probs = [b / sum(bruto) for b in bruto]
+        bks = []
+        for ck in casas:
+            margem = 1.025 if ck == "pinnacle" else rnd.uniform(1.04, 1.08)
+            bks.append({"key": ck, "title": ck.replace("_", " ").title(), "markets": [{"key": "h2h", "outcomes": [
+                {"name": nm, "price": round(1 / (p * margem) * rnd.uniform(0.95, 1.07), 2)} for nm, p in zip(nomes, probs)]}]})
+        ev = {"home_team": casa_t, "away_team": fora_t, "sport_title": liga,
+              "commence_time": (agora + timedelta(hours=3 + i * 5)).isoformat(), "bookmakers": bks}
+        apostas += analisar_evento(ev, cfg, grupo)
+    return montar_resultado(apostas, len(jogos), ["demo"], None, None, [], demo=True)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    cfg = carregar_config()
+    usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
+    r = demo(cfg) if usar_demo else buscar(cfg)
+    print(f"{r['eventos_analisados']} eventos, {len(r['apostas'])} value bets. Cota restante: {r['cota_restante']}")
+    for a in r["apostas"][:20]:
+        print(f"{a['ev']*100:5.1f}%  {a['odd']:>5}  (justa {a['odd_justa']})  {a['selecao']:<20} {a['jogo']:<35} {a['casa']}  R$ {a['stake']}")
+    for e in r["erros"]:
+        print("ERRO", e)
+    if not r["demo"]:
+        print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
+    if "--publicar" in sys.argv:
+        publicar(r, cfg, sys.argv[sys.argv.index("--publicar") + 1])
+    if "--whatsapp" in sys.argv and not r["demo"]:
+        print(f"WhatsApp: {alertar(cfg, r)} alerta(s) enviado(s).")

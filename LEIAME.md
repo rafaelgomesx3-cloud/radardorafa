@@ -1,0 +1,39 @@
+# Value Bets (uso pessoal)
+
+Bot que busca odds na The Odds API e mostra apostas com valor esperado positivo (value bets).
+
+## Como usar
+1. Dê dois cliques em `iniciar.bat` (ou rode `python servidor.py`). O site abre em http://localhost:8765
+2. Crie uma chave grátis em https://the-odds-api.com e cole na aba **Critérios**.
+3. Clique em **Buscar odds agora**.
+
+## Alertas no WhatsApp (grátis, via CallMeBot)
+1. Abra o guia oficial: https://www.callmebot.com/blog/free-api-whatsapp-messages/ e salve o número do bot que aparece lá nos contatos do celular.
+2. Mande para esse número, pelo WhatsApp, a frase de ativação indicada no guia. O bot responde com a sua apikey (se não chegar em 2 min, tente de novo após 24h).
+3. Na aba **Critérios**, preencha seu número (ex.: +5596991234567) e a apikey, salve e clique em **Testar WhatsApp**.
+4. Deixe o `iniciar.bat` rodando: o bot busca sozinho a cada `busca_automatica_horas` (padrão 24h) e manda as apostas novas com EV acima do limite de alerta (padrão 4%). Cada aposta é avisada uma vez só.
+
+## Planilha automática (aba no site)
+- Toda value bet nova é anotada sozinha (uma por jogo + mercado + seleção, com a melhor odd). Dados de demonstração não entram.
+- Depois do jogo, o bot busca o placar (endpoint /scores, 2 consultas por liga com jogos pendentes) e preenche ganhou/perdeu/anulada e o lucro.
+- Mostra acertos, lucro, ROI e lucro em unidades. Arquivos: `dados/planilha.json` e `dados/planilha.csv` (abre no Excel/Google Planilhas; também tem botão de download na aba).
+- Placares só ficam disponíveis por 3 dias; depois disso a aposta vira "sem placar".
+
+## Site público (GitHub Pages)
+- O GitHub Actions (`.github/workflows/bot.yml`) roda o bot todo dia às 08:00 (Brasília), manda os alertas no WhatsApp e publica o site, sem o PC ligado. Para rodar na hora: aba **Actions** > **Bot de value bets** > **Run workflow**.
+- As chaves ficam em **Settings > Secrets and variables > Actions**: `ODDS_API_KEY`, `WHATSAPP_NUMERO`, `WHATSAPP_APIKEY`. Sem a chave de odds, o site mostra dados de demonstração.
+- No site público, os critérios são só leitura (para mudar, edite `config.json` no GitHub) e o histórico fica salvo no navegador de cada aparelho.
+- A cota grátis (500/mês) é dividida entre o GitHub e o uso local.
+
+## Como o bot decide
+- Probabilidade justa = odds da Pinnacle sem a margem (ou o consenso das casas quando a Pinnacle não cobre o jogo).
+- EV = prob. justa × odd − 1. Aparece só o que passa nos critérios (EV mínimo, faixa de odds, mínimo de casas).
+- Stake = Kelly fracionado (padrão 1/4) da banca, limitada a 3% por aposta.
+
+## Arquivos
+- `config.json`: critérios e chave (também editáveis pelo site)
+- `bot.py`: busca e análise (`python bot.py --demo` testa sem gastar cota)
+- `servidor.py` + `web/index.html`: o site
+- `dados/`: última busca e histórico das suas apostas
+
+Cota grátis: 500 requisições/mês. Cada liga por busca = 1 requisição × regiões × mercados (padrão: cerca de 15 por busca).
