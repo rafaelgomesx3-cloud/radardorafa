@@ -21,7 +21,9 @@
   table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--bd); border-radius:8px; overflow:hidden }
   th,td { padding:8px 10px; border-bottom:1px solid var(--bd); text-align:left; white-space:nowrap } th { font-size:12px; color:var(--mut); font-weight:600; cursor:pointer; user-select:none }
   td.n, th.n { text-align:right; font-variant-numeric:tabular-nums } tr:last-child td { border-bottom:0 }
-  .pill { display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:var(--bg); border:1px solid var(--bd) }
+  td.jg { white-space:normal; min-width:190px; max-width:260px } td.ap { white-space:normal; min-width:150px; max-width:230px }
+  td.ap small, td.en small { display:block; color:var(--mut); font-size:12px } td.en { white-space:normal; min-width:90px; font-size:12px; color:var(--mut) }
+  .pill { white-space:nowrap; display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:var(--bg); border:1px solid var(--bd) }
   .aviso { padding:10px 14px; border-radius:8px; border:1px solid var(--warn); color:var(--warn); margin-bottom:12px }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px } .grid label { display:flex; flex-direction:column; gap:4px; font-weight:600 }
   .grid small { font-weight:400; color:var(--mut) } .tw { overflow-x:auto } .hid { display:none }
@@ -99,21 +101,21 @@ function render() {
     .map(([l, v]) => `<div class="tile"><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("");
   const linhas = base.filter(p => !fr || p.resultado === fr).slice().reverse();
   const res = p => `<td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td>`;
-  const sel = p => `${esc(p.selecao === "Draw" ? "Empate" : p.selecao)} <span class="mut">${esc(mercNome(p.mercado))}</span>`;
+  const sel = p => `${esc(p.selecao === "Draw" ? "Empate" : p.selecao)}<small>${esc(mercNome(p.mercado))}</small>`;
   if (modo === "aovivo") {
     // mesmo molde do pré-jogo: tipo do alerta como selo no jogo, leitura do momento ao passar o mouse
     const hora = s => new Date(s).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
     $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${esc(p.liga)}</td>
-      <td style="white-space:normal" title="${esc((p.momento || "").replace(/^Momento /, ""))}">${esc(p.jogo)}${p.tipo && p.tipo.toLowerCase() !== mercNome(p.mercado).toLowerCase() ? ` <span class="pill">${esc(p.tipo)}</span>` : ""}</td>
-      <td>${sel(p)}</td><td>${esc(p.casa)}</td>
+      <td class="jg" title="${esc((p.momento || "").replace(/^Momento /, ""))}">${esc(p.jogo)}${p.tipo && p.tipo.toLowerCase() !== mercNome(p.mercado).toLowerCase() ? ` <span class="pill">${esc(p.tipo)}</span>` : ""}</td>
+      <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
       <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
-      <td class="mut">${esc(minNome(p))} · ${esc(p.placar_alerta)}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>${res(p)}</tr>`).join("")
+      <td class="en">${esc(minNome(p))}<small>${esc(p.placar_alerta)}</small></td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>${res(p)}</tr>`).join("")
       : `<tr><td colspan="12" class="mut">Nenhuma entrada ao vivo ainda. O monitor anota cada alerta que manda no Telegram.</td></tr>`;
     return;
   }
   $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${dt(p.inicio)}</td><td class="mut">${esc(p.liga)}</td>
     <td>${esc(p.jogo)}${p.desajustada ? ' <span class="pill">⚡ desajustada</span>' : ""}</td>
-    <td>${sel(p)}</td><td>${esc(p.casa)}</td>
+    <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
     <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
     <td class="mut">${esc(p.veredito_ia || "—")}</td><td>${esc(p.placar)}</td>
     <td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td>
