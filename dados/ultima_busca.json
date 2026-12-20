@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-20T15:05:05.897320+00:00",
+ "atualizado": "2026-12-20T20:31:32.059526+00:00",
  "demo": false,
- "eventos_analisados": 185,
+ "eventos_analisados": 16,
  "esportes": [
   "soccer_epl",
   "soccer_spain_la_liga",
@@ -18,135 +18,250 @@
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
+   "jogo": "Miami Heat x Sacramento Kings",
+   "inicio": "2026-12-20T23:10:00Z",
+   "mercado": "h2h",
+   "selecao": "Sacramento Kings",
+   "casa": "Betfair",
+   "odd": 6.8,
+   "odd_justa": 6.12,
+   "prob": 0.1634,
+   "ev": 0.1112,
+   "stake": 95.84,
+   "stake_pct": 0.0096,
+   "unidades": 0.96,
+   "referencia": "Pinnacle",
+   "n_casas": 24,
    "e_melhor_odd": true,
-   "evento_id": "k1028754383",
+   "evento_id": "4d243c3c96b31d13fc381239e6cec042",
    "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 57.5",
-   "odd": 2.6,
-   "odd_justa": 2.465,
-   "prob": 0.4057,
-   "ev": 0.0547,
-   "stake": 171.08,
-   "stake_pct": 0.0171,
-   "unidades": 1.71,
+   "casa_time": "Miami Heat",
+   "fora_time": "Sacramento Kings",
    "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
+    "referencia": "Pinnacle",
+    "n_casas": 24,
     "odds_referencia": {
-     "Over 57.5": 2.36,
-     "Under 57.5": 1.595
+     "Miami Heat": 1.17,
+     "Sacramento Kings": 5.99
     },
     "prob_justa": {
-     "Over 57.5": 0.4057,
-     "Under 57.5": 0.5943
+     "Miami Heat": 0.8366,
+     "Sacramento Kings": 0.1634
     },
     "melhores": {
-     "Over 57.5": {
-      "odd": 2.6,
-      "casa": "Unibet (Kambi)"
+     "Miami Heat": {
+      "odd": 1.17,
+      "casa": "Pinnacle"
      },
-     "Under 57.5": {
-      "odd": 1.46,
-      "casa": "Unibet (Kambi)"
+     "Sacramento Kings": {
+      "odd": 6.8,
+      "casa": "Betfair"
      }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 55.7,
-     "prob_over_perfil": 0.4227
     }
    },
-   "desajustada": false,
-   "por_modelo": false,
+   "desajustada": true,
    "analise": {
-    "p_mercado": 0.3984,
+    "p_mercado": 0.1561,
     "p_modelo": null,
-    "p_final": 0.3984,
-    "ev_ajustado": 0.0358,
+    "p_final": 0.1561,
+    "ev_ajustado": 0.0616,
     "selo": "confirmada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
-     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
+     "Miami Heat: 2026-12-11 W 139-89 casa vs Cleveland Cavaliers; 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers",
+     "Sacramento Kings: 2026-12-07 L 115-102 fora vs Denver Nuggets; 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans"
     ],
     "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Toronto: ?º, ? pts em ? jogos, saldo ?"
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Miami: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
-     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
-     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
-     "Houston Rockets: Steven Adams - Out (Back)"
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
     ],
     "escalacoes": [],
     "contexto_tabela": [
-     "Toronto Raptors: 9º no Eastern Conf. (11-16, 27/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)",
-     "Houston Rockets: 3º no Western Conf. (21-7, 28/82 jogos)"
+     "Miami Heat: 3º no Eastern Conf. (18-9, 27/82 jogos)",
+     "Sacramento Kings: 15º no Western Conf. (4-22, 26/82 jogos)"
     ],
     "basq_eficiencia": [
-     "Toronto Raptors: ritmo ~99.6 posses/jogo | ataque 112.5 pts/100 posses | defesa 112.2 sofridos/100 | saldo +0.3/100 | eFG 52.3% | TS 55.9% | 3PT 33.9% | perdas 12.7% das posses | reb. ofensivos 13.2 | lances livres tentados 25.8/jogo",
-     "Houston Rockets: ritmo ~98.7 posses/jogo | ataque 120.1 pts/100 posses | defesa 110.9 sofridos/100 | saldo +9.1/100 | eFG 56.6% | TS 60.3% | 3PT 36.8% | perdas 13.6% das posses | reb. ofensivos 12.9 | lances livres tentados 25.7/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Toronto Raptors 99.6 x Houston Rockets 98.7; ritmo médio) -> projeção Toronto Raptors 111 x 115 Houston Rockets = 226 pts (ataque de um x defesa do outro, por posse)"
+     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.2 pts/100 posses | defesa 111.9 sofridos/100 | saldo +2.3/100 | eFG 55.5% | TS 58.9% | 3PT 35.6% | perdas 13.8% das posses | reb. ofensivos 11.1 | lances livres tentados 28.1/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.8 pts/100 posses | defesa 117.0 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.2% | 3PT 34.0% | perdas 15.5% das posses | reb. ofensivos 11.5 | lances livres tentados 22.1/jogo",
+     "PACE do jogo: ~102.3 posses projetadas (Miami Heat 103.7 x Sacramento Kings 100.9; jogo rápido) -> projeção Miami Heat 118 x 111 Sacramento Kings = 230 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Toronto Raptors: último jogo há 1.9 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Houston Rockets: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+     "Miami Heat: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Toronto Raptors (mandante): 11-16 | em casa 6-8 | fora 5-8 | últimos 10 5-5 | sequência W1 | 112.0 feitos x 111.7 sofridos | posição para playoffs 9",
-     "Houston Rockets (visitante): 21-7 | em casa 14-2 | fora 7-5 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 109.5 sofridos | posição para playoffs 3"
+     "Miami Heat (mandante): 18-9 | em casa 11-3 | fora 7-6 | últimos 10 8-2 | sequência W1 | 118.4 feitos x 116.0 sofridos | posição para playoffs 3",
+     "Sacramento Kings (visitante): 4-22 | em casa 2-13 | fora 2-9 | últimos 10 2-8 | sequência W1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 27.3% x visitante 72.7% de vitória"
+     "Modelo BPI da ESPN: mandante 87.9% x visitante 12.1% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
-     "2026-12-02: Houston Rockets 119 x Toronto Raptors 114"
+     "Série da temporada: MIA leads series 1-0 (2 jogos previstos)",
+     "2026-11-09: Sacramento Kings 108 x Miami Heat 114"
     ],
     "basq_quartos": [
-     "Toronto Raptors (em casa, 14 jogos): marca Q1 29.4 Q2 26.4 Q3 30.1 Q4 24.6 | sofre Q1 25.4 Q2 27.3 Q3 28.4 Q4 25.1 | melhor quarto Q1 (+3.9 de saldo), pior Q2 (-0.9) | 1º tempo 55.7 x 2º tempo 54.8 pts (liga: 56.3 x 55.9)",
-     "Houston Rockets (fora, 12 jogos): marca Q1 29.6 Q2 29.2 Q3 33.8 Q4 27.6 | sofre Q1 27.2 Q2 24.1 Q3 31.6 Q4 30.2 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.7) | 1º tempo 58.8 x 2º tempo 61.3 pts (liga: 56.3 x 55.9)"
+     "Miami Heat (em casa, 14 jogos): marca Q1 31.5 Q2 28.8 Q3 32.3 Q4 30.2 | sofre Q1 27.1 Q2 27.9 Q3 28.9 Q4 30.6 | melhor quarto Q1 (+4.4 de saldo), pior Q4 (-0.4) | 1º tempo 60.3 x 2º tempo 62.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 11 jogos): marca Q1 25.0 Q2 28.1 Q3 26.9 Q4 27.4 | sofre Q1 30.0 Q2 32.2 Q3 30.4 Q4 26.5 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.0) | 1º tempo 53.1 x 2º tempo 54.3 pts (liga: 56.3 x 55.9)"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report: 4 Players Ruled Out",
-     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
-     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
-     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
-     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
-     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
-     "[média] [20/12 | Diario AS] Toronto Raptors vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
-     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
+     "[média] [20/12 | Yahoo Sports] Kings vs. Heat Injury Report: 2 Players Ruled Out",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[média] [20/12 | Sports Illustrated] Mitchell, Wiggins' & Murray's status for Heat-Kings: Injuries, Odds, Starters & How to Watch",
+     "[média] [20/12 | Yahoo Sports] Brandon Ingram Blames Giannis Antetokounmpo For Injury After Heat Win",
+     "[média] [19/12 | Yahoo Sports] Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury",
+     "[média] [19/12 | Yahoo Sports] Kings Defense Improving Under Interim Coach Woodson",
+     "[média] [18/12 | Sports Illustrated] Kings Starter Keegan Murray Headlines Injury Report vs. Pelicans",
+     "[alta] [19/12 | Reuters] Led by Zach LaVine's 24 points, Kings defeat Pelicans for rare win",
+     "[alta] [19/12 | NBA.com] The Sacramento Kings outpace New Orleans with dominant paint execution.",
+     "[alta] [19/12 | NBA.com] Jalen Green Highlights vs. Sacramento Kings 12/18/2026"
     ],
     "parecer": {
      "fatos_chave": [
-      "Toronto Raptors joga sem Scottie Barnes e Kawhi Leonard [alta]",
-      "Raptors em casa marcam média de 29.4 e sofrem 25.4 pontos no Q1 [alta]",
-      "Rockets fora de casa marcam média de 29.6 e sofrem 27.2 pontos no Q1 [alta]"
+      "Sacramento Kings apresenta saldo de -11.2 pts/100 posses e campanha frágil de 4-22 (2-9 fora) [alta - ESPN]",
+      "Desfalque confirmado do titular Keegan Murray enfraquece ainda mais a rotação dos Kings [alta - ESPN]",
+      "Modelo BPI da ESPN projeta apenas 12.1% de chance de vitória para Sacramento, contrariando o valor da linha [média - ESPN]"
      ],
-     "analise": "As médias de primeiro quarto das equipes em casa e fora somam mais de 111 pontos, superando com folga a linha de 57.5. O ritmo projetado do jogo e a eficiência ofensiva dos Rockets compensam os desfalques dos Raptors. Com EV ajustado positivo de +3.6% e odd de 2.6 na Unibet, a aposta apresenta valor real no mercado de pontos do Q1.",
-     "prob_final": 0.41,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.45,
-     "confianca": "media",
-     "resumo": "Sem valor (<55%)"
+     "analise": "O Sacramento Kings apresenta métricas de quatro fatores muito deficitárias, sofrendo 117.0 pontos por 100 posses e convertendo apenas 51.5% de eFG%. O Miami Heat é extremamente dominante em casa (11-3) e venceu 8 dos últimos 10 jogos, sustentando saldo positivo consistente. Ponderando o mercado Shin (15.6%) com o modelo BPI (12.1%) e o desfalque de Keegan Murray, a probabilidade real dos Kings situa-se em torno de 13.5%, tornando a odd de 6.8 de EV negativo e fora do perfil operacional do apostador (1,50 a 3,50).",
+     "prob_final": 0.135,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 7.41,
+     "confianca": "alta",
+     "resumo": "Sem valor (<55%): Kings com 13.5% de chance e odd 6.8 sem EV positivo diante do forte Heat em Miami."
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T19:02:47.801474+00:00",
+    "ia": "Gemini (gemini-flash-latest)",
+    "analisado_em": "2026-12-20T20:32:51.013667+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Miami Heat x Sacramento Kings",
+   "inicio": "2026-12-20T23:10:00Z",
+   "mercado": "h2h",
+   "selecao": "Sacramento Kings",
+   "casa": "1xBet",
+   "odd": 6.69,
+   "odd_justa": 6.12,
+   "prob": 0.1634,
+   "ev": 0.0932,
+   "stake": 81.9,
+   "stake_pct": 0.0082,
+   "unidades": 0.82,
+   "referencia": "Pinnacle",
+   "n_casas": 24,
+   "e_melhor_odd": false,
+   "evento_id": "4d243c3c96b31d13fc381239e6cec042",
+   "sport_key": "basketball_nba",
+   "casa_time": "Miami Heat",
+   "fora_time": "Sacramento Kings",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 24,
+    "odds_referencia": {
+     "Miami Heat": 1.17,
+     "Sacramento Kings": 5.99
+    },
+    "prob_justa": {
+     "Miami Heat": 0.8366,
+     "Sacramento Kings": 0.1634
+    },
+    "melhores": {
+     "Miami Heat": {
+      "odd": 1.17,
+      "casa": "Pinnacle"
+     },
+     "Sacramento Kings": {
+      "odd": 6.8,
+      "casa": "Betfair"
+     }
+    }
+   },
+   "desajustada": true,
+   "analise": {
+    "p_mercado": 0.1561,
+    "p_modelo": null,
+    "p_final": 0.1561,
+    "ev_ajustado": 0.0616,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Miami Heat: 2026-12-11 W 139-89 casa vs Cleveland Cavaliers; 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers",
+     "Sacramento Kings: 2026-12-07 L 115-102 fora vs Denver Nuggets; 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans"
+    ],
+    "tabela": [
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Miami: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Miami Heat: 3º no Eastern Conf. (18-9, 27/82 jogos)",
+     "Sacramento Kings: 15º no Western Conf. (4-22, 26/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.2 pts/100 posses | defesa 111.9 sofridos/100 | saldo +2.3/100 | eFG 55.5% | TS 58.9% | 3PT 35.6% | perdas 13.8% das posses | reb. ofensivos 11.1 | lances livres tentados 28.1/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.8 pts/100 posses | defesa 117.0 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.2% | 3PT 34.0% | perdas 15.5% das posses | reb. ofensivos 11.5 | lances livres tentados 22.1/jogo",
+     "PACE do jogo: ~102.3 posses projetadas (Miami Heat 103.7 x Sacramento Kings 100.9; jogo rápido) -> projeção Miami Heat 118 x 111 Sacramento Kings = 230 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Miami Heat: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Miami Heat (mandante): 18-9 | em casa 11-3 | fora 7-6 | últimos 10 8-2 | sequência W1 | 118.4 feitos x 116.0 sofridos | posição para playoffs 3",
+     "Sacramento Kings (visitante): 4-22 | em casa 2-13 | fora 2-9 | últimos 10 2-8 | sequência W1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 87.9% x visitante 12.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MIA leads series 1-0 (2 jogos previstos)",
+     "2026-11-09: Sacramento Kings 108 x Miami Heat 114"
+    ],
+    "basq_quartos": [
+     "Miami Heat (em casa, 14 jogos): marca Q1 31.5 Q2 28.8 Q3 32.3 Q4 30.2 | sofre Q1 27.1 Q2 27.9 Q3 28.9 Q4 30.6 | melhor quarto Q1 (+4.4 de saldo), pior Q4 (-0.4) | 1º tempo 60.3 x 2º tempo 62.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 11 jogos): marca Q1 25.0 Q2 28.1 Q3 26.9 Q4 27.4 | sofre Q1 30.0 Q2 32.2 Q3 30.4 Q4 26.5 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.0) | 1º tempo 53.1 x 2º tempo 54.3 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Yahoo Sports] Kings vs. Heat Injury Report: 2 Players Ruled Out",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[média] [20/12 | Sports Illustrated] Mitchell, Wiggins' & Murray's status for Heat-Kings: Injuries, Odds, Starters & How to Watch",
+     "[média] [20/12 | Yahoo Sports] Brandon Ingram Blames Giannis Antetokounmpo For Injury After Heat Win",
+     "[média] [19/12 | Yahoo Sports] Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury",
+     "[média] [19/12 | Yahoo Sports] Kings Defense Improving Under Interim Coach Woodson",
+     "[média] [18/12 | Sports Illustrated] Kings Starter Keegan Murray Headlines Injury Report vs. Pelicans",
+     "[alta] [19/12 | Reuters] Led by Zach LaVine's 24 points, Kings defeat Pelicans for rare win",
+     "[alta] [19/12 | NBA.com] The Sacramento Kings outpace New Orleans with dominant paint execution.",
+     "[alta] [19/12 | NBA.com] Jalen Green Highlights vs. Sacramento Kings 12/18/2026"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Sacramento Kings apresenta saldo de -11.2 pts/100 posses e campanha frágil de 4-22 (2-9 fora) [alta - ESPN]",
+      "Desfalque confirmado do titular Keegan Murray enfraquece ainda mais a rotação dos Kings [alta - ESPN]",
+      "Modelo BPI da ESPN projeta apenas 12.1% de chance de vitória para Sacramento, contrariando o valor da linha [média - ESPN]"
+     ],
+     "analise": "O Sacramento Kings apresenta métricas de quatro fatores muito deficitárias, sofrendo 117.0 pontos por 100 posses e convertendo apenas 51.5% de eFG%. O Miami Heat é extremamente dominante em casa (11-3) e venceu 8 dos últimos 10 jogos, sustentando saldo positivo consistente. Ponderando o mercado Shin (15.6%) com o modelo BPI (12.1%) e o desfalque de Keegan Murray, a probabilidade real dos Kings situa-se em torno de 13.5%, tornando a odd de 6.8 de EV negativo e fora do perfil operacional do apostador (1,50 a 3,50).",
+     "prob_final": 0.135,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 7.41,
+     "confianca": "alta",
+     "resumo": "Sem valor (<55%): Kings com 13.5% de chance e odd 6.8 sem EV positivo diante do forte Heat em Miami."
+    },
+    "ia": "Gemini (gemini-flash-latest)",
+    "analisado_em": "2026-12-20T20:32:51.013667+00:00",
     "com_escalacao": false
    }
   },
@@ -154,7 +269,7 @@
    "esporte": "Basquete",
    "liga": "NBA",
    "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:30:00Z",
+   "inicio": "2026-12-20T20:36:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
@@ -164,39 +279,39 @@
    "casa_time": "Toronto Raptors",
    "fora_time": "Houston Rockets",
    "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 55.5",
-   "odd": 2.1,
-   "odd_justa": 2.0,
-   "prob": 0.5,
-   "ev": 0.05,
-   "stake": 227.42,
-   "stake_pct": 0.0227,
-   "unidades": 2.27,
+   "mercado": "pontos_time",
+   "selecao": "Houston Rockets Under 115.5",
+   "odd": 2.05,
+   "odd_justa": 1.932,
+   "prob": 0.5177,
+   "ev": 0.0612,
+   "stake": 291.43,
+   "stake_pct": 0.0291,
+   "unidades": 2.91,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 55.5": 1.935,
-     "Under 55.5": 1.901
+     "Houston Rockets Over 115.5": 1.909,
+     "Houston Rockets Under 115.5": 1.943
     },
     "prob_justa": {
-     "Over 55.5": 0.5,
-     "Under 55.5": 0.5
+     "Houston Rockets Over 115.5": 0.4823,
+     "Houston Rockets Under 115.5": 0.5177
     },
     "melhores": {
-     "Over 55.5": {
-      "odd": 2.1,
+     "Houston Rockets Over 115.5": {
+      "odd": 1.72,
       "casa": "Unibet (Kambi)"
      },
-     "Under 55.5": {
-      "odd": 1.68,
+     "Houston Rockets Under 115.5": {
+      "odd": 2.05,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 55.7,
-     "prob_over_perfil": 0.5108
+     "pontos_esperados": 113.5,
+     "prob_over_perfil": 0.4304
     }
    },
    "desajustada": false,
@@ -205,91 +320,15 @@
     "p_mercado": 0.4954,
     "p_modelo": null,
     "p_final": 0.4954,
-    "ev_ajustado": 0.0403,
-    "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
-     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
-    ],
-    "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Toronto: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
-     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
-     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
-     "Houston Rockets: Steven Adams - Out (Back)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Toronto Raptors: 9º no Eastern Conf. (11-16, 27/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)",
-     "Houston Rockets: 3º no Western Conf. (21-7, 28/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Toronto Raptors: ritmo ~99.6 posses/jogo | ataque 112.5 pts/100 posses | defesa 112.2 sofridos/100 | saldo +0.3/100 | eFG 52.3% | TS 55.9% | 3PT 33.9% | perdas 12.7% das posses | reb. ofensivos 13.2 | lances livres tentados 25.8/jogo",
-     "Houston Rockets: ritmo ~98.7 posses/jogo | ataque 120.1 pts/100 posses | defesa 110.9 sofridos/100 | saldo +9.1/100 | eFG 56.6% | TS 60.3% | 3PT 36.8% | perdas 13.6% das posses | reb. ofensivos 12.9 | lances livres tentados 25.7/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Toronto Raptors 99.6 x Houston Rockets 98.7; ritmo médio) -> projeção Toronto Raptors 111 x 115 Houston Rockets = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Toronto Raptors: último jogo há 1.9 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Houston Rockets: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Toronto Raptors (mandante): 11-16 | em casa 6-8 | fora 5-8 | últimos 10 5-5 | sequência W1 | 112.0 feitos x 111.7 sofridos | posição para playoffs 9",
-     "Houston Rockets (visitante): 21-7 | em casa 14-2 | fora 7-5 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 109.5 sofridos | posição para playoffs 3"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 27.3% x visitante 72.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
-     "2026-12-02: Houston Rockets 119 x Toronto Raptors 114"
-    ],
-    "basq_quartos": [
-     "Toronto Raptors (em casa, 14 jogos): marca Q1 29.4 Q2 26.4 Q3 30.1 Q4 24.6 | sofre Q1 25.4 Q2 27.3 Q3 28.4 Q4 25.1 | melhor quarto Q1 (+3.9 de saldo), pior Q2 (-0.9) | 1º tempo 55.7 x 2º tempo 54.8 pts (liga: 56.3 x 55.9)",
-     "Houston Rockets (fora, 12 jogos): marca Q1 29.6 Q2 29.2 Q3 33.8 Q4 27.6 | sofre Q1 27.2 Q2 24.1 Q3 31.6 Q4 30.2 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.7) | 1º tempo 58.8 x 2º tempo 61.3 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report: 4 Players Ruled Out",
-     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
-     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
-     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
-     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
-     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
-     "[média] [20/12 | Diario AS] Toronto Raptors vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
-     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Toronto Raptors joga sem Scottie Barnes e Kawhi Leonard por lesão no joelho [alta]",
-      "Toronto Raptors em casa marca em média 29.4 pontos no Q1 [alta]",
-      "Houston Rockets fora marca em média 29.6 pontos no Q1 [alta]"
-     ],
-     "analise": "O mercado de pontos no Q1 apresenta valor claro na linha de 55.5 com odd de 2.10 na Unibet, oferecendo um EV positivo de 4.0%. As médias de primeiro quarto das equipes em casa e fora somam quase 59 pontos, superando confortavelmente a linha proposta. Apesar dos desfalques importantes no Toronto, os números de início de partida de ambos os ataques justificam a aposta.",
-     "prob_final": 0.495,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.02",
-     "odd_minima": 2.02,
-     "confianca": "media",
-     "resumo": "Marginal (55-59%): Valor no Over 55.5 do Q1 com base nas médias ofensivas iniciais."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T19:02:08.292807+00:00",
-    "com_escalacao": false
+    "ev_ajustado": 0.0156,
+    "selo": "descartada"
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
    "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:30:00Z",
+   "inicio": "2026-12-20T20:36:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
@@ -299,1024 +338,284 @@
    "casa_time": "Toronto Raptors",
    "fora_time": "Houston Rockets",
    "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 54.5",
-   "odd": 1.91,
-   "odd_justa": 1.82,
-   "prob": 0.5496,
-   "ev": 0.0497,
-   "stake": 273.28,
-   "stake_pct": 0.0273,
-   "unidades": 2.73,
+   "mercado": "pontos_time",
+   "selecao": "Houston Rockets Under 113.5",
+   "odd": 2.38,
+   "odd_justa": 2.243,
+   "prob": 0.4458,
+   "ev": 0.0609,
+   "stake": 220.65,
+   "stake_pct": 0.0221,
+   "unidades": 2.21,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 54.5": 1.752,
-     "Under 54.5": 2.1
+     "Houston Rockets Over 113.5": 1.667,
+     "Houston Rockets Under 113.5": 2.25
     },
     "prob_justa": {
-     "Over 54.5": 0.5496,
-     "Under 54.5": 0.4504
+     "Houston Rockets Over 113.5": 0.5542,
+     "Houston Rockets Under 113.5": 0.4458
     },
     "melhores": {
-     "Over 54.5": {
-      "odd": 1.91,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 54.5": {
-      "odd": 1.83,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 55.7,
-     "prob_over_perfil": 0.555
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5473,
-    "p_modelo": null,
-    "p_final": 0.5473,
-    "ev_ajustado": 0.0453,
-    "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
-     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
-    ],
-    "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Toronto: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
-     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
-     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
-     "Houston Rockets: Steven Adams - Out (Back)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Toronto Raptors: 9º no Eastern Conf. (11-16, 27/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)",
-     "Houston Rockets: 3º no Western Conf. (21-7, 28/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Toronto Raptors: ritmo ~99.6 posses/jogo | ataque 112.5 pts/100 posses | defesa 112.2 sofridos/100 | saldo +0.3/100 | eFG 52.3% | TS 55.9% | 3PT 33.9% | perdas 12.7% das posses | reb. ofensivos 13.2 | lances livres tentados 25.8/jogo",
-     "Houston Rockets: ritmo ~98.7 posses/jogo | ataque 120.1 pts/100 posses | defesa 110.9 sofridos/100 | saldo +9.1/100 | eFG 56.6% | TS 60.3% | 3PT 36.8% | perdas 13.6% das posses | reb. ofensivos 12.9 | lances livres tentados 25.7/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Toronto Raptors 99.6 x Houston Rockets 98.7; ritmo médio) -> projeção Toronto Raptors 111 x 115 Houston Rockets = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Toronto Raptors: último jogo há 1.9 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Houston Rockets: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Toronto Raptors (mandante): 11-16 | em casa 6-8 | fora 5-8 | últimos 10 5-5 | sequência W1 | 112.0 feitos x 111.7 sofridos | posição para playoffs 9",
-     "Houston Rockets (visitante): 21-7 | em casa 14-2 | fora 7-5 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 109.5 sofridos | posição para playoffs 3"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 27.3% x visitante 72.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
-     "2026-12-02: Houston Rockets 119 x Toronto Raptors 114"
-    ],
-    "basq_quartos": [
-     "Toronto Raptors (em casa, 14 jogos): marca Q1 29.4 Q2 26.4 Q3 30.1 Q4 24.6 | sofre Q1 25.4 Q2 27.3 Q3 28.4 Q4 25.1 | melhor quarto Q1 (+3.9 de saldo), pior Q2 (-0.9) | 1º tempo 55.7 x 2º tempo 54.8 pts (liga: 56.3 x 55.9)",
-     "Houston Rockets (fora, 12 jogos): marca Q1 29.6 Q2 29.2 Q3 33.8 Q4 27.6 | sofre Q1 27.2 Q2 24.1 Q3 31.6 Q4 30.2 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.7) | 1º tempo 58.8 x 2º tempo 61.3 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report: 4 Players Ruled Out",
-     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
-     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
-     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
-     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
-     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
-     "[média] [20/12 | Diario AS] Toronto Raptors vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
-     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Toronto Raptors joga sem Scottie Barnes e Kawhi Leonard por lesão [alta, ESPN]",
-      "Toronto marca em média 29.4 e sofre 25.4 no Q1 em casa; Houston marca 29.6 e sofre 27.2 fora [alta, ESPN]",
-      "Aposta com EV+ de +4.5% e odd de 1.91 na Unibet para o Over 54.5 no Q1 [alta]"
-     ],
-     "analise": "O ritmo projetado e as médias do primeiro quarto de Toronto Raptors em casa (29.4 marcados / 25.4 sofridos) e Houston Rockets fora (29.6 / 27.2) indicam alta propensão ofensiva inicial, ultrapurando a linha de 54.5 pontos. Mesmo com desfalques importantes nos Raptors, os números parciais de Q1 sustentam o valor da odd 1.91 oferecida, gerando um EV positivo real de +4.5%.",
-     "prob_final": 0.547,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.83,
-     "confianca": "media",
-     "resumo": "Aposta Boa: Over 54.5 Q1 em Raptors x Rockets com EV+ de 4.5%."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T19:00:33.780993+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:40:00Z",
-   "mercado": "h2h",
-   "selecao": "Toronto Raptors",
-   "casa": "Unibet (NL)",
-   "odd": 3.65,
-   "odd_justa": 3.5,
-   "prob": 0.2857,
-   "ev": 0.0429,
-   "stake": 80.86,
-   "stake_pct": 0.0081,
-   "unidades": 0.81,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": false,
-   "evento_id": "b6dbc24afd9de9febdc6ca54794f18b1",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Houston Rockets": 1.36,
-     "Toronto Raptors": 3.4
-    },
-    "prob_justa": {
-     "Houston Rockets": 0.7143,
-     "Toronto Raptors": 0.2857
-    },
-    "melhores": {
-     "Houston Rockets": {
-      "odd": 1.36,
-      "casa": "Betfair"
-     },
-     "Toronto Raptors": {
-      "odd": 3.7,
-      "casa": "Betfair"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2794,
-    "p_modelo": null,
-    "p_final": 0.2794,
-    "ev_ajustado": 0.0199,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:40:00Z",
-   "mercado": "h2h",
-   "selecao": "Toronto Raptors",
-   "casa": "Unibet (SE)",
-   "odd": 3.65,
-   "odd_justa": 3.5,
-   "prob": 0.2857,
-   "ev": 0.0429,
-   "stake": 80.86,
-   "stake_pct": 0.0081,
-   "unidades": 0.81,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": false,
-   "evento_id": "b6dbc24afd9de9febdc6ca54794f18b1",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Houston Rockets": 1.36,
-     "Toronto Raptors": 3.4
-    },
-    "prob_justa": {
-     "Houston Rockets": 0.7143,
-     "Toronto Raptors": 0.2857
-    },
-    "melhores": {
-     "Houston Rockets": {
-      "odd": 1.36,
-      "casa": "Betfair"
-     },
-     "Toronto Raptors": {
-      "odd": 3.7,
-      "casa": "Betfair"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2794,
-    "p_modelo": null,
-    "p_final": 0.2794,
-    "ev_ajustado": 0.0199,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 114.5",
-   "odd": 2.3,
-   "odd_justa": 2.207,
-   "prob": 0.4531,
-   "ev": 0.0421,
-   "stake": 161.98,
-   "stake_pct": 0.0162,
-   "unidades": 1.62,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 114.5": 2.22,
-     "Under 114.5": 1.699
-    },
-    "prob_justa": {
-     "Over 114.5": 0.4531,
-     "Under 114.5": 0.5469
-    },
-    "melhores": {
-     "Over 114.5": {
-      "odd": 2.3,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 114.5": {
-      "odd": 1.57,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 114.7,
-     "prob_over_perfil": 0.5048
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4309,
-    "p_modelo": null,
-    "p_final": 0.4309,
-    "ev_ajustado": -0.0089,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Milwaukee Bucks x Golden State Warriors",
-   "inicio": "2026-12-21T01:10:00Z",
-   "mercado": "h2h",
-   "selecao": "Milwaukee Bucks",
-   "casa": "888sport",
-   "odd": 2.75,
-   "odd_justa": 2.641,
-   "prob": 0.3786,
-   "ev": 0.0413,
-   "stake": 117.89,
-   "stake_pct": 0.0118,
-   "unidades": 1.18,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": true,
-   "evento_id": "b1721a91fff98ad0e9ea93c9efdff72e",
-   "sport_key": "basketball_nba",
-   "casa_time": "Milwaukee Bucks",
-   "fora_time": "Golden State Warriors",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Golden State Warriors": 1.56,
-     "Milwaukee Bucks": 2.56
-    },
-    "prob_justa": {
-     "Golden State Warriors": 0.6214,
-     "Milwaukee Bucks": 0.3786
-    },
-    "melhores": {
-     "Golden State Warriors": {
-      "odd": 1.58,
-      "casa": "Betfair"
-     },
-     "Milwaukee Bucks": {
-      "odd": 2.75,
-      "casa": "888sport"
-     }
-    }
-   },
-   "desajustada": false,
-   "analise": {
-    "p_mercado": 0.3748,
-    "p_modelo": null,
-    "p_final": 0.3748,
-    "ev_ajustado": 0.0307,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
-      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
-      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
-     ],
-     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
-     "prob_final": 0.375,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.66,
-     "confianca": "media",
-     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Milwaukee Bucks: 2026-12-11 L 130-119 casa vs Toronto Raptors; 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns",
-     "Golden State Warriors: 2026-12-11 W 142-117 casa vs Denver Nuggets; 2026-12-13 W 116-106 fora vs Cleveland Cavaliers; 2026-12-15 L 135-129 fora vs Memphis Grizzlies; 2026-12-17 L 129-106 fora vs Indiana Pacers; 2026-12-19 L 115-112 fora vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Golden State: ?º, ? pts em ? jogos, saldo ?",
-     "Milwaukee: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Milwaukee Bucks: Nate Ament - Day-To-Day (Back)",
-     "Milwaukee Bucks: Caris LeVert - Day-To-Day (Knee)",
-     "Milwaukee Bucks: Jaime Jaquez Jr. - Out (Ankle)",
-     "Milwaukee Bucks: Myles Turner - Out (Knee)",
-     "Golden State Warriors: Gui Santos - Day-To-Day (Pelvis)",
-     "Golden State Warriors: De'Anthony Melton - Day-To-Day (Knee)",
-     "Golden State Warriors: Draymond Green - Day-To-Day (Abdomen)",
-     "Golden State Warriors: Stephen Curry - Day-To-Day (Elbow)",
-     "Golden State Warriors: Moses Moody - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [20/12 | Sky Sports] Milwaukee Bucks fined $15m and general manager suspended for NBA salary cap rules breach over Gary Trent Jr deal",
-     "[média] [20/12 | Yahoo] Bucks fined $15M, lose 2 first-round picks and GM Horst is suspended for salary cap circumvention",
-     "[média] [20/12 | Yahoo Sports] NBA strips Bucks of 2 first-round picks, suspends GM and fines team $15 million for salary-cap circumvention",
-     "[alta] [20/12 | BBC] NBA: Milwaukee Bucks fined $15m for salary cap breach during Gary Trent Jr signing",
-     "[alta] [20/12 | BBC] Bucks fined $15m for Trent Jr salary cap breach",
-     "[média] [20/12 | Yahoo Sports] Warriors at Bucks: How to watch, stream, lineups, injury report for Sunday's game",
-     "[média] [18/12 | Yahoo Sports] Warriors rule out Draymond Green vs. Raptors, Steph returns",
-     "[média] [18/12 | Yahoo Sports] Golden State Warriors Release Injury Report vs. Toronto Raptors (Dec. 18)",
-     "[média] [16/12 | LANCE!] Stephen Curry vira dúvida no Warriors na NBA por nova lesão",
-     "[alta] [19/12 | NBA.com] Postgame Warriors Talk: Brandin Podziemski ‑ 12/18/2026"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Milwaukee Bucks x Golden State Warriors",
-   "inicio": "2026-12-21T01:10:00Z",
-   "mercado": "h2h",
-   "selecao": "Milwaukee Bucks",
-   "casa": "William Hill",
-   "odd": 2.75,
-   "odd_justa": 2.641,
-   "prob": 0.3786,
-   "ev": 0.0413,
-   "stake": 117.89,
-   "stake_pct": 0.0118,
-   "unidades": 1.18,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": true,
-   "evento_id": "b1721a91fff98ad0e9ea93c9efdff72e",
-   "sport_key": "basketball_nba",
-   "casa_time": "Milwaukee Bucks",
-   "fora_time": "Golden State Warriors",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Golden State Warriors": 1.56,
-     "Milwaukee Bucks": 2.56
-    },
-    "prob_justa": {
-     "Golden State Warriors": 0.6214,
-     "Milwaukee Bucks": 0.3786
-    },
-    "melhores": {
-     "Golden State Warriors": {
-      "odd": 1.58,
-      "casa": "Betfair"
-     },
-     "Milwaukee Bucks": {
-      "odd": 2.75,
-      "casa": "888sport"
-     }
-    }
-   },
-   "desajustada": false,
-   "analise": {
-    "p_mercado": 0.3748,
-    "p_modelo": null,
-    "p_final": 0.3748,
-    "ev_ajustado": 0.0307,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
-      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
-      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
-     ],
-     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
-     "prob_final": 0.375,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.66,
-     "confianca": "media",
-     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Milwaukee Bucks: 2026-12-11 L 130-119 casa vs Toronto Raptors; 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns",
-     "Golden State Warriors: 2026-12-11 W 142-117 casa vs Denver Nuggets; 2026-12-13 W 116-106 fora vs Cleveland Cavaliers; 2026-12-15 L 135-129 fora vs Memphis Grizzlies; 2026-12-17 L 129-106 fora vs Indiana Pacers; 2026-12-19 L 115-112 fora vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Golden State: ?º, ? pts em ? jogos, saldo ?",
-     "Milwaukee: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Milwaukee Bucks: Nate Ament - Day-To-Day (Back)",
-     "Milwaukee Bucks: Caris LeVert - Day-To-Day (Knee)",
-     "Milwaukee Bucks: Jaime Jaquez Jr. - Out (Ankle)",
-     "Milwaukee Bucks: Myles Turner - Out (Knee)",
-     "Golden State Warriors: Gui Santos - Day-To-Day (Pelvis)",
-     "Golden State Warriors: De'Anthony Melton - Day-To-Day (Knee)",
-     "Golden State Warriors: Draymond Green - Day-To-Day (Abdomen)",
-     "Golden State Warriors: Stephen Curry - Day-To-Day (Elbow)",
-     "Golden State Warriors: Moses Moody - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [20/12 | Sky Sports] Milwaukee Bucks fined $15m and general manager suspended for NBA salary cap rules breach over Gary Trent Jr deal",
-     "[média] [20/12 | Yahoo] Bucks fined $15M, lose 2 first-round picks and GM Horst is suspended for salary cap circumvention",
-     "[média] [20/12 | Yahoo Sports] NBA strips Bucks of 2 first-round picks, suspends GM and fines team $15 million for salary-cap circumvention",
-     "[alta] [20/12 | BBC] NBA: Milwaukee Bucks fined $15m for salary cap breach during Gary Trent Jr signing",
-     "[alta] [20/12 | BBC] Bucks fined $15m for Trent Jr salary cap breach",
-     "[média] [20/12 | Yahoo Sports] Warriors at Bucks: How to watch, stream, lineups, injury report for Sunday's game",
-     "[média] [18/12 | Yahoo Sports] Warriors rule out Draymond Green vs. Raptors, Steph returns",
-     "[média] [18/12 | Yahoo Sports] Golden State Warriors Release Injury Report vs. Toronto Raptors (Dec. 18)",
-     "[média] [16/12 | LANCE!] Stephen Curry vira dúvida no Warriors na NBA por nova lesão",
-     "[alta] [19/12 | NBA.com] Postgame Warriors Talk: Brandin Podziemski ‑ 12/18/2026"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754383",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 56.5",
-   "odd": 2.3,
-   "odd_justa": 2.213,
-   "prob": 0.452,
-   "ev": 0.0395,
-   "stake": 152.05,
-   "stake_pct": 0.0152,
-   "unidades": 1.52,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 56.5": 2.13,
-     "Under 56.5": 1.73
-    },
-    "prob_justa": {
-     "Over 56.5": 0.452,
-     "Under 56.5": 0.548
-    },
-    "melhores": {
-     "Over 56.5": {
-      "odd": 2.3,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 56.5": {
-      "odd": 1.56,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 55.7,
-     "prob_over_perfil": 0.4665
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4457,
-    "p_modelo": null,
-    "p_final": 0.4457,
-    "ev_ajustado": 0.0252,
-    "selo": "confirmada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 111.5",
-   "odd": 1.89,
-   "odd_justa": 1.824,
-   "prob": 0.5484,
-   "ev": 0.0364,
-   "stake": 204.68,
-   "stake_pct": 0.0205,
-   "unidades": 2.05,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 111.5": 1.833,
-     "Under 111.5": 2.03
-    },
-    "prob_justa": {
-     "Over 111.5": 0.5484,
-     "Under 111.5": 0.4516
-    },
-    "melhores": {
-     "Over 111.5": {
-      "odd": 1.89,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 111.5": {
-      "odd": 1.84,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 114.7,
-     "prob_over_perfil": 0.5995
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5265,
-    "p_modelo": null,
-    "p_final": 0.5265,
-    "ev_ajustado": -0.005,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 113.5",
-   "odd": 2.14,
-   "odd_justa": 2.065,
-   "prob": 0.4842,
-   "ev": 0.0361,
-   "stake": 158.47,
-   "stake_pct": 0.0158,
-   "unidades": 1.58,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 113.5": 2.08,
-     "Under 113.5": 1.794
-    },
-    "prob_justa": {
-     "Over 113.5": 0.4842,
-     "Under 113.5": 0.5158
-    },
-    "melhores": {
-     "Over 113.5": {
-      "odd": 2.14,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 113.5": {
-      "odd": 1.65,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 114.7,
-     "prob_over_perfil": 0.5367
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4617,
-    "p_modelo": null,
-    "p_final": 0.4617,
-    "ev_ajustado": -0.012,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 110.5",
-   "odd": 1.78,
-   "odd_justa": 1.72,
-   "prob": 0.5814,
-   "ev": 0.0348,
-   "stake": 223.3,
-   "stake_pct": 0.0223,
-   "unidades": 2.23,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 110.5": 1.725,
-     "Under 110.5": 2.18
-    },
-    "prob_justa": {
-     "Over 110.5": 0.5814,
-     "Under 110.5": 0.4186
-    },
-    "melhores": {
-     "Over 110.5": {
-      "odd": 1.78,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 110.5": {
-      "odd": 1.97,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 114.7,
-     "prob_over_perfil": 0.6301
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5605,
-    "p_modelo": null,
-    "p_final": 0.5605,
-    "ev_ajustado": -0.0023,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x Houston Rockets",
-   "inicio": "2026-12-20T20:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754383",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 53.5",
-   "odd": 1.74,
-   "odd_justa": 1.684,
-   "prob": 0.5939,
-   "ev": 0.0335,
-   "stake": 226.06,
-   "stake_pct": 0.0226,
-   "unidades": 2.26,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 53.5": 1.621,
-     "Under 53.5": 2.31
-    },
-    "prob_justa": {
-     "Over 53.5": 0.5939,
-     "Under 53.5": 0.4061
-    },
-    "melhores": {
-     "Over 53.5": {
-      "odd": 1.74,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 53.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 55.7,
-     "prob_over_perfil": 0.5985
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.592,
-    "p_modelo": null,
-    "p_final": 0.592,
-    "ev_ajustado": 0.0301,
-    "selo": "confirmada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 112.5",
-   "odd": 2.0,
-   "odd_justa": 1.94,
-   "prob": 0.5155,
-   "ev": 0.0311,
-   "stake": 155.35,
-   "stake_pct": 0.0155,
-   "unidades": 1.55,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 112.5": 1.962,
-     "Under 112.5": 1.909
-    },
-    "prob_justa": {
-     "Over 112.5": 0.5155,
-     "Under 112.5": 0.4845
-    },
-    "melhores": {
-     "Over 112.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 112.5": {
-      "odd": 1.74,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 114.7,
-     "prob_over_perfil": 0.5683
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4929,
-    "p_modelo": null,
-    "p_final": 0.4929,
-    "ev_ajustado": -0.0142,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 55.5",
-   "odd": 1.82,
-   "odd_justa": 1.768,
-   "prob": 0.5655,
-   "ev": 0.0292,
-   "stake": 177.75,
-   "stake_pct": 0.0178,
-   "unidades": 1.78,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 55.5": 1.73,
-     "Under 55.5": 2.13
-    },
-    "prob_justa": {
-     "Over 55.5": 0.5655,
-     "Under 55.5": 0.4345
-    },
-    "melhores": {
-     "Over 55.5": {
-      "odd": 1.82,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 55.5": {
-      "odd": 1.93,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 57.6,
-     "prob_over_perfil": 0.5916
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5543,
-    "p_modelo": null,
-    "p_final": 0.5543,
-    "ev_ajustado": 0.0088,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 58.5",
-   "odd": 2.4,
-   "odd_justa": 2.339,
-   "prob": 0.4276,
-   "ev": 0.0261,
-   "stake": 93.29,
-   "stake_pct": 0.0093,
-   "unidades": 0.93,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 58.5": 2.28,
-     "Under 58.5": 1.637
-    },
-    "prob_justa": {
-     "Over 58.5": 0.4276,
-     "Under 58.5": 0.5724
-    },
-    "melhores": {
-     "Over 58.5": {
-      "odd": 2.4,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 58.5": {
+     "Houston Rockets Over 113.5": {
       "odd": 1.53,
       "casa": "Unibet (Kambi)"
+     },
+     "Houston Rockets Under 113.5": {
+      "odd": 2.38,
+      "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 57.6,
-     "prob_over_perfil": 0.4595
+     "pontos_esperados": 113.5,
+     "prob_over_perfil": 0.4995
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "analise": {
-    "p_mercado": 0.4139,
+    "p_mercado": 0.4223,
     "p_modelo": null,
-    "p_final": 0.4139,
-    "ev_ajustado": -0.0067,
+    "p_final": 0.4223,
+    "ev_ajustado": 0.005,
     "selo": "descartada"
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Memphis Grizzlies x Phoenix Suns",
-   "inicio": "2026-12-20T21:00:00Z",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:36:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754380",
+   "evento_id": "k1028754383",
    "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "Phoenix Suns",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
    "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Under 57.5",
-   "odd": 1.93,
-   "odd_justa": 1.883,
-   "prob": 0.531,
-   "ev": 0.0249,
-   "stake": 133.8,
-   "stake_pct": 0.0134,
-   "unidades": 1.34,
+   "mercado": "pontos_time",
+   "selecao": "Houston Rockets Under 114.5",
+   "odd": 2.2,
+   "odd_justa": 2.076,
+   "prob": 0.4816,
+   "ev": 0.0596,
+   "stake": 248.35,
+   "stake_pct": 0.0248,
+   "unidades": 2.48,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 57.5": 2.01,
-     "Under 57.5": 1.813
+     "Houston Rockets Over 114.5": 1.775,
+     "Houston Rockets Under 114.5": 2.08
     },
     "prob_justa": {
-     "Over 57.5": 0.469,
-     "Under 57.5": 0.531
+     "Houston Rockets Over 114.5": 0.5184,
+     "Houston Rockets Under 114.5": 0.4816
     },
     "melhores": {
-     "Over 57.5": {
-      "odd": 1.82,
+     "Houston Rockets Over 114.5": {
+      "odd": 1.62,
       "casa": "Unibet (Kambi)"
      },
-     "Under 57.5": {
-      "odd": 1.93,
+     "Houston Rockets Under 114.5": {
+      "odd": 2.2,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 56.6,
-     "prob_over_perfil": 0.4596
+     "pontos_esperados": 113.5,
+     "prob_over_perfil": 0.4648
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "analise": {
-    "p_mercado": 0.527,
+    "p_mercado": 0.4587,
     "p_modelo": null,
-    "p_final": 0.527,
-    "ev_ajustado": 0.0172,
+    "p_final": 0.4587,
+    "ev_ajustado": 0.0091,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:36:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754383",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Houston Rockets Under 116.5",
+   "odd": 1.9,
+   "odd_justa": 1.805,
+   "prob": 0.5541,
+   "ev": 0.0528,
+   "stake": 293.19,
+   "stake_pct": 0.0293,
+   "unidades": 2.93,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Houston Rockets Over 116.5": 2.05,
+     "Houston Rockets Under 116.5": 1.806
+    },
+    "prob_justa": {
+     "Houston Rockets Over 116.5": 0.4459,
+     "Houston Rockets Under 116.5": 0.5541
+    },
+    "melhores": {
+     "Houston Rockets Over 116.5": {
+      "odd": 1.83,
+      "casa": "Unibet (Kambi)"
+     },
+     "Houston Rockets Under 116.5": {
+      "odd": 1.9,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 113.5,
+     "prob_over_perfil": 0.3966
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.533,
+    "p_modelo": null,
+    "p_final": 0.533,
+    "ev_ajustado": 0.0126,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:36:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754383",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Houston Rockets Under 117.5",
+   "odd": 1.78,
+   "odd_justa": 1.696,
+   "prob": 0.5897,
+   "ev": 0.0496,
+   "stake": 318.18,
+   "stake_pct": 0.0318,
+   "unidades": 3.18,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Houston Rockets Over 117.5": 2.21,
+     "Houston Rockets Under 117.5": 1.69
+    },
+    "prob_justa": {
+     "Houston Rockets Over 117.5": 0.4103,
+     "Houston Rockets Under 117.5": 0.5897
+    },
+    "melhores": {
+     "Houston Rockets Over 117.5": {
+      "odd": 1.95,
+      "casa": "Unibet (Kambi)"
+     },
+     "Houston Rockets Under 117.5": {
+      "odd": 1.78,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 113.5,
+     "prob_over_perfil": 0.3635
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5696,
+    "p_modelo": null,
+    "p_final": 0.5696,
+    "ev_ajustado": 0.0139,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_q1_time",
+   "selecao": "Oklahoma City Thunder Over 28.5",
+   "odd": 1.96,
+   "odd_justa": 1.873,
+   "prob": 0.5339,
+   "ev": 0.0465,
+   "stake": 242.27,
+   "stake_pct": 0.0242,
+   "unidades": 2.42,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Oklahoma City Thunder Over 28.5": 1.917,
+     "Oklahoma City Thunder Under 28.5": 1.917
+    },
+    "prob_justa": {
+     "Oklahoma City Thunder Over 28.5": 0.5339,
+     "Oklahoma City Thunder Under 28.5": 0.4661
+    },
+    "melhores": {
+     "Oklahoma City Thunder Over 28.5": {
+      "odd": 1.96,
+      "casa": "Unibet (Kambi)"
+     },
+     "Oklahoma City Thunder Under 28.5": {
+      "odd": 1.77,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 30.4,
+     "prob_over_perfil": 0.6131
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5,
+    "p_modelo": null,
+    "p_final": 0.5,
+    "ev_ajustado": -0.02,
     "selo": "descartada"
    }
   },
@@ -1336,31 +635,31 @@
    "origem": "coletor",
    "mercado": "pontos_q1_time",
    "selecao": "Memphis Grizzlies Under 29.5",
-   "odd": 1.91,
-   "odd_justa": 1.867,
-   "prob": 0.5357,
-   "ev": 0.0231,
-   "stake": 127.07,
-   "stake_pct": 0.0127,
-   "unidades": 1.27,
+   "odd": 1.93,
+   "odd_justa": 1.884,
+   "prob": 0.5309,
+   "ev": 0.0246,
+   "stake": 132.21,
+   "stake_pct": 0.0132,
+   "unidades": 1.32,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Memphis Grizzlies Over 29.5": 2.02,
-     "Memphis Grizzlies Under 29.5": 1.826
+     "Memphis Grizzlies Over 29.5": 1.99,
+     "Memphis Grizzlies Under 29.5": 1.847
     },
     "prob_justa": {
-     "Memphis Grizzlies Over 29.5": 0.4643,
-     "Memphis Grizzlies Under 29.5": 0.5357
+     "Memphis Grizzlies Over 29.5": 0.4691,
+     "Memphis Grizzlies Under 29.5": 0.5309
     },
     "melhores": {
      "Memphis Grizzlies Over 29.5": {
-      "odd": 1.81,
+      "odd": 1.79,
       "casa": "Unibet (Kambi)"
      },
      "Memphis Grizzlies Under 29.5": {
-      "odd": 1.91,
+      "odd": 1.93,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -1372,302 +671,22 @@
    "desajustada": false,
    "por_modelo": false,
    "analise": {
-    "p_mercado": 0.5263,
+    "p_mercado": 0.5195,
     "p_modelo": null,
-    "p_final": 0.5263,
-    "ev_ajustado": 0.0052,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 56.5",
-   "odd": 1.97,
-   "odd_justa": 1.926,
-   "prob": 0.5191,
-   "ev": 0.0227,
-   "stake": 117.1,
-   "stake_pct": 0.0117,
-   "unidades": 1.17,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 56.5": 1.893,
-     "Under 56.5": 1.943
-    },
-    "prob_justa": {
-     "Over 56.5": 0.5191,
-     "Under 56.5": 0.4809
-    },
-    "melhores": {
-     "Over 56.5": {
-      "odd": 1.97,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 56.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 57.6,
-     "prob_over_perfil": 0.548
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.5068,
-    "p_modelo": null,
-    "p_final": 0.5068,
-    "ev_ajustado": -0.0016,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Milwaukee Bucks x Golden State Warriors",
-   "inicio": "2026-12-21T01:10:00Z",
-   "mercado": "h2h",
-   "selecao": "Milwaukee Bucks",
-   "casa": "Winamax (DE)",
-   "odd": 2.7,
-   "odd_justa": 2.641,
-   "prob": 0.3786,
-   "ev": 0.0223,
-   "stake": 65.68,
-   "stake_pct": 0.0066,
-   "unidades": 0.66,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": false,
-   "evento_id": "b1721a91fff98ad0e9ea93c9efdff72e",
-   "sport_key": "basketball_nba",
-   "casa_time": "Milwaukee Bucks",
-   "fora_time": "Golden State Warriors",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Golden State Warriors": 1.56,
-     "Milwaukee Bucks": 2.56
-    },
-    "prob_justa": {
-     "Golden State Warriors": 0.6214,
-     "Milwaukee Bucks": 0.3786
-    },
-    "melhores": {
-     "Golden State Warriors": {
-      "odd": 1.58,
-      "casa": "Betfair"
-     },
-     "Milwaukee Bucks": {
-      "odd": 2.75,
-      "casa": "888sport"
-     }
-    }
-   },
-   "desajustada": false,
-   "analise": {
-    "p_mercado": 0.3748,
-    "p_modelo": null,
-    "p_final": 0.3748,
-    "ev_ajustado": 0.0307,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
-      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
-      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
-     ],
-     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
-     "prob_final": 0.375,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.66,
-     "confianca": "media",
-     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Milwaukee Bucks: 2026-12-11 L 130-119 casa vs Toronto Raptors; 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns",
-     "Golden State Warriors: 2026-12-11 W 142-117 casa vs Denver Nuggets; 2026-12-13 W 116-106 fora vs Cleveland Cavaliers; 2026-12-15 L 135-129 fora vs Memphis Grizzlies; 2026-12-17 L 129-106 fora vs Indiana Pacers; 2026-12-19 L 115-112 fora vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Golden State: ?º, ? pts em ? jogos, saldo ?",
-     "Milwaukee: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Milwaukee Bucks: Nate Ament - Day-To-Day (Back)",
-     "Milwaukee Bucks: Caris LeVert - Day-To-Day (Knee)",
-     "Milwaukee Bucks: Jaime Jaquez Jr. - Out (Ankle)",
-     "Milwaukee Bucks: Myles Turner - Out (Knee)",
-     "Golden State Warriors: Gui Santos - Day-To-Day (Pelvis)",
-     "Golden State Warriors: De'Anthony Melton - Day-To-Day (Knee)",
-     "Golden State Warriors: Draymond Green - Day-To-Day (Abdomen)",
-     "Golden State Warriors: Stephen Curry - Day-To-Day (Elbow)",
-     "Golden State Warriors: Moses Moody - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [20/12 | Sky Sports] Milwaukee Bucks fined $15m and general manager suspended for NBA salary cap rules breach over Gary Trent Jr deal",
-     "[média] [20/12 | Yahoo] Bucks fined $15M, lose 2 first-round picks and GM Horst is suspended for salary cap circumvention",
-     "[média] [20/12 | Yahoo Sports] NBA strips Bucks of 2 first-round picks, suspends GM and fines team $15 million for salary-cap circumvention",
-     "[alta] [20/12 | BBC] NBA: Milwaukee Bucks fined $15m for salary cap breach during Gary Trent Jr signing",
-     "[alta] [20/12 | BBC] Bucks fined $15m for Trent Jr salary cap breach",
-     "[média] [20/12 | Yahoo Sports] Warriors at Bucks: How to watch, stream, lineups, injury report for Sunday's game",
-     "[média] [18/12 | Yahoo Sports] Warriors rule out Draymond Green vs. Raptors, Steph returns",
-     "[média] [18/12 | Yahoo Sports] Golden State Warriors Release Injury Report vs. Toronto Raptors (Dec. 18)",
-     "[média] [16/12 | LANCE!] Stephen Curry vira dúvida no Warriors na NBA por nova lesão",
-     "[alta] [19/12 | NBA.com] Postgame Warriors Talk: Brandin Podziemski ‑ 12/18/2026"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 57.5",
-   "odd": 2.16,
-   "odd_justa": 2.114,
-   "prob": 0.473,
-   "ev": 0.0217,
-   "stake": 93.67,
-   "stake_pct": 0.0094,
-   "unidades": 0.94,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 57.5": 2.07,
-     "Under 57.5": 1.775
-    },
-    "prob_justa": {
-     "Over 57.5": 0.473,
-     "Under 57.5": 0.527
-    },
-    "melhores": {
-     "Over 57.5": {
-      "odd": 2.16,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 57.5": {
-      "odd": 1.64,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 57.6,
-     "prob_over_perfil": 0.5037
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.4599,
-    "p_modelo": null,
-    "p_final": 0.4599,
-    "ev_ajustado": -0.0067,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
-   "inicio": "2026-12-21T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754354",
-   "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Oklahoma City Thunder",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 54.5",
-   "odd": 1.67,
-   "odd_justa": 1.637,
-   "prob": 0.6108,
-   "ev": 0.0201,
-   "stake": 149.66,
-   "stake_pct": 0.015,
-   "unidades": 1.5,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 54.5": 1.599,
-     "Under 54.5": 2.36
-    },
-    "prob_justa": {
-     "Over 54.5": 0.6108,
-     "Under 54.5": 0.3892
-    },
-    "melhores": {
-     "Over 54.5": {
-      "odd": 1.67,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 54.5": {
-      "odd": 2.1,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 57.6,
-     "prob_over_perfil": 0.6341
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "analise": {
-    "p_mercado": 0.6008,
-    "p_modelo": null,
-    "p_final": 0.6008,
-    "ev_ajustado": 0.0034,
+    "p_final": 0.5195,
+    "ev_ajustado": 0.0025,
     "selo": "descartada"
    }
   }
  ],
- "cota_restante": "381",
- "cota_usada": "119",
+ "cota_restante": "372",
+ "cota_usada": "128",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-20T18:59:52.771735+00:00",
-  "revisao": true,
-  "analisadas": 4,
-  "confirmadas": 6,
-  "descartadas": 13
+  "rodou": "2026-12-20T20:31:32.088528+00:00",
+  "revisao": false,
+  "analisadas": 1,
+  "confirmadas": 1,
+  "descartadas": 7
  }
 }
