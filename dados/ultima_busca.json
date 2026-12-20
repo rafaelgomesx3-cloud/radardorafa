@@ -1,483 +1,1002 @@
 {
- "atualizado": "2026-12-20T13:37:41.201128+00:00",
- "demo": true,
- "eventos_analisados": 9,
+ "atualizado": "2026-12-20T14:50:26.000227+00:00",
+ "demo": false,
+ "eventos_analisados": 18,
  "esportes": [
-  "demo"
+  "soccer_epl",
+  "soccer_spain_la_liga",
+  "soccer_italy_serie_a",
+  "soccer_germany_bundesliga",
+  "soccer_france_ligue_one",
+  "soccer_uefa_champs_league",
+  "basketball_nba",
+  "basketball_euroleague",
+  "mma_mixed_martial_arts",
+  "soccer_efl_champ"
  ],
  "apostas": [
   {
-   "esporte": "MMA",
-   "liga": "UFC",
-   "jogo": "Lutador A x Lutador B",
-   "inicio": "2026-12-22T08:37:41.199405+00:00",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Miami Heat x Sacramento Kings",
+   "inicio": "2026-12-20T23:10:00Z",
    "mercado": "h2h",
-   "selecao": "Lutador A",
-   "casa": "Williamhill",
-   "odd": 3.03,
-   "odd_justa": 2.83,
-   "prob": 0.3533,
-   "ev": 0.0706,
-   "stake": 8.7,
-   "stake_pct": 0.0087,
+   "selecao": "Sacramento Kings",
+   "casa": "1xBet",
+   "odd": 6.65,
+   "odd_justa": 6.129,
+   "prob": 0.1632,
+   "ev": 0.085,
+   "stake": 75.18,
+   "stake_pct": 0.0075,
+   "unidades": 0.75,
    "referencia": "Pinnacle",
-   "n_casas": 10,
+   "n_casas": 25,
    "e_melhor_odd": true,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Lutador A",
-   "fora_time": "Lutador B",
+   "evento_id": "4d243c3c96b31d13fc381239e6cec042",
+   "sport_key": "basketball_nba",
+   "casa_time": "Miami Heat",
+   "fora_time": "Sacramento Kings",
    "mercado_info": {
     "referencia": "Pinnacle",
-    "n_casas": 10,
+    "n_casas": 25,
     "odds_referencia": {
-     "Lutador A": 2.8,
-     "Lutador B": 1.53
+     "Miami Heat": 1.16,
+     "Sacramento Kings": 5.95
     },
     "prob_justa": {
-     "Lutador A": 0.3533,
-     "Lutador B": 0.6467
+     "Miami Heat": 0.8368,
+     "Sacramento Kings": 0.1632
     },
     "melhores": {
-     "Lutador A": {
-      "odd": 3.03,
-      "casa": "Williamhill"
+     "Miami Heat": {
+      "odd": 1.18,
+      "casa": "Betfair"
      },
-     "Lutador B": {
-      "odd": 1.53,
-      "casa": "Pinnacle"
+     "Sacramento Kings": {
+      "odd": 6.65,
+      "casa": "1xBet"
      }
     }
+   },
+   "desajustada": true,
+   "analise": {
+    "p_mercado": 0.153,
+    "p_modelo": null,
+    "p_final": 0.153,
+    "ev_ajustado": 0.0174,
+    "selo": "descartada"
    }
   },
   {
-   "esporte": "MMA",
-   "liga": "UFC",
-   "jogo": "Lutador A x Lutador B",
-   "inicio": "2026-12-22T08:37:41.199405+00:00",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:40:00Z",
    "mercado": "h2h",
-   "selecao": "Lutador A",
-   "casa": "Betsson",
-   "odd": 3.02,
-   "odd_justa": 2.83,
-   "prob": 0.3533,
-   "ev": 0.0671,
-   "stake": 8.31,
-   "stake_pct": 0.0083,
+   "selecao": "Toronto Raptors",
+   "casa": "Betfair",
+   "odd": 3.7,
+   "odd_justa": 3.5,
+   "prob": 0.2857,
+   "ev": 0.0571,
+   "stake": 105.82,
+   "stake_pct": 0.0106,
+   "unidades": 1.06,
    "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Lutador A",
-   "fora_time": "Lutador B",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 10,
-    "odds_referencia": {
-     "Lutador A": 2.8,
-     "Lutador B": 1.53
-    },
-    "prob_justa": {
-     "Lutador A": 0.3533,
-     "Lutador B": 0.6467
-    },
-    "melhores": {
-     "Lutador A": {
-      "odd": 3.03,
-      "casa": "Williamhill"
-     },
-     "Lutador B": {
-      "odd": 1.53,
-      "casa": "Pinnacle"
-     }
-    }
-   }
-  },
-  {
-   "esporte": "MMA",
-   "liga": "UFC",
-   "jogo": "Lutador A x Lutador B",
-   "inicio": "2026-12-22T08:37:41.199405+00:00",
-   "mercado": "h2h",
-   "selecao": "Lutador A",
-   "casa": "Unibet Eu",
-   "odd": 2.97,
-   "odd_justa": 2.83,
-   "prob": 0.3533,
-   "ev": 0.0494,
-   "stake": 6.27,
-   "stake_pct": 0.0063,
-   "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Lutador A",
-   "fora_time": "Lutador B",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 10,
-    "odds_referencia": {
-     "Lutador A": 2.8,
-     "Lutador B": 1.53
-    },
-    "prob_justa": {
-     "Lutador A": 0.3533,
-     "Lutador B": 0.6467
-    },
-    "melhores": {
-     "Lutador A": {
-      "odd": 3.03,
-      "casa": "Williamhill"
-     },
-     "Lutador B": {
-      "odd": 1.53,
-      "casa": "Pinnacle"
-     }
-    }
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Brasileirão",
-   "jogo": "Flamengo x Palmeiras",
-   "inicio": "2026-12-20T16:37:41.199405+00:00",
-   "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "Unibet Eu",
-   "odd": 3.06,
-   "odd_justa": 2.921,
-   "prob": 0.3423,
-   "ev": 0.0475,
-   "stake": 5.76,
-   "stake_pct": 0.0058,
-   "referencia": "Pinnacle",
-   "n_casas": 10,
+   "n_casas": 25,
    "e_melhor_odd": true,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Flamengo",
-   "fora_time": "Palmeiras",
+   "evento_id": "b6dbc24afd9de9febdc6ca54794f18b1",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
    "mercado_info": {
     "referencia": "Pinnacle",
-    "n_casas": 10,
+    "n_casas": 25,
     "odds_referencia": {
-     "Flamengo": 2.6,
-     "Palmeiras": 3.54,
-     "Draw": 2.88
+     "Houston Rockets": 1.36,
+     "Toronto Raptors": 3.4
     },
     "prob_justa": {
-     "Flamengo": 0.3792,
-     "Palmeiras": 0.2785,
-     "Draw": 0.3423
+     "Houston Rockets": 0.7143,
+     "Toronto Raptors": 0.2857
     },
     "melhores": {
-     "Flamengo": {
-      "odd": 2.6,
-      "casa": "Pinnacle"
+     "Houston Rockets": {
+      "odd": 1.36,
+      "casa": "Betfair"
      },
-     "Palmeiras": {
-      "odd": 3.54,
-      "casa": "Pinnacle"
-     },
-     "Draw": {
-      "odd": 3.06,
-      "casa": "Unibet Eu"
+     "Toronto Raptors": {
+      "odd": 3.7,
+      "casa": "Betfair"
      }
     }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2794,
+    "p_modelo": null,
+    "p_final": 0.2794,
+    "ev_ajustado": 0.0338,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
+     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Toronto: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
+     "Houston Rockets: Steven Adams - Out (Back)"
+    ],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
+     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?",
+     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
+     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
+     "[média] [18/12 | Sports Illustrated] Raptors vs. Warriors: Scottie Barnes' Injury Creates Opportunity for Toronto's Young Players",
+     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
+     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
+     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
+     "[alta] [19/12 | ESPN] Rockets 131-104 Grizzlies (Dec 18, 2026) Game Recap",
+     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Kawhi Leonard está fora por pelo menos dois meses devido a lesão no joelho [alta - O GLOBO]",
+      "Scottie Barnes está fora por lesão no joelho [alta - ESPN]",
+      "Rockets vêm de vitória dominante e recuperaram identidade defensiva [alta - The New York Times]"
+     ],
+     "analise": "O Toronto Raptors está severamente desfalcado sem suas principais estrelas, Kawhi Leonard e Scottie Barnes, além de dúvidas como Jakob Poeltl. A probabilidade combinada de mercado aponta um EV+ de 3,4% para a odd de 3.7 na Betfair, mas a gravidade dos desfalques e o bom momento defensivo do Houston tornam o risco excessivo. Frente a ausências tão pesadas no núcleo dos Raptors, a aposta carece de sustentação prática apesar do número matemático.",
+     "prob_final": 0.279,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 3.58,
+     "confianca": "alta",
+     "resumo": "Desfalques massivos de Kawhi e Barnes invalidam o EV+ nominal nos Raptors contra os Rockets."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:56:20.883127+00:00",
+    "com_escalacao": false
    }
   },
   {
-   "esporte": "Futebol",
-   "liga": "Brasileirão",
-   "jogo": "Flamengo x Palmeiras",
-   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:40:00Z",
    "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "Marathonbet",
-   "odd": 3.06,
-   "odd_justa": 2.921,
-   "prob": 0.3423,
-   "ev": 0.0475,
-   "stake": 5.76,
-   "stake_pct": 0.0058,
+   "selecao": "Toronto Raptors",
+   "casa": "Matchbook",
+   "odd": 3.7,
+   "odd_justa": 3.5,
+   "prob": 0.2857,
+   "ev": 0.0571,
+   "stake": 105.82,
+   "stake_pct": 0.0106,
+   "unidades": 1.06,
    "referencia": "Pinnacle",
-   "n_casas": 10,
+   "n_casas": 25,
    "e_melhor_odd": true,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Flamengo",
-   "fora_time": "Palmeiras",
+   "evento_id": "b6dbc24afd9de9febdc6ca54794f18b1",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
    "mercado_info": {
     "referencia": "Pinnacle",
-    "n_casas": 10,
+    "n_casas": 25,
     "odds_referencia": {
-     "Flamengo": 2.6,
-     "Palmeiras": 3.54,
-     "Draw": 2.88
+     "Houston Rockets": 1.36,
+     "Toronto Raptors": 3.4
     },
     "prob_justa": {
-     "Flamengo": 0.3792,
-     "Palmeiras": 0.2785,
-     "Draw": 0.3423
+     "Houston Rockets": 0.7143,
+     "Toronto Raptors": 0.2857
     },
     "melhores": {
-     "Flamengo": {
-      "odd": 2.6,
-      "casa": "Pinnacle"
+     "Houston Rockets": {
+      "odd": 1.36,
+      "casa": "Betfair"
      },
-     "Palmeiras": {
-      "odd": 3.54,
-      "casa": "Pinnacle"
-     },
-     "Draw": {
-      "odd": 3.06,
-      "casa": "Unibet Eu"
+     "Toronto Raptors": {
+      "odd": 3.7,
+      "casa": "Betfair"
      }
     }
-   }
-  },
-  {
-   "esporte": "MMA",
-   "liga": "UFC",
-   "jogo": "Lutador A x Lutador B",
-   "inicio": "2026-12-22T08:37:41.199405+00:00",
-   "mercado": "h2h",
-   "selecao": "Lutador A",
-   "casa": "Marathonbet",
-   "odd": 2.93,
-   "odd_justa": 2.83,
-   "prob": 0.3533,
-   "ev": 0.0353,
-   "stake": 4.57,
-   "stake_pct": 0.0046,
-   "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Lutador A",
-   "fora_time": "Lutador B",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 10,
-    "odds_referencia": {
-     "Lutador A": 2.8,
-     "Lutador B": 1.53
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2794,
+    "p_modelo": null,
+    "p_final": 0.2794,
+    "ev_ajustado": 0.0338,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
+     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Toronto: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
+     "Houston Rockets: Steven Adams - Out (Back)"
+    ],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
+     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?",
+     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
+     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
+     "[média] [18/12 | Sports Illustrated] Raptors vs. Warriors: Scottie Barnes' Injury Creates Opportunity for Toronto's Young Players",
+     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
+     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
+     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
+     "[alta] [19/12 | ESPN] Rockets 131-104 Grizzlies (Dec 18, 2026) Game Recap",
+     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Kawhi Leonard está fora por pelo menos dois meses devido a lesão no joelho [alta - O GLOBO]",
+      "Scottie Barnes está fora por lesão no joelho [alta - ESPN]",
+      "Rockets vêm de vitória dominante e recuperaram identidade defensiva [alta - The New York Times]"
+     ],
+     "analise": "O Toronto Raptors está severamente desfalcado sem suas principais estrelas, Kawhi Leonard e Scottie Barnes, além de dúvidas como Jakob Poeltl. A probabilidade combinada de mercado aponta um EV+ de 3,4% para a odd de 3.7 na Betfair, mas a gravidade dos desfalques e o bom momento defensivo do Houston tornam o risco excessivo. Frente a ausências tão pesadas no núcleo dos Raptors, a aposta carece de sustentação prática apesar do número matemático.",
+     "prob_final": 0.279,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 3.58,
+     "confianca": "alta",
+     "resumo": "Desfalques massivos de Kawhi e Barnes invalidam o EV+ nominal nos Raptors contra os Rockets."
     },
-    "prob_justa": {
-     "Lutador A": 0.3533,
-     "Lutador B": 0.6467
-    },
-    "melhores": {
-     "Lutador A": {
-      "odd": 3.03,
-      "casa": "Williamhill"
-     },
-     "Lutador B": {
-      "odd": 1.53,
-      "casa": "Pinnacle"
-     }
-    }
-   }
-  },
-  {
-   "esporte": "MMA",
-   "liga": "UFC",
-   "jogo": "Lutador A x Lutador B",
-   "inicio": "2026-12-22T08:37:41.199405+00:00",
-   "mercado": "h2h",
-   "selecao": "Lutador A",
-   "casa": "Nordicbet",
-   "odd": 2.91,
-   "odd_justa": 2.83,
-   "prob": 0.3533,
-   "ev": 0.0282,
-   "stake": 3.7,
-   "stake_pct": 0.0037,
-   "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Lutador A",
-   "fora_time": "Lutador B",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 10,
-    "odds_referencia": {
-     "Lutador A": 2.8,
-     "Lutador B": 1.53
-    },
-    "prob_justa": {
-     "Lutador A": 0.3533,
-     "Lutador B": 0.6467
-    },
-    "melhores": {
-     "Lutador A": {
-      "odd": 3.03,
-      "casa": "Williamhill"
-     },
-     "Lutador B": {
-      "odd": 1.53,
-      "casa": "Pinnacle"
-     }
-    }
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:56:20.883127+00:00",
+    "com_escalacao": false
    }
   },
   {
    "esporte": "Futebol",
-   "liga": "Brasileirão",
-   "jogo": "Flamengo x Palmeiras",
-   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "liga": "La Liga - Spain",
+   "jogo": "Alavés x Elche CF",
+   "inicio": "2026-12-20T17:30:00Z",
    "mercado": "h2h",
    "selecao": "Draw",
-   "casa": "Betfair Ex Eu",
-   "odd": 3.0,
-   "odd_justa": 2.921,
-   "prob": 0.3423,
-   "ev": 0.027,
-   "stake": 3.37,
-   "stake_pct": 0.0034,
+   "casa": "1xBet",
+   "odd": 3.94,
+   "odd_justa": 3.767,
+   "prob": 0.2655,
+   "ev": 0.0459,
+   "stake": 78.02,
+   "stake_pct": 0.0078,
+   "unidades": 0.78,
    "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Flamengo",
-   "fora_time": "Palmeiras",
+   "n_casas": 21,
+   "e_melhor_odd": true,
+   "evento_id": "b6df888a4e89e3e431437e7d5bc8c56b",
+   "sport_key": "soccer_spain_la_liga",
+   "casa_time": "Alavés",
+   "fora_time": "Elche CF",
    "mercado_info": {
     "referencia": "Pinnacle",
-    "n_casas": 10,
+    "n_casas": 21,
     "odds_referencia": {
-     "Flamengo": 2.6,
-     "Palmeiras": 3.54,
-     "Draw": 2.88
+     "Alavés": 1.85,
+     "Elche CF": 4.64,
+     "Draw": 3.66
     },
     "prob_justa": {
-     "Flamengo": 0.3792,
-     "Palmeiras": 0.2785,
-     "Draw": 0.3423
+     "Alavés": 0.5252,
+     "Elche CF": 0.2094,
+     "Draw": 0.2655
     },
     "melhores": {
-     "Flamengo": {
-      "odd": 2.6,
-      "casa": "Pinnacle"
+     "Alavés": {
+      "odd": 1.88,
+      "casa": "Betfair"
      },
-     "Palmeiras": {
-      "odd": 3.54,
-      "casa": "Pinnacle"
+     "Elche CF": {
+      "odd": 4.8,
+      "casa": "Betfair"
      },
      "Draw": {
-      "odd": 3.06,
-      "casa": "Unibet Eu"
+      "odd": 3.94,
+      "casa": "1xBet"
      }
     }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.264,
+    "p_modelo": 0.2644,
+    "p_final": 0.2641,
+    "ev_ajustado": 0.0406,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/esp.1)",
+    "ultimos_5": [
+     "Alavés: 2026-11-28 W 2-1 fora vs Real Madrid; 2026-12-01 W 2-0 fora vs Gimnástica Torrelavega; 2026-12-04 D 2-2 casa vs Espanyol; 2026-12-12 D 3-3 fora vs Levante; 2026-12-16 W 3-0 fora vs Girona",
+     "Elche: 2026-11-23 D 1-1 fora vs Levante; 2026-11-28 L 3-2 casa vs Atlético Madrid; 2026-12-01 L 4-3 fora vs FC Cartagena; 2026-12-06 L 2-0 fora vs Osasuna; 2026-12-11 D 0-0 casa vs Sevilla"
+    ],
+    "tabela": [
+     "Alavés: 10º, 21 pts em 16 jogos, saldo +1",
+     "Elche: 19º, 12 pts em 16 jogos, saldo -9"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [
+     "Alaves (últimos 6 jogos): 1.83 gols pró e 2.17 contra por jogo; xG 1.83 pró e 1.76 contra",
+     "Elche (últimos 6 jogos): 0.50 gols pró e 1.50 contra por jogo; xG 0.92 pró e 1.32 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [18/12 | Yahoo Sports] PREVIEW | Alavés vs Elche CF: team news, lineups, predictions (La Liga 20/12)",
+     "[alta] [20/12 | ESPN] Alavés vs. Atlético Madrid (20 Dec, 2026) Live Score",
+     "[média] [20/12 | Diario AS] Alavés vs Elche: previous stats | LALIGA EA Sports 2026/2027",
+     "[alta] [18/12 | The New York Times] Alavés vs Valencia Box Score - January 06, 2027 - The Athletic",
+     "[média] [19/12 | Diario AS] Line up Alavés vs Elche, LALIGA EA Sports 2026/2027",
+     "[média] [19/12 | Yahoo Sports] Official: Elche name new manager",
+     "[alta] [20/12 | The New York Times] How to watch Elche CF vs. Deportivo Alaves in the U.S.: TV channel and streaming options for December 20",
+     "[alta] [19/12 | ESPN] D. Alaves vs. Elche CF (Matchday #17) 12/20/26 - Stream the Match Live",
+     "[baixa] [19/12 | Transfermarkt] Elche CF C",
+     "[baixa] [17/12 | Transfermarkt] Elche CF - Squad by competitive experience (Detailed view)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Elche CF nomeou um novo treinador recentemente conforme Yahoo Sports [média]",
+      "Alavés ocupa a 10ª posição com 21 pontos enquanto o Elche é o 19º com 12 pontos [alta]",
+      "Probabilidade combinada de mercado e modelo para o empate aponta para EV ajustado positivo de +4.1% [alta]"
+     ],
+     "analise": "O mercado e o modelo apontam para uma probabilidade de empate em torno de 26.4%, o que, combinado com a odd de 3.94 na 1xBet, gera um EV positivo relevante. A troca de treinador no Elche pode trazer uma postura mais reativa e defensiva fora de casa para buscar estabilidade. O Alavés tem apresentado jogos com muitos gols recentemente, mas o fator de mudança no comando técnico visitante adiciona volatilidade que favorece a divisão de pontos.",
+     "prob_final": 0.264,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.79,
+     "confianca": "media",
+     "resumo": "Empate com EV+ na 1xBet (@3.94) impulsionado pelo contexto de novo treinador no Elche."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:54:24.838906+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:40:00Z",
+   "mercado": "h2h",
+   "selecao": "Toronto Raptors",
+   "casa": "Unibet (NL)",
+   "odd": 3.65,
+   "odd_justa": 3.5,
+   "prob": 0.2857,
+   "ev": 0.0429,
+   "stake": 80.86,
+   "stake_pct": 0.0081,
+   "unidades": 0.81,
+   "referencia": "Pinnacle",
+   "n_casas": 25,
+   "e_melhor_odd": false,
+   "evento_id": "b6dbc24afd9de9febdc6ca54794f18b1",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 25,
+    "odds_referencia": {
+     "Houston Rockets": 1.36,
+     "Toronto Raptors": 3.4
+    },
+    "prob_justa": {
+     "Houston Rockets": 0.7143,
+     "Toronto Raptors": 0.2857
+    },
+    "melhores": {
+     "Houston Rockets": {
+      "odd": 1.36,
+      "casa": "Betfair"
+     },
+     "Toronto Raptors": {
+      "odd": 3.7,
+      "casa": "Betfair"
+     }
+    }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2794,
+    "p_modelo": null,
+    "p_final": 0.2794,
+    "ev_ajustado": 0.0338,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
+     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Toronto: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
+     "Houston Rockets: Steven Adams - Out (Back)"
+    ],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
+     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?",
+     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
+     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
+     "[média] [18/12 | Sports Illustrated] Raptors vs. Warriors: Scottie Barnes' Injury Creates Opportunity for Toronto's Young Players",
+     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
+     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
+     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
+     "[alta] [19/12 | ESPN] Rockets 131-104 Grizzlies (Dec 18, 2026) Game Recap",
+     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Kawhi Leonard está fora por pelo menos dois meses devido a lesão no joelho [alta - O GLOBO]",
+      "Scottie Barnes está fora por lesão no joelho [alta - ESPN]",
+      "Rockets vêm de vitória dominante e recuperaram identidade defensiva [alta - The New York Times]"
+     ],
+     "analise": "O Toronto Raptors está severamente desfalcado sem suas principais estrelas, Kawhi Leonard e Scottie Barnes, além de dúvidas como Jakob Poeltl. A probabilidade combinada de mercado aponta um EV+ de 3,4% para a odd de 3.7 na Betfair, mas a gravidade dos desfalques e o bom momento defensivo do Houston tornam o risco excessivo. Frente a ausências tão pesadas no núcleo dos Raptors, a aposta carece de sustentação prática apesar do número matemático.",
+     "prob_final": 0.279,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 3.58,
+     "confianca": "alta",
+     "resumo": "Desfalques massivos de Kawhi e Barnes invalidam o EV+ nominal nos Raptors contra os Rockets."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:56:20.883127+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:40:00Z",
+   "mercado": "h2h",
+   "selecao": "Toronto Raptors",
+   "casa": "Unibet (SE)",
+   "odd": 3.65,
+   "odd_justa": 3.5,
+   "prob": 0.2857,
+   "ev": 0.0429,
+   "stake": 80.86,
+   "stake_pct": 0.0081,
+   "unidades": 0.81,
+   "referencia": "Pinnacle",
+   "n_casas": 25,
+   "e_melhor_odd": false,
+   "evento_id": "b6dbc24afd9de9febdc6ca54794f18b1",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 25,
+    "odds_referencia": {
+     "Houston Rockets": 1.36,
+     "Toronto Raptors": 3.4
+    },
+    "prob_justa": {
+     "Houston Rockets": 0.7143,
+     "Toronto Raptors": 0.2857
+    },
+    "melhores": {
+     "Houston Rockets": {
+      "odd": 1.36,
+      "casa": "Betfair"
+     },
+     "Toronto Raptors": {
+      "odd": 3.7,
+      "casa": "Betfair"
+     }
+    }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2794,
+    "p_modelo": null,
+    "p_final": 0.2794,
+    "ev_ajustado": 0.0338,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
+     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Toronto: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
+     "Houston Rockets: Steven Adams - Out (Back)"
+    ],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
+     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?",
+     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
+     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
+     "[média] [18/12 | Sports Illustrated] Raptors vs. Warriors: Scottie Barnes' Injury Creates Opportunity for Toronto's Young Players",
+     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
+     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
+     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
+     "[alta] [19/12 | ESPN] Rockets 131-104 Grizzlies (Dec 18, 2026) Game Recap",
+     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Kawhi Leonard está fora por pelo menos dois meses devido a lesão no joelho [alta - O GLOBO]",
+      "Scottie Barnes está fora por lesão no joelho [alta - ESPN]",
+      "Rockets vêm de vitória dominante e recuperaram identidade defensiva [alta - The New York Times]"
+     ],
+     "analise": "O Toronto Raptors está severamente desfalcado sem suas principais estrelas, Kawhi Leonard e Scottie Barnes, além de dúvidas como Jakob Poeltl. A probabilidade combinada de mercado aponta um EV+ de 3,4% para a odd de 3.7 na Betfair, mas a gravidade dos desfalques e o bom momento defensivo do Houston tornam o risco excessivo. Frente a ausências tão pesadas no núcleo dos Raptors, a aposta carece de sustentação prática apesar do número matemático.",
+     "prob_final": 0.279,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 3.58,
+     "confianca": "alta",
+     "resumo": "Desfalques massivos de Kawhi e Barnes invalidam o EV+ nominal nos Raptors contra os Rockets."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:56:20.883127+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:10:00Z",
+   "mercado": "h2h",
+   "selecao": "Utah Jazz",
+   "casa": "Betfair",
+   "odd": 3.7,
+   "odd_justa": 3.556,
+   "prob": 0.2813,
+   "ev": 0.0406,
+   "stake": 75.23,
+   "stake_pct": 0.0075,
+   "unidades": 0.75,
+   "referencia": "Pinnacle",
+   "n_casas": 25,
+   "e_melhor_odd": true,
+   "evento_id": "63710a92da97008a76f8505525594146",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 25,
+    "odds_referencia": {
+     "Cleveland Cavaliers": 1.35,
+     "Utah Jazz": 3.45
+    },
+    "prob_justa": {
+     "Cleveland Cavaliers": 0.7188,
+     "Utah Jazz": 0.2813
+    },
+    "melhores": {
+     "Cleveland Cavaliers": {
+      "odd": 1.37,
+      "casa": "Winamax (DE)"
+     },
+     "Utah Jazz": {
+      "odd": 3.7,
+      "casa": "Betfair"
+     }
+    }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2746,
+    "p_modelo": null,
+    "p_final": 0.2746,
+    "ev_ajustado": 0.0159,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:10:00Z",
+   "mercado": "h2h",
+   "selecao": "Utah Jazz",
+   "casa": "Matchbook",
+   "odd": 3.7,
+   "odd_justa": 3.556,
+   "prob": 0.2813,
+   "ev": 0.0406,
+   "stake": 75.23,
+   "stake_pct": 0.0075,
+   "unidades": 0.75,
+   "referencia": "Pinnacle",
+   "n_casas": 25,
+   "e_melhor_odd": true,
+   "evento_id": "63710a92da97008a76f8505525594146",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 25,
+    "odds_referencia": {
+     "Cleveland Cavaliers": 1.35,
+     "Utah Jazz": 3.45
+    },
+    "prob_justa": {
+     "Cleveland Cavaliers": 0.7188,
+     "Utah Jazz": 0.2813
+    },
+    "melhores": {
+     "Cleveland Cavaliers": {
+      "odd": 1.37,
+      "casa": "Winamax (DE)"
+     },
+     "Utah Jazz": {
+      "odd": 3.7,
+      "casa": "Betfair"
+     }
+    }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2746,
+    "p_modelo": null,
+    "p_final": 0.2746,
+    "ev_ajustado": 0.0159,
+    "selo": "descartada"
    }
   },
   {
    "esporte": "Futebol",
-   "liga": "Brasileirão",
-   "jogo": "Flamengo x Palmeiras",
-   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "liga": "La Liga - Spain",
+   "jogo": "Getafe x Levante",
+   "inicio": "2026-12-20T17:30:00Z",
    "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "Onexbet",
-   "odd": 3.0,
-   "odd_justa": 2.921,
-   "prob": 0.3423,
-   "ev": 0.027,
-   "stake": 3.37,
-   "stake_pct": 0.0034,
+   "selecao": "Levante",
+   "casa": "Betfair",
+   "odd": 3.5,
+   "odd_justa": 3.369,
+   "prob": 0.2968,
+   "ev": 0.039,
+   "stake": 77.95,
+   "stake_pct": 0.0078,
+   "unidades": 0.78,
    "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Flamengo",
-   "fora_time": "Palmeiras",
+   "n_casas": 21,
+   "e_melhor_odd": true,
+   "evento_id": "e37452b3e3fadd50727efd890672c99b",
+   "sport_key": "soccer_spain_la_liga",
+   "casa_time": "Getafe",
+   "fora_time": "Levante",
    "mercado_info": {
     "referencia": "Pinnacle",
-    "n_casas": 10,
+    "n_casas": 21,
     "odds_referencia": {
-     "Flamengo": 2.6,
-     "Palmeiras": 3.54,
-     "Draw": 2.88
+     "Getafe": 2.42,
+     "Levante": 3.29,
+     "Draw": 3.26
     },
     "prob_justa": {
-     "Flamengo": 0.3792,
-     "Palmeiras": 0.2785,
-     "Draw": 0.3423
+     "Getafe": 0.4036,
+     "Levante": 0.2968,
+     "Draw": 0.2996
     },
     "melhores": {
-     "Flamengo": {
-      "odd": 2.6,
-      "casa": "Pinnacle"
+     "Getafe": {
+      "odd": 2.47,
+      "casa": "1xBet"
      },
-     "Palmeiras": {
-      "odd": 3.54,
-      "casa": "Pinnacle"
+     "Levante": {
+      "odd": 3.5,
+      "casa": "Betfair"
      },
      "Draw": {
-      "odd": 3.06,
-      "casa": "Unibet Eu"
+      "odd": 3.35,
+      "casa": "Unibet (SE)"
      }
     }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2962,
+    "p_modelo": 0.3392,
+    "p_final": 0.3091,
+    "ev_ajustado": 0.0819,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/esp.1)",
+    "ultimos_5": [
+     "Getafe: 2026-12-03 L 1-0 fora vs Real Ávila; 2026-12-06 L 3-0 casa vs Valencia; 2026-12-10 W 4-1 casa vs Inter D'Escaldes; 2026-12-13 L 2-0 fora vs Real Sociedad; 2026-12-17 W 2-1 fora vs Ajax Amsterdam",
+     "Levante: 2026-11-23 D 1-1 casa vs Elche; 2026-11-27 L 3-1 casa vs Racing Santander; 2026-12-01 L 2-0 fora vs Antequera CF; 2026-12-05 L 2-1 fora vs Rayo Vallecano; 2026-12-12 D 3-3 casa vs Alavés"
+    ],
+    "tabela": [
+     "Levante: 17º, 13 pts em 16 jogos, saldo -8",
+     "Getafe: 18º, 13 pts em 16 jogos, saldo -18"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [
+     "Getafe (últimos 6 jogos): 0.50 gols pró e 1.83 contra por jogo; xG 0.95 pró e 2.12 contra",
+     "Levante (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.14 pró e 1.89 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [20/12 | BBC] Getafe vs Levante: Spanish La Liga stats & head-to-head",
+     "[alta] [20/12 | The New York Times] How to watch Levante vs. Getafe in the U.S.: TV channel and streaming options for December 20",
+     "[alta] [19/12 | BBC] Getafe Scores & Fixtures",
+     "[alta] [19/12 | ESPN] Real Madrid vs. Getafe (Jan 3, 2027) Odds and Spread",
+     "[média] [20/12 | Diario AS] Getafe vs Levante: previous stats | LALIGA EA Sports 2026/2027",
+     "[alta] [19/12 | ESPN] Levante vs. Valencia (Jan 2, 2027) Odds and Spread",
+     "[alta] [17/12 | ESPN Brasil] Levante - Elenco 2026-27",
+     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»",
+     "[alta] [16/12 | ESPN] Levante 2026-27 Season Spanish Copa del Rey Discipline Stats"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Probabilidade de mercado ajustada pelo método de Shin indica EV positivo de +8.2% para o Levante.",
+      "Ambas as equipes estão empatadas com 13 pontos na tabela, mas o Levante apresenta melhores métricas recentes de xG (1.14 pró contra 0.95 do Getafe).",
+      "O Levante possui odd de 3.5 na Betfair, superando a odd justa implícita pelo modelo combinado."
+     ],
+     "analise": "O confronto direto entre dois times na parte inferior da tabela apresenta um leve valor no Levante, sustentado por um EV positivo de 8.2% baseado nas probabilidades combinadas de mercado e modelo estatístico. As estatísticas recentes de xG mostram o Levante ligeiramente superior na criação ofensiva em relação ao Getafe. Com uma odd de 3.50 oferecida na Betfair, a aposta oferece margem adequada para o perfil de risco proposto.",
+     "prob_final": 0.309,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.25,
+     "confianca": "media",
+     "resumo": "Levante com EV+ de 8.2% e odd de 3.50 na Betfair contra o Getafe."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:52:13.212009+00:00",
+    "com_escalacao": false
    }
   },
   {
    "esporte": "Futebol",
-   "liga": "Brasileirão",
-   "jogo": "Flamengo x Palmeiras",
-   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "liga": "La Liga - Spain",
+   "jogo": "Getafe x Levante",
+   "inicio": "2026-12-20T17:30:00Z",
    "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "Betonlineag",
-   "odd": 2.99,
-   "odd_justa": 2.921,
-   "prob": 0.3423,
-   "ev": 0.0235,
-   "stake": 2.96,
-   "stake_pct": 0.003,
+   "selecao": "Levante",
+   "casa": "Matchbook",
+   "odd": 3.5,
+   "odd_justa": 3.369,
+   "prob": 0.2968,
+   "ev": 0.039,
+   "stake": 77.95,
+   "stake_pct": 0.0078,
+   "unidades": 0.78,
    "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "",
-   "sport_key": "",
-   "casa_time": "Flamengo",
-   "fora_time": "Palmeiras",
+   "n_casas": 21,
+   "e_melhor_odd": true,
+   "evento_id": "e37452b3e3fadd50727efd890672c99b",
+   "sport_key": "soccer_spain_la_liga",
+   "casa_time": "Getafe",
+   "fora_time": "Levante",
    "mercado_info": {
     "referencia": "Pinnacle",
-    "n_casas": 10,
+    "n_casas": 21,
     "odds_referencia": {
-     "Flamengo": 2.6,
-     "Palmeiras": 3.54,
-     "Draw": 2.88
+     "Getafe": 2.42,
+     "Levante": 3.29,
+     "Draw": 3.26
     },
     "prob_justa": {
-     "Flamengo": 0.3792,
-     "Palmeiras": 0.2785,
-     "Draw": 0.3423
+     "Getafe": 0.4036,
+     "Levante": 0.2968,
+     "Draw": 0.2996
     },
     "melhores": {
-     "Flamengo": {
-      "odd": 2.6,
-      "casa": "Pinnacle"
+     "Getafe": {
+      "odd": 2.47,
+      "casa": "1xBet"
      },
-     "Palmeiras": {
-      "odd": 3.54,
-      "casa": "Pinnacle"
+     "Levante": {
+      "odd": 3.5,
+      "casa": "Betfair"
      },
      "Draw": {
-      "odd": 3.06,
-      "casa": "Unibet Eu"
+      "odd": 3.35,
+      "casa": "Unibet (SE)"
      }
     }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.2962,
+    "p_modelo": 0.3392,
+    "p_final": 0.3091,
+    "ev_ajustado": 0.0819,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/esp.1)",
+    "ultimos_5": [
+     "Getafe: 2026-12-03 L 1-0 fora vs Real Ávila; 2026-12-06 L 3-0 casa vs Valencia; 2026-12-10 W 4-1 casa vs Inter D'Escaldes; 2026-12-13 L 2-0 fora vs Real Sociedad; 2026-12-17 W 2-1 fora vs Ajax Amsterdam",
+     "Levante: 2026-11-23 D 1-1 casa vs Elche; 2026-11-27 L 3-1 casa vs Racing Santander; 2026-12-01 L 2-0 fora vs Antequera CF; 2026-12-05 L 2-1 fora vs Rayo Vallecano; 2026-12-12 D 3-3 casa vs Alavés"
+    ],
+    "tabela": [
+     "Levante: 17º, 13 pts em 16 jogos, saldo -8",
+     "Getafe: 18º, 13 pts em 16 jogos, saldo -18"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [
+     "Getafe (últimos 6 jogos): 0.50 gols pró e 1.83 contra por jogo; xG 0.95 pró e 2.12 contra",
+     "Levante (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.14 pró e 1.89 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [20/12 | BBC] Getafe vs Levante: Spanish La Liga stats & head-to-head",
+     "[alta] [20/12 | The New York Times] How to watch Levante vs. Getafe in the U.S.: TV channel and streaming options for December 20",
+     "[alta] [19/12 | BBC] Getafe Scores & Fixtures",
+     "[alta] [19/12 | ESPN] Real Madrid vs. Getafe (Jan 3, 2027) Odds and Spread",
+     "[média] [20/12 | Diario AS] Getafe vs Levante: previous stats | LALIGA EA Sports 2026/2027",
+     "[alta] [19/12 | ESPN] Levante vs. Valencia (Jan 2, 2027) Odds and Spread",
+     "[alta] [17/12 | ESPN Brasil] Levante - Elenco 2026-27",
+     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»",
+     "[alta] [16/12 | ESPN] Levante 2026-27 Season Spanish Copa del Rey Discipline Stats"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Probabilidade de mercado ajustada pelo método de Shin indica EV positivo de +8.2% para o Levante.",
+      "Ambas as equipes estão empatadas com 13 pontos na tabela, mas o Levante apresenta melhores métricas recentes de xG (1.14 pró contra 0.95 do Getafe).",
+      "O Levante possui odd de 3.5 na Betfair, superando a odd justa implícita pelo modelo combinado."
+     ],
+     "analise": "O confronto direto entre dois times na parte inferior da tabela apresenta um leve valor no Levante, sustentado por um EV positivo de 8.2% baseado nas probabilidades combinadas de mercado e modelo estatístico. As estatísticas recentes de xG mostram o Levante ligeiramente superior na criação ofensiva em relação ao Getafe. Com uma odd de 3.50 oferecida na Betfair, a aposta oferece margem adequada para o perfil de risco proposto.",
+     "prob_final": 0.309,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.25,
+     "confianca": "media",
+     "resumo": "Levante com EV+ de 8.2% e odd de 3.50 na Betfair contra o Getafe."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:52:13.212009+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "La Liga - Spain",
+   "jogo": "Alavés x Elche CF",
+   "inicio": "2026-12-20T17:30:00Z",
+   "mercado": "h2h",
+   "selecao": "Draw",
+   "casa": "Unibet (NL)",
+   "odd": 3.85,
+   "odd_justa": 3.767,
+   "prob": 0.2655,
+   "ev": 0.022,
+   "stake": 38.57,
+   "stake_pct": 0.0039,
+   "unidades": 0.39,
+   "referencia": "Pinnacle",
+   "n_casas": 21,
+   "e_melhor_odd": false,
+   "evento_id": "b6df888a4e89e3e431437e7d5bc8c56b",
+   "sport_key": "soccer_spain_la_liga",
+   "casa_time": "Alavés",
+   "fora_time": "Elche CF",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 21,
+    "odds_referencia": {
+     "Alavés": 1.85,
+     "Elche CF": 4.64,
+     "Draw": 3.66
+    },
+    "prob_justa": {
+     "Alavés": 0.5252,
+     "Elche CF": 0.2094,
+     "Draw": 0.2655
+    },
+    "melhores": {
+     "Alavés": {
+      "odd": 1.88,
+      "casa": "Betfair"
+     },
+     "Elche CF": {
+      "odd": 4.8,
+      "casa": "Betfair"
+     },
+     "Draw": {
+      "odd": 3.94,
+      "casa": "1xBet"
+     }
+    }
+   },
+   "desajustada": false,
+   "analise": {
+    "p_mercado": 0.264,
+    "p_modelo": 0.2644,
+    "p_final": 0.2641,
+    "ev_ajustado": 0.0406,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/esp.1)",
+    "ultimos_5": [
+     "Alavés: 2026-11-28 W 2-1 fora vs Real Madrid; 2026-12-01 W 2-0 fora vs Gimnástica Torrelavega; 2026-12-04 D 2-2 casa vs Espanyol; 2026-12-12 D 3-3 fora vs Levante; 2026-12-16 W 3-0 fora vs Girona",
+     "Elche: 2026-11-23 D 1-1 fora vs Levante; 2026-11-28 L 3-2 casa vs Atlético Madrid; 2026-12-01 L 4-3 fora vs FC Cartagena; 2026-12-06 L 2-0 fora vs Osasuna; 2026-12-11 D 0-0 casa vs Sevilla"
+    ],
+    "tabela": [
+     "Alavés: 10º, 21 pts em 16 jogos, saldo +1",
+     "Elche: 19º, 12 pts em 16 jogos, saldo -9"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [
+     "Alaves (últimos 6 jogos): 1.83 gols pró e 2.17 contra por jogo; xG 1.83 pró e 1.76 contra",
+     "Elche (últimos 6 jogos): 0.50 gols pró e 1.50 contra por jogo; xG 0.92 pró e 1.32 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [18/12 | Yahoo Sports] PREVIEW | Alavés vs Elche CF: team news, lineups, predictions (La Liga 20/12)",
+     "[alta] [20/12 | ESPN] Alavés vs. Atlético Madrid (20 Dec, 2026) Live Score",
+     "[média] [20/12 | Diario AS] Alavés vs Elche: previous stats | LALIGA EA Sports 2026/2027",
+     "[alta] [18/12 | The New York Times] Alavés vs Valencia Box Score - January 06, 2027 - The Athletic",
+     "[média] [19/12 | Diario AS] Line up Alavés vs Elche, LALIGA EA Sports 2026/2027",
+     "[média] [19/12 | Yahoo Sports] Official: Elche name new manager",
+     "[alta] [20/12 | The New York Times] How to watch Elche CF vs. Deportivo Alaves in the U.S.: TV channel and streaming options for December 20",
+     "[alta] [19/12 | ESPN] D. Alaves vs. Elche CF (Matchday #17) 12/20/26 - Stream the Match Live",
+     "[baixa] [19/12 | Transfermarkt] Elche CF C",
+     "[baixa] [17/12 | Transfermarkt] Elche CF - Squad by competitive experience (Detailed view)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Elche CF nomeou um novo treinador recentemente conforme Yahoo Sports [média]",
+      "Alavés ocupa a 10ª posição com 21 pontos enquanto o Elche é o 19º com 12 pontos [alta]",
+      "Probabilidade combinada de mercado e modelo para o empate aponta para EV ajustado positivo de +4.1% [alta]"
+     ],
+     "analise": "O mercado e o modelo apontam para uma probabilidade de empate em torno de 26.4%, o que, combinado com a odd de 3.94 na 1xBet, gera um EV positivo relevante. A troca de treinador no Elche pode trazer uma postura mais reativa e defensiva fora de casa para buscar estabilidade. O Alavés tem apresentado jogos com muitos gols recentemente, mas o fator de mudança no comando técnico visitante adiciona volatilidade que favorece a divisão de pontos.",
+     "prob_final": 0.264,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.79,
+     "confianca": "media",
+     "resumo": "Empate com EV+ na 1xBet (@3.94) impulsionado pelo contexto de novo treinador no Elche."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T14:54:24.838906+00:00",
+    "com_escalacao": false
    }
   }
  ],
- "cota_restante": null,
- "cota_usada": null,
- "erros": []
+ "cota_restante": "396",
+ "cota_usada": "104",
+ "erros": [],
+ "analista": {
+  "rodou": "2026-12-20T14:50:26.023709+00:00",
+  "revisao": false,
+  "analisadas": 3,
+  "confirmadas": 3,
+  "descartadas": 2
+ }
 }
