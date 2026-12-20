@@ -328,7 +328,7 @@ Não precisa checar nem reescrever as informações: confie no grau dado e vá d
 Não invente nada que não esteja abaixo.
 Parta da probabilidade de MERCADO (Shin) e ajuste só por fatos de confiança alta/média que mudem o jogo (lesão/suspensão
 de titular importante, técnico novo, escalação reserva). EV = prob_final x odd - 1.
-Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 4,00). Com EV+ e confiança média, pode recomendar APOSTAR;
+Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). Com EV+ e confiança média, pode recomendar APOSTAR;
 reserve "NAO APOSTAR" para EV negativo ou fato grave contra a aposta.
 Responda APENAS com JSON válido, em português do Brasil:
 {"fatos_chave":["até 3 fatos que pesaram, com fonte"],
