@@ -802,7 +802,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -852,6 +852,41 @@ def capturar_fechamento(janela_min=15):
     return len(novos)
 
 
+def conferir_disponibilidade():
+    """5 e 15 min depois do alerta pré-jogo, reconsulta a odd na Kambi (Unibet) e anota se ainda estava lá.
+    A conferência sai quando a aposta já aparece na planilha do GitHub (o bot grava 1 a 4 min após detectar), por isso
+    a janela é larga e o minuto real fica anotado."""
+    agora = datetime.now(timezone.utc)
+    disp = _ler(bot.DISPONIBILIDADE, {})
+    alvo = {"5": [], "15": []}
+    for p in _planilha_pre():
+        if p.get("resultado") != "pendente" or "kambi" not in p.get("casa", "").lower() or not p.get("detectada"):
+            continue
+        if datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) <= agora:
+            continue  # jogo começou: a odd pré-jogo não existe mais
+        idade = (agora - datetime.fromisoformat(p["detectada"].replace("Z", "+00:00"))).total_seconds() / 60
+        d = disp.get(bot.chave_fech(p), {})
+        if "5" not in d and 5 <= idade < 14:
+            alvo["5"].append((p, idade))
+        elif "15" not in d and 15 <= idade < 40:
+            alvo["15"].append((p, idade))
+    n = 0
+    for k, ps in alvo.items():
+        if not ps:
+            continue
+        odds = coletor.conferir_kambi([p for p, _ in ps])
+        for p, idade in ps:
+            ch = bot.chave_fech(p)
+            if ch not in odds:
+                continue
+            disp.setdefault(ch, {"odd_alerta": p["odd"]})[k] = {"odd": odds[ch], "min": round(idade)}
+            n += 1
+    if n:
+        bot.DISPONIBILIDADE.write_text(json.dumps(disp, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"disponibilidade Unibet: {n} odd(s) conferida(s)", flush=True)
+    return n
+
+
 def pre_jogo_com_resultado(sh):
     """Conta apostas pré-jogo pendentes (versão do GitHub) cujo resultado já saiu na ESPN.
     Sem isso a planilha pré-jogo só era liquidada no agendamento de 2h, que o GitHub atrasa até 1h."""
@@ -896,7 +931,7 @@ def main(minutos):
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     por_jogo_nba = {}
     fim = time.monotonic() + minutos * 60
-    ult_fav = ult_liq = ult_git = ult_fech = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
+    ult_fav = ult_liq = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
     while time.monotonic() < fim:
         if time.monotonic() - ult_liq > 15 * 60:
             try:
@@ -925,6 +960,12 @@ def main(minutos):
             except Exception as e:
                 print(f"fechamento (CLV): {e}", flush=True)
             ult_fech = time.monotonic()
+        if time.monotonic() - ult_disp > 60:
+            try:
+                conferir_disponibilidade()
+            except Exception as e:
+                print(f"disponibilidade Unibet: {e}", flush=True)
+            ult_disp = time.monotonic()
         if time.monotonic() - ult_git > 10 * 60:
             guardar_no_github()
             ult_git = time.monotonic()

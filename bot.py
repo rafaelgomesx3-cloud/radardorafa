@@ -323,6 +323,29 @@ def unificar_inicio(plan, ref=()):
 FECHAMENTO = RAIZ / "dados" / "fechamento.json"
 
 
+DISPONIBILIDADE = RAIZ / "dados" / "disponibilidade.json"
+
+
+def aplicar_disponibilidade(plan):
+    """A odd ainda estava na Unibet 5 e 15 min depois do alerta? (conferida pelo monitor ao vivo). Mede se o valor
+    anotado dava para pegar de verdade: boa parte do valor vem da Kambi demorar a corrigir, e isso dura pouco."""
+    try:
+        disp = json.loads(DISPONIBILIDADE.read_text(encoding="utf-8"))
+    except Exception:
+        return plan
+    for p in plan:
+        d = disp.get(chave_fech(p))
+        if not d:
+            continue
+        for k in ("5", "15"):
+            if k in d:
+                odd = d[k].get("odd")
+                p[f"odd_{k}min"] = odd
+                p[f"disp_{k}min"] = bool(odd and odd >= p["odd"] - 0.005)
+                p[f"min_conf_{k}"] = d[k].get("min")
+    return plan
+
+
 def chave_fech(p):
     return f"{p.get('evento_id')}|{p['mercado']}|{p['selecao']}"
 
@@ -580,10 +603,12 @@ def salvar_planilha(plan):
     unificar_inicio(plan)
     marcar_extras(plan)
     aplicar_fechamento(plan)
+    aplicar_disponibilidade(plan)
     PLANILHA.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     num = lambda x: f"{x:.2f}".replace(".", ",") if isinstance(x, (int, float)) else x
     cab = ["Detectada", "Início", "Esporte", "Liga", "Jogo", "Mercado", "Seleção", "Casa", "Odd", "Odd justa",
-           "EV %", "Stake R$", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)", "Linha", "Odd fechamento (Pinnacle justa)", "CLV %"]
+           "EV %", "Stake R$", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)", "Linha", "Odd fechamento (Pinnacle justa)", "CLV %",
+           "Odd 5 min depois", "Disponível 5 min", "Odd 15 min depois", "Disponível 15 min"]
     linhas = [";".join(cab)]
     for p in plan:
         dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(TZ_BR).strftime("%d/%m/%Y %H:%M")
@@ -592,7 +617,9 @@ def salvar_planilha(plan):
             MERCADOS_PT.get(p["mercado"], p["mercado"]), "Empate" if p["selecao"] == "Draw" else p["selecao"], p["casa"],
             num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["placar"], p["resultado"],
             num(p["lucro"]), num(p["lucro_unidade"]), "extra" if p.get("extra") else "principal",
-            num(p.get("odd_fech", "")), num(p["clv"] * 100) if p.get("clv") is not None else ""]))
+            num(p.get("odd_fech", "")), num(p["clv"] * 100) if p.get("clv") is not None else "",
+            num(p.get("odd_5min", "")), {True: "sim", False: "não"}.get(p.get("disp_5min"), ""),
+            num(p.get("odd_15min", "")), {True: "sim", False: "não"}.get(p.get("disp_15min"), "")]))
     PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
 MERCADOS_PT = {"btts": "Ambas marcam", "h2h": "Vencedor (1x2)", "totals": "Total (gols/pontos)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time", "pontos_time": "Pontos do time", "pontos_1t": "Pontos 1º tempo", "pontos_1t_time": "Pontos do time 1º tempo", "pontos_q1": "Pontos 1º quarto", "pontos_q1_time": "Pontos do time 1º quarto", "pontos_q2": "Pontos 2º quarto", "pontos_q3": "Pontos 3º quarto", "pontos_q4": "Pontos 4º quarto"}
 TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)

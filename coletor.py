@@ -593,3 +593,57 @@ def fechamento(apostas):
             out[bot.chave_fech(p)] = {"odd_justa": round(1 / pr, 3), "prob": round(pr, 4), "capturada": agora.isoformat(timespec="seconds"),
                                       "min_antes": round((ini - agora).total_seconds() / 60)}
     return out
+
+
+# ---------------------------------------------------------------- disponibilidade da odd na Kambi (Unibet)
+def odd_kambi(p, of):
+    """Odd atual da Kambi para a seleção da aposta p (ofertas of de kambi_ofertas), ou None se saiu do ar."""
+    m, sel = p["mercado"], p["selecao"]
+    if m in ("h2h", "btts"):
+        return of[m].get(sel)
+    linha = _num_final(sel)
+    if linha is None:
+        return None
+    if m == "spreads":
+        time_ = sel[: sel.rfind(" ")].strip()
+        if time_ == p["casa_time"]:
+            return (of["spreads"].get(linha) or {}).get("home")
+        return (of["spreads"].get(-linha) or {}).get("away")
+    lado = "Over" if " Over " in f" {sel} " else "Under" if " Under " in f" {sel} " else None
+    if not lado:
+        return None
+    time_ = sel[: sel.find(lado)].strip()
+    if m in ("totals", "escanteios", "chutes_gol", "finalizacoes"):
+        return (of[m].get(linha) or {}).get(lado)
+    if m in ("escanteios_time", "chutes_gol_time", "finalizacoes_time"):
+        return (of[m].get((time_, linha)) or {}).get(lado)
+    if m in _PER_FECH:
+        side = None
+        if m.endswith("_time") or m == "pontos_time":
+            side = "home" if time_ == p["casa_time"] else "away" if time_ == p["fora_time"] else None
+            if side is None:
+                return None
+        return ((of["parciais"].get((_PER_FECH[m], side)) or {}).get(linha) or {}).get(lado)
+    return None
+
+
+def conferir_kambi(apostas):
+    """Reconsulta na Kambi a odd de cada aposta (só as da nossa API, evento_id 'k...'). {chave: odd atual ou None}."""
+    import bot
+    out, cache = {}, {}
+    for p in apostas:
+        eid = str(p.get("evento_id", ""))
+        if not eid.startswith("k") or "kambi" not in p.get("casa", "").lower():
+            continue
+        if eid not in cache:
+            try:
+                cache[eid] = kambi_ofertas({"id": eid[1:], "homeName": p["casa_time"], "awayName": p["fora_time"]})
+                time.sleep(0.15)
+            except Exception:
+                cache[eid] = None  # evento saiu do ar
+        of = cache[eid]
+        try:
+            out[bot.chave_fech(p)] = odd_kambi(p, of) if of else None
+        except Exception:
+            out[bot.chave_fech(p)] = None
+    return out

@@ -59,6 +59,18 @@ def main():
               ("Pré-jogo: " + clv(plan), False)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan if p.get("clv") is not None}):
         linhas.append((f"  {gname}: " + clv([p for p in plan if GRUPO.get(p["mercado"], p["mercado"]) == gname]), False))
+    # a odd ainda estava na Unibet 5 e 15 min depois? (o valor anotado dava para pegar de verdade?)
+    linhas += [("", False), ("Odd ainda disponível na Unibet:", True)]
+    for k in ("5", "15"):
+        conf = [p for p in plan if p.get(f"disp_{k}min") is not None]
+        if not conf:
+            linhas.append((f"  {k} min depois: sem conferência ainda", False))
+            continue
+        sim = [p for p in conf if p[f"disp_{k}min"]]
+        nao = [p for p in conf if not p[f"disp_{k}min"]]
+        linhas += [(f"  {k} min depois: {len(sim)}/{len(conf)} ({len(sim) / len(conf) * 100:.0f}%) ainda disponíveis", False),
+                   (f"    disponíveis: " + clv(sim) + " | " + resumo(sim, un), False),
+                   (f"    já tinham caído: " + clv(nao) + " | " + resumo(nao, un), False)]
     for esp in ("Futebol", "Basquete"):
         if any(p.get("esporte") == esp and p.get("clv") is not None for p in plan):
             linhas.append((f"  {esp}: " + clv([p for p in plan if p.get("esporte") == esp]), False))
