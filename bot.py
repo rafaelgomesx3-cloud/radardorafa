@@ -274,6 +274,43 @@ def resolver_conflitos(apostas, plan=()):
     return out
 
 
+def equilibrar_exposicao(plan, cfg, agora=None):
+    """Equilíbrio de capital: no máximo exposicao_max_jogo da banca por jogo (linhas do mesmo jogo são correlacionadas)
+    e exposicao_max_dia por dia. Quando passa, o stake é dividido proporcional ao Kelly de cada linha (que já pesa o EV).
+    Só mexe em apostas pendentes de jogos que ainda não começaram; o original fica em stake_kelly."""
+    from collections import defaultdict
+    agora = agora or datetime.now(timezone.utc)
+    banca = cfg["banca"]
+    cap_j, cap_d = banca * cfg.get("exposicao_max_jogo", 0.05), banca * cfg.get("exposicao_max_dia", 0.30)
+    ini = lambda p: datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+    pend = [p for p in plan if p["resultado"] == "pendente"]
+    fut = [p for p in pend if ini(p) > agora]
+    for p in fut:
+        p.setdefault("stake_kelly", p["stake"])
+        p["stake"] = p["stake_kelly"]
+    jogos = defaultdict(list)
+    for p in fut:
+        jogos[chave_jogo(p)].append(p)
+    for ch, ps in jogos.items():
+        fixo = sum(p["stake"] for p in pend if p not in fut and chave_jogo(p) == ch)
+        tot = sum(p["stake"] for p in ps)
+        f = max(0.0, min(1.0, (cap_j - fixo) / tot)) if tot else 1.0
+        for p in ps:
+            p["stake"] = round(p["stake"] * f, 2)
+    dias = defaultdict(list)
+    for p in fut:
+        dias[p["inicio"][:10]].append(p)
+    for d, ps in dias.items():
+        fixo = sum(p["stake"] for p in pend if p not in fut and p["inicio"][:10] == d)
+        tot = sum(p["stake"] for p in ps)
+        f = max(0.0, min(1.0, (cap_d - fixo) / tot)) if tot else 1.0
+        for p in ps:
+            p["stake"] = round(p["stake"] * f, 2)
+    for p in fut:
+        p["stake_pct"] = round(p["stake"] / banca, 4)
+    return plan
+
+
 def registrar_planilha(res):
     """Anota cada value bet nova (uma linha por jogo + mercado + seleção, com a melhor odd encontrada)."""
     if res.get("demo"):
@@ -310,6 +347,13 @@ def registrar_planilha(res):
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada"))})
         novas += 1
+    cfg = carregar_config()
+    plan = equilibrar_exposicao(plan, cfg)
+    st = {(p["evento_id"], p["mercado"], p["selecao"]): p["stake"] for p in plan}
+    for a in res["apostas"]:  # o alerta do Telegram sai com o stake já equilibrado
+        k = (a.get("evento_id"), a["mercado"], a["selecao"])
+        if k in st:
+            a["stake"], a["stake_pct"] = st[k], round(st[k] / cfg["banca"], 4)
     salvar_planilha(plan)
     return novas
 

@@ -857,7 +857,21 @@ def main(minutos):
                     print(f"nba ao vivo: {ex}", flush=True)
             if al:
                 plan = _ler(PLAN_AV, [])
+            pre = bot.ler_planilha() if al else []
+            cap_j = cfg["banca"] * cfg.get("exposicao_max_jogo", 0.05)
             for linha, linhas in al:
+                # equilíbrio de capital: pré-jogo + ao vivo do mesmo jogo somados não passam do teto por jogo
+                ch = bot.chave_jogo(linha)
+                usado = sum(p["stake"] for p in pre + plan if p.get("resultado") == "pendente" and bot.chave_jogo(p) == ch)
+                livre = round(cap_j - usado, 2)
+                if livre < cfg.get("unidade", 100) * 0.2:
+                    print(f"teto do jogo atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+                    continue
+                if linha["stake"] > livre:
+                    linha["stake_kelly"], linha["stake"] = linha["stake"], livre
+                    linha["stake_pct"] = round(livre / cfg["banca"], 4)
+                    linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {livre / cfg['banca'] * 100:.1f}% da banca = R$ {livre:.0f} (teto do jogo)", t), b)
+                              if "R$" in t and t.startswith("EV") else (t, b) for t, b in linhas]
                 if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
                     bot.enviar(cfg, linhas)
                 plan.append(linha)
