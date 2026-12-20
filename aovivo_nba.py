@@ -223,11 +223,16 @@ def checar(cfg, avisados, por_jogo):
             nome_a = e["homeName"] if lado_atras == "home" else e["awayName"]
             info_q4 = nba_perfil.q4_info(nome_a, "casa" if lado_atras == "home" else "fora")
             n_atras = nec.get(lado_atras)
-            if (info_q4 and info_q4["saldo_q4"] >= cfg.get("nba_q4_saldo_min", 2.5) and info_q4["pct_q4"] >= cfg.get("nba_q4_pct_min", 0.6)
-                    and not (n_atras and n_atras["sem_objetivo"])):
+            # clutch exige amostra (6+ jogos apertados), 65%+ de vitórias neles e Q4 que não seja negativo
+            clutch = bool(info_q4 and info_q4["clutch_j"] >= 6 and info_q4["clutch_v"] / info_q4["clutch_j"] >= cfg.get("nba_clutch_min", 0.65)
+                          and info_q4["saldo_q4"] >= 0)
+            q4_bom = bool(info_q4 and info_q4["saldo_q4"] >= cfg.get("nba_q4_saldo_min", 2.5) and info_q4["pct_q4"] >= cfg.get("nba_q4_pct_min", 0.6))
+            if info_q4 and (q4_bom or clutch) and not (n_atras and n_atras["sem_objetivo"]):
                 q4_lado = lado_atras
                 q4_txt = (f"{info_q4['time']} {'em casa' if lado_atras == 'home' else 'fora'}: vence o Q4 em {info_q4['pct_q4']:.0%} dos jogos "
-                          f"({info_q4['saldo_q4']:+.1f} de saldo)" + (f"; virou {info_q4['viradas']} de {info_q4['atras_q3']} vezes que perdia após o Q3" if info_q4["atras_q3"] else ""))
+                          f"({info_q4['saldo_q4']:+.1f} de saldo)"
+                          + (f"; clutch {info_q4['clutch_v']}-{info_q4['clutch_j'] - info_q4['clutch_v']} com até 5 pts no fim do Q3" if info_q4["clutch_j"] else "")
+                          + (f"; virou {info_q4['viradas']} de {info_q4['atras_q3']} vezes que perdia após o Q3" if info_q4["atras_q3"] else ""))
         if q4_lado:
             melhor = None
             for merc, tipo, rot, odd, pj, pk, lado in cands:
@@ -251,7 +256,7 @@ def checar(cfg, avisados, por_jogo):
                                  "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                                  "placar_alerta": f"{pc} x {pf}", "momento": q4_txt, "placar": "", "resultado": "pendente",
                                  "lucro": 0.0, "lucro_unidade": 0.0},
-                                [("", False), ("🔴 🏀 Q4 forte · NBA", True),
+                                [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + " · NBA", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
                                  (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                  (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),

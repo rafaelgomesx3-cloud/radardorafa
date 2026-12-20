@@ -147,6 +147,8 @@ def q4_info(nome, lado):
     saldo = [f[3] - s[3] for f, s in g]
     atras = [(f, s) for f, s in g if sum(f[:3]) < sum(s[:3])]
     viradas = [1 for f, s in atras if sum(f) > sum(s)]
-    return {"time": k, "jogos": len(g), "saldo_q4": statistics.mean(saldo),
+    perto = [(f, s) for f, s in g if abs(sum(f[:3]) - sum(s[:3])) <= 5]  # clutch: chegou ao Q4 com até 5 de diferença
+    return {"clutch_j": len(perto), "clutch_v": sum(1 for f, s in perto if sum(f) > sum(s)),
+            "time": k, "jogos": len(g), "saldo_q4": statistics.mean(saldo),
             "pct_q4": sum(1 for x in saldo if x > 0) / len(g),
             "atras_q3": len(atras), "viradas": len(viradas)}

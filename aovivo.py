@@ -284,7 +284,7 @@ def perfil_times(liga_nome, casa, fora):
     return {"cenario": cen, "txt": txt, "over": bool(liga_over or times_over), "over_txt": over_txt}
 
 
-def _melhor_over(K, P, gc, gf, cfg, ev_min):
+def _melhor_over(K, P, gc, gf, cfg, ev_min, ev_max=None):
     """Melhor linha de Over de gols (maior EV) acima do placar atual, com Pinnacle e Kambi de acordo."""
     melhor = None
     for linha, k in K["gols"].items():
@@ -296,7 +296,7 @@ def _melhor_over(K, P, gc, gf, cfg, ev_min):
             continue
         odd = k["Over"]
         evp = justa["Over"] * odd - 1
-        if (ev_min <= evp <= cfg.get("ev_maximo", 0.15) and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
+        if (ev_min <= evp <= (ev_max or cfg.get("ev_maximo", 0.15)) and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
                 and (not melhor or evp > melhor[2])):
             melhor = (linha, odd, evp, justa["Over"])
     return melhor
@@ -386,7 +386,7 @@ def _msg(cfg, tipo, liga, casa, gc, gf, fora, minuto, aposta, odd, pj, evp, moti
     """Alerta enxuto: o quê, onde, quanto e por quê (detalhes completos ficam na planilha do site)."""
     minima = 1 / pj * (1 + cfg.get("aovivo_ev_minimo", 0.03))
     return [("", False), (f"🔴 {tipo} · {liga}", True),
-            (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
+            (f"{casa} {gc}x{gf} {fora} · " + ("intervalo" if minuto == "Int" else f"{minuto}'"), False),
             (f"➡️ {aposta} @ {odd:.2f} (Unibet) · mín {minima:.2f}", True),
             (f"EV {evp * 100:.1f}% · {_stake(cfg, evp, odd)}", False),
             (f"📌 {motivo}", False)]
@@ -452,10 +452,23 @@ def checar(cfg, fav, avisados):
             if min(fv["odd_casa"], fv["odd_fora"]) > cfg.get("aovivo_favorito_max", 1.80):
                 lado_fav_pre = None
         atras = "casa" if gc < gf else "fora" if gf < gc else None
-        reage = bool(atras and (precisa[atras] or lado_fav_pre == atras))  # quem perde precisa do resultado ou é favorito
+        lg_espn = __import__("analista").ESPN.get(sk)
+        bom_reacao, txt_reacao = futebol_perfil.reacao(lg_espn, casa if atras == "casa" else fora, atras) if atras else (False, "")
+        # quem perde precisa do resultado, é favorito ou costuma buscar o resultado quando sai atrás
+        # reação sozinha só vale perdendo por 1 (com 2 gols exige necessidade ou favoritismo)
+        reage = bool(atras and (precisa[atras] or lado_fav_pre == atras or (bom_reacao and abs(gc - gf) == 1)))
         # motivação: 3+ gols de diferença = jogo decidido (perdedor desanima, vencedor administra);
         # 2 gols só segue se quem perde precisa do resultado ou é favorito/super favorito
         if abs(gc - gf) >= 3 or (abs(gc - gf) == 2 and not reage):
+            continue
+
+        # ---- INTERVALO: relógio parado no fim do 1º tempo -> lê o 1º tempo inteiro (rendimento, expulsões),
+        #      tabela, mando e favorito; alerta se houver EV+ (ou odd desajustada) contra a Pinnacle
+        clock = live.get("matchClock") or {}
+        pid = str(clock.get("periodId", "")).upper()
+        if pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False):
+            if cfg.get("aovivo_intervalo", True):
+                alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao)
             continue
 
         # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
@@ -496,7 +509,8 @@ def checar(cfg, fav, avisados):
                         quem = casa if atras == "casa" else fora
                         alertas.append((_linha(cfg, e, liga, "Jogo aberto", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
                                         _msg(cfg, "🔓 Jogo aberto", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, pj, evp,
-                                             f"{quem} " + ("precisa vencer" if precisa[atras] else "era o favorito") + " e pressiona; " + perf["over_txt"].split(";")[0])))
+                                             f"{quem} " + ("precisa vencer" if precisa[atras] else "era o favorito" if lado_fav_pre == atras else "costuma reagir") + " e pressiona; "
+                                             + (txt_reacao + "; " if txt_reacao else "") + perf["over_txt"].split(";")[0])))
 
             # ---- GOL TARDIO: 60-80', placar aberto a 1 gol (ou empate), os dois times com gol depois dos 70' em muitos jogos
             #      (no mando de hoje) e jogo vivo agora -> Over (mais um gol)
@@ -600,8 +614,68 @@ def checar(cfg, fav, avisados):
             alertas.append((_linha(cfg, e, liga, f"{tipo.capitalize()} perdendo", "h2h",
                                    (casa if s_ == "home" else fora) if s_ != "draw" else "Draw", odd, justa[s_], evp, minuto, gc, gf, mom),
                             _msg(cfg, ("⭐ Super favorito" if tipo == "SUPER FAVORITO" else "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
-                                 rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona")))
+                                 rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
     return alertas
+
+
+def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao=""):
+    ev = e["event"]
+    k_iv = f"{ev['id']}|intervalo"
+    if k_iv in avisados:
+        return []
+    h = HIST.get(ev["id"]) or []
+    st = h[-1][1] if h else {}
+    if st.get("verm_c") or st.get("verm_f"):
+        return []  # expulsão muda o jogo: fora
+    ch_c, ch_f, sg_c, sg_f = (st.get(x) for x in ("chutes_c", "chutes_f", "gol_c", "gol_f"))
+    ca_c, ca_f = st.get("cantos_c") or 0, st.get("cantos_f") or 0
+    tem_chutes = None not in (ch_c, ch_f, sg_c, sg_f)
+    ev_min, desaj_min, desaj_max = cfg.get("intervalo_ev_minimo", 0.03), cfg.get("desajuste_ev_minimo", 0.08), cfg.get("desajuste_ev_maximo", 0.25)
+    rend = (f"1º tempo: chutes {ch_c:g}-{ch_f:g}, no gol {sg_c:g}-{sg_f:g}, escanteios {ca_c}-{ca_f}" if tem_chutes
+            else f"1º tempo: escanteios {ca_c}-{ca_f}")
+    out = []
+    try:
+        K = kambi_totais_ao_vivo(ev["id"])
+    except Exception:
+        K = {"gols": {}, "escanteios": {}}
+    # A) 2º tempo com gols: 1º tempo movimentado + liga/times over (ou quem perde precisa reagir)
+    movimentado = (ch_c + ch_f >= 10 and sg_c + sg_f >= 4) if tem_chutes else ca_c + ca_f >= 7
+    if movimentado and abs(gc - gf) <= 2:
+        perf = perfil_times(liga, casa, fora)
+        if (perf and perf["over"]) or reage:
+            m = _melhor_over(K, P, gc, gf, cfg, ev_min, desaj_max)
+            if m and m[0] == gc + gf + 0.5 or (m and m[2] >= desaj_min):
+                linha, odd, evp, pj = m
+                tipo = "⚡ Intervalo (desajustada)" if evp > cfg.get("ev_maximo", 0.15) or evp >= desaj_min else "⏸️ Intervalo"
+                motivo = rend + ("; " + perf["over_txt"].split(";")[0] if perf and perf["over"] else "; quem perde precisa reagir")
+                out.append((_linha(cfg, e, liga, "Intervalo", "totals", f"Over {linha:g}", odd, pj, evp, 45, gc, gf, None),
+                            _msg(cfg, tipo, liga, casa, gc, gf, fora, "Int", f"Over {linha:g} gols", odd, pj, evp, motivo)))
+    # B) favorito perdendo/empatando no intervalo, mas mandando no 1º tempo
+    if not out and lado_fav and tem_chutes and len(P.get("h2h") or {}) == 3:
+        a, b = ("c", "f") if lado_fav == "casa" else ("f", "c")
+        chf, cho, sgf = st[f"chutes_{a}"], st[f"chutes_{b}"], st[f"gol_{a}"]
+        nec_fav = nec_c if lado_fav == "casa" else nec_f
+        nao_vence = (gc <= gf) if lado_fav == "casa" else (gf <= gc)
+        if (nao_vence and abs(gc - gf) <= 1 and chf >= 6 and chf >= 1.5 * max(1, cho) and sgf >= 3
+                and not (nec_fav and nec_fav["sem_objetivo"])):
+            bo = next((x for x in e.get("betOffers", []) if x.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
+            mapa = {"OT_ONE": "home", "OT_CROSS": "draw", "OT_TWO": "away"}
+            kodds = {mapa[o["type"]]: o["odds"] / 1000 for o in (bo or {}).get("outcomes", []) if o.get("type") in mapa and o.get("odds")}
+            if len(kodds) == 3:
+                justa, kp = coletor._shin(P["h2h"]), coletor._shin(kodds)
+                s_ = "home" if lado_fav == "casa" else "away"
+                odd = kodds[s_]
+                evp = justa[s_] * odd - 1
+                if (max(abs(kp[x] - justa[x]) for x in justa) <= cfg.get("aovivo_divergencia_max", 0.10)
+                        and (ev_min <= evp <= cfg.get("ev_maximo", 0.15) or desaj_min <= evp <= desaj_max)
+                        and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
+                    nome = casa if s_ == "home" else fora
+                    out.append((_linha(cfg, e, liga, "Intervalo", "h2h", nome, odd, justa[s_], evp, 45, gc, gf, None),
+                                _msg(cfg, "⏸️ Intervalo · favorito", liga, casa, gc, gf, fora, "Int", f"{nome} vence", odd, justa[s_], evp,
+                                     f"{rend}; {nome} era o favorito e dominou" + (f"; {txt_reacao}" if txt_reacao else ""))))
+    if out:
+        avisados.append(k_iv)
+    return out[:1]
 
 
 def guardar_no_github():

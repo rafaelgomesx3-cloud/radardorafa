@@ -82,16 +82,39 @@ def mando(lg, nome, lado):
     mp = [m for j in sel for m in (j[6] if lado == "casa" else j[7])]
     ms = [m for j in sel for m in (j[7] if lado == "casa" else j[6])]
     pub = [j[5] for j in jogos if j[1] == k and j[5]]
+    # reação: jogos (neste mando) em que esteve perdendo -> quantos terminaram empatados ou virados
+    atras, recup, viradas = 0, 0, 0
+    for j in sel:
+        meus, deles = (j[6], j[7]) if lado == "casa" else (j[7], j[6])
+        seq = sorted([(m, 1) for m in meus] + [(m, -1) for m in deles])
+        saldo, esteve = 0, False
+        for _, v in seq:
+            saldo += v
+            esteve = esteve or saldo < 0
+        if esteve:
+            atras += 1
+            fim = len(meus) - len(deles)
+            recup += fim >= 0
+            viradas += fim > 0
     todos = [j for j in jogos if k in (j[1], j[2])]
     return {"time": k, "jogos": len(sel), "pro": gp / len(sel), "contra": gs / len(sel),
             "tarde_pro": (sum(1 for m in mp if m >= 76) / len(mp)) if mp else None,
             "tarde_contra": (sum(1 for m in ms if m >= 76) / len(ms)) if ms else None,
             "publico": (sum(pub) / len(pub)) if pub else None,
+            "atras": atras, "recuperou": recup, "viradas": viradas,
             # % de jogos (neste mando) com pelo menos 1 gol depois dos 70' (qualquer time) e com gol do próprio time
             "jogos_gol_70": sum(1 for j in sel if any(m >= 71 for m in j[6] + j[7])) / len(sel),
             "jogos_marcou_70": sum(1 for j in sel if any(m >= 71 for m in (j[6] if lado == "casa" else j[7]))) / len(sel),
             "geral_pro": sum((j[3] if j[1] == k else j[4]) for j in todos) / len(todos),
             "geral_contra": sum((j[4] if j[1] == k else j[3]) for j in todos) / len(todos)}
+
+
+def reacao(lg, nome, lado):
+    """(bom de reação?, texto): recupera pontos em >= 50% das vezes que sai atrás (mín. 4) neste mando."""
+    m = mando(lg, nome, lado) if lg else None
+    if not m or m["atras"] < 4:
+        return False, ""
+    return m["recuperou"] / m["atras"] >= 0.5, f"{m['time']} buscou {m['recuperou']} de {m['atras']} jogos em que saiu atrás ({'casa' if lado == 'casa' else 'fora'})"
 
 
 def media_liga(lg):
@@ -109,6 +132,8 @@ def mando_txt(lg, nome, lado):
         return None
     t = (f"{m['time']} {'em casa' if lado == 'casa' else 'fora de casa'} ({m['jogos']} jogos): {m['pro']:.2f} gols feitos e "
          f"{m['contra']:.2f} sofridos por jogo (no geral {m['geral_pro']:.2f} x {m['geral_contra']:.2f})")
+    if m["atras"]:
+        t += f" | saiu atrás {m['atras']}x: buscou {m['recuperou']} (virou {m['viradas']})"
     t += f" | gol depois dos 70' em {m['jogos_gol_70']:.0%} dos jogos (marcou em {m['jogos_marcou_70']:.0%})"
     if m["tarde_pro"] is not None:
         t += f" | {m['tarde_pro']:.0%} dos gols feitos e {(m['tarde_contra'] or 0):.0%} dos sofridos depois dos 75' (com acréscimos)"
