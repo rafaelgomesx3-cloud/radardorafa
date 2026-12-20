@@ -803,7 +803,7 @@ def main(minutos):
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     por_jogo_nba = {}
     fim = time.monotonic() + minutos * 60
-    ult_fav = ult_liq = ult_git = time.monotonic() * 0
+    ult_fav = ult_liq = ult_git = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
     while time.monotonic() < fim:
         if time.monotonic() - ult_liq > 15 * 60:
             try:
