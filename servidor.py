@@ -77,7 +77,7 @@ class H(BaseHTTPRequestHandler):
             b = bot.PLANILHA_CSV.read_bytes() if bot.PLANILHA_CSV.exists() else b""
             self.send_response(200)
             self.send_header("Content-Type", "text/csv; charset=utf-8")
-            self.send_header("Content-Disposition", "attachment; filename=planilha-value-bets.csv")
+            self.send_header("Content-Disposition", "attachment; filename=planilha-radar-do-rafa.csv")
             self.end_headers()
             self.wfile.write(b)
         else:
