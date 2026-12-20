@@ -640,8 +640,6 @@ def checar(cfg, fav, avisados):
         nec_fav = nec_c if lado_fav == "casa" else nec_f
         if nec_fav and nec_fav["sem_objetivo"]:
             continue  # favorito sem nada a disputar no campeonato: pode não reagir
-        if lesao_recente(ev["id"], lado_fav, minuto):
-            continue  # titular do favorito acabou de sair lesionado
         tipo = "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
         time_fav = casa if lado_fav == "casa" else fora
         bo = next((b for b in e.get("betOffers", []) if b.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
@@ -714,7 +712,7 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
         nao_vence = (gc <= gf) if lado_fav == "casa" else (gf <= gc)
         posse_ok = st.get(f"posse_{a}") is None or st[f"posse_{a}"] >= 55
         if (nao_vence and abs(gc - gf) <= 1 and chf >= 6 and chf >= 1.5 * max(1, cho) and sgf >= 3 and posse_ok
-                and not lesao_recente(ev["id"], lado_fav, 45, 45) and not (nec_fav and nec_fav["sem_objetivo"])):
+                and not (nec_fav and nec_fav["sem_objetivo"])):
             bo = next((x for x in e.get("betOffers", []) if x.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
             mapa = {"OT_ONE": "home", "OT_CROSS": "draw", "OT_TWO": "away"}
             kodds = {mapa[o["type"]]: o["odds"] / 1000 for o in (bo or {}).get("outcomes", []) if o.get("type") in mapa and o.get("odds")}
