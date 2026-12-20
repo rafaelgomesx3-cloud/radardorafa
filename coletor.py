@@ -48,6 +48,7 @@ LIGAS_BASQ = [
     ("EuroLeague", 382, "basketball/euroleague", "basketball_euroleague", None),
 ]
 PERFIL_BASQ = {"NBA": "nba", "EuroLeague": "euroleague"}
+METODO_BTTS = []  # jogos que passaram no método Ambas Marcam (com ou sem valor na Kambi): o bot busca odds melhores
 
 
 def _json(url, timeout=25):
@@ -315,6 +316,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     agora = datetime.now(timezone.utc)
     fim_dia = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59).astimezone(timezone.utc)
     apostas, eventos, erros = [], 0, []
+    METODO_BTTS.clear()
     casa_nome = "Unibet (Kambi)"
     for nome, pin_id, kpath, sport_key, fd in LIGAS + LIGAS_BASQ:
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
@@ -404,6 +406,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                             "prob_justa": {k: round(v, 4) for k, v in pj_.items()}, "metodo_btts": met["txt"],
                             "melhores": {k: {"odd": v, "casa": casa_nome} for k, v in of["btts"].items()}}
                     cand.append(("btts", "Sim", of["btts"]["Sim"], pj_["Sim"], info, False))
+                    METODO_BTTS.append({"base": dict(base), "p_sim": pj_["Sim"], "info": info})
             if pj and pj.get("spreads") and of["spreads"]:  # handicap (basquete): referência Pinnacle
                 for linha, lados in pj["spreads"].items():
                     k = of["spreads"].get(linha)

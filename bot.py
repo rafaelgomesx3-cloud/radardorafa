@@ -454,6 +454,79 @@ def alertar(cfg, res):
         ALERTADOS.write_text(json.dumps(sorted(ja)[-3000:], ensure_ascii=False), encoding="utf-8")
     return len(novas)
 
+BTTS_USO = RAIZ / "dados" / "btts_odds_api.json"
+
+
+def btts_odds_api(cfg, r, metodo):
+    """Ambas Marcam: nos jogos que passaram no método, busca na The Odds API a melhor odd do "Sim" entre as casas
+    (no máximo `btts_odds_api_dia` consultas por dia, 1 crédito cada). Preço justo continua sendo a Pinnacle."""
+    if not cfg.get("api_key") or not metodo:
+        return "nada a consultar"
+    hoje = datetime.now(TZ_BR).date().isoformat()
+    uso = json.loads(BTTS_USO.read_text(encoding="utf-8")) if BTTS_USO.exists() else {}
+    if uso.get("dia") != hoje:
+        uso = {"dia": hoje, "usadas": 0, "jogos": []}
+    limite = int(cfg.get("btts_odds_api_dia", 5))
+    excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])]
+    agora = datetime.now(timezone.utc)
+    ja = {(a["jogo"], a["mercado"]) for a in r["apostas"] if a.get("origem") == "btts_api"}
+    eventos_api, novas = {}, 0
+    from analista import casar
+    for m in sorted(metodo, key=lambda x: x["base"]["inicio"]):
+        if uso["usadas"] >= limite:
+            break
+        b = m["base"]
+        ini = datetime.fromisoformat(b["inicio"].replace("Z", "+00:00"))
+        if b["jogo"] in uso["jogos"] or (b["jogo"], "btts") in ja or ini <= agora or ini.astimezone(TZ_BR).date().isoformat() != hoje:
+            continue
+        try:
+            if b["sport_key"] not in eventos_api:  # lista de eventos: não gasta cota
+                eventos_api[b["sport_key"]], _, _ = _get(f"/sports/{b['sport_key']}/events", {"apiKey": cfg["api_key"]})
+            ev = next((e for e in eventos_api[b["sport_key"]]
+                       if abs((datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - ini).total_seconds()) <= 3 * 3600
+                       and casar(b["casa_time"], [e["home_team"]], 0.6) and casar(b["fora_time"], [e["away_team"]], 0.6)), None)
+            if not ev:
+                continue
+            d, rest, _ = _get(f"/sports/{b['sport_key']}/events/{ev['id']}/odds",
+                              {"apiKey": cfg["api_key"], "regions": "eu", "markets": "btts", "oddsFormat": "decimal"})
+        except Exception as e:
+            print(f"  btts {b['jogo']}: {e}")
+            continue
+        uso["usadas"] += 1
+        uso["jogos"].append(b["jogo"])
+        if rest is not None:
+            r["cota_restante"] = rest
+        melhor = None
+        for bk in d.get("bookmakers", []):
+            if any(x in (bk.get("key", "") + bk.get("title", "")).lower() for x in excl):
+                continue
+            for mk in bk.get("markets", []):
+                for o in mk.get("outcomes", []):
+                    if o.get("name") == "Yes" and (not melhor or o["price"] > melhor[0]):
+                        melhor = (o["price"], bk.get("title", bk.get("key")))
+        if not melhor:
+            continue
+        odd, casa = melhor
+        p = m["p_sim"]
+        ev_ = p * odd - 1
+        na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
+        desaj = cfg.get("desajuste_ev_minimo", 0.08) <= ev_ <= cfg.get("desajuste_ev_maximo", 0.25)
+        print(f"  btts {b['jogo']}: melhor Sim {odd} ({casa}) x justa {1 / p:.2f} -> EV {ev_ * 100:.1f}%")
+        if not ((na_faixa and cfg["ev_minimo"] <= ev_ <= cfg.get("ev_maximo", 0.15)) or desaj):
+            continue
+        frac = min(ev_ / (odd - 1) * cfg["fracao_kelly"], cfg["aposta_maxima_pct"] if na_faixa else cfg.get("desajuste_aposta_maxima_pct", 0.02))
+        r["apostas"].append({**b, "casa": casa, "origem": "btts_api", "mercado": "btts", "selecao": "Sim", "odd": odd,
+                             "odd_justa": round(1 / p, 3), "prob": round(p, 4), "ev": round(ev_, 4),
+                             "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4),
+                             "unidades": round(cfg["banca"] * frac / cfg.get("unidade", 100), 2),
+                             "referencia": "Pinnacle", "mercado_info": m["info"], "desajustada": desaj and not na_faixa,
+                             "por_modelo": False})
+        novas += 1
+    BTTS_USO.write_text(json.dumps(uso, ensure_ascii=False), encoding="utf-8")
+    r["apostas"].sort(key=lambda a: a["ev"], reverse=True)
+    return f"{uso['usadas']}/{limite} consultas hoje, {novas} aposta(s) nova(s)"
+
+
 def demo(cfg):
     """Gera eventos fictícios no mesmo formato da API, para testar o site."""
     rnd = random.Random()
@@ -534,6 +607,8 @@ if __name__ == "__main__":
             r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
             r["erros"] = r.get("erros", []) + errs
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
+            # roda em toda rodada; o teto diário (5 consultas) controla a cota
+            print(f"Ambas marcam (The Odds API): {btts_odds_api(cfg, r, coletor.METODO_BTTS)}")
         except Exception as e:
             print(f"API grátis falhou: {e}")
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
