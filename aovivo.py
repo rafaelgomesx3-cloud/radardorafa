@@ -593,6 +593,7 @@ def checar(cfg, fav, avisados):
 
             melhores = {}  # (campo, lado) -> melhor linha por EV: um alerta por mercado e placar, não um por linha
             melhores_q = {}  # idem para as quase entradas
+            todas = {}  # (campo, lado) -> todas as linhas que passaram (mesmo sentido convive, como no pré-jogo)
             for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")):
                 for linha, k in K[campo].items():
                     pl = P[campo].get(linha)
@@ -626,6 +627,7 @@ def checar(cfg, fav, avisados):
                                 melhores_q[(campo, lado)] = (evp, chave_av, _linha(cfg, e, liga, nome_m.capitalize(), "totals" if campo == "gols" else "escanteios",
                                                                                     f"{lado} {linha:g}", odd, justa[lado], evp, minuto, gc, gf, mom), motivos[0])
                             continue
+                        todas.setdefault((campo, lado), []).append((evp, linha, odd, justa[lado]))
                         if (campo, lado) not in melhores or evp > melhores[(campo, lado)][0]:
                             melhores[(campo, lado)] = (evp, linha, lado, odd, justa, chave_av, campo, nome_m)
             for (campo_q, lado_q), (evq, chq, lq, mq) in melhores_q.items():
@@ -638,13 +640,16 @@ def checar(cfg, fav, avisados):
             for evp, linha, lado, odd, justa, chave_av, campo, nome_m in por_campo.values():
                         avisados.append(chave_av)
                         cantos = P.get("cantos")
-                        info_c = f" | escanteios {cantos[0]}-{cantos[1]}" if cantos and None not in cantos else ""
-                        lado_pt = "Mais de" if lado == "Over" else "Menos de"
-                        alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), "totals" if campo == "gols" else "escanteios",
-                                               f"{lado} {linha:g}", odd, justa[lado], evp, minuto, gc, gf, mom),
-                                        _msg(cfg, "⚽ Gols" if campo == "gols" else "🚩 Escanteios", liga, casa, gc, gf, fora, minuto,
-                                             f"{lado} {linha:g} {'gols' if campo == 'gols' else 'escanteios'}", odd, justa[lado], evp,
-                                             _motivo_mom(mom, lado) + (f" | escanteios {cantos[0]}-{cantos[1]}" if campo == "escanteios" and cantos and None not in cantos else ""))))
+                        merc = "totals" if campo == "gols" else "escanteios"
+                        extras = sorted((x for x in todas.get((campo, lado), []) if x[1] != linha), key=lambda x: x[1])
+                        msg = _msg(cfg, "⚽ Gols" if campo == "gols" else "🚩 Escanteios", liga, casa, gc, gf, fora, minuto,
+                                   f"{lado} {linha:g} {'gols' if campo == 'gols' else 'escanteios'}", odd, justa[lado], evp,
+                                   _motivo_mom(mom, lado) + (f" | escanteios {cantos[0]}-{cantos[1]}" if campo == "escanteios" and cantos and None not in cantos else ""))
+                        if extras:  # outras linhas no mesmo sentido, também com valor: uma linha só na mensagem
+                            msg.insert(4, ("➕ também: " + " · ".join(f"{lado} {x[1]:g} @ {x[2]:.2f} (EV {x[0] * 100:.1f}%)" for x in extras), False))
+                        alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {linha:g}", odd, justa[lado], evp, minuto, gc, gf, mom), msg))
+                        for evx, lx, ox, pjx in extras:
+                            alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {lx:g}", ox, pjx, evx, minuto, gc, gf, mom), []))
 
         # ---- favorito / super favorito perdendo
         if not (cfg.get("aovivo_minuto_min", 10) <= minuto <= cfg.get("aovivo_minuto_max", 75)):
@@ -843,7 +848,8 @@ def main(minutos):
             if al:
                 plan = _ler(PLAN_AV, [])
             for linha, linhas in al:
-                bot.enviar(cfg, linhas)
+                if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
+                    bot.enviar(cfg, linhas)
                 plan.append(linha)
                 print(" | ".join(t for t, _ in linhas if t), flush=True)
             if al:
