@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-20T15:05:05.897320+00:00",
  "demo": false,
- "eventos_analisados": 153,
+ "eventos_analisados": 172,
  "esportes": [
   "soccer_epl",
   "soccer_spain_la_liga",
@@ -15,273 +15,6 @@
   "soccer_efl_champ"
  ],
  "apostas": [
-  {
-   "esporte": "MMA",
-   "liga": "MMA",
-   "jogo": "Quillan Salkilld x Benoit Saint-Denis",
-   "inicio": "2027-02-06T22:00:00Z",
-   "mercado": "h2h",
-   "selecao": "Benoit Saint-Denis",
-   "casa": "BetOnline.ag",
-   "odd": 3.76,
-   "odd_justa": 3.492,
-   "prob": 0.2864,
-   "ev": 0.0767,
-   "stake": 139.0,
-   "stake_pct": 0.0139,
-   "unidades": 1.39,
-   "referencia": "Consenso",
-   "n_casas": 9,
-   "e_melhor_odd": true,
-   "evento_id": "041f81fb9129cc14bf131d1a4474681c",
-   "sport_key": "mma_mixed_martial_arts",
-   "casa_time": "Quillan Salkilld",
-   "fora_time": "Benoit Saint-Denis",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 9,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Benoit Saint-Denis": 0.2864,
-     "Quillan Salkilld": 0.7136
-    },
-    "melhores": {
-     "Benoit Saint-Denis": {
-      "odd": 3.76,
-      "casa": "BetOnline.ag"
-     },
-     "Quillan Salkilld": {
-      "odd": 1.38,
-      "casa": "Nordic Bet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2685,
-    "p_modelo": null,
-    "p_final": 0.2685,
-    "ev_ajustado": 0.0095,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Bundesliga - Germany",
-   "jogo": "VfB Stuttgart x Augsburg",
-   "inicio": "2027-01-09T14:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Augsburg",
-   "casa": "1xBet",
-   "odd": 3.81,
-   "odd_justa": 3.568,
-   "prob": 0.2803,
-   "ev": 0.0679,
-   "stake": 120.83,
-   "stake_pct": 0.0121,
-   "unidades": 1.21,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": true,
-   "evento_id": "4e3ad276c5c0230afccf771317dddbd3",
-   "sport_key": "soccer_germany_bundesliga",
-   "casa_time": "VfB Stuttgart",
-   "fora_time": "Augsburg",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Augsburg": 3.4,
-     "VfB Stuttgart": 1.83,
-     "Draw": 4.79
-    },
-    "prob_justa": {
-     "Augsburg": 0.2803,
-     "VfB Stuttgart": 0.5208,
-     "Draw": 0.199
-    },
-    "melhores": {
-     "Augsburg": {
-      "odd": 3.81,
-      "casa": "1xBet"
-     },
-     "VfB Stuttgart": {
-      "odd": 1.85,
-      "casa": "1xBet"
-     },
-     "Draw": {
-      "odd": 4.79,
-      "casa": "Pinnacle"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2783,
-    "p_modelo": 0.2224,
-    "p_final": 0.2615,
-    "ev_ajustado": -0.0035,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Charlton Athletic x Southampton",
-   "inicio": "2026-12-26T15:00:00Z",
-   "mercado": "h2h",
-   "selecao": "Charlton Athletic",
-   "casa": "LeoVegas (SE)",
-   "odd": 4.0,
-   "odd_justa": 3.778,
-   "prob": 0.2647,
-   "ev": 0.0587,
-   "stake": 97.85,
-   "stake_pct": 0.0098,
-   "unidades": 0.98,
-   "referencia": "Pinnacle",
-   "n_casas": 21,
-   "e_melhor_odd": true,
-   "evento_id": "8e5dc78d8cc905482fadfab96edc31c3",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Charlton Athletic",
-   "fora_time": "Southampton",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 21,
-    "odds_referencia": {
-     "Charlton Athletic": 3.6,
-     "Southampton": 1.98,
-     "Draw": 3.75
-    },
-    "prob_justa": {
-     "Charlton Athletic": 0.2647,
-     "Southampton": 0.4812,
-     "Draw": 0.2541
-    },
-    "melhores": {
-     "Charlton Athletic": {
-      "odd": 4.0,
-      "casa": "LeoVegas (SE)"
-     },
-     "Southampton": {
-      "odd": 1.98,
-      "casa": "Codere (IT)"
-     },
-     "Draw": {
-      "odd": 3.8,
-      "casa": "Matchbook"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2622,
-    "p_modelo": 0.2203,
-    "p_final": 0.2496,
-    "ev_ajustado": -0.0016,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "EPL",
-   "jogo": "Chelsea x Aston Villa",
-   "inicio": "2026-12-21T20:00:00Z",
-   "mercado": "h2h",
-   "selecao": "Aston Villa",
-   "casa": "Unibet (NL)",
-   "odd": 3.65,
-   "odd_justa": 3.473,
-   "prob": 0.2879,
-   "ev": 0.0509,
-   "stake": 95.98,
-   "stake_pct": 0.0096,
-   "unidades": 0.96,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": true,
-   "evento_id": "99bda48fd8bed04e7157ac15a1b50a9a",
-   "sport_key": "soccer_epl",
-   "casa_time": "Chelsea",
-   "fora_time": "Aston Villa",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Aston Villa": 3.37,
-     "Chelsea": 2.1,
-     "Draw": 3.88
-    },
-    "prob_justa": {
-     "Aston Villa": 0.2879,
-     "Chelsea": 0.462,
-     "Draw": 0.2501
-    },
-    "melhores": {
-     "Aston Villa": {
-      "odd": 3.65,
-      "casa": "Unibet (NL)"
-     },
-     "Chelsea": {
-      "odd": 2.12,
-      "casa": "Betfair"
-     },
-     "Draw": {
-      "odd": 3.96,
-      "casa": "1xBet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2869,
-    "p_modelo": 0.3177,
-    "p_final": 0.2961,
-    "ev_ajustado": 0.0808,
-    "selo": "confirmada",
-    "fonte": "ESPN (soccer/eng.1)",
-    "ultimos_5": [
-     "Chelsea: 2026-11-21 L 4-1 casa vs Leeds United; 2026-11-27 L 3-2 fora vs Nottingham Forest; 2026-12-02 W 2-1 casa vs Crystal Palace; 2026-12-05 W 3-0 casa vs Liverpool; 2026-12-12 D 3-3 fora vs Manchester City",
-     "Aston Villa: 2026-11-28 D 2-2 fora vs Ipswich Town; 2026-12-02 W 2-1 casa vs Everton; 2026-12-05 D 3-3 casa vs Crystal Palace; 2026-12-08 D 1-1 casa vs Paris Saint-Germain; 2026-12-13 W 6-0 fora vs Coventry City"
-    ],
-    "tabela": [
-     "Chelsea: 9º, 23 pts em 15 jogos, saldo +3",
-     "Aston Villa: 11º, 22 pts em 15 jogos, saldo +4"
-    ],
-    "lesoes": [],
-    "escalacoes": [],
-    "xg": [
-     "Chelsea (últimos 6 jogos): 1.83 gols pró e 2.00 contra por jogo; xG 1.43 pró e 1.91 contra",
-     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.67 contra por jogo; xG 2.19 pró e 1.38 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [18/12 | ESPN Brasil] Chelsea x Aston Villa: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-     "[alta] [17/12 | BBC] Chelsea head coach Xabi Alonso interrupted by darts noise",
-     "[alta] [18/12 | ESPN Brasil] João Pedro avança em recuperação após lesão muscular e fica perto de retorno ao Chelsea: 'Treinou muito bem'",
-     "[baixa] [19/12 | Football London] Joao Pedro agreement reached and Estevao decision made - Chelsea line-ups for Aston Villa",
-     "[baixa] [18/12 | Football London] Chelsea handed triple injury boost as three stars ruled out for Aston Villa",
-     "[média] [19/12 | Yahoo Sports] PREVIEW | Chelsea vs Aston Villa: team news, lineups, predictions (Premier League 21/12)",
-     "[alta] [20/12 | The New York Times] Is Emiliano Martinez a ‘tainted’ Aston Villa legend as he prepares to face them with Chelsea?",
-     "[alta] [19/12 | Sky Sports] John McGinn exclusive: Aston Villa captain hopeful for the future ahead of Morgan Rogers and Emi Martinez reunion",
-     "[alta] [19/12 | The Guardian] Mary Earps saves another penalty as London City Lionesses beat Aston Villa",
-     "[alta] [18/12 | BBC] Unai Emery press conference: Chelsea vs Aston Villa"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Scottie Barnes e Kawhi Leonard estão confirmados como ausentes (Out) no Toronto Raptors devido a lesões no joelho [ESPN / O GLOBO]",
-      "Jakob Poeltl e Jamal Shead aparecem como dúvidas (Day-To-Day) para a partida no Toronto Raptors [ESPN]",
-      "Houston Rockets vem de vitória convincente por 131-104 fora de casa contra o Memphis Grizzlies [ESPN / NY Times]"
-     ],
-     "analise": "O Toronto Raptors entra em quadra severamente desfalcado sem Scottie Barnes e Kawhi Leonard, seus dois principais jogadores, além de ter titular importante como Jakob Poeltl listado como dúvida. O Houston Rockets chega motivado após uma vitória dominante sobre o Grizzlies. Apesar de a odd de 3.70 parecer inflada, a perda de força com os desfalques graves reduz a probabilidade real de vitória do Toronto para patamares sem EV positivo.",
-     "prob_final": 0.25,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 4.0,
-     "confianca": "alta",
-     "resumo": "Desfalques graves de Scottie Barnes e Kawhi Leonard eliminam o valor na odd do Toronto Raptors."
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T15:07:04.634030+00:00",
-    "com_escalacao": false
-   }
-  },
   {
    "esporte": "Futebol",
    "liga": "La Liga - Spain",
@@ -348,7 +81,10 @@
      "Elche: 19º, 12 pts em 16 jogos, saldo -9"
     ],
     "lesoes": [],
-    "escalacoes": [],
+    "escalacoes": [
+     "Alavés (titulares confirmados): Adrián Rodríguez, Nahuel Tenaglia, Jonny, Ville Koski, Abde Rebbach, Antonio Blanco, Ángel Pérez, Denis Suárez, Pablo Ibáñez, Toni Martínez, Lucas Boyé",
+     "Elche (titulares confirmados): Matías Dituro, Víctor Chust, Buba Sangaré, Pedro Bigas, Roy Revivo, Martim Neto, Marc Aguado, Javier Morcillo, Fer Niño, José Antonio Morente, Germán Valera"
+    ],
     "xg": [
      "Alaves (últimos 6 jogos): 1.83 gols pró e 2.17 contra por jogo; xG 1.83 pró e 1.76 contra",
      "Elche (últimos 6 jogos): 0.50 gols pró e 1.50 contra por jogo; xG 0.92 pró e 1.32 contra"
@@ -358,8 +94,8 @@
      "[média] [18/12 | Yahoo Sports] PREVIEW | Alavés vs Elche CF: team news, lineups, predictions (La Liga 20/12)",
      "[alta] [20/12 | ESPN] Alavés vs. Atlético Madrid (20 Dec, 2026) Live Score",
      "[média] [20/12 | Diario AS] Alavés vs Elche: previous stats | LALIGA EA Sports 2026/2027",
-     "[alta] [18/12 | The New York Times] Alavés vs Valencia Box Score - January 06, 2027 - The Athletic",
-     "[média] [19/12 | Diario AS] Line up Alavés vs Elche, LALIGA EA Sports 2026/2027",
+     "[alta] [18/12 | The New York Times] Alavés vs Valencia Box Score - January 05, 2027 - The Athletic",
+     "[média] [20/12 | LANCE!] Tempo Real | Alavés x Elche",
      "[média] [19/12 | Yahoo Sports] Official: Elche name new manager",
      "[alta] [20/12 | The New York Times] How to watch Elche CF vs. Deportivo Alaves in the U.S.: TV channel and streaming options for December 20",
      "[alta] [19/12 | ESPN] D. Alaves vs. Elche CF (Matchday #17) 12/20/26 - Stream the Match Live",
@@ -368,20 +104,20 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Probabilidade combinada (Shin + Dixon-Coles) fixada em 26,4% para o empate, gerando EV+ de +4,1% na odd 3,94 [alta]",
-      "Elche anunciou um novo treinador na véspera da partida [média]",
-      "Alavés registra 2 empates nos últimos 5 jogos com alto volume de gols sofridos e marcados [alta]"
+      "Probabilidade combinada de 26,4% para o empate gera EV+ de +4,1% na odd 3.94 da 1xBet [alta]",
+      "Alavés vem de empates movimentados na La Liga (2-2 com Espanyol e 3-3 com Levante) [alta]",
+      "Elche anunciou novo técnico recentemente e busca estancar sequência sem vitórias [média]"
      ],
-     "analise": "A probabilidade de mercado precifica o empate em 26,4%, o que concede valor esperado positivo (+4,1%) frente à odd de 3,94 oferecida. A troca de comando no Elche pode trazer uma postura mais cautelosa fora de casa, favorecendo um confronto truncado. Sem ausências graves notificadas que alterem drasticamente o cenário base, o valor matemático se mantém atrativo dentro do perfil de risco estipulado.",
+     "analise": "A precificação do mercado ajustada por Shin aliada ao modelo Dixon-Coles define a probabilidade do empate em 26,4%. O Alavés vive fase de jogos abertos com alta média de gols sofridos (2,17 nos últimos 6 jogos), enquanto o Elche tende a adotar postura defensiva sob o novo treinador. A odd de 3.94 oferece uma margem de valor segura em relação à casa sharp (Pinnacle @ 3.66).",
      "prob_final": 0.264,
      "veredito": "APOSTAR",
      "odd_minima": 3.79,
      "confianca": "media",
-     "resumo": "Empate com valor esperado de +4,1% na odd 3,94 entre Alavés e Elche."
+     "resumo": "Empate entre Alavés e Elche oferece EV+ de +4,1% na odd 3.94 da 1xBet."
     },
     "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T15:06:25.074881+00:00",
-    "com_escalacao": false
+    "analisado_em": "2026-12-20T17:08:56.156604+00:00",
+    "com_escalacao": true
    }
   },
   {
@@ -432,56 +168,8 @@
     "p_mercado": 0.2794,
     "p_modelo": null,
     "p_final": 0.2794,
-    "ev_ajustado": 0.0338,
-    "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
-     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
-    ],
-    "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Toronto: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
-     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
-     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
-     "Houston Rockets: Steven Adams - Out (Back)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
-     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?",
-     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
-     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
-     "[média] [18/12 | Sports Illustrated] Raptors vs. Warriors: Scottie Barnes' Injury Creates Opportunity for Toronto's Young Players",
-     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
-     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
-     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
-     "[alta] [19/12 | ESPN] Rockets 131-104 Grizzlies (Dec 18, 2026) Game Recap",
-     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Scottie Barnes e Kawhi Leonard estão confirmados como ausentes (Out) no Toronto Raptors devido a lesões no joelho [ESPN / O GLOBO]",
-      "Jakob Poeltl e Jamal Shead aparecem como dúvidas (Day-To-Day) para a partida no Toronto Raptors [ESPN]",
-      "Houston Rockets vem de vitória convincente por 131-104 fora de casa contra o Memphis Grizzlies [ESPN / NY Times]"
-     ],
-     "analise": "O Toronto Raptors entra em quadra severamente desfalcado sem Scottie Barnes e Kawhi Leonard, seus dois principais jogadores, além de ter titular importante como Jakob Poeltl listado como dúvida. O Houston Rockets chega motivado após uma vitória dominante sobre o Grizzlies. Apesar de a odd de 3.70 parecer inflada, a perda de força com os desfalques graves reduz a probabilidade real de vitória do Toronto para patamares sem EV positivo.",
-     "prob_final": 0.25,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 4.0,
-     "confianca": "alta",
-     "resumo": "Desfalques graves de Scottie Barnes e Kawhi Leonard eliminam o valor na odd do Toronto Raptors."
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T15:07:04.634030+00:00",
-    "com_escalacao": false
+    "ev_ajustado": 0.0199,
+    "selo": "descartada"
    }
   },
   {
@@ -532,168 +220,8 @@
     "p_mercado": 0.2794,
     "p_modelo": null,
     "p_final": 0.2794,
-    "ev_ajustado": 0.0338,
-    "selo": "confirmada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Bundesliga - Germany",
-   "jogo": "VfB Stuttgart x Augsburg",
-   "inicio": "2027-01-09T14:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Augsburg",
-   "casa": "Marathon Bet",
-   "odd": 3.72,
-   "odd_justa": 3.568,
-   "prob": 0.2803,
-   "ev": 0.0427,
-   "stake": 78.45,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "referencia": "Pinnacle",
-   "n_casas": 10,
-   "e_melhor_odd": false,
-   "evento_id": "4e3ad276c5c0230afccf771317dddbd3",
-   "sport_key": "soccer_germany_bundesliga",
-   "casa_time": "VfB Stuttgart",
-   "fora_time": "Augsburg",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 10,
-    "odds_referencia": {
-     "Augsburg": 3.4,
-     "VfB Stuttgart": 1.83,
-     "Draw": 4.79
-    },
-    "prob_justa": {
-     "Augsburg": 0.2803,
-     "VfB Stuttgart": 0.5208,
-     "Draw": 0.199
-    },
-    "melhores": {
-     "Augsburg": {
-      "odd": 3.81,
-      "casa": "1xBet"
-     },
-     "VfB Stuttgart": {
-      "odd": 1.85,
-      "casa": "1xBet"
-     },
-     "Draw": {
-      "odd": 4.79,
-      "casa": "Pinnacle"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2783,
-    "p_modelo": 0.2224,
-    "p_final": 0.2615,
-    "ev_ajustado": -0.0035,
+    "ev_ajustado": 0.0199,
     "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "EPL",
-   "jogo": "Chelsea x Aston Villa",
-   "inicio": "2026-12-21T20:00:00Z",
-   "mercado": "h2h",
-   "selecao": "Aston Villa",
-   "casa": "1xBet",
-   "odd": 3.62,
-   "odd_justa": 3.473,
-   "prob": 0.2879,
-   "ev": 0.0422,
-   "stake": 80.59,
-   "stake_pct": 0.0081,
-   "unidades": 0.81,
-   "referencia": "Pinnacle",
-   "n_casas": 25,
-   "e_melhor_odd": false,
-   "evento_id": "99bda48fd8bed04e7157ac15a1b50a9a",
-   "sport_key": "soccer_epl",
-   "casa_time": "Chelsea",
-   "fora_time": "Aston Villa",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 25,
-    "odds_referencia": {
-     "Aston Villa": 3.37,
-     "Chelsea": 2.1,
-     "Draw": 3.88
-    },
-    "prob_justa": {
-     "Aston Villa": 0.2879,
-     "Chelsea": 0.462,
-     "Draw": 0.2501
-    },
-    "melhores": {
-     "Aston Villa": {
-      "odd": 3.65,
-      "casa": "Unibet (NL)"
-     },
-     "Chelsea": {
-      "odd": 2.12,
-      "casa": "Betfair"
-     },
-     "Draw": {
-      "odd": 3.96,
-      "casa": "1xBet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2869,
-    "p_modelo": 0.3177,
-    "p_final": 0.2961,
-    "ev_ajustado": 0.0808,
-    "selo": "confirmada",
-    "fonte": "ESPN (soccer/eng.1)",
-    "ultimos_5": [
-     "Chelsea: 2026-11-21 L 4-1 casa vs Leeds United; 2026-11-27 L 3-2 fora vs Nottingham Forest; 2026-12-02 W 2-1 casa vs Crystal Palace; 2026-12-05 W 3-0 casa vs Liverpool; 2026-12-12 D 3-3 fora vs Manchester City",
-     "Aston Villa: 2026-11-28 D 2-2 fora vs Ipswich Town; 2026-12-02 W 2-1 casa vs Everton; 2026-12-05 D 3-3 casa vs Crystal Palace; 2026-12-08 D 1-1 casa vs Paris Saint-Germain; 2026-12-13 W 6-0 fora vs Coventry City"
-    ],
-    "tabela": [
-     "Chelsea: 9º, 23 pts em 15 jogos, saldo +3",
-     "Aston Villa: 11º, 22 pts em 15 jogos, saldo +4"
-    ],
-    "lesoes": [],
-    "escalacoes": [],
-    "xg": [
-     "Chelsea (últimos 6 jogos): 1.83 gols pró e 2.00 contra por jogo; xG 1.43 pró e 1.91 contra",
-     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.67 contra por jogo; xG 2.19 pró e 1.38 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [18/12 | ESPN Brasil] Chelsea x Aston Villa: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-     "[alta] [17/12 | BBC] Chelsea head coach Xabi Alonso interrupted by darts noise",
-     "[alta] [18/12 | ESPN Brasil] João Pedro avança em recuperação após lesão muscular e fica perto de retorno ao Chelsea: 'Treinou muito bem'",
-     "[baixa] [19/12 | Football London] Joao Pedro agreement reached and Estevao decision made - Chelsea line-ups for Aston Villa",
-     "[baixa] [18/12 | Football London] Chelsea handed triple injury boost as three stars ruled out for Aston Villa",
-     "[média] [19/12 | Yahoo Sports] PREVIEW | Chelsea vs Aston Villa: team news, lineups, predictions (Premier League 21/12)",
-     "[alta] [20/12 | The New York Times] Is Emiliano Martinez a ‘tainted’ Aston Villa legend as he prepares to face them with Chelsea?",
-     "[alta] [19/12 | Sky Sports] John McGinn exclusive: Aston Villa captain hopeful for the future ahead of Morgan Rogers and Emi Martinez reunion",
-     "[alta] [19/12 | The Guardian] Mary Earps saves another penalty as London City Lionesses beat Aston Villa",
-     "[alta] [18/12 | BBC] Unai Emery press conference: Chelsea vs Aston Villa"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Scottie Barnes e Kawhi Leonard estão confirmados como ausentes (Out) no Toronto Raptors devido a lesões no joelho [ESPN / O GLOBO]",
-      "Jakob Poeltl e Jamal Shead aparecem como dúvidas (Day-To-Day) para a partida no Toronto Raptors [ESPN]",
-      "Houston Rockets vem de vitória convincente por 131-104 fora de casa contra o Memphis Grizzlies [ESPN / NY Times]"
-     ],
-     "analise": "O Toronto Raptors entra em quadra severamente desfalcado sem Scottie Barnes e Kawhi Leonard, seus dois principais jogadores, além de ter titular importante como Jakob Poeltl listado como dúvida. O Houston Rockets chega motivado após uma vitória dominante sobre o Grizzlies. Apesar de a odd de 3.70 parecer inflada, a perda de força com os desfalques graves reduz a probabilidade real de vitória do Toronto para patamares sem EV positivo.",
-     "prob_final": 0.25,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 4.0,
-     "confianca": "alta",
-     "resumo": "Desfalques graves de Scottie Barnes e Kawhi Leonard eliminam o valor na odd do Toronto Raptors."
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T15:07:04.634030+00:00",
-    "com_escalacao": false
    }
   },
   {
@@ -747,7 +275,22 @@
     "p_final": 0.3748,
     "ev_ajustado": 0.0307,
     "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
+    "parecer": {
+     "fatos_chave": [
+      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
+      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
+      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
+     ],
+     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
+     "prob_final": 0.375,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.66,
+     "confianca": "media",
+     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Milwaukee Bucks: 2026-12-11 L 130-119 casa vs Toronto Raptors; 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns",
      "Golden State Warriors: 2026-12-11 W 142-117 casa vs Denver Nuggets; 2026-12-13 W 116-106 fora vs Cleveland Cavaliers; 2026-12-15 L 135-129 fora vs Memphis Grizzlies; 2026-12-17 L 129-106 fora vs Indiana Pacers; 2026-12-19 L 115-112 fora vs Toronto Raptors"
@@ -781,23 +324,7 @@
      "[média] [18/12 | Yahoo Sports] Golden State Warriors Release Injury Report vs. Toronto Raptors (Dec. 18)",
      "[média] [16/12 | LANCE!] Stephen Curry vira dúvida no Warriors na NBA por nova lesão",
      "[alta] [19/12 | NBA.com] Postgame Warriors Talk: Brandin Podziemski ‑ 12/18/2026"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
-      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
-      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
-     ],
-     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
-     "prob_final": 0.375,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.66,
-     "confianca": "media",
-     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
-    "com_escalacao": false
+    ]
    }
   },
   {
@@ -851,7 +378,22 @@
     "p_final": 0.3748,
     "ev_ajustado": 0.0307,
     "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
+    "parecer": {
+     "fatos_chave": [
+      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
+      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
+      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
+     ],
+     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
+     "prob_final": 0.375,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.66,
+     "confianca": "media",
+     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Milwaukee Bucks: 2026-12-11 L 130-119 casa vs Toronto Raptors; 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns",
      "Golden State Warriors: 2026-12-11 W 142-117 casa vs Denver Nuggets; 2026-12-13 W 116-106 fora vs Cleveland Cavaliers; 2026-12-15 L 135-129 fora vs Memphis Grizzlies; 2026-12-17 L 129-106 fora vs Indiana Pacers; 2026-12-19 L 115-112 fora vs Toronto Raptors"
@@ -885,393 +427,7 @@
      "[média] [18/12 | Yahoo Sports] Golden State Warriors Release Injury Report vs. Toronto Raptors (Dec. 18)",
      "[média] [16/12 | LANCE!] Stephen Curry vira dúvida no Warriors na NBA por nova lesão",
      "[alta] [19/12 | NBA.com] Postgame Warriors Talk: Brandin Podziemski ‑ 12/18/2026"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
-      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
-      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
-     ],
-     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
-     "prob_final": 0.375,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.66,
-     "confianca": "media",
-     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "FC Bayern München x Olympiacos",
-   "inicio": "2026-12-22T19:00:00Z",
-   "mercado": "h2h",
-   "selecao": "FC Bayern München",
-   "casa": "LeoVegas (SE)",
-   "odd": 3.2,
-   "odd_justa": 3.094,
-   "prob": 0.3232,
-   "ev": 0.0342,
-   "stake": 77.65,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "fefcc68daf077b1c22ba86778802d7a4",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "FC Bayern München",
-   "fora_time": "Olympiacos",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "FC Bayern München": 0.3232,
-     "Olympiacos": 0.6768
-    },
-    "melhores": {
-     "FC Bayern München": {
-      "odd": 3.2,
-      "casa": "LeoVegas (SE)"
-     },
-     "Olympiacos": {
-      "odd": 1.44,
-      "casa": "1xBet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.309,
-    "p_modelo": null,
-    "p_final": 0.309,
-    "ev_ajustado": -0.0111,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "FC Bayern München x Olympiacos",
-   "inicio": "2026-12-22T19:00:00Z",
-   "mercado": "h2h",
-   "selecao": "FC Bayern München",
-   "casa": "Unibet (NL)",
-   "odd": 3.2,
-   "odd_justa": 3.094,
-   "prob": 0.3232,
-   "ev": 0.0342,
-   "stake": 77.65,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "fefcc68daf077b1c22ba86778802d7a4",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "FC Bayern München",
-   "fora_time": "Olympiacos",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "FC Bayern München": 0.3232,
-     "Olympiacos": 0.6768
-    },
-    "melhores": {
-     "FC Bayern München": {
-      "odd": 3.2,
-      "casa": "LeoVegas (SE)"
-     },
-     "Olympiacos": {
-      "odd": 1.44,
-      "casa": "1xBet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.309,
-    "p_modelo": null,
-    "p_final": 0.309,
-    "ev_ajustado": -0.0111,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "FC Bayern München x Olympiacos",
-   "inicio": "2026-12-22T19:00:00Z",
-   "mercado": "h2h",
-   "selecao": "FC Bayern München",
-   "casa": "Unibet (SE)",
-   "odd": 3.2,
-   "odd_justa": 3.094,
-   "prob": 0.3232,
-   "ev": 0.0342,
-   "stake": 77.65,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "fefcc68daf077b1c22ba86778802d7a4",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "FC Bayern München",
-   "fora_time": "Olympiacos",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "FC Bayern München": 0.3232,
-     "Olympiacos": 0.6768
-    },
-    "melhores": {
-     "FC Bayern München": {
-      "odd": 3.2,
-      "casa": "LeoVegas (SE)"
-     },
-     "Olympiacos": {
-      "odd": 1.44,
-      "casa": "1xBet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.309,
-    "p_modelo": null,
-    "p_final": 0.309,
-    "ev_ajustado": -0.0111,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "La Liga - Spain",
-   "jogo": "Real Racing Club de Santander x Athletic Bilbao",
-   "inicio": "2027-01-03T17:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Athletic Bilbao",
-   "casa": "Unibet (NL)",
-   "odd": 1.87,
-   "odd_justa": 1.809,
-   "prob": 0.5528,
-   "ev": 0.0337,
-   "stake": 193.63,
-   "stake_pct": 0.0194,
-   "unidades": 1.94,
-   "referencia": "Pinnacle",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "b5903f892ee330960d3215c42390d6af",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Real Racing Club de Santander",
-   "fora_time": "Athletic Bilbao",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 16,
-    "odds_referencia": {
-     "Athletic Bilbao": 1.72,
-     "Real Racing Club de Santander": 4.37,
-     "Draw": 4.14
-    },
-    "prob_justa": {
-     "Athletic Bilbao": 0.5528,
-     "Real Racing Club de Santander": 0.2176,
-     "Draw": 0.2297
-    },
-    "melhores": {
-     "Athletic Bilbao": {
-      "odd": 1.87,
-      "casa": "Unibet (NL)"
-     },
-     "Real Racing Club de Santander": {
-      "odd": 4.4,
-      "casa": "Tipico"
-     },
-     "Draw": {
-      "odd": 4.3,
-      "casa": "Betfair"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.5612,
-    "p_modelo": 0.4246,
-    "p_final": 0.5202,
-    "ev_ajustado": -0.0272,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "La Liga - Spain",
-   "jogo": "Real Racing Club de Santander x Athletic Bilbao",
-   "inicio": "2027-01-03T17:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Athletic Bilbao",
-   "casa": "Unibet (SE)",
-   "odd": 1.87,
-   "odd_justa": 1.809,
-   "prob": 0.5528,
-   "ev": 0.0337,
-   "stake": 193.63,
-   "stake_pct": 0.0194,
-   "unidades": 1.94,
-   "referencia": "Pinnacle",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "b5903f892ee330960d3215c42390d6af",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Real Racing Club de Santander",
-   "fora_time": "Athletic Bilbao",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 16,
-    "odds_referencia": {
-     "Athletic Bilbao": 1.72,
-     "Real Racing Club de Santander": 4.37,
-     "Draw": 4.14
-    },
-    "prob_justa": {
-     "Athletic Bilbao": 0.5528,
-     "Real Racing Club de Santander": 0.2176,
-     "Draw": 0.2297
-    },
-    "melhores": {
-     "Athletic Bilbao": {
-      "odd": 1.87,
-      "casa": "Unibet (NL)"
-     },
-     "Real Racing Club de Santander": {
-      "odd": 4.4,
-      "casa": "Tipico"
-     },
-     "Draw": {
-      "odd": 4.3,
-      "casa": "Betfair"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.5612,
-    "p_modelo": 0.4246,
-    "p_final": 0.5202,
-    "ev_ajustado": -0.0272,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "MMA",
-   "liga": "MMA",
-   "jogo": "Quillan Salkilld x Benoit Saint-Denis",
-   "inicio": "2027-02-06T22:00:00Z",
-   "mercado": "h2h",
-   "selecao": "Benoit Saint-Denis",
-   "casa": "William Hill",
-   "odd": 3.6,
-   "odd_justa": 3.492,
-   "prob": 0.2864,
-   "ev": 0.0309,
-   "stake": 59.44,
-   "stake_pct": 0.0059,
-   "unidades": 0.59,
-   "referencia": "Consenso",
-   "n_casas": 9,
-   "e_melhor_odd": false,
-   "evento_id": "041f81fb9129cc14bf131d1a4474681c",
-   "sport_key": "mma_mixed_martial_arts",
-   "casa_time": "Quillan Salkilld",
-   "fora_time": "Benoit Saint-Denis",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 9,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Benoit Saint-Denis": 0.2864,
-     "Quillan Salkilld": 0.7136
-    },
-    "melhores": {
-     "Benoit Saint-Denis": {
-      "odd": 3.76,
-      "casa": "BetOnline.ag"
-     },
-     "Quillan Salkilld": {
-      "odd": 1.38,
-      "casa": "Nordic Bet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2685,
-    "p_modelo": null,
-    "p_final": 0.2685,
-    "ev_ajustado": 0.0095,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Ligue 1 - France",
-   "jogo": "Brest x Marseille",
-   "inicio": "2027-01-02T16:00:00Z",
-   "mercado": "h2h",
-   "selecao": "Brest",
-   "casa": "1xBet",
-   "odd": 2.83,
-   "odd_justa": 2.752,
-   "prob": 0.3634,
-   "ev": 0.0283,
-   "stake": 77.38,
-   "stake_pct": 0.0077,
-   "unidades": 0.77,
-   "referencia": "Pinnacle",
-   "n_casas": 18,
-   "e_melhor_odd": true,
-   "evento_id": "c44277ff0597923c6275930c59af3302",
-   "sport_key": "soccer_france_ligue_one",
-   "casa_time": "Brest",
-   "fora_time": "Marseille",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 18,
-    "odds_referencia": {
-     "Brest": 2.63,
-     "Marseille": 2.54,
-     "Draw": 3.67
-    },
-    "prob_justa": {
-     "Brest": 0.3634,
-     "Marseille": 0.3762,
-     "Draw": 0.2604
-    },
-    "melhores": {
-     "Brest": {
-      "odd": 2.83,
-      "casa": "1xBet"
-     },
-     "Marseille": {
-      "odd": 2.65,
-      "casa": "1xBet"
-     },
-     "Draw": {
-      "odd": 3.75,
-      "casa": "Unibet (SE)"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.3644,
-    "p_modelo": 0.3246,
-    "p_final": 0.3524,
-    "ev_ajustado": -0.0026,
-    "selo": "descartada"
+    ]
    }
   },
   {
@@ -1389,7 +545,22 @@
     "p_final": 0.3166,
     "ev_ajustado": 0.0605,
     "selo": "confirmada",
-    "fonte": "ESPN (soccer/esp.1)",
+    "parecer": {
+     "fatos_chave": [
+      "[alta] Tabela (ESPN): Confronto direto no z-4 entre o 17º (Levante) e o 18º (Getafe), ambos empatados com 13 pontos em 16 jogos.",
+      "[alta] Odds Pinnacle / Unibet: Cotação de 3.35 na Unibet está desajustada frente aos 3.19 da Pinnacle (casa sharp).",
+      "[alta/média] Probabilidade combinada: O modelo Dixon-Coles (34,3%) e o mercado Shin (30,5%) chegam a uma probabilidade projetada de 31,7%."
+     ],
+     "analise": "Duelo direto desesperado na parte inferior da tabela da La Liga, com ambos os times apresentando campanhas idênticas de 13 pontos, o que aumenta a tendência natural de equilíbrio e conservadorismo. A odd de 3.35 na Unibet oferece um valor esperado positivo (EV+ de +6,0%) em relação à probabilidade ajustada de 31,7%. Sem desfalques críticos informados de última hora, o cenário favorece a entrada no empate pela margem de valor presente em relação à linha sharp da Pinnacle.",
+     "prob_final": 0.317,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.15,
+     "confianca": "media",
+     "resumo": "Empate entre Getafe e Levante a 3.35 possui EV+ de +6,0% em confronto direto do z-4."
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-20T17:07:29.955225+00:00",
+    "com_escalacao": true,
     "ultimos_5": [
      "Getafe: 2026-12-03 L 1-0 fora vs Real Ávila; 2026-12-06 L 3-0 casa vs Valencia; 2026-12-10 W 4-1 casa vs Inter D'Escaldes; 2026-12-13 L 2-0 fora vs Real Sociedad; 2026-12-17 W 2-1 fora vs Ajax Amsterdam",
      "Levante: 2026-11-23 D 1-1 casa vs Elche; 2026-11-27 L 3-1 casa vs Racing Santander; 2026-12-01 L 2-0 fora vs Antequera CF; 2026-12-05 L 2-1 fora vs Rayo Vallecano; 2026-12-12 D 3-3 casa vs Alavés"
@@ -1399,7 +570,10 @@
      "Getafe: 18º, 13 pts em 16 jogos, saldo -18"
     ],
     "lesoes": [],
-    "escalacoes": [],
+    "escalacoes": [
+     "Getafe (titulares confirmados): David Soria, Djené, Zaid Romero, Sebastián Boselli, Johan Mojica, Dani Carvajal, Mario Martín, Nemanja Gudelj, Martín Satriano, Andrés García, Ivan Azón",
+     "Levante (titulares confirmados): Mathew Ryan, Adrián de la Fuente, Marc Santos Gavilán, Nacho Pérez, Aïssa Mandi, Jon Ander Olasagasti, Roger Brugué, Enzo Bardeli, Hugo Sotelo, Petar Ratkov, Iván Romero"
+    ],
     "xg": [
      "Getafe (últimos 6 jogos): 0.50 gols pró e 1.83 contra por jogo; xG 0.95 pró e 2.12 contra",
      "Levante (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.14 pró e 1.89 contra"
@@ -1413,26 +587,9 @@
      "[média] [20/12 | Diario AS] Getafe vs Levante: previous stats | LALIGA EA Sports 2026/2027",
      "[alta] [19/12 | ESPN] Levante vs. Valencia (Jan 2, 2027) Odds and Spread",
      "[alta] [17/12 | ESPN Brasil] Levante - Elenco 2026-27",
-     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»",
-     "[média] [18/12 | Diario AS] Line up Getafe vs Levante, LALIGA EA Sports 2026/2027",
-     "[alta] [16/12 | ESPN] Levante 2026-27 Season Spanish Copa del Rey Discipline Stats"
+     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Levante (17º) e Getafe (18º) estão empatados com 13 pontos em 16 jogos na La Liga (ESPN [alta])",
-      "Probabilidade combinada de 31,7% contra a odd de 3,35 na Unibet gera EV+ de +6,0% (Pinnacle/Shin [alta])",
-      "Métricas ofensivas recentes de ambas as equipes são baixas (xG pró de 0,95 para Getafe e 1,14 para Levante) (football-data [alta])"
-     ],
-     "analise": "Confronto direto dramático na luta contra o rebaixamento, com ambas as equipes somando os mesmos 13 pontos. O equilíbrio técnico e a baixa produtividade ofensiva aumentam a tendência de um jogo truncado e estudado. A probabilidade ajustada de 31,7% supera o ponto de equilíbrio da odd oferecida (3,35), oferecendo EV+ real de +6,0%.",
-     "prob_final": 0.317,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.16,
-     "confianca": "media",
-     "resumo": "Aposta em Empate a 3.35 tem EV+ de +6,0% em confronto direto equilibrado na parte inferior da tabela."
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T15:05:49.770589+00:00",
-    "com_escalacao": false
+    "fonte": "ESPN (soccer/esp.1)"
    }
   },
   {
@@ -1491,7 +648,22 @@
     "p_final": 0.3166,
     "ev_ajustado": 0.0605,
     "selo": "confirmada",
-    "fonte": "ESPN (soccer/esp.1)",
+    "parecer": {
+     "fatos_chave": [
+      "[alta] Tabela (ESPN): Confronto direto no z-4 entre o 17º (Levante) e o 18º (Getafe), ambos empatados com 13 pontos em 16 jogos.",
+      "[alta] Odds Pinnacle / Unibet: Cotação de 3.35 na Unibet está desajustada frente aos 3.19 da Pinnacle (casa sharp).",
+      "[alta/média] Probabilidade combinada: O modelo Dixon-Coles (34,3%) e o mercado Shin (30,5%) chegam a uma probabilidade projetada de 31,7%."
+     ],
+     "analise": "Duelo direto desesperado na parte inferior da tabela da La Liga, com ambos os times apresentando campanhas idênticas de 13 pontos, o que aumenta a tendência natural de equilíbrio e conservadorismo. A odd de 3.35 na Unibet oferece um valor esperado positivo (EV+ de +6,0%) em relação à probabilidade ajustada de 31,7%. Sem desfalques críticos informados de última hora, o cenário favorece a entrada no empate pela margem de valor presente em relação à linha sharp da Pinnacle.",
+     "prob_final": 0.317,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.15,
+     "confianca": "media",
+     "resumo": "Empate entre Getafe e Levante a 3.35 possui EV+ de +6,0% em confronto direto do z-4."
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-20T17:07:29.955225+00:00",
+    "com_escalacao": true,
     "ultimos_5": [
      "Getafe: 2026-12-03 L 1-0 fora vs Real Ávila; 2026-12-06 L 3-0 casa vs Valencia; 2026-12-10 W 4-1 casa vs Inter D'Escaldes; 2026-12-13 L 2-0 fora vs Real Sociedad; 2026-12-17 W 2-1 fora vs Ajax Amsterdam",
      "Levante: 2026-11-23 D 1-1 casa vs Elche; 2026-11-27 L 3-1 casa vs Racing Santander; 2026-12-01 L 2-0 fora vs Antequera CF; 2026-12-05 L 2-1 fora vs Rayo Vallecano; 2026-12-12 D 3-3 casa vs Alavés"
@@ -1501,7 +673,10 @@
      "Getafe: 18º, 13 pts em 16 jogos, saldo -18"
     ],
     "lesoes": [],
-    "escalacoes": [],
+    "escalacoes": [
+     "Getafe (titulares confirmados): David Soria, Djené, Zaid Romero, Sebastián Boselli, Johan Mojica, Dani Carvajal, Mario Martín, Nemanja Gudelj, Martín Satriano, Andrés García, Ivan Azón",
+     "Levante (titulares confirmados): Mathew Ryan, Adrián de la Fuente, Marc Santos Gavilán, Nacho Pérez, Aïssa Mandi, Jon Ander Olasagasti, Roger Brugué, Enzo Bardeli, Hugo Sotelo, Petar Ratkov, Iván Romero"
+    ],
     "xg": [
      "Getafe (últimos 6 jogos): 0.50 gols pró e 1.83 contra por jogo; xG 0.95 pró e 2.12 contra",
      "Levante (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.14 pró e 1.89 contra"
@@ -1515,26 +690,9 @@
      "[média] [20/12 | Diario AS] Getafe vs Levante: previous stats | LALIGA EA Sports 2026/2027",
      "[alta] [19/12 | ESPN] Levante vs. Valencia (Jan 2, 2027) Odds and Spread",
      "[alta] [17/12 | ESPN Brasil] Levante - Elenco 2026-27",
-     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»",
-     "[média] [18/12 | Diario AS] Line up Getafe vs Levante, LALIGA EA Sports 2026/2027",
-     "[alta] [16/12 | ESPN] Levante 2026-27 Season Spanish Copa del Rey Discipline Stats"
+     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Levante (17º) e Getafe (18º) estão empatados com 13 pontos em 16 jogos na La Liga (ESPN [alta])",
-      "Probabilidade combinada de 31,7% contra a odd de 3,35 na Unibet gera EV+ de +6,0% (Pinnacle/Shin [alta])",
-      "Métricas ofensivas recentes de ambas as equipes são baixas (xG pró de 0,95 para Getafe e 1,14 para Levante) (football-data [alta])"
-     ],
-     "analise": "Confronto direto dramático na luta contra o rebaixamento, com ambas as equipes somando os mesmos 13 pontos. O equilíbrio técnico e a baixa produtividade ofensiva aumentam a tendência de um jogo truncado e estudado. A probabilidade ajustada de 31,7% supera o ponto de equilíbrio da odd oferecida (3,35), oferecendo EV+ real de +6,0%.",
-     "prob_final": 0.317,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.16,
-     "confianca": "media",
-     "resumo": "Aposta em Empate a 3.35 tem EV+ de +6,0% em confronto direto equilibrado na parte inferior da tabela."
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T15:05:49.770589+00:00",
-    "com_escalacao": false
+    "fonte": "ESPN (soccer/esp.1)"
    }
   },
   {
@@ -1588,7 +746,22 @@
     "p_final": 0.3748,
     "ev_ajustado": 0.0307,
     "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
+    "parecer": {
+     "fatos_chave": [
+      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
+      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
+      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
+     ],
+     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
+     "prob_final": 0.375,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.66,
+     "confianca": "media",
+     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Milwaukee Bucks: 2026-12-11 L 130-119 casa vs Toronto Raptors; 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns",
      "Golden State Warriors: 2026-12-11 W 142-117 casa vs Denver Nuggets; 2026-12-13 W 116-106 fora vs Cleveland Cavaliers; 2026-12-15 L 135-129 fora vs Memphis Grizzlies; 2026-12-17 L 129-106 fora vs Indiana Pacers; 2026-12-19 L 115-112 fora vs Toronto Raptors"
@@ -1622,23 +795,7 @@
      "[média] [18/12 | Yahoo Sports] Golden State Warriors Release Injury Report vs. Toronto Raptors (Dec. 18)",
      "[média] [16/12 | LANCE!] Stephen Curry vira dúvida no Warriors na NBA por nova lesão",
      "[alta] [19/12 | NBA.com] Postgame Warriors Talk: Brandin Podziemski ‑ 12/18/2026"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Milwaukee Bucks punido com multa de $15m e suspensão do GM por violação do teto salarial [alta, BBC]",
-      "Milwaukee vem de 5 derrotas consecutivas e desfalques importantes como Myles Turner e Jaime Jaquez Jr. [alta, ESPN]",
-      "Probabilidade de mercado calculada via Shin de 37.5% com EV ajustado positivo de +3.1% para a odd 2.75 [alta]"
-     ],
-     "analise": "O mercado indica uma probabilidade de 37.5% para a vitória do Milwaukee Bucks, gerando um EV positivo de +3.1% na odd de 2.75 oferecida pela 888sport. Apesar do momento instável da equipe e de punições administrativas recentes, o preço elevado compensa o risco para o perfil do apostador. A alta volatilidade do confronto e a necessidade de reabilitação dos Bucks criam uma oportunidade de valor matemático.",
-     "prob_final": 0.375,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.66,
-     "confianca": "media",
-     "resumo": "Valor encontrado nos Bucks a 2.75 com EV+ de 3.1% superando a probabilidade de mercado."
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-20T15:08:37.277073+00:00",
-    "com_escalacao": false
+    ]
    }
   },
   {
@@ -1696,519 +853,54 @@
     "p_modelo": 0.2644,
     "p_final": 0.2641,
     "ev_ajustado": 0.0406,
-    "selo": "confirmada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Lincoln City x West Bromwich Albion",
-   "inicio": "2026-12-26T15:00:00Z",
-   "mercado": "h2h",
-   "selecao": "West Bromwich Albion",
-   "casa": "LeoVegas (SE)",
-   "odd": 2.1,
-   "odd_justa": 2.056,
-   "prob": 0.4865,
-   "ev": 0.0216,
-   "stake": 98.0,
-   "stake_pct": 0.0098,
-   "unidades": 0.98,
-   "referencia": "Pinnacle",
-   "n_casas": 21,
-   "e_melhor_odd": true,
-   "evento_id": "b5e0cc7b85ce8076bc34ed6def01a063",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Lincoln City",
-   "fora_time": "West Bromwich Albion",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 21,
-    "odds_referencia": {
-     "Lincoln City": 3.98,
-     "West Bromwich Albion": 1.96,
-     "Draw": 3.48
-    },
-    "prob_justa": {
-     "Lincoln City": 0.2396,
-     "West Bromwich Albion": 0.4865,
-     "Draw": 0.274
-    },
-    "melhores": {
-     "Lincoln City": {
-      "odd": 4.1,
-      "casa": "Betfair"
-     },
-     "West Bromwich Albion": {
-      "odd": 2.1,
-      "casa": "LeoVegas (SE)"
-     },
-     "Draw": {
-      "odd": 3.55,
-      "casa": "Betfair"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.492,
-    "p_modelo": 0.4828,
-    "p_final": 0.4892,
-    "ev_ajustado": 0.0274,
-    "selo": "confirmada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "EPL",
-   "jogo": "Manchester United x Nottingham Forest",
-   "inicio": "2026-12-27T16:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Nottingham Forest",
-   "casa": "1xBet",
-   "odd": 3.53,
-   "odd_justa": 3.456,
-   "prob": 0.2894,
-   "ev": 0.0215,
-   "stake": 42.44,
-   "stake_pct": 0.0042,
-   "unidades": 0.42,
-   "referencia": "Pinnacle",
-   "n_casas": 20,
-   "e_melhor_odd": true,
-   "evento_id": "5b74cd66d034e40568553b0e702b69f1",
-   "sport_key": "soccer_epl",
-   "casa_time": "Manchester United",
-   "fora_time": "Nottingham Forest",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 20,
-    "odds_referencia": {
-     "Manchester United": 2.12,
-     "Nottingham Forest": 3.3,
-     "Draw": 3.67
-    },
-    "prob_justa": {
-     "Manchester United": 0.4504,
-     "Nottingham Forest": 0.2894,
-     "Draw": 0.2602
-    },
-    "melhores": {
-     "Manchester United": {
-      "odd": 2.17,
-      "casa": "1xBet"
-     },
-     "Nottingham Forest": {
-      "odd": 3.53,
-      "casa": "1xBet"
-     },
-     "Draw": {
-      "odd": 3.75,
-      "casa": "Betfair"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2878,
-    "p_modelo": 0.2831,
-    "p_final": 0.2864,
-    "ev_ajustado": 0.011,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "Hapoel Tel Aviv x KK Partizan NIS",
-   "inicio": "2026-12-22T18:45:00Z",
-   "mercado": "h2h",
-   "selecao": "KK Partizan NIS",
-   "casa": "Coolbet",
-   "odd": 3.25,
-   "odd_justa": 3.182,
-   "prob": 0.3143,
-   "ev": 0.0215,
-   "stake": 47.72,
-   "stake_pct": 0.0048,
-   "unidades": 0.48,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "2fbae628a66caa775c7c0f9056723adc",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "Hapoel Tel Aviv",
-   "fora_time": "KK Partizan NIS",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Hapoel Tel Aviv": 0.6857,
-     "KK Partizan NIS": 0.3143
-    },
-    "melhores": {
-     "Hapoel Tel Aviv": {
-      "odd": 1.39,
-      "casa": "1xBet"
-     },
-     "KK Partizan NIS": {
-      "odd": 3.25,
-      "casa": "Coolbet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2941,
-    "p_modelo": null,
-    "p_final": 0.2941,
-    "ev_ajustado": -0.0441,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "Hapoel Tel Aviv x KK Partizan NIS",
-   "inicio": "2026-12-22T18:45:00Z",
-   "mercado": "h2h",
-   "selecao": "KK Partizan NIS",
-   "casa": "Nordic Bet",
-   "odd": 3.25,
-   "odd_justa": 3.182,
-   "prob": 0.3143,
-   "ev": 0.0215,
-   "stake": 47.72,
-   "stake_pct": 0.0048,
-   "unidades": 0.48,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "2fbae628a66caa775c7c0f9056723adc",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "Hapoel Tel Aviv",
-   "fora_time": "KK Partizan NIS",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Hapoel Tel Aviv": 0.6857,
-     "KK Partizan NIS": 0.3143
-    },
-    "melhores": {
-     "Hapoel Tel Aviv": {
-      "odd": 1.39,
-      "casa": "1xBet"
-     },
-     "KK Partizan NIS": {
-      "odd": 3.25,
-      "casa": "Coolbet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2941,
-    "p_modelo": null,
-    "p_final": 0.2941,
-    "ev_ajustado": -0.0441,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "Hapoel Tel Aviv x KK Partizan NIS",
-   "inicio": "2026-12-22T18:45:00Z",
-   "mercado": "h2h",
-   "selecao": "KK Partizan NIS",
-   "casa": "Betsson",
-   "odd": 3.25,
-   "odd_justa": 3.182,
-   "prob": 0.3143,
-   "ev": 0.0215,
-   "stake": 47.72,
-   "stake_pct": 0.0048,
-   "unidades": 0.48,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "2fbae628a66caa775c7c0f9056723adc",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "Hapoel Tel Aviv",
-   "fora_time": "KK Partizan NIS",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Hapoel Tel Aviv": 0.6857,
-     "KK Partizan NIS": 0.3143
-    },
-    "melhores": {
-     "Hapoel Tel Aviv": {
-      "odd": 1.39,
-      "casa": "1xBet"
-     },
-     "KK Partizan NIS": {
-      "odd": 3.25,
-      "casa": "Coolbet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2941,
-    "p_modelo": null,
-    "p_final": 0.2941,
-    "ev_ajustado": -0.0441,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "Hapoel Tel Aviv x KK Partizan NIS",
-   "inicio": "2026-12-22T18:45:00Z",
-   "mercado": "h2h",
-   "selecao": "KK Partizan NIS",
-   "casa": "Unibet (NL)",
-   "odd": 3.25,
-   "odd_justa": 3.182,
-   "prob": 0.3143,
-   "ev": 0.0215,
-   "stake": 47.72,
-   "stake_pct": 0.0048,
-   "unidades": 0.48,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "2fbae628a66caa775c7c0f9056723adc",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "Hapoel Tel Aviv",
-   "fora_time": "KK Partizan NIS",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Hapoel Tel Aviv": 0.6857,
-     "KK Partizan NIS": 0.3143
-    },
-    "melhores": {
-     "Hapoel Tel Aviv": {
-      "odd": 1.39,
-      "casa": "1xBet"
-     },
-     "KK Partizan NIS": {
-      "odd": 3.25,
-      "casa": "Coolbet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2941,
-    "p_modelo": null,
-    "p_final": 0.2941,
-    "ev_ajustado": -0.0441,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "Hapoel Tel Aviv x KK Partizan NIS",
-   "inicio": "2026-12-22T18:45:00Z",
-   "mercado": "h2h",
-   "selecao": "KK Partizan NIS",
-   "casa": "LeoVegas (SE)",
-   "odd": 3.25,
-   "odd_justa": 3.182,
-   "prob": 0.3143,
-   "ev": 0.0215,
-   "stake": 47.72,
-   "stake_pct": 0.0048,
-   "unidades": 0.48,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "2fbae628a66caa775c7c0f9056723adc",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "Hapoel Tel Aviv",
-   "fora_time": "KK Partizan NIS",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Hapoel Tel Aviv": 0.6857,
-     "KK Partizan NIS": 0.3143
-    },
-    "melhores": {
-     "Hapoel Tel Aviv": {
-      "odd": 1.39,
-      "casa": "1xBet"
-     },
-     "KK Partizan NIS": {
-      "odd": 3.25,
-      "casa": "Coolbet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2941,
-    "p_modelo": null,
-    "p_final": 0.2941,
-    "ev_ajustado": -0.0441,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "Basketball Euroleague",
-   "jogo": "Hapoel Tel Aviv x KK Partizan NIS",
-   "inicio": "2026-12-22T18:45:00Z",
-   "mercado": "h2h",
-   "selecao": "KK Partizan NIS",
-   "casa": "Unibet (SE)",
-   "odd": 3.25,
-   "odd_justa": 3.182,
-   "prob": 0.3143,
-   "ev": 0.0215,
-   "stake": 47.72,
-   "stake_pct": 0.0048,
-   "unidades": 0.48,
-   "referencia": "Consenso",
-   "n_casas": 16,
-   "e_melhor_odd": true,
-   "evento_id": "2fbae628a66caa775c7c0f9056723adc",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "Hapoel Tel Aviv",
-   "fora_time": "KK Partizan NIS",
-   "mercado_info": {
-    "referencia": "Consenso",
-    "n_casas": 16,
-    "odds_referencia": null,
-    "prob_justa": {
-     "Hapoel Tel Aviv": 0.6857,
-     "KK Partizan NIS": 0.3143
-    },
-    "melhores": {
-     "Hapoel Tel Aviv": {
-      "odd": 1.39,
-      "casa": "1xBet"
-     },
-     "KK Partizan NIS": {
-      "odd": 3.25,
-      "casa": "Coolbet"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.2941,
-    "p_modelo": null,
-    "p_final": 0.2941,
-    "ev_ajustado": -0.0441,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Serie A - Italy",
-   "jogo": "Fiorentina x Lazio",
-   "inicio": "2027-01-02T14:00:00Z",
-   "mercado": "h2h",
-   "selecao": "Lazio",
-   "casa": "1xBet",
-   "odd": 2.44,
-   "odd_justa": 2.39,
-   "prob": 0.4183,
-   "ev": 0.0207,
-   "stake": 71.98,
-   "stake_pct": 0.0072,
-   "unidades": 0.72,
-   "referencia": "Pinnacle",
-   "n_casas": 18,
-   "e_melhor_odd": false,
-   "evento_id": "19cd4e77eb4b0ccc0a46af26273d2cc6",
-   "sport_key": "soccer_italy_serie_a",
-   "casa_time": "Fiorentina",
-   "fora_time": "Lazio",
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 18,
-    "odds_referencia": {
-     "Fiorentina": 2.92,
-     "Lazio": 2.28,
-     "Draw": 3.74
-    },
-    "prob_justa": {
-     "Fiorentina": 0.3266,
-     "Lazio": 0.4183,
-     "Draw": 0.255
-    },
-    "melhores": {
-     "Fiorentina": {
-      "odd": 2.99,
-      "casa": "1xBet"
-     },
-     "Lazio": {
-      "odd": 2.48,
-      "casa": "Unibet (SE)"
-     },
-     "Draw": {
-      "odd": 3.9,
-      "casa": "Betfair"
-     }
-    }
-   },
-   "analise": {
-    "p_mercado": 0.4214,
-    "p_modelo": 0.5323,
-    "p_final": 0.4547,
-    "ev_ajustado": 0.1276,
     "selo": "confirmada",
-    "fonte": "ESPN (soccer/ita.1)",
+    "fonte": "ESPN (soccer/esp.1)",
     "ultimos_5": [
-     "Fiorentina: 2026-11-23 L 3-0 fora vs Monza; 2026-11-29 L 1-0 fora vs Udinese; 2026-12-07 W 3-1 casa vs Cagliari; 2026-12-13 L 1-0 fora vs Parma; 2026-12-16 W 1-1 fora vs Napoli",
-     "Lazio: 2026-11-21 W 3-0 casa vs Lecce; 2026-11-28 W 2-1 fora vs Torino; 2026-12-06 D 2-2 casa vs Atalanta; 2026-12-13 W 2-1 casa vs AS Roma; 2026-12-18 W 6-2 fora vs Frosinone"
+     "Alavés: 2026-11-28 W 2-1 fora vs Real Madrid; 2026-12-01 W 2-0 fora vs Gimnástica Torrelavega; 2026-12-04 D 2-2 casa vs Espanyol; 2026-12-12 D 3-3 fora vs Levante; 2026-12-16 W 3-0 fora vs Girona",
+     "Elche: 2026-11-23 D 1-1 fora vs Levante; 2026-11-28 L 3-2 casa vs Atlético Madrid; 2026-12-01 L 4-3 fora vs FC Cartagena; 2026-12-06 L 2-0 fora vs Osasuna; 2026-12-11 D 0-0 casa vs Sevilla"
     ],
     "tabela": [
-     "Lazio: 1º, 42 pts em 16 jogos, saldo +25",
-     "Fiorentina: 17º, 12 pts em 16 jogos, saldo -13"
+     "Alavés: 10º, 21 pts em 16 jogos, saldo +1",
+     "Elche: 19º, 12 pts em 16 jogos, saldo -9"
     ],
     "lesoes": [],
-    "escalacoes": [],
+    "escalacoes": [
+     "Alavés (titulares confirmados): Adrián Rodríguez, Nahuel Tenaglia, Jonny, Ville Koski, Abde Rebbach, Antonio Blanco, Ángel Pérez, Denis Suárez, Pablo Ibáñez, Toni Martínez, Lucas Boyé",
+     "Elche (titulares confirmados): Matías Dituro, Víctor Chust, Buba Sangaré, Pedro Bigas, Roy Revivo, Martim Neto, Marc Aguado, Javier Morcillo, Fer Niño, José Antonio Morente, Germán Valera"
+    ],
     "xg": [
-     "Fiorentina (últimos 6 jogos): 1.50 gols pró e 1.67 contra por jogo; xG 2.04 pró e 1.11 contra",
-     "Lazio (últimos 6 jogos): 2.00 gols pró e 1.00 contra por jogo; xG 1.45 pró e 1.49 contra"
+     "Alaves (últimos 6 jogos): 1.83 gols pró e 2.17 contra por jogo; xG 1.83 pró e 1.76 contra",
+     "Elche (últimos 6 jogos): 0.50 gols pró e 1.50 contra por jogo; xG 0.92 pró e 1.32 contra"
     ],
     "elo": [],
     "noticias": [
-     "[média] [20/12 | A Bola] Pesadelo sem fim para a Fiorentina: Pote lesionou-se e Bolonha virou o resultado",
-     "[alta] [17/12 | Sky Sports] Coppa Italia: Scott McTominay sent off for injury-time BRAWL with Fiorentina defender",
-     "[média] [18/12 | Yahoo Sports] PREVIEW | Fiorentina vs Bologna: team news, lineups, predictions (Serie A 20/12)",
-     "[média] [16/12 | Yahoo Sports] Vanoli had ‘no doubts’ on Fiorentina success after knocking Napoli out",
-     "[alta] [20/12 | ESPN Brasil] Fiorentina x Bolonha (20 de dez, 2026) Ao vivo",
-     "[alta] [18/12 | Reuters] Lazio thrash Frosinone 6-2 ahead of Serie A winter break",
-     "[média] [20/12 | La Gazzetta dello Sport] When Inter and Lazio played for a trophy: the UEFA Cup, Ronaldo's scream, Ballotta's hair and...",
-     "[média] [20/12 | La Gazzetta dello Sport] Winter champions, the sprint is between Lazio and Inter. The others slip away, but in January...",
-     "[média] [20/12 | La Gazzetta dello Sport] Di Biagio warns Inter: \"They're favourites against Lazio but must win: otherwise the critics will tear them apart\"",
-     "[alta] [18/12 | The Guardian] European football: Lazio tighten grip on top spot in Serie A after thrashing Frosinone"
+     "[média] [18/12 | Yahoo Sports] PREVIEW | Alavés vs Elche CF: team news, lineups, predictions (La Liga 20/12)",
+     "[alta] [20/12 | ESPN] Alavés vs. Atlético Madrid (20 Dec, 2026) Live Score",
+     "[média] [20/12 | Diario AS] Alavés vs Elche: previous stats | LALIGA EA Sports 2026/2027",
+     "[alta] [18/12 | The New York Times] Alavés vs Valencia Box Score - January 05, 2027 - The Athletic",
+     "[média] [20/12 | LANCE!] Tempo Real | Alavés x Elche",
+     "[média] [19/12 | Yahoo Sports] Official: Elche name new manager",
+     "[alta] [20/12 | The New York Times] How to watch Elche CF vs. Deportivo Alaves in the U.S.: TV channel and streaming options for December 20",
+     "[alta] [19/12 | ESPN] D. Alaves vs. Elche CF (Matchday #17) 12/20/26 - Stream the Match Live",
+     "[baixa] [19/12 | Transfermarkt] Elche CF C",
+     "[baixa] [17/12 | Transfermarkt] Elche CF - Squad by competitive experience (Detailed view)"
     ],
     "parecer": {
      "fatos_chave": [
-      "Probabilidade combinada (Shin + Dixon-Coles) fixada em 26,4% para o empate, gerando EV+ de +4,1% na odd 3,94 [alta]",
-      "Elche anunciou um novo treinador na véspera da partida [média]",
-      "Alavés registra 2 empates nos últimos 5 jogos com alto volume de gols sofridos e marcados [alta]"
+      "Probabilidade combinada de 26,4% para o empate gera EV+ de +4,1% na odd 3.94 da 1xBet [alta]",
+      "Alavés vem de empates movimentados na La Liga (2-2 com Espanyol e 3-3 com Levante) [alta]",
+      "Elche anunciou novo técnico recentemente e busca estancar sequência sem vitórias [média]"
      ],
-     "analise": "A probabilidade de mercado precifica o empate em 26,4%, o que concede valor esperado positivo (+4,1%) frente à odd de 3,94 oferecida. A troca de comando no Elche pode trazer uma postura mais cautelosa fora de casa, favorecendo um confronto truncado. Sem ausências graves notificadas que alterem drasticamente o cenário base, o valor matemático se mantém atrativo dentro do perfil de risco estipulado.",
+     "analise": "A precificação do mercado ajustada por Shin aliada ao modelo Dixon-Coles define a probabilidade do empate em 26,4%. O Alavés vive fase de jogos abertos com alta média de gols sofridos (2,17 nos últimos 6 jogos), enquanto o Elche tende a adotar postura defensiva sob o novo treinador. A odd de 3.94 oferece uma margem de valor segura em relação à casa sharp (Pinnacle @ 3.66).",
      "prob_final": 0.264,
      "veredito": "APOSTAR",
      "odd_minima": 3.79,
      "confianca": "media",
-     "resumo": "Empate com valor esperado de +4,1% na odd 3,94 entre Alavés e Elche."
+     "resumo": "Empate entre Alavés e Elche oferece EV+ de +4,1% na odd 3.94 da 1xBet."
     },
     "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T15:06:25.074881+00:00",
-    "com_escalacao": false
+    "analisado_em": "2026-12-20T17:08:56.156604+00:00",
+    "com_escalacao": true
    }
   }
  ],
@@ -2216,10 +908,10 @@
  "cota_usada": "119",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-20T15:05:05.974276+00:00",
-  "revisao": false,
-  "analisadas": 4,
-  "confirmadas": 4,
-  "descartadas": 3
+  "rodou": "2026-12-20T17:06:19.554210+00:00",
+  "revisao": true,
+  "analisadas": 3,
+  "confirmadas": 3,
+  "descartadas": 2
  }
 }
