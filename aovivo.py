@@ -9,6 +9,7 @@ Roda em turnos de ~5h50 no GitHub Actions (4 por dia = 24h). A cada minuto:
 Uso: python aovivo.py [minutos]
 """
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -115,6 +116,8 @@ def kambi_totais_ao_vivo(evento_id):
 # ---------------------------------------------------------------- momento do jogo
 HIST = {}      # evento Kambi -> [(minuto, {cantos_c, cantos_f, verm_c, verm_f, chutes_c, chutes_f, gol_c, gol_f})]
 ESPN_ID = {}   # evento Kambi -> (liga ESPN, id) ou None
+LESAO = {}     # evento Kambi -> [(minuto, "c"/"f", jogador)] titulares substituídos por lesão (texto dos lances da ESPN)
+EXTRA = {"faltas": "foulsCommitted", "defesas": "saves", "cruz": "totalCrosses", "imped": "offsides"}
 SPORT = {l[0]: l[3] for l in coletor.LIGAS}
 
 
@@ -136,15 +139,43 @@ def _espn_stats(e, liga_nome):
     comp = d.get("header", {}).get("competitions", [{}])[0]
     id_casa = next((c["team"]["id"] for c in comp.get("competitors", []) if c.get("homeAway") == "home"), None)
     out = {}
+    nomes = {}
     for t in d.get("boxscore", {}).get("teams", []):
         lado = "c" if t.get("team", {}).get("id") == id_casa else "f"
+        nomes[lado] = t.get("team", {}).get("displayName", "")
         st = {x["name"]: x.get("displayValue") for x in t.get("statistics", [])}
         try:
             out[f"chutes_{lado}"] = float(st.get("totalShots"))
             out[f"gol_{lado}"] = float(st.get("shotsOnTarget"))
         except (TypeError, ValueError):
             return None
-    return out if len(out) == 4 else None
+        for k, nome in EXTRA.items():  # posse, faltas, defesas, cruzamentos, impedimentos (quando a ESPN traz)
+            try:
+                out[f"{k}_{lado}"] = float(st.get(nome))
+            except (TypeError, ValueError):
+                pass
+        try:
+            out[f"posse_{lado}"] = float(st.get("possessionPct"))
+        except (TypeError, ValueError):
+            pass
+    # titulares que saíram por lesão ("X replaces Y because of an injury")
+    titulares = set()
+    for r in d.get("rosters", []):
+        for p in r.get("roster", []):
+            if p.get("starter"):
+                titulares.add((p.get("athlete") or {}).get("displayName", ""))
+    les = []
+    for c in d.get("commentary", []):
+        tx = c.get("text") or ""
+        mm = re.match(r"Substitution, (.+?)\. .+ replaces (.+?) because of an injury", tx)
+        if mm:
+            time_, jog = mm.group(1), mm.group(2)
+            lado = "c" if casar(time_, [nomes.get("c", ""), nomes.get("f", "")], 0.5) == nomes.get("c") else "f"
+            mi = re.match(r"(\d+)", (c.get("time") or {}).get("displayValue") or "")
+            if jog in titulares or not titulares:
+                les.append((int(mi.group(1)) if mi else 0, lado, jog))
+    LESAO[ev["id"]] = les
+    return out if all(f"{k}_{l}" in out for k in ("chutes", "gol") for l in "cf") else None
 
 
 def registrar_momento(e, liga_nome, minuto):
@@ -173,10 +204,18 @@ def momento(evento_id, janela=10):
     if not antes:
         return None
     out = {"minutos": m_atual - antes[0], "verm_c": atual.get("verm_c") or 0, "verm_f": atual.get("verm_f") or 0}
-    for k in ("cantos_c", "cantos_f", "chutes_c", "chutes_f", "gol_c", "gol_f"):
+    for k in ("cantos_c", "cantos_f", "chutes_c", "chutes_f", "gol_c", "gol_f", "faltas_c", "faltas_f",
+              "defesas_c", "defesas_f", "cruz_c", "cruz_f", "imped_c", "imped_f"):
         a, b = atual.get(k), antes[1].get(k)
         out[k] = None if a is None or b is None else max(0, a - b)
+    out["posse_c"], out["posse_f"] = atual.get("posse_c"), atual.get("posse_f")  # posse do jogo até agora
     return out
+
+
+def lesao_recente(evento_id, lado, minuto, janela=25):
+    """Titular do lado ('casa'/'fora') saiu lesionado nos últimos `janela` minutos?"""
+    l = "c" if lado == "casa" else "f"
+    return next((j for m, ld, j in LESAO.get(evento_id, []) if ld == l and minuto - m <= janela), None)
 
 
 def _txt_momento(m, casa, fora):
@@ -204,22 +243,32 @@ def momento_ok(m, tipo, lado, lado_fav=None):
     ch, gl, ca = _soma(m, "chutes"), _soma(m, "gol"), _soma(m, "cantos")
     if tipo in ("gols", "escanteios") and (m["verm_c"] or m["verm_f"]):
         return False  # expulsão muda o jogo: fica de fora
+    de, cz, fa = _soma(m, "defesas"), _soma(m, "cruz"), _soma(m, "faltas")
     if tipo == "gols":
         if lado == "Over":
             if ch is None:  # sem chutes da ESPN: só com muita pressão em escanteios
                 return (ca or 0) >= 3
-            return ch >= 4 or (gl or 0) >= 2
-        return (ch is not None and ch <= 2) and (gl or 0) <= 1 and (ca or 0) <= 1
+            if (gl or 0) >= 2:
+                return True
+            # 4+ chutes só bastam se o goleiro trabalhou ou a bola está chegando pelos lados (quando a ESPN traz)
+            return ch >= 4 and (de is None or de >= 1 or (cz or 0) >= 3)
+        morno = (ch is not None and ch <= 2) and (gl or 0) <= 1 and (ca or 0) <= 1
+        # jogo morno de verdade: picado (faltas) e sem cruzamentos (quando a ESPN traz)
+        return morno and (fa is None or fa >= 2) and (cz is None or cz <= 3)
     if tipo == "escanteios":
         if lado == "Over":
-            return (ca or 0) >= 2 or (ch or 0) >= 4
-        return ca == 0 and (ch is None or ch <= 2)
+            return ((ca or 0) >= 2 or (ch or 0) >= 4) and (cz is None or cz >= 3)
+        return ca == 0 and (ch is None or ch <= 2) and (cz is None or cz <= 2)
     if tipo == "favorito":
         f, o = ("c", "f") if lado_fav == "casa" else ("f", "c")
         if m[f"verm_{f}"]:
             return False  # favorito com expulsão
         pressao_ch = (m.get(f"chutes_{f}") or 0) - (m.get(f"chutes_{o}") or 0)
         pressao_ca = (m.get(f"cantos_{f}") or 0) - (m.get(f"cantos_{o}") or 0)
+        if m.get(f"posse_{f}") is not None and m[f"posse_{f}"] < 52:
+            return False  # favorito sem a bola não está "em cima"
+        if m.get(f"defesas_{o}") is not None and m[f"defesas_{o}"] < 1 and (m.get(f"gol_{f}") or 0) < 2:
+            return False  # goleiro adversário não foi exigido
         return pressao_ch >= 2 or pressao_ca >= 2 or (m.get(f"gol_{f}") or 0) >= 2
     return False
 
@@ -310,6 +359,8 @@ def jogo_aberto_ok(m, atras):
     ca_, cb_ = m.get(f"chutes_{a}"), m.get(f"chutes_{b}")
     if ca_ is None or cb_ is None:
         return False
+    if m.get(f"posse_{a}") is not None and m[f"posse_{a}"] < 48:
+        return False  # quem perde não tem a bola: pressão é só de chute de longe
     return ca_ >= 3 and cb_ >= 1 and (ca_ + cb_ >= 5 or (m.get(f"gol_{a}") or 0) >= 1)
 
 
@@ -398,7 +449,10 @@ def _motivo_mom(m, lado):
     ch, gl, ca = _soma(m, "chutes"), _soma(m, "gol"), _soma(m, "cantos")
     x = ", ".join(v for v in (f"{ch:g} chutes" if ch is not None else "", f"{gl:g} no gol" if gl is not None else "",
                               f"{ca:g} escanteios" if ca is not None else "") if v)
-    return ("pressão" if lado == "Over" else "jogo morno") + f" nos últimos {m['minutos']} min: {x}"
+    de = _soma(m, "defesas")
+    x += f", {de:g} defesas" if de else ""
+    po = f" · posse {m['posse_c']:.0f}-{m['posse_f']:.0f}%" if m.get("posse_c") is not None and m.get("posse_f") is not None else ""
+    return ("pressão" if lado == "Over" else "jogo morno") + f" nos últimos {m['minutos']} min: {x}{po}"
 
 
 def _stake(cfg, evp, odd):
@@ -586,6 +640,8 @@ def checar(cfg, fav, avisados):
         nec_fav = nec_c if lado_fav == "casa" else nec_f
         if nec_fav and nec_fav["sem_objetivo"]:
             continue  # favorito sem nada a disputar no campeonato: pode não reagir
+        if lesao_recente(ev["id"], lado_fav, minuto):
+            continue  # titular do favorito acabou de sair lesionado
         tipo = "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
         time_fav = casa if lado_fav == "casa" else fora
         bo = next((b for b in e.get("betOffers", []) if b.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
@@ -656,8 +712,9 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
         chf, cho, sgf = st[f"chutes_{a}"], st[f"chutes_{b}"], st[f"gol_{a}"]
         nec_fav = nec_c if lado_fav == "casa" else nec_f
         nao_vence = (gc <= gf) if lado_fav == "casa" else (gf <= gc)
-        if (nao_vence and abs(gc - gf) <= 1 and chf >= 6 and chf >= 1.5 * max(1, cho) and sgf >= 3
-                and not (nec_fav and nec_fav["sem_objetivo"])):
+        posse_ok = st.get(f"posse_{a}") is None or st[f"posse_{a}"] >= 55
+        if (nao_vence and abs(gc - gf) <= 1 and chf >= 6 and chf >= 1.5 * max(1, cho) and sgf >= 3 and posse_ok
+                and not lesao_recente(ev["id"], lado_fav, 45, 45) and not (nec_fav and nec_fav["sem_objetivo"])):
             bo = next((x for x in e.get("betOffers", []) if x.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
             mapa = {"OT_ONE": "home", "OT_CROSS": "draw", "OT_TWO": "away"}
             kodds = {mapa[o["type"]]: o["odds"] / 1000 for o in (bo or {}).get("outcomes", []) if o.get("type") in mapa and o.get("odds")}
