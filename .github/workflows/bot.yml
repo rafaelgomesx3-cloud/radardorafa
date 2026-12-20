@@ -12,7 +12,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["web/**", "bot.py", "analista.py", "coletor.py", "config.json", ".github/workflows/bot.yml"]
+    paths: ["web/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "config.json", ".github/workflows/bot.yml"]
 
 permissions:
   contents: write
@@ -57,6 +57,8 @@ jobs:
           else FLAGS="--alertar --analisar"; fi
           if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
           python bot.py --auto $FLAGS --publicar web
+          # relatório do teste no Telegram, uma vez por dia (rodada das 23:15 de Brasília = 02:15 UTC)
+          if [ "$(date -u +%H)" = "02" ] || [ "$(date -u +%H)" = "03" ] && [ "${{ github.event_name }}" = "schedule" ]; then python relatorio.py --enviar; fi
 
       - name: Guardar planilha e apostas já avisadas
         run: |

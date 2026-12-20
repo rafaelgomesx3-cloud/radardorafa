@@ -36,6 +36,8 @@ ESPN = {"soccer_epl": "soccer/eng.1", "soccer_efl_champ": "soccer/eng.2", "socce
         "soccer_belgium_first_div": "soccer/bel.1", "soccer_uefa_champs_league": "soccer/uefa.champions",
         "soccer_uefa_europa_league": "soccer/uefa.europa", "soccer_brazil_campeonato": "soccer/bra.1",
         "soccer_brazil_serie_b": "soccer/bra.2", "soccer_conmebol_copa_libertadores": "soccer/conmebol.libertadores",
+        "soccer_spl": "soccer/sco.1", "soccer_usa_mls": "soccer/usa.1", "soccer_argentina_primera_division": "soccer/arg.1",
+        "soccer_mexico_ligamx": "soccer/mex.1", "soccer_uefa_europa_conference_league": "soccer/uefa.europa.conf",
         "basketball_nba": "basketball/nba", "mma_mixed_martial_arts": "mma/ufc"}
 FD = {"soccer_epl": "E0", "soccer_efl_champ": "E1", "soccer_spain_la_liga": "SP1", "soccer_italy_serie_a": "I1",
       "soccer_germany_bundesliga": "D1", "soccer_france_ligue_one": "F1", "soccer_portugal_primeira_liga": "P1",
@@ -513,3 +515,61 @@ def enriquecer(res, cfg, revisao=False):
                        "confirmadas": sum(1 for v in resumo.values() if v["selo"] == "confirmada"),
                        "descartadas": sum(1 for v in resumo.values() if v["selo"] == "descartada")}
     return res
+
+
+# ---------------------------------------------------------------- conferência de resultados (ESPN, grátis)
+ESTAT = {"finalizacoes": "totalShots", "chutes_gol": "shotsOnTarget", "escanteios": "wonCorners"}
+
+
+def resultado_espn(p):
+    """Resultado final de uma aposta da planilha pela ESPN: (placar_txt, ganhou/perdeu/anulada) ou None."""
+    liga, eid = espn_evento({"sport_key": p.get("sport_key", ""), "inicio": p["inicio"],
+                             "casa_time": p["casa_time"], "fora_time": p["fora_time"]})
+    if not eid:
+        return None
+    s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+    comp = s.get("header", {}).get("competitions", [{}])[0]
+    if comp.get("status", {}).get("type", {}).get("completed") is not True:
+        return None
+    lados = {c["homeAway"]: c for c in comp.get("competitors", [])}
+    if "home" not in lados or "away" not in lados:
+        return None
+    gc, gf = float(lados["home"].get("score") or 0), float(lados["away"].get("score") or 0)
+    est = {}
+    for t in s.get("boxscore", {}).get("teams", []):
+        lado = "home" if t.get("team", {}).get("id") == lados["home"]["team"]["id"] else "away"
+        est[lado] = {x["name"]: float(x["displayValue"]) for x in t.get("statistics", [])
+                     if x.get("name") in ESTAT.values() and str(x.get("displayValue", "")).replace(".", "").isdigit()}
+    merc, sel = p["mercado"], p["selecao"]
+    placar = f"{gc:g} x {gf:g}"
+    if merc == "h2h":
+        venc = p["casa_time"] if gc > gf else p["fora_time"] if gf > gc else "Draw"
+        return placar, ("ganhou" if sel == venc else "perdeu")
+    if merc == "spreads":
+        time_, linha = sel.rsplit(" ", 1)
+        meu, outro = (gc, gf) if time_ == p["casa_time"] else (gf, gc)
+        diff = meu + float(linha) - outro
+        return placar, ("ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada")
+    base = merc.replace("_time", "")
+    if merc == "totals":
+        valor = gc + gf
+        lado_txt, linha = sel.rsplit(" ", 1)
+    elif base in ESTAT:
+        chave = ESTAT[base]
+        if merc.endswith("_time"):
+            resto, linha = sel.rsplit(" ", 1)
+            time_, lado_txt = resto.rsplit(" ", 1)
+            lado = "home" if casar(time_, [p["casa_time"], p["fora_time"]]) == p["casa_time"] else "away"
+            valor = est.get(lado, {}).get(chave)
+        else:
+            lado_txt, linha = sel.rsplit(" ", 1)
+            a, b = est.get("home", {}).get(chave), est.get("away", {}).get(chave)
+            valor = None if a is None or b is None else a + b
+        if valor is None:
+            return None
+        placar += f" | {base}: {valor:g}"
+    else:
+        return None
+    diff = valor - float(linha)
+    diff = diff if lado_txt == "Over" else -diff
+    return placar, ("ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada")

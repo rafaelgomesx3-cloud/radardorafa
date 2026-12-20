@@ -221,7 +221,8 @@ def registrar_planilha(res):
                      "detectada": res["atualizado"], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0,
                      "selo": (a.get("analise") or {}).get("selo", ""),
                      "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
-                     "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", "")})
+                     "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
+                     "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada"))})
         novas += 1
     salvar_planilha(plan)
     return novas
@@ -255,15 +256,38 @@ def liquidar(cfg):
     agora = datetime.now(timezone.utc)
     pend = [p for p in plan if p["resultado"] == "pendente"
             and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) < agora - timedelta(hours=2)]
-    if not pend or not cfg.get("api_key"):
-        return 0
+    feitas = 0
+    # 1) ESPN (grátis): placar e estatísticas (escanteios, chutes) de todos os mercados
+    try:
+        import analista
+        for p in pend:
+            try:
+                r = analista.resultado_espn(p)
+            except Exception:
+                r = None
+            if not r:
+                continue
+            p["placar"], p["resultado"] = r
+            p["lucro_unidade"] = round(p["odd"] - 1, 4) if r[1] == "ganhou" else -1.0 if r[1] == "perdeu" else 0.0
+            p["lucro"] = round(p["stake"] * p["lucro_unidade"], 2)
+            feitas += 1
+        pend = [p for p in pend if p["resultado"] == "pendente"]
+        salvar_planilha(plan)
+    except Exception as e:
+        print(f"ESPN resultados: {e}")
+    # 2) The Odds API (gasta cota) só para o que a ESPN não resolveu e só se ligado na config
+    if not pend or not cfg.get("api_key") or not cfg.get("placares_odds_api", False):
+        for p in pend:
+            if datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) < agora - timedelta(days=3):
+                p["resultado"] = "sem placar"
+        salvar_planilha(plan)
+        return feitas
     # placares ficam 3 dias na API: buscar a cada N horas (padrão 48) basta e economiza cota
     marca = RAIZ / "dados" / "ultima_liquidacao.txt"
     intervalo = float(cfg.get("placares_a_cada_horas", 48))
     if marca.exists() and (agora - datetime.fromisoformat(marca.read_text().strip())).total_seconds() < intervalo * 3600:
         return 0
     marca.write_text(agora.isoformat())
-    feitas = 0
     for sk in sorted({p["sport_key"] for p in pend}):
         try:
             jogos, _, _ = _get(f"/sports/{sk}/scores", {"apiKey": cfg["api_key"], "daysFrom": 3, "dateFormat": "iso"})
