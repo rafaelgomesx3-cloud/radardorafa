@@ -22,6 +22,13 @@ def resumo(linhas, un):
     return f"{g}V {pe}D | {lu / un:+.2f} un (R$ {lu:+.2f}) | ROI {roi:+.1f}%"
 
 
+def _ler(nome):
+    try:
+        return json.loads((bot.RAIZ / "dados" / nome).read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = bot.carregar_config()
@@ -73,6 +80,18 @@ def main():
     for esp in ("Futebol", "Basquete"):
         linhas += [(f"{esp} pré-jogo: " + resumo([p for p in plan if p.get("esporte") == esp], un), False),
                    (f"{esp} ao vivo: " + resumo([p for p in av if p.get("esporte", "Futebol") == esp], un), False)]
+    # tênis: planilhas próprias, fora da conta do teste de futebol/basquete
+    tn = [p for arq in ("planilha_tenis.json",) for p in _ler(arq)]
+    tv = [p for arq in ("planilha_tenis_aovivo.json",) for p in _ler(arq)]
+    if tn or tv:
+        linhas += [("", False), ("TÊNIS (à parte do teste):", True), ("Pré-jogo: " + resumo(tn, un), False), ("Ao vivo: " + resumo(tv, un), False)]
+        for m, nome in (("h2h", "Vencedor"), ("totals", "Total de games"), ("spreads", "Handicap de games")):
+            if any(p["mercado"] == m for p in tn):
+                linhas.append((f"  {nome}: " + resumo([p for p in tn if p["mercado"] == m], un), False))
+        if any(p.get("desajustada") for p in tn):
+            linhas.append(("  Sem Pinnacle (desajustada): " + resumo([p for p in tn if p.get("desajustada")], un), False))
+        for t in sorted({p.get("tipo", "?") for p in tv}):
+            linhas.append((f"  {t}: " + resumo([p for p in tv if p.get("tipo") == t], un), False))
     try:
         c = json.loads(bot.CACHE.read_text(encoding="utf-8")).get("cota_restante")
         linhas.append((f"Cota The Odds API restante: {c}", False))

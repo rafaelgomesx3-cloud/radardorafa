@@ -17,6 +17,7 @@ from pathlib import Path
 
 import bot
 import aovivo_nba
+import tenis
 import coletor
 import contexto
 import futebol_perfil
@@ -795,7 +796,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -836,6 +837,11 @@ def main(minutos):
                     print(f"quase: {ex}", flush=True)
                 if n:
                     print(f"planilha ao vivo: {n} resultado(s)", flush=True)
+                try:
+                    if tenis.liquidar((tenis.PLAN_AV,)):
+                        print("tênis ao vivo: resultados conferidos", flush=True)
+                except Exception as ex:
+                    print(f"tênis liquidar: {ex}", flush=True)
             except Exception as e:
                 print(f"liquidar ao vivo: {e}", flush=True)
             ult_liq = time.monotonic()
@@ -855,6 +861,12 @@ def main(minutos):
                         al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")
                 except Exception as ex:
                     print(f"nba ao vivo: {ex}", flush=True)
+            if cfg.get("tenis_ativo", True):
+                try:
+                    if tenis.rodar_aovivo(cfg, avisados):
+                        AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
+                except Exception as ex:
+                    print(f"tênis ao vivo: {ex}", flush=True)
             if al:
                 plan = _ler(PLAN_AV, [])
             pre = bot.ler_planilha() if al else []
@@ -875,7 +887,7 @@ def main(minutos):
                 if linha["stake"] > livre:
                     linha["stake_kelly"], linha["stake"] = linha["stake"], livre
                     linha["stake_pct"] = round(livre / cfg["banca"], 4)
-                    linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {livre / cfg['banca'] * 100:.1f}% da banca = R$ {livre:.0f} (teto do jogo)", t), b)
+                    linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {livre / cfg['banca'] * 100:.1f}% da banca = R$ {livre:.0f} (teto de exposição)", t), b)
                               if "R$" in t and t.startswith("EV") else (t, b) for t, b in linhas]
                 if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
                     bot.enviar(cfg, linhas)

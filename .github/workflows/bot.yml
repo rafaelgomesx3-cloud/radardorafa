@@ -17,7 +17,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["web/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "config.json", ".github/workflows/bot.yml"]
+    paths: ["web/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "tenis.py", "config.json", ".github/workflows/bot.yml"]
 
 permissions:
   contents: write
@@ -45,6 +45,13 @@ jobs:
       - name: Instalar o modelo estatístico (penaltyblog)
         run: pip install --quiet penaltyblog
 
+      - name: Dados do tênis (TennisMyLife, 1 download por dia)
+        uses: actions/cache@v4
+        with:
+          path: .cache_tenis
+          key: tenis-${{ github.run_id }}
+          restore-keys: tenis-
+
       - name: Buscar odds, alertar (Telegram/WhatsApp) e gerar o site
         timeout-minutes: 30
         env:
@@ -62,6 +69,9 @@ jobs:
           elif [ "${{ github.event.schedule }}" = "0 20 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
           else FLAGS="--alertar --analisar"; fi
           if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
+          # tênis (odds grátis: Pinnacle + Kambi): busca pré-jogo em toda rodada agendada; no push só confere resultados
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ]; then python tenis.py --liquidar || true
+          else python tenis.py --pre --alertar || true; fi
           python bot.py --auto $FLAGS --publicar web
           # relatório do teste no Telegram, uma vez por dia (rodada das 23:15 de Brasília = 02:15 UTC)
           if [ "$(date -u +%H)" = "02" ] || [ "$(date -u +%H)" = "03" ] && [ "${{ github.event_name }}" = "schedule" ]; then python relatorio.py --enviar; fi
@@ -70,7 +80,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
-          for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json dados/favoritos.json dados/btts_odds_api.json; do [ -f "$f" ] && git add -f "$f"; done; true
+          for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json dados/favoritos.json dados/btts_odds_api.json dados/planilha_tenis.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json; do [ -f "$f" ] && git add -f "$f"; done; true
           git diff --cached --quiet || (git commit -m "Atualiza planilha automática [skip ci]" && git pull --rebase -X theirs && git push)
 
       - uses: actions/configure-pages@v5

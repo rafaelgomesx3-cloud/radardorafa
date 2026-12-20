@@ -104,10 +104,20 @@
     "soccer_turkey_super_league",
     "soccer_belgium_first_div"
   ],
-  "incluir_tenis_ativo": true,
+  "incluir_tenis_ativo": false,
   "max_esportes_por_busca": 10,
   "placares_a_cada_horas": 47,
   "nba_ev_rolando": 0.06,
   "exposicao_max_jogo": 0.04,
-  "exposicao_max_dia": 0.2
+  "exposicao_max_dia": 0.2,
+  "tenis_ativo": true,
+  "tenis_ev_minimo": 0.04,
+  "tenis_ev_desajustada": 0.1,
+  "tenis_ev_maximo": 0.2,
+  "tenis_aposta_maxima_pct": 0.02,
+  "tenis_exposicao_dia": 0.1,
+  "tenis_max_alertas": 4,
+  "tenis_ev_aovivo": 0.06,
+  "tenis_ev_rolando": 0.1,
+  "tenis_max_por_jogo": 2
 }

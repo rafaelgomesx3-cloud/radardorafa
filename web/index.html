@@ -39,6 +39,7 @@
   <span id="geral" class="geral mut" title="Todas as planilhas somadas: futebol, basquete e tênis, pré-jogo e ao vivo"></span>
   <nav><button data-esp="Futebol" data-modo="pre" class="on">⚽ Pré-jogo</button><button data-esp="Futebol" data-modo="aovivo">⚽ Ao vivo</button>
     <button data-esp="Basquete" data-modo="pre">🏀 Pré-jogo</button><button data-esp="Basquete" data-modo="aovivo">🏀 Ao vivo</button>
+    <button data-esp="Tênis" data-modo="pre">🎾 Pré-jogo</button><button data-esp="Tênis" data-modo="aovivo">🎾 Ao vivo</button>
     <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button></nav>
   <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bAtualizar">Atualizar</button></div>
 </header>
@@ -52,7 +53,7 @@
     <select id="pIa"><option value="">Qualquer veredito da IA</option><option value="APOSTAR">IA: apostar</option><option value="NAO">IA: não apostar</option><option value="-">Sem parecer da IA</option></select>
   </div>
   <div class="tw"><table><thead id="ph"></thead><tbody id="pb"></tbody></table></div>
-  <p class="mut">Futebol e basquete têm planilhas separadas, cada uma com pré-jogo e ao vivo. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
+  <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
 </main>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -64,8 +65,9 @@ const UNID = 100;
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 let planilha = [], todas = [], modo = "pre", esporte = "Futebol";
 const espDe = p => p.esporte || "Futebol";
-const doEsporte = p => esporte === "Outros" ? !["Futebol", "Basquete"].includes(espDe(p)) : espDe(p) === esporte;
-const mercNome = m => esporte === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m) : (MERC[m] || m);
+const doEsporte = p => esporte === "Outros" ? !["Futebol", "Basquete", "Tênis"].includes(espDe(p)) : espDe(p) === esporte;
+const mercNome = m => esporte === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m)
+  : esporte === "Tênis" ? ({h2h: "Vencedor", totals: "Total de games", spreads: "Handicap de games"}[m] || m) : (MERC[m] || m);
 const minNome = p => /^\d+$/.test(String(p.minuto)) ? p.minuto + "'" : p.minuto;
 const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>",
   aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Entrada</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>"};
@@ -74,8 +76,8 @@ const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", 
 async function carregar() {
   $("#status").textContent = "carregando...";
   try {
-    const arq = modo === "pre" ? "planilha" : "planilha_aovivo";
-    let r = LOCAL && modo === "pre" ? await fetch("/api/planilha", {cache: "no-store"}).catch(() => null) : null;
+    const arq = (esporte === "Tênis" ? "planilha_tenis" : "planilha") + (modo === "pre" ? "" : "_aovivo");
+    let r = LOCAL && modo === "pre" && esporte !== "Tênis" ? await fetch("/api/planilha", {cache: "no-store"}).catch(() => null) : null;
     if (!r || !r.ok) r = await fetch(arq + ".json", {cache: "no-store"});
     todas = r.ok ? await r.json() : [];
     if (modo === "pre") $("#bOutros").classList.toggle("hid", !todas.some(p => !["Futebol", "Basquete"].includes(espDe(p))));
@@ -88,8 +90,8 @@ async function carregar() {
   const st = $("#pTipo"), at2 = st.value;
   st.innerHTML = '<option value="">Todos os tipos</option>' + [...new Set(planilha.map(p => p.tipo).filter(Boolean))].map(t => `<option>${esc(t)}</option>`).join("");
   st.value = at2;
-  $("#pTipo").classList.toggle("hid", modo !== "aovivo"); $("#pIa").classList.toggle("hid", modo !== "pre");
-  $("#ph").innerHTML = "<tr>" + CAB[modo] + "</tr>";
+  $("#pTipo").classList.toggle("hid", modo !== "aovivo"); $("#pIa").classList.toggle("hid", modo !== "pre" || esporte === "Tênis");
+  $("#ph").innerHTML = "<tr>" + (esporte === "Tênis" ? CAB[modo].replace("<th>IA</th>", "<th>Modelo</th>") : CAB[modo]) + "</tr>";
   render();
 }
 const ARQS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"];
@@ -129,7 +131,7 @@ function render() {
     <td class="jg">${esc(p.jogo)}${p.desajustada ? ' <span class="pill">⚡ desajustada</span>' : ""}</td>
     <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
     <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
-    <td class="mut">${esc(p.veredito_ia || "—")}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>
+    <td class="mut" title="${esc(p.modelo ? `Elo ${p.modelo.elo.join(" x ")} · saque ${p.modelo.saque.map(x => Math.round(x * 100)).join("/")}% · ${p.modelo.estilo.join(" x ")} · forma ${p.modelo.forma5.join(" / ")} · H2H ${p.modelo.h2h.geral}` : "")}">${esc(p.faixa ? p.faixa + " " + pct(p.prob, 0) : p.veredito_ia || "—")}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>
     <td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td>
     <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
     : `<tr><td colspan="12" class="mut">Nada anotado com esses filtros.</td></tr>`;
