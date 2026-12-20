@@ -126,13 +126,18 @@ def analisar_evento(ev, cfg, grupo):
                 continue
             for nome, odd in c["odds"].items():
                 p = justa.get(nome)
-                if not p or not (cfg["odd_minima"] <= odd <= cfg["odd_maxima"]):
+                if not p:
                     continue
                 ev_pct = p * odd - 1
-                if ev_pct < cfg["ev_minimo"]:
+                na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
+                # odd desajustada: casa pagando bem acima do preço justo (erro de preço), mesmo fora da faixa
+                desaj = (ev_pct >= cfg.get("desajuste_ev_minimo", 0.08)
+                         and cfg.get("desajuste_odd_minima", 1.2) <= odd <= cfg.get("desajuste_odd_maxima", 10))
+                if not ((na_faixa and ev_pct >= cfg["ev_minimo"]) or desaj):
                     continue
                 kelly = ev_pct / (odd - 1)
-                frac = min(kelly * cfg["fracao_kelly"], cfg["aposta_maxima_pct"])
+                teto = cfg["aposta_maxima_pct"] if na_faixa else cfg.get("desajuste_aposta_maxima_pct", 0.02)
+                frac = min(kelly * cfg["fracao_kelly"], teto)
                 melhor_outras = max((x["odds"].get(nome, 0) for x in casas.values()), default=odd)
                 apostas.append({
                     "esporte": grupo, "liga": ev.get("sport_title", ""),
@@ -146,7 +151,7 @@ def analisar_evento(ev, cfg, grupo):
                     "e_melhor_odd": odd >= melhor_outras,
                     "evento_id": ev.get("id", ""), "sport_key": ev.get("sport_key", ""),
                     "casa_time": ev["home_team"], "fora_time": ev["away_team"],
-                    "mercado_info": info,
+                    "mercado_info": info, "desajustada": desaj,
                 })
     return apostas
 
@@ -394,7 +399,9 @@ def alertar(cfg, res):
     for k, a, outras in novas:
         ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR)
         sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]
-        linhas += [("", False), (f"{a['esporte']} - {a['liga']}", False), (f"{a['jogo']} ({ini:%d/%m %H:%M})", False),
+        if a.get("desajustada"):
+            linhas += [("", False), ("⚡ ODD DESAJUSTADA (casa fora do preço, aposte rápido)", True)]
+        linhas += ([] if a.get("desajustada") else [("", False)]) + [(f"{a['esporte']} - {a['liga']}", False), (f"{a['jogo']} ({ini:%d/%m %H:%M})", False),
                    (f"{MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} na {a['casa']}", True),
                    (f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f}", False),
                    (f"Stake: {a['stake_pct']*100:.2f}% da banca = {a.get('unidades', 0):.2f} un = R$ {a['stake']:.2f}", True)]
@@ -448,7 +455,8 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = carregar_config()
     usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
-    sem_odds = "--sem-odds" in sys.argv and CACHE.exists() and not usar_demo
+    sem_odds = ("--sem-odds" in sys.argv and CACHE.exists() and not usar_demo
+                and not json.loads(CACHE.read_text(encoding="utf-8")).get("demo"))  # nunca reaproveita dados de demonstração
     if sem_odds:  # revisão ao longo do dia: reaproveita as odds da manhã (não gasta cota)
         r = json.loads(CACHE.read_text(encoding="utf-8"))
         agora = datetime.now(timezone.utc)

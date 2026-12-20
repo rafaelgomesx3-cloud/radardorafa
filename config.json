@@ -21,6 +21,10 @@
   "max_alertas": 5,
   "analises_por_busca": 4,
   "analises_por_revisao": 3,
+  "desajuste_ev_minimo": 0.08,
+  "desajuste_odd_minima": 1.2,
+  "desajuste_odd_maxima": 10,
+  "desajuste_aposta_maxima_pct": 0.02,
   "revisao_janela_horas": 6,
   "busca_automatica_horas": 24,
   "esportes_fixos": [
