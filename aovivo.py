@@ -17,6 +17,7 @@ from pathlib import Path
 import bot
 import aovivo_nba
 import coletor
+import contexto
 from analista import casar
 
 RAIZ = Path(__file__).resolve().parent
@@ -371,6 +372,12 @@ def checar(cfg, fav, avisados):
         if not pk:
             continue
         P = pin[pk]
+        sk = SPORT.get(liga, "")
+        nec_c, nec_f = contexto.necessidade(sk, casa), contexto.necessidade(sk, fora)
+        ctx_txt = [x["txt"] for x in (nec_c, nec_f) if x]
+        precisa = {"casa": bool(nec_c and nec_c["precisa"]), "fora": bool(nec_f and nec_f["precisa"])}
+        # time que precisa do resultado e não está vencendo depois dos 60': vai para cima (Under perde sentido)
+        pressao_tabela = minuto >= 60 and ((precisa["casa"] and gc <= gf) or (precisa["fora"] and gf <= gc))
 
         # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
         if cfg.get("aovivo_totais", True) and cfg.get("aovivo_totais_minuto_min", 10) <= minuto <= cfg.get("aovivo_totais_minuto_max", 80):
@@ -383,7 +390,8 @@ def checar(cfg, fav, avisados):
             m_tr = cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70)
             if cfg.get("aovivo_trocacao", True) and gc == gf and m_tr and trocacao_ok(mom) and f"{ev['id']}|trocacao|{gc}-{gf}" not in avisados:
                 perf = perfil_times(liga, casa, fora)
-                if perf and perf["cenario"]:
+                exige = cfg.get("trocacao_exige_necessidade", True)
+                if perf and perf["cenario"] and (not exige or precisa["casa"] or precisa["fora"]):
                     melhor = None
                     for linha, k in K["gols"].items():
                         pl = P["gols"].get(linha)
@@ -406,6 +414,7 @@ def checar(cfg, fav, avisados):
                                         [("", False), (f"🔴⚔️ AO VIVO | JOGO DE TROCAÇÃO ({liga})", True),
                                          (f"{casa} {gc} x {gf} {fora} | {minuto}' | cenário: {perf['cenario']}", False),
                                          *[(t, False) for t in perf["txt"]],
+                                         *[("Tabela: " + t, False) for t in ctx_txt],
                                          (_txt_momento(mom, casa, fora), False),
                                          (f"Aposta: Mais de {linha:g} gols @ {odd:.2f} na Unibet (Kambi)", True),
                                          (f"Pinnacle ao vivo: odd justa {1 / pj:.2f} | EV {evp * 100:.1f}%", False),
@@ -429,6 +438,8 @@ def checar(cfg, fav, avisados):
                             continue
                         if not momento_ok(mom, campo, lado):
                             continue  # o momento do jogo não confirma a entrada
+                        if lado == "Under" and pressao_tabela:
+                            continue  # alguém precisa do resultado e vai se expor: não é cenário de Under
                         estado = f"{gc}-{gf}" if campo == "gols" else f"{P['cantos']}"
                         chave_av = f"{ev.get('id')}|{campo}|{lado}{linha}|{estado}"
                         if chave_av in avisados:
@@ -442,6 +453,7 @@ def checar(cfg, fav, avisados):
                                         [("", False), (f"🔴 AO VIVO | {nome_m} ({liga})", True),
                                         (f"{casa} {gc} x {gf} {fora} | {minuto}'{info_c}", False),
                                         (_txt_momento(mom, casa, fora), False),
+                                        *[("Tabela: " + t, False) for t in ctx_txt],
                                         (f"Aposta: {lado_pt} {linha:g} {nome_m.lower()} @ {odd:.2f} na Unibet (Kambi)", True),
                                         (f"Pinnacle ao vivo: odd justa {1 / justa[lado]:.2f} | EV {evp * 100:.1f}%", False),
                                         (_stake(cfg, evp, odd), True),
@@ -461,6 +473,9 @@ def checar(cfg, fav, avisados):
             continue
         if not momento_ok(mom, "favorito", None, lado_fav):
             continue  # favorito perdendo mas sem pressão (ou com expulsão): não entra
+        nec_fav = nec_c if lado_fav == "casa" else nec_f
+        if nec_fav and nec_fav["sem_objetivo"]:
+            continue  # favorito sem nada a disputar no campeonato: pode não reagir
         tipo = "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
         time_fav = casa if lado_fav == "casa" else fora
         bo = next((b for b in e.get("betOffers", []) if b.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
@@ -492,6 +507,7 @@ def checar(cfg, fav, avisados):
                             (f"{casa} {gc} x {gf} {fora} | {minuto}'", False),
                             (f"{time_fav} era {odd_pre:.2f} antes do jogo", False),
                             (_txt_momento(mom, casa, fora), False),
+                            *[("Tabela: " + t, False) for t in ctx_txt],
                             (f"Aposta: {rotulo} @ {odd:.2f} na Unibet (Kambi)", True),
                             (f"Pinnacle ao vivo: odd justa {1 / justa[s_]:.2f} | EV {evp * 100:.1f}%", False),
                             (_stake(cfg, evp, odd), True),

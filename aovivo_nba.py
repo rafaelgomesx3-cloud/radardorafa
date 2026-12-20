@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 
 import analista
 import coletor
+import contexto
 
 LIGA_PIN = 487
 KAMBI_NBA = f"{coletor.KAMBI}/listView/basketball/nba/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true"
@@ -142,6 +143,8 @@ def checar(cfg, avisados, por_jogo):
             esp = _espn(e)
         except Exception:
             esp = None
+        nec = {"home": contexto.necessidade_nba(e["homeName"]), "away": contexto.necessidade_nba(e["awayName"])}
+        ctx_txt = [x["txt"] for x in nec.values() if x]
         cands = []  # (mercado, tipo, rotulo, odd, p_justa, p_kambi, lado)
         for linha, lados in P["totals"].items():
             k = of["totals"].get(linha)
@@ -181,6 +184,8 @@ def checar(cfg, avisados, por_jogo):
                 linha = float(rot.split()[-1])
                 if (lado == "Over" and projecao < linha) or (lado == "Under" and projecao > linha):
                     continue  # ritmo do jogo não sustenta a entrada
+            elif nec.get(lado) and nec[lado]["sem_objetivo"]:
+                continue  # não aposta em time que não disputa nada (tanking/poupando)
             elif esp and esp["amostra_min"] >= 3:
                 contra = (esp["ult3_fora"] - esp["ult3_casa"]) if lado == "home" else (esp["ult3_casa"] - esp["ult3_fora"])
                 if contra >= 10:
@@ -206,6 +211,7 @@ def checar(cfg, avisados, por_jogo):
             alertas.append((linha_plan, [("", False), (f"🔴🏀 AO VIVO NBA | {tipo}", True),
                                          (f"{e['homeName']} {pc} x {pf} {e['awayName']} | {q_txt} restantes no quarto", False),
                                          (leitura, False),
+                                         *[("Tabela: " + t, False) for t in ctx_txt],
                                          (f"Aposta: {rot} @ {odd:.2f} na Unibet (Kambi) | odd mínima {1 / pj * (1 + ev_min):.2f}", True),
                                          (f"Pinnacle ao vivo: odd justa {1 / pj:.2f} | EV {evp * 100:.1f}%", False),
                                          (f"Stake fixa: {un:g} un = R$ {stake:.0f}", True),

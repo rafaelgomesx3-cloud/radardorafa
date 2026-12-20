@@ -396,6 +396,9 @@ Não precisa checar nem reescrever as informações: confie no grau dado e vá d
 Não invente nada que não esteja abaixo.
 Parta da probabilidade de MERCADO (Shin) e ajuste só por fatos de confiança alta/média que mudem o jogo (lesão/suspensão
 de titular importante, técnico novo, escalação reserva). EV = prob_final x odd - 1.
+Contexto do campeonato pesa: time que precisa vencer (título, vaga, fuga do rebaixamento/eliminação) se expõe mais
+(mais chutes, gols dos dois lados); time sem objetivo ou já classificado tende a poupar e render menos; empate que serve
+aos dois favorece jogo travado (Under). Cruze isso com a odd antes de decidir.
 Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto cada time finaliza e cede), mando e momento
 (últimos 5 x temporada); jogo decisivo, time poupando titulares ou com goleador fora mudam o volume de chutes.
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). Com EV+ e confiança média, pode recomendar APOSTAR;
@@ -484,6 +487,8 @@ INSTRUCOES_BASQ = """Análise de BASQUETE (estilo analista quantitativo). Use ef
 - Desfalques: titular fora ou "Questionable"/"Day-To-Day" muda handicap e total; avalie o impacto.
 - Casa x fora, últimos 10 e sequência; regressão à média quando a fase recente destoa muito da temporada.
 - Use a projeção do modelo BPI da ESPN como 2ª opinião no vencedor (confiança média).
+- Necessidade na tabela: briga por playoffs/play-in aumenta a intensidade; time fora da briga no fim da temporada
+  (tanking) ou já classificado tende a poupar titulares e render abaixo da média.
 Handicap: a aposta "Time -X" ganha se vencer por mais de X; "Time +X" ganha se não perder por mais de X.
 Classifique a força da aposta no "resumo" pela probabilidade final: Elite (70%+), Forte (65-69%), Boa (60-64%),
 Marginal (55-59%) ou Sem valor (<55%), mas o veredito depende do EV, não só da probabilidade."""
@@ -513,7 +518,8 @@ def montar_prompt(a, info):
     if mi.get("contexto"):  # mercados de chutes/escanteios: perfil dos times (estilo de jogo e momento)
         linhas.append("[alta] Perfil de chutes/escanteios (football-data.co.uk):" + "".join(f"\n- {x}" for x in mi["contexto"]))
         linhas.append(f"[média] Prob. do modelo para esta linha: {mi.get('prob_modelo', 0):.1%} | mercado (casa sem margem): {mi.get('prob_mercado', 0):.1%}")
-    for titulo, chave in (("[alta] Últimos 5 jogos (ESPN)", "ultimos_5"), ("[alta] Tabela (ESPN)", "tabela"),
+    for titulo, chave in (("[alta] Necessidade no campeonato (tabela ESPN: título, vaga, rebaixamento/eliminação, sem objetivo)", "contexto_tabela"),
+                          ("[alta] Últimos 5 jogos (ESPN)", "ultimos_5"), ("[alta] Tabela (ESPN)", "tabela"),
                           ("[alta] Lesões (ESPN)", "lesoes"), ("[alta] Escalações confirmadas (ESPN)", "escalacoes"),
                           ("[alta] Gols e xG recentes (football-data.co.uk)", "xg"), ("[média] Força Elo (clubelo.com)", "elo"),
                           ("Notícias (grau de confiança de cada fonte entre colchetes)", "noticias")):
@@ -553,7 +559,7 @@ def enriquecer(res, cfg, revisao=False):
     # mantém o parecer anterior de quem não for reanalisado agora
     for k, info in resumo.items():
         for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias",
-                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h"):
+                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
     fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
@@ -574,7 +580,19 @@ def enriquecer(res, cfg, revisao=False):
             info.update(coletar_espn(a))
         except Exception as e:
             print(f"    ESPN: {e}")
+        if a.get("esporte") == "Futebol":
+            try:
+                import contexto
+                info["contexto_tabela"] = [x["txt"] for x in (contexto.necessidade(a.get("sport_key"), a["casa_time"]),
+                                                               contexto.necessidade(a.get("sport_key"), a["fora_time"])) if x]
+            except Exception as e:
+                print(f"    contexto: {e}")
         if a.get("esporte") == "Basquete":
+            try:
+                import contexto
+                info["contexto_tabela"] = [x["txt"] for x in (contexto.necessidade_nba(a["casa_time"]), contexto.necessidade_nba(a["fora_time"])) if x]
+            except Exception as e:
+                print(f"    contexto nba: {e}")
             try:
                 info.update(basquete_espn(a))
             except Exception as e:
