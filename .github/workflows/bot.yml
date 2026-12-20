@@ -11,6 +11,10 @@ on:
         description: "Teste: reenviar alertas já avisados para o Telegram"
         type: boolean
         default: false
+      so_publicar:
+        description: "Só atualizar planilhas e site (sem odds pagas e sem IA)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["web/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "config.json", ".github/workflows/bot.yml"]
@@ -53,7 +57,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p dados
-          if [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds"
           elif [ "${{ github.event.schedule }}" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
           elif [ "${{ github.event.schedule }}" = "0 20 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
           else FLAGS="--alertar --analisar"; fi
@@ -74,4 +78,11 @@ jobs:
         with:
           path: web
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Esperar e tentar publicar de novo (falha temporária do Pages)
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4

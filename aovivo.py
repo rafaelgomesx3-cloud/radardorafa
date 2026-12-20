@@ -786,6 +786,15 @@ def guardar_no_github():
         if sh("git", "push").returncode == 0:
             break
         time.sleep(5)
+    # republica o site (modo leve: sem odds pagas e sem IA), no máximo a cada 20 min
+    global _ULT_PUB
+    if time.monotonic() - _ULT_PUB > 20 * 60:
+        r = sh("gh", "workflow", "run", "bot.yml", "-f", "so_publicar=true")
+        print("republicar site:", "ok" if r.returncode == 0 else r.stderr.strip()[:200], flush=True)
+        _ULT_PUB = time.monotonic()
+
+
+_ULT_PUB = -1e9
 
 
 def main(minutos):
@@ -812,7 +821,7 @@ def main(minutos):
             atualizar_favoritos(fav)
             ult_fav = time.monotonic()
             print(f"{datetime.now(timezone.utc):%H:%M} favoritos conhecidos: {len(fav)}", flush=True)
-        if time.monotonic() - ult_git > 30 * 60:
+        if time.monotonic() - ult_git > 10 * 60:
             guardar_no_github()
             ult_git = time.monotonic()
         try:
