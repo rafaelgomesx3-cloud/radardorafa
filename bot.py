@@ -83,7 +83,10 @@ def analisar_evento(ev, cfg, grupo):
     minhas = set(cfg.get("minhas_casas") or [])
     apostas = []
     por_mercado = {}
+    excluidas = set(cfg.get("casas_excluidas") or [])
     for bk in ev.get("bookmakers", []):
+        if bk["key"] in excluidas or any(x in bk["key"] for x in excluidas):
+            continue  # casa retirada pelo usuário (nem aposta nem entra no consenso)
         for m in bk.get("markets", []):
             odds = {}
             for o in m.get("outcomes", []):
@@ -209,12 +212,15 @@ def registrar_planilha(res):
     if res.get("demo"):
         return 0
     plan = ler_planilha()
+    excluidas = [x.lower() for x in (carregar_config().get("casas_excluidas") or [])]
     vistos = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
     novas = 0
     for a in sorted(res["apostas"], key=lambda x: (-x["odd"], -x["ev"])):
         chave = (a.get("evento_id"), a["mercado"], a["selecao"])
         if not a.get("evento_id") or chave in vistos:
             continue
+        if any(x in a["casa"].lower() for x in excluidas):
+            continue  # casa retirada (ex.: Betfair, Matchbook)
         vistos.add(chave)
         plan.append({**{k: a[k] for k in ("evento_id", "sport_key", "esporte", "liga", "jogo", "casa_time", "fora_time",
                                           "inicio", "mercado", "selecao", "casa", "odd", "odd_justa", "prob", "ev", "stake")},
@@ -491,6 +497,8 @@ if __name__ == "__main__":
         r = json.loads(CACHE.read_text(encoding="utf-8"))
         agora = datetime.now(timezone.utc)
         hoje = datetime.now(TZ_BR).date()
+        excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])]
+        r["apostas"] = [a for a in r["apostas"] if not any(x in a["casa"].lower() for x in excl)]
         r["apostas"] = [a for a in r["apostas"] if datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > agora
                         and (not cfg.get("somente_jogos_do_dia", True)
                              or datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR).date() == hoje)]
