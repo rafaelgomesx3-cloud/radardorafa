@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Value Bets</title>
+<title>Radar do Rafa</title>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --tx:#1b1f24; --mut:#667085; --bd:#e3e6ea; --ac:#1f6feb; --ok:#1a7f37; --bad:#c2362b; --warn:#9a6700; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0f1216; --card:#171b21; --tx:#e6e8eb; --mut:#8b949e; --bd:#2a3038; --ac:#4c8dff; --ok:#3fb950; --bad:#f0625a; --warn:#d29922; } }
@@ -32,18 +32,20 @@
 </head>
 <body>
 <header>
-  <h1>Value Bets · Planilha</h1>
+  <h1>Radar do Rafa</h1>
+  <nav><button data-modo="pre" class="on">Pré-jogo</button><button data-modo="aovivo">Ao vivo</button></nav>
   <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bAtualizar">Atualizar</button></div>
 </header>
 <main>
   <div class="tiles" id="pTiles"></div>
   <div class="filtros">
-    <a id="pCsv" href="planilha.csv" download="planilha-value-bets.csv" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx);background:var(--card)">Baixar planilha (Excel / Google Planilhas)</a>
+    <a id="pCsv" href="planilha.csv" download="planilha-radar-do-rafa.csv" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx);background:var(--card)">Baixar planilha (Excel / Google Planilhas)</a>
     <select id="pFiltro"><option value="">Todos os resultados</option><option>pendente</option><option>ganhou</option><option>perdeu</option><option>anulada</option><option>sem placar</option></select>
     <select id="pMercado"><option value="">Todos os mercados</option></select>
+    <select id="pTipo" class="hid"><option value="">Todos os tipos</option></select>
     <select id="pIa"><option value="">Qualquer veredito da IA</option><option value="APOSTAR">IA: apostar</option><option value="NAO">IA: não apostar</option><option value="-">Sem parecer da IA</option></select>
   </div>
-  <div class="tw"><table><thead><tr><th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class="n">Odd</th><th class="n">EV</th><th class="n">Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class="n">Lucro</th></tr></thead><tbody id="pb"></tbody></table></div>
+  <div class="tw"><table><thead id="ph"></thead><tbody id="pb"></tbody></table></div>
   <p class="mut">Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
 </main>
 <script>
@@ -53,25 +55,34 @@ const dt = s => new Date(s).toLocaleString("pt-BR", {weekday:"short", day:"2-dig
 const MERC = {h2h:"1x2", totals:"Gols", spreads:"Handicap", escanteios:"Escanteios", escanteios_time:"Escanteios do time", chutes_gol:"Chutes ao gol", chutes_gol_time:"Chutes ao gol do time", finalizacoes:"Finalizações", finalizacoes_time:"Finalizações do time"};
 const UNID = 100;
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
-let planilha = [];
+let planilha = [], modo = "pre";
+const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>",
+  aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Tipo</th><th>Min.</th><th>No alerta</th><th>Aposta</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Momento</th><th>Final</th><th>Resultado</th><th class=n>Lucro</th>"};
 const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", "A"); return !v ? "-" : v.includes("NAO") ? "NAO" : "APOSTAR"; };
 
 async function carregar() {
   $("#status").textContent = "carregando...";
   try {
-    let r = LOCAL ? await fetch("/api/planilha", {cache: "no-store"}).catch(() => null) : null;
-    if (!r || !r.ok) r = await fetch("planilha.json", {cache: "no-store"});  // site no GitHub (ou servidor sem /api)
+    const arq = modo === "pre" ? "planilha" : "planilha_aovivo";
+    let r = LOCAL && modo === "pre" ? await fetch("/api/planilha", {cache: "no-store"}).catch(() => null) : null;
+    if (!r || !r.ok) r = await fetch(arq + ".json", {cache: "no-store"});
+    $("#pCsv").href = arq + ".csv"; $("#pCsv").download = arq + "-radar-do-rafa.csv";  // site no GitHub (ou servidor sem /api)
     planilha = r.ok ? await r.json() : [];
     $("#status").textContent = "atualizada " + new Date().toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
   } catch (e) { $("#status").textContent = "erro ao carregar"; }
   const sel = $("#pMercado"), atual = sel.value;
   sel.innerHTML = '<option value="">Todos os mercados</option>' + [...new Set(planilha.map(p => p.mercado))].map(m => `<option value="${esc(m)}">${esc(MERC[m] || m)}</option>`).join("");
   sel.value = atual;
+  const st = $("#pTipo"), at2 = st.value;
+  st.innerHTML = '<option value="">Todos os tipos</option>' + [...new Set(planilha.map(p => p.tipo).filter(Boolean))].map(t => `<option>${esc(t)}</option>`).join("");
+  st.value = at2;
+  $("#pTipo").classList.toggle("hid", modo !== "aovivo"); $("#pIa").classList.toggle("hid", modo !== "pre");
+  $("#ph").innerHTML = "<tr>" + CAB[modo] + "</tr>";
   render();
 }
 function render() {
-  const fr = $("#pFiltro").value, fm = $("#pMercado").value, fi = $("#pIa").value;
-  const base = planilha.filter(p => (!fm || p.mercado === fm) && (!fi || iaDe(p) === fi));
+  const fr = $("#pFiltro").value, fm = $("#pMercado").value, fi = modo === "pre" ? $("#pIa").value : "", ft = modo === "aovivo" ? $("#pTipo").value : "";
+  const base = planilha.filter(p => (!fm || p.mercado === fm) && (!fi || iaDe(p) === fi) && (!ft || p.tipo === ft));
   const fech = base.filter(p => ["ganhou", "perdeu", "anulada"].includes(p.resultado));
   const g = fech.filter(p => p.resultado === "ganhou").length, pe = fech.filter(p => p.resultado === "perdeu").length;
   const stake = fech.reduce((s, p) => s + p.stake, 0), lucro = fech.reduce((s, p) => s + p.lucro, 0);
@@ -80,6 +91,16 @@ function render() {
     ["Unidades", fech.length ? (lucro / UNID).toFixed(2).replace(".", ",") + " un" : "—"], ["ROI", stake ? pct(lucro / stake) : "—"]]
     .map(([l, v]) => `<div class="tile"><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("");
   const linhas = base.filter(p => !fr || p.resultado === fr).slice().reverse();
+  const res = p => `<td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td>`;
+  const sel = p => `${esc(p.selecao === "Draw" ? "Empate" : p.selecao)} <span class="mut">${esc(MERC[p.mercado] || p.mercado)}</span>`;
+  if (modo === "aovivo") {
+    $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${dt(p.detectada)}</td><td class="mut">${esc(p.liga)}</td><td>${esc(p.jogo)}</td>
+      <td>${esc(p.tipo)}</td><td class="n">${esc(p.minuto)}'</td><td>${esc(p.placar_alerta)}</td><td>${sel(p)}</td>
+      <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
+      <td class="mut" style="white-space:normal;min-width:260px;font-size:12px">${esc((p.momento || "").replace(/^Momento /, ""))}</td><td>${esc(p.placar)}</td>${res(p)}</tr>`).join("")
+      : `<tr><td colspan="14" class="mut">Nenhuma entrada ao vivo ainda. O monitor anota cada alerta que manda no Telegram.</td></tr>`;
+    return;
+  }
   $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${dt(p.inicio)}</td><td class="mut">${esc(p.liga)}</td>
     <td>${esc(p.jogo)}${p.desajustada ? ' <span class="pill">⚡ desajustada</span>' : ""}</td>
     <td>${esc(p.selecao === "Draw" ? "Empate" : p.selecao)} <span class="mut">${esc(MERC[p.mercado] || p.mercado)}</span></td><td>${esc(p.casa)}</td>
@@ -89,8 +110,13 @@ function render() {
     <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
     : `<tr><td colspan="12" class="mut">Nada anotado com esses filtros.</td></tr>`;
 }
-["#pFiltro", "#pMercado", "#pIa"].forEach(s => $(s).oninput = render);
+["#pFiltro", "#pMercado", "#pIa", "#pTipo"].forEach(s => $(s).oninput = render);
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  modo = b.dataset.modo; $("#pMercado").value = ""; $("#pTipo").value = ""; carregar();
+});
 $("#bAtualizar").onclick = carregar;
+if (location.hash === "#aovivo") { modo = "aovivo"; document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.modo === "aovivo")); }
 carregar(); setInterval(carregar, 5 * 60 * 1000);
 </script>
 </body>

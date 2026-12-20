@@ -21,6 +21,8 @@ from analista import casar
 RAIZ = Path(__file__).resolve().parent
 FAVORITOS = RAIZ / "dados" / "favoritos.json"
 AVISADOS = RAIZ / "dados" / "aovivo_avisados.json"
+PLAN_AV = RAIZ / "dados" / "planilha_aovivo.json"
+PLAN_AV_CSV = RAIZ / "dados" / "planilha_aovivo.csv"
 KAMBI_LIVE = f"{coletor.KAMBI}/listView/football/all/all/all/in-play.json?lang=en_GB&market=GB"
 CAMINHOS = {l[2]: l[0] for l in coletor.LIGAS}
 
@@ -217,6 +219,64 @@ def momento_ok(m, tipo, lado, lado_fav=None):
     return False
 
 
+# ---------------------------------------------------------------- planilha ao vivo
+def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, gf, mom):
+    ev = e["event"]
+    frac = min(evp / (odd - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
+    return {"detectada": datetime.now(timezone.utc).isoformat(), "inicio": ev["start"], "esporte": "Futebol", "liga": liga,
+            "sport_key": SPORT.get(liga, ""), "evento_id": f"k{ev['id']}", "jogo": f"{ev['homeName']} x {ev['awayName']}",
+            "casa_time": ev["homeName"], "fora_time": ev["awayName"], "tipo": tipo, "mercado": mercado, "selecao": selecao,
+            "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / justa_p, 3), "ev": round(evp, 4),
+            "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4), "minuto": minuto,
+            "placar_alerta": f"{gc} x {gf}", "momento": _txt_momento(mom, ev["homeName"], ev["awayName"]),
+            "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0}
+
+
+def salvar_av(plan):
+    PLAN_AV.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    num = lambda x: f"{x:.2f}".replace(".", ",") if isinstance(x, (int, float)) else x
+    dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(bot.TZ_BR).strftime("%d/%m/%Y %H:%M")
+    cab = ["Alerta", "Liga", "Jogo", "Tipo", "Minuto", "Placar no alerta", "Aposta", "Casa", "Odd", "Odd justa", "EV %",
+           "Stake R$", "Momento", "Placar final", "Resultado", "Lucro R$", "Lucro (unid.)"]
+    linhas = [";".join(cab)]
+    for p in plan:
+        sel = "Empate" if p["selecao"] == "Draw" else p["selecao"]
+        linhas.append(";".join(str(x).replace(";", ",") for x in [
+            dt(p["detectada"]), p["liga"], p["jogo"], p["tipo"], p["minuto"], p["placar_alerta"], sel, p["casa"],
+            num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["momento"], p["placar"],
+            p["resultado"], num(p["lucro"]), num(p["lucro_unidade"])]))
+    PLAN_AV_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
+
+
+def liquidar_av():
+    """Confere pela ESPN (grátis) o resultado das entradas ao vivo de jogos já terminados."""
+    import analista
+    from datetime import timedelta
+    plan = _ler(PLAN_AV, [])
+    agora, feitas = datetime.now(timezone.utc), 0
+    for p in plan:
+        if p["resultado"] != "pendente":
+            continue
+        ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+        if agora < ini + timedelta(hours=2):
+            continue
+        try:
+            r = analista.resultado_espn(p)
+        except Exception:
+            r = None
+        if r:
+            p["placar"], p["resultado"] = r
+            p["lucro_unidade"] = round(p["odd"] - 1, 4) if r[1] == "ganhou" else -1.0 if r[1] == "perdeu" else 0.0
+            p["lucro"] = round(p["stake"] * p["lucro_unidade"], 2)
+            feitas += 1
+        elif agora > ini + timedelta(days=2):
+            p["resultado"] = "sem placar"
+            feitas += 1
+    if feitas:
+        salvar_av(plan)
+    return feitas
+
+
 def _stake(cfg, evp, odd):
     frac = min(evp / (odd - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
     return f"Stake: {frac * 100:.2f}% = {cfg['banca'] * frac / cfg.get('unidade', 100):.2f} un = R$ {cfg['banca'] * frac:.2f}"
@@ -286,13 +346,15 @@ def checar(cfg, fav, avisados):
                         cantos = P.get("cantos")
                         info_c = f" | escanteios {cantos[0]}-{cantos[1]}" if cantos and None not in cantos else ""
                         lado_pt = "Mais de" if lado == "Over" else "Menos de"
-                        alertas.append([("", False), (f"🔴 AO VIVO | {nome_m} ({liga})", True),
+                        alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), "totals" if campo == "gols" else "escanteios",
+                                               f"{lado} {linha:g}", odd, justa[lado], evp, minuto, gc, gf, mom),
+                                        [("", False), (f"🔴 AO VIVO | {nome_m} ({liga})", True),
                                         (f"{casa} {gc} x {gf} {fora} | {minuto}'{info_c}", False),
                                         (_txt_momento(mom, casa, fora), False),
                                         (f"Aposta: {lado_pt} {linha:g} {nome_m.lower()} @ {odd:.2f} na Unibet (Kambi)", True),
                                         (f"Pinnacle ao vivo: odd justa {1 / justa[lado]:.2f} | EV {evp * 100:.1f}%", False),
                                         (_stake(cfg, evp, odd), True),
-                                        ("Odd ao vivo muda rápido: confira antes de apostar.", False)])
+                                        ("Odd ao vivo muda rápido: confira antes de apostar.", False)]))
 
         # ---- favorito / super favorito perdendo
         if not (cfg.get("aovivo_minuto_min", 10) <= minuto <= cfg.get("aovivo_minuto_max", 75)):
@@ -333,15 +395,38 @@ def checar(cfg, fav, avisados):
             if k in avisados:
                 continue
             avisados.append(k)
-            alertas.append([("", False), (f"🔴 AO VIVO | {tipo} PERDENDO ({liga})", True),
+            alertas.append((_linha(cfg, e, liga, f"{tipo.capitalize()} perdendo", "h2h",
+                                   (casa if s_ == "home" else fora) if s_ != "draw" else "Draw", odd, justa[s_], evp, minuto, gc, gf, mom),
+                            [("", False), (f"🔴 AO VIVO | {tipo} PERDENDO ({liga})", True),
                             (f"{casa} {gc} x {gf} {fora} | {minuto}'", False),
                             (f"{time_fav} era {odd_pre:.2f} antes do jogo", False),
                             (_txt_momento(mom, casa, fora), False),
                             (f"Aposta: {rotulo} @ {odd:.2f} na Unibet (Kambi)", True),
                             (f"Pinnacle ao vivo: odd justa {1 / justa[s_]:.2f} | EV {evp * 100:.1f}%", False),
                             (_stake(cfg, evp, odd), True),
-                            ("Odd ao vivo muda rápido: confira antes de apostar.", False)])
+                            ("Odd ao vivo muda rápido: confira antes de apostar.", False)]))
     return alertas
+
+
+def guardar_no_github():
+    """No GitHub Actions: salva a planilha ao vivo no repositório a cada ~30 min (o site a publica na rodada seguinte)."""
+    import os
+    import subprocess
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV) if p.exists()]
+    sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
+    sh("git", "config", "user.name", "github-actions[bot]")
+    sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
+    sh("git", "add", "-f", *arqs)
+    if sh("git", "diff", "--cached", "--quiet").returncode == 0:
+        return
+    sh("git", "commit", "-m", "Planilha ao vivo [skip ci]")
+    for _ in range(3):
+        sh("git", "pull", "--rebase", "-X", "theirs")
+        if sh("git", "push").returncode == 0:
+            break
+        time.sleep(5)
 
 
 def main(minutos):
@@ -349,18 +434,33 @@ def main(minutos):
     cfg = bot.carregar_config()
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     fim = time.monotonic() + minutos * 60
-    ult_fav = 0
+    ult_fav = ult_liq = ult_git = time.monotonic() * 0
     while time.monotonic() < fim:
+        if time.monotonic() - ult_liq > 15 * 60:
+            try:
+                n = liquidar_av()
+                if n:
+                    print(f"planilha ao vivo: {n} resultado(s)", flush=True)
+            except Exception as e:
+                print(f"liquidar ao vivo: {e}", flush=True)
+            ult_liq = time.monotonic()
         if time.monotonic() - ult_fav > 15 * 60:
             atualizar_favoritos(fav)
             ult_fav = time.monotonic()
             print(f"{datetime.now(timezone.utc):%H:%M} favoritos conhecidos: {len(fav)}", flush=True)
+        if time.monotonic() - ult_git > 30 * 60:
+            guardar_no_github()
+            ult_git = time.monotonic()
         try:
             al = checar(cfg, fav, avisados)
-            for linhas in al:
+            if al:
+                plan = _ler(PLAN_AV, [])
+            for linha, linhas in al:
                 bot.enviar(cfg, linhas)
+                plan.append(linha)
                 print(" | ".join(t for t, _ in linhas if t), flush=True)
             if al:
+                salvar_av(plan)
                 AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
         except Exception as e:
             print(f"erro: {e}", flush=True)

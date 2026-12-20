@@ -47,6 +47,9 @@ def publicar(res, cfg, pasta):
     (pasta / "planilha.json").write_text(json.dumps(ler_planilha(), ensure_ascii=False), encoding="utf-8")
     if PLANILHA_CSV.exists():
         (pasta / "planilha.csv").write_bytes(PLANILHA_CSV.read_bytes())
+    for nome in ("planilha_aovivo.json", "planilha_aovivo.csv"):  # planilha do ao vivo (gerada pelo aovivo.py)
+        src = RAIZ / "dados" / nome
+        (pasta / nome).write_bytes(src.read_bytes() if src.exists() else (b"[]" if nome.endswith(".json") else b""))
 
 
 def _get(caminho, params):
@@ -431,7 +434,7 @@ def alertar(cfg, res):
         enviar(cfg, lm)
     if not novas:
         return len(mudancas)
-    linhas = [("Value bets" + (" (DEMO, dados falsos)" if res.get("demo") else "") + (" (TESTE do analista)" if teste else ""), True)]
+    linhas = [("Radar do Rafa - value bets" + (" (DEMO, dados falsos)" if res.get("demo") else "") + (" (TESTE do analista)" if teste else ""), True)]
     for k, a, outras in novas:
         ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR)
         sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]

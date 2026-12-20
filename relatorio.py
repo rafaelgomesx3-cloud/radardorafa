@@ -30,8 +30,8 @@ def main():
     plan = [p for p in bot.ler_planilha() if p.get("detectada", p["inicio"])[:10] >= ini]
     hoje = datetime.now(bot.TZ_BR).date()
     dia_n = (hoje - datetime.fromisoformat(ini).date()).days + 1
-    linhas = [(f"Relatório do teste - dia {dia_n} de {dias}", True), ("", False),
-              ("Geral: " + resumo(plan, un), True),
+    linhas = [(f"Radar do Rafa - relatório do teste, dia {dia_n} de {dias}", True), ("", False),
+              ("PRÉ-JOGO: " + resumo(plan, un), True),
               (f"Pendentes: {sum(p['resultado'] == 'pendente' for p in plan)} | sem resultado: {sum(p['resultado'] == 'sem placar' for p in plan)}", False),
               ("", False), ("Por mercado:", True)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan}):
@@ -44,10 +44,15 @@ def main():
                ("API própria (Pinnacle+Kambi): " + resumo([p for p in plan if p.get("origem") == "coletor"], un), False),
                ("The Odds API: " + resumo([p for p in plan if p.get("origem", "odds_api") == "odds_api"], un), False)]
     try:
-        av = json.loads((bot.RAIZ / "dados" / "aovivo_avisados.json").read_text(encoding="utf-8"))
-        linhas.append((f"Alertas ao vivo enviados (total): {len(av)}", False))
+        av = [p for p in json.loads((bot.RAIZ / "dados" / "planilha_aovivo.json").read_text(encoding="utf-8"))
+              if p["detectada"][:10] >= ini]
     except Exception:
-        pass
+        av = []
+    linhas += [("", False), ("AO VIVO: " + resumo(av, un), True),
+               (f"Pendentes: {sum(p['resultado'] == 'pendente' for p in av)}", False)]
+    for t in sorted({p.get("tipo", "?") for p in av}):
+        linhas.append((f"{t}: " + resumo([p for p in av if p.get("tipo") == t], un), False))
+    linhas += [("", False), ("Comparação:", True), ("Pré-jogo: " + resumo(plan, un), False), ("Ao vivo: " + resumo(av, un), False)]
     try:
         c = json.loads(bot.CACHE.read_text(encoding="utf-8")).get("cota_restante")
         linhas.append((f"Cota The Odds API restante: {c}", False))
