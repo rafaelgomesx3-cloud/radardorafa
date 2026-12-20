@@ -9,8 +9,8 @@
   "min_casas": 4,
   "banca": 10000,
   "unidade": 100,
-  "fracao_kelly": 0.5,
-  "aposta_maxima_pct": 0.05,
+  "fracao_kelly": 0.25,
+  "aposta_maxima_pct": 0.03,
   "minhas_casas": [],
   "casas_excluidas": [
     "matchbook"
@@ -108,6 +108,6 @@
   "max_esportes_por_busca": 10,
   "placares_a_cada_horas": 47,
   "nba_ev_rolando": 0.06,
-  "exposicao_max_jogo": 0.05,
-  "exposicao_max_dia": 0.3
+  "exposicao_max_jogo": 0.04,
+  "exposicao_max_dia": 0.2
 }
