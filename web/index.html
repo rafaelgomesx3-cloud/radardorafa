@@ -66,7 +66,7 @@
 
   <section id="criterios" class="hid">
     <form id="fCfg" class="grid"></form>
-    <p><button class="b p" id="bSalvar">Salvar critérios</button> <button class="b" id="bZap">Testar WhatsApp</button> <span id="cfgMsg" class="mut"></span></p>
+    <p><button class="b p" id="bSalvar">Salvar critérios</button> <button class="b" id="bZap">Testar alertas</button> <span id="cfgMsg" class="mut"></span></p>
   </section>
 </main>
 <script>
@@ -120,7 +120,7 @@ function render() {
   if (!cfg.tem_chave && ESTATICO) av.push("Sem chave da The Odds API no GitHub (segredo ODDS_API_KEY). Por enquanto o site mostra dados de demonstração.");
   else if (!cfg.tem_chave) av.push("Sem chave da The Odds API. Cadastre-se grátis em the-odds-api.com e cole a chave na aba Critérios. Enquanto isso, use “Testar com demo”.");
   if (dados?.demo) av.push("Mostrando DADOS FICTÍCIOS (demo). Não aposte com base neles.");
-  if (dados?.alertas_enviados) av.push(`${dados.alertas_enviados} aposta(s) enviada(s) para o seu WhatsApp.`);
+  if (dados?.alertas_enviados) av.push(`${dados.alertas_enviados} aposta(s) enviada(s) nos alertas.`);
   (dados?.erros || []).forEach(e => av.push("Erro: " + e));
   $("#avisos").innerHTML = av.map(a => `<div class="aviso">${esc(a)}</div>`).join("");
   if (!dados) { $("#tiles").innerHTML = ""; $("#tb").innerHTML = `<tr><td colspan="11" class="mut">Nenhuma busca ainda. Clique em “Buscar odds agora”.</td></tr>`; return; }
@@ -197,6 +197,8 @@ async function carregarHist() {
 
 const CAMPOS = [
   ["api_key", "Chave da The Odds API", "text", "Deixe em branco para manter a atual."],
+  ["telegram_token", "Token do bot do Telegram", "text", "Deixe em branco para manter o atual. Vem do @BotFather."],
+  ["telegram_chat_id", "Chat ID do Telegram", "text", "Seu número de conversa com o bot (o Claude descobre para você)."],
   ["whatsapp_numero", "Seu WhatsApp (com DDI e DDD)", "text", "Ex.: +5596991234567. Recebe os alertas."],
   ["whatsapp_apikey", "Chave do CallMeBot", "text", "Deixe em branco para manter a atual. Veja como obter no LEIAME."],
   ["alerta_ev_minimo", "EV mínimo para alertar no WhatsApp (%)", "pct", "Só manda no WhatsApp as apostas acima disso. Cada aposta é avisada uma vez só."],
@@ -218,7 +220,7 @@ const CAMPOS = [
 function renderCfg() {
   $("#fCfg").innerHTML = CAMPOS.map(([k, l, t, d]) => {
     const v = cfg[k], val = t === "pct" ? +(v * 100).toFixed(2) : t === "lista" ? (v || []).join(", ") : v ?? "";
-    const inp = t === "bool" ? `<input type="checkbox" name="${k}" ${v ? "checked" : ""}>` : `<input name="${k}" type="${t === "text" || t === "lista" ? "text" : "number"}" step="any" value="${esc(val)}" ${k === "api_key" ? `placeholder="${cfg.tem_chave ? "chave salva ✓" : "cole a chave aqui"}"` : k === "whatsapp_apikey" ? `placeholder="${cfg.tem_whatsapp ? "chave salva ✓" : "cole a chave aqui"}"` : ""}>`;
+    const inp = t === "bool" ? `<input type="checkbox" name="${k}" ${v ? "checked" : ""}>` : `<input name="${k}" type="${t === "text" || t === "lista" ? "text" : "number"}" step="any" value="${esc(val)}" ${k === "api_key" ? `placeholder="${cfg.tem_chave ? "chave salva ✓" : "cole a chave aqui"}"` : k === "whatsapp_apikey" ? `placeholder="${cfg.tem_whatsapp ? "chave salva ✓" : "cole a chave aqui"}"` : k === "telegram_token" ? `placeholder="${cfg.tem_telegram ? "token salvo ✓" : "cole o token aqui"}"` : ""}>`;
     return `<label>${l}${inp}<small>${d}</small></label>`;
   }).join("");
 }
@@ -230,7 +232,7 @@ $("#bSalvar").onclick = async () => {
   }
   try { await api("/api/config", novo); await carregarCfg(); $("#cfgMsg").textContent = "Salvo. Clique em “Buscar odds agora” para aplicar."; } catch (e) { $("#cfgMsg").textContent = e.message; }
 };
-$("#bZap").onclick = async () => { $("#cfgMsg").textContent = "enviando…"; try { await api("/api/testar-whatsapp", {}); $("#cfgMsg").textContent = "Mensagem enviada. Confira o WhatsApp."; } catch (e) { $("#cfgMsg").textContent = e.message; } };
+$("#bZap").onclick = async () => { $("#cfgMsg").textContent = "enviando…"; try { await api("/api/testar-whatsapp", {}); $("#cfgMsg").textContent = "Mensagem enviada. Confira o Telegram/WhatsApp."; } catch (e) { $("#cfgMsg").textContent = e.message; } };
 async function carregarCfg() { cfg = await api("/api/config"); renderCfg(); $("#fEv").placeholder = +(cfg.ev_minimo * 100).toFixed(1); }
 
 (async () => {

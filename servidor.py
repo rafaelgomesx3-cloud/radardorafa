@@ -17,8 +17,8 @@ HIST = bot.RAIZ / "dados" / "historico.json"
 EDITAVEIS = {"ev_minimo", "odd_minima", "odd_maxima", "min_casas", "banca", "fracao_kelly",
              "aposta_maxima_pct", "casa_referencia", "regioes", "mercados", "minhas_casas",
              "esportes_fixos", "incluir_tenis_ativo", "max_esportes_por_busca", "api_key",
-             "whatsapp_numero", "whatsapp_apikey", "alerta_ev_minimo", "max_alertas", "busca_automatica_horas"}
-SEGREDOS = ("api_key", "whatsapp_apikey")
+             "whatsapp_numero", "whatsapp_apikey", "telegram_token", "telegram_chat_id", "alerta_ev_minimo", "max_alertas", "busca_automatica_horas"}
+SEGREDOS = ("api_key", "whatsapp_apikey", "telegram_token")
 
 
 def ler_hist():
@@ -59,6 +59,7 @@ class H(BaseHTTPRequestHandler):
             cfg = bot.carregar_config()
             cfg["tem_chave"] = bool(cfg.get("api_key"))
             cfg["tem_whatsapp"] = bool(cfg.get("whatsapp_apikey"))
+            cfg["tem_telegram"] = bool(cfg.get("telegram_token"))
             for k in SEGREDOS:
                 cfg[k] = ""
             self._json(cfg)
@@ -88,10 +89,13 @@ class H(BaseHTTPRequestHandler):
                     try:
                         res["alertas_enviados"] = bot.alertar(cfg, res)
                     except Exception as e:
-                        res["erros"].append(f"WhatsApp: {e}")
+                        res["erros"].append(f"Alertas: {e}")
                     self._json(res)
             elif self.path == "/api/testar-whatsapp":
-                bot.enviar_whatsapp(bot.carregar_config(), "Teste do bot de value bets: o WhatsApp está funcionando ✅")
+                cfg = bot.carregar_config()
+                if not bot.canais(cfg):
+                    raise RuntimeError("Configure o Telegram (token e chat id) ou o WhatsApp.")
+                bot.enviar(cfg, [("Teste do bot de value bets: alertas funcionando ✅", True)])
                 self._json({"ok": True})
             elif self.path == "/api/config":
                 novo = {k: v for k, v in self._corpo().items() if k in EDITAVEIS}

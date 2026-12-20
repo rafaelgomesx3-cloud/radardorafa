@@ -24,7 +24,8 @@ NOMES_GRUPO = {
 }
 
 
-SEGREDOS_ENV = {"api_key": "ODDS_API_KEY", "whatsapp_numero": "WHATSAPP_NUMERO", "whatsapp_apikey": "WHATSAPP_APIKEY"}
+SEGREDOS_ENV = {"api_key": "ODDS_API_KEY", "whatsapp_numero": "WHATSAPP_NUMERO", "whatsapp_apikey": "WHATSAPP_APIKEY",
+                "telegram_token": "TELEGRAM_TOKEN", "telegram_chat_id": "TELEGRAM_CHAT_ID"}
 
 
 def carregar_config():
@@ -41,7 +42,7 @@ def publicar(res, cfg, pasta):
     pasta = Path(pasta)
     (pasta / "apostas.json").write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
     publico = {k: v for k, v in cfg.items() if k not in SEGREDOS_ENV}
-    publico.update(tem_chave=bool(cfg.get("api_key")), tem_whatsapp=bool(cfg.get("whatsapp_apikey")))
+    publico.update(tem_chave=bool(cfg.get("api_key")), tem_whatsapp=bool(cfg.get("whatsapp_apikey")), tem_telegram=bool(cfg.get("telegram_token")))
     (pasta / "criterios.json").write_text(json.dumps(publico, ensure_ascii=False), encoding="utf-8")
     (pasta / "planilha.json").write_text(json.dumps(ler_planilha(), ensure_ascii=False), encoding="utf-8")
     if PLANILHA_CSV.exists():
@@ -270,7 +271,7 @@ def salvar_planilha(plan):
            "EV %", "Stake R$", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)"]
     linhas = [";".join(cab)]
     for p in plan:
-        dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone().strftime("%d/%m/%Y %H:%M")
+        dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(TZ_BR).strftime("%d/%m/%Y %H:%M")
         linhas.append(";".join(str(x).replace(";", ",") for x in [
             dt(p["detectada"]), dt(p["inicio"]), p["esporte"], p["liga"], p["jogo"],
             MERCADOS_PT.get(p["mercado"], p["mercado"]), "Empate" if p["selecao"] == "Draw" else p["selecao"], p["casa"],
@@ -278,6 +279,7 @@ def salvar_planilha(plan):
             num(p["lucro"]), num(p["lucro_unidade"])]))
     PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
 MERCADOS_PT = {"h2h": "Vencedor", "totals": "Total", "spreads": "Handicap"}
+TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)
 
 
 def enviar_whatsapp(cfg, texto):
@@ -293,32 +295,78 @@ def enviar_whatsapp(cfg, texto):
         raise RuntimeError("CallMeBot recusou: " + resp[:200])
 
 
+def enviar_telegram(cfg, texto_html):
+    """Envia mensagem pelo seu bot do Telegram (API oficial, grátis)."""
+    token, chat = cfg.get("telegram_token", "").strip(), str(cfg.get("telegram_chat_id", "")).strip()
+    if not token or not chat:
+        raise RuntimeError("Preencha telegram_token e telegram_chat_id.")
+    dados = urllib.parse.urlencode({"chat_id": chat, "text": texto_html, "parse_mode": "HTML",
+                                    "disable_web_page_preview": "true"}).encode()
+    with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", dados, timeout=30) as r:
+        resp = json.loads(r.read().decode("utf-8"))
+    if not resp.get("ok"):
+        raise RuntimeError("Telegram recusou: " + str(resp.get("description")))
+
+
+def canais(cfg):
+    c = []
+    if cfg.get("telegram_token") and cfg.get("telegram_chat_id"):
+        c.append("telegram")
+    if cfg.get("whatsapp_numero") and cfg.get("whatsapp_apikey"):
+        c.append("whatsapp")
+    return c
+
+
+def enviar(cfg, linhas):
+    """linhas: lista de (texto, negrito?). Manda em todos os canais configurados."""
+    import html
+    erros = []
+    for canal in canais(cfg):
+        try:
+            if canal == "telegram":
+                enviar_telegram(cfg, "\n".join(f"<b>{html.escape(t)}</b>" if b else html.escape(t) for t, b in linhas))
+            else:
+                enviar_whatsapp(cfg, "\n".join(f"*{t}*" if b else t for t, b in linhas))
+        except Exception as e:
+            erros.append(f"{canal}: {e}")
+    if erros:
+        raise RuntimeError("; ".join(erros))
+
+
 def alertar(cfg, res):
-    """Manda no WhatsApp as value bets novas acima do EV de alerta. Retorna quantas enviou."""
-    if not cfg.get("whatsapp_numero") or not cfg.get("whatsapp_apikey"):
+    """Manda no Telegram/WhatsApp as value bets novas acima do EV de alerta (uma por seleção, melhor odd)."""
+    if not canais(cfg):
         return 0
     ja = set(json.loads(ALERTADOS.read_text(encoding="utf-8"))) if ALERTADOS.exists() else set()
-    novas = []
+    melhores = {}
     for a in res["apostas"]:
-        chave = f"{a['jogo']}|{a['mercado']}|{a['selecao']}|{a['casa']}"
-        if a["ev"] >= cfg.get("alerta_ev_minimo", 0.04) and chave not in ja:
-            novas.append(a)
-            ja.add(chave)
+        k = f"{a['jogo']}|{a['mercado']}|{a['selecao']}"
+        if a["ev"] >= cfg.get("alerta_ev_minimo", 0.04) and k not in ja:
+            melhores.setdefault(k, []).append(a)
+    novas = []
+    for k, lst in melhores.items():
+        lst.sort(key=lambda x: -x["odd"])
+        novas.append((k, lst[0], [x["casa"] for x in lst[1:]]))
+    novas.sort(key=lambda t: -t[1]["ev"])
     novas = novas[: cfg.get("max_alertas", 5)]
     if not novas:
         return 0
-    linhas = ["*Value bets" + (" (DEMO, dados falsos)" if res.get("demo") else "") + "*"]
-    for a in novas:
-        ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone()
+    linhas = [("Value bets" + (" (DEMO, dados falsos)" if res.get("demo") else ""), True)]
+    for k, a, outras in novas:
+        ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR)
         sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]
-        linhas.append(f"\n{a['esporte']} - {a['liga']}\n{a['jogo']} ({ini:%d/%m %H:%M})\n"
-                      f"{MERCADOS_PT.get(a['mercado'], a['mercado'])}: *{sel}* @ {a['odd']:.2f} na {a['casa']}\n"
-                      f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f} | stake R$ {a['stake']:.2f}")
-    enviar_whatsapp(cfg, "\n".join(linhas))
+        linhas += [("", False), (f"{a['esporte']} - {a['liga']}", False), (f"{a['jogo']} ({ini:%d/%m %H:%M})", False),
+                   (f"{MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} na {a['casa']}", True),
+                   (f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f} | stake R$ {a['stake']:.2f}", False)]
+        if outras:
+            linhas.append(("Também em: " + ", ".join(outras[:4]) + (" e outras" if len(outras) > 4 else ""), False))
+        ja.add(k)
+    if cfg.get("site_url"):
+        linhas += [("", False), (cfg["site_url"], False)]
+    enviar(cfg, linhas)
     if not res.get("demo"):
-        ALERTADOS.write_text(json.dumps(sorted(ja)[-2000:], ensure_ascii=False), encoding="utf-8")
+        ALERTADOS.write_text(json.dumps(sorted(ja)[-3000:], ensure_ascii=False), encoding="utf-8")
     return len(novas)
-
 
 def demo(cfg):
     """Gera eventos fictícios no mesmo formato da API, para testar o site."""
@@ -361,5 +409,5 @@ if __name__ == "__main__":
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
     if "--publicar" in sys.argv:
         publicar(r, cfg, sys.argv[sys.argv.index("--publicar") + 1])
-    if "--whatsapp" in sys.argv and not r["demo"]:
-        print(f"WhatsApp: {alertar(cfg, r)} alerta(s) enviado(s).")
+    if ("--alertar" in sys.argv or "--whatsapp" in sys.argv) and not r["demo"]:
+        print(f"Alertas ({', '.join(canais(cfg)) or 'nenhum canal'}): {alertar(cfg, r)} enviado(s).")
