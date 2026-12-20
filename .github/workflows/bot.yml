@@ -3,6 +3,7 @@ name: Bot de value bets
 on:
   schedule:
     - cron: "0 11 * * *"     # 08:00 (Brasília): busca odds (gasta cota) + analista
+    - cron: "0 20 * * *"     # 17:00 (Brasília): 2ª busca, só se a cota do mês sobrar
     - cron: "15 */2 * * *"   # a cada 2h: revisão sem gastar cota (escalações, lesões, notícias)
   workflow_dispatch:         # botão "Run workflow" para rodar na hora
     inputs:
@@ -54,6 +55,7 @@ jobs:
           mkdir -p dados
           if [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
           elif [ "${{ github.event.schedule }}" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
+          elif [ "${{ github.event.schedule }}" = "0 20 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
           else FLAGS="--alertar --analisar"; fi
           if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
           python bot.py --auto $FLAGS --publicar web

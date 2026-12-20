@@ -494,6 +494,22 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = carregar_config()
     usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
+    if "--busca-extra" in sys.argv and CACHE.exists():
+        # 2ª busca do dia (17:00): só se a cota do mês sobrar; guarda ~12 consultas por dia restante do mês
+        import calendar
+        hoje = datetime.now(timezone.utc)
+        dias_rest = calendar.monthrange(hoje.year, hoje.month)[1] - hoje.day + 1
+        cota = json.loads(CACHE.read_text(encoding="utf-8")).get("cota_restante")
+        try:
+            cota = int(float(cota))
+        except (TypeError, ValueError):
+            cota = None
+        reserva = dias_rest * int(cfg.get("cota_reserva_por_dia", 12))
+        if cota is None or cota < reserva + 15:
+            print(f"2ª busca pulada: cota {cota} < reserva {reserva} (+15). Usando as odds da manhã.")
+            sys.argv.append("--sem-odds")
+        else:
+            print(f"2ª busca liberada: cota {cota}, reserva {reserva}.")
     sem_odds = ("--sem-odds" in sys.argv and CACHE.exists() and not usar_demo
                 and not json.loads(CACHE.read_text(encoding="utf-8")).get("demo"))  # nunca reaproveita dados de demonstração
     if sem_odds:  # revisão ao longo do dia: reaproveita as odds da manhã (não gasta cota)
