@@ -454,30 +454,80 @@ def alertar(cfg, res):
         ALERTADOS.write_text(json.dumps(sorted(ja)[-3000:], ensure_ascii=False), encoding="utf-8")
     return len(novas)
 
-BTTS_USO = RAIZ / "dados" / "btts_odds_api.json"
+BTTS_USO = RAIZ / "dados" / "btts_odds_api.json"  # uso diário das consultas extras na The Odds API
+MERC_API = {"h2h": "h2h", "totals": "totals", "spreads": "spreads", "btts": "btts"}
 
 
-def btts_odds_api(cfg, r, metodo):
-    """Ambas Marcam: nos jogos que passaram no método, busca na The Odds API a melhor odd do "Sim" entre as casas
-    (no máximo `btts_odds_api_dia` consultas por dia, 1 crédito cada). Preço justo continua sendo a Pinnacle."""
-    if not cfg.get("api_key") or not metodo:
+def _preco_api(d, it, casar, excl):
+    """Melhor odd (casa, odd) da seleção `it` na resposta de odds de um evento da The Odds API."""
+    b, merc, sel = it["base"], it["mercado"], it["selecao"]
+    alvo_nome, alvo_ponto = None, None
+    if merc == "btts":
+        alvo_nome = "Yes" if sel == "Sim" else "No"
+    elif merc == "h2h":
+        alvo_nome = "Draw" if sel == "Draw" else sel
+    elif merc == "totals":
+        alvo_nome, alvo_ponto = sel.split()[0], float(sel.split()[1])
+    elif merc == "spreads":
+        nome, pt = sel.rsplit(" ", 1)
+        alvo_nome, alvo_ponto = nome, float(pt)
+    melhor = None
+    for bk in d.get("bookmakers", []):
+        if any(x in (bk.get("key", "") + bk.get("title", "")).lower() for x in excl):
+            continue
+        for mk in bk.get("markets", []):
+            if mk.get("key") != MERC_API[merc]:
+                continue
+            for o in mk.get("outcomes", []):
+                nome_ok = (o.get("name") == alvo_nome if merc in ("btts", "totals") or alvo_nome == "Draw"
+                           else casar(alvo_nome, [o.get("name", "")], 0.6) is not None)
+                if nome_ok and (alvo_ponto is None or abs(float(o.get("point", 1e9)) - alvo_ponto) < 1e-6):
+                    if not melhor or o["price"] > melhor[1]:
+                        melhor = (bk.get("title", bk.get("key")), o["price"])
+    return melhor
+
+
+def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
+    """Melhor odd entre as casas da The Odds API, só onde vale a pena: jogos que passaram no método Ambas Marcam
+    e seleções em que a Pinnacle dá o preço justo e a Kambi ficou um pouco abaixo do EV mínimo.
+    Uma consulta por jogo com só os mercados necessários (custo = nº de mercados), região "eu",
+    teto de créditos por dia e nunca abaixo da reserva da cota do mês. Usa só a casa com a melhor odd."""
+    import calendar
+    if not cfg.get("api_key") or not (metodo_btts or quase_valor):
         return "nada a consultar"
-    hoje = datetime.now(TZ_BR).date().isoformat()
+    hoje_br = datetime.now(TZ_BR).date()
+    hoje = hoje_br.isoformat()
     uso = json.loads(BTTS_USO.read_text(encoding="utf-8")) if BTTS_USO.exists() else {}
     if uso.get("dia") != hoje:
         uso = {"dia": hoje, "usadas": 0, "jogos": []}
-    limite = int(cfg.get("btts_odds_api_dia", 5))
+    limite = int(cfg.get("odds_api_extra_creditos_dia", 8))
+    try:
+        cota = int(float(r.get("cota_restante")))
+    except (TypeError, ValueError):
+        cota = None
+    dias_rest = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
+    reserva = dias_rest * int(cfg.get("cota_reserva_por_dia", 12)) + 15
     excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])]
     agora = datetime.now(timezone.utc)
-    ja = {(a["jogo"], a["mercado"]) for a in r["apostas"] if a.get("origem") == "btts_api"}
-    eventos_api, novas = {}, 0
     from analista import casar
-    for m in sorted(metodo, key=lambda x: x["base"]["inicio"]):
-        if uso["usadas"] >= limite:
-            break
-        b = m["base"]
+    # agrupa por jogo; prioridade: método Ambas Marcam, depois o que ficou mais perto do EV mínimo
+    por_jogo = {}
+    for m in metodo_btts:
+        por_jogo.setdefault(m["base"]["jogo"], {"base": m["base"], "itens": [], "prio": 1.0})["itens"].append(
+            {"base": m["base"], "mercado": "btts", "selecao": "Sim", "p": m["p_sim"], "info": m["info"]})
+    for q in quase_valor:
+        g = por_jogo.setdefault(q["base"]["jogo"], {"base": q["base"], "itens": [], "prio": -1.0})
+        g["itens"].append(q)
+        g["prio"] = max(g["prio"], q["ev_kambi"])
+    ja = {(a["jogo"], a["mercado"], a["selecao"]) for a in r["apostas"] if a.get("origem") == "odds_api"}
+    eventos_api, novas, consultas = {}, 0, 0
+    for jogo, g in sorted(por_jogo.items(), key=lambda kv: -kv[1]["prio"]):
+        b = g["base"]
         ini = datetime.fromisoformat(b["inicio"].replace("Z", "+00:00"))
-        if b["jogo"] in uso["jogos"] or (b["jogo"], "btts") in ja or ini <= agora or ini.astimezone(TZ_BR).date().isoformat() != hoje:
+        if jogo in uso["jogos"] or ini <= agora or ini.astimezone(TZ_BR).date() != hoje_br:
+            continue
+        mercs = sorted({MERC_API[it["mercado"]] for it in g["itens"]})
+        if uso["usadas"] + len(mercs) > limite or (cota is not None and cota - len(mercs) < reserva):
             continue
         try:
             if b["sport_key"] not in eventos_api:  # lista de eventos: não gasta cota
@@ -488,43 +538,48 @@ def btts_odds_api(cfg, r, metodo):
             if not ev:
                 continue
             d, rest, _ = _get(f"/sports/{b['sport_key']}/events/{ev['id']}/odds",
-                              {"apiKey": cfg["api_key"], "regions": "eu", "markets": "btts", "oddsFormat": "decimal"})
+                              {"apiKey": cfg["api_key"], "regions": "eu", "markets": ",".join(mercs), "oddsFormat": "decimal"})
         except Exception as e:
-            print(f"  btts {b['jogo']}: {e}")
+            print(f"  odds api {jogo}: {e}")
             continue
-        uso["usadas"] += 1
-        uso["jogos"].append(b["jogo"])
+        uso["usadas"] += len(mercs)
+        uso["jogos"].append(jogo)
+        consultas += 1
         if rest is not None:
             r["cota_restante"] = rest
-        melhor = None
-        for bk in d.get("bookmakers", []):
-            if any(x in (bk.get("key", "") + bk.get("title", "")).lower() for x in excl):
+            try:
+                cota = int(float(rest))
+            except ValueError:
+                pass
+        melhor_item = None
+        for it in g["itens"]:
+            if (jogo, it["mercado"], it["selecao"]) in ja:
                 continue
-            for mk in bk.get("markets", []):
-                for o in mk.get("outcomes", []):
-                    if o.get("name") == "Yes" and (not melhor or o["price"] > melhor[0]):
-                        melhor = (o["price"], bk.get("title", bk.get("key")))
-        if not melhor:
-            continue
-        odd, casa = melhor
-        p = m["p_sim"]
-        ev_ = p * odd - 1
-        na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
-        desaj = cfg.get("desajuste_ev_minimo", 0.08) <= ev_ <= cfg.get("desajuste_ev_maximo", 0.25)
-        print(f"  btts {b['jogo']}: melhor Sim {odd} ({casa}) x justa {1 / p:.2f} -> EV {ev_ * 100:.1f}%")
-        if not ((na_faixa and cfg["ev_minimo"] <= ev_ <= cfg.get("ev_maximo", 0.15)) or desaj):
-            continue
-        frac = min(ev_ / (odd - 1) * cfg["fracao_kelly"], cfg["aposta_maxima_pct"] if na_faixa else cfg.get("desajuste_aposta_maxima_pct", 0.02))
-        r["apostas"].append({**b, "casa": casa, "origem": "btts_api", "mercado": "btts", "selecao": "Sim", "odd": odd,
-                             "odd_justa": round(1 / p, 3), "prob": round(p, 4), "ev": round(ev_, 4),
-                             "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4),
-                             "unidades": round(cfg["banca"] * frac / cfg.get("unidade", 100), 2),
-                             "referencia": "Pinnacle", "mercado_info": m["info"], "desajustada": desaj and not na_faixa,
-                             "por_modelo": False})
-        novas += 1
+            m = _preco_api(d, it, casar, excl)
+            if not m:
+                continue
+            casa, odd = m
+            p = it["p"]
+            ev_ = p * odd - 1
+            na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
+            desaj = cfg.get("desajuste_ev_minimo", 0.08) <= ev_ <= cfg.get("desajuste_ev_maximo", 0.25)
+            print(f"  {jogo} {it['mercado']} {it['selecao']}: melhor {odd} ({casa}) x justa {1 / p:.2f} -> EV {ev_ * 100:.1f}%")
+            if ((na_faixa and cfg["ev_minimo"] <= ev_ <= cfg.get("ev_maximo", 0.15)) or desaj) and (not melhor_item or ev_ > melhor_item[0]):
+                melhor_item = (ev_, it, casa, odd, na_faixa, desaj)
+        if melhor_item:  # uma aposta por jogo: a de maior EV, na casa de melhor odd
+            ev_, it, casa, odd, na_faixa, desaj = melhor_item
+            p = it["p"]
+            frac = min(ev_ / (odd - 1) * cfg["fracao_kelly"], cfg["aposta_maxima_pct"] if na_faixa else cfg.get("desajuste_aposta_maxima_pct", 0.02))
+            r["apostas"].append({**it["base"], "casa": casa, "origem": "odds_api", "mercado": it["mercado"], "selecao": it["selecao"],
+                                 "odd": odd, "odd_justa": round(1 / p, 3), "prob": round(p, 4), "ev": round(ev_, 4),
+                                 "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4),
+                                 "unidades": round(cfg["banca"] * frac / cfg.get("unidade", 100), 2),
+                                 "referencia": "Pinnacle", "mercado_info": it["info"], "desajustada": desaj and not na_faixa,
+                                 "por_modelo": False})
+            novas += 1
     BTTS_USO.write_text(json.dumps(uso, ensure_ascii=False), encoding="utf-8")
     r["apostas"].sort(key=lambda a: a["ev"], reverse=True)
-    return f"{uso['usadas']}/{limite} consultas hoje, {novas} aposta(s) nova(s)"
+    return f"{consultas} jogo(s) consultado(s), {uso['usadas']}/{limite} créditos extras hoje, {novas} aposta(s) nova(s)"
 
 
 def demo(cfg):
@@ -608,7 +663,7 @@ if __name__ == "__main__":
             r["erros"] = r.get("erros", []) + errs
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
             # roda em toda rodada; o teto diário (5 consultas) controla a cota
-            print(f"Ambas marcam (The Odds API): {btts_odds_api(cfg, r, coletor.METODO_BTTS)}")
+            print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR)}")
         except Exception as e:
             print(f"API grátis falhou: {e}")
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:

@@ -49,6 +49,7 @@ LIGAS_BASQ = [
 ]
 PERFIL_BASQ = {"NBA": "nba", "EuroLeague": "euroleague"}
 METODO_BTTS = []  # jogos que passaram no método Ambas Marcam (com ou sem valor na Kambi): o bot busca odds melhores
+QUASE_VALOR = []  # seleções com preço justo da Pinnacle em que a Kambi ficou um pouco abaixo do EV mínimo
 
 
 def _json(url, timeout=25):
@@ -317,6 +318,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     fim_dia = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59).astimezone(timezone.utc)
     apostas, eventos, erros = [], 0, []
     METODO_BTTS.clear()
+    QUASE_VALOR.clear()
     casa_nome = "Unibet (Kambi)"
     for nome, pin_id, kpath, sport_key, fd in LIGAS + LIGAS_BASQ:
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
@@ -480,6 +482,9 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                                                                  "prob_mercado": round(pm[lado], 4)}, True))
             for mercado, sel, odd, p, info, por_modelo in cand:
                 ev = p * odd - 1
+                if (not por_modelo and mercado in ("h2h", "totals", "spreads") and cfg.get("odds_api_quase_ev", -0.04) <= ev < cfg["ev_minimo"]
+                        and cfg["odd_minima"] <= odd <= cfg["odd_maxima"]):
+                    QUASE_VALOR.append({"base": dict(base), "mercado": mercado, "selecao": sel, "p": p, "info": info, "ev_kambi": ev})
                 na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
                 minimo = cfg.get("chutes_ev_minimo", 0.08) if por_modelo else cfg["ev_minimo"]
                 desaj = (not por_modelo and ev >= cfg.get("desajuste_ev_minimo", 0.08)
