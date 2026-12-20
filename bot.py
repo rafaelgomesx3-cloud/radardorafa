@@ -111,6 +111,16 @@ def analisar_evento(ev, cfg, grupo):
             fonte = "Consenso"
         if not justa:
             continue
+        # resumo do mercado inteiro (todos os lados), usado no botão "Analisar com IA" do site
+        melhores = {}
+        for c in casas.values():
+            for n, o in c["odds"].items():
+                if o > melhores.get(n, {}).get("odd", 0):
+                    melhores[n] = {"odd": o, "casa": c["titulo"]}
+        info = {"referencia": fonte, "n_casas": len(casas),
+                "odds_referencia": casas[ref_key]["odds"] if ref_key in casas else None,
+                "prob_justa": {n: round(p, 4) for n, p in justa.items()},
+                "melhores": melhores}
         for ck, c in casas.items():
             if ck == ref_key or (minhas and ck not in minhas):
                 continue
@@ -135,6 +145,7 @@ def analisar_evento(ev, cfg, grupo):
                     "e_melhor_odd": odd >= melhor_outras,
                     "evento_id": ev.get("id", ""), "sport_key": ev.get("sport_key", ""),
                     "casa_time": ev["home_team"], "fora_time": ev["away_team"],
+                    "mercado_info": info,
                 })
     return apostas
 

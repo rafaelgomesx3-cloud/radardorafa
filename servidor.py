@@ -65,6 +65,12 @@ class H(BaseHTTPRequestHandler):
             self._json(cfg)
         elif self.path == "/api/historico":
             self._json(ler_hist())
+        elif self.path == "/prompt-analista.md":
+            b = (WEB / "prompt-analista.md").read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(b)
         elif self.path == "/api/planilha":
             self._json(bot.ler_planilha())
         elif self.path == "/planilha.csv":

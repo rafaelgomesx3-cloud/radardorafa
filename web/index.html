@@ -25,6 +25,8 @@
   .aviso { padding:10px 14px; border-radius:8px; border:1px solid var(--warn); color:var(--warn); margin-bottom:12px }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px } .grid label { display:flex; flex-direction:column; gap:4px; font-weight:600 }
   .grid small { font-weight:400; color:var(--mut) } .tw { overflow-x:auto } .hid { display:none }
+  dialog { border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--tx); width:min(860px,94vw); padding:16px }
+  dialog::backdrop { background:#0008 } dialog textarea { width:100%; height:48vh; font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px }
 </style>
 </head>
 <body>
@@ -69,11 +71,45 @@
     <p><button class="b p" id="bSalvar">Salvar critérios</button> <button class="b" id="bZap">Testar alertas</button> <span id="cfgMsg" class="mut"></span></p>
   </section>
 </main>
+<dialog id="dIA">
+  <h3 style="margin:0 0 6px">Analisar com IA</h3>
+  <p class="mut" style="margin:0 0 8px">O prompt com os dados desta aposta já foi copiado. Cole no Claude ou no ChatGPT (de preferência com busca na web ligada, para escalações e desfalques).</p>
+  <textarea id="tIA" readonly></textarea>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0">
+    <button class="b p" id="bCopiarIA">Copiar de novo</button>
+    <a class="b" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)">Abrir Claude</a>
+    <a class="b" href="https://chatgpt.com/" target="_blank" rel="noopener" style="text-decoration:none;border:1px solid var(--bd);padding:7px 12px;border-radius:6px;color:var(--tx)">Abrir ChatGPT</a>
+    <button class="b" onclick="this.closest('dialog').close()" style="margin-left:auto">Fechar</button></p>
+</dialog>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct = (x, d=1) => (x*100).toFixed(d).replace(".", ",") + "%", brl = x => "R$ " + Number(x).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
 const dt = s => new Date(s).toLocaleString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
 const MERC = {h2h:"Vencedor", totals:"Total", spreads:"Handicap"};
+let PROMPT_IA = null;
+const nomeSel = n => n === "Draw" ? "Empate" : n;
+async function analisarIA(a) {
+  if (!PROMPT_IA) PROMPT_IA = await (await fetch("prompt-analista.md", {cache:"no-store"})).text();
+  const mi = a.mercado_info || {}, f2 = x => Number(x).toFixed(2).replace(".", ",");
+  const lados = Object.keys(mi.prob_justa || {});
+  const linhas = [
+    "", "=== DADOS DO MEU BOT (The Odds API) ===",
+    `Data/hora desta coleta: ${new Date(dados.atualizado).toLocaleString("pt-BR")}`,
+    `Jogo: ${a.jogo} | ${a.esporte} - ${a.liga} | início ${new Date(a.inicio).toLocaleString("pt-BR")} (horário de Brasília)`,
+    `Mercado: ${MERC[a.mercado] || a.mercado} | casas cotando este mercado: ${mi.n_casas ?? a.n_casas}`,
+    `Referência da prob. justa do bot: ${mi.referencia || a.referencia} (margem removida por divisão proporcional)`,
+  ];
+  if (mi.odds_referencia) linhas.push("Odds da Pinnacle (todos os lados): " + Object.entries(mi.odds_referencia).map(([n, o]) => `${nomeSel(n)} ${f2(o)}`).join(" | "));
+  else linhas.push("Odds da Pinnacle: não disponíveis para este jogo.");
+  if (mi.melhores) linhas.push("Melhor odd do mercado por lado: " + Object.entries(mi.melhores).map(([n, m]) => `${nomeSel(n)} ${f2(m.odd)} (${m.casa})`).join(" | "));
+  if (lados.length) linhas.push("Prob. justa calculada pelo bot: " + lados.map(n => `${nomeSel(n)} ${pct(mi.prob_justa[n])}`).join(" | "));
+  linhas.push(`Aposta apontada pelo bot: ${nomeSel(a.selecao)} @ ${f2(a.odd)} na ${a.casa} | EV do bot ${pct(a.ev)} | stake sugerida ${pct(a.stake_pct)} da banca`);
+  linhas.push("Não disponível no bot: odd de abertura, escalações, desfalques, xG, árbitro, mercados de props.", "",
+    "Analise este jogo seguindo as instruções acima. Recalcule a prob. justa pelo método da potência ou de Shin e diga se o EV se mantém.");
+  const texto = PROMPT_IA.trim() + "\n" + linhas.join("\n");
+  $("#tIA").value = texto; $("#dIA").showModal();
+  try { await navigator.clipboard.writeText(texto); } catch { $("#tIA").select(); }
+}
 let dados = null, cfg = {}, ord = {k:"ev", d:-1};
 
 // No GitHub Pages (site estático) não há servidor Python: lê os JSON gerados pelo GitHub Actions e guarda o histórico no navegador.
@@ -142,8 +178,9 @@ function renderTabela() {
     <td class="n ${a.ev >= .05 ? "ok" : ""}"><b>${pct(a.ev)}</b></td><td>${dt(a.inicio)}</td><td><span class="pill">${esc(a.esporte)}</span> <span class="mut">${esc(a.liga)}</span></td>
     <td>${esc(a.jogo)}</td><td>${esc(a.selecao === "Draw" ? "Empate" : a.selecao)} <span class="mut">${MERC[a.mercado] || a.mercado}</span></td><td>${esc(a.casa)}</td>
     <td class="n"><b>${a.odd.toFixed(2)}</b></td><td class="n mut">${a.odd_justa.toFixed(2)}</td><td class="n">${pct(a.prob)}</td><td class="n">${brl(a.stake)}</td>
-    <td><button class="b" data-i="${dados.apostas.indexOf(a)}">Registrar</button></td></tr>`).join("")
+    <td style="display:flex;gap:6px"><button class="b" data-ia="${dados.apostas.indexOf(a)}" title="Monta o prompt de análise com os dados deste jogo">Analisar com IA</button><button class="b" data-i="${dados.apostas.indexOf(a)}">Registrar</button></td></tr>`).join("")
     : `<tr><td colspan="11" class="mut">Nenhuma aposta passa nos critérios agora.</td></tr>`;
+  $("#tb").querySelectorAll("button[data-ia]").forEach(b => b.onclick = () => analisarIA(dados.apostas[b.dataset.ia]));
   $("#tb").querySelectorAll("button[data-i]").forEach(b => b.onclick = async () => {
     const a = dados.apostas[b.dataset.i];
     const stake = prompt(`Quanto você apostou em ${a.selecao} @ ${a.odd} (${a.casa})?`, a.stake); if (stake === null) return;
@@ -153,6 +190,7 @@ function renderTabela() {
   });
 }
 
+$("#bCopiarIA").onclick = async () => { try { await navigator.clipboard.writeText($("#tIA").value); $("#bCopiarIA").textContent = "Copiado ✓"; } catch { $("#tIA").select(); document.execCommand("copy"); } };
 let planilha = [];
 async function carregarPlanilha() {
   planilha = await api("/api/planilha"); renderPlanilha();
