@@ -506,3 +506,90 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                                 "referencia": info["referencia"], "mercado_info": info, "desajustada": desaj,
                                 "por_modelo": por_modelo})
     return apostas, eventos, erros
+
+
+# ---------------------------------------------------------------- fechamento (CLV)
+_PER_FECH = {"pontos_time": 0, "pontos_1t": 1, "pontos_1t_time": 1, "pontos_q1": 3, "pontos_q1_time": 3,
+             "pontos_q2": 4, "pontos_q3": 5, "pontos_q4": 6}
+MERCADOS_FECH = {"h2h", "totals", "escanteios", "spreads", "btts", *_PER_FECH}
+
+
+def _num_final(sel):
+    import re
+    m = re.search(r"([+-]?\d+(?:\.\d+)?)$", sel)
+    return float(m.group(1)) if m else None
+
+
+def prob_fechamento(p, pj):
+    """Probabilidade justa (Shin) da seleção da aposta p no jogo pj da Pinnacle, ou None se a linha não existe mais."""
+    from analista import casar
+    m, sel = p["mercado"], p["selecao"]
+    lado_time = lambda nome: "home" if casar(nome, [p["casa_time"], p["fora_time"]]) == p["casa_time"] else "away"
+    if m == "h2h":
+        ref = {k: v for k, v in pj["h2h"].items() if v}
+        if len(ref) < 2:
+            return None
+        alvo = "draw" if sel == "Draw" else lado_time(sel)
+        return _shin(ref).get(alvo)
+    if m == "btts":
+        return _shin(pj["btts"]).get(sel) if len(pj.get("btts") or {}) == 2 else None
+    linha = _num_final(sel)
+    if linha is None:
+        return None
+    if m == "spreads":
+        time_ = sel[: sel.rfind(" ")].strip()
+        lado = lado_time(time_)
+        lados = pj["spreads"].get(linha if lado == "home" else -linha)
+        return _shin(lados).get(lado) if lados and len(lados) == 2 else None
+    lado_ou = "Over" if " Over " in f" {sel} " else "Under" if " Under " in f" {sel} " else None
+    if not lado_ou:
+        return None
+    if m in ("totals", "escanteios"):
+        lados = pj[m].get(linha)
+    else:
+        per = _PER_FECH[m]
+        time_ = sel[: sel.find(lado_ou)].strip()
+        side = lado_time(time_) if (m.endswith("_time") or m == "pontos_time") else None
+        lados = (pj["parciais"].get((per, side)) or {}).get(linha)
+    if not lados or not lados.get("over") or not lados.get("under"):
+        return None
+    return _shin({"Over": lados["over"], "Under": lados["under"]})[lado_ou]
+
+
+def fechamento(apostas):
+    """Odd justa da Pinnacle agora (perto do início) para cada aposta: {chave: {odd_justa, prob, capturada, min_antes}}."""
+    from analista import casar
+    import bot
+    liga_de = {sk: pid for _, pid, _, sk, _ in LIGAS + LIGAS_BASQ}
+    agora = datetime.now(timezone.utc)
+    out, cache = {}, {}
+    for p in apostas:
+        pid = liga_de.get(p.get("sport_key"))
+        if not pid or p["mercado"] not in MERCADOS_FECH:
+            continue
+        if pid not in cache:
+            try:
+                cache[pid] = pinnacle(pid)
+            except Exception as e:
+                print(f"fechamento pinnacle {p.get('liga')}: {e}", flush=True)
+                cache[pid] = {}
+        ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+        pj = None
+        for j in cache[pid].values():
+            try:
+                pi = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))
+            except Exception:
+                continue
+            if abs((pi - ini).total_seconds()) <= 3 * 3600 and casar(p["casa_time"], [j["casa"]], 0.6) and casar(p["fora_time"], [j["fora"]], 0.6):
+                pj = j
+                break
+        if not pj:
+            continue
+        try:
+            pr = prob_fechamento(p, pj)
+        except Exception:
+            pr = None
+        if pr and 0 < pr < 1:
+            out[bot.chave_fech(p)] = {"odd_justa": round(1 / pr, 3), "prob": round(pr, 4), "capturada": agora.isoformat(timespec="seconds"),
+                                      "min_antes": round((ini - agora).total_seconds() / 60)}
+    return out

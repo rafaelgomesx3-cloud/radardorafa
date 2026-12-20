@@ -394,18 +394,24 @@ def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, 
 
 
 def salvar_av(plan):
+    try:
+        bot.unificar_inicio(plan, ref=bot.ler_planilha())  # mesmo horário do jogo que a planilha pré-jogo
+    except Exception as e:
+        print(f"unificar início: {e}", flush=True)
+    plan[:] = bot.sem_duplicatas(plan, lambda p: (p.get("evento_id"), p["mercado"], p["selecao"], p.get("detectada")))
+    bot.marcar_extras(plan)
     PLAN_AV.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     num = lambda x: f"{x:.2f}".replace(".", ",") if isinstance(x, (int, float)) else x
     dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(bot.TZ_BR).strftime("%d/%m/%Y %H:%M")
     cab = ["Alerta", "Liga", "Jogo", "Tipo", "Minuto", "Placar no alerta", "Aposta", "Casa", "Odd", "Odd justa", "EV %",
-           "Stake R$", "Momento", "Placar final", "Resultado", "Lucro R$", "Lucro (unid.)"]
+           "Stake R$", "Momento", "Placar final", "Resultado", "Lucro R$", "Lucro (unid.)", "Linha"]
     linhas = [";".join(cab)]
     for p in plan:
         sel = "Empate" if p["selecao"] == "Draw" else p["selecao"]
         linhas.append(";".join(str(x).replace(";", ",") for x in [
             dt(p["detectada"]), p["liga"], p["jogo"], p["tipo"], p["minuto"], p["placar_alerta"], sel, p["casa"],
             num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["momento"], p["placar"],
-            p["resultado"], num(p["lucro"]), num(p["lucro_unidade"])]))
+            p["resultado"], num(p["lucro"]), num(p["lucro_unidade"]), "extra" if p.get("extra") else "principal"]))
     PLAN_AV_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
 
 
@@ -796,7 +802,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -815,15 +821,44 @@ def guardar_no_github():
     republicar(sh, "planilha ao vivo")
 
 
+def _planilha_pre(sh=None):
+    """Planilha pré-jogo mais nova: a do GitHub (o bot.yml é quem grava) ou, fora do Actions, a local."""
+    import os
+    import subprocess
+    if os.environ.get("GITHUB_ACTIONS"):
+        sh = sh or (lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True))
+        sh("git", "fetch", "-q", "origin", "main")
+        r = sh("git", "show", "origin/main:dados/planilha.json")
+        if r.returncode == 0 and r.stdout.strip():
+            return json.loads(r.stdout)
+    return bot.ler_planilha()
+
+
+def capturar_fechamento(janela_min=15):
+    """CLV: guarda a odd justa da Pinnacle das apostas pré-jogo pendentes cujo jogo começa nos próximos minutos.
+    Regrava a cada volta até o jogo começar, então fica a captura mais perto do início. Só este arquivo é gravado aqui."""
+    from datetime import timedelta
+    agora = datetime.now(timezone.utc)
+    alvo = [p for p in _planilha_pre() if p.get("resultado") == "pendente"
+            and agora < datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) <= agora + timedelta(minutes=janela_min)]
+    if not alvo:
+        return 0
+    novos = coletor.fechamento(alvo)
+    if novos:
+        fech = _ler(bot.FECHAMENTO, {})
+        fech.update(novos)
+        bot.FECHAMENTO.write_text(json.dumps(fech, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"fechamento (CLV): {len(novos)} de {len(alvo)} aposta(s) com odd da Pinnacle", flush=True)
+    return len(novos)
+
+
 def pre_jogo_com_resultado(sh):
     """Conta apostas pré-jogo pendentes (versão do GitHub) cujo resultado já saiu na ESPN.
     Sem isso a planilha pré-jogo só era liquidada no agendamento de 2h, que o GitHub atrasa até 1h."""
     try:
         import analista
         from datetime import timedelta
-        sh("git", "fetch", "-q", "origin", "main")
-        r = sh("git", "show", "origin/main:dados/planilha.json")
-        plan = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else []
+        plan = _planilha_pre(sh)
         agora = datetime.now(timezone.utc)
         n, vistos = 0, set()
         for p in plan:
@@ -861,7 +896,7 @@ def main(minutos):
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     por_jogo_nba = {}
     fim = time.monotonic() + minutos * 60
-    ult_fav = ult_liq = ult_git = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
+    ult_fav = ult_liq = ult_git = ult_fech = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
     while time.monotonic() < fim:
         if time.monotonic() - ult_liq > 15 * 60:
             try:
@@ -884,6 +919,12 @@ def main(minutos):
             atualizar_favoritos(fav)
             ult_fav = time.monotonic()
             print(f"{datetime.now(timezone.utc):%H:%M} favoritos conhecidos: {len(fav)}", flush=True)
+        if time.monotonic() - ult_fech > 5 * 60:
+            try:
+                capturar_fechamento()
+            except Exception as e:
+                print(f"fechamento (CLV): {e}", flush=True)
+            ult_fech = time.monotonic()
         if time.monotonic() - ult_git > 10 * 60:
             guardar_no_github()
             ult_git = time.monotonic()

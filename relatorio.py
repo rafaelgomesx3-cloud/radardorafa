@@ -22,6 +22,15 @@ def resumo(linhas, un):
     return f"{g}V {pe}D | {lu / un:+.2f} un (R$ {lu:+.2f}) | ROI {roi:+.1f}%"
 
 
+def clv(linhas):
+    """CLV médio (odd anotada x odd justa da Pinnacle no fechamento): positivo de forma consistente = valor de verdade."""
+    c = [p["clv"] for p in linhas if p.get("clv") is not None]
+    if not c:
+        return "sem fechamento capturado"
+    pos = sum(x > 0 for x in c)
+    return f"CLV médio {sum(c) / len(c) * 100:+.1f}% em {len(c)} aposta(s) | {pos / len(c) * 100:.0f}% bateram o fechamento"
+
+
 def _ler(nome):
     try:
         return json.loads((bot.RAIZ / "dados" / nome).read_text(encoding="utf-8"))
@@ -35,12 +44,24 @@ def main():
     un = cfg.get("unidade", 100)
     ini = cfg.get("teste_inicio", "2026-12-20")
     dias = int(cfg.get("teste_dias", 10))
-    plan = [p for p in bot.ler_planilha() if p.get("detectada", p["inicio"])[:10] >= ini]
+    plan_tudo = bot.marcar_extras([p for p in bot.sem_duplicatas(bot.ler_planilha()) if p.get("detectada", p["inicio"])[:10] >= ini])
+    plan = [p for p in plan_tudo if not p.get("extra")]  # estatística: 1 linha por posição (as extras andam juntas)
+    extras = [p for p in plan_tudo if p.get("extra")]
     hoje = datetime.now(bot.TZ_BR).date()
     dia_n = (hoje - datetime.fromisoformat(ini).date()).days + 1
     linhas = [(f"Radar do Rafa - relatório do teste, dia {dia_n} de {dias}", True), ("", False),
-              ("PRÉ-JOGO: " + resumo(plan, un), True),
+              ("PRÉ-JOGO (só linha principal): " + resumo(plan, un), True),
               (f"Pendentes: {sum(p['resultado'] == 'pendente' for p in plan)} | sem resultado: {sum(p['resultado'] == 'sem placar' for p in plan)}", False),
+              (f"Linhas extras ({len(extras)}, fora da conta): " + resumo(extras, un), False),
+              ("Todas as linhas juntas: " + resumo(plan_tudo, un), False),
+              ("", False), ("CLV (valor contra o fechamento da Pinnacle):", True),
+              ("Pré-jogo: " + clv(plan), False)]
+    for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan if p.get("clv") is not None}):
+        linhas.append((f"  {gname}: " + clv([p for p in plan if GRUPO.get(p["mercado"], p["mercado"]) == gname]), False))
+    for esp in ("Futebol", "Basquete"):
+        if any(p.get("esporte") == esp and p.get("clv") is not None for p in plan):
+            linhas.append((f"  {esp}: " + clv([p for p in plan if p.get("esporte") == esp]), False))
+    linhas += [
               ("", False), ("Por mercado:", True)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan}):
         linhas.append((f"{gname}: " + resumo([p for p in plan if GRUPO.get(p["mercado"], p["mercado"]) == gname], un), False))
@@ -52,28 +73,26 @@ def main():
                ("API própria (Pinnacle+Kambi): " + resumo([p for p in plan if p.get("origem") == "coletor"], un), False),
                ("The Odds API: " + resumo([p for p in plan if p.get("origem", "odds_api") == "odds_api"], un), False)]
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco
-    bq = [p for p in plan if p.get("esporte") == "Basquete"]
+    bq = [p for p in plan_tudo if p.get("esporte") == "Basquete"]
     if bq:
-        pos = {}
-        for p in bq:  # posição = jogo + mercado + seleção sem o número da linha (Over 108.5 e Over 110.5 = mesma posição)
-            k = (p["jogo"], p["mercado"], re.sub(r"\s*[+-]?\d+(\.\d+)?$", "", p["selecao"]))
-            pos.setdefault(k, []).append(p)
-        princ = [max(ps, key=lambda x: x.get("ev", 0)) for ps in pos.values()]
-        extra = [p for p in bq if not any(p is q for q in princ)]
+        princ = [p for p in bq if not p.get("extra")]
+        extra = [p for p in bq if p.get("extra")]
         nd = len({bot.dia_br(p) for p in bq}) or 1
         linhas += [("", False), ("Basquete pré-jogo (volume):", True),
-                   (f"{len(bq)} apostas em {len({p['jogo'] for p in bq})} jogos ({len(bq) / nd:.0f}/dia) | {len(pos)} posições", False),
+                   (f"{len(bq)} apostas em {len({bot.chave_jogo(p) for p in bq})} jogos ({len(bq) / nd:.0f}/dia) | {len(princ)} posições", False),
                    ("Linha principal (maior EV): " + resumo(princ, un), False),
                    ("Linhas extras: " + resumo(extra, un), False)]
-        for m in sorted({p["mercado"] for p in bq}):
-            linhas.append((f"  {m}: " + resumo([p for p in bq if p["mercado"] == m], un), False))
+        for m in sorted({p["mercado"] for p in princ}):
+            linhas.append((f"  {m}: " + resumo([p for p in princ if p["mercado"] == m], un), False))
     try:
-        av = [p for p in json.loads((bot.RAIZ / "dados" / "planilha_aovivo.json").read_text(encoding="utf-8"))
-              if p["detectada"][:10] >= ini]
+        av_tudo = bot.marcar_extras([p for p in json.loads((bot.RAIZ / "dados" / "planilha_aovivo.json").read_text(encoding="utf-8"))
+                                     if p["detectada"][:10] >= ini])
     except Exception:
-        av = []
-    linhas += [("", False), ("AO VIVO: " + resumo(av, un), True),
-               (f"Pendentes: {sum(p['resultado'] == 'pendente' for p in av)}", False)]
+        av_tudo = []
+    av = [p for p in av_tudo if not p.get("extra")]
+    linhas += [("", False), ("AO VIVO (só linha principal): " + resumo(av, un), True),
+               (f"Pendentes: {sum(p['resultado'] == 'pendente' for p in av)}", False),
+               (f"Linhas extras ({len(av_tudo) - len(av)}, fora da conta): " + resumo([p for p in av_tudo if p.get("extra")], un), False)]
     for t in sorted({p.get("tipo", "?") for p in av}):
         linhas.append((f"{t}: " + resumo([p for p in av if p.get("tipo") == t], un), False))
     linhas += [("", False), ("Comparação:", True), ("Pré-jogo: " + resumo(plan, un), False), ("Ao vivo: " + resumo(av, un), False)]

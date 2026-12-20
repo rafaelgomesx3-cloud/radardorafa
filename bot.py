@@ -6,6 +6,7 @@ Uso direto:  python bot.py          (busca e imprime o ranking)
 import json
 import os
 import random
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -222,7 +223,95 @@ def chave_jogo(a):
         t = unicodedata.normalize("NFKD", nome or "").encode("ascii", "ignore").decode().lower().replace("-", " ").split()
         t = [x for x in t if x not in _GEN_TIME and len(x) >= 3] or t
         return t[0][:3] if t else ""  # 3 letras: "Man Utd" e "Manchester United" viram o mesmo time
-    return (a["inicio"][:10], forte(a.get("casa_time")), forte(a.get("fora_time")))
+    return (_dia_chave(a.get("inicio")), forte(a.get("casa_time")), forte(a.get("fora_time")))
+
+
+def _dia_chave(inicio):
+    """Dia do jogo para a chave: data de (início - 10h UTC). As fontes divergem alguns minutos no horário (20:06, 20:11,
+    20:14 no mesmo jogo); com a data UTC pura, um jogo das 00:00 UTC (NBA, Brasileirão) virava dois quando uma fonte
+    dava 23:58. Às 10:00 UTC quase não começa jogo, então o corte do dia fica ali."""
+    if not inicio:
+        return ""
+    try:
+        return (datetime.fromisoformat(inicio.replace("Z", "+00:00")) - timedelta(hours=10)).date().isoformat()
+    except ValueError:
+        return inicio[:10]
+
+
+def posicao(p):
+    """Mesma aposta em linhas diferentes = mesma posição (Over 108.5 e Over 110.5; Nets -1.5 e -2.5)."""
+    return (chave_jogo(p), p["mercado"], re.sub(r"\s*[+-]?\d+(\.\d+)?$", "", p["selecao"]))
+
+
+def marcar_extras(plan):
+    """Linha principal x linhas extras: em cada posição, a de maior EV é a principal; as outras ganham extra=True.
+    Linhas extras do mesmo jogo andam juntas (ganham ou perdem juntas), então as estatísticas contam só a principal."""
+    grupos = {}
+    for p in plan:
+        grupos.setdefault(posicao(p), []).append(p)
+    for ps in grupos.values():
+        princ = max(ps, key=lambda x: (x.get("ev") or 0, -ps.index(x)))
+        for p in ps:
+            p["extra"] = p is not princ
+    return plan
+
+
+def sem_duplicatas(plan, chave=lambda p: (p.get("evento_id"), p["mercado"], p["selecao"])):
+    """Tira linhas repetidas (a mesma aposta duas vezes). Elas aparecem quando duas rodadas gravam a planilha ao mesmo
+    tempo e o git junta os dois blocos do JSON. Fica a que já tem resultado; empate = a primeira."""
+    melhor = {}
+    for i, p in enumerate(plan):
+        k = chave(p)
+        if k not in melhor or (plan[melhor[k]]["resultado"] == "pendente" and p["resultado"] != "pendente"):
+            melhor[k] = i
+    manter = set(melhor.values())
+    out = [p for i, p in enumerate(plan) if i in manter]
+    if len(out) != len(plan):
+        print(f"Planilha: {len(plan) - len(out)} linha(s) duplicada(s) removida(s)")
+    return out
+
+
+def unificar_inicio(plan, ref=()):
+    """Um horário só por jogo: o mais citado entre as linhas do jogo (e da planilha de referência), empate = o mais cedo.
+    O horário que a fonte deu fica em inicio_fonte."""
+    from collections import Counter
+    horas = {}
+    for p in list(ref) + list(plan):
+        if p.get("inicio"):
+            horas.setdefault(chave_jogo(p), Counter())[p.get("inicio_fonte") or p["inicio"]] += 1
+    for p in plan:
+        c = horas.get(chave_jogo(p))
+        if not c or not p.get("inicio"):
+            continue
+        certo = sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        if p["inicio"] != certo:
+            p.setdefault("inicio_fonte", p["inicio"])
+            p["inicio"] = certo
+    return plan
+
+
+FECHAMENTO = RAIZ / "dados" / "fechamento.json"
+
+
+def chave_fech(p):
+    return f"{p.get('evento_id')}|{p['mercado']}|{p['selecao']}"
+
+
+def aplicar_fechamento(plan):
+    """CLV: compara a odd anotada com a odd justa da Pinnacle no fechamento (capturada pelo monitor ao vivo ~10 min
+    antes do jogo). clv = odd anotada / odd justa de fechamento - 1. CLV positivo de forma consistente é o melhor sinal,
+    em amostra pequena, de que o bot acha valor de verdade (o resultado de 10 dias depende muito de sorte)."""
+    try:
+        fech = json.loads(FECHAMENTO.read_text(encoding="utf-8"))
+    except Exception:
+        return plan
+    for p in plan:
+        f = fech.get(chave_fech(p))
+        if f and f.get("odd_justa"):
+            p["odd_fech"] = f["odd_justa"]
+            p["clv"] = round(p["odd"] / f["odd_justa"] - 1, 4)
+            p["fech_min_antes"] = f.get("min_antes")
+    return plan
 
 
 def grupo_conflito(a):
@@ -453,10 +542,14 @@ def liquidar(cfg):
 def salvar_planilha(plan):
     """Grava JSON e CSV (separador ; e vírgula decimal, abre direto no Excel/Google Planilhas em PT-BR)."""
     PLANILHA.parent.mkdir(exist_ok=True)
+    plan[:] = sem_duplicatas(plan)
+    unificar_inicio(plan)
+    marcar_extras(plan)
+    aplicar_fechamento(plan)
     PLANILHA.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     num = lambda x: f"{x:.2f}".replace(".", ",") if isinstance(x, (int, float)) else x
     cab = ["Detectada", "Início", "Esporte", "Liga", "Jogo", "Mercado", "Seleção", "Casa", "Odd", "Odd justa",
-           "EV %", "Stake R$", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)"]
+           "EV %", "Stake R$", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)", "Linha", "Odd fechamento (Pinnacle justa)", "CLV %"]
     linhas = [";".join(cab)]
     for p in plan:
         dt = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(TZ_BR).strftime("%d/%m/%Y %H:%M")
@@ -464,7 +557,8 @@ def salvar_planilha(plan):
             dt(p["detectada"]), dt(p["inicio"]), p["esporte"], p["liga"], p["jogo"],
             MERCADOS_PT.get(p["mercado"], p["mercado"]), "Empate" if p["selecao"] == "Draw" else p["selecao"], p["casa"],
             num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["placar"], p["resultado"],
-            num(p["lucro"]), num(p["lucro_unidade"])]))
+            num(p["lucro"]), num(p["lucro_unidade"]), "extra" if p.get("extra") else "principal",
+            num(p.get("odd_fech", "")), num(p["clv"] * 100) if p.get("clv") is not None else ""]))
     PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
 MERCADOS_PT = {"btts": "Ambas marcam", "h2h": "Vencedor (1x2)", "totals": "Total (gols/pontos)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time", "pontos_time": "Pontos do time", "pontos_1t": "Pontos 1º tempo", "pontos_1t_time": "Pontos do time 1º tempo", "pontos_q1": "Pontos 1º quarto", "pontos_q1_time": "Pontos do time 1º quarto", "pontos_q2": "Pontos 2º quarto", "pontos_q3": "Pontos 3º quarto", "pontos_q4": "Pontos 4º quarto"}
 TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)
