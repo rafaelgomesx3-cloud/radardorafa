@@ -169,7 +169,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if fim_q:
             momento_txt = "⏸️ intervalo" if round(dec / QM) == 2 else f"⏸️ fim do Q{round(dec / QM)}"
         elif parado:
-            momento_txt = f"⏸️ pausa · Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
+            momento_txt = f"⏸️ falta/tempo técnico · Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
         else:
             momento_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d} no quarto"
         ev_rol = cfg.get("nba_ev_rolando", 0.06)
