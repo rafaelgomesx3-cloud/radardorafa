@@ -161,12 +161,16 @@ def buscar(cfg):
         raise RuntimeError("Coloque sua chave da The Odds API em config.json (campo api_key).")
     chaves, ativos = escolher_esportes(cfg)
     apostas, eventos, restantes, usadas, erros = [], 0, None, None, []
+    params = {"apiKey": cfg["api_key"], "regions": cfg["regioes"], "markets": cfg["mercados"],
+              "oddsFormat": "decimal", "dateFormat": "iso"}
+    if cfg.get("somente_jogos_do_dia", True):  # só jogos que começam hoje (horário de Brasília)
+        agora = datetime.now(timezone.utc)
+        fim = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59, microsecond=0).astimezone(timezone.utc)
+        params["commenceTimeFrom"] = agora.strftime("%Y-%m-%dT%H:%M:%SZ")
+        params["commenceTimeTo"] = fim.strftime("%Y-%m-%dT%H:%M:%SZ")
     for k in chaves:
         try:
-            dados, restantes, usadas = _get(f"/sports/{k}/odds", {
-                "apiKey": cfg["api_key"], "regions": cfg["regioes"], "markets": cfg["mercados"],
-                "oddsFormat": "decimal", "dateFormat": "iso",
-            })
+            dados, restantes, usadas = _get(f"/sports/{k}/odds", params)
         except Exception as e:  # um esporte com erro não derruba a busca
             erros.append(f"{k}: {e}")
             continue
@@ -460,7 +464,10 @@ if __name__ == "__main__":
     if sem_odds:  # revisão ao longo do dia: reaproveita as odds da manhã (não gasta cota)
         r = json.loads(CACHE.read_text(encoding="utf-8"))
         agora = datetime.now(timezone.utc)
-        r["apostas"] = [a for a in r["apostas"] if datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > agora]
+        hoje = datetime.now(TZ_BR).date()
+        r["apostas"] = [a for a in r["apostas"] if datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > agora
+                        and (not cfg.get("somente_jogos_do_dia", True)
+                             or datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR).date() == hoje)]
         for a in r["apostas"]:
             (a.get("analise") or {}).pop("mudou_de", None)
     else:
