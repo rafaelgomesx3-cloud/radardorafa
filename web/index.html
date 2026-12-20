@@ -63,7 +63,7 @@ const doEsporte = p => esporte === "Outros" ? !["Futebol", "Basquete"].includes(
 const mercNome = m => esporte === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m) : (MERC[m] || m);
 const minNome = p => /^\d+$/.test(String(p.minuto)) ? p.minuto + "'" : p.minuto;
 const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>",
-  aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Tipo</th><th>Min.</th><th>No alerta</th><th>Aposta</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Momento</th><th>Final</th><th>Resultado</th><th class=n>Lucro</th>"};
+  aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Entrada</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>"};
 const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", "A"); return !v ? "-" : v.includes("NAO") ? "NAO" : "APOSTAR"; };
 
 async function carregar() {
@@ -101,11 +101,14 @@ function render() {
   const res = p => `<td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td>`;
   const sel = p => `${esc(p.selecao === "Draw" ? "Empate" : p.selecao)} <span class="mut">${esc(mercNome(p.mercado))}</span>`;
   if (modo === "aovivo") {
-    $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${dt(p.detectada)}</td><td class="mut">${esc(p.liga)}</td><td>${esc(p.jogo)}</td>
-      <td>${esc(p.tipo)}</td><td class="n">${esc(minNome(p))}</td><td>${esc(p.placar_alerta)}</td><td>${sel(p)}</td>
+    // mesmo molde do pré-jogo: tipo do alerta como selo no jogo, leitura do momento ao passar o mouse
+    const hora = s => new Date(s).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+    $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${esc(p.liga)}</td>
+      <td style="white-space:normal" title="${esc((p.momento || "").replace(/^Momento /, ""))}">${esc(p.jogo)}${p.tipo && p.tipo.toLowerCase() !== mercNome(p.mercado).toLowerCase() ? ` <span class="pill">${esc(p.tipo)}</span>` : ""}</td>
+      <td>${sel(p)}</td><td>${esc(p.casa)}</td>
       <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
-      <td class="mut" style="white-space:normal;min-width:260px;font-size:12px">${esc((p.momento || "").replace(/^Momento /, ""))}</td><td>${esc(p.placar)}</td>${res(p)}</tr>`).join("")
-      : `<tr><td colspan="14" class="mut">Nenhuma entrada ao vivo ainda. O monitor anota cada alerta que manda no Telegram.</td></tr>`;
+      <td class="mut">${esc(minNome(p))} · ${esc(p.placar_alerta)}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>${res(p)}</tr>`).join("")
+      : `<tr><td colspan="12" class="mut">Nenhuma entrada ao vivo ainda. O monitor anota cada alerta que manda no Telegram.</td></tr>`;
     return;
   }
   $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${dt(p.inicio)}</td><td class="mut">${esc(p.liga)}</td>
