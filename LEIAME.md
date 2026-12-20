@@ -7,7 +7,11 @@ Bot que busca odds na The Odds API e mostra apostas com valor esperado positivo 
 2. Crie uma chave grátis em https://the-odds-api.com e cole na aba **Critérios**.
 3. Clique em **Buscar odds agora**.
 
-## Alertas no WhatsApp (grátis, via CallMeBot)
+## Alertas no Telegram (em uso)
+- Bot: @radar_valor_rafael_bot. Segredos no GitHub: `TELEGRAM_TOKEN` e `TELEGRAM_CHAT_ID`.
+- Recebe até 5 apostas novas por dia (EV acima de 4%), uma por seleção com a melhor odd.
+
+## Alertas no WhatsApp (opcional, via CallMeBot)
 1. Abra o guia oficial: https://www.callmebot.com/blog/free-api-whatsapp-messages/ e salve o número do bot que aparece lá nos contatos do celular.
 2. Mande para esse número, pelo WhatsApp, a frase de ativação indicada no guia. O bot responde com a sua apikey (se não chegar em 2 min, tente de novo após 24h).
 3. Na aba **Critérios**, preencha seu número (ex.: +5596991234567) e a apikey, salve e clique em **Testar WhatsApp**.
