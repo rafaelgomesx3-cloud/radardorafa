@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-20T15:05:05.897320+00:00",
  "demo": false,
- "eventos_analisados": 172,
+ "eventos_analisados": 185,
  "esportes": [
   "soccer_epl",
   "soccer_spain_la_liga",
@@ -16,108 +16,408 @@
  ],
  "apostas": [
   {
-   "esporte": "Futebol",
-   "liga": "La Liga - Spain",
-   "jogo": "Alavés x Elche CF",
-   "inicio": "2026-12-20T17:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "1xBet",
-   "odd": 3.94,
-   "odd_justa": 3.767,
-   "prob": 0.2655,
-   "ev": 0.0459,
-   "stake": 78.02,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "referencia": "Pinnacle",
-   "n_casas": 21,
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "b6df888a4e89e3e431437e7d5bc8c56b",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Alavés",
-   "fora_time": "Elche CF",
+   "evento_id": "k1028754383",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 57.5",
+   "odd": 2.6,
+   "odd_justa": 2.465,
+   "prob": 0.4057,
+   "ev": 0.0547,
+   "stake": 171.08,
+   "stake_pct": 0.0171,
+   "unidades": 1.71,
    "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 21,
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
     "odds_referencia": {
-     "Alavés": 1.85,
-     "Elche CF": 4.64,
-     "Draw": 3.66
+     "Over 57.5": 2.36,
+     "Under 57.5": 1.595
     },
     "prob_justa": {
-     "Alavés": 0.5252,
-     "Elche CF": 0.2094,
-     "Draw": 0.2655
+     "Over 57.5": 0.4057,
+     "Under 57.5": 0.5943
     },
     "melhores": {
-     "Alavés": {
-      "odd": 1.88,
-      "casa": "Betfair"
+     "Over 57.5": {
+      "odd": 2.6,
+      "casa": "Unibet (Kambi)"
      },
-     "Elche CF": {
-      "odd": 4.8,
-      "casa": "Betfair"
-     },
-     "Draw": {
-      "odd": 3.94,
-      "casa": "1xBet"
+     "Under 57.5": {
+      "odd": 1.46,
+      "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 55.7,
+     "prob_over_perfil": 0.4227
     }
    },
+   "desajustada": false,
+   "por_modelo": false,
    "analise": {
-    "p_mercado": 0.264,
-    "p_modelo": 0.2644,
-    "p_final": 0.2641,
-    "ev_ajustado": 0.0406,
+    "p_mercado": 0.3984,
+    "p_modelo": null,
+    "p_final": 0.3984,
+    "ev_ajustado": 0.0358,
     "selo": "confirmada",
-    "fonte": "ESPN (soccer/esp.1)",
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Alavés: 2026-11-28 W 2-1 fora vs Real Madrid; 2026-12-01 W 2-0 fora vs Gimnástica Torrelavega; 2026-12-04 D 2-2 casa vs Espanyol; 2026-12-12 D 3-3 fora vs Levante; 2026-12-16 W 3-0 fora vs Girona",
-     "Elche: 2026-11-23 D 1-1 fora vs Levante; 2026-11-28 L 3-2 casa vs Atlético Madrid; 2026-12-01 L 4-3 fora vs FC Cartagena; 2026-12-06 L 2-0 fora vs Osasuna; 2026-12-11 D 0-0 casa vs Sevilla"
+     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
+     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
     ],
     "tabela": [
-     "Alavés: 10º, 21 pts em 16 jogos, saldo +1",
-     "Elche: 19º, 12 pts em 16 jogos, saldo -9"
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Toronto: ?º, ? pts em ? jogos, saldo ?"
     ],
-    "lesoes": [],
-    "escalacoes": [
-     "Alavés (titulares confirmados): Adrián Rodríguez, Nahuel Tenaglia, Jonny, Ville Koski, Abde Rebbach, Antonio Blanco, Ángel Pérez, Denis Suárez, Pablo Ibáñez, Toni Martínez, Lucas Boyé",
-     "Elche (titulares confirmados): Matías Dituro, Víctor Chust, Buba Sangaré, Pedro Bigas, Roy Revivo, Martim Neto, Marc Aguado, Javier Morcillo, Fer Niño, José Antonio Morente, Germán Valera"
+    "lesoes": [
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
+     "Houston Rockets: Steven Adams - Out (Back)"
     ],
-    "xg": [
-     "Alaves (últimos 6 jogos): 1.83 gols pró e 2.17 contra por jogo; xG 1.83 pró e 1.76 contra",
-     "Elche (últimos 6 jogos): 0.50 gols pró e 1.50 contra por jogo; xG 0.92 pró e 1.32 contra"
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Toronto Raptors: 9º no Eastern Conf. (11-16, 27/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)",
+     "Houston Rockets: 3º no Western Conf. (21-7, 28/82 jogos)"
     ],
+    "basq_eficiencia": [
+     "Toronto Raptors: ritmo ~99.6 posses/jogo | ataque 112.5 pts/100 posses | defesa 112.2 sofridos/100 | saldo +0.3/100 | eFG 52.3% | TS 55.9% | 3PT 33.9% | perdas 12.7% das posses | reb. ofensivos 13.2 | lances livres tentados 25.8/jogo",
+     "Houston Rockets: ritmo ~98.7 posses/jogo | ataque 120.1 pts/100 posses | defesa 110.9 sofridos/100 | saldo +9.1/100 | eFG 56.6% | TS 60.3% | 3PT 36.8% | perdas 13.6% das posses | reb. ofensivos 12.9 | lances livres tentados 25.7/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Toronto Raptors 99.6 x Houston Rockets 98.7; ritmo médio) -> projeção Toronto Raptors 111 x 115 Houston Rockets = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Toronto Raptors: último jogo há 1.9 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Houston Rockets: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Toronto Raptors (mandante): 11-16 | em casa 6-8 | fora 5-8 | últimos 10 5-5 | sequência W1 | 112.0 feitos x 111.7 sofridos | posição para playoffs 9",
+     "Houston Rockets (visitante): 21-7 | em casa 14-2 | fora 7-5 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 109.5 sofridos | posição para playoffs 3"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 27.3% x visitante 72.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
+     "2026-12-02: Houston Rockets 119 x Toronto Raptors 114"
+    ],
+    "basq_quartos": [
+     "Toronto Raptors (em casa, 14 jogos): marca Q1 29.4 Q2 26.4 Q3 30.1 Q4 24.6 | sofre Q1 25.4 Q2 27.3 Q3 28.4 Q4 25.1 | melhor quarto Q1 (+3.9 de saldo), pior Q2 (-0.9) | 1º tempo 55.7 x 2º tempo 54.8 pts (liga: 56.3 x 55.9)",
+     "Houston Rockets (fora, 12 jogos): marca Q1 29.6 Q2 29.2 Q3 33.8 Q4 27.6 | sofre Q1 27.2 Q2 24.1 Q3 31.6 Q4 30.2 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.7) | 1º tempo 58.8 x 2º tempo 61.3 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [18/12 | Yahoo Sports] PREVIEW | Alavés vs Elche CF: team news, lineups, predictions (La Liga 20/12)",
-     "[alta] [20/12 | ESPN] Alavés vs. Atlético Madrid (20 Dec, 2026) Live Score",
-     "[média] [20/12 | Diario AS] Alavés vs Elche: previous stats | LALIGA EA Sports 2026/2027",
-     "[alta] [18/12 | The New York Times] Alavés vs Valencia Box Score - January 05, 2027 - The Athletic",
-     "[média] [20/12 | LANCE!] Tempo Real | Alavés x Elche",
-     "[média] [19/12 | Yahoo Sports] Official: Elche name new manager",
-     "[alta] [20/12 | The New York Times] How to watch Elche CF vs. Deportivo Alaves in the U.S.: TV channel and streaming options for December 20",
-     "[alta] [19/12 | ESPN] D. Alaves vs. Elche CF (Matchday #17) 12/20/26 - Stream the Match Live",
-     "[baixa] [19/12 | Transfermarkt] Elche CF C",
-     "[baixa] [17/12 | Transfermarkt] Elche CF - Squad by competitive experience (Detailed view)"
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report: 4 Players Ruled Out",
+     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
+     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
+     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
+     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
+     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
+     "[média] [20/12 | Diario AS] Toronto Raptors vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
+     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
     ],
     "parecer": {
      "fatos_chave": [
-      "Probabilidade combinada de 26,4% para o empate gera EV+ de +4,1% na odd 3.94 da 1xBet [alta]",
-      "Alavés vem de empates movimentados na La Liga (2-2 com Espanyol e 3-3 com Levante) [alta]",
-      "Elche anunciou novo técnico recentemente e busca estancar sequência sem vitórias [média]"
+      "Toronto Raptors joga sem Scottie Barnes e Kawhi Leonard [alta]",
+      "Raptors em casa marcam média de 29.4 e sofrem 25.4 pontos no Q1 [alta]",
+      "Rockets fora de casa marcam média de 29.6 e sofrem 27.2 pontos no Q1 [alta]"
      ],
-     "analise": "A precificação do mercado ajustada por Shin aliada ao modelo Dixon-Coles define a probabilidade do empate em 26,4%. O Alavés vive fase de jogos abertos com alta média de gols sofridos (2,17 nos últimos 6 jogos), enquanto o Elche tende a adotar postura defensiva sob o novo treinador. A odd de 3.94 oferece uma margem de valor segura em relação à casa sharp (Pinnacle @ 3.66).",
-     "prob_final": 0.264,
+     "analise": "As médias de primeiro quarto das equipes em casa e fora somam mais de 111 pontos, superando com folga a linha de 57.5. O ritmo projetado do jogo e a eficiência ofensiva dos Rockets compensam os desfalques dos Raptors. Com EV ajustado positivo de +3.6% e odd de 2.6 na Unibet, a aposta apresenta valor real no mercado de pontos do Q1.",
+     "prob_final": 0.41,
      "veredito": "APOSTAR",
-     "odd_minima": 3.79,
+     "odd_minima": 2.45,
      "confianca": "media",
-     "resumo": "Empate entre Alavés e Elche oferece EV+ de +4,1% na odd 3.94 da 1xBet."
+     "resumo": "Sem valor (<55%)"
     },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T17:08:56.156604+00:00",
-    "com_escalacao": true
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T19:02:47.801474+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754383",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 55.5",
+   "odd": 2.1,
+   "odd_justa": 2.0,
+   "prob": 0.5,
+   "ev": 0.05,
+   "stake": 227.42,
+   "stake_pct": 0.0227,
+   "unidades": 2.27,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 55.5": 1.935,
+     "Under 55.5": 1.901
+    },
+    "prob_justa": {
+     "Over 55.5": 0.5,
+     "Under 55.5": 0.5
+    },
+    "melhores": {
+     "Over 55.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 55.5": {
+      "odd": 1.68,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 55.7,
+     "prob_over_perfil": 0.5108
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4954,
+    "p_modelo": null,
+    "p_final": 0.4954,
+    "ev_ajustado": 0.0403,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
+     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Toronto: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
+     "Houston Rockets: Steven Adams - Out (Back)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Toronto Raptors: 9º no Eastern Conf. (11-16, 27/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)",
+     "Houston Rockets: 3º no Western Conf. (21-7, 28/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Toronto Raptors: ritmo ~99.6 posses/jogo | ataque 112.5 pts/100 posses | defesa 112.2 sofridos/100 | saldo +0.3/100 | eFG 52.3% | TS 55.9% | 3PT 33.9% | perdas 12.7% das posses | reb. ofensivos 13.2 | lances livres tentados 25.8/jogo",
+     "Houston Rockets: ritmo ~98.7 posses/jogo | ataque 120.1 pts/100 posses | defesa 110.9 sofridos/100 | saldo +9.1/100 | eFG 56.6% | TS 60.3% | 3PT 36.8% | perdas 13.6% das posses | reb. ofensivos 12.9 | lances livres tentados 25.7/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Toronto Raptors 99.6 x Houston Rockets 98.7; ritmo médio) -> projeção Toronto Raptors 111 x 115 Houston Rockets = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Toronto Raptors: último jogo há 1.9 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Houston Rockets: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Toronto Raptors (mandante): 11-16 | em casa 6-8 | fora 5-8 | últimos 10 5-5 | sequência W1 | 112.0 feitos x 111.7 sofridos | posição para playoffs 9",
+     "Houston Rockets (visitante): 21-7 | em casa 14-2 | fora 7-5 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 109.5 sofridos | posição para playoffs 3"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 27.3% x visitante 72.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
+     "2026-12-02: Houston Rockets 119 x Toronto Raptors 114"
+    ],
+    "basq_quartos": [
+     "Toronto Raptors (em casa, 14 jogos): marca Q1 29.4 Q2 26.4 Q3 30.1 Q4 24.6 | sofre Q1 25.4 Q2 27.3 Q3 28.4 Q4 25.1 | melhor quarto Q1 (+3.9 de saldo), pior Q2 (-0.9) | 1º tempo 55.7 x 2º tempo 54.8 pts (liga: 56.3 x 55.9)",
+     "Houston Rockets (fora, 12 jogos): marca Q1 29.6 Q2 29.2 Q3 33.8 Q4 27.6 | sofre Q1 27.2 Q2 24.1 Q3 31.6 Q4 30.2 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.7) | 1º tempo 58.8 x 2º tempo 61.3 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report: 4 Players Ruled Out",
+     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
+     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
+     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
+     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
+     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
+     "[média] [20/12 | Diario AS] Toronto Raptors vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
+     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Toronto Raptors joga sem Scottie Barnes e Kawhi Leonard por lesão no joelho [alta]",
+      "Toronto Raptors em casa marca em média 29.4 pontos no Q1 [alta]",
+      "Houston Rockets fora marca em média 29.6 pontos no Q1 [alta]"
+     ],
+     "analise": "O mercado de pontos no Q1 apresenta valor claro na linha de 55.5 com odd de 2.10 na Unibet, oferecendo um EV positivo de 4.0%. As médias de primeiro quarto das equipes em casa e fora somam quase 59 pontos, superando confortavelmente a linha proposta. Apesar dos desfalques importantes no Toronto, os números de início de partida de ambos os ataques justificam a aposta.",
+     "prob_final": 0.495,
+     "veredito": "APOSTAR SE A ODD FOR >= 2.02",
+     "odd_minima": 2.02,
+     "confianca": "media",
+     "resumo": "Marginal (55-59%): Valor no Over 55.5 do Q1 com base nas médias ofensivas iniciais."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T19:02:08.292807+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754383",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 54.5",
+   "odd": 1.91,
+   "odd_justa": 1.82,
+   "prob": 0.5496,
+   "ev": 0.0497,
+   "stake": 273.28,
+   "stake_pct": 0.0273,
+   "unidades": 2.73,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 54.5": 1.752,
+     "Under 54.5": 2.1
+    },
+    "prob_justa": {
+     "Over 54.5": 0.5496,
+     "Under 54.5": 0.4504
+    },
+    "melhores": {
+     "Over 54.5": {
+      "odd": 1.91,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 54.5": {
+      "odd": 1.83,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 55.7,
+     "prob_over_perfil": 0.555
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5473,
+    "p_modelo": null,
+    "p_final": 0.5473,
+    "ev_ajustado": 0.0453,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Toronto Raptors: 2026-12-11 W 130-119 fora vs Milwaukee Bucks; 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors",
+     "Houston Rockets: 2026-12-11 W 127-113 fora vs LA Clippers; 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Toronto: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Back)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Jamal Shead - Day-To-Day (Illness)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)",
+     "Houston Rockets: Steven Adams - Out (Back)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Toronto Raptors: 9º no Eastern Conf. (11-16, 27/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)",
+     "Houston Rockets: 3º no Western Conf. (21-7, 28/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Toronto Raptors: ritmo ~99.6 posses/jogo | ataque 112.5 pts/100 posses | defesa 112.2 sofridos/100 | saldo +0.3/100 | eFG 52.3% | TS 55.9% | 3PT 33.9% | perdas 12.7% das posses | reb. ofensivos 13.2 | lances livres tentados 25.8/jogo",
+     "Houston Rockets: ritmo ~98.7 posses/jogo | ataque 120.1 pts/100 posses | defesa 110.9 sofridos/100 | saldo +9.1/100 | eFG 56.6% | TS 60.3% | 3PT 36.8% | perdas 13.6% das posses | reb. ofensivos 12.9 | lances livres tentados 25.7/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Toronto Raptors 99.6 x Houston Rockets 98.7; ritmo médio) -> projeção Toronto Raptors 111 x 115 Houston Rockets = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Toronto Raptors: último jogo há 1.9 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Houston Rockets: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Toronto Raptors (mandante): 11-16 | em casa 6-8 | fora 5-8 | últimos 10 5-5 | sequência W1 | 112.0 feitos x 111.7 sofridos | posição para playoffs 9",
+     "Houston Rockets (visitante): 21-7 | em casa 14-2 | fora 7-5 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 109.5 sofridos | posição para playoffs 3"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 27.3% x visitante 72.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
+     "2026-12-02: Houston Rockets 119 x Toronto Raptors 114"
+    ],
+    "basq_quartos": [
+     "Toronto Raptors (em casa, 14 jogos): marca Q1 29.4 Q2 26.4 Q3 30.1 Q4 24.6 | sofre Q1 25.4 Q2 27.3 Q3 28.4 Q4 25.1 | melhor quarto Q1 (+3.9 de saldo), pior Q2 (-0.9) | 1º tempo 55.7 x 2º tempo 54.8 pts (liga: 56.3 x 55.9)",
+     "Houston Rockets (fora, 12 jogos): marca Q1 29.6 Q2 29.2 Q3 33.8 Q4 27.6 | sofre Q1 27.2 Q2 24.1 Q3 31.6 Q4 30.2 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.7) | 1º tempo 58.8 x 2º tempo 61.3 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report: 4 Players Ruled Out",
+     "[média] [20/12 | Yahoo] Chris Haynes shares how the Raptors internally feel about Kawhi Leonard’s latest injury",
+     "[média] [17/12 | O GLOBO] Kawhi Leonard, do Toronto Raptors, seguirá pelo menos dois meses fora por lesão no joelho",
+     "[média] [18/12 | Yahoo Sports] Toronto Raptors Injury Report vs. Golden State Warriors (Dec. 18)",
+     "[alta] [19/12 | The New York Times] Rockets reclaim defensive identity in dominant win over red-hot Grizzlies",
+     "[alta] [19/12 | NBA.com] Houston Rockets Highlights vs. Memphis Grizzlies",
+     "[média] [20/12 | Diario AS] Toronto Raptors vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[alta] [19/12 | NBA.com] The Houston Rockets extend control through the fourth quarter",
+     "[alta] [19/12 | NBA.com] Houston Rockets vs Memphis Grizzlies Dec 18, 2026 Play-by-Play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Toronto Raptors joga sem Scottie Barnes e Kawhi Leonard por lesão [alta, ESPN]",
+      "Toronto marca em média 29.4 e sofre 25.4 no Q1 em casa; Houston marca 29.6 e sofre 27.2 fora [alta, ESPN]",
+      "Aposta com EV+ de +4.5% e odd de 1.91 na Unibet para o Over 54.5 no Q1 [alta]"
+     ],
+     "analise": "O ritmo projetado e as médias do primeiro quarto de Toronto Raptors em casa (29.4 marcados / 25.4 sofridos) e Houston Rockets fora (29.6 / 27.2) indicam alta propensão ofensiva inicial, ultrapurando a linha de 54.5 pontos. Mesmo com desfalques importantes nos Raptors, os números parciais de Q1 sustentam o valor da odd 1.91 oferecida, gerando um EV positivo real de +4.5%.",
+     "prob_final": 0.547,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.83,
+     "confianca": "media",
+     "resumo": "Aposta Boa: Over 54.5 Q1 em Raptors x Rockets com EV+ de 4.5%."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T19:00:33.780993+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -221,6 +521,65 @@
     "p_modelo": null,
     "p_final": 0.2794,
     "ev_ajustado": 0.0199,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 114.5",
+   "odd": 2.3,
+   "odd_justa": 2.207,
+   "prob": 0.4531,
+   "ev": 0.0421,
+   "stake": 161.98,
+   "stake_pct": 0.0162,
+   "unidades": 1.62,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 114.5": 2.22,
+     "Under 114.5": 1.699
+    },
+    "prob_justa": {
+     "Over 114.5": 0.4531,
+     "Under 114.5": 0.5469
+    },
+    "melhores": {
+     "Over 114.5": {
+      "odd": 2.3,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 114.5": {
+      "odd": 1.57,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 114.7,
+     "prob_over_perfil": 0.5048
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4309,
+    "p_modelo": null,
+    "p_final": 0.4309,
+    "ev_ajustado": -0.0089,
     "selo": "descartada"
    }
   },
@@ -431,268 +790,652 @@
    }
   },
   {
-   "esporte": "Futebol",
-   "liga": "La Liga - Spain",
-   "jogo": "Getafe x Levante",
-   "inicio": "2026-12-20T17:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Getafe",
-   "casa": "1xBet",
-   "odd": 2.47,
-   "odd_justa": 2.408,
-   "prob": 0.4153,
-   "ev": 0.0257,
-   "stake": 87.42,
-   "stake_pct": 0.0087,
-   "unidades": 0.87,
-   "referencia": "Pinnacle",
-   "n_casas": 21,
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "e37452b3e3fadd50727efd890672c99b",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Getafe",
-   "fora_time": "Levante",
+   "evento_id": "k1028754383",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 56.5",
+   "odd": 2.3,
+   "odd_justa": 2.213,
+   "prob": 0.452,
+   "ev": 0.0395,
+   "stake": 152.05,
+   "stake_pct": 0.0152,
+   "unidades": 1.52,
    "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 21,
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
     "odds_referencia": {
-     "Getafe": 2.35,
-     "Levante": 3.5,
-     "Draw": 3.19
+     "Over 56.5": 2.13,
+     "Under 56.5": 1.73
     },
     "prob_justa": {
-     "Getafe": 0.4153,
-     "Levante": 0.2788,
-     "Draw": 0.3059
+     "Over 56.5": 0.452,
+     "Under 56.5": 0.548
     },
     "melhores": {
-     "Getafe": {
-      "odd": 2.47,
-      "casa": "1xBet"
+     "Over 56.5": {
+      "odd": 2.3,
+      "casa": "Unibet (Kambi)"
      },
-     "Levante": {
-      "odd": 3.6,
-      "casa": "Betfair"
-     },
-     "Draw": {
-      "odd": 3.35,
-      "casa": "Unibet (SE)"
+     "Under 56.5": {
+      "odd": 1.56,
+      "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 55.7,
+     "prob_over_perfil": 0.4665
     }
    },
+   "desajustada": false,
+   "por_modelo": false,
    "analise": {
-    "p_mercado": 0.4168,
-    "p_modelo": 0.3182,
-    "p_final": 0.3872,
-    "ev_ajustado": -0.0436,
+    "p_mercado": 0.4457,
+    "p_modelo": null,
+    "p_final": 0.4457,
+    "ev_ajustado": 0.0252,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 111.5",
+   "odd": 1.89,
+   "odd_justa": 1.824,
+   "prob": 0.5484,
+   "ev": 0.0364,
+   "stake": 204.68,
+   "stake_pct": 0.0205,
+   "unidades": 2.05,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 111.5": 1.833,
+     "Under 111.5": 2.03
+    },
+    "prob_justa": {
+     "Over 111.5": 0.5484,
+     "Under 111.5": 0.4516
+    },
+    "melhores": {
+     "Over 111.5": {
+      "odd": 1.89,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 111.5": {
+      "odd": 1.84,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 114.7,
+     "prob_over_perfil": 0.5995
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5265,
+    "p_modelo": null,
+    "p_final": 0.5265,
+    "ev_ajustado": -0.005,
     "selo": "descartada"
    }
   },
   {
-   "esporte": "Futebol",
-   "liga": "La Liga - Spain",
-   "jogo": "Getafe x Levante",
-   "inicio": "2026-12-20T17:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "Unibet (SE)",
-   "odd": 3.35,
-   "odd_justa": 3.269,
-   "prob": 0.3059,
-   "ev": 0.0248,
-   "stake": 52.8,
-   "stake_pct": 0.0053,
-   "unidades": 0.53,
-   "referencia": "Pinnacle",
-   "n_casas": 21,
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "e37452b3e3fadd50727efd890672c99b",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Getafe",
-   "fora_time": "Levante",
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 113.5",
+   "odd": 2.14,
+   "odd_justa": 2.065,
+   "prob": 0.4842,
+   "ev": 0.0361,
+   "stake": 158.47,
+   "stake_pct": 0.0158,
+   "unidades": 1.58,
    "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 21,
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
     "odds_referencia": {
-     "Getafe": 2.35,
-     "Levante": 3.5,
-     "Draw": 3.19
+     "Over 113.5": 2.08,
+     "Under 113.5": 1.794
     },
     "prob_justa": {
-     "Getafe": 0.4153,
-     "Levante": 0.2788,
-     "Draw": 0.3059
+     "Over 113.5": 0.4842,
+     "Under 113.5": 0.5158
     },
     "melhores": {
-     "Getafe": {
-      "odd": 2.47,
-      "casa": "1xBet"
+     "Over 113.5": {
+      "odd": 2.14,
+      "casa": "Unibet (Kambi)"
      },
-     "Levante": {
-      "odd": 3.6,
-      "casa": "Betfair"
-     },
-     "Draw": {
-      "odd": 3.35,
-      "casa": "Unibet (SE)"
+     "Under 113.5": {
+      "odd": 1.65,
+      "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 114.7,
+     "prob_over_perfil": 0.5367
     }
    },
    "desajustada": false,
+   "por_modelo": false,
    "analise": {
-    "p_mercado": 0.3054,
-    "p_modelo": 0.3426,
-    "p_final": 0.3166,
-    "ev_ajustado": 0.0605,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "[alta] Tabela (ESPN): Confronto direto no z-4 entre o 17º (Levante) e o 18º (Getafe), ambos empatados com 13 pontos em 16 jogos.",
-      "[alta] Odds Pinnacle / Unibet: Cotação de 3.35 na Unibet está desajustada frente aos 3.19 da Pinnacle (casa sharp).",
-      "[alta/média] Probabilidade combinada: O modelo Dixon-Coles (34,3%) e o mercado Shin (30,5%) chegam a uma probabilidade projetada de 31,7%."
-     ],
-     "analise": "Duelo direto desesperado na parte inferior da tabela da La Liga, com ambos os times apresentando campanhas idênticas de 13 pontos, o que aumenta a tendência natural de equilíbrio e conservadorismo. A odd de 3.35 na Unibet oferece um valor esperado positivo (EV+ de +6,0%) em relação à probabilidade ajustada de 31,7%. Sem desfalques críticos informados de última hora, o cenário favorece a entrada no empate pela margem de valor presente em relação à linha sharp da Pinnacle.",
-     "prob_final": 0.317,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.15,
-     "confianca": "media",
-     "resumo": "Empate entre Getafe e Levante a 3.35 possui EV+ de +6,0% em confronto direto do z-4."
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T17:07:29.955225+00:00",
-    "com_escalacao": true,
-    "ultimos_5": [
-     "Getafe: 2026-12-03 L 1-0 fora vs Real Ávila; 2026-12-06 L 3-0 casa vs Valencia; 2026-12-10 W 4-1 casa vs Inter D'Escaldes; 2026-12-13 L 2-0 fora vs Real Sociedad; 2026-12-17 W 2-1 fora vs Ajax Amsterdam",
-     "Levante: 2026-11-23 D 1-1 casa vs Elche; 2026-11-27 L 3-1 casa vs Racing Santander; 2026-12-01 L 2-0 fora vs Antequera CF; 2026-12-05 L 2-1 fora vs Rayo Vallecano; 2026-12-12 D 3-3 casa vs Alavés"
-    ],
-    "tabela": [
-     "Levante: 17º, 13 pts em 16 jogos, saldo -8",
-     "Getafe: 18º, 13 pts em 16 jogos, saldo -18"
-    ],
-    "lesoes": [],
-    "escalacoes": [
-     "Getafe (titulares confirmados): David Soria, Djené, Zaid Romero, Sebastián Boselli, Johan Mojica, Dani Carvajal, Mario Martín, Nemanja Gudelj, Martín Satriano, Andrés García, Ivan Azón",
-     "Levante (titulares confirmados): Mathew Ryan, Adrián de la Fuente, Marc Santos Gavilán, Nacho Pérez, Aïssa Mandi, Jon Ander Olasagasti, Roger Brugué, Enzo Bardeli, Hugo Sotelo, Petar Ratkov, Iván Romero"
-    ],
-    "xg": [
-     "Getafe (últimos 6 jogos): 0.50 gols pró e 1.83 contra por jogo; xG 0.95 pró e 2.12 contra",
-     "Levante (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.14 pró e 1.89 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [20/12 | BBC] Getafe vs Levante: Spanish La Liga stats & head-to-head",
-     "[alta] [20/12 | The New York Times] How to watch Levante vs. Getafe in the U.S.: TV channel and streaming options for December 20",
-     "[alta] [19/12 | BBC] Getafe Scores & Fixtures",
-     "[alta] [19/12 | ESPN] Real Madrid vs. Getafe (Jan 3, 2027) Odds and Spread",
-     "[média] [20/12 | Diario AS] Getafe vs Levante: previous stats | LALIGA EA Sports 2026/2027",
-     "[alta] [19/12 | ESPN] Levante vs. Valencia (Jan 2, 2027) Odds and Spread",
-     "[alta] [17/12 | ESPN Brasil] Levante - Elenco 2026-27",
-     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»"
-    ],
-    "fonte": "ESPN (soccer/esp.1)"
+    "p_mercado": 0.4617,
+    "p_modelo": null,
+    "p_final": 0.4617,
+    "ev_ajustado": -0.012,
+    "selo": "descartada"
    }
   },
   {
-   "esporte": "Futebol",
-   "liga": "La Liga - Spain",
-   "jogo": "Getafe x Levante",
-   "inicio": "2026-12-20T17:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "Unibet (NL)",
-   "odd": 3.35,
-   "odd_justa": 3.269,
-   "prob": 0.3059,
-   "ev": 0.0248,
-   "stake": 52.8,
-   "stake_pct": 0.0053,
-   "unidades": 0.53,
-   "referencia": "Pinnacle",
-   "n_casas": 21,
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "e37452b3e3fadd50727efd890672c99b",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Getafe",
-   "fora_time": "Levante",
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 110.5",
+   "odd": 1.78,
+   "odd_justa": 1.72,
+   "prob": 0.5814,
+   "ev": 0.0348,
+   "stake": 223.3,
+   "stake_pct": 0.0223,
+   "unidades": 2.23,
    "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 21,
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
     "odds_referencia": {
-     "Getafe": 2.35,
-     "Levante": 3.5,
-     "Draw": 3.19
+     "Over 110.5": 1.725,
+     "Under 110.5": 2.18
     },
     "prob_justa": {
-     "Getafe": 0.4153,
-     "Levante": 0.2788,
-     "Draw": 0.3059
+     "Over 110.5": 0.5814,
+     "Under 110.5": 0.4186
     },
     "melhores": {
-     "Getafe": {
-      "odd": 2.47,
-      "casa": "1xBet"
+     "Over 110.5": {
+      "odd": 1.78,
+      "casa": "Unibet (Kambi)"
      },
-     "Levante": {
-      "odd": 3.6,
-      "casa": "Betfair"
-     },
-     "Draw": {
-      "odd": 3.35,
-      "casa": "Unibet (SE)"
+     "Under 110.5": {
+      "odd": 1.97,
+      "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 114.7,
+     "prob_over_perfil": 0.6301
     }
    },
+   "desajustada": false,
+   "por_modelo": false,
    "analise": {
-    "p_mercado": 0.3054,
-    "p_modelo": 0.3426,
-    "p_final": 0.3166,
-    "ev_ajustado": 0.0605,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "[alta] Tabela (ESPN): Confronto direto no z-4 entre o 17º (Levante) e o 18º (Getafe), ambos empatados com 13 pontos em 16 jogos.",
-      "[alta] Odds Pinnacle / Unibet: Cotação de 3.35 na Unibet está desajustada frente aos 3.19 da Pinnacle (casa sharp).",
-      "[alta/média] Probabilidade combinada: O modelo Dixon-Coles (34,3%) e o mercado Shin (30,5%) chegam a uma probabilidade projetada de 31,7%."
-     ],
-     "analise": "Duelo direto desesperado na parte inferior da tabela da La Liga, com ambos os times apresentando campanhas idênticas de 13 pontos, o que aumenta a tendência natural de equilíbrio e conservadorismo. A odd de 3.35 na Unibet oferece um valor esperado positivo (EV+ de +6,0%) em relação à probabilidade ajustada de 31,7%. Sem desfalques críticos informados de última hora, o cenário favorece a entrada no empate pela margem de valor presente em relação à linha sharp da Pinnacle.",
-     "prob_final": 0.317,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.15,
-     "confianca": "media",
-     "resumo": "Empate entre Getafe e Levante a 3.35 possui EV+ de +6,0% em confronto direto do z-4."
+    "p_mercado": 0.5605,
+    "p_modelo": null,
+    "p_final": 0.5605,
+    "ev_ajustado": -0.0023,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x Houston Rockets",
+   "inicio": "2026-12-20T20:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754383",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "Houston Rockets",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 53.5",
+   "odd": 1.74,
+   "odd_justa": 1.684,
+   "prob": 0.5939,
+   "ev": 0.0335,
+   "stake": 226.06,
+   "stake_pct": 0.0226,
+   "unidades": 2.26,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 53.5": 1.621,
+     "Under 53.5": 2.31
     },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T17:07:29.955225+00:00",
-    "com_escalacao": true,
-    "ultimos_5": [
-     "Getafe: 2026-12-03 L 1-0 fora vs Real Ávila; 2026-12-06 L 3-0 casa vs Valencia; 2026-12-10 W 4-1 casa vs Inter D'Escaldes; 2026-12-13 L 2-0 fora vs Real Sociedad; 2026-12-17 W 2-1 fora vs Ajax Amsterdam",
-     "Levante: 2026-11-23 D 1-1 casa vs Elche; 2026-11-27 L 3-1 casa vs Racing Santander; 2026-12-01 L 2-0 fora vs Antequera CF; 2026-12-05 L 2-1 fora vs Rayo Vallecano; 2026-12-12 D 3-3 casa vs Alavés"
-    ],
-    "tabela": [
-     "Levante: 17º, 13 pts em 16 jogos, saldo -8",
-     "Getafe: 18º, 13 pts em 16 jogos, saldo -18"
-    ],
-    "lesoes": [],
-    "escalacoes": [
-     "Getafe (titulares confirmados): David Soria, Djené, Zaid Romero, Sebastián Boselli, Johan Mojica, Dani Carvajal, Mario Martín, Nemanja Gudelj, Martín Satriano, Andrés García, Ivan Azón",
-     "Levante (titulares confirmados): Mathew Ryan, Adrián de la Fuente, Marc Santos Gavilán, Nacho Pérez, Aïssa Mandi, Jon Ander Olasagasti, Roger Brugué, Enzo Bardeli, Hugo Sotelo, Petar Ratkov, Iván Romero"
-    ],
-    "xg": [
-     "Getafe (últimos 6 jogos): 0.50 gols pró e 1.83 contra por jogo; xG 0.95 pró e 2.12 contra",
-     "Levante (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.14 pró e 1.89 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [20/12 | BBC] Getafe vs Levante: Spanish La Liga stats & head-to-head",
-     "[alta] [20/12 | The New York Times] How to watch Levante vs. Getafe in the U.S.: TV channel and streaming options for December 20",
-     "[alta] [19/12 | BBC] Getafe Scores & Fixtures",
-     "[alta] [19/12 | ESPN] Real Madrid vs. Getafe (Jan 3, 2027) Odds and Spread",
-     "[média] [20/12 | Diario AS] Getafe vs Levante: previous stats | LALIGA EA Sports 2026/2027",
-     "[alta] [19/12 | ESPN] Levante vs. Valencia (Jan 2, 2027) Odds and Spread",
-     "[alta] [17/12 | ESPN Brasil] Levante - Elenco 2026-27",
-     "[média] [19/12 | Record] Luís Castro quer ficar \"muitos anos\" no Levante mas atira: «Não posso prometer que vou ficar até ao final do contrato»"
-    ],
-    "fonte": "ESPN (soccer/esp.1)"
+    "prob_justa": {
+     "Over 53.5": 0.5939,
+     "Under 53.5": 0.4061
+    },
+    "melhores": {
+     "Over 53.5": {
+      "odd": 1.74,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 53.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 55.7,
+     "prob_over_perfil": 0.5985
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.592,
+    "p_modelo": null,
+    "p_final": 0.592,
+    "ev_ajustado": 0.0301,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 112.5",
+   "odd": 2.0,
+   "odd_justa": 1.94,
+   "prob": 0.5155,
+   "ev": 0.0311,
+   "stake": 155.35,
+   "stake_pct": 0.0155,
+   "unidades": 1.55,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 112.5": 1.962,
+     "Under 112.5": 1.909
+    },
+    "prob_justa": {
+     "Over 112.5": 0.5155,
+     "Under 112.5": 0.4845
+    },
+    "melhores": {
+     "Over 112.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 112.5": {
+      "odd": 1.74,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 114.7,
+     "prob_over_perfil": 0.5683
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4929,
+    "p_modelo": null,
+    "p_final": 0.4929,
+    "ev_ajustado": -0.0142,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 55.5",
+   "odd": 1.82,
+   "odd_justa": 1.768,
+   "prob": 0.5655,
+   "ev": 0.0292,
+   "stake": 177.75,
+   "stake_pct": 0.0178,
+   "unidades": 1.78,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 55.5": 1.73,
+     "Under 55.5": 2.13
+    },
+    "prob_justa": {
+     "Over 55.5": 0.5655,
+     "Under 55.5": 0.4345
+    },
+    "melhores": {
+     "Over 55.5": {
+      "odd": 1.82,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 55.5": {
+      "odd": 1.93,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 57.6,
+     "prob_over_perfil": 0.5916
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5543,
+    "p_modelo": null,
+    "p_final": 0.5543,
+    "ev_ajustado": 0.0088,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 58.5",
+   "odd": 2.4,
+   "odd_justa": 2.339,
+   "prob": 0.4276,
+   "ev": 0.0261,
+   "stake": 93.29,
+   "stake_pct": 0.0093,
+   "unidades": 0.93,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 58.5": 2.28,
+     "Under 58.5": 1.637
+    },
+    "prob_justa": {
+     "Over 58.5": 0.4276,
+     "Under 58.5": 0.5724
+    },
+    "melhores": {
+     "Over 58.5": {
+      "odd": 2.4,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 58.5": {
+      "odd": 1.53,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 57.6,
+     "prob_over_perfil": 0.4595
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4139,
+    "p_modelo": null,
+    "p_final": 0.4139,
+    "ev_ajustado": -0.0067,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Memphis Grizzlies x Phoenix Suns",
+   "inicio": "2026-12-20T21:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754380",
+   "sport_key": "basketball_nba",
+   "casa_time": "Memphis Grizzlies",
+   "fora_time": "Phoenix Suns",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Under 57.5",
+   "odd": 1.93,
+   "odd_justa": 1.883,
+   "prob": 0.531,
+   "ev": 0.0249,
+   "stake": 133.8,
+   "stake_pct": 0.0134,
+   "unidades": 1.34,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 57.5": 2.01,
+     "Under 57.5": 1.813
+    },
+    "prob_justa": {
+     "Over 57.5": 0.469,
+     "Under 57.5": 0.531
+    },
+    "melhores": {
+     "Over 57.5": {
+      "odd": 1.82,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 57.5": {
+      "odd": 1.93,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 56.6,
+     "prob_over_perfil": 0.4596
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.527,
+    "p_modelo": null,
+    "p_final": 0.527,
+    "ev_ajustado": 0.0172,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Memphis Grizzlies x Phoenix Suns",
+   "inicio": "2026-12-20T21:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754380",
+   "sport_key": "basketball_nba",
+   "casa_time": "Memphis Grizzlies",
+   "fora_time": "Phoenix Suns",
+   "origem": "coletor",
+   "mercado": "pontos_q1_time",
+   "selecao": "Memphis Grizzlies Under 29.5",
+   "odd": 1.91,
+   "odd_justa": 1.867,
+   "prob": 0.5357,
+   "ev": 0.0231,
+   "stake": 127.07,
+   "stake_pct": 0.0127,
+   "unidades": 1.27,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Memphis Grizzlies Over 29.5": 2.02,
+     "Memphis Grizzlies Under 29.5": 1.826
+    },
+    "prob_justa": {
+     "Memphis Grizzlies Over 29.5": 0.4643,
+     "Memphis Grizzlies Under 29.5": 0.5357
+    },
+    "melhores": {
+     "Memphis Grizzlies Over 29.5": {
+      "odd": 1.81,
+      "casa": "Unibet (Kambi)"
+     },
+     "Memphis Grizzlies Under 29.5": {
+      "odd": 1.91,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 28.6,
+     "prob_over_perfil": 0.4425
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5263,
+    "p_modelo": null,
+    "p_final": 0.5263,
+    "ev_ajustado": 0.0052,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 56.5",
+   "odd": 1.97,
+   "odd_justa": 1.926,
+   "prob": 0.5191,
+   "ev": 0.0227,
+   "stake": 117.1,
+   "stake_pct": 0.0117,
+   "unidades": 1.17,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 56.5": 1.893,
+     "Under 56.5": 1.943
+    },
+    "prob_justa": {
+     "Over 56.5": 0.5191,
+     "Under 56.5": 0.4809
+    },
+    "melhores": {
+     "Over 56.5": {
+      "odd": 1.97,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 56.5": {
+      "odd": 1.77,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 57.6,
+     "prob_over_perfil": 0.548
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5068,
+    "p_modelo": null,
+    "p_final": 0.5068,
+    "ev_ajustado": -0.0016,
+    "selo": "descartada"
    }
   },
   {
@@ -799,108 +1542,121 @@
    }
   },
   {
-   "esporte": "Futebol",
-   "liga": "La Liga - Spain",
-   "jogo": "Alavés x Elche CF",
-   "inicio": "2026-12-20T17:30:00Z",
-   "mercado": "h2h",
-   "selecao": "Draw",
-   "casa": "Unibet (NL)",
-   "odd": 3.85,
-   "odd_justa": 3.767,
-   "prob": 0.2655,
-   "ev": 0.022,
-   "stake": 38.57,
-   "stake_pct": 0.0039,
-   "unidades": 0.39,
-   "referencia": "Pinnacle",
-   "n_casas": 21,
-   "e_melhor_odd": false,
-   "evento_id": "b6df888a4e89e3e431437e7d5bc8c56b",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Alavés",
-   "fora_time": "Elche CF",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 57.5",
+   "odd": 2.16,
+   "odd_justa": 2.114,
+   "prob": 0.473,
+   "ev": 0.0217,
+   "stake": 93.67,
+   "stake_pct": 0.0094,
+   "unidades": 0.94,
    "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 21,
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
     "odds_referencia": {
-     "Alavés": 1.85,
-     "Elche CF": 4.64,
-     "Draw": 3.66
+     "Over 57.5": 2.07,
+     "Under 57.5": 1.775
     },
     "prob_justa": {
-     "Alavés": 0.5252,
-     "Elche CF": 0.2094,
-     "Draw": 0.2655
+     "Over 57.5": 0.473,
+     "Under 57.5": 0.527
     },
     "melhores": {
-     "Alavés": {
-      "odd": 1.88,
-      "casa": "Betfair"
+     "Over 57.5": {
+      "odd": 2.16,
+      "casa": "Unibet (Kambi)"
      },
-     "Elche CF": {
-      "odd": 4.8,
-      "casa": "Betfair"
-     },
-     "Draw": {
-      "odd": 3.94,
-      "casa": "1xBet"
+     "Under 57.5": {
+      "odd": 1.64,
+      "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 57.6,
+     "prob_over_perfil": 0.5037
     }
    },
+   "desajustada": false,
+   "por_modelo": false,
    "analise": {
-    "p_mercado": 0.264,
-    "p_modelo": 0.2644,
-    "p_final": 0.2641,
-    "ev_ajustado": 0.0406,
-    "selo": "confirmada",
-    "fonte": "ESPN (soccer/esp.1)",
-    "ultimos_5": [
-     "Alavés: 2026-11-28 W 2-1 fora vs Real Madrid; 2026-12-01 W 2-0 fora vs Gimnástica Torrelavega; 2026-12-04 D 2-2 casa vs Espanyol; 2026-12-12 D 3-3 fora vs Levante; 2026-12-16 W 3-0 fora vs Girona",
-     "Elche: 2026-11-23 D 1-1 fora vs Levante; 2026-11-28 L 3-2 casa vs Atlético Madrid; 2026-12-01 L 4-3 fora vs FC Cartagena; 2026-12-06 L 2-0 fora vs Osasuna; 2026-12-11 D 0-0 casa vs Sevilla"
-    ],
-    "tabela": [
-     "Alavés: 10º, 21 pts em 16 jogos, saldo +1",
-     "Elche: 19º, 12 pts em 16 jogos, saldo -9"
-    ],
-    "lesoes": [],
-    "escalacoes": [
-     "Alavés (titulares confirmados): Adrián Rodríguez, Nahuel Tenaglia, Jonny, Ville Koski, Abde Rebbach, Antonio Blanco, Ángel Pérez, Denis Suárez, Pablo Ibáñez, Toni Martínez, Lucas Boyé",
-     "Elche (titulares confirmados): Matías Dituro, Víctor Chust, Buba Sangaré, Pedro Bigas, Roy Revivo, Martim Neto, Marc Aguado, Javier Morcillo, Fer Niño, José Antonio Morente, Germán Valera"
-    ],
-    "xg": [
-     "Alaves (últimos 6 jogos): 1.83 gols pró e 2.17 contra por jogo; xG 1.83 pró e 1.76 contra",
-     "Elche (últimos 6 jogos): 0.50 gols pró e 1.50 contra por jogo; xG 0.92 pró e 1.32 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [18/12 | Yahoo Sports] PREVIEW | Alavés vs Elche CF: team news, lineups, predictions (La Liga 20/12)",
-     "[alta] [20/12 | ESPN] Alavés vs. Atlético Madrid (20 Dec, 2026) Live Score",
-     "[média] [20/12 | Diario AS] Alavés vs Elche: previous stats | LALIGA EA Sports 2026/2027",
-     "[alta] [18/12 | The New York Times] Alavés vs Valencia Box Score - January 05, 2027 - The Athletic",
-     "[média] [20/12 | LANCE!] Tempo Real | Alavés x Elche",
-     "[média] [19/12 | Yahoo Sports] Official: Elche name new manager",
-     "[alta] [20/12 | The New York Times] How to watch Elche CF vs. Deportivo Alaves in the U.S.: TV channel and streaming options for December 20",
-     "[alta] [19/12 | ESPN] D. Alaves vs. Elche CF (Matchday #17) 12/20/26 - Stream the Match Live",
-     "[baixa] [19/12 | Transfermarkt] Elche CF C",
-     "[baixa] [17/12 | Transfermarkt] Elche CF - Squad by competitive experience (Detailed view)"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Probabilidade combinada de 26,4% para o empate gera EV+ de +4,1% na odd 3.94 da 1xBet [alta]",
-      "Alavés vem de empates movimentados na La Liga (2-2 com Espanyol e 3-3 com Levante) [alta]",
-      "Elche anunciou novo técnico recentemente e busca estancar sequência sem vitórias [média]"
-     ],
-     "analise": "A precificação do mercado ajustada por Shin aliada ao modelo Dixon-Coles define a probabilidade do empate em 26,4%. O Alavés vive fase de jogos abertos com alta média de gols sofridos (2,17 nos últimos 6 jogos), enquanto o Elche tende a adotar postura defensiva sob o novo treinador. A odd de 3.94 oferece uma margem de valor segura em relação à casa sharp (Pinnacle @ 3.66).",
-     "prob_final": 0.264,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.79,
-     "confianca": "media",
-     "resumo": "Empate entre Alavés e Elche oferece EV+ de +4,1% na odd 3.94 da 1xBet."
+    "p_mercado": 0.4599,
+    "p_modelo": null,
+    "p_final": 0.4599,
+    "ev_ajustado": -0.0067,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 54.5",
+   "odd": 1.67,
+   "odd_justa": 1.637,
+   "prob": 0.6108,
+   "ev": 0.0201,
+   "stake": 149.66,
+   "stake_pct": 0.015,
+   "unidades": 1.5,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 54.5": 1.599,
+     "Under 54.5": 2.36
     },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-20T17:08:56.156604+00:00",
-    "com_escalacao": true
+    "prob_justa": {
+     "Over 54.5": 0.6108,
+     "Under 54.5": 0.3892
+    },
+    "melhores": {
+     "Over 54.5": {
+      "odd": 1.67,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 54.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 57.6,
+     "prob_over_perfil": 0.6341
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.6008,
+    "p_modelo": null,
+    "p_final": 0.6008,
+    "ev_ajustado": 0.0034,
+    "selo": "descartada"
    }
   }
  ],
@@ -908,10 +1664,10 @@
  "cota_usada": "119",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-20T17:06:19.554210+00:00",
+  "rodou": "2026-12-20T18:59:52.771735+00:00",
   "revisao": true,
-  "analisadas": 3,
-  "confirmadas": 3,
-  "descartadas": 2
+  "analisadas": 4,
+  "confirmadas": 6,
+  "descartadas": 13
  }
 }
