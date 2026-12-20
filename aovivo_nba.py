@@ -215,6 +215,47 @@ def checar(cfg, avisados, por_jogo):
                 fortes.append(f"{nome} costuma fazer {v:.0f} no Q{i + 1}")
             except Exception:
                 pass
+        # ---- Q4 FORTE: fim do 3º / começo do 4º quarto, time perdendo por pouco (até 8) que no mando de hoje costuma
+        #      vencer o 4º quarto -> aposta nele (handicap ou vencedor) se houver valor contra a Pinnacle
+        q4_lado = None
+        if cfg.get("nba_q4_forte", True) and 33 <= dec <= 40 and 1 <= abs(pc - pf) <= 8:
+            lado_atras = "home" if pc < pf else "away"
+            nome_a = e["homeName"] if lado_atras == "home" else e["awayName"]
+            info_q4 = nba_perfil.q4_info(nome_a, "casa" if lado_atras == "home" else "fora")
+            n_atras = nec.get(lado_atras)
+            if (info_q4 and info_q4["saldo_q4"] >= cfg.get("nba_q4_saldo_min", 2.5) and info_q4["pct_q4"] >= cfg.get("nba_q4_pct_min", 0.6)
+                    and not (n_atras and n_atras["sem_objetivo"])):
+                q4_lado = lado_atras
+                q4_txt = (f"{info_q4['time']} {'em casa' if lado_atras == 'home' else 'fora'}: vence o Q4 em {info_q4['pct_q4']:.0%} dos jogos "
+                          f"({info_q4['saldo_q4']:+.1f} de saldo)" + (f"; virou {info_q4['viradas']} de {info_q4['atras_q3']} vezes que perdia após o Q3" if info_q4["atras_q3"] else ""))
+        if q4_lado:
+            melhor = None
+            for merc, tipo, rot, odd, pj, pk, lado in cands:
+                if merc in ("spreads", "h2h") and lado == q4_lado:
+                    evp = pj * odd - 1
+                    if (ev_min <= evp <= ev_max and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
+                            and abs(pj - pk) <= cfg.get("aovivo_divergencia_max", 0.10) and (not melhor or evp > melhor[4])):
+                        melhor = (merc, rot, odd, pj, evp)
+            chave_q4 = f"nba|{e['id']}|q4forte"
+            if melhor and chave_q4 not in avisados:
+                merc, rot, odd, pj, evp = melhor
+                avisados.append(chave_q4)
+                por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
+                un = _stake_un(evp)
+                stake = un * cfg.get("unidade", 100)
+                q_txt = f"Q{q} {int((q * 12 - dec))}:{int(((q * 12 - dec) % 1) * 60):02d}"
+                alertas.append(({"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": "NBA",
+                                 "sport_key": "basketball_nba", "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
+                                 "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": "Q4 forte", "mercado": merc, "selecao": rot,
+                                 "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
+                                 "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
+                                 "placar_alerta": f"{pc} x {pf}", "momento": q4_txt, "placar": "", "resultado": "pendente",
+                                 "lucro": 0.0, "lucro_unidade": 0.0},
+                                [("", False), ("🔴 🏀 Q4 forte · NBA", True),
+                                 (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
+                                 (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
+                                 (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+                                 (f"📌 {q4_txt}", False)]))
         for merc, tipo, rot, odd, pj, pk, lado in cands:
             evp = pj * odd - 1
             if not (ev_min <= evp <= ev_max) or not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):

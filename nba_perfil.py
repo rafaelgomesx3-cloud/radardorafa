@@ -133,3 +133,20 @@ def prob_over(casa, fora, periodo, linha, lado_t=None):
     if mu is None:
         return None, None
     return 1 - statistics.NormalDist(mu, dp).cdf(linha), mu
+
+
+def q4_info(nome, lado):
+    """4º quarto no mando de hoje: saldo médio no Q4, % de Q4 vencidos, % de jogos virados/encostados no Q4
+    (estava perdendo depois do Q3 e venceu)."""
+    t, k = _time(nome)
+    if not t:
+        return None
+    g = t[lado] if len(t[lado]) >= 6 else None
+    if not g:
+        return None
+    saldo = [f[3] - s[3] for f, s in g]
+    atras = [(f, s) for f, s in g if sum(f[:3]) < sum(s[:3])]
+    viradas = [1 for f, s in atras if sum(f) > sum(s)]
+    return {"time": k, "jogos": len(g), "saldo_q4": statistics.mean(saldo),
+            "pct_q4": sum(1 for x in saldo if x > 0) / len(g),
+            "atras_q3": len(atras), "viradas": len(viradas)}
