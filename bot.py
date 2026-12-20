@@ -434,30 +434,21 @@ def alertar(cfg, res):
         enviar(cfg, lm)
     if not novas:
         return len(mudancas)
-    linhas = [("Radar do Rafa - value bets" + (" (DEMO, dados falsos)" if res.get("demo") else "") + (" (TESTE do analista)" if teste else ""), True)]
+    linhas = [("Radar do Rafa" + (" (DEMO)" if res.get("demo") else "") + (" (TESTE)" if teste else ""), True)]
+    emoji = {"Futebol": "⚽", "Basquete": "🏀", "Tênis": "🎾"}
     for k, a, outras in novas:
         ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR)
         sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]
-        if a.get("desajustada"):
-            linhas += [("", False), ("⚡ ODD DESAJUSTADA (casa fora do preço, aposte rápido)", True)]
-        linhas += ([] if a.get("desajustada") else [("", False)]) + [(f"{a['esporte']} - {a['liga']}", False), (f"{a['jogo']} ({ini:%d/%m %H:%M})", False),
-                   (f"{MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} na {a['casa']}", True),
-                   (f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f}", False),
-                   (f"Stake: {a['stake_pct']*100:.2f}% da banca = {a.get('unidades', 0):.2f} un = R$ {a['stake']:.2f}", True)]
         an = a.get("analise") or {}
-        if an:
-            mod = f" | modelo {an['p_modelo']*100:.0f}%" if an.get("p_modelo") is not None else ""
-            linhas.append((f"Mercado (Shin) {an['p_mercado']*100:.0f}%{mod} | EV ajustado {an['ev_ajustado']*100:.1f}%", False))
         p = an.get("parecer") or {}
+        ev = an.get("ev_ajustado", a["ev"])
+        linhas += [("", False), (f"{emoji.get(a['esporte'], '🏅')} {a['liga']} · {ini:%d/%m %H:%M}" + (" · ⚡ desajustada" if a.get("desajustada") else ""), False),
+                   (a["jogo"], False),
+                   (f"➡️ {MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} ({a['casa']})", True),
+                   (f"EV {ev * 100:.1f}% · {a['stake_pct'] * 100:.1f}% da banca = R$ {a['stake']:.0f}", False)]
         if p:
-            linhas.append((f"Analista: {p.get('veredito', '?')} (confiança {p.get('confianca', '?')})", True))
-            if p.get("resumo"):
-                linhas.append((p["resumo"], False))
-        if outras:
-            linhas.append(("Também em: " + ", ".join(outras[:4]) + (" e outras" if len(outras) > 4 else ""), False))
+            linhas.append((f"🤖 {p.get('veredito', '?')}" + (f": {p['resumo']}" if p.get("resumo") else ""), False))
         ja.add(k)
-    if cfg.get("site_url"):
-        linhas += [("", False), (cfg["site_url"], False)]
     enviar(cfg, linhas)
     if not res.get("demo") and not teste:
         ALERTADOS.write_text(json.dumps(sorted(ja)[-3000:], ensure_ascii=False), encoding="utf-8")

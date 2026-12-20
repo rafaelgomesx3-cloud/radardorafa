@@ -411,6 +411,9 @@ Não precisa checar nem reescrever as informações: confie no grau dado e vá d
 Não invente nada que não esteja abaixo.
 Parta da probabilidade de MERCADO (Shin) e ajuste só por fatos de confiança alta/média que mudem o jogo (lesão/suspensão
 de titular importante, técnico novo, escalação reserva). EV = prob_final x odd - 1.
+Mando de campo pesa: use os números do mandante EM CASA e do visitante FORA (não só a média geral); torcida grande
+empurra o mandante. Árbitro que apita muito (mais faltas/paradas) tende a jogo picado, com menos tempo de bola rolando.
+Time que faz muitos gols depois dos 75' (acréscimos incluídos) costuma decidir no fim.
 Contexto do campeonato pesa: time que precisa vencer (título, vaga, fuga do rebaixamento/eliminação) se expõe mais
 (mais chutes, gols dos dois lados); time sem objetivo ou já classificado tende a poupar e render menos; empate que serve
 aos dois favorece jogo travado (Under). Cruze isso com a odd antes de decidir.
@@ -537,11 +540,13 @@ def montar_prompt(a, info):
         linhas.append("[alta] Perfil de chutes/escanteios (football-data.co.uk):" + "".join(f"\n- {x}" for x in mi["contexto"]))
         linhas.append(f"[média] Prob. do modelo para esta linha: {mi.get('prob_modelo', 0):.1%} | mercado (casa sem margem): {mi.get('prob_mercado', 0):.1%}")
     for titulo, chave in (("[alta] Necessidade no campeonato (tabela ESPN: título, vaga, rebaixamento/eliminação, sem objetivo)", "contexto_tabela"),
+                          ("[alta] Mando de campo: em casa x fora, gols depois dos 75' e público (ESPN)", "mando"),
+                          ("[alta] Árbitro (football-data; faltas/cartões por jogo = jogo picado ou corrido)", "arbitro"),
                           ("[alta] Últimos 5 jogos (ESPN)", "ultimos_5"), ("[alta] Tabela (ESPN)", "tabela"),
                           ("[alta] Lesões (ESPN)", "lesoes"), ("[alta] Escalações confirmadas (ESPN)", "escalacoes"),
                           ("[alta] Gols e xG recentes (football-data.co.uk)", "xg"), ("[média] Força Elo (clubelo.com)", "elo"),
                           ("Notícias (grau de confiança de cada fonte entre colchetes)", "noticias")):
-        if a.get("esporte") == "Basquete" and chave in ("tabela", "xg", "elo"):
+        if a.get("esporte") == "Basquete" and chave in ("tabela", "xg", "elo", "mando", "arbitro"):
             continue  # só valem para futebol (a campanha do basquete já vem acima)
         v = info.get(chave) or []
         linhas.append(f"{titulo}:" + ("".join(f"\n- {x}" for x in v) if v else " nenhum dado"))
@@ -577,7 +582,7 @@ def enriquecer(res, cfg, revisao=False):
     # mantém o parecer anterior de quem não for reanalisado agora
     for k, info in resumo.items():
         for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias",
-                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos"):
+                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
     fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
@@ -603,6 +608,14 @@ def enriquecer(res, cfg, revisao=False):
                 import contexto
                 info["contexto_tabela"] = [x["txt"] for x in (contexto.necessidade(a.get("sport_key"), a["casa_time"]),
                                                                contexto.necessidade(a.get("sport_key"), a["fora_time"])) if x]
+                import futebol_perfil
+                lg = ESPN.get(a.get("sport_key", ""))
+                info["mando"] = [x for x in (futebol_perfil.mando_txt(lg, a["casa_time"], "casa"),
+                                             futebol_perfil.mando_txt(lg, a["fora_time"], "fora")) if x] if lg else []
+                _, eid = espn_evento(a)
+                arb = futebol_perfil.arbitro_do_jogo(lg, eid) if eid else None
+                fd = next((l[4] for l in __import__("coletor").LIGAS if l[3] == a.get("sport_key")), None)
+                info["arbitro"] = [futebol_perfil.arbitro_txt(fd, arb) or f"Árbitro: {arb} (sem histórico grátis desta liga)"] if arb else []
             except Exception as e:
                 print(f"    contexto: {e}")
         if a.get("esporte") == "Basquete":

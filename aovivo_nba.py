@@ -255,12 +255,10 @@ def checar(cfg, avisados, por_jogo):
                           "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                           "placar_alerta": f"{pc} x {pf}", "momento": leitura, "placar": "", "resultado": "pendente",
                           "lucro": 0.0, "lucro_unidade": 0.0}
-            alertas.append((linha_plan, [("", False), (f"🔴🏀 AO VIVO NBA | {tipo}", True),
-                                         (f"{e['homeName']} {pc} x {pf} {e['awayName']} | {q_txt} restantes no quarto", False),
-                                         (leitura, False),
-                                         *[("Tabela: " + t, False) for t in ctx_txt],
-                                         (f"Aposta: {rot} @ {odd:.2f} na Unibet (Kambi) | odd mínima {1 / pj * (1 + ev_min):.2f}", True),
-                                         (f"Pinnacle ao vivo: odd justa {1 / pj:.2f} | EV {evp * 100:.1f}%", False),
-                                         (f"Stake fixa: {un:g} un = R$ {stake:.0f}", True),
-                                         ("Odd ao vivo muda rápido: confira antes de apostar.", False)]))
+            alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · NBA", True),
+                                         (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
+                                         (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
+                                         (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+                                         (f"📌 projeção {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']}"
+                                          + (f"; {fortes[0]}" if fortes else ""), False)]))
     return alertas

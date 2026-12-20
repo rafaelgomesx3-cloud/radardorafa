@@ -1,0 +1,166 @@
+"""Perfil de futebol da temporada (grátis): mando de campo, gols nos minutos finais, público e árbitro.
+
+- Placar de cada jogo, mandante/visitante, minuto dos gols e público: scoreboard mensal da ESPN (todas as 20 ligas).
+- Árbitro (faltas, cartões e gols por jogo): football-data.co.uk, que traz o árbitro nas ligas inglesas.
+- Acréscimos: não há fonte grátis com o tempo de acréscimo por jogo; usamos os gols depois dos 75' (inclui acréscimos)
+  como sinal de times que decidem no fim.
+"""
+import csv
+import io
+import json
+import re
+import time
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import analista
+
+ARQ = Path(__file__).resolve().parent / "dados" / "futebol_perfil.json"
+_mem = {}
+
+
+def _jogos(lg):
+    """[(data, casa, fora, gc, gf, publico, [minutos gols casa], [minutos gols fora])] dos últimos ~7 meses."""
+    agora = time.monotonic()
+    if lg in _mem and agora - _mem[lg][0] < 12 * 3600:
+        return _mem[lg][1]
+    try:
+        disco = json.loads(ARQ.read_text(encoding="utf-8"))
+    except Exception:
+        disco = {}
+    d = disco.get(lg)
+    if d and datetime.fromisoformat(d["em"]) > datetime.now(timezone.utc) - timedelta(hours=12):
+        _mem[lg] = (agora, d["jogos"])
+        return d["jogos"]
+    hoje = datetime.now(timezone.utc)
+    jogos, m = [], (hoje - timedelta(days=200)).replace(day=1)
+    while m <= hoje:
+        try:
+            sb = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/{lg}/scoreboard?dates={m:%Y%m}&limit=1000"))
+            for e in sb.get("events", []):
+                c = e["competitions"][0]
+                if not c.get("status", {}).get("type", {}).get("completed"):
+                    continue
+                cs = {x["homeAway"]: x for x in c["competitors"]}
+                ids = {cs["home"]["team"]["id"]: "c", cs["away"]["team"]["id"]: "f"}
+                mins = {"c": [], "f": []}
+                for det in c.get("details", []):
+                    if det.get("scoringPlay") and not det.get("shootout"):
+                        lado = ids.get((det.get("team") or {}).get("id"))
+                        mm = re.match(r"(\d+)", (det.get("clock") or {}).get("displayValue") or "")
+                        if lado and mm:
+                            mins[lado].append(int(mm.group(1)))
+                jogos.append((e["date"][:10], cs["home"]["team"]["displayName"], cs["away"]["team"]["displayName"],
+                              int(cs["home"].get("score") or 0), int(cs["away"].get("score") or 0),
+                              c.get("attendance") or 0, mins["c"], mins["f"]))
+        except Exception:
+            pass
+        m = (m.replace(day=28) + timedelta(days=4)).replace(day=1)
+    if jogos:
+        disco[lg] = {"em": hoje.isoformat(), "jogos": jogos}
+        ARQ.parent.mkdir(exist_ok=True)
+        ARQ.write_text(json.dumps(disco), encoding="utf-8")
+    _mem[lg] = (agora, jogos)
+    return jogos
+
+
+def mando(lg, nome, lado):
+    """Números do time NO MANDO do jogo de hoje (lado = 'casa'/'fora'): jogos, gols pró/contra por jogo,
+    % dos gols (pró e contra) depois dos 75', público médio em casa."""
+    jogos = _jogos(lg)
+    times = {j[1] for j in jogos} | {j[2] for j in jogos}
+    import contexto
+    k = contexto.achar(nome, list(times)) or analista.casar(nome, list(times), 0.8)
+    if not k:
+        return None
+    sel = [j for j in jogos if (j[1] if lado == "casa" else j[2]) == k]
+    if len(sel) < 3:
+        return None
+    gp = sum(j[3] if lado == "casa" else j[4] for j in sel)
+    gs = sum(j[4] if lado == "casa" else j[3] for j in sel)
+    mp = [m for j in sel for m in (j[6] if lado == "casa" else j[7])]
+    ms = [m for j in sel for m in (j[7] if lado == "casa" else j[6])]
+    pub = [j[5] for j in jogos if j[1] == k and j[5]]
+    todos = [j for j in jogos if k in (j[1], j[2])]
+    return {"time": k, "jogos": len(sel), "pro": gp / len(sel), "contra": gs / len(sel),
+            "tarde_pro": (sum(1 for m in mp if m >= 76) / len(mp)) if mp else None,
+            "tarde_contra": (sum(1 for m in ms if m >= 76) / len(ms)) if ms else None,
+            "publico": (sum(pub) / len(pub)) if pub else None,
+            # % de jogos (neste mando) com pelo menos 1 gol depois dos 70' (qualquer time) e com gol do próprio time
+            "jogos_gol_70": sum(1 for j in sel if any(m >= 71 for m in j[6] + j[7])) / len(sel),
+            "jogos_marcou_70": sum(1 for j in sel if any(m >= 71 for m in (j[6] if lado == "casa" else j[7]))) / len(sel),
+            "geral_pro": sum((j[3] if j[1] == k else j[4]) for j in todos) / len(todos),
+            "geral_contra": sum((j[4] if j[1] == k else j[3]) for j in todos) / len(todos)}
+
+
+def media_liga(lg):
+    jogos = _jogos(lg)
+    if not jogos:
+        return None
+    return {"casa": sum(j[3] for j in jogos) / len(jogos), "fora": sum(j[4] for j in jogos) / len(jogos),
+            "tarde": (sum(1 for j in jogos for m in j[6] + j[7] if m >= 76) / max(1, sum(len(j[6]) + len(j[7]) for j in jogos))),
+            "jogos_gol_70": sum(1 for j in jogos if any(m >= 71 for m in j[6] + j[7])) / len(jogos)}
+
+
+def mando_txt(lg, nome, lado):
+    m = mando(lg, nome, lado)
+    if not m:
+        return None
+    t = (f"{m['time']} {'em casa' if lado == 'casa' else 'fora de casa'} ({m['jogos']} jogos): {m['pro']:.2f} gols feitos e "
+         f"{m['contra']:.2f} sofridos por jogo (no geral {m['geral_pro']:.2f} x {m['geral_contra']:.2f})")
+    t += f" | gol depois dos 70' em {m['jogos_gol_70']:.0%} dos jogos (marcou em {m['jogos_marcou_70']:.0%})"
+    if m["tarde_pro"] is not None:
+        t += f" | {m['tarde_pro']:.0%} dos gols feitos e {(m['tarde_contra'] or 0):.0%} dos sofridos depois dos 75' (com acréscimos)"
+    if lado == "casa" and m["publico"]:
+        t += f" | público médio em casa {m['publico']:,.0f}".replace(",", ".")
+    return t
+
+
+# ---------------------------------------------------------------- árbitro (football-data.co.uk: ligas inglesas)
+_arb = {}
+
+
+def arbitro_txt(fd, nome):
+    """Perfil do árbitro na temporada: faltas, cartões e gols por jogo (football-data), comparado à média da liga."""
+    if not fd or not nome:
+        return None
+    if fd not in _arb:
+        hoje = datetime.now(timezone.utc)
+        ano = hoje.year if hoje.month >= 7 else hoje.year - 1
+        url = f"https://www.football-data.co.uk/mmz4281/{str(ano)[2:]}{str(ano + 1)[2:]}/{fd}.csv"
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                linhas = list(csv.DictReader(io.StringIO(r.read().decode("utf-8-sig", "ignore"))))
+        except Exception:
+            linhas = []
+        _arb[fd] = [x for x in linhas if x.get("Referee")]
+    linhas = _arb[fd]
+    if not linhas:
+        return None
+    sobren = nome.split()[-1].lower()
+    dele = [x for x in linhas if x["Referee"].split()[-1].lower() == sobren]
+    if len(dele) < 3:
+        return None
+    num = lambda xs, *cs: sum(float(x.get(c) or 0) for x in xs for c in cs) / len(xs)
+    f, fl = num(dele, "HF", "AF"), num(linhas, "HF", "AF")
+    c, cl = num(dele, "HY", "AY", "HR", "AR"), num(linhas, "HY", "AY", "HR", "AR")
+    g, gl = num(dele, "FTHG", "FTAG"), num(linhas, "FTHG", "FTAG")
+    estilo = "apita muito (jogo picado, mais paradas)" if f >= fl * 1.1 else "deixa o jogo correr" if f <= fl * 0.9 else "padrão"
+    return (f"Árbitro {nome} ({len(dele)} jogos na temporada): {f:.1f} faltas, {c:.1f} cartões e {g:.2f} gols por jogo "
+            f"(liga: {fl:.1f} / {cl:.1f} / {gl:.2f}) - {estilo}")
+
+
+def arbitro_do_jogo(lg, evento_id):
+    """Nome do árbitro principal pela ESPN (quando já divulgado)."""
+    try:
+        s = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/{lg}/summary?event={evento_id}"))
+        for o in (s.get("gameInfo") or {}).get("officials", []) or []:
+            pos = ((o.get("position") or {}).get("name") or o.get("position") or "").lower() if isinstance(o.get("position"), (dict, str)) else ""
+            if "assist" in pos or "fourth" in pos or "var" in pos:
+                continue
+            return o.get("displayName") or o.get("fullName")
+    except Exception:
+        pass
+    return None
