@@ -210,18 +210,79 @@ def ler_planilha():
     return json.loads(PLANILHA.read_text(encoding="utf-8")) if PLANILHA.exists() else []
 
 
+GRUPO_CONFLITO = {"h2h": "resultado", "spreads": "resultado", "totals": "gols", "btts": "gols"}
+_GEN_TIME = {"fc", "cf", "sc", "ac", "afc", "cd", "ud", "sd", "rc", "rcd", "ss", "as", "us", "fk", "sk", "bk", "bc", "kk",
+             "club", "de", "del", "the", "1.", "real", "athletic", "sporting", "city", "united"}
+
+
+def chave_jogo(a):
+    """Identifica o jogo independente da fonte (The Odds API, Kambi): dia + 1º nome forte de cada time."""
+    import unicodedata
+    def forte(nome):
+        t = unicodedata.normalize("NFKD", nome or "").encode("ascii", "ignore").decode().lower().replace("-", " ").split()
+        t = [x for x in t if x not in _GEN_TIME and len(x) >= 3] or t
+        return t[0][:3] if t else ""  # 3 letras: "Man Utd" e "Manchester United" viram o mesmo time
+    return (a["inicio"][:10], forte(a.get("casa_time")), forte(a.get("fora_time")))
+
+
+def grupo_conflito(a):
+    """Apostas do mesmo grupo no mesmo jogo se contradizem (ou se sobrepõem): fica só uma.
+    1x2 + handicap = resultado; gols + ambas marcam = gols; demais mercados: um lado por mercado (e por time)."""
+    g = GRUPO_CONFLITO.get(a["mercado"])
+    if g:
+        return g
+    if a["mercado"].endswith("_time"):
+        return a["mercado"] + "|" + a["selecao"].rsplit(" ", 2)[0]
+    return a["mercado"]
+
+
+def resolver_conflitos(apostas, plan=()):
+    """Uma aposta por jogo e grupo: a que a IA aprovou e com maior EV ajustado. Grupo já ocupado na planilha
+    (aposta registrada antes para o mesmo jogo) bloqueia a nova."""
+    ocupados = {(chave_jogo(p), grupo_conflito(p)): (p["mercado"], p["selecao"]) for p in plan}
+    def nota(a):
+        an = a.get("analise") or {}
+        v = ((an.get("parecer") or {}).get("veredito") or "").upper().replace("Ã", "A")
+        aprov = 0 if "NAO" in v or an.get("selo") == "descartada" else 2 if "APOSTAR" in v else 1
+        return (aprov, an.get("ev_ajustado", a["ev"]), a["odd"])
+    escolhidas, out = {}, []
+    for a in sorted(apostas, key=nota, reverse=True):
+        k = (chave_jogo(a), grupo_conflito(a))
+        if k in ocupados and ocupados[k] != (a["mercado"], a["selecao"]):
+            continue  # já existe outra aposta desse grupo para o jogo
+        if k in escolhidas and escolhidas[k] != (a["mercado"], a["selecao"]):
+            continue  # conflito: fica a melhor
+        escolhidas[k] = (a["mercado"], a["selecao"])
+        out.append(a)
+    out.sort(key=lambda a: a["ev"], reverse=True)
+    return out
+
+
 def registrar_planilha(res):
     """Anota cada value bet nova (uma linha por jogo + mercado + seleção, com a melhor odd encontrada)."""
     if res.get("demo"):
         return 0
     plan = ler_planilha()
+    # limpa conflitos pendentes de jogos que ainda não começaram (fica a melhor de cada jogo/grupo); histórico não mexe
+    agora = datetime.now(timezone.utc)
+    futuras = [p for p in plan if p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora]
+    if futuras:
+        como_aposta = [dict(p, analise={"ev_ajustado": p.get("ev_ajustado") or p["ev"], "selo": p.get("selo"),
+                                        "parecer": {"veredito": p.get("veredito_ia", "")}}) for p in futuras]
+        manter = {(p["evento_id"], p["mercado"], p["selecao"]) for p in resolver_conflitos(como_aposta, [x for x in plan if x not in futuras])}
+        fora = [p for p in futuras if (p["evento_id"], p["mercado"], p["selecao"]) not in manter]
+        if fora:
+            print(f"Planilha: {len(fora)} aposta(s) pendente(s) em conflito removida(s)")
+            plan = [p for p in plan if p not in fora]
     excluidas = [x.lower() for x in (carregar_config().get("casas_excluidas") or [])]
     vistos = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
+    vistos_jogo = {(chave_jogo(p), p["mercado"], p["selecao"]) for p in plan}
     novas = 0
-    for a in sorted(res["apostas"], key=lambda x: (-x["odd"], -x["ev"])):
+    for a in sorted(resolver_conflitos(res["apostas"], plan), key=lambda x: (-x["odd"], -x["ev"])):
         chave = (a.get("evento_id"), a["mercado"], a["selecao"])
-        if not a.get("evento_id") or chave in vistos:
+        if not a.get("evento_id") or chave in vistos or (chave_jogo(a), a["mercado"], a["selecao"]) in vistos_jogo:
             continue
+        vistos_jogo.add((chave_jogo(a), a["mercado"], a["selecao"]))
         if any(x in a["casa"].lower() for x in excluidas):
             continue  # casa retirada (ex.: Betfair, Matchbook)
         vistos.add(chave)
@@ -673,6 +734,9 @@ if __name__ == "__main__":
         CACHE.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Analista: {r['analista']}")
     if not r["demo"]:
+        antes = len(r["apostas"])
+        r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
+        print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (uma por jogo e grupo)")
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
     if not r["demo"] and cfg.get("coletor_gratis"):
         try:  # odds pré-jogo da Pinnacle para o monitor ao vivo saber quem é o favorito

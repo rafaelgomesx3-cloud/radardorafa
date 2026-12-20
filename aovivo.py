@@ -617,8 +617,9 @@ def checar(cfg, fav, avisados):
                             motivos.append("placar decidido")
                         estado = f"{gc}-{gf}" if campo == "gols" else f"{P['cantos']}"
                         chave_av = f"{ev.get('id')}|{campo}|{lado}|{estado}"
-                        if chave_av in avisados:
-                            continue
+                        oposto = f"{ev.get('id')}|{campo}|{'Under' if lado == 'Over' else 'Over'}|{estado}"
+                        if chave_av in avisados or oposto in avisados:
+                            continue  # já avisado (ou já avisado o lado contrário, ex.: trocação/jogo aberto = Over)
                         if motivos:
                             if (len(motivos) == 1 and mom and not (mom["verm_c"] or mom["verm_f"])  # sem histórico não conta
                                     and ((campo, lado) not in melhores_q or evp > melhores_q[(campo, lado)][0])):
@@ -630,7 +631,11 @@ def checar(cfg, fav, avisados):
             for (campo_q, lado_q), (evq, chq, lq, mq) in melhores_q.items():
                 if (campo_q, lado_q) not in melhores:  # só se não houve alerta de verdade no mesmo mercado
                     quase(avisados, chq, lq, mq)
-            for evp, linha, lado, odd, justa, chave_av, campo, nome_m in melhores.values():
+            por_campo = {}
+            for v in melhores.values():  # Over x Under do mesmo mercado se contradizem: fica o de maior EV
+                if v[6] not in por_campo or v[0] > por_campo[v[6]][0]:
+                    por_campo[v[6]] = v
+            for evp, linha, lado, odd, justa, chave_av, campo, nome_m in por_campo.values():
                         avisados.append(chave_av)
                         cantos = P.get("cantos")
                         info_c = f" | escanteios {cantos[0]}-{cantos[1]}" if cantos and None not in cantos else ""
@@ -677,16 +682,18 @@ def checar(cfg, fav, avisados):
         if max(abs(kp[x] - justa[x]) for x in justa) > cfg.get("aovivo_divergencia_max", 0.10):
             continue  # trava: Pinnacle e Kambi têm que estar "vendo" o mesmo jogo
         sel = "home" if lado_fav == "casa" else "away"
+        # vitória do favorito x empate se contradizem: fica só a de maior EV (e nada se uma já foi avisada no jogo)
+        if any(f"{ev.get('id')}|{x}|{gc}-{gf}" in avisados for x in (sel, "draw")):
+            continue
+        opcoes = []
         for s_, rotulo in ((sel, f"{time_fav} vence"), ("draw", "Empate")):
             odd = kodds.get(s_)
-            if not odd:
-                continue
-            evp = justa[s_] * odd - 1
-            if not (ev_min <= evp <= cfg.get("ev_maximo", 0.15)) or odd < cfg.get("aovivo_odd_minima", 1.5):
-                continue
+            if odd:
+                evp = justa[s_] * odd - 1
+                if ev_min <= evp <= cfg.get("ev_maximo", 0.15) and odd >= cfg.get("aovivo_odd_minima", 1.5):
+                    opcoes.append((evp, s_, rotulo, odd))
+        for evp, s_, rotulo, odd in sorted(opcoes, reverse=True)[:1]:
             k = f"{ev.get('id')}|{s_}|{gc}-{gf}"  # um aviso por placar
-            if k in avisados:
-                continue
             if motivos_fav:
                 if not mom:
                     continue  # sem histórico do momento: não dá para dizer que "quase" entrou
