@@ -24,7 +24,8 @@
   "placar": "1 x 1",
   "resultado": "perdeu",
   "lucro": -200.0,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": false
  },
  {
   "detectada": "2026-12-20T17:13:44.810574+00:00",
@@ -51,7 +52,8 @@
   "placar": "0 x 0",
   "resultado": "perdeu",
   "lucro": -167.81,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": false
  },
  {
   "detectada": "2026-12-20T17:14:50.506508+00:00",
@@ -78,7 +80,8 @@
   "placar": "3 x 2",
   "resultado": "ganhou",
   "lucro": 400.0,
-  "lucro_unidade": 2.0
+  "lucro_unidade": 2.0,
+  "extra": false
  },
  {
   "detectada": "2026-12-20T17:14:50.506890+00:00",
@@ -105,7 +108,8 @@
   "placar": "3 x 2",
   "resultado": "ganhou",
   "lucro": 126.0,
-  "lucro_unidade": 0.63
+  "lucro_unidade": 0.63,
+  "extra": true
  },
  {
   "detectada": "2026-12-20T17:40:33.440031+00:00",
@@ -132,7 +136,8 @@
   "placar": "1 x 5 | escanteios: 9",
   "resultado": "perdeu",
   "lucro": -196.54,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "detectada": "2026-12-20T17:41:37.266123+00:00",
@@ -159,7 +164,8 @@
   "placar": "1 x 5 | escanteios: 9",
   "resultado": "perdeu",
   "lucro": -136.08,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "detectada": "2026-12-20T17:41:37.266688+00:00",
@@ -186,11 +192,12 @@
   "placar": "1 x 5 | escanteios: 9",
   "resultado": "ganhou",
   "lucro": 104.0,
-  "lucro_unidade": 0.52
+  "lucro_unidade": 0.52,
+  "extra": false
  },
  {
   "detectada": "2026-12-20T19:04:26.325294+00:00",
-  "inicio": "2026-12-20T17:31:00Z",
+  "inicio": "2026-12-20T17:30:00Z",
   "esporte": "Futebol",
   "liga": "La Liga",
   "sport_key": "soccer_spain_la_liga",
@@ -213,7 +220,9 @@
   "placar": "1 x 0",
   "resultado": "ganhou",
   "lucro": 224.0,
-  "lucro_unidade": 1.12
+  "lucro_unidade": 1.12,
+  "inicio_fonte": "2026-12-20T17:31:00Z",
+  "extra": false
  },
  {
   "detectada": "2026-12-20T19:34:13.052597+00:00",
@@ -240,7 +249,8 @@
   "placar": "1 x 1",
   "resultado": "perdeu",
   "lucro": -200.0,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": false
  },
  {
   "detectada": "2026-12-20T19:39:31.397600+00:00",
@@ -267,7 +277,8 @@
   "placar": "1 x 0",
   "resultado": "ganhou",
   "lucro": 220.0,
-  "lucro_unidade": 1.1
+  "lucro_unidade": 1.1,
+  "extra": false
  },
  {
   "esporte": "Basquete",
@@ -294,7 +305,8 @@
   "placar": "105 x 102 | time: 105",
   "resultado": "ganhou",
   "lucro": 48.5,
-  "lucro_unidade": 0.97
+  "lucro_unidade": 0.97,
+  "extra": false
  },
  {
   "esporte": "Basquete",
@@ -321,7 +333,8 @@
   "placar": "105 x 102 | time: 102",
   "resultado": "perdeu",
   "lucro": -100.0,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": false
  },
  {
   "esporte": "Basquete",
@@ -345,10 +358,11 @@
   "minuto": "Q1 5:30",
   "placar_alerta": "16 x 16",
   "momento": "Ritmo: 237 pts/48min no jogo | projeção final Toronto Raptors 115 x 117 Houston Rockets = 232 (ritmo do jogo + perfil por quarto) | Toronto Raptors costuma fazer 32 no Q3; Houston Rockets costuma fazer 32 no Q3 | últimos 3 min: Toronto Raptors 10 x 12 Houston Rockets",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0
+  "placar": "108 x 106",
+  "resultado": "perdeu",
+  "lucro": -150.0,
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "esporte": "Basquete",
@@ -372,10 +386,11 @@
   "minuto": "Q1 5:30",
   "placar_alerta": "16 x 16",
   "momento": "Ritmo: 237 pts/48min no jogo | projeção final Toronto Raptors 115 x 117 Houston Rockets = 232 (ritmo do jogo + perfil por quarto) | Toronto Raptors costuma fazer 32 no Q3; Houston Rockets costuma fazer 32 no Q3 | últimos 3 min: Toronto Raptors 10 x 12 Houston Rockets",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0
+  "placar": "108 x 106",
+  "resultado": "perdeu",
+  "lucro": -150.0,
+  "lucro_unidade": -1.0,
+  "extra": false
  },
  {
   "esporte": "Basquete",
@@ -399,10 +414,11 @@
   "minuto": "Q1 5:30",
   "placar_alerta": "16 x 16",
   "momento": "Ritmo: 237 pts/48min no jogo | projeção final Toronto Raptors 115 x 117 Houston Rockets = 232 (ritmo do jogo + perfil por quarto) | Toronto Raptors costuma fazer 32 no Q3; Houston Rockets costuma fazer 32 no Q3 | últimos 3 min: Toronto Raptors 10 x 12 Houston Rockets",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0
+  "placar": "108 x 106 | time: 108",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "esporte": "Basquete",
@@ -426,10 +442,11 @@
   "minuto": "Q1 5:30",
   "placar_alerta": "16 x 16",
   "momento": "Ritmo: 237 pts/48min no jogo | projeção final Toronto Raptors 115 x 117 Houston Rockets = 232 (ritmo do jogo + perfil por quarto) | Toronto Raptors costuma fazer 32 no Q3; Houston Rockets costuma fazer 32 no Q3 | últimos 3 min: Toronto Raptors 10 x 12 Houston Rockets",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0
+  "placar": "108 x 106 | time: 108",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0,
+  "extra": false
  },
  {
   "esporte": "Basquete",
@@ -453,10 +470,11 @@
   "minuto": "Q1 5:30",
   "placar_alerta": "16 x 16",
   "momento": "Ritmo: 237 pts/48min no jogo | projeção final Toronto Raptors 115 x 117 Houston Rockets = 232 (ritmo do jogo + perfil por quarto) | Toronto Raptors costuma fazer 32 no Q3; Houston Rockets costuma fazer 32 no Q3 | últimos 3 min: Toronto Raptors 10 x 12 Houston Rockets",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0
+  "placar": "108 x 106 | time: 108",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "esporte": "Basquete",
@@ -483,7 +501,8 @@
   "placar": "105 x 102",
   "resultado": "perdeu",
   "lucro": -50.0,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "esporte": "Basquete",
@@ -510,7 +529,8 @@
   "placar": "105 x 102",
   "resultado": "perdeu",
   "lucro": -100.0,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "esporte": "Basquete",
@@ -537,7 +557,8 @@
   "placar": "105 x 102",
   "resultado": "perdeu",
   "lucro": -100.0,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": false
  },
  {
   "esporte": "Basquete",
@@ -564,12 +585,13 @@
   "placar": "105 x 102",
   "resultado": "perdeu",
   "lucro": -50.0,
-  "lucro_unidade": -1.0
+  "lucro_unidade": -1.0,
+  "extra": true
  },
  {
   "esporte": "Basquete",
   "detectada": "2026-12-20T21:33:15.515541+00:00",
-  "inicio": "2026-12-20T21:10:00Z",
+  "inicio": "2026-12-20T21:06:00Z",
   "liga": "NBA",
   "sport_key": "basketball_nba",
   "evento_id": "k1028754380",
@@ -591,7 +613,9 @@
   "placar": "",
   "resultado": "pendente",
   "lucro": 0.0,
-  "lucro_unidade": 0.0
+  "lucro_unidade": 0.0,
+  "inicio_fonte": "2026-12-20T21:10:00Z",
+  "extra": false
  },
  {
   "detectada": "2026-12-20T21:47:59.189372+00:00",
@@ -618,6 +642,7 @@
   "placar": "1 x 1",
   "resultado": "ganhou",
   "lucro": 440.0,
-  "lucro_unidade": 2.2
+  "lucro_unidade": 2.2,
+  "extra": false
  }
 ]
