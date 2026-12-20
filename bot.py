@@ -226,8 +226,8 @@ def chave_jogo(a):
 
 
 def grupo_conflito(a):
-    """Apostas do mesmo grupo no mesmo jogo se contradizem (ou se sobrepõem): fica só uma.
-    1x2 + handicap = resultado; gols + ambas marcam = gols; demais mercados: um lado por mercado (e por time)."""
+    """Grupo de mercados em que seleções de direções opostas se contradizem.
+    1x2 + handicap = resultado; gols + ambas marcam = gols; demais mercados: o próprio mercado (e o time)."""
     g = GRUPO_CONFLITO.get(a["mercado"])
     if g:
         return g
@@ -236,23 +236,39 @@ def grupo_conflito(a):
     return a["mercado"]
 
 
+def direcao(a):
+    """Para onde a aposta aponta dentro do grupo: mesmo sentido convive (Over 9.5 + Over 10.5; Over gols + ambas
+    marcam Sim; vitória + handicap do mesmo time); sentidos opostos se contradizem (vitória x empate, Over x Under)."""
+    m, sel = a["mercado"], a["selecao"]
+    if m == "btts":
+        return "mais" if sel == "Sim" else "menos"
+    if m == "h2h":
+        if sel == "Draw":
+            return "empate"
+        return chave_jogo({"inicio": "", "casa_time": sel, "fora_time": ""})[1]
+    if m == "spreads":
+        return chave_jogo({"inicio": "", "casa_time": sel.rsplit(" ", 1)[0], "fora_time": ""})[1]
+    lado = next((x for x in ("Over", "Under") if x in sel.split()), sel)
+    return {"Over": "mais", "Under": "menos"}.get(lado, lado)
+
+
 def resolver_conflitos(apostas, plan=()):
-    """Uma aposta por jogo e grupo: a que a IA aprovou e com maior EV ajustado. Grupo já ocupado na planilha
-    (aposta registrada antes para o mesmo jogo) bloqueia a nova."""
-    ocupados = {(chave_jogo(p), grupo_conflito(p)): (p["mercado"], p["selecao"]) for p in plan}
+    """No mesmo jogo e grupo só convivem apostas no MESMO sentido; o sentido é o da aposta já registrada na planilha
+    ou, se não houver, o da melhor (aprovada pela IA, maior EV ajustado). Linhas a mais no mesmo sentido continuam."""
+    ocupados = {}
+    for p in plan:
+        ocupados.setdefault((chave_jogo(p), grupo_conflito(p)), direcao(p))
     def nota(a):
         an = a.get("analise") or {}
         v = ((an.get("parecer") or {}).get("veredito") or "").upper().replace("Ã", "A")
         aprov = 0 if "NAO" in v or an.get("selo") == "descartada" else 2 if "APOSTAR" in v else 1
         return (aprov, an.get("ev_ajustado", a["ev"]), a["odd"])
-    escolhidas, out = {}, []
+    escolhidas, out = dict(ocupados), []
     for a in sorted(apostas, key=nota, reverse=True):
         k = (chave_jogo(a), grupo_conflito(a))
-        if k in ocupados and ocupados[k] != (a["mercado"], a["selecao"]):
-            continue  # já existe outra aposta desse grupo para o jogo
-        if k in escolhidas and escolhidas[k] != (a["mercado"], a["selecao"]):
-            continue  # conflito: fica a melhor
-        escolhidas[k] = (a["mercado"], a["selecao"])
+        if k in escolhidas and escolhidas[k] != direcao(a):
+            continue  # sentido oposto ao já escolhido para o jogo: contradição
+        escolhidas[k] = direcao(a)
         out.append(a)
     out.sort(key=lambda a: a["ev"], reverse=True)
     return out
