@@ -1,0 +1,480 @@
+"""Analista automático (custo zero), roda no GitHub Actions depois da busca de odds.
+
+1. MERCADO   prob. justa pelo método de Shin (Pinnacle, ou melhores odds) — penaltyblog
+2. MODELO    Dixon-Coles com os resultados da temporada (football-data.co.uk) — penaltyblog, só futebol
+3. COLETA    ESPN (forma, tabela, lesões, escalações), football-data (xG recente),
+             Google Notícias filtrado por fontes de alta credibilidade, Club Elo
+4. REFINO    dedup, só últimos dias, ranking por credibilidade da fonte e relevância
+5. PARECER   Gemini (grátis) lista os fatos confirmados com fonte e dá o veredito;
+             se o Gemini falhar, GitHub Models (grátis no Actions)
+"""
+import csv
+import difflib
+import io
+import json
+import os
+import re
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from xml.etree import ElementTree as ET
+
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
+AGORA = datetime.now(timezone.utc)
+
+# The Odds API -> ESPN e football-data.co.uk
+ESPN = {"soccer_epl": "soccer/eng.1", "soccer_efl_champ": "soccer/eng.2", "soccer_spain_la_liga": "soccer/esp.1",
+        "soccer_italy_serie_a": "soccer/ita.1", "soccer_germany_bundesliga": "soccer/ger.1",
+        "soccer_france_ligue_one": "soccer/fra.1", "soccer_portugal_primeira_liga": "soccer/por.1",
+        "soccer_netherlands_eredivisie": "soccer/ned.1", "soccer_turkey_super_league": "soccer/tur.1",
+        "soccer_belgium_first_div": "soccer/bel.1", "soccer_uefa_champs_league": "soccer/uefa.champions",
+        "soccer_uefa_europa_league": "soccer/uefa.europa", "soccer_brazil_campeonato": "soccer/bra.1",
+        "soccer_brazil_serie_b": "soccer/bra.2", "soccer_conmebol_copa_libertadores": "soccer/conmebol.libertadores",
+        "basketball_nba": "basketball/nba", "mma_mixed_martial_arts": "mma/ufc"}
+FD = {"soccer_epl": "E0", "soccer_efl_champ": "E1", "soccer_spain_la_liga": "SP1", "soccer_italy_serie_a": "I1",
+      "soccer_germany_bundesliga": "D1", "soccer_france_ligue_one": "F1", "soccer_portugal_primeira_liga": "P1",
+      "soccer_netherlands_eredivisie": "N1", "soccer_turkey_super_league": "T1", "soccer_belgium_first_div": "B1"}
+
+# Fontes de notícia de maior credibilidade (domínio -> peso). Fora desta lista, a notícia é descartada.
+FONTES = {"reuters.com": 10, "apnews.com": 10, "bbc.co.uk": 10, "bbc.com": 10, "theathletic.com": 10,
+          "nytimes.com": 9, "espn.com": 9, "espn.co.uk": 9, "espn.com.br": 9, "skysports.com": 9,
+          "theguardian.com": 9, "ge.globo.com": 9, "globo.com": 8, "uol.com.br": 7, "lance.com.br": 7,
+          "marca.com": 8, "as.com": 8, "mundodeportivo.com": 7, "sport.es": 7, "gazzetta.it": 8,
+          "corrieredellosport.it": 7, "tuttosport.com": 6, "lequipe.fr": 8, "rmcsport.bfmtv.com": 7, "kicker.de": 8,
+          "sportschau.de": 8, "transfermarkt.com": 6, "record.pt": 7, "abola.pt": 7, "ojogo.pt": 6,
+          "nba.com": 9, "cbssports.com": 7, "si.com": 7, "sports.yahoo.com": 7, "independent.co.uk": 7,
+          "telegraph.co.uk": 7, "football.london": 6, "manchestereveningnews.co.uk": 6, "liverpoolecho.co.uk": 6,
+          "ufc.com": 8, "mmafighting.com": 7, "atptour.com": 9, "wtatennis.com": 9, "tennis.com": 7}
+CHAVES = re.compile(r"injur|ruled out|doubt|fitness|suspen|ban\b|return|lineup|line-up|team news|sacked|"
+                    r"manager|coach|les[aã]o|lesionad|desfalque|suspens|fora d|d[uú]vida|escala[cç]|t[eé]cnico|demiti|"
+                    r"lesi[oó]n|baja|infortun|squalific|verletz|gesperrt|blessure", re.I)
+STOP = {"fc", "cf", "afc", "sc", "ac", "as", "ss", "sv", "fk", "cd", "ud", "rc", "club", "de", "the", "and", "&", "cfc",
+        "1.", "1", "calcio", "sad", "hotspur", "albion", "wanderers", "athletic", "united", "city"}
+ALIAS = {"manchester united": "man united", "manchester city": "man city", "nottingham forest": "nott'm forest",
+         "wolverhampton wanderers": "wolves", "paris saint germain": "paris sg", "inter milan": "inter",
+         "ac milan": "milan", "atletico madrid": "ath madrid", "athletic bilbao": "ath bilbao",
+         "borussia monchengladbach": "m'gladbach", "eintracht frankfurt": "ein frankfurt", "sporting lisbon": "sp lisbon",
+         "sheffield wednesday": "sheffield weds", "queens park rangers": "qpr", "west bromwich albion": "west brom"}
+
+
+def _get(url, timeout=25, headers=None):
+    req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def _norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower().replace("-", " ")
+    return re.sub(r"[^a-z0-9' ]", " ", s).strip()
+
+
+def casar(nome, opcoes, minimo=0.6):
+    """Acha o nome equivalente em outra fonte (nomes de times variam entre sites)."""
+    if not opcoes:
+        return None
+    alvo = ALIAS.get(_norm(nome), _norm(nome))
+    tok = lambda s: {t for t in _norm(s).split() if t not in STOP} or set(_norm(s).split())
+    melhor, nota = None, 0.0
+    for o in opcoes:
+        a = difflib.SequenceMatcher(None, alvo, _norm(o)).ratio()
+        ta, to = tok(alvo), tok(o)
+        b = len(ta & to) / max(1, min(len(ta), len(to)))
+        n = max(a, 0.5 * a + 0.5 * b)
+        if n > nota:
+            melhor, nota = o, n
+    return melhor if nota >= minimo else None
+
+
+# ---------------------------------------------------------------- 1. mercado (Shin)
+def prob_shin(odds_por_lado):
+    """{lado: odd} -> {lado: prob} sem margem pelo método de Shin (corrige o viés das zebras)."""
+    lados = [k for k, v in odds_por_lado.items() if v and v > 1]
+    if len(lados) < 2:
+        return {}
+    try:
+        from penaltyblog.implied import calculate_implied
+        r = calculate_implied([odds_por_lado[k] for k in lados], method="shin")
+        return dict(zip(lados, r.probabilities))
+    except Exception:
+        inv = {k: 1 / odds_por_lado[k] for k in lados}
+        t = sum(inv.values())
+        return {k: v / t for k, v in inv.items()}
+
+
+# ---------------------------------------------------------------- 2. modelo (Dixon-Coles)
+_jogos, _modelos = {}, {}
+
+
+def _temporadas():
+    a = AGORA.year % 100 if AGORA.month >= 7 else AGORA.year % 100 - 1
+    return [f"{a:02d}{a + 1:02d}", f"{a - 1:02d}{a:02d}"]
+
+
+def jogos_fd(sport_key):
+    """Resultados (e xG) da temporada atual e da anterior no football-data.co.uk."""
+    if sport_key in _jogos:
+        return _jogos[sport_key]
+    linhas = []
+    for t in _temporadas():
+        try:
+            txt = _get(f"https://www.football-data.co.uk/mmz4281/{t}/{FD[sport_key]}.csv").decode("utf-8-sig", "replace")
+            for r in csv.DictReader(io.StringIO(txt)):
+                if r.get("FTHG") in (None, "") or not r.get("HomeTeam"):
+                    continue
+                d = datetime.strptime(r["Date"], "%d/%m/%Y" if len(r["Date"]) == 10 else "%d/%m/%y").replace(tzinfo=timezone.utc)
+                linhas.append({"data": d, "casa": r["HomeTeam"], "fora": r["AwayTeam"], "gc": int(r["FTHG"]), "gf": int(r["FTAG"]),
+                               "xgc": float(r["HxG"]) if r.get("HxG") else None, "xgf": float(r["AxG"]) if r.get("AxG") else None})
+        except Exception as e:
+            print(f"  football-data {sport_key} {t}: {e}")
+    _jogos[sport_key] = sorted(linhas, key=lambda x: x["data"])
+    return _jogos[sport_key]
+
+
+def modelo(sport_key):
+    if sport_key in _modelos:
+        return _modelos[sport_key]
+    _modelos[sport_key] = None
+    j = jogos_fd(sport_key) if sport_key in FD else []
+    if len(j) < 80:
+        return None
+    try:
+        import penaltyblog as pb
+        w = pb.models.dixon_coles_weights([x["data"].replace(tzinfo=None) for x in j], xi=0.0018)
+        m = pb.models.DixonColesGoalModel([x["gc"] for x in j], [x["gf"] for x in j],
+                                          [x["casa"] for x in j], [x["fora"] for x in j], w)
+        m.fit()
+        _modelos[sport_key] = m
+    except Exception as e:
+        print(f"  modelo {sport_key}: {e}")
+    return _modelos[sport_key]
+
+
+def prob_modelo(a):
+    """Probabilidade do modelo para a seleção apostada (vencedor ou total de gols)."""
+    m = modelo(a.get("sport_key", ""))
+    if not m:
+        return None, None
+    times = sorted({x["casa"] for x in jogos_fd(a["sport_key"])} | {x["fora"] for x in jogos_fd(a["sport_key"])})
+    h, f = casar(a["casa_time"], times), casar(a["fora_time"], times)
+    if not h or not f or h == f:
+        return None, None
+    g = m.predict(h, f)
+    sel = a["selecao"]
+    if a["mercado"] == "h2h":
+        ph, pd_, pa = g.home_draw_away
+        return {a["casa_time"]: ph, "Draw": pd_, a["fora_time"]: pa}.get(sel), (h, f)
+    if a["mercado"] == "totals":
+        lado, linha = sel.rsplit(" ", 1)
+        return g.total_goals("over" if lado == "Over" else "under", float(linha)), (h, f)
+    return None, (h, f)
+
+
+# ---------------------------------------------------------------- 3. coleta
+def espn_evento(a):
+    liga = ESPN.get(a.get("sport_key", ""))
+    if not liga:
+        return None, None
+    ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00"))
+    for d in {ini.strftime("%Y%m%d"), (ini - timedelta(hours=6)).strftime("%Y%m%d")}:
+        try:
+            sb = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/scoreboard?dates={d}"))
+        except Exception:
+            continue
+        for ev in sb.get("events", []):
+            comp = ev.get("competitions", [{}])[0].get("competitors", [])
+            nomes = [c.get("team", {}).get("displayName", "") for c in comp]
+            if casar(a["casa_time"], nomes, 0.7) and casar(a["fora_time"], nomes, 0.7):
+                return liga, ev["id"]
+    return liga, None
+
+
+def coletar_espn(a):
+    liga, eid = espn_evento(a)
+    if not eid:
+        return {}
+    try:
+        s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+    except Exception:
+        return {}
+    out = {"fonte": f"ESPN ({liga})"}
+    forma = []
+    for t in s.get("lastFiveGames", []):
+        jogos = [f"{e.get('gameDate', '')[:10]} {e.get('gameResult', '?')} {e.get('score', '')} "
+                 f"{'fora' if e.get('atVs') == '@' else 'casa'} vs {(e.get('opponent') or {}).get('displayName', '?')}"
+                 for e in t.get("events", [])]
+        forma.append(f"{t.get('team', {}).get('displayName')}: " + "; ".join(jogos))
+    out["ultimos_5"] = forma
+    tab = []
+    for grp in s.get("standings", {}).get("groups", []):
+        for e in grp.get("standings", {}).get("entries", []):
+            nome = e.get("team", "") if isinstance(e.get("team"), str) else (e.get("team") or {}).get("displayName", "")
+            if casar(a["casa_time"], [nome], 0.7) or casar(a["fora_time"], [nome], 0.7):
+                st = {x.get("name"): x.get("displayValue") for x in e.get("stats", [])}
+                tab.append(f"{nome}: {st.get('rank', '?')}º, {st.get('points', '?')} pts em {st.get('gamesPlayed', '?')} jogos, saldo {st.get('pointDifferential', '?')}")
+    out["tabela"] = tab
+    les = []
+    for t in s.get("injuries", []):
+        for i in t.get("injuries", []):
+            les.append(f"{t.get('team', {}).get('displayName')}: {i.get('athlete', {}).get('displayName')} - {i.get('status')}"
+                       + (f" ({i.get('details', {}).get('type')})" if i.get("details", {}).get("type") else ""))
+    out["lesoes"] = les[:20]
+    esc = []
+    for r in s.get("rosters", []):
+        tit = [p.get("athlete", {}).get("displayName") for p in r.get("roster", []) if p.get("starter")]
+        if tit:
+            esc.append(f"{r.get('team', {}).get('displayName')} (titulares confirmados): " + ", ".join(tit))
+    out["escalacoes"] = esc
+    return out
+
+
+def xg_recente(a, pares):
+    """Média de gols e xG nos últimos 6 jogos de cada time (football-data)."""
+    if not pares:
+        return []
+    j, res = jogos_fd(a["sport_key"]), []
+    for t in pares:
+        ult = [x for x in j if t in (x["casa"], x["fora"])][-6:]
+        if not ult:
+            continue
+        gp = sum(x["gc"] if x["casa"] == t else x["gf"] for x in ult) / len(ult)
+        gs = sum(x["gf"] if x["casa"] == t else x["gc"] for x in ult) / len(ult)
+        xs = [(x["xgc"] if x["casa"] == t else x["xgf"], x["xgf"] if x["casa"] == t else x["xgc"]) for x in ult if x["xgc"] is not None]
+        txt = f"{t} (últimos {len(ult)} jogos): {gp:.2f} gols pró e {gs:.2f} contra por jogo"
+        if xs:
+            txt += f"; xG {sum(p for p, _ in xs) / len(xs):.2f} pró e {sum(c for _, c in xs) / len(xs):.2f} contra"
+        res.append(txt)
+    return res
+
+
+def noticias(a, dias=4, por_time=5):
+    """Google Notícias, só de fontes da lista FONTES, dos últimos dias, sem repetidas, ordenadas por relevância."""
+    br = a.get("sport_key", "").startswith(("soccer_brazil", "soccer_conmebol"))
+    idiomas = [("pt-BR", "BR", "BR:pt-419")] if br else [("en-GB", "GB", "GB:en"), ("pt-BR", "BR", "BR:pt-419")]
+    vistos, todas = [], []
+    for time_ in (a["casa_time"], a["fora_time"]):
+        itens = []
+        for hl, gl, ceid in idiomas:
+            esporte = "futebol" if hl == "pt-BR" and a.get("sport_key", "").startswith("soccer") else ""
+            q = urllib.parse.quote(f'"{time_}" {esporte} when:{dias}d'.replace("  ", " "))
+            try:
+                xml = _get(f"https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={ceid}")
+                raiz = ET.fromstring(xml)
+            except Exception:
+                continue
+            for it in raiz.iter("item"):
+                src = it.find("source")
+                dom = urllib.parse.urlparse(src.get("url", "") if src is not None else "").netloc.replace("www.", "")
+                peso = next((p for d, p in FONTES.items() if dom == d or dom.endswith("." + d)), 0)
+                if not peso:
+                    continue
+                titulo = re.sub(r"\s+-\s+[^-]+$", "", it.findtext("title", "")).strip()
+                marca = [t for t in _norm(time_).split() if t not in STOP and len(t) > 2] or _norm(time_).split()
+                if not any(t in _norm(titulo).split() for t in marca):
+                    continue  # título não cita o time: provavelmente outro assunto
+                if re.search(r"\bwomen|\bwsl\b|feminin|femenin|\bu-?1\d|\bu-?2[13]\b|sub-?\d\d|juvenil|academy", titulo, re.I):
+                    continue  # feminino/base: outro time
+                try:
+                    quando = parsedate_to_datetime(it.findtext("pubDate"))
+                except Exception:
+                    continue
+                if AGORA - quando > timedelta(days=dias):
+                    continue
+                if any(difflib.SequenceMatcher(None, _norm(titulo), v).ratio() > 0.8 for v in vistos):
+                    continue
+                vistos.append(_norm(titulo))
+                horas = (AGORA - quando).total_seconds() / 3600
+                nota = peso + (6 if CHAVES.search(titulo) else 0) - horas / 24
+                itens.append((nota, f"[{quando:%d/%m} | {src.text if src is not None else dom}] {titulo}"))
+        todas += [t for _, t in sorted(itens, reverse=True)[:por_time]]
+    return todas
+
+
+_elo = None
+
+
+def elo(a):
+    global _elo
+    if not a.get("sport_key", "").startswith("soccer"):
+        return []
+    if _elo is None:
+        _elo = {}
+        try:
+            txt = _get(f"http://api.clubelo.com/{AGORA:%Y-%m-%d}", timeout=15).decode()
+            _elo = {r["Club"]: (r["Elo"], r["Rank"]) for r in csv.DictReader(io.StringIO(txt))}
+        except Exception:
+            pass
+    out = []
+    for t in (a["casa_time"], a["fora_time"]):
+        k = casar(t, list(_elo))
+        if k:
+            out.append(f"{t}: Elo {float(_elo[k][0]):.0f} (ranking mundial {_elo[k][1]})")
+    return out
+
+
+# ---------------------------------------------------------------- 5. parecer (Gemini / GitHub Models)
+INSTRUCOES = """Você é um analista de apostas esportivas (sharp). Objetivo: EV+ real, não acertar mais. "NÃO APOSTAR" é resposta válida e frequente.
+REGRAS:
+- Use SOMENTE os dados abaixo. Você NÃO tem acesso à internet. Nunca invente escalação, lesão, placar, data ou notícia.
+- ETAPA 1 (refino): das notícias e dados, liste só FATOS relevantes para o jogo (lesões, suspensões, escalação, técnico, forma, motivação),
+  cada um com a fonte e a data. Descarte boatos, opiniões, notícias velhas ou de outro jogo, e repetições. Se fontes se contradizem, diga.
+- ETAPA 2 (análise): parta da probabilidade de MERCADO (Shin, casas sharp). Ajuste no máximo poucos pontos percentuais e só por fatos
+  confirmados na etapa 1. O modelo Dixon-Coles é uma segunda opinião; amostra pequena = peso pequeno.
+- EV = prob_final x odd - 1. EV calculado acima de +15% em mercado principal é provável erro: seja cético.
+- Odds acima de 3,50 historicamente enganam mais (viés favorito-zebra).
+Responda APENAS com um JSON válido, em português do Brasil, neste formato:
+{"fatos":[{"fato":"...","fonte":"...","data":"dd/mm","confianca":"alta|media|baixa"}],
+ "faltando":"dados importantes que não vieram",
+ "analise":"3 a 6 frases objetivas",
+ "prob_final":0.00,
+ "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
+ "odd_minima":0.00,
+ "confianca":"alta|media|baixa",
+ "resumo":"1 frase para notificação no celular"}"""
+
+
+def _json_da_resposta(txt):
+    txt = re.sub(r"^```(?:json)?|```$", "", txt.strip(), flags=re.M).strip()
+    i, f = txt.find("{"), txt.rfind("}")
+    return json.loads(txt[i:f + 1])
+
+
+def gemini(prompt):
+    chave = os.environ.get("GEMINI_API_KEY")
+    if not chave:
+        raise RuntimeError("sem GEMINI_API_KEY")
+    corpo = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}).encode()
+    modelos = [m for m in os.environ.get("GEMINI_MODEL", "gemini-3.5-flash,gemini-flash-latest,gemini-3.5-flash-lite").split(",") if m]
+    ultimo = None
+    for modelo_ in modelos:
+        for tentativa in range(3):
+            req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modelo_}:generateContent",
+                                         corpo, {"x-goog-api-key": chave, "Content-Type": "application/json"})
+            try:
+                with urllib.request.urlopen(req, timeout=150) as r:
+                    d = json.load(r)
+                txt = "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+                return _json_da_resposta(txt), f"Gemini ({modelo_})"
+            except urllib.error.HTTPError as e:
+                ultimo = e
+                if e.code in (500, 502, 503, 504):  # sobrecarregado: espera e tenta de novo
+                    time.sleep(10 * (tentativa + 1))
+                    continue
+                break  # 429 (cota) ou 404: passa para o próximo modelo
+            except Exception as e:
+                ultimo = e
+                break
+    raise RuntimeError(f"Gemini falhou: {ultimo}")
+
+
+def github_models(prompt):
+    tok = os.environ.get("GITHUB_TOKEN")
+    if not tok:
+        raise RuntimeError("sem GITHUB_TOKEN")
+    modelo_ = os.environ.get("GITHUB_MODEL", "openai/gpt-4.1-mini")
+    corpo = {"model": modelo_, "temperature": 0.2, "messages": [{"role": "user", "content": prompt}]}
+    req = urllib.request.Request("https://models.github.ai/inference/chat/completions", json.dumps(corpo).encode(),
+                                 {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=150) as r:
+        d = json.load(r)
+    return _json_da_resposta(d["choices"][0]["message"]["content"]), f"GitHub Models ({modelo_})"
+
+
+_ia_falhou = set()
+
+
+def parecer(prompt):
+    erros = []
+    for nome, f in (("gemini", gemini), ("github", github_models)):
+        if nome in _ia_falhou:
+            continue
+        try:
+            return f(prompt)
+        except Exception as e:
+            erros.append(f"{nome}: {str(e)[:120]}")
+            if "sem " in str(e) or nome == "gemini" and "429" in str(e):
+                _ia_falhou.add(nome)  # cota do dia acabou: não insiste
+    raise RuntimeError("; ".join(erros))
+
+
+def montar_prompt(a, info):
+    mi = a.get("mercado_info") or {}
+    linhas = [INSTRUCOES, "", "=== JOGO ===",
+              f"Agora: {AGORA:%d/%m/%Y %H:%M} UTC | Jogo: {a['jogo']} | {a['esporte']} - {a['liga']} | início {a['inicio']} (UTC)",
+              f"Mercado: {a['mercado']} | Aposta em análise: {a['selecao']} @ {a['odd']} na {a['casa']}",
+              f"Odds da Pinnacle (casa sharp): {mi.get('odds_referencia') or 'não disponíveis'}",
+              f"Melhor odd por lado: {json.dumps({k: v['odd'] for k, v in (mi.get('melhores') or {}).items()}, ensure_ascii=False)}",
+              f"Prob. de mercado pelo método de Shin: {info['p_mercado']:.1%}",
+              f"Prob. do modelo Dixon-Coles (temporada atual + anterior, com peso maior p/ jogos recentes): "
+              + (f"{info['p_modelo']:.1%}" if info.get("p_modelo") is not None else "não disponível para este jogo"),
+              f"Prob. combinada (70% mercado + 30% modelo): {info['p_final']:.1%} -> EV ajustado {info['ev_ajustado']:+.1%}", "",
+              "=== DADOS COLETADOS ==="]
+    for titulo, chave in (("Últimos 5 jogos (ESPN)", "ultimos_5"), ("Tabela (ESPN)", "tabela"), ("Lesões (ESPN)", "lesoes"),
+                          ("Escalações (ESPN)", "escalacoes"), ("Gols e xG recentes (football-data.co.uk)", "xg"),
+                          ("Força Elo (clubelo.com)", "elo"), ("Notícias de fontes confiáveis (Google Notícias)", "noticias")):
+        v = info.get(chave) or []
+        linhas.append(f"{titulo}:" + ("".join(f"\n- {x}" for x in v) if v else " nenhum dado"))
+    return "\n".join(linhas)
+
+
+# ---------------------------------------------------------------- orquestração
+def enriquecer(res, cfg):
+    """Calcula mercado/modelo para todas as apostas e pede parecer da IA para as melhores."""
+    unicas = {}
+    for a in res["apostas"]:
+        k = (a["jogo"], a["mercado"], a["selecao"])
+        if k not in unicas or a["odd"] > unicas[k]["odd"]:
+            unicas[k] = a
+    resumo = {}
+    for k, a in unicas.items():
+        mi = a.get("mercado_info") or {}
+        base = mi.get("odds_referencia") or {n: m["odd"] for n, m in (mi.get("melhores") or {}).items()}
+        p_merc = prob_shin(base).get(a["selecao"]) or a["prob"]
+        try:
+            p_mod, pares = prob_modelo(a)
+        except Exception as e:
+            print(f"  modelo {a['jogo']}: {e}")
+            p_mod, pares = None, None
+        p_fin = 0.7 * p_merc + 0.3 * p_mod if p_mod is not None else p_merc
+        ev = p_fin * a["odd"] - 1
+        resumo[k] = {"p_mercado": round(p_merc, 4), "p_modelo": round(p_mod, 4) if p_mod is not None else None,
+                     "p_final": round(p_fin, 4), "ev_ajustado": round(ev, 4), "pares": pares,
+                     "selo": "confirmada" if ev >= cfg["ev_minimo"] else "descartada"}
+    # parecer da IA só para as melhores confirmadas (cota grátis é pequena)
+    fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
+    n = int(cfg.get("analises_por_busca", 5))
+    for i, k in enumerate(fila[:n]):
+        a, info = unicas[k], resumo[k]
+        print(f"  analisando {a['jogo']} - {a['selecao']} ...", flush=True)
+        try:
+            info.update(coletar_espn(a))
+        except Exception as e:
+            print(f"    ESPN: {e}")
+        info["xg"] = xg_recente(a, info.get("pares"))
+        info["elo"] = elo(a)
+        try:
+            info["noticias"] = noticias(a)
+        except Exception as e:
+            info["noticias"] = []
+            print(f"    notícias: {e}")
+        try:
+            p, fonte_ia = parecer(montar_prompt(a, info))
+            info["parecer"] = p
+            info["ia"] = fonte_ia
+        except Exception as e:
+            info["parecer_erro"] = str(e)[:300]
+            print(f"    IA: {e}")
+        if i < n - 1:
+            time.sleep(13)  # respeita o limite por minuto do plano grátis
+    for a in res["apostas"]:
+        info = resumo.get((a["jogo"], a["mercado"], a["selecao"]))
+        if info:
+            a["analise"] = {k: v for k, v in info.items() if k != "pares"}
+    res["analista"] = {"rodou": AGORA.isoformat(), "analisadas": sum(1 for v in resumo.values() if "parecer" in v),
+                       "confirmadas": sum(1 for v in resumo.values() if v["selo"] == "confirmada"),
+                       "descartadas": sum(1 for v in resumo.values() if v["selo"] == "descartada")}
+    return res

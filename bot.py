@@ -206,7 +206,10 @@ def registrar_planilha(res):
         vistos.add(chave)
         plan.append({**{k: a[k] for k in ("evento_id", "sport_key", "esporte", "liga", "jogo", "casa_time", "fora_time",
                                           "inicio", "mercado", "selecao", "casa", "odd", "odd_justa", "prob", "ev", "stake")},
-                     "detectada": res["atualizado"], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0})
+                     "detectada": res["atualizado"], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0,
+                     "selo": (a.get("analise") or {}).get("selo", ""),
+                     "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
+                     "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", "")})
         novas += 1
     salvar_planilha(plan)
     return novas
@@ -351,34 +354,50 @@ def alertar(cfg, res):
     """Manda no Telegram/WhatsApp as value bets novas acima do EV de alerta (uma por seleção, melhor odd)."""
     if not canais(cfg):
         return 0
-    ja = set(json.loads(ALERTADOS.read_text(encoding="utf-8"))) if ALERTADOS.exists() else set()
+    teste = "--reenviar" in sys.argv  # teste: manda mesmo as já avisadas e não marca como avisadas
+    ja = set() if teste else (set(json.loads(ALERTADOS.read_text(encoding="utf-8"))) if ALERTADOS.exists() else set())
     melhores = {}
     for a in res["apostas"]:
         k = f"{a['jogo']}|{a['mercado']}|{a['selecao']}"
-        if a["ev"] >= cfg.get("alerta_ev_minimo", 0.04) and k not in ja:
+        an = a.get("analise") or {}
+        if an.get("selo") == "descartada":
+            continue  # o analista (Shin + modelo) não confirmou valor
+        if "NAO" in (an.get("parecer") or {}).get("veredito", "").upper().replace("Ã", "A"):
+            continue  # a IA leu os fatos e mandou não apostar
+        ev_ref = an.get("ev_ajustado", a["ev"])
+        if ev_ref >= cfg.get("alerta_ev_minimo", 0.04) and k not in ja:
             melhores.setdefault(k, []).append(a)
     novas = []
     for k, lst in melhores.items():
         lst.sort(key=lambda x: -x["odd"])
         novas.append((k, lst[0], [x["casa"] for x in lst[1:]]))
-    novas.sort(key=lambda t: -t[1]["ev"])
+    novas.sort(key=lambda t: -(t[1].get("analise") or {}).get("ev_ajustado", t[1]["ev"]))
     novas = novas[: cfg.get("max_alertas", 5)]
     if not novas:
         return 0
-    linhas = [("Value bets" + (" (DEMO, dados falsos)" if res.get("demo") else ""), True)]
+    linhas = [("Value bets" + (" (DEMO, dados falsos)" if res.get("demo") else "") + (" (TESTE do analista)" if teste else ""), True)]
     for k, a, outras in novas:
         ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR)
         sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]
         linhas += [("", False), (f"{a['esporte']} - {a['liga']}", False), (f"{a['jogo']} ({ini:%d/%m %H:%M})", False),
                    (f"{MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} na {a['casa']}", True),
                    (f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f} | stake R$ {a['stake']:.2f}", False)]
+        an = a.get("analise") or {}
+        if an:
+            mod = f" | modelo {an['p_modelo']*100:.0f}%" if an.get("p_modelo") is not None else ""
+            linhas.append((f"Mercado (Shin) {an['p_mercado']*100:.0f}%{mod} | EV ajustado {an['ev_ajustado']*100:.1f}%", False))
+        p = an.get("parecer") or {}
+        if p:
+            linhas.append((f"Analista: {p.get('veredito', '?')} (confiança {p.get('confianca', '?')})", True))
+            if p.get("resumo"):
+                linhas.append((p["resumo"], False))
         if outras:
             linhas.append(("Também em: " + ", ".join(outras[:4]) + (" e outras" if len(outras) > 4 else ""), False))
         ja.add(k)
     if cfg.get("site_url"):
         linhas += [("", False), (cfg["site_url"], False)]
     enviar(cfg, linhas)
-    if not res.get("demo"):
+    if not res.get("demo") and not teste:
         ALERTADOS.write_text(json.dumps(sorted(ja)[-3000:], ensure_ascii=False), encoding="utf-8")
     return len(novas)
 
@@ -419,6 +438,11 @@ if __name__ == "__main__":
         print(f"{a['ev']*100:5.1f}%  {a['odd']:>5}  (justa {a['odd_justa']})  {a['selecao']:<20} {a['jogo']:<35} {a['casa']}  R$ {a['stake']}")
     for e in r["erros"]:
         print("ERRO", e)
+    if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
+        import analista
+        analista.enriquecer(r, cfg)
+        CACHE.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"Analista: {r['analista']}")
     if not r["demo"]:
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
     if "--publicar" in sys.argv:

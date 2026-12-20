@@ -4,14 +4,20 @@ on:
   schedule:
     - cron: "0 11 * * *"   # todo dia às 08:00 (Brasília)
   workflow_dispatch:         # botão "Run workflow" para rodar na hora
+    inputs:
+      teste_alerta:
+        description: "Teste: reenviar alertas já avisados para o Telegram"
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ["web/**", "bot.py", "config.json", ".github/workflows/bot.yml"]
+    paths: ["web/**", "bot.py", "analista.py", "config.json", ".github/workflows/bot.yml"]
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  models: read      # IA grátis do GitHub (reserva do Gemini)
 
 concurrency:
   group: bot
@@ -30,6 +36,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalar o modelo estatístico (penaltyblog)
+        run: pip install --quiet penaltyblog
+
       - name: Buscar odds, alertar (Telegram/WhatsApp) e gerar o site
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
@@ -37,9 +46,12 @@ jobs:
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p dados
-          if [ "${{ github.event_name }}" = "push" ]; then FLAGS=""; else FLAGS="--alertar"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then FLAGS=""; else FLAGS="--alertar --analisar"; fi
+          if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
           python bot.py --auto $FLAGS --publicar web
 
       - name: Guardar planilha e apostas já avisadas
