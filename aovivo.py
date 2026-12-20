@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import bot
+import aovivo_nba
 import coletor
 from analista import casar
 
@@ -433,6 +434,7 @@ def main(minutos):
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = bot.carregar_config()
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
+    por_jogo_nba = {}
     fim = time.monotonic() + minutos * 60
     ult_fav = ult_liq = ult_git = time.monotonic() * 0
     while time.monotonic() < fim:
@@ -453,6 +455,11 @@ def main(minutos):
             ult_git = time.monotonic()
         try:
             al = checar(cfg, fav, avisados)
+            if cfg.get("aovivo_nba", True):
+                try:
+                    al += aovivo_nba.checar(cfg, avisados, por_jogo_nba)
+                except Exception as ex:
+                    print(f"nba ao vivo: {ex}", flush=True)
             if al:
                 plan = _ler(PLAN_AV, [])
             for linha, linhas in al:

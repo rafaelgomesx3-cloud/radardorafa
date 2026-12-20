@@ -53,6 +53,9 @@ def main():
     for t in sorted({p.get("tipo", "?") for p in av}):
         linhas.append((f"{t}: " + resumo([p for p in av if p.get("tipo") == t], un), False))
     linhas += [("", False), ("Comparação:", True), ("Pré-jogo: " + resumo(plan, un), False), ("Ao vivo: " + resumo(av, un), False)]
+    for esp in ("Futebol", "Basquete"):
+        linhas += [(f"{esp} pré-jogo: " + resumo([p for p in plan if p.get("esporte") == esp], un), False),
+                   (f"{esp} ao vivo: " + resumo([p for p in av if p.get("esporte", "Futebol") == esp], un), False)]
     try:
         c = json.loads(bot.CACHE.read_text(encoding="utf-8")).get("cota_restante")
         linhas.append((f"Cota The Odds API restante: {c}", False))

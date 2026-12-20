@@ -1,0 +1,213 @@
+"""Monitor ao vivo da NBA (grátis): odd da Kambi/Unibet contra o preço justo da Pinnacle ao vivo,
+filtrado pela leitura do jogo (regras do "trader de basquete ao vivo"):
+- só entra com amostra mínima (>= 6 min jogados) e longe do fim (>= 2 min restantes), nunca na prorrogação;
+- sem entrada em garbage time (4º quarto com diferença >= 20);
+- total de pontos: a projeção de ritmo (posses reais do jogo + expectativa pré-jogo) tem que concordar com a aposta;
+- vencedor/handicap: não entra contra um "run" forte e recente (>= 10 pontos de diferença nos últimos 3 min);
+- Pinnacle e Kambi precisam concordar (senão é preço velho, não valor);
+- stake fixa em unidades (0,5 / 1 / 1,5 un conforme o EV), no máximo 2 entradas por jogo.
+"""
+import json
+from datetime import datetime, timezone
+
+import analista
+import coletor
+
+LIGA_PIN = 487
+KAMBI_NBA = f"{coletor.KAMBI}/listView/basketball/nba/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true"
+ESPN_ID = {}   # evento Kambi -> id ESPN (ou None)
+PRE_TOTAL = {}  # evento Kambi -> linha de total do 1º momento visto (expectativa de pontos)
+
+
+def pinnacle_nba():
+    """{(casa, fora): {"h2h": {home, away}, "spreads": {pontos_mandante: {home, away}}, "totals": {linha: {over, under}}}}"""
+    reg = {}
+    for m in coletor._json(f"{coletor.PIN}/sports/4/matchups/live"):
+        if m.get("type") != "matchup" or m.get("units") != "Regular" or (m.get("league") or {}).get("id") != LIGA_PIN:
+            continue
+        ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
+        if "home" in ps and "away" in ps:
+            reg[m["id"]] = (ps["home"], ps["away"])
+    out = {}
+    if not reg:
+        return out
+    for mk in coletor._json(f"{coletor.PIN}/sports/4/markets/live/straight"):
+        mid = mk.get("matchupId")
+        if mid not in reg or mk.get("period") != 0 or mk.get("status") != "open":
+            continue
+        j = out.setdefault(reg[mid], {"h2h": {}, "spreads": {}, "totals": {}})
+        pr = mk.get("prices", [])
+        if mk["type"] == "moneyline" and not mk.get("isAlternate"):
+            j["h2h"] = {p["designation"]: coletor._dec(p["price"]) for p in pr}
+        elif mk["type"] == "spread":
+            d = {p["designation"]: p for p in pr}
+            if "home" in d and "away" in d and d["home"].get("points") is not None:
+                j["spreads"][float(d["home"]["points"])] = {"home": coletor._dec(d["home"]["price"]), "away": coletor._dec(d["away"]["price"])}
+        elif mk["type"] == "total" and pr and pr[0].get("points") is not None:
+            j["totals"][float(pr[0]["points"])] = {p["designation"]: coletor._dec(p["price"]) for p in pr}
+    return out
+
+
+def _espn(e):
+    """Últimos 3 min (pontos de cada time) e problemas de falta, pelo play-by-play/box score da ESPN."""
+    eid = ESPN_ID.get(e["id"], "?")
+    if eid == "?":
+        try:
+            _, eid = analista.espn_evento({"sport_key": "basketball_nba", "inicio": e["start"],
+                                           "casa_time": e["homeName"], "fora_time": e["awayName"]})
+        except Exception:
+            eid = None
+        ESPN_ID[e["id"]] = eid
+    if not eid:
+        return None
+    s = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={eid}"))
+    comp = s.get("header", {}).get("competitions", [{}])[0]
+    id_casa = next((c["team"]["id"] for c in comp.get("competitors", []) if c.get("homeAway") == "home"), None)
+    jogadas = []
+    for p in s.get("plays", []):
+        try:
+            q = int(p["period"]["number"])
+            mm, ss = (p.get("clock", {}).get("displayValue") or "0:0").split(":")
+            restante = int(mm) * 60 + float(ss)
+        except Exception:
+            continue
+        dur = 720 if q <= 4 else 300
+        decorrido = (min(q, 4) - 1) * 720 + max(q - 4, 0) * 300 + (dur - restante)
+        if p.get("scoringPlay"):
+            jogadas.append((decorrido, (p.get("team") or {}).get("id") == id_casa, int(p.get("scoreValue") or 0)))
+    agora = max([j[0] for j in jogadas], default=0)
+    ult = [j for j in jogadas if j[0] >= agora - 180]
+    pc, pf = sum(v for t, c, v in ult if c), sum(v for t, c, v in ult if not c)
+    faltas = []
+    for t in s.get("boxscore", {}).get("players", []):
+        for grp in t.get("statistics", []):
+            rot = [k.upper() for k in grp.get("labels") or grp.get("keys") or []]
+            if "PF" not in rot:
+                continue
+            i = rot.index("PF")
+            for a in grp.get("athletes", []):
+                try:
+                    pf_ = int(a["stats"][i])
+                except Exception:
+                    continue
+                if a.get("starter") and pf_ >= 4:
+                    faltas.append(f"{a['athlete']['displayName']} ({t['team']['abbreviation']}) {pf_} faltas")
+    return {"ult3_casa": pc, "ult3_fora": pf, "faltas": faltas, "amostra_min": round(min(agora, 180) / 60, 1) if jogadas else 0}
+
+
+def _stake_un(evp):
+    return 0.5 if evp < 0.06 else 1.0 if evp < 0.10 else 1.5
+
+
+def checar(cfg, avisados, por_jogo):
+    try:
+        evs = coletor._json(KAMBI_NBA).get("events", [])
+    except Exception:
+        return []
+    if not evs:
+        return []
+    try:
+        pin = pinnacle_nba()
+    except Exception as ex:
+        print(f"pinnacle nba: {ex}", flush=True)
+        return []
+    alertas, ev_min, ev_max = [], cfg.get("aovivo_ev_minimo", 0.03), cfg.get("ev_maximo", 0.15)
+    for x in evs:
+        e, ld = x["event"], x.get("liveData") or {}
+        clock, placar = ld.get("matchClock") or {}, ld.get("score") or {}
+        try:
+            pc, pf = int(placar["home"]), int(placar["away"])
+            dec = float(clock.get("minute", 0)) + float(clock.get("second", 0)) / 60
+        except Exception:
+            continue
+        if str(clock.get("periodId", "")).upper().startswith("OVERTIME") or dec > 48:
+            continue
+        restante, q = 48 - dec, min(int(dec // 12) + 1, 4)
+        chave_pin = next((k for k in pin if analista.casar(e["homeName"], [k[0]], 0.6) and analista.casar(e["awayName"], [k[1]], 0.6)), None)
+        if not chave_pin or dec < 6 or restante < 2:
+            continue
+        if q == 4 and abs(pc - pf) >= 20:
+            continue  # garbage time
+        if por_jogo.get(e["id"], 0) >= 2:
+            continue  # teto de entradas por jogo
+        try:
+            of = coletor.kambi_ofertas(e)
+        except Exception:
+            continue
+        P = pin[chave_pin]
+        tot_pin = min(P["totals"], key=lambda l: abs(P["totals"][l]["over"] - P["totals"][l]["under"]), default=None)
+        if e["id"] not in PRE_TOTAL and tot_pin:
+            PRE_TOTAL[e["id"]] = tot_pin  # linha do 1º momento visto = expectativa de pontos
+        try:
+            esp = _espn(e)
+        except Exception:
+            esp = None
+        cands = []  # (mercado, tipo, rotulo, odd, p_justa, p_kambi, lado)
+        for linha, lados in P["totals"].items():
+            k = of["totals"].get(linha)
+            if not k or len(k) != 2:
+                continue
+            pj = coletor._shin({"Over": lados["over"], "Under": lados["under"]})
+            pk = coletor._shin(k)
+            for lado, odd in k.items():
+                cands.append(("totals", "Total de pontos", f"{lado} {linha:g}", odd, pj[lado], pk[lado], lado))
+        for linha, lados in P["spreads"].items():
+            k = of["spreads"].get(linha)
+            if not k or len(k) != 2:
+                continue
+            pj, pk = coletor._shin(lados), coletor._shin(k)
+            nomes = {"home": f"{e['homeName']} {linha:+g}", "away": f"{e['awayName']} {-linha:+g}"}
+            for lado, odd in k.items():
+                cands.append(("spreads", "Handicap", nomes[lado], odd, pj[lado], pk[lado], lado))
+        if len(P["h2h"]) == 2 and len(of["h2h"]) == 2:
+            pj = coletor._shin(P["h2h"])
+            kk = {"home": of["h2h"].get(e["homeName"]), "away": of["h2h"].get(e["awayName"])}
+            if None not in kk.values():
+                pk = coletor._shin(kk)
+                for lado, odd in kk.items():
+                    cands.append(("h2h", "Vencedor", e["homeName"] if lado == "home" else e["awayName"], odd, pj[lado], pk[lado], lado))
+        # ritmo: pontos por minuto do jogo misturados com a expectativa (linha do 1º momento visto)
+        esperado = PRE_TOTAL.get(e["id"]) or tot_pin
+        ritmo_jogo = (pc + pf) / dec
+        ritmo = 0.5 * ritmo_jogo + 0.5 * (esperado / 48 if esperado else ritmo_jogo)
+        projecao = pc + pf + ritmo * restante
+        for merc, tipo, rot, odd, pj, pk, lado in cands:
+            evp = pj * odd - 1
+            if not (ev_min <= evp <= ev_max) or not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
+                continue
+            if abs(pj - pk) > cfg.get("aovivo_divergencia_max", 0.10):
+                continue  # Pinnacle e Kambi discordam demais: preço velho/suspenso, não valor
+            if merc == "totals":
+                linha = float(rot.split()[-1])
+                if (lado == "Over" and projecao < linha) or (lado == "Under" and projecao > linha):
+                    continue  # ritmo do jogo não sustenta a entrada
+            elif esp and esp["amostra_min"] >= 3:
+                contra = (esp["ult3_fora"] - esp["ult3_casa"]) if lado == "home" else (esp["ult3_casa"] - esp["ult3_fora"])
+                if contra >= 10:
+                    continue  # não entra contra um run forte em andamento
+            q_txt = f"Q{q} {int((q * 12 - dec))}:{int(((q * 12 - dec) % 1) * 60):02d}"
+            chave = f"nba|{e['id']}|{merc}|{rot}|Q{q}"
+            if chave in avisados:
+                continue
+            avisados.append(chave)
+            por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
+            un = _stake_un(evp)
+            stake = un * cfg.get("unidade", 100)
+            leitura = (f"Ritmo: {ritmo_jogo * 48:.0f} pts/48min no jogo | projeção final {projecao:.0f}"
+                       + (f" | últimos 3 min: {e['homeName']} {esp['ult3_casa']} x {esp['ult3_fora']} {e['awayName']}" if esp else "")
+                       + (f" | faltas: {', '.join(esp['faltas'][:3])}" if esp and esp["faltas"] else ""))
+            linha_plan = {"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": "NBA",
+                          "sport_key": "basketball_nba", "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
+                          "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": tipo, "mercado": merc, "selecao": rot,
+                          "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
+                          "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
+                          "placar_alerta": f"{pc} x {pf}", "momento": leitura, "placar": "", "resultado": "pendente",
+                          "lucro": 0.0, "lucro_unidade": 0.0}
+            alertas.append((linha_plan, [("", False), (f"🔴🏀 AO VIVO NBA | {tipo}", True),
+                                         (f"{e['homeName']} {pc} x {pf} {e['awayName']} | {q_txt} restantes no quarto", False),
+                                         (leitura, False),
+                                         (f"Aposta: {rot} @ {odd:.2f} na Unibet (Kambi) | odd mínima {1 / pj * (1 + ev_min):.2f}", True),
+                                         (f"Pinnacle ao vivo: odd justa {1 / pj:.2f} | EV {evp * 100:.1f}%", False),
+                                         (f"Stake fixa: {un:g} un = R$ {stake:.0f}", True),
+                                         ("Odd ao vivo muda rápido: confira antes de apostar.", False)]))
+    return alertas
