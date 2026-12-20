@@ -109,7 +109,9 @@
   "ev_ajustado": 0.0307,
   "veredito_ia": "APOSTAR",
   "origem": "odds_api",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 117.89,
+  "stake_pct": 0.0118
  },
  {
   "evento_id": "e37452b3e3fadd50727efd890672c99b",
@@ -239,7 +241,7 @@
   "odd_justa": 2.149,
   "prob": 0.4653,
   "ev": 0.0609,
-  "stake": 237.75,
+  "stake": 51.83,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -249,7 +251,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 237.75,
+  "stake_pct": 0.0052
  },
  {
   "evento_id": "k1028754380",
@@ -295,7 +299,7 @@
   "odd_justa": 1.815,
   "prob": 0.551,
   "ev": 0.0414,
-  "stake": 232.54,
+  "stake": 50.69,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -305,7 +309,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 232.54,
+  "stake_pct": 0.0051
  },
  {
   "evento_id": "k1028754383",
@@ -407,7 +413,7 @@
   "odd_justa": 2.316,
   "prob": 0.4318,
   "ev": 0.0363,
-  "stake": 129.67,
+  "stake": 28.27,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -417,7 +423,9 @@
   "ev_ajustado": -0.0067,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 129.67,
+  "stake_pct": 0.0028
  },
  {
   "evento_id": "k1028754354",
@@ -435,7 +443,7 @@
   "odd_justa": 2.182,
   "prob": 0.4584,
   "ev": 0.0543,
-  "stake": 208.78,
+  "stake": 45.51,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -445,7 +453,9 @@
   "ev_ajustado": -0.0089,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 208.78,
+  "stake_pct": 0.0046
  },
  {
   "evento_id": "k1028754371",
@@ -491,7 +501,7 @@
   "odd_justa": 2.094,
   "prob": 0.4776,
   "ev": 0.0316,
-  "stake": 136.26,
+  "stake": 29.7,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -501,7 +511,9 @@
   "ev_ajustado": -0.0067,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 136.26,
+  "stake_pct": 0.003
  },
  {
   "evento_id": "k1028754354",
@@ -519,7 +531,7 @@
   "odd_justa": 1.915,
   "prob": 0.5221,
   "ev": 0.0442,
-  "stake": 220.78,
+  "stake": 48.13,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -529,7 +541,9 @@
   "ev_ajustado": -0.0142,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 220.78,
+  "stake_pct": 0.0048
  },
  {
   "evento_id": "k1028754354",
@@ -547,7 +561,7 @@
   "odd_justa": 1.911,
   "prob": 0.5232,
   "ev": 0.0306,
-  "stake": 157.9,
+  "stake": 34.42,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -557,7 +571,9 @@
   "ev_ajustado": -0.0016,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 157.9,
+  "stake_pct": 0.0034
  },
  {
   "evento_id": "k1028754371",
@@ -603,7 +619,7 @@
   "odd_justa": 1.806,
   "prob": 0.5537,
   "ev": 0.0466,
-  "stake": 261.65,
+  "stake": 57.04,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -613,7 +629,9 @@
   "ev_ajustado": -0.005,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 261.65,
+  "stake_pct": 0.0057
  },
  {
   "evento_id": "k1028754354",
@@ -631,7 +649,7 @@
   "odd_justa": 1.706,
   "prob": 0.586,
   "ev": 0.0432,
-  "stake": 276.7,
+  "stake": 60.32,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -641,7 +659,9 @@
   "ev_ajustado": -0.0023,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 276.7,
+  "stake_pct": 0.006
  },
  {
   "evento_id": "k1028754354",
@@ -659,7 +679,7 @@
   "odd_justa": 1.629,
   "prob": 0.614,
   "ev": 0.0254,
-  "stake": 189.29,
+  "stake": 41.27,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -669,7 +689,9 @@
   "ev_ajustado": 0.0034,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 189.29,
+  "stake_pct": 0.0041
  },
  {
   "evento_id": "k1028754380",
@@ -771,7 +793,7 @@
   "odd_justa": 1.873,
   "prob": 0.5339,
   "ev": 0.0465,
-  "stake": 242.27,
+  "stake": 52.81,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -781,7 +803,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 242.27,
+  "stake_pct": 0.0053
  },
  {
   "evento_id": "k1028754380",
@@ -865,7 +889,9 @@
   "ev_ajustado": 0.0616,
   "veredito_ia": "NAO APOSTAR",
   "origem": "odds_api",
-  "desajustada": true
+  "desajustada": true,
+  "stake_kelly": 95.84,
+  "stake_pct": 0.0096
  },
  {
   "evento_id": "k1028754364",
@@ -883,7 +909,7 @@
   "odd_justa": 2.31,
   "prob": 0.4329,
   "ev": 0.052,
-  "stake": 181.82,
+  "stake": 19.32,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -893,7 +919,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 181.82,
+  "stake_pct": 0.0019
  },
  {
   "evento_id": "k1028754364",
@@ -911,7 +939,7 @@
   "odd_justa": 2.338,
   "prob": 0.4278,
   "ev": 0.0395,
-  "stake": 138.08,
+  "stake": 14.67,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -921,7 +949,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 138.08,
+  "stake_pct": 0.0015
  },
  {
   "evento_id": "k1028754364",
@@ -939,7 +969,7 @@
   "odd_justa": 2.17,
   "prob": 0.4608,
   "ev": 0.0368,
-  "stake": 147.26,
+  "stake": 15.65,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -949,7 +979,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 147.26,
+  "stake_pct": 0.0016
  },
  {
   "evento_id": "k1028754364",
@@ -967,7 +999,7 @@
   "odd_justa": 2.13,
   "prob": 0.4695,
   "ev": 0.047,
-  "stake": 191.2,
+  "stake": 20.32,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -977,7 +1009,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 191.2,
+  "stake_pct": 0.002
  },
  {
   "evento_id": "k1028754364",
@@ -995,7 +1029,7 @@
   "odd_justa": 1.98,
   "prob": 0.505,
   "ev": 0.0605,
-  "stake": 275.15,
+  "stake": 29.24,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1005,7 +1039,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 275.15,
+  "stake_pct": 0.0029
  },
  {
   "evento_id": "k1028754364",
@@ -1023,7 +1059,7 @@
   "odd_justa": 2.019,
   "prob": 0.4954,
   "ev": 0.0402,
-  "stake": 182.91,
+  "stake": 19.44,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1033,7 +1069,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 182.91,
+  "stake_pct": 0.0019
  },
  {
   "evento_id": "k1028754364",
@@ -1051,7 +1089,7 @@
   "odd_justa": 1.931,
   "prob": 0.518,
   "ev": 0.0463,
-  "stake": 227.09,
+  "stake": 24.13,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1061,7 +1099,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 227.09,
+  "stake_pct": 0.0024
  },
  {
   "evento_id": "k1028754364",
@@ -1079,7 +1119,7 @@
   "odd_justa": 1.887,
   "prob": 0.5301,
   "ev": 0.0442,
-  "stake": 227.88,
+  "stake": 24.21,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1089,7 +1129,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 227.88,
+  "stake_pct": 0.0024
  },
  {
   "evento_id": "k1028754364",
@@ -1107,7 +1149,7 @@
   "odd_justa": 1.846,
   "prob": 0.5418,
   "ev": 0.0457,
-  "stake": 245.64,
+  "stake": 26.1,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1117,7 +1159,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 245.64,
+  "stake_pct": 0.0026
  },
  {
   "evento_id": "k1028754364",
@@ -1135,7 +1179,7 @@
   "odd_justa": 1.774,
   "prob": 0.5638,
   "ev": 0.0431,
-  "stake": 253.4,
+  "stake": 26.93,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1145,7 +1189,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 253.4,
+  "stake_pct": 0.0027
  },
  {
   "evento_id": "k1028754364",
@@ -1163,7 +1209,7 @@
   "odd_justa": 1.731,
   "prob": 0.5778,
   "ev": 0.0457,
-  "stake": 282.32,
+  "stake": 30.0,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1173,7 +1219,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 282.32,
+  "stake_pct": 0.003
  },
  {
   "evento_id": "k1028754364",
@@ -1191,7 +1239,7 @@
   "odd_justa": 2.31,
   "prob": 0.4329,
   "ev": 0.052,
-  "stake": 181.82,
+  "stake": 19.32,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1201,7 +1249,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 181.82,
+  "stake_pct": 0.0019
  },
  {
   "evento_id": "k1028754364",
@@ -1219,7 +1269,7 @@
   "odd_justa": 2.338,
   "prob": 0.4278,
   "ev": 0.0395,
-  "stake": 138.08,
+  "stake": 14.67,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1229,7 +1279,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 138.08,
+  "stake_pct": 0.0015
  },
  {
   "evento_id": "k1028754364",
@@ -1247,7 +1299,7 @@
   "odd_justa": 2.17,
   "prob": 0.4608,
   "ev": 0.0368,
-  "stake": 147.26,
+  "stake": 15.65,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1257,7 +1309,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 147.26,
+  "stake_pct": 0.0016
  },
  {
   "evento_id": "k1028754364",
@@ -1275,7 +1329,7 @@
   "odd_justa": 2.13,
   "prob": 0.4695,
   "ev": 0.047,
-  "stake": 191.2,
+  "stake": 20.32,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1285,7 +1339,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 191.2,
+  "stake_pct": 0.002
  },
  {
   "evento_id": "k1028754364",
@@ -1303,7 +1359,7 @@
   "odd_justa": 1.98,
   "prob": 0.505,
   "ev": 0.0605,
-  "stake": 275.15,
+  "stake": 29.24,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1313,7 +1369,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 275.15,
+  "stake_pct": 0.0029
  },
  {
   "evento_id": "k1028754364",
@@ -1331,7 +1389,7 @@
   "odd_justa": 2.019,
   "prob": 0.4954,
   "ev": 0.0402,
-  "stake": 182.91,
+  "stake": 19.44,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1341,7 +1399,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 182.91,
+  "stake_pct": 0.0019
  },
  {
   "evento_id": "k1028754364",
@@ -1359,7 +1419,7 @@
   "odd_justa": 1.931,
   "prob": 0.518,
   "ev": 0.0463,
-  "stake": 227.09,
+  "stake": 24.13,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1369,7 +1429,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 227.09,
+  "stake_pct": 0.0024
  },
  {
   "evento_id": "k1028754364",
@@ -1387,7 +1449,7 @@
   "odd_justa": 1.887,
   "prob": 0.5301,
   "ev": 0.0442,
-  "stake": 227.88,
+  "stake": 24.21,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1397,7 +1459,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 227.88,
+  "stake_pct": 0.0024
  },
  {
   "evento_id": "k1028754364",
@@ -1415,7 +1479,7 @@
   "odd_justa": 1.846,
   "prob": 0.5418,
   "ev": 0.0457,
-  "stake": 245.64,
+  "stake": 26.1,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1425,7 +1489,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 245.64,
+  "stake_pct": 0.0026
  },
  {
   "evento_id": "k1028754364",
@@ -1443,7 +1509,7 @@
   "odd_justa": 1.774,
   "prob": 0.5638,
   "ev": 0.0431,
-  "stake": 253.4,
+  "stake": 26.93,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1453,7 +1519,9 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 253.4,
+  "stake_pct": 0.0027
  },
  {
   "evento_id": "k1028754364",
@@ -1471,7 +1539,7 @@
   "odd_justa": 1.731,
   "prob": 0.5778,
   "ev": 0.0457,
-  "stake": 282.32,
+  "stake": 30.0,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1481,6 +1549,8 @@
   "ev_ajustado": null,
   "veredito_ia": "",
   "origem": "coletor",
-  "desajustada": false
+  "desajustada": false,
+  "stake_kelly": 282.32,
+  "stake_pct": 0.003
  }
 ]
