@@ -1,5 +1,6 @@
 """Relatório diário do teste (Telegram): resultado das apostas desde o início do teste, por mercado e por filtro."""
 import json
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -43,6 +44,22 @@ def main():
                ("Odds desajustadas: " + resumo([p for p in plan if p.get("desajustada")], un), False),
                ("API própria (Pinnacle+Kambi): " + resumo([p for p in plan if p.get("origem") == "coletor"], un), False),
                ("The Odds API: " + resumo([p for p in plan if p.get("origem", "odds_api") == "odds_api"], un), False)]
+    # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco
+    bq = [p for p in plan if p.get("esporte") == "Basquete"]
+    if bq:
+        pos = {}
+        for p in bq:  # posição = jogo + mercado + seleção sem o número da linha (Over 108.5 e Over 110.5 = mesma posição)
+            k = (p["jogo"], p["mercado"], re.sub(r"\s*[+-]?\d+(\.\d+)?$", "", p["selecao"]))
+            pos.setdefault(k, []).append(p)
+        princ = [max(ps, key=lambda x: x.get("ev", 0)) for ps in pos.values()]
+        extra = [p for p in bq if not any(p is q for q in princ)]
+        nd = len({bot.dia_br(p) for p in bq}) or 1
+        linhas += [("", False), ("Basquete pré-jogo (volume):", True),
+                   (f"{len(bq)} apostas em {len({p['jogo'] for p in bq})} jogos ({len(bq) / nd:.0f}/dia) | {len(pos)} posições", False),
+                   ("Linha principal (maior EV): " + resumo(princ, un), False),
+                   ("Linhas extras: " + resumo(extra, un), False)]
+        for m in sorted({p["mercado"] for p in bq}):
+            linhas.append((f"  {m}: " + resumo([p for p in bq if p["mercado"] == m], un), False))
     try:
         av = [p for p in json.loads((bot.RAIZ / "dados" / "planilha_aovivo.json").read_text(encoding="utf-8"))
               if p["detectada"][:10] >= ini]
