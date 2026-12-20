@@ -271,6 +271,36 @@ def sem_duplicatas(plan, chave=lambda p: (p.get("evento_id"), p["mercado"], p["s
     return out
 
 
+def limite_linhas(cfg, p):
+    """Regra do projeto: a mesma aposta (posição) entra em no máximo N linhas (padrão 2) nos esportes da lista."""
+    if p.get("esporte", "Futebol") not in cfg.get("linhas_max_esportes", ["Basquete"]):
+        return None
+    return int(cfg.get("linhas_max_por_aposta", 2))
+
+
+def limitar_linhas(plan, cfg, agora=None):
+    """Corta as linhas além do limite em cada posição. Só tira pendentes de jogos que ainda não começaram (as de maior
+    EV ficam); histórico não mexe. Devolve (plano, chaves cortadas)."""
+    agora = agora or datetime.now(timezone.utc)
+    futura = lambda p: p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora
+    grupos = {}
+    for p in plan:
+        if limite_linhas(cfg, p) is not None:
+            grupos.setdefault(posicao(p), []).append(p)
+    cortar = []
+    for ps in grupos.values():
+        n = limite_linhas(cfg, ps[0])
+        if len(ps) <= n:
+            continue
+        fixas = [p for p in ps if not futura(p)]
+        livres = max(0, n - len(fixas))
+        cortar += sorted([p for p in ps if futura(p)], key=lambda p: -(p.get("ev") or 0))[livres:]
+    if cortar:
+        print(f"Planilha: {len(cortar)} linha(s) além do limite de linhas por aposta removida(s)")
+    ids = {id(p) for p in cortar}
+    return [p for p in plan if id(p) not in ids], {(p["evento_id"], p["mercado"], p["selecao"]) for p in cortar}
+
+
 def unificar_inicio(plan, ref=()):
     """Um horário só por jogo: o mais citado entre as linhas do jogo (e da planilha de referência), empate = o mais cedo.
     O horário que a fonte deu fica em inicio_fonte."""
@@ -442,6 +472,10 @@ def registrar_planilha(res):
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada"))})
         novas += 1
     cfg = carregar_config()
+    plan, cortadas = limitar_linhas(plan, cfg, agora)
+    if cortadas:  # linha cortada pelo limite também não vai para o Telegram
+        res["apostas"] = [a for a in res["apostas"] if (a.get("evento_id"), a["mercado"], a["selecao"]) not in cortadas]
+        novas = sum(1 for p in plan if p.get("detectada") == res["atualizado"])
     plan = equilibrar_exposicao(plan, cfg)
     st = {(p["evento_id"], p["mercado"], p["selecao"]): p["stake"] for p in plan}
     for a in res["apostas"]:  # o alerta do Telegram sai com o stake já equilibrado

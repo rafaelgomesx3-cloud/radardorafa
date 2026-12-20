@@ -949,6 +949,11 @@ def main(minutos):
             cap_j = cfg["banca"] * cfg.get("exposicao_max_jogo", 0.05)
             cap_d = cfg["banca"] * cfg.get("exposicao_max_dia", 0.30)
             for linha, linhas in al:
+                # regra do projeto: a mesma aposta em no máximo N linhas (padrão 2 no basquete)
+                n_max = bot.limite_linhas(cfg, linha)
+                if n_max is not None and sum(bot.posicao(p) == bot.posicao(linha) for p in plan) >= n_max:
+                    print(f"limite de {n_max} linhas, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+                    continue
                 # equilíbrio de capital: pré-jogo + ao vivo do mesmo jogo somados não passam do teto por jogo
                 ch = bot.chave_jogo(linha)
                 pend = [p for p in pre + plan if p.get("resultado") == "pendente"]
