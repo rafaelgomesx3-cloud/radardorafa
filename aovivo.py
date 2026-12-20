@@ -205,7 +205,9 @@ def momento_ok(m, tipo, lado, lado_fav=None):
         return False  # expulsão muda o jogo: fica de fora
     if tipo == "gols":
         if lado == "Over":
-            return (ch or 0) >= 3 or (gl or 0) >= 2 or (ca or 0) >= 2
+            if ch is None:  # sem chutes da ESPN: só com muita pressão em escanteios
+                return (ca or 0) >= 3
+            return ch >= 4 or (gl or 0) >= 2
         return (ch is not None and ch <= 2) and (gl or 0) <= 1 and (ca or 0) <= 1
     if tipo == "escanteios":
         if lado == "Over":
@@ -264,7 +266,41 @@ def perfil_times(liga_nome, casa, fora):
            "ataque forte x defesa fraca" if (forte_c and fraca_f) or (forte_f and fraca_c) else None)
     txt = [f"{n}: {t[1] / t[0]:.2f} gols feitos e {t[2] / t[0]:.2f} sofridos por jogo (média da liga {media:.2f})"
            for n, t in ((nc, tc), (nf, tf))]
-    return {"cenario": cen, "txt": txt}
+    tot = {nc: (tc[1] + tc[2]) / tc[0], nf: (tf[1] + tf[2]) / tf[0]}
+    liga_over = 2 * media >= 2.85
+    times_over = [n for n, v in tot.items() if v >= 3.0]
+    over_txt = ((f"campeonato over ({2 * media:.2f} gols/jogo)" if liga_over else "")
+                + (("; " if liga_over and times_over else "") + "times over: " + ", ".join(f"{n} ({tot[n]:.2f} gols/jogo nos seus jogos)" for n in times_over) if times_over else ""))
+    return {"cenario": cen, "txt": txt, "over": bool(liga_over or times_over), "over_txt": over_txt}
+
+
+def _melhor_over(K, P, gc, gf, cfg, ev_min):
+    """Melhor linha de Over de gols (maior EV) acima do placar atual, com Pinnacle e Kambi de acordo."""
+    melhor = None
+    for linha, k in K["gols"].items():
+        pl = P["gols"].get(linha)
+        if linha <= gc + gf or not pl or "Over" not in k or "over" not in pl or "under" not in pl or len(k) != 2:
+            continue
+        justa = coletor._shin({"Over": pl["over"], "Under": pl["under"]})
+        if abs(coletor._shin(k)["Over"] - justa["Over"]) > cfg.get("aovivo_divergencia_max", 0.10):
+            continue
+        odd = k["Over"]
+        evp = justa["Over"] * odd - 1
+        if (ev_min <= evp <= cfg.get("ev_maximo", 0.15) and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
+                and (not melhor or evp > melhor[2])):
+            melhor = (linha, odd, evp, justa["Over"])
+    return melhor
+
+
+def jogo_aberto_ok(m, atras):
+    """Quem está perdendo pressiona e quem ganha ainda chega: jogo aberto (sem expulsão)."""
+    if not m or m["verm_c"] or m["verm_f"]:
+        return False
+    a, b = ("c", "f") if atras == "casa" else ("f", "c")
+    ca_, cb_ = m.get(f"chutes_{a}"), m.get(f"chutes_{b}")
+    if ca_ is None or cb_ is None:
+        return False
+    return ca_ >= 3 and cb_ >= 1 and (ca_ + cb_ >= 5 or (m.get(f"gol_{a}") or 0) >= 1)
 
 
 def trocacao_ok(m):
@@ -378,6 +414,9 @@ def checar(cfg, fav, avisados):
         precisa = {"casa": bool(nec_c and nec_c["precisa"]), "fora": bool(nec_f and nec_f["precisa"])}
         # time que precisa do resultado e não está vencendo depois dos 60': vai para cima (Under perde sentido)
         pressao_tabela = minuto >= 60 and ((precisa["casa"] and gc <= gf) or (precisa["fora"] and gf <= gc))
+        # motivação: jogo decidido (3+ gols de diferença, ou 2 depois dos 75') -> perdedor desanima, vencedor administra
+        if abs(gc - gf) >= 3 or (abs(gc - gf) == 2 and minuto >= 75):
+            continue
 
         # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
         if cfg.get("aovivo_totais", True) and cfg.get("aovivo_totais_minuto_min", 10) <= minuto <= cfg.get("aovivo_totais_minuto_max", 80):
@@ -392,24 +431,11 @@ def checar(cfg, fav, avisados):
                 perf = perfil_times(liga, casa, fora)
                 exige = cfg.get("trocacao_exige_necessidade", True)
                 if perf and perf["cenario"] and (not exige or precisa["casa"] or precisa["fora"]):
-                    melhor = None
-                    for linha, k in K["gols"].items():
-                        pl = P["gols"].get(linha)
-                        if linha <= gc + gf or not pl or "Over" not in k or "over" not in pl or "under" not in pl or len(k) != 2:
-                            continue
-                        justa = coletor._shin({"Over": pl["over"], "Under": pl["under"]})
-                        if abs(coletor._shin(k)["Over"] - justa["Over"]) > cfg.get("aovivo_divergencia_max", 0.10):
-                            continue
-                        odd = k["Over"]
-                        evp = justa["Over"] * odd - 1
-                        if (cfg.get("trocacao_ev_minimo", 0.02) <= evp <= cfg.get("ev_maximo", 0.15)
-                                and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
-                                and (not melhor or evp > melhor[2])):
-                            melhor = (linha, odd, evp, justa["Over"])
+                    melhor = _melhor_over(K, P, gc, gf, cfg, cfg.get("trocacao_ev_minimo", 0.02))
                     if melhor:
                         linha, odd, evp, pj = melhor
                         avisados.append(f"{ev['id']}|trocacao|{gc}-{gf}")
-                        avisados.append(f"{ev.get('id')}|gols|Over{linha}|{gc}-{gf}")  # não repete como alerta comum de gols
+                        avisados.append(f"{ev.get('id')}|gols|Over|{gc}-{gf}")  # não repete como alerta comum de gols
                         alertas.append((_linha(cfg, e, liga, "Trocação", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
                                         [("", False), (f"🔴⚔️ AO VIVO | JOGO DE TROCAÇÃO ({liga})", True),
                                          (f"{casa} {gc} x {gf} {fora} | {minuto}' | cenário: {perf['cenario']}", False),
@@ -421,6 +447,33 @@ def checar(cfg, fav, avisados):
                                          (_stake(cfg, evp, odd), True),
                                          ("Odd ao vivo muda rápido: confira antes de apostar.", False)]))
 
+            # ---- JOGO ABERTO: 1 ou 2 gols de diferença, quem perde PRECISA da vitória e pressiona, quem ganha ainda chega,
+            #      em campeonato/times de muitos gols -> tende a sair mais gol
+            atras = "casa" if gc < gf else "fora" if gf < gc else None
+            k_ab = f"{ev['id']}|aberto|{gc}-{gf}"
+            if (cfg.get("aovivo_jogo_aberto", True) and atras and abs(gc - gf) <= 2 and k_ab not in avisados
+                    and cfg.get("aberto_minuto_min", 20) <= minuto <= cfg.get("aberto_minuto_max", 75)
+                    and precisa[atras] and jogo_aberto_ok(mom, atras)):
+                perf = perfil_times(liga, casa, fora)
+                if perf and perf["over"]:
+                    melhor = _melhor_over(K, P, gc, gf, cfg, cfg.get("aberto_ev_minimo", 0.02))
+                    if melhor:
+                        linha, odd, evp, pj = melhor
+                        avisados.append(k_ab)
+                        avisados.append(f"{ev.get('id')}|gols|Over|{gc}-{gf}")
+                        quem = casa if atras == "casa" else fora
+                        alertas.append((_linha(cfg, e, liga, "Jogo aberto", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
+                                        [("", False), (f"🔴🔓 AO VIVO | JOGO ABERTO ({liga})", True),
+                                         (f"{casa} {gc} x {gf} {fora} | {minuto}' | {quem} precisa da vitória e está pressionando", False),
+                                         (perf["over_txt"], False),
+                                         *[("Tabela: " + t, False) for t in ctx_txt],
+                                         (_txt_momento(mom, casa, fora), False),
+                                         (f"Aposta: Mais de {linha:g} gols @ {odd:.2f} na Unibet (Kambi)", True),
+                                         (f"Pinnacle ao vivo: odd justa {1 / pj:.2f} | EV {evp * 100:.1f}%", False),
+                                         (_stake(cfg, evp, odd), True),
+                                         ("Odd ao vivo muda rápido: confira antes de apostar.", False)]))
+
+            melhores = {}  # (campo, lado) -> melhor linha por EV: um alerta por mercado e placar, não um por linha
             for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")):
                 for linha, k in K[campo].items():
                     pl = P[campo].get(linha)
@@ -441,9 +494,12 @@ def checar(cfg, fav, avisados):
                         if lado == "Under" and pressao_tabela:
                             continue  # alguém precisa do resultado e vai se expor: não é cenário de Under
                         estado = f"{gc}-{gf}" if campo == "gols" else f"{P['cantos']}"
-                        chave_av = f"{ev.get('id')}|{campo}|{lado}{linha}|{estado}"
+                        chave_av = f"{ev.get('id')}|{campo}|{lado}|{estado}"
                         if chave_av in avisados:
                             continue
+                        if (campo, lado) not in melhores or evp > melhores[(campo, lado)][0]:
+                            melhores[(campo, lado)] = (evp, linha, lado, odd, justa, chave_av, campo, nome_m)
+            for evp, linha, lado, odd, justa, chave_av, campo, nome_m in melhores.values():
                         avisados.append(chave_av)
                         cantos = P.get("cantos")
                         info_c = f" | escanteios {cantos[0]}-{cantos[1]}" if cantos and None not in cantos else ""
