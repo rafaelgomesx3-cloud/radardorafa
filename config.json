@@ -12,7 +12,9 @@
   "fracao_kelly": 0.5,
   "aposta_maxima_pct": 0.05,
   "minhas_casas": [],
-  "casas_excluidas": ["matchbook"],
+  "casas_excluidas": [
+    "matchbook"
+  ],
   "telegram_token": "",
   "telegram_chat_id": "",
   "site_url": "https://rafaelgomesx3-cloud.github.io/value-bets/",
@@ -27,7 +29,7 @@
   "desajuste_ev_minimo": 0.08,
   "desajuste_ev_maximo": 0.25,
   "chutes_ev_minimo": 0.08,
-  "chutes_ev_maximo": 0.20,
+  "chutes_ev_maximo": 0.2,
   "chutes_aposta_maxima_pct": 0.02,
   "coletor_gratis": true,
   "teste_inicio": "2026-12-20",
@@ -70,7 +72,7 @@
   "intervalo_ev_minimo": 0.03,
   "tardio_minuto_min": 60,
   "tardio_minuto_max": 80,
-  "tardio_taxa_min": 0.70,
+  "tardio_taxa_min": 0.7,
   "tardio_ev_minimo": 0.02,
   "aovivo_momento_minutos": 10,
   "aovivo_totais_minuto_min": 10,
@@ -104,5 +106,6 @@
   ],
   "incluir_tenis_ativo": true,
   "max_esportes_por_busca": 10,
-  "placares_a_cada_horas": 47
+  "placares_a_cada_horas": 47,
+  "nba_ev_rolando": 0.06
 }

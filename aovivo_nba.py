@@ -162,6 +162,17 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if str(clock.get("periodId", "")).upper().startswith("OVERTIME") or dec > TOT:
             continue
         restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
+        # PAUSA = relógio parado (fim de quarto, intervalo, tempo técnico): odd estável, dá tempo de entrar -> prioridade.
+        # Bola rolando: odds mudam muito rápido, só passa valor grande (nba_ev_rolando)
+        parado = clock.get("running") is False
+        fim_q = parado and dec >= QM - 0.02 and abs(dec - round(dec / QM) * QM) < 0.02
+        if fim_q:
+            momento_txt = "⏸️ intervalo" if round(dec / QM) == 2 else f"⏸️ fim do Q{round(dec / QM)}"
+        elif parado:
+            momento_txt = f"⏸️ pausa · Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
+        else:
+            momento_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d} no quarto"
+        ev_rol = cfg.get("nba_ev_rolando", 0.06)
         chave_pin = next((k for k in pin if analista.casar(e["homeName"], [k[0]], 0.6) and analista.casar(e["awayName"], [k[1]], 0.6)), None)
         if not chave_pin or dec < 6 or restante < 2:
             continue
@@ -273,7 +284,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             for merc, tipo, rot, odd, pj, pk, lado in cands:
                 if merc in ("spreads", "h2h") and lado == q4_lado:
                     evp = pj * odd - 1
-                    if (ev_min <= evp <= ev_max and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
+                    if ((ev_min if parado else ev_rol) <= evp <= ev_max and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
                             and abs(pj - pk) <= cfg.get("aovivo_divergencia_max", 0.10) and (not melhor or evp > melhor[4])):
                         melhor = (merc, rot, odd, pj, evp)
             chave_q4 = f"nba|{e['id']}|q4forte"
@@ -283,7 +294,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
                 un = _stake_un(evp)
                 stake = un * cfg.get("unidade", 100)
-                q_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
+                q_txt = momento_txt.replace("⏸️ ", "").replace(" no quarto", "")
                 alertas.append(({"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": NOME,
                                  "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
                                  "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": "Q4 forte", "mercado": merc, "selecao": rot,
@@ -292,7 +303,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                  "placar_alerta": f"{pc} x {pf}", "momento": q4_txt, "placar": "", "resultado": "pendente",
                                  "lucro": 0.0, "lucro_unidade": 0.0},
                                 [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + f" · {NOME}", True),
-                                 (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
+                                 (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
                                  (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                  (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                                  (f"📌 {q4_txt}", False)]))
@@ -340,7 +351,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 contra = (esp["ult3_fora"] - esp["ult3_casa"]) if lado == "home" else (esp["ult3_casa"] - esp["ult3_fora"])
                 if contra >= 10:
                     filtro = "run forte contra em andamento"
-            q_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
+            q_txt = momento_txt.replace("⏸️ ", "").replace(" no quarto", "")
             chave = f"nba|{e['id']}|{merc}|{rot}|Q{q}"
             if chave in avisados:
                 continue
@@ -357,13 +368,15 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                           "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                           "placar_alerta": f"{pc} x {pf}", "momento": leitura, "placar": "", "resultado": "pendente",
                           "lucro": 0.0, "lucro_unidade": 0.0}
+            if not filtro and not parado and evp < ev_rol:
+                filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"
             if filtro:
                 quase(avisados, chave, linha_plan, filtro)
                 continue
             avisados.append(chave)
             por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
             alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · {NOME}", True),
-                                         (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
+                                         (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
                                          (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                          (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                                          (f"📌 projeção {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']} = {projecao:.0f}"
