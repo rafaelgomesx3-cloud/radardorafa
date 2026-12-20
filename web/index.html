@@ -28,6 +28,7 @@
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px } .grid label { display:flex; flex-direction:column; gap:4px; font-weight:600 }
   .grid small { font-weight:400; color:var(--mut) } .tw { overflow-x:auto } .hid { display:none }
   .area { width:100%; font:12px/1.45 ui-monospace,Consolas,monospace; background:var(--card); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px; box-sizing:border-box }
+  .geral { font-size:13px; font-variant-numeric:tabular-nums } .geral b:not(.ok):not(.bad) { color:var(--tx) }
   dialog { border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--tx); width:min(860px,94vw); padding:16px }
   dialog::backdrop { background:#0008 } dialog textarea { width:100%; height:48vh; font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px }
 </style>
@@ -35,6 +36,7 @@
 <body>
 <header>
   <h1>Radar do Rafa</h1>
+  <span id="geral" class="geral mut" title="Todas as planilhas somadas: futebol, basquete e tênis, pré-jogo e ao vivo"></span>
   <nav><button data-esp="Futebol" data-modo="pre" class="on">⚽ Pré-jogo</button><button data-esp="Futebol" data-modo="aovivo">⚽ Ao vivo</button>
     <button data-esp="Basquete" data-modo="pre">🏀 Pré-jogo</button><button data-esp="Basquete" data-modo="aovivo">🏀 Ao vivo</button>
     <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button></nav>
@@ -89,6 +91,16 @@ async function carregar() {
   $("#pTipo").classList.toggle("hid", modo !== "aovivo"); $("#pIa").classList.toggle("hid", modo !== "pre");
   $("#ph").innerHTML = "<tr>" + CAB[modo] + "</tr>";
   render();
+}
+const ARQS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"];
+async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no cabeçalho
+  const ls = (await Promise.all(ARQS.map(a => fetch(a + ".json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).catch(() => [])))).flat();
+  const fech = ls.filter(p => ["ganhou", "perdeu", "anulada"].includes(p.resultado));
+  const g = fech.filter(p => p.resultado === "ganhou").length, pe = fech.filter(p => p.resultado === "perdeu").length;
+  const st = fech.reduce((s, p) => s + p.stake, 0), lu = fech.reduce((s, p) => s + p.lucro, 0);
+  const cor = lu > 0 ? "ok" : lu < 0 ? "bad" : "";
+  $("#geral").innerHTML = `Total: <b>${ls.length}</b> apostas · ${ls.filter(p => p.resultado === "pendente").length} pendentes · ${g}V ${pe}D`
+    + ` · <b class="${cor}">${brl(lu)}</b> (<b class="${cor}">${(lu / UNID).toFixed(2).replace(".", ",")} un</b>) · ROI ${st ? pct(lu / st) : "—"}`;
 }
 function render() {
   const fr = $("#pFiltro").value, fm = $("#pMercado").value, fi = modo === "pre" ? $("#pIa").value : "", ft = modo === "aovivo" ? $("#pTipo").value : "";
@@ -145,12 +157,12 @@ $("#pCsv").onclick = () => {  // baixa só a planilha aberta (esporte + pré-jog
   a.href = URL.createObjectURL(new Blob(["\ufeff" + [cab.join(";"), ...lin].join("\n")], {type: "text/csv;charset=utf-8"}));
   a.download = `radar-do-rafa-${esporte.toLowerCase()}-${modo === "pre" ? "pre-jogo" : "ao-vivo"}.csv`; a.click();
 };
-$("#bAtualizar").onclick = carregar;
+$("#bAtualizar").onclick = () => { carregar(); geral(); };
 { const [e, m] = location.hash.slice(1).split("-");
   const b = [...document.querySelectorAll("nav button")].find(x => x.dataset.esp.toLowerCase() === e && x.dataset.modo === m)
     || (location.hash === "#aovivo" && document.querySelector('nav button[data-modo="aovivo"]'));
   if (b) { document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); modo = b.dataset.modo; esporte = b.dataset.esp; } }
-carregar(); setInterval(carregar, 5 * 60 * 1000);
+carregar(); geral(); setInterval(() => { carregar(); geral(); }, 5 * 60 * 1000);
 </script>
 </body>
 </html>
