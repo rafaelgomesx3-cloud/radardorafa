@@ -340,7 +340,7 @@ def salvar_planilha(plan):
             num(p["odd"]), num(p["odd_justa"]), num(p["ev"] * 100), num(p["stake"]), p["placar"], p["resultado"],
             num(p["lucro"]), num(p["lucro_unidade"])]))
     PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
-MERCADOS_PT = {"h2h": "Vencedor (1x2)", "totals": "Gols (total)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time"}
+MERCADOS_PT = {"h2h": "Vencedor (1x2)", "totals": "Total (gols/pontos)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time"}
 TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)
 
 

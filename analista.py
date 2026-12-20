@@ -235,6 +235,72 @@ def coletar_espn(a):
     return out
 
 
+_tab_nba = {}
+
+
+def basquete_espn(a):
+    """Basquete (grátis, ESPN): eficiência por posse estimada, ritmo, descanso/back-to-back, casa x fora,
+    projeção do modelo BPI da ESPN e confronto da temporada."""
+    liga, eid = espn_evento(a)
+    if not eid or not liga.startswith("basketball"):
+        return {}
+    s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+    comp = s.get("header", {}).get("competitions", [{}])[0]
+    ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00"))
+    if liga not in _tab_nba:
+        try:
+            st = json.loads(_get(f"https://site.api.espn.com/apis/v2/sports/{liga}/standings"))
+            _tab_nba[liga] = {e["team"]["displayName"]: {x["name"]: x.get("displayValue") for x in e["stats"]}
+                              for c in st.get("children", []) for e in c["standings"]["entries"]}
+        except Exception:
+            _tab_nba[liga] = {}
+    tab = _tab_nba[liga]
+    ultimos = {t.get("team", {}).get("displayName"): t.get("events", []) for t in s.get("lastFiveGames", [])}
+    eficiencia, descanso, contexto = [], [], []
+    for c in comp.get("competitors", []):
+        nome, tid, lado = c["team"]["displayName"], c["team"]["id"], c.get("homeAway")
+        try:
+            est = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/teams/{tid}/statistics"))
+            v = {x["name"]: float(x["displayValue"]) for cat in est["results"]["stats"]["categories"]
+                 for x in cat.get("stats", []) if str(x.get("displayValue", "")).replace(".", "").replace("-", "").isdigit()}
+            poss = v["avgFieldGoalsAttempted"] - v["avgOffensiveRebounds"] + v["avgTurnovers"] + 0.44 * v["avgFreeThrowsAttempted"]
+            sofre = float((tab.get(nome) or {}).get("avgPointsAgainst") or "nan")
+            efg = (v["avgFieldGoalsMade"] + 0.5 * v["avgThreePointFieldGoalsMade"]) / v["avgFieldGoalsAttempted"]
+            ts = v["avgPoints"] / (2 * (v["avgFieldGoalsAttempted"] + 0.44 * v["avgFreeThrowsAttempted"]))
+            linha = (f"{nome}: ritmo ~{poss:.1f} posses/jogo | ataque {v['avgPoints'] / poss * 100:.1f} pts/100 posses"
+                     + (f" | defesa {sofre / poss * 100:.1f} sofridos/100 | saldo {(v['avgPoints'] - sofre) / poss * 100:+.1f}/100" if sofre == sofre else "")
+                     + f" | eFG {efg:.1%} | TS {ts:.1%} | 3PT {v.get('threePointPct', 0):.1f}% | perdas {v['avgTurnovers'] / poss:.1%} das posses"
+                     + f" | reb. ofensivos {v['avgOffensiveRebounds']:.1f} | lances livres tentados {v['avgFreeThrowsAttempted']:.1f}/jogo")
+            eficiencia.append(linha)
+        except Exception:
+            pass
+        datas = sorted(datetime.fromisoformat(e["gameDate"].replace("Z", "+00:00")) for e in ultimos.get(nome, []) if e.get("gameDate"))
+        antes = [d for d in datas if d < ini - timedelta(hours=3)]
+        if antes:
+            dias = (ini - antes[-1]).total_seconds() / 86400
+            sete = sum(1 for d in datas if ini - timedelta(days=7) <= d < ini)
+            descanso.append(f"{nome}: último jogo há {dias:.1f} dia(s)" + (" -> BACK-TO-BACK (jogou ontem)" if dias < 1.6 else "")
+                            + f" | {sete} jogo(s) nos últimos 7 dias")
+        t = tab.get(nome) or {}
+        if t:
+            contexto.append(f"{nome} ({'mandante' if lado == 'home' else 'visitante'}): {t.get('overall')} | em casa {t.get('Home')} | fora {t.get('Road')}"
+                            f" | últimos 10 {t.get('Last Ten Games')} | sequência {t.get('streak')} | {t.get('avgPointsFor')} feitos x {t.get('avgPointsAgainst')} sofridos"
+                            f" | posição para playoffs {t.get('playoffSeed')}")
+    out = {"basq_eficiencia": eficiencia, "basq_descanso": descanso, "basq_contexto": contexto}
+    pr = s.get("predictor") or {}
+    if pr.get("homeTeam"):
+        out["basq_bpi"] = [f"Modelo BPI da ESPN: mandante {pr['homeTeam'].get('gameProjection')}% x visitante {pr.get('awayTeam', {}).get('gameProjection')}% de vitória"]
+    serie = []
+    for ser in s.get("seasonseries", [])[:1]:
+        serie.append(f"Série da temporada: {ser.get('summary') or ser.get('seriesScore')} ({ser.get('totalCompetitions')} jogos previstos)")
+        for e in ser.get("events", []):
+            if e.get("statusType", {}).get("completed") or e.get("status") == "post":
+                pl = " x ".join(f"{c.get('team', {}).get('displayName')} {c.get('score')}" for c in e.get("competitors", []))
+                serie.append(f"{e.get('date', '')[:10]}: {pl}")
+    out["basq_h2h"] = serie
+    return out
+
+
 def xg_recente(a, pares):
     """Média de gols e xG nos últimos 6 jogos de cada time (football-data)."""
     if not pares:
@@ -411,6 +477,18 @@ def parecer(prompt):
     raise RuntimeError("; ".join(erros))
 
 
+INSTRUCOES_BASQ = """Análise de BASQUETE (estilo analista quantitativo). Use eficiência por posse, não médias brutas:
+- Ritmo (posses) dos dois times -> posses projetadas do jogo -> efeito no total de pontos.
+- Ataque e defesa por 100 posses, saldo por 100 posses, eFG%, TS%, perdas e rebote ofensivo (four factors).
+- Cansaço: BACK-TO-BACK e muitos jogos em poucos dias pesam (menos eficiência, rotação curta), sobretudo fora de casa.
+- Desfalques: titular fora ou "Questionable"/"Day-To-Day" muda handicap e total; avalie o impacto.
+- Casa x fora, últimos 10 e sequência; regressão à média quando a fase recente destoa muito da temporada.
+- Use a projeção do modelo BPI da ESPN como 2ª opinião no vencedor (confiança média).
+Handicap: a aposta "Time -X" ganha se vencer por mais de X; "Time +X" ganha se não perder por mais de X.
+Classifique a força da aposta no "resumo" pela probabilidade final: Elite (70%+), Forte (65-69%), Boa (60-64%),
+Marginal (55-59%) ou Sem valor (<55%), mas o veredito depende do EV, não só da probabilidade."""
+
+
 def montar_prompt(a, info):
     mi = a.get("mercado_info") or {}
     linhas = [INSTRUCOES, "", "=== JOGO ===",
@@ -419,10 +497,19 @@ def montar_prompt(a, info):
               f"Odds da Pinnacle (casa sharp): {mi.get('odds_referencia') or 'não disponíveis'}",
               f"Melhor odd por lado: {json.dumps({k: v['odd'] for k, v in (mi.get('melhores') or {}).items()}, ensure_ascii=False)}",
               f"[alta] Prob. de mercado pelo método de Shin: {info['p_mercado']:.1%}",
-              f"[média] Prob. do modelo Dixon-Coles (temporada atual + anterior, com peso maior p/ jogos recentes): "
+              (f"[média] Prob. do modelo Dixon-Coles (temporada atual + anterior, com peso maior p/ jogos recentes): " if a["esporte"] == "Futebol"
+               else "[média] Prob. de modelo próprio: ")
               + (f"{info['p_modelo']:.1%}" if info.get("p_modelo") is not None else "não disponível para este jogo"),
               f"Prob. combinada (70% mercado + 30% modelo): {info['p_final']:.1%} -> EV ajustado {info['ev_ajustado']:+.1%}", "",
               "=== DADOS COLETADOS ==="]
+    if a.get("esporte") == "Basquete":
+        linhas[1:1] = ["", INSTRUCOES_BASQ]
+        for titulo, chave in (("[alta] Eficiência da temporada (ESPN; posses estimadas pela fórmula FGA-ORB+TOV+0,44xFTA)", "basq_eficiencia"),
+                              ("[alta] Descanso e sequência de jogos (calendário ESPN)", "basq_descanso"),
+                              ("[alta] Campanha, casa x fora e momento (ESPN)", "basq_contexto"),
+                              ("[média] Projeção de modelo", "basq_bpi"), ("[alta] Confronto direto na temporada (ESPN)", "basq_h2h")):
+            v = info.get(chave) or []
+            linhas.append(f"{titulo}:" + ("".join(f"\n- {x}" for x in v) if v else " nenhum dado"))
     if mi.get("contexto"):  # mercados de chutes/escanteios: perfil dos times (estilo de jogo e momento)
         linhas.append("[alta] Perfil de chutes/escanteios (football-data.co.uk):" + "".join(f"\n- {x}" for x in mi["contexto"]))
         linhas.append(f"[média] Prob. do modelo para esta linha: {mi.get('prob_modelo', 0):.1%} | mercado (casa sem margem): {mi.get('prob_mercado', 0):.1%}")
@@ -430,6 +517,8 @@ def montar_prompt(a, info):
                           ("[alta] Lesões (ESPN)", "lesoes"), ("[alta] Escalações confirmadas (ESPN)", "escalacoes"),
                           ("[alta] Gols e xG recentes (football-data.co.uk)", "xg"), ("[média] Força Elo (clubelo.com)", "elo"),
                           ("Notícias (grau de confiança de cada fonte entre colchetes)", "noticias")):
+        if a.get("esporte") == "Basquete" and chave in ("tabela", "xg", "elo"):
+            continue  # só valem para futebol (a campanha do basquete já vem acima)
         v = info.get(chave) or []
         linhas.append(f"{titulo}:" + ("".join(f"\n- {x}" for x in v) if v else " nenhum dado"))
     return "\n".join(linhas)
@@ -463,7 +552,8 @@ def enriquecer(res, cfg, revisao=False):
     # parecer da IA só para as melhores confirmadas (cota grátis é pequena)
     # mantém o parecer anterior de quem não for reanalisado agora
     for k, info in resumo.items():
-        for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias"):
+        for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias",
+                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
     fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
@@ -484,6 +574,11 @@ def enriquecer(res, cfg, revisao=False):
             info.update(coletar_espn(a))
         except Exception as e:
             print(f"    ESPN: {e}")
+        if a.get("esporte") == "Basquete":
+            try:
+                info.update(basquete_espn(a))
+            except Exception as e:
+                print(f"    ESPN basquete: {e}")
         info["xg"] = xg_recente(a, info.get("pares"))
         info["elo"] = elo(a)
         try:
