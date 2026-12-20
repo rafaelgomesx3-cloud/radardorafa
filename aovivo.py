@@ -1,4 +1,4 @@
-"""Monitor ao vivo (grátis): favorito e super favorito perdendo, com EV+ real.
+"""Monitor ao vivo (grátis): gols, escanteios e favorito/super favorito perdendo, com EV+ real.
 
 Roda em turnos de ~5h50 no GitHub Actions (4 por dia = 24h). A cada minuto:
   1. odds PRÉ-JOGO da Pinnacle (20 ligas, atualizadas a cada 15 min) definem quem é o favorito
@@ -57,29 +57,180 @@ def atualizar_favoritos(fav):
 
 
 def pinnacle_ao_vivo():
-    """{(casa, fora): {"home": odd, "draw": odd, "away": odd}} com as odds ao vivo da Pinnacle."""
+    """{(casa, fora): {"h2h": {...}, "gols": {linha: {over, under}}, "escanteios": {...}, "cantos": (c, f)}} ao vivo na Pinnacle."""
     ms = coletor._json(f"{coletor.PIN}/sports/29/matchups/live")
-    nomes = {}
+    reg, cantos_de = {}, {}
     for m in ms:
-        if m.get("type") == "matchup" and m.get("units") == "Regular":  # ao vivo vem com parentId (o jogo pré-jogo)
-            ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
-            if "home" in ps and "away" in ps:
-                nomes[m["id"]] = (ps["home"], ps["away"])
+        if m.get("type") != "matchup":
+            continue
+        ps = {p.get("alignment"): p for p in m.get("participants", [])}
+        if "home" not in ps or "away" not in ps:
+            continue
+        nome = lambda p: p.get("name", "").replace(" (Corners)", "")
+        if m.get("units") == "Regular":  # ao vivo vem com parentId (o jogo pré-jogo)
+            reg[m["id"]] = (nome(ps["home"]), nome(ps["away"]))
+        elif m.get("units") == "Corners":
+            cantos_de[m["id"]] = ((nome(ps["home"]), nome(ps["away"])),
+                                  ((ps["home"].get("state") or {}).get("score"), (ps["away"].get("state") or {}).get("score")))
     out = {}
-    for mk in coletor._json(f"{coletor.PIN}/sports/29/markets/live/straight?primaryOnly=true"):
-        if mk.get("type") == "moneyline" and mk.get("period") == 0 and mk.get("status") == "open" and mk.get("matchupId") in nomes:
-            out[nomes[mk["matchupId"]]] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
+    novo = lambda: {"h2h": {}, "gols": {}, "escanteios": {}, "cantos": None}
+    for mk in coletor._json(f"{coletor.PIN}/sports/29/markets/live/straight"):
+        if mk.get("period") != 0 or mk.get("status") != "open":
+            continue
+        mid = mk.get("matchupId")
+        if mid in reg:
+            j = out.setdefault(reg[mid], novo())
+            if mk.get("type") == "moneyline" and not mk.get("isAlternate"):
+                j["h2h"] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
+            elif mk.get("type") == "total":
+                j["gols"][float(mk["prices"][0]["points"])] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
+        elif mid in cantos_de and mk.get("type") == "total":
+            chave, cnt = cantos_de[mid]
+            j = out.setdefault(chave, novo())
+            j["cantos"] = cnt
+            j["escanteios"][float(mk["prices"][0]["points"])] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
     return out
+
+
+def kambi_totais_ao_vivo(evento_id):
+    """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro)."""
+    d = coletor._json(f"{coletor.KAMBI}/betoffer/event/{evento_id}.json?lang=en_GB&market=GB")
+    out = {"gols": {}, "escanteios": {}}
+    for b in d.get("betOffers", []):
+        rot = b.get("criterion", {}).get("label")
+        campo = {"Total Goals": "gols", "Total Corners": "escanteios"}.get(rot)
+        if not campo or b.get("suspended"):
+            continue
+        for o in b.get("outcomes", []):
+            if o.get("type") in ("OT_OVER", "OT_UNDER") and o.get("line") is not None and o.get("odds") and o.get("status", "OPEN") == "OPEN":
+                out[campo].setdefault(o["line"] / 1000, {})["Over" if o["type"] == "OT_OVER" else "Under"] = o["odds"] / 1000
+    return out
+
+
+# ---------------------------------------------------------------- momento do jogo
+HIST = {}      # evento Kambi -> [(minuto, {cantos_c, cantos_f, verm_c, verm_f, chutes_c, chutes_f, gol_c, gol_f})]
+ESPN_ID = {}   # evento Kambi -> (liga ESPN, id) ou None
+SPORT = {l[0]: l[3] for l in coletor.LIGAS}
+
+
+def _espn_stats(e, liga_nome):
+    """Chutes e chutes ao gol ao vivo pela ESPN (None se a ESPN não cobrir o jogo)."""
+    import analista
+    ev = e["event"]
+    k = ev["id"]
+    if k not in ESPN_ID:
+        try:
+            ESPN_ID[k] = analista.espn_evento({"sport_key": SPORT.get(liga_nome, ""), "inicio": ev["start"],
+                                               "casa_time": ev["homeName"], "fora_time": ev["awayName"]})
+        except Exception:
+            ESPN_ID[k] = (None, None)
+    liga, eid = ESPN_ID[k]
+    if not eid:
+        return None
+    d = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+    comp = d.get("header", {}).get("competitions", [{}])[0]
+    id_casa = next((c["team"]["id"] for c in comp.get("competitors", []) if c.get("homeAway") == "home"), None)
+    out = {}
+    for t in d.get("boxscore", {}).get("teams", []):
+        lado = "c" if t.get("team", {}).get("id") == id_casa else "f"
+        st = {x["name"]: x.get("displayValue") for x in t.get("statistics", [])}
+        try:
+            out[f"chutes_{lado}"] = float(st.get("totalShots"))
+            out[f"gol_{lado}"] = float(st.get("shotsOnTarget"))
+        except (TypeError, ValueError):
+            return None
+    return out if len(out) == 4 else None
+
+
+def registrar_momento(e, liga_nome, minuto):
+    st = ((e.get("liveData") or {}).get("statistics") or {}).get("football") or {}
+    h, a = st.get("home") or {}, st.get("away") or {}
+    snap = {"cantos_c": h.get("corners"), "cantos_f": a.get("corners"), "verm_c": h.get("redCards", 0), "verm_f": a.get("redCards", 0)}
+    try:
+        esp = _espn_stats(e, liga_nome)
+        if esp:
+            snap.update(esp)
+    except Exception:
+        pass
+    HIST.setdefault(e["event"]["id"], []).append((minuto, snap))
+    HIST[e["event"]["id"]] = HIST[e["event"]["id"]][-40:]
+
+
+def momento(evento_id, janela=10):
+    """Diferença dos últimos ~10 minutos: {cantos_c, cantos_f, chutes_c, chutes_f, gol_c, gol_f, verm_c, verm_f}."""
+    h = HIST.get(evento_id) or []
+    if len(h) < 2:
+        return None
+    m_atual, atual = h[-1]
+    antes = next(((m, s) for m, s in reversed(h[:-1]) if m_atual - m >= janela), None)
+    if not antes:
+        antes = h[0] if m_atual - h[0][0] >= janela / 2 else None  # aceita meia janela no começo
+    if not antes:
+        return None
+    out = {"minutos": m_atual - antes[0], "verm_c": atual.get("verm_c") or 0, "verm_f": atual.get("verm_f") or 0}
+    for k in ("cantos_c", "cantos_f", "chutes_c", "chutes_f", "gol_c", "gol_f"):
+        a, b = atual.get(k), antes[1].get(k)
+        out[k] = None if a is None or b is None else max(0, a - b)
+    return out
+
+
+def _txt_momento(m, casa, fora):
+    if not m:
+        return ""
+    partes = []
+    for nome, c, f in ((casa, "c", "f"), (fora, "f", "c")):
+        x = [f"{m[f'chutes_{c}']:g} chutes" if m.get(f"chutes_{c}") is not None else None,
+             f"{m[f'gol_{c}']:g} no gol" if m.get(f"gol_{c}") is not None else None,
+             f"{m[f'cantos_{c}']:g} escanteios" if m.get(f"cantos_{c}") is not None else None]
+        partes.append(f"{nome}: " + ", ".join(v for v in x if v))
+    verm = f" | vermelhos {m['verm_c']}-{m['verm_f']}" if m["verm_c"] or m["verm_f"] else ""
+    return f"Momento (últimos {m['minutos']} min): " + " | ".join(partes) + verm
+
+
+def _soma(m, k):
+    a, b = m.get(f"{k}_c"), m.get(f"{k}_f")
+    return None if a is None or b is None else a + b
+
+
+def momento_ok(m, tipo, lado, lado_fav=None):
+    """O momento do jogo confirma a entrada?"""
+    if not m:
+        return False  # sem histórico suficiente: não entra no escuro
+    ch, gl, ca = _soma(m, "chutes"), _soma(m, "gol"), _soma(m, "cantos")
+    if tipo in ("gols", "escanteios") and (m["verm_c"] or m["verm_f"]):
+        return False  # expulsão muda o jogo: fica de fora
+    if tipo == "gols":
+        if lado == "Over":
+            return (ch or 0) >= 3 or (gl or 0) >= 2 or (ca or 0) >= 2
+        return (ch is not None and ch <= 2) and (gl or 0) <= 1 and (ca or 0) <= 1
+    if tipo == "escanteios":
+        if lado == "Over":
+            return (ca or 0) >= 2 or (ch or 0) >= 4
+        return ca == 0 and (ch is None or ch <= 2)
+    if tipo == "favorito":
+        f, o = ("c", "f") if lado_fav == "casa" else ("f", "c")
+        if m[f"verm_{f}"]:
+            return False  # favorito com expulsão
+        pressao_ch = (m.get(f"chutes_{f}") or 0) - (m.get(f"chutes_{o}") or 0)
+        pressao_ca = (m.get(f"cantos_{f}") or 0) - (m.get(f"cantos_{o}") or 0)
+        return pressao_ch >= 2 or pressao_ca >= 2 or (m.get(f"gol_{f}") or 0) >= 2
+    return False
+
+
+def _stake(cfg, evp, odd):
+    frac = min(evp / (odd - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
+    return f"Stake: {frac * 100:.2f}% = {cfg['banca'] * frac / cfg.get('unidade', 100):.2f} un = R$ {cfg['banca'] * frac:.2f}"
 
 
 def checar(cfg, fav, avisados):
     d = coletor._json(KAMBI_LIVE)
     pin = None
     alertas = []
+    ev_min = cfg.get("aovivo_ev_minimo", 0.03)
     for e in d.get("events", []):
         ev, live = e.get("event", {}), e.get("liveData", {})
         caminho = "/".join(p.get("termKey", "") for p in ev.get("path", []))
-        liga = next((n for c, n in CAMINHOS.items() if caminho.endswith(c.split("/", 1)[1]) or caminho == c), None)
+        liga = next((n for c, n in CAMINHOS.items() if caminho == c or caminho.endswith("/" + c.split("/", 1)[1])), None)
         if not liga:
             continue
         casa, fora = ev.get("homeName"), ev.get("awayName")
@@ -89,9 +240,63 @@ def checar(cfg, fav, avisados):
             gc, gf = int(placar.get("home")), int(placar.get("away"))
         except (TypeError, ValueError):
             continue
-        if minuto is None or not (cfg.get("aovivo_minuto_min", 10) <= minuto <= cfg.get("aovivo_minuto_max", 75)):
+        if minuto is None:
             continue
-        # favorito pela odd pré-jogo da Pinnacle
+        registrar_momento(e, liga, minuto)
+        mom = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
+        if pin is None:
+            try:
+                pin = pinnacle_ao_vivo()
+            except Exception:
+                pin = {}
+        pk = next((k for k in pin if casar(casa, [k[0]], 0.6) and casar(fora, [k[1]], 0.6)), None)
+        if not pk:
+            continue
+        P = pin[pk]
+
+        # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
+        if cfg.get("aovivo_totais", True) and cfg.get("aovivo_totais_minuto_min", 10) <= minuto <= cfg.get("aovivo_totais_minuto_max", 80):
+            try:
+                K = kambi_totais_ao_vivo(ev["id"])
+                time.sleep(0.1)
+            except Exception:
+                K = {"gols": {}, "escanteios": {}}
+            for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")):
+                for linha, k in K[campo].items():
+                    pl = P[campo].get(linha)
+                    if not pl or len(k) != 2 or "over" not in pl or "under" not in pl:
+                        continue
+                    justa = coletor._shin({"Over": pl["over"], "Under": pl["under"]})
+                    kp = coletor._shin(k)
+                    if abs(kp["Over"] - justa["Over"]) > cfg.get("aovivo_divergencia_max", 0.10):
+                        continue  # um dos lados atrasado/suspenso
+                    for lado, odd in k.items():
+                        evp = justa[lado] * odd - 1
+                        if not (ev_min <= evp <= cfg.get("ev_maximo", 0.15)):
+                            continue
+                        if not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
+                            continue
+                        if not momento_ok(mom, campo, lado):
+                            continue  # o momento do jogo não confirma a entrada
+                        estado = f"{gc}-{gf}" if campo == "gols" else f"{P['cantos']}"
+                        chave_av = f"{ev.get('id')}|{campo}|{lado}{linha}|{estado}"
+                        if chave_av in avisados:
+                            continue
+                        avisados.append(chave_av)
+                        cantos = P.get("cantos")
+                        info_c = f" | escanteios {cantos[0]}-{cantos[1]}" if cantos and None not in cantos else ""
+                        lado_pt = "Mais de" if lado == "Over" else "Menos de"
+                        alertas.append([("", False), (f"🔴 AO VIVO | {nome_m} ({liga})", True),
+                                        (f"{casa} {gc} x {gf} {fora} | {minuto}'{info_c}", False),
+                                        (_txt_momento(mom, casa, fora), False),
+                                        (f"Aposta: {lado_pt} {linha:g} {nome_m.lower()} @ {odd:.2f} na Unibet (Kambi)", True),
+                                        (f"Pinnacle ao vivo: odd justa {1 / justa[lado]:.2f} | EV {evp * 100:.1f}%", False),
+                                        (_stake(cfg, evp, odd), True),
+                                        ("Odd ao vivo muda rápido: confira antes de apostar.", False)])
+
+        # ---- favorito / super favorito perdendo
+        if not (cfg.get("aovivo_minuto_min", 10) <= minuto <= cfg.get("aovivo_minuto_max", 75)):
+            continue
         chave = next((k for k, v in fav.items() if casar(casa, [v["casa"]], 0.6) and casar(fora, [v["fora"]], 0.6)), None)
         if not chave:
             continue
@@ -99,51 +304,42 @@ def checar(cfg, fav, avisados):
         lado_fav, odd_pre = ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
         if odd_pre > cfg.get("aovivo_favorito_max", 1.80):
             continue
-        perdendo = gc < gf if lado_fav == "casa" else gf < gc
-        if not perdendo:
+        if not (gc < gf if lado_fav == "casa" else gf < gc):
             continue
+        if not momento_ok(mom, "favorito", None, lado_fav):
+            continue  # favorito perdendo mas sem pressão (ou com expulsão): não entra
         tipo = "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
         time_fav = casa if lado_fav == "casa" else fora
-        # odds ao vivo da Kambi (1x2) e preço justo ao vivo da Pinnacle
         bo = next((b for b in e.get("betOffers", []) if b.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
-        if not bo:
+        if not bo or len(P["h2h"]) != 3:
             continue
         mapa = {"OT_ONE": "home", "OT_CROSS": "draw", "OT_TWO": "away"}
         kodds = {mapa[o["type"]]: o["odds"] / 1000 for o in bo.get("outcomes", []) if o.get("type") in mapa and o.get("odds")}
-        if pin is None:
-            try:
-                pin = pinnacle_ao_vivo()
-            except Exception:
-                pin = {}
-        pk = next((k for k in pin if casar(casa, [k[0]], 0.6) and casar(fora, [k[1]], 0.6)), None)
-        if not pk or len(pin[pk]) != 3:
+        if len(kodds) != 3:
             continue
-        justa = coletor._shin(pin[pk])
-        if len(kodds) == 3:  # trava: Pinnacle e Kambi ao vivo têm que estar "vendo" o mesmo jogo
-            kp = coletor._shin(kodds)
-            if max(abs(kp[x] - justa[x]) for x in justa) > cfg.get("aovivo_divergencia_max", 0.10):
-                continue  # um dos dois está atrasado/suspenso: ignora
-        else:
-            continue
+        justa = coletor._shin(P["h2h"])
+        kp = coletor._shin(kodds)
+        if max(abs(kp[x] - justa[x]) for x in justa) > cfg.get("aovivo_divergencia_max", 0.10):
+            continue  # trava: Pinnacle e Kambi têm que estar "vendo" o mesmo jogo
         sel = "home" if lado_fav == "casa" else "away"
-        for s, rotulo in ((sel, f"{time_fav} vence"), ("draw", "Empate")):
-            odd = kodds.get(s)
-            if not odd or s not in justa:
+        for s_, rotulo in ((sel, f"{time_fav} vence"), ("draw", "Empate")):
+            odd = kodds.get(s_)
+            if not odd:
                 continue
-            evp = justa[s] * odd - 1
-            if not (cfg["ev_minimo"] <= evp <= cfg.get("ev_maximo", 0.15)) or odd < cfg.get("aovivo_odd_minima", 1.5):
+            evp = justa[s_] * odd - 1
+            if not (ev_min <= evp <= cfg.get("ev_maximo", 0.15)) or odd < cfg.get("aovivo_odd_minima", 1.5):
                 continue
-            k = f"{ev.get('id')}|{s}|{gc}-{gf}"  # um aviso por placar
+            k = f"{ev.get('id')}|{s_}|{gc}-{gf}"  # um aviso por placar
             if k in avisados:
                 continue
-            frac = min(evp / (odd - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
             avisados.append(k)
             alertas.append([("", False), (f"🔴 AO VIVO | {tipo} PERDENDO ({liga})", True),
                             (f"{casa} {gc} x {gf} {fora} | {minuto}'", False),
                             (f"{time_fav} era {odd_pre:.2f} antes do jogo", False),
+                            (_txt_momento(mom, casa, fora), False),
                             (f"Aposta: {rotulo} @ {odd:.2f} na Unibet (Kambi)", True),
-                            (f"Pinnacle ao vivo: odd justa {1 / justa[s]:.2f} | EV {evp * 100:.1f}%", False),
-                            (f"Stake: {frac * 100:.2f}% = {cfg['banca'] * frac / cfg.get('unidade', 100):.2f} un = R$ {cfg['banca'] * frac:.2f}", True),
+                            (f"Pinnacle ao vivo: odd justa {1 / justa[s_]:.2f} | EV {evp * 100:.1f}%", False),
+                            (_stake(cfg, evp, odd), True),
                             ("Odd ao vivo muda rápido: confira antes de apostar.", False)])
     return alertas
 
