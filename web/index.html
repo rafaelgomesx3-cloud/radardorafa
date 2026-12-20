@@ -47,6 +47,7 @@
   <div class="tiles" id="pTiles"></div>
   <div class="filtros">
     <button class="b" id="pCsv">Baixar esta planilha (Excel / Google Planilhas)</button>
+    <select id="pDia" title="Dia do jogo (pré-jogo) ou do alerta (ao vivo), no horário de Brasília"><option value="">Todos os dias</option></select>
     <select id="pFiltro"><option value="">Todos os resultados</option><option>pendente</option><option>ganhou</option><option>perdeu</option><option>anulada</option><option>sem placar</option></select>
     <select id="pMercado"><option value="">Todos os mercados</option></select>
     <select id="pTipo" class="hid"><option value="">Todos os tipos</option></select>
@@ -91,6 +92,7 @@ async function carregar() {
   st.innerHTML = '<option value="">Todos os tipos</option>' + [...new Set(planilha.map(p => p.tipo).filter(Boolean))].map(t => `<option>${esc(t)}</option>`).join("");
   st.value = at2;
   $("#pTipo").classList.toggle("hid", modo !== "aovivo"); $("#pIa").classList.toggle("hid", modo !== "pre" || esporte === "Tênis");
+  opcoesDias();
   $("#ph").innerHTML = "<tr>" + (esporte === "Tênis" ? CAB[modo].replace("<th>IA</th>", "<th>Modelo</th>") : CAB[modo]) + "</tr>";
   render();
 }
@@ -104,9 +106,32 @@ async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no
   $("#geral").innerHTML = `Total: <b>${ls.length}</b> apostas · ${ls.filter(p => p.resultado === "pendente").length} pendentes · ${g}V ${pe}D`
     + ` · <b class="${cor}">${brl(lu)}</b> (<b class="${cor}">${(lu / UNID).toFixed(2).replace(".", ",")} un</b>) · ROI ${st ? pct(lu / st) : "—"}`;
 }
+// filtro de dias: data do jogo (pré-jogo) ou do alerta (ao vivo), no horário de Brasília
+const diaBR = s => s ? new Date(s).toLocaleDateString("en-CA", {timeZone: "America/Sao_Paulo"}) : "";
+const diaDe = p => diaBR(modo === "pre" ? p.inicio : p.detectada);
+const somaDias = n => diaBR(new Date(Date.now() + n * 864e5).toISOString());
+function noDia(p, v) {
+  if (!v) return true;
+  const d = diaDe(p);
+  if (v === "hoje") return d === somaDias(0);
+  if (v === "ontem") return d === somaDias(-1);
+  if (v === "amanha") return d === somaDias(1);
+  if (v === "7d" || v === "30d") return d >= somaDias(v === "7d" ? -6 : -29) && d <= somaDias(0);
+  return d === v;
+}
+function opcoesDias() {
+  const sel = $("#pDia"), atual = sel.value;
+  const dias = [...new Set(planilha.map(diaDe).filter(Boolean))].sort().reverse();
+  const nome = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", {weekday: "short", day: "2-digit", month: "2-digit"});
+  sel.innerHTML = '<option value="">Todos os dias</option><option value="hoje">Hoje</option><option value="ontem">Ontem</option>'
+    + (modo === "pre" ? '<option value="amanha">Amanhã</option>' : "") + '<option value="7d">Últimos 7 dias</option><option value="30d">Últimos 30 dias</option>'
+    + (dias.length ? '<option disabled>──────────</option>' + dias.map(d => `<option value="${d}">${esc(nome(d))} (${planilha.filter(p => diaDe(p) === d).length})</option>`).join("") : "");
+  sel.value = [...sel.options].some(o => o.value === atual) ? atual : "";
+}
 function render() {
   const fr = $("#pFiltro").value, fm = $("#pMercado").value, fi = modo === "pre" ? $("#pIa").value : "", ft = modo === "aovivo" ? $("#pTipo").value : "";
-  const base = planilha.filter(p => (!fm || p.mercado === fm) && (!fi || iaDe(p) === fi) && (!ft || p.tipo === ft));
+  const fd = $("#pDia").value;
+  const base = planilha.filter(p => (!fm || p.mercado === fm) && (!fi || iaDe(p) === fi) && (!ft || p.tipo === ft) && noDia(p, fd));
   const fech = base.filter(p => ["ganhou", "perdeu", "anulada"].includes(p.resultado));
   const g = fech.filter(p => p.resultado === "ganhou").length, pe = fech.filter(p => p.resultado === "perdeu").length;
   const stake = fech.reduce((s, p) => s + p.stake, 0), lucro = fech.reduce((s, p) => s + p.lucro, 0);
@@ -136,7 +161,7 @@ function render() {
     <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
     : `<tr><td colspan="12" class="mut">Nada anotado com esses filtros.</td></tr>`;
 }
-["#pFiltro", "#pMercado", "#pIa", "#pTipo"].forEach(s => $(s).oninput = render);
+["#pDia", "#pFiltro", "#pMercado", "#pIa", "#pTipo"].forEach(s => $(s).oninput = render);
 function escolher(b) {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
   modo = b.dataset.modo; esporte = b.dataset.esp; $("#pMercado").value = ""; $("#pTipo").value = "";
@@ -147,7 +172,8 @@ $("#pCsv").onclick = () => {  // baixa só a planilha aberta (esporte + pré-jog
   const num = x => typeof x === "number" ? String(Math.round(x * 100) / 100).replace(".", ",") : (x ?? "");
   const d = s => s ? new Date(s).toLocaleString("pt-BR") : "";
   const fm = $("#pMercado").value, ft = $("#pTipo").value, fi = modo === "pre" ? $("#pIa").value : "", fr = $("#pFiltro").value;
-  const rows = planilha.filter(p => (!fm || p.mercado === fm) && (!ft || p.tipo === ft) && (!fi || iaDe(p) === fi) && (!fr || p.resultado === fr));
+  const fd = $("#pDia").value;
+  const rows = planilha.filter(p => (!fm || p.mercado === fm) && (!ft || p.tipo === ft) && (!fi || iaDe(p) === fi) && (!fr || p.resultado === fr) && noDia(p, fd));
   const cab = modo === "pre"
     ? ["Detectada", "Início", "Liga", "Jogo", "Mercado", "Seleção", "Casa", "Odd", "Odd justa", "EV %", "Stake R$", "IA", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)"]
     : ["Alerta", "Liga", "Jogo", "Tipo", "Momento do jogo", "Placar no alerta", "Mercado", "Aposta", "Odd", "Odd justa", "EV %", "Stake R$", "Leitura do momento", "Placar final", "Resultado", "Lucro R$", "Lucro (unid.)"];
