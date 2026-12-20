@@ -530,7 +530,8 @@ def montar_prompt(a, info):
     if a.get("esporte") == "Basquete":
         linhas[1:1] = ["", INSTRUCOES_BASQ]
         for titulo, chave in (("[alta] Eficiência da temporada (ESPN; posses estimadas pela fórmula FGA-ORB+TOV+0,44xFTA)", "basq_eficiencia"),
-                              ("[alta] Pontos por quarto na temporada, no mando de hoje (placares ESPN)", "basq_quartos"),
+                              ("[alta] Pontos por quarto na temporada, no mando de hoje (placares ESPN / API oficial da EuroLeague)", "basq_quartos"),
+                              ("[alta] EuroLeague (API oficial): campanha em casa x fora, últimos 5 e árbitros", "basq_euroleague"),
                               ("[alta] Descanso e sequência de jogos (calendário ESPN)", "basq_descanso"),
                               ("[alta] Campanha, casa x fora e momento (ESPN)", "basq_contexto"),
                               ("[média] Projeção de modelo", "basq_bpi"), ("[alta] Confronto direto na temporada (ESPN)", "basq_h2h")):
@@ -582,7 +583,7 @@ def enriquecer(res, cfg, revisao=False):
     # mantém o parecer anterior de quem não for reanalisado agora
     for k, info in resumo.items():
         for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias",
-                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro"):
+                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
     fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
@@ -618,7 +619,15 @@ def enriquecer(res, cfg, revisao=False):
                 info["arbitro"] = [futebol_perfil.arbitro_txt(fd, arb) or f"Árbitro: {arb} (sem histórico grátis desta liga)"] if arb else []
             except Exception as e:
                 print(f"    contexto: {e}")
-        if a.get("esporte") == "Basquete":
+        if a.get("sport_key") == "basketball_euroleague":
+            try:
+                import contexto
+                info["contexto_tabela"] = [x["txt"] for x in (contexto.necessidade_euroleague(a["casa_time"]),
+                                                               contexto.necessidade_euroleague(a["fora_time"])) if x]
+                info.update(euroleague_info(a))
+            except Exception as e:
+                print(f"    EuroLeague: {e}")
+        elif a.get("esporte") == "Basquete":
             try:
                 import contexto
                 info["contexto_tabela"] = [x["txt"] for x in (contexto.necessidade_nba(a["casa_time"]), contexto.necessidade_nba(a["fora_time"])) if x]
@@ -665,19 +674,75 @@ def enriquecer(res, cfg, revisao=False):
 ESTAT = {"finalizacoes": "totalShots", "chutes_gol": "shotsOnTarget", "escanteios": "wonCorners"}
 
 
+def _euroleague_jogos():
+    hoje = datetime.now(timezone.utc)
+    ano = hoje.year if hoje.month >= 8 else hoje.year - 1
+    return json.loads(_get(f"https://api-live.euroleague.net/v2/competitions/E/seasons/E{ano}/games"))["data"]
+
+
+def _euroleague_jogo(casa, fora, inicio):
+    import contexto
+    ini = datetime.fromisoformat(inicio.replace("Z", "+00:00"))
+    for g in _euroleague_jogos():
+        try:
+            d = datetime.fromisoformat((g.get("utcDate") or g["date"]).replace("Z", "+00:00"))
+            d = d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+        if abs((d - ini).total_seconds()) > 36 * 3600:
+            continue
+        if (contexto.achar_el(casa, [g["local"]["club"]["name"]]) and contexto.achar_el(fora, [g["road"]["club"]["name"]])):
+            return g
+    return None
+
+
+def euroleague_info(a):
+    """Campanha casa/fora, últimos 5, árbitros (API oficial) e pontos por quarto no mando."""
+    import contexto
+    import nba_perfil
+    jogos = [g for g in _euroleague_jogos() if g.get("played")]
+    out = {"basq_quartos": [x for x in (nba_perfil.perfil_txt(a["casa_time"], "casa", "euroleague"),
+                                        nba_perfil.perfil_txt(a["fora_time"], "fora", "euroleague")) if x], "basq_euroleague": []}
+    for nome, lado in ((a["casa_time"], "local"), (a["fora_time"], "road")):
+        k = contexto.achar_el(nome, list({g["local"]["club"]["name"] for g in jogos}))
+        if not k:
+            continue
+        meus = sorted([g for g in jogos if k in (g["local"]["club"]["name"], g["road"]["club"]["name"])], key=lambda g: g["date"])
+        res = lambda g: (g["local"]["score"] > g["road"]["score"]) == (g["local"]["club"]["name"] == k)
+        mando = [g for g in meus if g[lado]["club"]["name"] == k]
+        v = sum(res(g) for g in mando)
+        ult = "".join("V" if res(g) else "D" for g in meus[-5:])
+        out["basq_euroleague"].append(f"{k}: {v}-{len(mando) - v} {'em casa' if lado == 'local' else 'fora'} | últimos 5: {ult}")
+    g = _euroleague_jogo(a["casa_time"], a["fora_time"], a["inicio"])
+    if g:
+        arbs = [(g.get(f"referee{i}") or {}).get("name") for i in (1, 2, 3)]
+        arbs = [x for x in arbs if x]
+        if arbs:
+            out["basq_euroleague"].append("Árbitros: " + ", ".join(arbs))
+    return out
+
+
 def resultado_espn(p):
     """Resultado final de uma aposta da planilha pela ESPN: (placar_txt, ganhou/perdeu/anulada) ou None."""
-    liga, eid = espn_evento({"sport_key": p.get("sport_key", ""), "inicio": p["inicio"],
-                             "casa_time": p["casa_time"], "fora_time": p["fora_time"]})
-    if not eid:
-        return None
-    s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
-    comp = s.get("header", {}).get("competitions", [{}])[0]
-    if comp.get("status", {}).get("type", {}).get("completed") is not True:
-        return None
-    lados = {c["homeAway"]: c for c in comp.get("competitors", [])}
-    if "home" not in lados or "away" not in lados:
-        return None
+    if p.get("sport_key") == "basketball_euroleague":  # API oficial da EuroLeague no mesmo formato
+        g = _euroleague_jogo(p["casa_time"], p["fora_time"], p["inicio"])
+        if not g or not g.get("played"):
+            return None
+        lados = {k: {"score": g[o]["score"], "linescores": [{"value": (g[o].get("partials") or {}).get(f"partials{i}") or 0} for i in range(1, 5)]}
+                 for k, o in (("home", "local"), ("away", "road"))}
+        s = {}
+    else:
+        liga, eid = espn_evento({"sport_key": p.get("sport_key", ""), "inicio": p["inicio"],
+                                 "casa_time": p["casa_time"], "fora_time": p["fora_time"]})
+        if not eid:
+            return None
+        s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+        comp = s.get("header", {}).get("competitions", [{}])[0]
+        if comp.get("status", {}).get("type", {}).get("completed") is not True:
+            return None
+        lados = {c["homeAway"]: c for c in comp.get("competitors", [])}
+        if "home" not in lados or "away" not in lados:
+            return None
     gc, gf = float(lados["home"].get("score") or 0), float(lados["away"].get("score") or 0)
     est = {}
     for t in s.get("boxscore", {}).get("teams", []):

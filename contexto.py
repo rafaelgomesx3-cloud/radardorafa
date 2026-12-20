@@ -4,6 +4,7 @@ As zonas vêm das próprias notas da ESPN em cada posição (Champions League, L
 Playoffs, round of 16...), então funciona para qualquer liga sem configurar vaga por vaga.
 """
 import json
+from datetime import datetime, timezone
 import time
 
 import analista
@@ -163,3 +164,78 @@ def necessidade_nba(time_nome):
         return {"txt": base + (" - " + "; ".join(motivos) if motivos else "") + (" (início de temporada, pesa pouco)" if fase < 0.25 else ""),
                 "precisa": False, "sem_objetivo": False}
     return None
+
+
+_EL = {}
+_GEN = {"bc", "sk", "fc", "kk", "bk", "basket", "basketball", "club", "de", "the", "ldlc", "kosner", "armani", "rapyd", "aktor",
+        "tarfin", "mozzart", "bet", "meridianbet", "ibi", "fuzul", "saski", "ea7", "emporio", "baloncesto", "as"}
+_ALIAS = {"red": "crvena", "zvezda": "crvena", "milano": "milan", "olimpia": "milan", "efes": "anadolu", "munchen": "bayern",
+          "münchen": "bayern", "munich": "bayern", "lyon": "asvel", "villeurbanne": "asvel", "vitoria": "baskonia",
+          "olympiakos": "olympiacos", "kaunas": "zalgiris", "žalgiris": "zalgiris"}
+
+
+def achar_el(nome, opcoes):
+    """Casa nomes de times da EuroLeague (patrocinador e cidade variam entre fontes) pelo 1º nome forte."""
+    import unicodedata
+    norm = lambda x: unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower().replace("-", " ").split()
+    chave = lambda toks: [_ALIAS.get(t, t) for t in toks if t not in _GEN]
+    alvo = chave(norm(nome))
+    if not alvo:
+        return None
+    achados = [o for o in opcoes if alvo[0] in chave(norm(o))]
+    if len(achados) > 1 and len(alvo) > 1:
+        achados = [o for o in achados if alvo[1] in chave(norm(o))] or achados
+    return achados[0] if len(achados) == 1 else None
+
+
+def necessidade_euroleague(time_nome):
+    """EuroLeague (API oficial): 1º-6º playoffs direto, 7º-10º play-in. Classificação montada pelos jogos disputados."""
+    agora = time.monotonic()
+    if "t" not in _EL or agora - _EL["t"] > 6 * 3600:
+        tab, total = {}, 0
+        try:
+            hoje = datetime.now(timezone.utc)
+            ano = hoje.year if hoje.month >= 8 else hoje.year - 1
+            d = json.loads(analista._get(f"https://api-live.euroleague.net/v2/competitions/E/seasons/E{ano}/games"))["data"]
+            rs = [g for g in d if (g.get("phaseType") or {}).get("code", "RS") == "RS"]
+            times = {g["local"]["club"]["name"] for g in rs} | {g["road"]["club"]["name"] for g in rs}
+            total = 2 * (len(times) - 1)
+            for g in rs:
+                if not g.get("played"):
+                    continue
+                c, f = g["local"], g["road"]
+                for x, y in ((c, f), (f, c)):
+                    t = tab.setdefault(x["club"]["name"], {"v": 0, "d": 0, "saldo": 0})
+                    t["v" if x["score"] > y["score"] else "d"] += 1
+                    t["saldo"] += x["score"] - y["score"]
+        except Exception:
+            pass
+        ordem = sorted(tab, key=lambda k: (-tab[k]["v"], tab[k]["d"], -tab[k]["saldo"]))
+        _EL.update(t=agora, ent=[dict(tab[k], time=k, seed=i + 1) for i, k in enumerate(ordem)], total=total or 38)
+    g = _EL["ent"]
+    nome = achar_el(time_nome, [e["time"] for e in g])
+    if not nome:
+        return None
+    t = next(e for e in g if e["time"] == nome)
+    jogos, total = t["v"] + t["d"], _EL["total"]
+    fase = jogos / total
+    por_seed = {e["seed"]: e for e in g}
+    jb = lambda a, b: ((a["v"] - b["v"]) + (b["d"] - a["d"])) / 2
+    base = f"{nome}: {t['seed']}º na EuroLeague ({t['v']}-{t['d']}, {jogos}/{total} jogos)"
+    s, motivos = t["seed"], []
+    if s <= 2 and 3 in por_seed and jb(t, por_seed[3]) <= 2:
+        motivos.append("briga pelo mando nos playoffs (top 2)")
+    if 4 <= s <= 6 and 7 in por_seed and jb(t, por_seed[7]) <= 2:
+        motivos.append(f"defendendo vaga direta nos playoffs ({jb(t, por_seed[7]):g} jogo(s) sobre o 7º)")
+    if 7 <= s <= 10 and 6 in por_seed and jb(por_seed[6], t) <= 2:
+        motivos.append(f"brigando por vaga direta ({jb(por_seed[6], t):g} jogo(s) do 6º)")
+    if 9 <= s <= 10 and 11 in por_seed and jb(t, por_seed[11]) <= 2:
+        motivos.append(f"defendendo o play-in ({jb(t, por_seed[11]):g} jogo(s) sobre o 11º)")
+    if s >= 11 and 10 in por_seed and jb(por_seed[10], t) <= 3:
+        motivos.append(f"brigando pelo play-in ({jb(por_seed[10], t):g} jogo(s) do 10º)")
+    if motivos and fase >= 0.25:
+        return {"txt": base + " - " + "; ".join(motivos), "precisa": True, "sem_objetivo": False}
+    if s >= 11 and fase >= 0.7 and not motivos:
+        return {"txt": base + " - fora da briga pelo play-in", "precisa": False, "sem_objetivo": True}
+    return {"txt": base + (" - " + "; ".join(motivos) if motivos else "") + (" (início de temporada, pesa pouco)" if fase < 0.25 else ""),
+            "precisa": False, "sem_objetivo": False}

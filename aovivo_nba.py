@@ -17,15 +17,20 @@ import nba_perfil
 
 LIGA_PIN = 487
 KAMBI_NBA = f"{coletor.KAMBI}/listView/basketball/nba/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true"
+LIGAS_AV = {  # liga -> (id Pinnacle, listView Kambi ao vivo, minutos por quarto, nome, sport_key)
+    "nba": (487, KAMBI_NBA, 12, "NBA", "basketball_nba"),
+    "euroleague": (382, f"{coletor.KAMBI}/listView/basketball/euroleague/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true",
+                   10, "EuroLeague", "basketball_euroleague"),
+}
 ESPN_ID = {}   # evento Kambi -> id ESPN (ou None)
 PRE_TOTAL = {}  # evento Kambi -> linha de total do 1º momento visto (expectativa de pontos)
 
 
-def pinnacle_nba():
+def pinnacle_nba(liga_pin=None):
     """{(casa, fora): {"h2h": {home, away}, "spreads": {pontos_mandante: {home, away}}, "totals": {linha: {over, under}}}}"""
     reg = {}
     for m in coletor._json(f"{coletor.PIN}/sports/4/matchups/live"):
-        if m.get("type") != "matchup" or m.get("units") != "Regular" or (m.get("league") or {}).get("id") != LIGA_PIN:
+        if m.get("type") != "matchup" or m.get("units") != "Regular" or (m.get("league") or {}).get("id") != (liga_pin or LIGA_PIN):
             continue
         ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
         if "home" in ps and "away" in ps:
@@ -107,15 +112,19 @@ def _stake_un(evp):
     return 0.5 if evp < 0.06 else 1.0 if evp < 0.10 else 1.5
 
 
-def checar(cfg, avisados, por_jogo):
+def checar(cfg, avisados, por_jogo, liga="nba"):
+    pin_id, kambi_url, QM, NOME, SK = LIGAS_AV[liga]
+    if liga == "nba":
+        pin_id, kambi_url = LIGA_PIN, KAMBI_NBA  # permite trocar nos testes
+    TOT = 4 * QM
     try:
-        evs = coletor._json(KAMBI_NBA).get("events", [])
+        evs = coletor._json(kambi_url).get("events", [])
     except Exception:
         return []
     if not evs:
         return []
     try:
-        pin = pinnacle_nba()
+        pin = pinnacle_nba(pin_id)
     except Exception as ex:
         print(f"pinnacle nba: {ex}", flush=True)
         return []
@@ -128,9 +137,9 @@ def checar(cfg, avisados, por_jogo):
             dec = float(clock.get("minute", 0)) + float(clock.get("second", 0)) / 60
         except Exception:
             continue
-        if str(clock.get("periodId", "")).upper().startswith("OVERTIME") or dec > 48:
+        if str(clock.get("periodId", "")).upper().startswith("OVERTIME") or dec > TOT:
             continue
-        restante, q = 48 - dec, min(int(dec // 12) + 1, 4)
+        restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
         chave_pin = next((k for k in pin if analista.casar(e["homeName"], [k[0]], 0.6) and analista.casar(e["awayName"], [k[1]], 0.6)), None)
         if not chave_pin or dec < 6 or restante < 2:
             continue
@@ -147,10 +156,11 @@ def checar(cfg, avisados, por_jogo):
         if e["id"] not in PRE_TOTAL and tot_pin:
             PRE_TOTAL[e["id"]] = tot_pin  # linha do 1º momento visto = expectativa de pontos
         try:
-            esp = _espn(e)
+            esp = _espn(e) if liga == "nba" else None
         except Exception:
             esp = None
-        nec = {"home": contexto.necessidade_nba(e["homeName"]), "away": contexto.necessidade_nba(e["awayName"])}
+        fn_nec = contexto.necessidade_nba if liga == "nba" else contexto.necessidade_euroleague
+        nec = {"home": fn_nec(e["homeName"]), "away": fn_nec(e["awayName"])}
         ctx_txt = [x["txt"] for x in nec.values() if x]
         cands = []  # (mercado, tipo, rotulo, odd, p_justa, p_kambi, lado)
         for linha, lados in P["totals"].items():
@@ -190,10 +200,10 @@ def checar(cfg, avisados, por_jogo):
         # sem perfil, usa a linha do 1º momento visto como expectativa
         esperado = PRE_TOTAL.get(e["id"]) or tot_pin
         ritmo_jogo = (pc + pf) / dec
-        resta_q = [(i, max(0.0, min(12.0, (i + 1) * 12 - dec)) / 12) for i in range(4)]
+        resta_q = [(i, max(0.0, min(float(QM), (i + 1) * QM - dec)) / QM) for i in range(4)]
         def perfil_resto(nome, adv, lado):
             try:
-                return sum(f * nba_perfil.esperado_time(nome, adv, lado, f"q{i + 1}") for i, f in resta_q if f > 0)
+                return sum(f * nba_perfil.esperado_time(nome, adv, lado, f"q{i + 1}", liga=liga) for i, f in resta_q if f > 0)
             except Exception:
                 return None
         rh, ra = perfil_resto(e["homeName"], e["awayName"], "casa"), perfil_resto(e["awayName"], e["homeName"], "fora")
@@ -202,7 +212,7 @@ def checar(cfg, avisados, por_jogo):
             proj_a = pf + 0.5 * (pf / dec) * restante + 0.5 * ra
             base_perfil = "ritmo do jogo + perfil por quarto"
         else:
-            ritmo = 0.5 * ritmo_jogo + 0.5 * (esperado / 48 if esperado else ritmo_jogo)
+            ritmo = 0.5 * ritmo_jogo + 0.5 * (esperado / TOT if esperado else ritmo_jogo)
             proj_h = pc + ritmo * restante * (pc / max(pc + pf, 1))
             proj_a = pf + ritmo * restante * (pf / max(pc + pf, 1))
             base_perfil = "ritmo do jogo + linha pré-jogo"
@@ -210,7 +220,7 @@ def checar(cfg, avisados, por_jogo):
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:
-                qs = [(i, nba_perfil.esperado_time(nome, e["awayName"] if lado == "casa" else e["homeName"], lado, f"q{i + 1}")) for i, f in resta_q if f > 0]
+                qs = [(i, nba_perfil.esperado_time(nome, e["awayName"] if lado == "casa" else e["homeName"], lado, f"q{i + 1}", liga=liga)) for i, f in resta_q if f > 0]
                 i, v = max(qs, key=lambda x: x[1])
                 fortes.append(f"{nome} costuma fazer {v:.0f} no Q{i + 1}")
             except Exception:
@@ -218,10 +228,10 @@ def checar(cfg, avisados, por_jogo):
         # ---- Q4 FORTE: fim do 3º / começo do 4º quarto, time perdendo por pouco (até 8) que no mando de hoje costuma
         #      vencer o 4º quarto -> aposta nele (handicap ou vencedor) se houver valor contra a Pinnacle
         q4_lado = None
-        if cfg.get("nba_q4_forte", True) and 33 <= dec <= 40 and 1 <= abs(pc - pf) <= 8:
+        if cfg.get("nba_q4_forte", True) and 2.75 * QM <= dec <= 3.35 * QM and 1 <= abs(pc - pf) <= 8:
             lado_atras = "home" if pc < pf else "away"
             nome_a = e["homeName"] if lado_atras == "home" else e["awayName"]
-            info_q4 = nba_perfil.q4_info(nome_a, "casa" if lado_atras == "home" else "fora")
+            info_q4 = nba_perfil.q4_info(nome_a, "casa" if lado_atras == "home" else "fora", liga)
             n_atras = nec.get(lado_atras)
             # clutch exige amostra (6+ jogos apertados), 65%+ de vitórias neles e Q4 que não seja negativo
             clutch = bool(info_q4 and info_q4["clutch_j"] >= 6 and info_q4["clutch_v"] / info_q4["clutch_j"] >= cfg.get("nba_clutch_min", 0.65)
@@ -248,15 +258,15 @@ def checar(cfg, avisados, por_jogo):
                 por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
                 un = _stake_un(evp)
                 stake = un * cfg.get("unidade", 100)
-                q_txt = f"Q{q} {int((q * 12 - dec))}:{int(((q * 12 - dec) % 1) * 60):02d}"
-                alertas.append(({"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": "NBA",
-                                 "sport_key": "basketball_nba", "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
+                q_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
+                alertas.append(({"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": NOME,
+                                 "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
                                  "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": "Q4 forte", "mercado": merc, "selecao": rot,
                                  "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
                                  "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                                  "placar_alerta": f"{pc} x {pf}", "momento": q4_txt, "placar": "", "resultado": "pendente",
                                  "lucro": 0.0, "lucro_unidade": 0.0},
-                                [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + " · NBA", True),
+                                [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + f" · {NOME}", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
                                  (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                  (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
@@ -295,7 +305,7 @@ def checar(cfg, avisados, por_jogo):
                 contra = (esp["ult3_fora"] - esp["ult3_casa"]) if lado == "home" else (esp["ult3_casa"] - esp["ult3_fora"])
                 if contra >= 10:
                     continue  # não entra contra um run forte em andamento
-            q_txt = f"Q{q} {int((q * 12 - dec))}:{int(((q * 12 - dec) % 1) * 60):02d}"
+            q_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
             chave = f"nba|{e['id']}|{merc}|{rot}|Q{q}"
             if chave in avisados:
                 continue
@@ -303,18 +313,18 @@ def checar(cfg, avisados, por_jogo):
             por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
             un = _stake_un(evp)
             stake = un * cfg.get("unidade", 100)
-            leitura = (f"Ritmo: {ritmo_jogo * 48:.0f} pts/48min no jogo | projeção final {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']} = {projecao:.0f} ({base_perfil})"
+            leitura = (f"Ritmo: {ritmo_jogo * TOT:.0f} pts/{TOT}min no jogo | projeção final {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']} = {projecao:.0f} ({base_perfil})"
                        + (f" | {'; '.join(fortes)}" if fortes else "")
                        + (f" | últimos 3 min: {e['homeName']} {esp['ult3_casa']} x {esp['ult3_fora']} {e['awayName']}" if esp else "")
                        + (f" | faltas: {', '.join(esp['faltas'][:3])}" if esp and esp["faltas"] else ""))
-            linha_plan = {"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": "NBA",
-                          "sport_key": "basketball_nba", "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
+            linha_plan = {"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": NOME,
+                          "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
                           "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": tipo, "mercado": merc, "selecao": rot,
                           "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
                           "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                           "placar_alerta": f"{pc} x {pf}", "momento": leitura, "placar": "", "resultado": "pendente",
                           "lucro": 0.0, "lucro_unidade": 0.0}
-            alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · NBA", True),
+            alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · {NOME}", True),
                                          (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {q_txt} no quarto", False),
                                          (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                          (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),

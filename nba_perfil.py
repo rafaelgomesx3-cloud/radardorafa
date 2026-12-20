@@ -11,16 +11,38 @@ from pathlib import Path
 
 import analista
 
-ARQ = Path(__file__).resolve().parent / "dados" / "nba_perfil.json"
+DADOS = Path(__file__).resolve().parent / "dados"
+ARQS = {"nba": DADOS / "nba_perfil.json", "euroleague": DADOS / "euroleague_perfil.json"}
+MIN_Q = {"nba": 12, "euroleague": 10}  # minutos por quarto
 QUARTOS = {"q1": [0], "q2": [1], "q3": [2], "q4": [3], "1t": [0, 1], "2t": [2, 3], "jogo": [0, 1, 2, 3]}
 DP = {  # desvio-padrão típico (pontos) por período: time sozinho / jogo inteiro
     "q1": (6.5, 9.0), "q2": (6.5, 9.0), "q3": (6.5, 9.0), "q4": (7.0, 9.5),
     "1t": (9.0, 12.5), "2t": (9.0, 12.5), "jogo": (11.5, 17.0)}
 ENCOLHE = 0.35  # puxa o perfil 35% para a média da liga (amostra pequena engana)
-_mem = {}
+_mems = {}
 
 
-def _jogos():
+def _jogos_euroleague():
+    """Temporada da EuroLeague pela API oficial aberta (placar por quarto)."""
+    hoje = datetime.now(timezone.utc)
+    ano = hoje.year if hoje.month >= 8 else hoje.year - 1
+    d = json.loads(analista._get(f"https://api-live.euroleague.net/v2/competitions/E/seasons/E{ano}/games"))["data"]
+    out = []
+    for g in d:
+        if not g.get("played"):
+            continue
+        pl, pr = g["local"].get("partials") or {}, g["road"].get("partials") or {}
+        qc = [float(pl.get(f"partials{i}") or 0) for i in range(1, 5)]
+        qf = [float(pr.get(f"partials{i}") or 0) for i in range(1, 5)]
+        if sum(qc) and sum(qf):
+            out.append((g["date"][:10], g["local"]["club"]["name"], g["road"]["club"]["name"], qc, qf))
+    return out
+
+
+def _jogos(liga="nba"):
+    global _mem
+    _mem = _mems.setdefault(liga, {})
+    ARQ = ARQS[liga]
     """[(data, casa, fora, [q1..q4 casa], [q1..q4 fora])] da temporada regular (cache de 12 h em disco)."""
     if _mem.get("t") and time.monotonic() - _mem["t"] < 12 * 3600:
         return _mem["jogos"]
@@ -34,6 +56,12 @@ def _jogos():
     hoje = datetime.now(timezone.utc)
     ini = datetime(hoje.year if hoje.month >= 10 else hoje.year - 1, 10, 1, tzinfo=timezone.utc)
     jogos, m = [], ini
+    if liga == "euroleague":
+        try:
+            jogos = _jogos_euroleague()
+        except Exception:
+            jogos = []
+        m = hoje + timedelta(days=1)
     while m <= hoje:
         try:
             sb = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={m:%Y%m}&limit=1000"))
@@ -54,10 +82,12 @@ def _jogos():
     return jogos
 
 
-def _stats():
+def _stats(liga="nba"):
+    _jogos(liga)
+    _mem = _mems[liga]
     if "st" in _mem and _mem.get("st_t") == _mem.get("t"):
         return _mem["st"]
-    jogos = _jogos()
+    jogos = _jogos(liga)
     times = {}
     for _, c, f, qc, qf in jogos:
         for nome, lado, feitos, sofridos in ((c, "casa", qc, qf), (f, "fora", qf, qc)):
@@ -73,18 +103,22 @@ def _media(lst, i, idx):
     return statistics.mean(v) if v else None
 
 
-def _time(nome):
-    times, _ = _stats()
-    k = analista.casar(nome, list(times), 0.7)
+def _time(nome, liga="nba"):
+    times, _ = _stats(liga)
+    if liga == "euroleague":
+        import contexto
+        k = contexto.achar_el(nome, list(times))
+    else:
+        k = analista.casar(nome, list(times), 0.7)
     return times.get(k), k
 
 
-def perfil_txt(nome, lado):
+def perfil_txt(nome, lado, liga="nba"):
     """Texto: quanto o time marca/sofre por quarto (no mando do jogo de hoje), melhor quarto e 1º x 2º tempo."""
-    t, k = _time(nome)
+    t, k = _time(nome, liga)
     if not t:
         return None
-    _, liga = _stats()
+    lg, liga = liga, _stats(liga)[1]
     g = t[lado]
     if len(g) < 4:
         g = t["casa"] + t["fora"]
@@ -101,13 +135,13 @@ def perfil_txt(nome, lado):
             f"1º tempo {feitos[0] + feitos[1]:.1f} x 2º tempo {feitos[2] + feitos[3]:.1f} pts (liga: {liga[0] + liga[1]:.1f} x {liga[2] + liga[3]:.1f})")
 
 
-def esperado_time(nome, adversario, lado, periodo, fracao_q=None):
+def esperado_time(nome, adversario, lado, periodo, fracao_q=None, liga="nba"):
     """Pontos esperados de `nome` no período. lado = 'casa'/'fora' de `nome`."""
-    t, _ = _time(nome)
-    o, _ = _time(adversario)
+    t, _ = _time(nome, liga)
+    o, _ = _time(adversario, liga)
     if not t or not o:
         return None
-    _, liga = _stats()
+    _, liga = _stats(liga)
     lt = t[lado] if len(t[lado]) >= 4 else t["casa"] + t["fora"]
     lado_o = "fora" if lado == "casa" else "casa"
     lo = o[lado_o] if len(o[lado_o]) >= 4 else o["casa"] + o["fora"]
@@ -121,24 +155,26 @@ def esperado_time(nome, adversario, lado, periodo, fracao_q=None):
     return tot
 
 
-def prob_over(casa, fora, periodo, linha, lado_t=None):
+def prob_over(casa, fora, periodo, linha, lado_t=None, liga="nba"):
     """P(Over linha) para o jogo (lado_t=None) ou para um time ('home'/'away'), por normal com desvio típico."""
     if lado_t == "home":
-        mu, dp = esperado_time(casa, fora, "casa", periodo), DP[periodo][0]
+        mu, dp = esperado_time(casa, fora, "casa", periodo, liga=liga), DP[periodo][0]
     elif lado_t == "away":
-        mu, dp = esperado_time(fora, casa, "fora", periodo), DP[periodo][0]
+        mu, dp = esperado_time(fora, casa, "fora", periodo, liga=liga), DP[periodo][0]
     else:
-        a, b = esperado_time(casa, fora, "casa", periodo), esperado_time(fora, casa, "fora", periodo)
+        a, b = esperado_time(casa, fora, "casa", periodo, liga=liga), esperado_time(fora, casa, "fora", periodo, liga=liga)
         mu, dp = (None if a is None or b is None else a + b), DP[periodo][1]
     if mu is None:
         return None, None
+    if liga != "nba":
+        dp *= (MIN_Q[liga] / 12) ** 0.5  # menos minutos, menos variância
     return 1 - statistics.NormalDist(mu, dp).cdf(linha), mu
 
 
-def q4_info(nome, lado):
+def q4_info(nome, lado, liga="nba"):
     """4º quarto no mando de hoje: saldo médio no Q4, % de Q4 vencidos, % de jogos virados/encostados no Q4
     (estava perdendo depois do Q3 e venceu)."""
-    t, k = _time(nome)
+    t, k = _time(nome, liga)
     if not t:
         return None
     g = t[lado] if len(t[lado]) >= 6 else None

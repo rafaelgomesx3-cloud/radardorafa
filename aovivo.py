@@ -727,6 +727,8 @@ def main(minutos):
             if cfg.get("aovivo_nba", True):
                 try:
                     al += aovivo_nba.checar(cfg, avisados, por_jogo_nba)
+                    if cfg.get("aovivo_euroleague", True):
+                        al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")
                 except Exception as ex:
                     print(f"nba ao vivo: {ex}", flush=True)
             if al:

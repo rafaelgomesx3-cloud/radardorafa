@@ -45,7 +45,9 @@ LIGAS = [
 # basquete: mesmo formato (sem código football-data)
 LIGAS_BASQ = [
     ("NBA", 487, "basketball/nba", "basketball_nba", None),
+    ("EuroLeague", 382, "basketball/euroleague", "basketball_euroleague", None),
 ]
+PERFIL_BASQ = {"NBA": "nba", "EuroLeague": "euroleague"}
 
 
 def _json(url, timeout=25):
@@ -274,12 +276,12 @@ def _shin(odds):
 PER_NBA = {0: "jogo", 1: "1t", 3: "q1", 4: "q2", 5: "q3", 6: "q4"}
 
 
-def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info):
+def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info, liga="nba"):
     """Combina a Pinnacle (70%) com o perfil da temporada por quarto/tempo e casa/fora (30%).
     Devolve a prob. de Over final, ou None se o perfil discordar demais do mercado (aí não entra)."""
     try:
         import nba_perfil
-        p_mod, mu = nba_perfil.prob_over(casa, fora, PER_NBA[per], linha, lado_t)
+        p_mod, mu = nba_perfil.prob_over(casa, fora, PER_NBA[per], linha, lado_t, liga)
     except Exception:
         p_mod = None
     if p_mod is None:
@@ -364,8 +366,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                             "odds_referencia": {f"Over {linha:g}": ref["Over"], f"Under {linha:g}": ref["Under"]},
                             "prob_justa": {f"{l} {linha:g}": round(p, 4) for l, p in pj_.items()},
                             "melhores": {f"{l} {linha:g}": {"odd": o, "casa": casa_nome} for l, o in k.items()}}
-                    if esporte == "Basquete" and nome == "NBA" and campo == "totals":
-                        po = _mistura_nba(cfg, casa, fora, 0, linha, None, pj_["Over"], info)
+                    if esporte == "Basquete" and nome in PERFIL_BASQ and campo == "totals":
+                        po = _mistura_nba(cfg, casa, fora, 0, linha, None, pj_["Over"], info, PERFIL_BASQ[nome])
                         if po is None:
                             continue
                         pj_ = {"Over": po, "Under": 1 - po}
@@ -401,8 +403,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                         pj_ = _shin({"Over": lados["over"], "Under": lados["under"]})
                         rot = lambda l: (f"{time_} " if time_ else "") + f"{l} {linha:g}"
                         info0 = {}
-                        if nome == "NBA":
-                            po = _mistura_nba(cfg, casa, fora, per, linha, lado_t, pj_["Over"], info0)
+                        if nome in PERFIL_BASQ:
+                            po = _mistura_nba(cfg, casa, fora, per, linha, lado_t, pj_["Over"], info0, PERFIL_BASQ[nome])
                             if po is None:
                                 continue  # perfil por quarto contradiz o mercado: fica de fora
                             pj_ = {"Over": po, "Under": 1 - po}
