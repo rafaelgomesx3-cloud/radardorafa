@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-20T20:31:32.059526+00:00",
  "demo": false,
- "eventos_analisados": 16,
+ "eventos_analisados": 22,
  "esportes": [
   "soccer_epl",
   "soccer_spain_la_liga",
@@ -15,6 +15,268 @@
   "soccer_efl_champ"
  ],
  "apostas": [
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Utah Jazz Under 111.5",
+   "odd": 2.55,
+   "odd_justa": 2.287,
+   "prob": 0.4372,
+   "ev": 0.115,
+   "stake": 185.42,
+   "stake_pct": 0.0185,
+   "unidades": 1.85,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Utah Jazz Over 111.5": 1.676,
+     "Utah Jazz Under 111.5": 2.23
+    },
+    "prob_justa": {
+     "Utah Jazz Over 111.5": 0.5628,
+     "Utah Jazz Under 111.5": 0.4372
+    },
+    "melhores": {
+     "Utah Jazz Over 111.5": {
+      "odd": 1.46,
+      "casa": "Unibet (Kambi)"
+     },
+     "Utah Jazz Under 111.5": {
+      "odd": 2.55,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.5,
+     "prob_over_perfil": 0.5363
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4259,
+    "p_modelo": null,
+    "p_final": 0.4259,
+    "ev_ajustado": 0.086,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Cleveland Cavaliers: 2026-12-11 L 139-89 fora vs Miami Heat; 2026-12-13 L 116-106 casa vs Golden State Warriors; 2026-12-16 L 117-113 casa vs San Antonio Spurs; 2026-12-17 W 130-112 fora vs Orlando Magic; 2026-12-19 L 118-109 fora vs Detroit Pistons",
+     "Utah Jazz: 2026-12-11 W 120-119 fora vs Los Angeles Lakers; 2026-12-13 L 137-123 casa vs Denver Nuggets; 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics"
+    ],
+    "tabela": [
+     "Utah: ?º, ? pts em ? jogos, saldo ?",
+     "Cleveland: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (Back)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Utah Jazz: Josh Green - Out (Ankle)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Cleveland Cavaliers: 11º no Eastern Conf. (11-17, 28/82 jogos) - brigando pelo play-in (0.5 jogo(s) do 10º)",
+     "Utah Jazz: 13º no Western Conf. (7-22, 29/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Cleveland Cavaliers: ritmo ~101.4 posses/jogo | ataque 113.5 pts/100 posses | defesa 116.0 sofridos/100 | saldo -2.6/100 | eFG 54.7% | TS 58.2% | 3PT 36.0% | perdas 13.7% das posses | reb. ofensivos 11.4 | lances livres tentados 24.4/jogo",
+     "Utah Jazz: ritmo ~102.4 posses/jogo | ataque 108.1 pts/100 posses | defesa 114.7 sofridos/100 | saldo -6.5/100 | eFG 53.9% | TS 57.4% | 3PT 35.5% | perdas 16.4% das posses | reb. ofensivos 10.8 | lances livres tentados 24.7/jogo",
+     "PACE do jogo: ~101.9 posses projetadas (Cleveland Cavaliers 101.4 x Utah Jazz 102.4; jogo rápido) -> projeção Cleveland Cavaliers 116 x 114 Utah Jazz = 230 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Cleveland Cavaliers: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Utah Jazz: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Cleveland Cavaliers (mandante): 11-17 | em casa 7-8 | fora 4-9 | últimos 10 2-8 | sequência L1 | 115.1 feitos x 117.7 sofridos | posição para playoffs 11",
+     "Utah Jazz (visitante): 7-22 | em casa 3-12 | fora 4-10 | últimos 10 4-6 | sequência L4 | 110.7 feitos x 117.4 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 67.9% x visitante 32.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/20 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 15 jogos): marca Q1 30.2 Q2 28.6 Q3 29.5 Q4 27.6 | sofre Q1 28.7 Q2 29.0 Q3 28.5 Q4 29.7 | melhor quarto Q1 (+1.5 de saldo), pior Q4 (-2.1) | 1º tempo 58.8 x 2º tempo 57.1 pts (liga: 56.3 x 55.9)",
+     "Utah Jazz (fora, 14 jogos): marca Q1 26.0 Q2 25.4 Q3 27.7 Q4 29.9 | sofre Q1 29.1 Q2 30.1 Q3 29.9 Q4 27.6 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.8) | 1º tempo 51.4 x 2º tempo 57.6 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Sports Illustrated] Jazz vs Cavaliers: Injuries, X-Factors, and Storylines",
+     "[média] [20/12 | Sports Illustrated] Jazz Injury Report vs. Cavaliers: Utah Rules Out 2 Players Ahead of Tipoff",
+     "[alta] [20/12 | ESPN] Bulls 95-92 Cavaliers (May 3, 1994) Play-by-Play",
+     "[média] [20/12 | Diario AS] Detroit Pistons vs Cleveland Cavaliers: live info and stats | NBA 2026/2027",
+     "[alta] [19/12 | ESPN] Cleveland Cavaliers 2026-27 NBA Regular Season Stats",
+     "[média] [20/12 | Yahoo Sports] Cavs vs. Jazz: Preview, how to watch, odds, and injury report",
+     "[média] [19/12 | Record] Alarme por Neemias Queta: poste português lesiona-se no jogo com os Utah Jazz",
+     "[média] [19/12 | A Bola] Neemias Queta abandonou jogo com os Utah Jazz por lesão",
+     "[média] [18/12 | Sports Illustrated] Celtics Chase Eighth Straight Win vs. Short-Handed Jazz: 3 Keys, Injury Report, Prediction",
+     "[baixa] [19/12 | O Jogo] Neemias Queta sai lesionado na vitória dos Celtics frente aos Jazz"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Utah Jazz fora tem média de 110.7 pontos na temporada e sofre com desfalques importantes como Josh Green.",
+      "Cleveland Cavaliers possui defesa frágil (116.0 por 100 posses), mas o ritmo projetado e a ineficiência ofensiva recente do Utah sustentam a linha de Under.",
+      "Odds de mercado oferecem 2.55 na Unibet para o Under 111.5, gerando um EV+ real de +8.6% com base na probabilidade de mercado de 42.6%."
+     ],
+     "analise": "O Utah Jazz apresenta dificuldades ofensivas fora de casa e lida com ausências no perímetro, enfrentando um ritmo que não justifica uma pontuação tão alta fora. A Pinnacle posiciona o mercado de forma a esticar a linha, mas a cotação de 2.55 na Unibet oferece margem de valor considerável. Com probabilidade de mercado em 42.6%, o EV positivo de 8.6% justifica o risco para o perfil não conservador.",
+     "prob_final": 0.426,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.35,
+     "confianca": "media",
+     "resumo": "Marginal: Utah Jazz Under 111.5 pts com EV+ de 8.6% a odd 2.55 na Unibet."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T22:58:19.827805+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Utah Jazz Under 114.5",
+   "odd": 2.04,
+   "odd_justa": 1.833,
+   "prob": 0.5454,
+   "ev": 0.1127,
+   "stake": 270.81,
+   "stake_pct": 0.0271,
+   "unidades": 2.71,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Utah Jazz Over 114.5": 2.06,
+     "Utah Jazz Under 114.5": 1.794
+    },
+    "prob_justa": {
+     "Utah Jazz Over 114.5": 0.4546,
+     "Utah Jazz Under 114.5": 0.5454
+    },
+    "melhores": {
+     "Utah Jazz Over 114.5": {
+      "odd": 1.73,
+      "casa": "Unibet (Kambi)"
+     },
+     "Utah Jazz Under 114.5": {
+      "odd": 2.04,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.5,
+     "prob_over_perfil": 0.4326
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.536,
+    "p_modelo": null,
+    "p_final": 0.536,
+    "ev_ajustado": 0.0934,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Cleveland Cavaliers: 2026-12-11 L 139-89 fora vs Miami Heat; 2026-12-13 L 116-106 casa vs Golden State Warriors; 2026-12-16 L 117-113 casa vs San Antonio Spurs; 2026-12-17 W 130-112 fora vs Orlando Magic; 2026-12-19 L 118-109 fora vs Detroit Pistons",
+     "Utah Jazz: 2026-12-11 W 120-119 fora vs Los Angeles Lakers; 2026-12-13 L 137-123 casa vs Denver Nuggets; 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics"
+    ],
+    "tabela": [
+     "Utah: ?º, ? pts em ? jogos, saldo ?",
+     "Cleveland: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (Back)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Utah Jazz: Josh Green - Out (Ankle)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Cleveland Cavaliers: 11º no Eastern Conf. (11-17, 28/82 jogos) - brigando pelo play-in (0.5 jogo(s) do 10º)",
+     "Utah Jazz: 13º no Western Conf. (7-22, 29/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Cleveland Cavaliers: ritmo ~101.4 posses/jogo | ataque 113.5 pts/100 posses | defesa 116.0 sofridos/100 | saldo -2.6/100 | eFG 54.7% | TS 58.2% | 3PT 36.0% | perdas 13.7% das posses | reb. ofensivos 11.4 | lances livres tentados 24.4/jogo",
+     "Utah Jazz: ritmo ~102.4 posses/jogo | ataque 108.1 pts/100 posses | defesa 114.7 sofridos/100 | saldo -6.5/100 | eFG 53.9% | TS 57.4% | 3PT 35.5% | perdas 16.4% das posses | reb. ofensivos 10.8 | lances livres tentados 24.7/jogo",
+     "PACE do jogo: ~101.9 posses projetadas (Cleveland Cavaliers 101.4 x Utah Jazz 102.4; jogo rápido) -> projeção Cleveland Cavaliers 116 x 114 Utah Jazz = 230 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Cleveland Cavaliers: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Utah Jazz: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Cleveland Cavaliers (mandante): 11-17 | em casa 7-8 | fora 4-9 | últimos 10 2-8 | sequência L1 | 115.1 feitos x 117.7 sofridos | posição para playoffs 11",
+     "Utah Jazz (visitante): 7-22 | em casa 3-12 | fora 4-10 | últimos 10 4-6 | sequência L4 | 110.7 feitos x 117.4 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 67.9% x visitante 32.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/20 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 15 jogos): marca Q1 30.2 Q2 28.6 Q3 29.5 Q4 27.6 | sofre Q1 28.7 Q2 29.0 Q3 28.5 Q4 29.7 | melhor quarto Q1 (+1.5 de saldo), pior Q4 (-2.1) | 1º tempo 58.8 x 2º tempo 57.1 pts (liga: 56.3 x 55.9)",
+     "Utah Jazz (fora, 14 jogos): marca Q1 26.0 Q2 25.4 Q3 27.7 Q4 29.9 | sofre Q1 29.1 Q2 30.1 Q3 29.9 Q4 27.6 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.8) | 1º tempo 51.4 x 2º tempo 57.6 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Sports Illustrated] Jazz vs Cavaliers: Injuries, X-Factors, and Storylines",
+     "[média] [20/12 | Sports Illustrated] Jazz Injury Report vs. Cavaliers: Utah Rules Out 2 Players Ahead of Tipoff",
+     "[alta] [20/12 | ESPN] Bulls 95-92 Cavaliers (May 3, 1994) Play-by-Play",
+     "[média] [20/12 | Diario AS] Detroit Pistons vs Cleveland Cavaliers: live info and stats | NBA 2026/2027",
+     "[alta] [19/12 | ESPN] Cleveland Cavaliers 2026-27 NBA Regular Season Stats",
+     "[média] [20/12 | Yahoo Sports] Cavs vs. Jazz: Preview, how to watch, odds, and injury report",
+     "[média] [19/12 | Record] Alarme por Neemias Queta: poste português lesiona-se no jogo com os Utah Jazz",
+     "[média] [19/12 | A Bola] Neemias Queta abandonou jogo com os Utah Jazz por lesão",
+     "[média] [18/12 | Sports Illustrated] Celtics Chase Eighth Straight Win vs. Short-Handed Jazz: 3 Keys, Injury Report, Prediction",
+     "[baixa] [19/12 | O Jogo] Neemias Queta sai lesionado na vitória dos Celtics frente aos Jazz"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Probabilidade de mercado (Shin) de 53.6% para o Under 114.5 do Utah Jazz [alta]",
+      "Utah Jazz possui média de ataque fora de casa inferior à linha proposta, sofrendo com desfalques importantes [alta]",
+      "Odds de 2.04 na Unibet oferecem EV positivo de +9.3% considerando a precificação da Pinnacle [alta]"
+     ],
+     "analise": "O Utah Jazz apresenta eficiência ofensiva de 108.1 por 100 posses e joga fora de casa, onde sua pontuação histórica por quartos tende a ser mais baixa na primeira metade. Com a linha de mercado ajustada e a prob. de Shin indicando valor, a odd de 2.04 na Unibet gera um EV+ real interessante. O ritmo esperado de 101.9 posses não é suficiente para inflar a marca individual projetada para os visitantes além dessa linha.",
+     "prob_final": 0.536,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.87,
+     "confianca": "media",
+     "resumo": "Marginal: Utah Jazz Under 114.5 pontos @ 2.04 na Unibet com EV+ de 9.3%"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T22:58:00.629996+00:00",
+    "com_escalacao": false
+   }
+  },
   {
    "esporte": "Basquete",
    "liga": "NBA",
@@ -136,8 +398,197 @@
     "basq_quartos": [
      "Miami Heat (em casa, 14 jogos): marca Q1 31.5 Q2 28.8 Q3 32.3 Q4 30.2 | sofre Q1 27.1 Q2 27.9 Q3 28.9 Q4 30.6 | melhor quarto Q1 (+4.4 de saldo), pior Q4 (-0.4) | 1º tempo 60.3 x 2º tempo 62.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 11 jogos): marca Q1 25.0 Q2 28.1 Q3 26.9 Q4 27.4 | sofre Q1 30.0 Q2 32.2 Q3 30.4 Q4 26.5 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.0) | 1º tempo 53.1 x 2º tempo 54.3 pts (liga: 56.3 x 55.9)"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Utah Jazz Under 112.5",
+   "odd": 2.35,
+   "odd_justa": 2.115,
+   "prob": 0.4727,
+   "ev": 0.1109,
+   "stake": 205.42,
+   "stake_pct": 0.0205,
+   "unidades": 2.05,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Utah Jazz Over 112.5": 1.787,
+     "Utah Jazz Under 112.5": 2.07
+    },
+    "prob_justa": {
+     "Utah Jazz Over 112.5": 0.5273,
+     "Utah Jazz Under 112.5": 0.4727
+    },
+    "melhores": {
+     "Utah Jazz Over 112.5": {
+      "odd": 1.54,
+      "casa": "Unibet (Kambi)"
+     },
+     "Utah Jazz Under 112.5": {
+      "odd": 2.35,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.5,
+     "prob_over_perfil": 0.5016
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4617,
+    "p_modelo": null,
+    "p_final": 0.4617,
+    "ev_ajustado": 0.0851,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Cleveland Cavaliers: 2026-12-11 L 139-89 fora vs Miami Heat; 2026-12-13 L 116-106 casa vs Golden State Warriors; 2026-12-16 L 117-113 casa vs San Antonio Spurs; 2026-12-17 W 130-112 fora vs Orlando Magic; 2026-12-19 L 118-109 fora vs Detroit Pistons",
+     "Utah Jazz: 2026-12-11 W 120-119 fora vs Los Angeles Lakers; 2026-12-13 L 137-123 casa vs Denver Nuggets; 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics"
     ],
-    "fonte": "ESPN (basketball/nba)"
+    "tabela": [
+     "Utah: ?º, ? pts em ? jogos, saldo ?",
+     "Cleveland: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (Back)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Utah Jazz: Josh Green - Out (Ankle)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Cleveland Cavaliers: 11º no Eastern Conf. (11-17, 28/82 jogos) - brigando pelo play-in (0.5 jogo(s) do 10º)",
+     "Utah Jazz: 13º no Western Conf. (7-22, 29/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Cleveland Cavaliers: ritmo ~101.4 posses/jogo | ataque 113.5 pts/100 posses | defesa 116.0 sofridos/100 | saldo -2.6/100 | eFG 54.7% | TS 58.2% | 3PT 36.0% | perdas 13.7% das posses | reb. ofensivos 11.4 | lances livres tentados 24.4/jogo",
+     "Utah Jazz: ritmo ~102.4 posses/jogo | ataque 108.1 pts/100 posses | defesa 114.7 sofridos/100 | saldo -6.5/100 | eFG 53.9% | TS 57.4% | 3PT 35.5% | perdas 16.4% das posses | reb. ofensivos 10.8 | lances livres tentados 24.7/jogo",
+     "PACE do jogo: ~101.9 posses projetadas (Cleveland Cavaliers 101.4 x Utah Jazz 102.4; jogo rápido) -> projeção Cleveland Cavaliers 116 x 114 Utah Jazz = 230 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Cleveland Cavaliers: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Utah Jazz: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Cleveland Cavaliers (mandante): 11-17 | em casa 7-8 | fora 4-9 | últimos 10 2-8 | sequência L1 | 115.1 feitos x 117.7 sofridos | posição para playoffs 11",
+     "Utah Jazz (visitante): 7-22 | em casa 3-12 | fora 4-10 | últimos 10 4-6 | sequência L4 | 110.7 feitos x 117.4 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 67.9% x visitante 32.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/20 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 15 jogos): marca Q1 30.2 Q2 28.6 Q3 29.5 Q4 27.6 | sofre Q1 28.7 Q2 29.0 Q3 28.5 Q4 29.7 | melhor quarto Q1 (+1.5 de saldo), pior Q4 (-2.1) | 1º tempo 58.8 x 2º tempo 57.1 pts (liga: 56.3 x 55.9)",
+     "Utah Jazz (fora, 14 jogos): marca Q1 26.0 Q2 25.4 Q3 27.7 Q4 29.9 | sofre Q1 29.1 Q2 30.1 Q3 29.9 Q4 27.6 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.8) | 1º tempo 51.4 x 2º tempo 57.6 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [20/12 | Sports Illustrated] Jazz vs Cavaliers: Injuries, X-Factors, and Storylines",
+     "[média] [20/12 | Sports Illustrated] Jazz Injury Report vs. Cavaliers: Utah Rules Out 2 Players Ahead of Tipoff",
+     "[alta] [20/12 | ESPN] Bulls 95-92 Cavaliers (May 3, 1994) Play-by-Play",
+     "[média] [20/12 | Diario AS] Detroit Pistons vs Cleveland Cavaliers: live info and stats | NBA 2026/2027",
+     "[alta] [19/12 | ESPN] Cleveland Cavaliers 2026-27 NBA Regular Season Stats",
+     "[média] [20/12 | Yahoo Sports] Cavs vs. Jazz: Preview, how to watch, odds, and injury report",
+     "[média] [19/12 | Record] Alarme por Neemias Queta: poste português lesiona-se no jogo com os Utah Jazz",
+     "[média] [19/12 | A Bola] Neemias Queta abandonou jogo com os Utah Jazz por lesão",
+     "[média] [18/12 | Sports Illustrated] Celtics Chase Eighth Straight Win vs. Short-Handed Jazz: 3 Keys, Injury Report, Prediction",
+     "[baixa] [19/12 | O Jogo] Neemias Queta sai lesionado na vitória dos Celtics frente aos Jazz"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Utah Jazz tem média de ataque fora de casa de 110.7 pontos na temporada (ESPN)",
+      "Cleveland Cavaliers cede 117.7 pontos por jogo em casa, mas tem alta taxa de eficiência ofensiva cedida (ESPN)",
+      "Utah Jazz tem desfalques importantes confirmados de Darryn Peterson e Josh Green (ESPN)"
+     ],
+     "analise": "O Utah Jazz joga fora de casa com um ataque que produz 108.1 pontos por 100 posses e enfrenta um ritmo projetado de 101.9 posses. Com as odds de 2.35 oferecendo um EV ajustado positivo de +8.5%, o mercado subestima a probabilidade do Under para o time visitante. A ausência de jogadores importantes como Josh Green e Darryn Peterson enfraquece a rotação ofensiva do Jazz.",
+     "prob_final": 0.462,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.15,
+     "confianca": "alta",
+     "resumo": "Utah Jazz Under 112.5 pontos @ 2.35 apresenta EV+ real de 8.5% com base nos números de eficiência e desfalques."
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-20T22:58:37.897895+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Utah Jazz Under 113.5",
+   "odd": 2.18,
+   "odd_justa": 1.968,
+   "prob": 0.5082,
+   "ev": 0.1079,
+   "stake": 228.59,
+   "stake_pct": 0.0229,
+   "unidades": 2.29,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Utah Jazz Over 113.5": 1.917,
+     "Utah Jazz Under 113.5": 1.935
+    },
+    "prob_justa": {
+     "Utah Jazz Over 113.5": 0.4918,
+     "Utah Jazz Under 113.5": 0.5082
+    },
+    "melhores": {
+     "Utah Jazz Over 113.5": {
+      "odd": 1.63,
+      "casa": "Unibet (Kambi)"
+     },
+     "Utah Jazz Under 113.5": {
+      "odd": 2.18,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.5,
+     "prob_over_perfil": 0.467
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4976,
+    "p_modelo": null,
+    "p_final": 0.4976,
+    "ev_ajustado": 0.0847,
+    "selo": "confirmada"
    }
   },
   {
@@ -261,8 +712,656 @@
     "basq_quartos": [
      "Miami Heat (em casa, 14 jogos): marca Q1 31.5 Q2 28.8 Q3 32.3 Q4 30.2 | sofre Q1 27.1 Q2 27.9 Q3 28.9 Q4 30.6 | melhor quarto Q1 (+4.4 de saldo), pior Q4 (-0.4) | 1º tempo 60.3 x 2º tempo 62.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 11 jogos): marca Q1 25.0 Q2 28.1 Q3 26.9 Q4 27.4 | sofre Q1 30.0 Q2 32.2 Q3 30.4 Q4 26.5 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.0) | 1º tempo 53.1 x 2º tempo 54.3 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Utah Jazz Under 115.5",
+   "odd": 1.88,
+   "odd_justa": 1.723,
+   "prob": 0.5805,
+   "ev": 0.0913,
+   "stake": 259.25,
+   "stake_pct": 0.0259,
+   "unidades": 2.59,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Utah Jazz Over 115.5": 2.22,
+     "Utah Jazz Under 115.5": 1.685
+    },
+    "prob_justa": {
+     "Utah Jazz Over 115.5": 0.4195,
+     "Utah Jazz Under 115.5": 0.5805
+    },
+    "melhores": {
+     "Utah Jazz Over 115.5": {
+      "odd": 1.85,
+      "casa": "Unibet (Kambi)"
+     },
+     "Utah Jazz Under 115.5": {
+      "odd": 1.88,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.5,
+     "prob_over_perfil": 0.3987
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5715,
+    "p_modelo": null,
+    "p_final": 0.5715,
+    "ev_ajustado": 0.0744,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 115.5",
+   "odd": 1.98,
+   "odd_justa": 1.888,
+   "prob": 0.5295,
+   "ev": 0.0485,
+   "stake": 123.66,
+   "stake_pct": 0.0124,
+   "unidades": 1.24,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 115.5": 2.0,
+     "Under 115.5": 1.855
+    },
+    "prob_justa": {
+     "Over 115.5": 0.4705,
+     "Under 115.5": 0.5295
+    },
+    "melhores": {
+     "Over 115.5": {
+      "odd": 1.77,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 115.5": {
+      "odd": 1.98,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 113.8,
+     "prob_over_perfil": 0.4472
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5195,
+    "p_modelo": null,
+    "p_final": 0.5195,
+    "ev_ajustado": 0.0287,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 116.5",
+   "odd": 1.85,
+   "odd_justa": 1.772,
+   "prob": 0.5643,
+   "ev": 0.0439,
+   "stake": 129.18,
+   "stake_pct": 0.0129,
+   "unidades": 1.29,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 116.5": 2.16,
+     "Under 116.5": 1.741
+    },
+    "prob_justa": {
+     "Over 116.5": 0.4357,
+     "Under 116.5": 0.5643
+    },
+    "melhores": {
+     "Over 116.5": {
+      "odd": 1.87,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 116.5": {
+      "odd": 1.85,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 113.8,
+     "prob_over_perfil": 0.4157
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5557,
+    "p_modelo": null,
+    "p_final": 0.5557,
+    "ev_ajustado": 0.0281,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_1t_time",
+   "selecao": "Utah Jazz Under 55.5",
+   "odd": 1.98,
+   "odd_justa": 1.901,
+   "prob": 0.5261,
+   "ev": 0.0417,
+   "stake": 106.34,
+   "stake_pct": 0.0106,
+   "unidades": 1.06,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Utah Jazz Over 55.5": 1.962,
+     "Utah Jazz Under 55.5": 1.893
+    },
+    "prob_justa": {
+     "Utah Jazz Over 55.5": 0.4739,
+     "Utah Jazz Under 55.5": 0.5261
+    },
+    "melhores": {
+     "Utah Jazz Over 55.5": {
+      "odd": 1.75,
+      "casa": "Unibet (Kambi)"
+     },
+     "Utah Jazz Under 55.5": {
+      "odd": 1.98,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 54.0,
+     "prob_over_perfil": 0.4347
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5093,
+    "p_modelo": null,
+    "p_final": 0.5093,
+    "ev_ajustado": 0.0084,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 114.5",
+   "odd": 2.1,
+   "odd_justa": 2.027,
+   "prob": 0.4934,
+   "ev": 0.036,
+   "stake": 81.91,
+   "stake_pct": 0.0082,
+   "unidades": 0.82,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 114.5": 1.862,
+     "Under 114.5": 2.0
+    },
+    "prob_justa": {
+     "Over 114.5": 0.5066,
+     "Under 114.5": 0.4934
+    },
+    "melhores": {
+     "Over 114.5": {
+      "odd": 1.68,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 114.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 113.8,
+     "prob_over_perfil": 0.4789
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4815,
+    "p_modelo": null,
+    "p_final": 0.4815,
+    "ev_ajustado": 0.0111,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x Utah Jazz",
+   "inicio": "2026-12-20T23:02:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754377",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 113.5",
+   "odd": 2.25,
+   "odd_justa": 2.185,
+   "prob": 0.4578,
+   "ev": 0.0299,
+   "stake": 59.9,
+   "stake_pct": 0.006,
+   "unidades": 0.6,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 113.5": 1.741,
+     "Under 113.5": 2.16
+    },
+    "prob_justa": {
+     "Over 113.5": 0.5422,
+     "Under 113.5": 0.4578
+    },
+    "melhores": {
+     "Over 113.5": {
+      "odd": 1.58,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 113.5": {
+      "odd": 2.25,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 113.8,
+     "prob_over_perfil": 0.5108
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.4443,
+    "p_modelo": null,
+    "p_final": 0.4443,
+    "ev_ajustado": -0.0003,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 230.5",
+   "odd": 1.86,
+   "odd_justa": 1.808,
+   "prob": 0.5531,
+   "ev": 0.0287,
+   "stake": 83.48,
+   "stake_pct": 0.0083,
+   "unidades": 0.83,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 230.5": 2.1,
+     "Under 230.5": 1.794
+    },
+    "prob_justa": {
+     "Over 230.5": 0.4594,
+     "Under 230.5": 0.5406
+    },
+    "melhores": {
+     "Over 230.5": {
+      "odd": 1.95,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 230.5": {
+      "odd": 1.86,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 227.0,
+     "prob_over_perfil": 0.4179
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5406,
+    "p_modelo": null,
+    "p_final": 0.5406,
+    "ev_ajustado": 0.0055,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 229.5",
+   "odd": 1.94,
+   "odd_justa": 1.889,
+   "prob": 0.5293,
+   "ev": 0.0268,
+   "stake": 71.2,
+   "stake_pct": 0.0071,
+   "unidades": 0.71,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 229.5": 2.01,
+     "Under 229.5": 1.885
+    },
+    "prob_justa": {
+     "Over 229.5": 0.4835,
+     "Under 229.5": 0.5165
+    },
+    "melhores": {
+     "Over 229.5": {
+      "odd": 1.87,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 229.5": {
+      "odd": 1.94,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 227.0,
+     "prob_over_perfil": 0.4409
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5165,
+    "p_modelo": null,
+    "p_final": 0.5165,
+    "ev_ajustado": 0.002,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Boston Celtics x Detroit Pistons",
+   "inicio": "2026-12-21T01:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754364",
+   "sport_key": "basketball_nba",
+   "casa_time": "Boston Celtics",
+   "fora_time": "Detroit Pistons",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Detroit Pistons Over 101.5",
+   "odd": 1.74,
+   "odd_justa": 1.695,
+   "prob": 0.59,
+   "ev": 0.0266,
+   "stake": 89.71,
+   "stake_pct": 0.009,
+   "unidades": 0.9,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Detroit Pistons Over 101.5": 1.735,
+     "Detroit Pistons Under 101.5": 2.14
+    },
+    "prob_justa": {
+     "Detroit Pistons Over 101.5": 0.59,
+     "Detroit Pistons Under 101.5": 0.41
+    },
+    "melhores": {
+     "Detroit Pistons Over 101.5": {
+      "odd": 1.74,
+      "casa": "Unibet (Kambi)"
+     },
+     "Detroit Pistons Under 101.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 106.6,
+     "prob_over_perfil": 0.6727
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5545,
+    "p_modelo": null,
+    "p_final": 0.5545,
+    "ev_ajustado": -0.0351,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Boston Celtics x Detroit Pistons",
+   "inicio": "2026-12-21T01:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754364",
+   "sport_key": "basketball_nba",
+   "casa_time": "Boston Celtics",
+   "fora_time": "Detroit Pistons",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Detroit Pistons Over 100.5",
+   "odd": 1.64,
+   "odd_justa": 1.6,
+   "prob": 0.625,
+   "ev": 0.025,
+   "stake": 97.75,
+   "stake_pct": 0.0098,
+   "unidades": 0.98,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Detroit Pistons Over 100.5": 1.629,
+     "Detroit Pistons Under 100.5": 2.32
+    },
+    "prob_justa": {
+     "Detroit Pistons Over 100.5": 0.625,
+     "Detroit Pistons Under 100.5": 0.375
+    },
+    "melhores": {
+     "Detroit Pistons Over 100.5": {
+      "odd": 1.64,
+      "casa": "Unibet (Kambi)"
+     },
+     "Detroit Pistons Under 100.5": {
+      "odd": 2.16,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 106.6,
+     "prob_over_perfil": 0.7034
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5914,
+    "p_modelo": null,
+    "p_final": 0.5914,
+    "ev_ajustado": -0.0301,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Oklahoma City Thunder",
+   "inicio": "2026-12-21T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754354",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Oklahoma City Thunder",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 231.5",
+   "odd": 1.78,
+   "odd_justa": 1.738,
+   "prob": 0.5753,
+   "ev": 0.024,
+   "stake": 77.02,
+   "stake_pct": 0.0077,
+   "unidades": 0.77,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 231.5": 2.2,
+     "Under 231.5": 1.725
+    },
+    "prob_justa": {
+     "Over 231.5": 0.4374,
+     "Under 231.5": 0.5626
+    },
+    "melhores": {
+     "Over 231.5": {
+      "odd": 2.04,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 231.5": {
+      "odd": 1.78,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 227.0,
+     "prob_over_perfil": 0.395
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "analise": {
+    "p_mercado": 0.5626,
+    "p_modelo": null,
+    "p_final": 0.5626,
+    "ev_ajustado": 0.0014,
+    "selo": "descartada"
    }
   }
  ],
@@ -270,10 +1369,10 @@
  "cota_usada": "128",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-20T21:05:15.725428+00:00",
+  "rodou": "2026-12-20T22:57:39.704721+00:00",
   "revisao": true,
-  "analisadas": 1,
-  "confirmadas": 1,
-  "descartadas": 0
+  "analisadas": 4,
+  "confirmadas": 8,
+  "descartadas": 8
  }
 }
