@@ -1,0 +1,483 @@
+{
+ "atualizado": "2026-12-20T13:37:41.201128+00:00",
+ "demo": true,
+ "eventos_analisados": 9,
+ "esportes": [
+  "demo"
+ ],
+ "apostas": [
+  {
+   "esporte": "MMA",
+   "liga": "UFC",
+   "jogo": "Lutador A x Lutador B",
+   "inicio": "2026-12-22T08:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Lutador A",
+   "casa": "Williamhill",
+   "odd": 3.03,
+   "odd_justa": 2.83,
+   "prob": 0.3533,
+   "ev": 0.0706,
+   "stake": 8.7,
+   "stake_pct": 0.0087,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": true,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Lutador A",
+   "fora_time": "Lutador B",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Lutador A": 2.8,
+     "Lutador B": 1.53
+    },
+    "prob_justa": {
+     "Lutador A": 0.3533,
+     "Lutador B": 0.6467
+    },
+    "melhores": {
+     "Lutador A": {
+      "odd": 3.03,
+      "casa": "Williamhill"
+     },
+     "Lutador B": {
+      "odd": 1.53,
+      "casa": "Pinnacle"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "MMA",
+   "liga": "UFC",
+   "jogo": "Lutador A x Lutador B",
+   "inicio": "2026-12-22T08:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Lutador A",
+   "casa": "Betsson",
+   "odd": 3.02,
+   "odd_justa": 2.83,
+   "prob": 0.3533,
+   "ev": 0.0671,
+   "stake": 8.31,
+   "stake_pct": 0.0083,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": false,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Lutador A",
+   "fora_time": "Lutador B",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Lutador A": 2.8,
+     "Lutador B": 1.53
+    },
+    "prob_justa": {
+     "Lutador A": 0.3533,
+     "Lutador B": 0.6467
+    },
+    "melhores": {
+     "Lutador A": {
+      "odd": 3.03,
+      "casa": "Williamhill"
+     },
+     "Lutador B": {
+      "odd": 1.53,
+      "casa": "Pinnacle"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "MMA",
+   "liga": "UFC",
+   "jogo": "Lutador A x Lutador B",
+   "inicio": "2026-12-22T08:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Lutador A",
+   "casa": "Unibet Eu",
+   "odd": 2.97,
+   "odd_justa": 2.83,
+   "prob": 0.3533,
+   "ev": 0.0494,
+   "stake": 6.27,
+   "stake_pct": 0.0063,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": false,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Lutador A",
+   "fora_time": "Lutador B",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Lutador A": 2.8,
+     "Lutador B": 1.53
+    },
+    "prob_justa": {
+     "Lutador A": 0.3533,
+     "Lutador B": 0.6467
+    },
+    "melhores": {
+     "Lutador A": {
+      "odd": 3.03,
+      "casa": "Williamhill"
+     },
+     "Lutador B": {
+      "odd": 1.53,
+      "casa": "Pinnacle"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Brasileirão",
+   "jogo": "Flamengo x Palmeiras",
+   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Draw",
+   "casa": "Unibet Eu",
+   "odd": 3.06,
+   "odd_justa": 2.921,
+   "prob": 0.3423,
+   "ev": 0.0475,
+   "stake": 5.76,
+   "stake_pct": 0.0058,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": true,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Flamengo",
+   "fora_time": "Palmeiras",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Flamengo": 2.6,
+     "Palmeiras": 3.54,
+     "Draw": 2.88
+    },
+    "prob_justa": {
+     "Flamengo": 0.3792,
+     "Palmeiras": 0.2785,
+     "Draw": 0.3423
+    },
+    "melhores": {
+     "Flamengo": {
+      "odd": 2.6,
+      "casa": "Pinnacle"
+     },
+     "Palmeiras": {
+      "odd": 3.54,
+      "casa": "Pinnacle"
+     },
+     "Draw": {
+      "odd": 3.06,
+      "casa": "Unibet Eu"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Brasileirão",
+   "jogo": "Flamengo x Palmeiras",
+   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Draw",
+   "casa": "Marathonbet",
+   "odd": 3.06,
+   "odd_justa": 2.921,
+   "prob": 0.3423,
+   "ev": 0.0475,
+   "stake": 5.76,
+   "stake_pct": 0.0058,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": true,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Flamengo",
+   "fora_time": "Palmeiras",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Flamengo": 2.6,
+     "Palmeiras": 3.54,
+     "Draw": 2.88
+    },
+    "prob_justa": {
+     "Flamengo": 0.3792,
+     "Palmeiras": 0.2785,
+     "Draw": 0.3423
+    },
+    "melhores": {
+     "Flamengo": {
+      "odd": 2.6,
+      "casa": "Pinnacle"
+     },
+     "Palmeiras": {
+      "odd": 3.54,
+      "casa": "Pinnacle"
+     },
+     "Draw": {
+      "odd": 3.06,
+      "casa": "Unibet Eu"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "MMA",
+   "liga": "UFC",
+   "jogo": "Lutador A x Lutador B",
+   "inicio": "2026-12-22T08:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Lutador A",
+   "casa": "Marathonbet",
+   "odd": 2.93,
+   "odd_justa": 2.83,
+   "prob": 0.3533,
+   "ev": 0.0353,
+   "stake": 4.57,
+   "stake_pct": 0.0046,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": false,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Lutador A",
+   "fora_time": "Lutador B",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Lutador A": 2.8,
+     "Lutador B": 1.53
+    },
+    "prob_justa": {
+     "Lutador A": 0.3533,
+     "Lutador B": 0.6467
+    },
+    "melhores": {
+     "Lutador A": {
+      "odd": 3.03,
+      "casa": "Williamhill"
+     },
+     "Lutador B": {
+      "odd": 1.53,
+      "casa": "Pinnacle"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "MMA",
+   "liga": "UFC",
+   "jogo": "Lutador A x Lutador B",
+   "inicio": "2026-12-22T08:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Lutador A",
+   "casa": "Nordicbet",
+   "odd": 2.91,
+   "odd_justa": 2.83,
+   "prob": 0.3533,
+   "ev": 0.0282,
+   "stake": 3.7,
+   "stake_pct": 0.0037,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": false,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Lutador A",
+   "fora_time": "Lutador B",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Lutador A": 2.8,
+     "Lutador B": 1.53
+    },
+    "prob_justa": {
+     "Lutador A": 0.3533,
+     "Lutador B": 0.6467
+    },
+    "melhores": {
+     "Lutador A": {
+      "odd": 3.03,
+      "casa": "Williamhill"
+     },
+     "Lutador B": {
+      "odd": 1.53,
+      "casa": "Pinnacle"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Brasileirão",
+   "jogo": "Flamengo x Palmeiras",
+   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Draw",
+   "casa": "Betfair Ex Eu",
+   "odd": 3.0,
+   "odd_justa": 2.921,
+   "prob": 0.3423,
+   "ev": 0.027,
+   "stake": 3.37,
+   "stake_pct": 0.0034,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": false,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Flamengo",
+   "fora_time": "Palmeiras",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Flamengo": 2.6,
+     "Palmeiras": 3.54,
+     "Draw": 2.88
+    },
+    "prob_justa": {
+     "Flamengo": 0.3792,
+     "Palmeiras": 0.2785,
+     "Draw": 0.3423
+    },
+    "melhores": {
+     "Flamengo": {
+      "odd": 2.6,
+      "casa": "Pinnacle"
+     },
+     "Palmeiras": {
+      "odd": 3.54,
+      "casa": "Pinnacle"
+     },
+     "Draw": {
+      "odd": 3.06,
+      "casa": "Unibet Eu"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Brasileirão",
+   "jogo": "Flamengo x Palmeiras",
+   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Draw",
+   "casa": "Onexbet",
+   "odd": 3.0,
+   "odd_justa": 2.921,
+   "prob": 0.3423,
+   "ev": 0.027,
+   "stake": 3.37,
+   "stake_pct": 0.0034,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": false,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Flamengo",
+   "fora_time": "Palmeiras",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Flamengo": 2.6,
+     "Palmeiras": 3.54,
+     "Draw": 2.88
+    },
+    "prob_justa": {
+     "Flamengo": 0.3792,
+     "Palmeiras": 0.2785,
+     "Draw": 0.3423
+    },
+    "melhores": {
+     "Flamengo": {
+      "odd": 2.6,
+      "casa": "Pinnacle"
+     },
+     "Palmeiras": {
+      "odd": 3.54,
+      "casa": "Pinnacle"
+     },
+     "Draw": {
+      "odd": 3.06,
+      "casa": "Unibet Eu"
+     }
+    }
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Brasileirão",
+   "jogo": "Flamengo x Palmeiras",
+   "inicio": "2026-12-20T16:37:41.199405+00:00",
+   "mercado": "h2h",
+   "selecao": "Draw",
+   "casa": "Betonlineag",
+   "odd": 2.99,
+   "odd_justa": 2.921,
+   "prob": 0.3423,
+   "ev": 0.0235,
+   "stake": 2.96,
+   "stake_pct": 0.003,
+   "referencia": "Pinnacle",
+   "n_casas": 10,
+   "e_melhor_odd": false,
+   "evento_id": "",
+   "sport_key": "",
+   "casa_time": "Flamengo",
+   "fora_time": "Palmeiras",
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 10,
+    "odds_referencia": {
+     "Flamengo": 2.6,
+     "Palmeiras": 3.54,
+     "Draw": 2.88
+    },
+    "prob_justa": {
+     "Flamengo": 0.3792,
+     "Palmeiras": 0.2785,
+     "Draw": 0.3423
+    },
+    "melhores": {
+     "Flamengo": {
+      "odd": 2.6,
+      "casa": "Pinnacle"
+     },
+     "Palmeiras": {
+      "odd": 3.54,
+      "casa": "Pinnacle"
+     },
+     "Draw": {
+      "odd": 3.06,
+      "casa": "Unibet Eu"
+     }
+    }
+   }
+  }
+ ],
+ "cota_restante": null,
+ "cota_usada": null,
+ "erros": []
+}

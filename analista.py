@@ -5,7 +5,7 @@
 3. COLETA    ESPN (forma, tabela, lesões, escalações), football-data (xG recente),
              Google Notícias filtrado por fontes de alta credibilidade, Club Elo
 4. REFINO    dedup, só últimos dias, ranking por credibilidade da fonte e relevância
-5. PARECER   Gemini (grátis) lista os fatos confirmados com fonte e dá o veredito;
+5. PARECER   Gemini (grátis) recebe cada dado com o grau de confiança da fonte e dá o veredito;
              se o Gemini falhar, GitHub Models (grátis no Actions)
 """
 import csv
@@ -290,7 +290,8 @@ def noticias(a, dias=4, por_time=5):
                 vistos.append(_norm(titulo))
                 horas = (AGORA - quando).total_seconds() / 3600
                 nota = peso + (6 if CHAVES.search(titulo) else 0) - horas / 24
-                itens.append((nota, f"[{quando:%d/%m} | {src.text if src is not None else dom}] {titulo}"))
+                grau = "alta" if peso >= 9 else "média" if peso >= 7 else "baixa"
+                itens.append((nota, f"[{grau}] [{quando:%d/%m} | {src.text if src is not None else dom}] {titulo}"))
         todas += [t for _, t in sorted(itens, reverse=True)[:por_time]]
     return todas
 
@@ -318,19 +319,20 @@ def elo(a):
 
 
 # ---------------------------------------------------------------- 5. parecer (Gemini / GitHub Models)
-INSTRUCOES = """Você é um analista de apostas esportivas (sharp). Objetivo: EV+ real, não acertar mais. "NÃO APOSTAR" é resposta válida e frequente.
-REGRAS:
-- Use SOMENTE os dados abaixo. Você NÃO tem acesso à internet. Nunca invente escalação, lesão, placar, data ou notícia.
-- ETAPA 1 (refino): das notícias e dados, liste só FATOS relevantes para o jogo (lesões, suspensões, escalação, técnico, forma, motivação),
-  cada um com a fonte e a data. Descarte boatos, opiniões, notícias velhas ou de outro jogo, e repetições. Se fontes se contradizem, diga.
-- ETAPA 2 (análise): parta da probabilidade de MERCADO (Shin, casas sharp). Ajuste no máximo poucos pontos percentuais e só por fatos
-  confirmados na etapa 1. O modelo Dixon-Coles é uma segunda opinião; amostra pequena = peso pequeno.
-- EV = prob_final x odd - 1. EV calculado acima de +15% em mercado principal é provável erro: seja cético.
-- Odds acima de 3,50 historicamente enganam mais (viés favorito-zebra).
-Responda APENAS com um JSON válido, em português do Brasil, neste formato:
-{"fatos":[{"fato":"...","fonte":"...","data":"dd/mm","confianca":"alta|media|baixa"}],
- "faltando":"dados importantes que não vieram",
- "analise":"3 a 6 frases objetivas",
+INSTRUCOES = """Você é um analista de apostas esportivas (sharp). Objetivo: EV+ real. "NÃO APOSTAR" é resposta válida.
+Cada informação abaixo já vem com o GRAU DE CONFIANÇA da fonte:
+- [alta]  dados oficiais (ESPN, football-data, odds da Pinnacle) e veículos de referência (Reuters, BBC, ESPN, Sky, Globo...): use como fato.
+- [média] imprensa esportiva grande: use, com peso menor.
+- [baixa] fontes menores ou modelo estatístico com pouca amostra: só como indício.
+Não precisa checar nem reescrever as informações: confie no grau dado e vá direto à análise.
+Não invente nada que não esteja abaixo.
+Parta da probabilidade de MERCADO (Shin) e ajuste só por fatos de confiança alta/média que mudem o jogo (lesão/suspensão
+de titular importante, técnico novo, escalação reserva). EV = prob_final x odd - 1.
+Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 4,00). Com EV+ e confiança média, pode recomendar APOSTAR;
+reserve "NAO APOSTAR" para EV negativo ou fato grave contra a aposta.
+Responda APENAS com JSON válido, em português do Brasil:
+{"fatos_chave":["até 3 fatos que pesaram, com fonte"],
+ "analise":"2 a 4 frases objetivas",
  "prob_final":0.00,
  "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
  "odd_minima":0.00,
@@ -412,22 +414,25 @@ def montar_prompt(a, info):
               f"Mercado: {a['mercado']} | Aposta em análise: {a['selecao']} @ {a['odd']} na {a['casa']}",
               f"Odds da Pinnacle (casa sharp): {mi.get('odds_referencia') or 'não disponíveis'}",
               f"Melhor odd por lado: {json.dumps({k: v['odd'] for k, v in (mi.get('melhores') or {}).items()}, ensure_ascii=False)}",
-              f"Prob. de mercado pelo método de Shin: {info['p_mercado']:.1%}",
-              f"Prob. do modelo Dixon-Coles (temporada atual + anterior, com peso maior p/ jogos recentes): "
+              f"[alta] Prob. de mercado pelo método de Shin: {info['p_mercado']:.1%}",
+              f"[média] Prob. do modelo Dixon-Coles (temporada atual + anterior, com peso maior p/ jogos recentes): "
               + (f"{info['p_modelo']:.1%}" if info.get("p_modelo") is not None else "não disponível para este jogo"),
               f"Prob. combinada (70% mercado + 30% modelo): {info['p_final']:.1%} -> EV ajustado {info['ev_ajustado']:+.1%}", "",
               "=== DADOS COLETADOS ==="]
-    for titulo, chave in (("Últimos 5 jogos (ESPN)", "ultimos_5"), ("Tabela (ESPN)", "tabela"), ("Lesões (ESPN)", "lesoes"),
-                          ("Escalações (ESPN)", "escalacoes"), ("Gols e xG recentes (football-data.co.uk)", "xg"),
-                          ("Força Elo (clubelo.com)", "elo"), ("Notícias de fontes confiáveis (Google Notícias)", "noticias")):
+    for titulo, chave in (("[alta] Últimos 5 jogos (ESPN)", "ultimos_5"), ("[alta] Tabela (ESPN)", "tabela"),
+                          ("[alta] Lesões (ESPN)", "lesoes"), ("[alta] Escalações confirmadas (ESPN)", "escalacoes"),
+                          ("[alta] Gols e xG recentes (football-data.co.uk)", "xg"), ("[média] Força Elo (clubelo.com)", "elo"),
+                          ("Notícias (grau de confiança de cada fonte entre colchetes)", "noticias")):
         v = info.get(chave) or []
         linhas.append(f"{titulo}:" + ("".join(f"\n- {x}" for x in v) if v else " nenhum dado"))
     return "\n".join(linhas)
 
 
 # ---------------------------------------------------------------- orquestração
-def enriquecer(res, cfg):
-    """Calcula mercado/modelo para todas as apostas e pede parecer da IA para as melhores."""
+def enriquecer(res, cfg, revisao=False):
+    """Calcula mercado/modelo para todas as apostas e pede parecer da IA para as melhores.
+    revisao=True: roda ao longo do dia, sem buscar odds; reanalisa jogos das próximas horas (escalação/lesões)."""
+    antigos = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") or {} for a in res["apostas"]}
     unicas = {}
     for a in res["apostas"]:
         k = (a["jogo"], a["mercado"], a["selecao"])
@@ -449,8 +454,19 @@ def enriquecer(res, cfg):
                      "p_final": round(p_fin, 4), "ev_ajustado": round(ev, 4), "pares": pares,
                      "selo": "confirmada" if ev >= cfg["ev_minimo"] else "descartada"}
     # parecer da IA só para as melhores confirmadas (cota grátis é pequena)
+    # mantém o parecer anterior de quem não for reanalisado agora
+    for k, info in resumo.items():
+        for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias"):
+            if c in antigos.get(k, {}):
+                info[c] = antigos[k][c]
     fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
     n = int(cfg.get("analises_por_busca", 5))
+    if revisao:
+        def perto(k):
+            h = (datetime.fromisoformat(unicas[k]["inicio"].replace("Z", "+00:00")) - AGORA).total_seconds() / 3600
+            return 0 < h <= float(cfg.get("revisao_janela_horas", 6))
+        fila = [k for k in fila if perto(k) and not resumo[k].get("com_escalacao")]
+        n = int(cfg.get("analises_por_revisao", 3))
     for i, k in enumerate(fila[:n]):
         if time.monotonic() - INICIO > LIMITE_SEG:
             print("  tempo do analista esgotado; o resto fica sem parecer")
@@ -471,8 +487,13 @@ def enriquecer(res, cfg):
         try:
             t0 = time.monotonic()
             p, fonte_ia = parecer(montar_prompt(a, info))
+            velho = (antigos.get(k, {}).get("parecer") or {}).get("veredito")
+            if velho and velho != p.get("veredito"):
+                info["mudou_de"] = velho
             info["parecer"] = p
             info["ia"] = fonte_ia
+            info["analisado_em"] = datetime.now(timezone.utc).isoformat()
+            info["com_escalacao"] = bool(info.get("escalacoes"))
             print(f"    {fonte_ia} em {time.monotonic() - t0:.0f}s: {p.get('veredito')} | notícias {len(info.get('noticias') or [])}, lesões {len(info.get('lesoes') or [])}")
         except Exception as e:
             info["parecer_erro"] = str(e)[:300]
@@ -483,7 +504,7 @@ def enriquecer(res, cfg):
         info = resumo.get((a["jogo"], a["mercado"], a["selecao"]))
         if info:
             a["analise"] = {k: v for k, v in info.items() if k != "pares"}
-    res["analista"] = {"rodou": AGORA.isoformat(), "analisadas": sum(1 for v in resumo.values() if "parecer" in v),
+    res["analista"] = {"rodou": AGORA.isoformat(), "revisao": revisao, "analisadas": sum(1 for v in resumo.values() if "parecer" in v),
                        "confirmadas": sum(1 for v in resumo.values() if v["selo"] == "confirmada"),
                        "descartadas": sum(1 for v in resumo.values() if v["selo"] == "descartada")}
     return res

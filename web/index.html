@@ -268,7 +268,7 @@ function renderTabela() {
   $("#tb").innerHTML = ap.length ? ap.map((a, i) => `<tr>
     <td class="n ${a.ev >= .05 ? "ok" : ""}"><b>${pct(a.ev)}</b></td><td>${dt(a.inicio)}</td><td><span class="pill">${esc(a.esporte)}</span> <span class="mut">${esc(a.liga)}</span></td>
     <td>${esc(a.jogo)}</td><td>${esc(a.selecao === "Draw" ? "Empate" : a.selecao)} <span class="mut">${MERC[a.mercado] || a.mercado}</span></td><td>${esc(a.casa)}</td>
-    <td class="n"><b>${a.odd.toFixed(2)}</b></td><td class="n mut">${a.odd_justa.toFixed(2)}</td><td class="n">${pct(a.prob)}</td><td class="n">${brl(a.stake)}</td>
+    <td class="n"><b>${a.odd.toFixed(2)}</b></td><td class="n mut">${a.odd_justa.toFixed(2)}</td><td class="n">${pct(a.prob)}</td><td class="n"><b>${pct(a.stake_pct)}</b> <span class="mut">· ${a.unidades != null ? a.unidades.toFixed(2) + " un · " : ""}${brl(a.stake)}</span></td>
     <td style="display:flex;gap:6px"><button class="b" data-ia="${dados.apostas.indexOf(a)}" title="Monta o prompt de análise com os dados deste jogo">Analisar com IA</button><button class="b" data-i="${dados.apostas.indexOf(a)}">Registrar</button></td></tr>`).join("")
     : `<tr><td colspan="11" class="mut">Nenhuma aposta passa nos critérios agora.</td></tr>`;
   $("#tb").querySelectorAll("button[data-ia]").forEach(b => b.onclick = () => abrirAnalista(b.dataset.ia));

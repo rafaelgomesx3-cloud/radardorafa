@@ -2,7 +2,8 @@ name: Bot de value bets
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # todo dia às 08:00 (Brasília)
+    - cron: "0 11 * * *"     # 08:00 (Brasília): busca odds (gasta cota) + analista
+    - cron: "15 */2 * * *"   # a cada 2h: revisão sem gastar cota (escalações, lesões, notícias)
   workflow_dispatch:         # botão "Run workflow" para rodar na hora
     inputs:
       teste_alerta:
@@ -51,7 +52,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p dados
-          if [ "${{ github.event_name }}" = "push" ]; then FLAGS=""; else FLAGS="--alertar --analisar"; fi
+          if [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
+          elif [ "${{ github.event.schedule }}" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
+          else FLAGS="--alertar --analisar"; fi
           if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
           python bot.py --auto $FLAGS --publicar web
 
@@ -59,8 +62,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
-          for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt; do [ -f "$f" ] && git add -f "$f"; done; true
-          git diff --cached --quiet || (git commit -m "Atualiza planilha automática" && git push)
+          for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json; do [ -f "$f" ] && git add -f "$f"; done; true
+          git diff --cached --quiet || (git commit -m "Atualiza planilha automática [skip ci]" && git pull --rebase -X theirs && git push)
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

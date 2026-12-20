@@ -141,6 +141,7 @@ def analisar_evento(ev, cfg, grupo):
                     "casa": c["titulo"], "odd": odd, "odd_justa": round(1 / p, 3),
                     "prob": round(p, 4), "ev": round(ev_pct, 4),
                     "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4),
+                    "unidades": round(cfg["banca"] * frac / cfg.get("unidade", cfg["banca"] / 100), 2),
                     "referencia": fonte, "n_casas": len(casas),
                     "e_melhor_odd": odd >= melhor_outras,
                     "evento_id": ev.get("id", ""), "sport_key": ev.get("sport_key", ""),
@@ -371,17 +372,32 @@ def alertar(cfg, res):
     for k, lst in melhores.items():
         lst.sort(key=lambda x: -x["odd"])
         novas.append((k, lst[0], [x["casa"] for x in lst[1:]]))
+    mudancas = [a for a in res["apostas"] if (a.get("analise") or {}).get("mudou_de")
+                and f"{a['jogo']}|{a['mercado']}|{a['selecao']}" in ja]
+    vistos_m = set()
+    mudancas = [a for a in mudancas if not ((a["jogo"], a["selecao"]) in vistos_m or vistos_m.add((a["jogo"], a["selecao"])))]
     novas.sort(key=lambda t: -(t[1].get("analise") or {}).get("ev_ajustado", t[1]["ev"]))
     novas = novas[: cfg.get("max_alertas", 5)]
+    if mudancas:
+        lm = [("Atualização do analista (escalação/notícias)", True)]
+        for a in mudancas:
+            an = a["analise"]; p = an.get("parecer") or {}
+            sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]
+            lm += [("", False), (f"{a['jogo']}: {sel} @ {a['odd']:.2f}", False),
+                   (f"Antes: {an['mudou_de']}  ->  Agora: {p.get('veredito', '?')}", True)]
+            if p.get("resumo"):
+                lm.append((p["resumo"], False))
+        enviar(cfg, lm)
     if not novas:
-        return 0
+        return len(mudancas)
     linhas = [("Value bets" + (" (DEMO, dados falsos)" if res.get("demo") else "") + (" (TESTE do analista)" if teste else ""), True)]
     for k, a, outras in novas:
         ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR)
         sel = "Empate" if a["selecao"] == "Draw" else a["selecao"]
         linhas += [("", False), (f"{a['esporte']} - {a['liga']}", False), (f"{a['jogo']} ({ini:%d/%m %H:%M})", False),
                    (f"{MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} na {a['casa']}", True),
-                   (f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f} | stake R$ {a['stake']:.2f}", False)]
+                   (f"EV {a['ev']*100:.1f}% | odd justa {a['odd_justa']:.2f}", False),
+                   (f"Stake: {a['stake_pct']*100:.2f}% da banca = {a.get('unidades', 0):.2f} un = R$ {a['stake']:.2f}", True)]
         an = a.get("analise") or {}
         if an:
             mod = f" | modelo {an['p_modelo']*100:.0f}%" if an.get("p_modelo") is not None else ""
@@ -432,7 +448,15 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = carregar_config()
     usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
-    r = demo(cfg) if usar_demo else buscar(cfg)
+    sem_odds = "--sem-odds" in sys.argv and CACHE.exists() and not usar_demo
+    if sem_odds:  # revisão ao longo do dia: reaproveita as odds da manhã (não gasta cota)
+        r = json.loads(CACHE.read_text(encoding="utf-8"))
+        agora = datetime.now(timezone.utc)
+        r["apostas"] = [a for a in r["apostas"] if datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > agora]
+        for a in r["apostas"]:
+            (a.get("analise") or {}).pop("mudou_de", None)
+    else:
+        r = demo(cfg) if usar_demo else buscar(cfg)
     print(f"{r['eventos_analisados']} eventos, {len(r['apostas'])} value bets. Cota restante: {r['cota_restante']}")
     for a in r["apostas"][:20]:
         print(f"{a['ev']*100:5.1f}%  {a['odd']:>5}  (justa {a['odd_justa']})  {a['selecao']:<20} {a['jogo']:<35} {a['casa']}  R$ {a['stake']}")
@@ -440,7 +464,7 @@ if __name__ == "__main__":
         print("ERRO", e)
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
         import analista
-        analista.enriquecer(r, cfg)
+        analista.enriquecer(r, cfg, revisao=sem_odds)
         CACHE.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Analista: {r['analista']}")
     if not r["demo"]:
