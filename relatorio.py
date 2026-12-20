@@ -45,15 +45,16 @@ def main():
     ini = cfg.get("teste_inicio", "2026-12-20")
     dias = int(cfg.get("teste_dias", 10))
     plan_tudo = bot.marcar_extras([p for p in bot.sem_duplicatas(bot.ler_planilha()) if p.get("detectada", p["inicio"])[:10] >= ini])
-    plan = [p for p in plan_tudo if not p.get("extra")]  # estatística: 1 linha por posição (as extras andam juntas)
+    plan = plan_tudo  # resultado oficial: todas as linhas (linhas extras são permitidas pelas regras do projeto)
+    princ = [p for p in plan_tudo if not p.get("extra")]
     extras = [p for p in plan_tudo if p.get("extra")]
     hoje = datetime.now(bot.TZ_BR).date()
     dia_n = (hoje - datetime.fromisoformat(ini).date()).days + 1
     linhas = [(f"Radar do Rafa - relatório do teste, dia {dia_n} de {dias}", True), ("", False),
-              ("PRÉ-JOGO (só linha principal): " + resumo(plan, un), True),
+              ("PRÉ-JOGO: " + resumo(plan, un), True),
               (f"Pendentes: {sum(p['resultado'] == 'pendente' for p in plan)} | sem resultado: {sum(p['resultado'] == 'sem placar' for p in plan)}", False),
-              (f"Linhas extras ({len(extras)}, fora da conta): " + resumo(extras, un), False),
-              ("Todas as linhas juntas: " + resumo(plan_tudo, un), False),
+              ("Só linha principal (maior EV de cada posição): " + resumo(princ, un), False),
+              (f"Só linhas extras ({len(extras)}): " + resumo(extras, un), False),
               ("", False), ("CLV (valor contra o fechamento da Pinnacle):", True),
               ("Pré-jogo: " + clv(plan), False)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan if p.get("clv") is not None}):
@@ -82,17 +83,18 @@ def main():
                    (f"{len(bq)} apostas em {len({bot.chave_jogo(p) for p in bq})} jogos ({len(bq) / nd:.0f}/dia) | {len(princ)} posições", False),
                    ("Linha principal (maior EV): " + resumo(princ, un), False),
                    ("Linhas extras: " + resumo(extra, un), False)]
-        for m in sorted({p["mercado"] for p in princ}):
-            linhas.append((f"  {m}: " + resumo([p for p in princ if p["mercado"] == m], un), False))
+        for m in sorted({p["mercado"] for p in bq}):
+            linhas.append((f"  {m}: " + resumo([p for p in bq if p["mercado"] == m], un), False))
     try:
         av_tudo = bot.marcar_extras([p for p in json.loads((bot.RAIZ / "dados" / "planilha_aovivo.json").read_text(encoding="utf-8"))
                                      if p["detectada"][:10] >= ini])
     except Exception:
         av_tudo = []
-    av = [p for p in av_tudo if not p.get("extra")]
-    linhas += [("", False), ("AO VIVO (só linha principal): " + resumo(av, un), True),
+    av = av_tudo
+    linhas += [("", False), ("AO VIVO: " + resumo(av, un), True),
                (f"Pendentes: {sum(p['resultado'] == 'pendente' for p in av)}", False),
-               (f"Linhas extras ({len(av_tudo) - len(av)}, fora da conta): " + resumo([p for p in av_tudo if p.get("extra")], un), False)]
+               ("Só linha principal: " + resumo([p for p in av if not p.get("extra")], un), False),
+               (f"Só linhas extras ({sum(1 for p in av if p.get('extra'))}): " + resumo([p for p in av if p.get("extra")], un), False)]
     for t in sorted({p.get("tipo", "?") for p in av}):
         linhas.append((f"{t}: " + resumo([p for p in av if p.get("tipo") == t], un), False))
     linhas += [("", False), ("Comparação:", True), ("Pré-jogo: " + resumo(plan, un), False), ("Ao vivo: " + resumo(av, un), False)]
