@@ -801,7 +801,10 @@ def guardar_no_github():
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
     sh("git", "add", "-f", *arqs)
+    pre = pre_jogo_com_resultado(sh)  # pré-jogo: só quem grava é o bot.yml; aqui só se pede a rodada
     if sh("git", "diff", "--cached", "--quiet").returncode == 0:
+        if pre:
+            republicar(sh, f"{pre} resultado(s) pré-jogo na ESPN")
         return
     sh("git", "commit", "-m", "Planilha ao vivo [skip ci]")
     for _ in range(3):
@@ -809,11 +812,43 @@ def guardar_no_github():
         if sh("git", "push").returncode == 0:
             break
         time.sleep(5)
-    # republica o site (modo leve: sem odds pagas e sem IA), no máximo a cada 20 min
+    republicar(sh, "planilha ao vivo")
+
+
+def pre_jogo_com_resultado(sh):
+    """Conta apostas pré-jogo pendentes (versão do GitHub) cujo resultado já saiu na ESPN.
+    Sem isso a planilha pré-jogo só era liquidada no agendamento de 2h, que o GitHub atrasa até 1h."""
+    try:
+        import analista
+        from datetime import timedelta
+        sh("git", "fetch", "-q", "origin", "main")
+        r = sh("git", "show", "origin/main:dados/planilha.json")
+        plan = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else []
+        agora = datetime.now(timezone.utc)
+        n, vistos = 0, set()
+        for p in plan:
+            if p.get("resultado") != "pendente" or p.get("evento_id") in vistos:
+                continue
+            if datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) >= agora - timedelta(hours=2):
+                continue
+            vistos.add(p.get("evento_id"))
+            try:
+                if analista.resultado_espn(p):
+                    n += 1
+            except Exception:
+                pass
+        return n
+    except Exception as e:
+        print(f"pré-jogo (conferir resultados): {e}", flush=True)
+        return 0
+
+
+def republicar(sh, motivo):
+    """Republica o site (modo leve: sem odds pagas e sem IA; liquida o pré-jogo pela ESPN), no máximo a cada 10 min."""
     global _ULT_PUB
-    if time.monotonic() - _ULT_PUB > 20 * 60:
+    if time.monotonic() - _ULT_PUB > 10 * 60:
         r = sh("gh", "workflow", "run", "bot.yml", "-f", "so_publicar=true")
-        print("republicar site:", "ok" if r.returncode == 0 else r.stderr.strip()[:200], flush=True)
+        print(f"republicar site ({motivo}):", "ok" if r.returncode == 0 else r.stderr.strip()[:200], flush=True)
         _ULT_PUB = time.monotonic()
 
 
