@@ -67,7 +67,7 @@ def atualizar_favoritos(fav):
 def pinnacle_ao_vivo():
     """{(casa, fora): {"h2h": {...}, "gols": {linha: {over, under}}, "escanteios": {...}, "cantos": (c, f)}} ao vivo na Pinnacle."""
     ms = coletor._json(f"{coletor.PIN}/sports/29/matchups/live")
-    reg, cantos_de = {}, {}
+    reg, cantos_de, placar_de = {}, {}, {}
     for m in ms:
         if m.get("type") != "matchup":
             continue
@@ -77,6 +77,7 @@ def pinnacle_ao_vivo():
         nome = lambda p: p.get("name", "").replace(" (Corners)", "")
         if m.get("units") == "Regular":  # ao vivo vem com parentId (o jogo pré-jogo)
             reg[m["id"]] = (nome(ps["home"]), nome(ps["away"]))
+            placar_de[reg[m["id"]]] = ((ps["home"].get("state") or {}).get("score"), (ps["away"].get("state") or {}).get("score"))
         elif m.get("units") == "Corners":
             cantos_de[m["id"]] = ((nome(ps["home"]), nome(ps["away"])),
                                   ((ps["home"].get("state") or {}).get("score"), (ps["away"].get("state") or {}).get("score")))
@@ -88,6 +89,7 @@ def pinnacle_ao_vivo():
         mid = mk.get("matchupId")
         if mid in reg:
             j = out.setdefault(reg[mid], novo())
+            j["placar"] = placar_de.get(reg[mid])
             if mk.get("type") == "moneyline" and not mk.get("isAlternate"):
                 j["h2h"] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
             elif mk.get("type") == "total":
@@ -340,7 +342,7 @@ def _melhor_over(K, P, gc, gf, cfg, ev_min, ev_max=None):
     melhor = None
     for linha, k in K["gols"].items():
         pl = P["gols"].get(linha)
-        if linha <= gc + gf or not pl or "Over" not in k or "over" not in pl or "under" not in pl or len(k) != 2:
+        if linha <= gc + gf or linha > gc + gf + cfg.get("aovivo_over_max_gols", 1.5) or not pl or "Over" not in k or "over" not in pl or "under" not in pl or len(k) != 2:
             continue
         justa = coletor._shin({"Over": pl["over"], "Under": pl["under"]})
         if abs(coletor._shin(k)["Over"] - justa["Over"]) > cfg.get("aovivo_divergencia_max", 0.10):
@@ -493,9 +495,13 @@ def checar(cfg, fav, avisados):
                 pin = pinnacle_ao_vivo()
             except Exception:
                 pin = {}
-        pk = next((k for k in pin if casar(casa, [k[0]], 0.6) and casar(fora, [k[1]], 0.6)), None)
-        if not pk:
+        cat = lambda n: tuple(t for t in ("(W)", "U19", "U20", "U21", "U23", "II", "Reserves", "Women") if t in n.split() or t in n)
+        cands = [k for k in pin if casar(casa, [k[0]], 0.6) and casar(fora, [k[1]], 0.6) and cat(k[0]) == cat(casa) and cat(k[1]) == cat(fora)]
+        # trava: a Pinnacle tem que estar no MESMO placar (senão é outro jogo parecido ou preço atrasado)
+        cands = [k for k in cands if (pin[k].get("placar") or (None, None)) == (gc, gf)]
+        if len(cands) != 1:
             continue
+        pk = cands[0]
         P = pin[pk]
         sk = SPORT.get(liga, "")
         nec_c, nec_f = contexto.necessidade(sk, casa), contexto.necessidade(sk, fora)
@@ -596,6 +602,10 @@ def checar(cfg, fav, avisados):
             todas = {}  # (campo, lado) -> todas as linhas que passaram (mesmo sentido convive, como no pré-jogo)
             for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")):
                 for linha, k in K[campo].items():
+                    # linha realista: gols até 2 acima do placar; escanteios até 6 acima dos atuais
+                    atual = gc + gf if campo == "gols" else (sum(P["cantos"]) if P.get("cantos") and None not in P["cantos"] else None)
+                    if atual is not None and linha > atual + (cfg.get("aovivo_over_max_gols", 1.5) if campo == "gols" else 5.5):
+                        continue
                     pl = P[campo].get(linha)
                     if not pl or len(k) != 2 or "over" not in pl or "under" not in pl:
                         continue
@@ -740,7 +750,7 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
         perf = perfil_times(liga, casa, fora)
         if (perf and perf["over"]) or reage:
             m = _melhor_over(K, P, gc, gf, cfg, ev_min, desaj_max)
-            if m and m[0] == gc + gf + 0.5 or (m and m[2] >= desaj_min):
+            if m:  # _melhor_over já limita a linha a no máximo 2 gols acima do placar
                 linha, odd, evp, pj = m
                 tipo = "⚡ Intervalo (desajustada)" if evp > cfg.get("ev_maximo", 0.15) or evp >= desaj_min else "⏸️ Intervalo"
                 motivo = rend + ("; " + perf["over_txt"].split(";")[0] if perf and perf["over"] else "; quem perde precisa reagir")
