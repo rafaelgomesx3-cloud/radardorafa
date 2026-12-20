@@ -752,7 +752,7 @@ if __name__ == "__main__":
     if not r["demo"]:
         antes = len(r["apostas"])
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
-        print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (uma por jogo e grupo)")
+        print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
     if not r["demo"] and cfg.get("coletor_gratis"):
         try:  # odds pré-jogo da Pinnacle para o monitor ao vivo saber quem é o favorito
