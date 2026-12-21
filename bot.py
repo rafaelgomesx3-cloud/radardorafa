@@ -937,9 +937,32 @@ def _preco_api(d, it, casar, excl):
     return melhor
 
 
-def limite_creditos(cfg, cota, usadas, hoje_br):
+def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
+    """The Odds API paga: {"pre": créditos do pré-jogo hoje, "vivo": créditos do ao vivo hoje}, ou None no plano grátis.
+    O total do dia é o que resta dividido pelos dias até renovar, com um máximo: assim a cota dura o mês inteiro."""
+    import calendar
+    if cota is None or usada_mes is None or cota + usada_mes < 5000:
+        return None
+    renova = int(cfg.get("odds_api_renova_dia", 0))
+    if renova:
+        ult = lambda a, m: min(renova, calendar.monthrange(a, m)[1])
+        a, m = hoje_br.year, hoje_br.month
+        if hoje_br.day >= ult(a, m):
+            a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+        dias = max(1, (hoje_br.replace(year=a, month=m, day=ult(a, m)) - hoje_br).days)
+    else:
+        dias = 31  # dia da renovação ainda não confirmado: conta o mês cheio, para nunca faltar
+    total = max(0, min(int(cfg.get("odds_api_pago_dia_max", 2000)), (cota + usadas_hoje) // dias))
+    vivo = int(total * cfg.get("odds_api_pago_parte_vivo", 0.75))
+    return {"pre": total - vivo, "vivo": vivo}
+
+
+def limite_creditos(cfg, cota, usadas, hoje_br, usada_mes=None):
     """Créditos para gastar hoje: a cota que resta dividida pelos dias até a renovação (dia 1º), com um máximo por dia."""
     import calendar
+    pago = plano_pago(cfg, cota, usada_mes, usadas, hoje_br)
+    if pago:
+        return pago["pre"]
     maximo = int(cfg.get("odds_api_creditos_dia_max", 28))
     if cota is None:
         return min(maximo, 8)
@@ -991,7 +1014,11 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
         cota = int(float(r.get("cota_restante")))
     except (TypeError, ValueError):
         cota = None
-    limite = limite_creditos(cfg, cota, uso["usadas"], hoje_br)
+    try:
+        usada_mes = int(float(r.get("cota_usada")))
+    except (TypeError, ValueError):
+        usada_mes = None
+    limite = limite_creditos(cfg, cota, uso["usadas"], hoje_br, usada_mes)
     btts_agora, btts_noite, teto, corte = dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda)
     excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])] + ["pinnacle"]  # Pinnacle é a referência, não a casa
     from analista import casar

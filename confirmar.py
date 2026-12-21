@@ -18,6 +18,7 @@ MERC = {("Futebol", "totals"): "alternate_totals", ("Futebol", "gols_1t"): "alte
 FALSO_MIN = {"totals": 0.016, "escanteios": 0.016, "gols_1t": 0.036}
 _EVENTOS = {}  # sport_key -> (hora, lista de jogos); essa lista não gasta crédito
 _PAUSA = {"ate": 0.0}
+_COTA = {"ate": 0.0, "pago": None}
 
 
 def _uso():
@@ -30,6 +31,20 @@ def _uso():
     if u.get("dia") != dia:
         u = {"dia": dia, "usadas": 0, "futebol": 0, "jogos": {}, "log": u.get("log", [])}
     return u
+
+
+def tetos(cfg, uso):
+    """(consultas por dia, máximo do futebol, máximo por jogo). Com plano pago os limites crescem sozinhos."""
+    agora = time.monotonic()
+    if agora >= _COTA["ate"]:
+        _COTA["ate"] = agora + 1800
+        _, resta, usada = bot._get("/sports", {"apiKey": cfg["api_key"]})  # não gasta crédito: só lê a cota
+        hoje = datetime.fromisoformat(uso["dia"]).date()
+        _COTA["pago"] = bot.plano_pago(cfg, int(float(resta)), int(float(usada)), uso["usadas"], hoje)
+    if _COTA["pago"]:
+        n = _COTA["pago"]["vivo"]
+        return n, int(n * 0.6), int(cfg.get("aovivo_confirma_jogo_pago", 12))
+    return int(cfg.get("aovivo_confirma_dia", 7)), int(cfg.get("aovivo_confirma_futebol", 4)), 2
 
 
 def vale_gastar(p):
@@ -101,13 +116,17 @@ def tentar(cfg, cands, plan, pre=()):
     """Confirma as melhores candidatas [(aposta, mensagem)] dentro da cota do dia. Devolve as que viram alerta de verdade."""
     lote, agora = [c for c in cands if c[1]], time.monotonic()
     cands.clear()
-    teto = int(cfg.get("aovivo_confirma_dia", 7))
-    if not lote or not teto or not cfg.get("api_key") or agora < _PAUSA["ate"]:
+    if not lote or not cfg.get("aovivo_confirma_dia", 7) or not cfg.get("api_key") or agora < _PAUSA["ate"]:
         return []
     uso, out = _uso(), []
+    try:
+        teto, teto_fut, teto_jogo = tetos(cfg, uso)
+    except Exception as e:  # nunca imprime a URL: ela leva a chave
+        print(f"cota da The Odds API: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
+        teto, teto_fut, teto_jogo = int(cfg.get("aovivo_confirma_dia", 7)), int(cfg.get("aovivo_confirma_futebol", 4)), 2
     for p, msg in sorted(lote, key=lambda c: -c[0]["ev"]):
         jogo, fut = p["evento_id"], p["esporte"] == "Futebol"
-        if uso["usadas"] >= teto or (fut and uso["futebol"] >= cfg.get("aovivo_confirma_futebol", 4)) or uso["jogos"].get(jogo, 0) >= 2:
+        if uso["usadas"] >= teto or (fut and uso["futebol"] >= teto_fut) or uso["jogos"].get(jogo, 0) >= teto_jogo:
             continue
         if (p["esporte"], p["mercado"]) not in MERC or not vale_gastar(p) or repetida(p, plan):
             continue
