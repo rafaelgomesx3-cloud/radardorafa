@@ -728,7 +728,7 @@ def registrar(cfg, apostas, alertar=False):
         plan.append(a)
         novas.append(a)
     _salvar(PLAN, plan)
-    if alertar and novas:
+    if alertar and novas and cfg.get("alerta_pre_jogo", True):
         for a in novas[: cfg.get("tenis_max_alertas", 4)]:
             try:
                 bot.enviar(cfg, msg_pre(cfg, a))

@@ -334,6 +334,67 @@ def limitar_linhas(plan, cfg, agora=None):
     return [p for p in plan if id(p) not in ids], {(p["evento_id"], p["mercado"], p["selecao"]) for p in cortar}
 
 
+def ev_pinnacle(a):
+    """EV só com o preço justo da Pinnacle, sem o perfil da NBA: a mesma conta do selo confirmada/descartada do analista."""
+    import analista
+    mi = a.get("mercado_info") or {}
+    p = (analista.prob_shin(mi.get("odds_referencia") or {}) or {}).get(a["selecao"]) or a["prob"]
+    return round((p * a["odd"] - 1) * mi.get("fator_ev", 1), 4)
+
+
+def confirmadas_basquete(apostas, cfg):
+    """Basquete pré-jogo: só segue a aposta com valor também contra a Pinnacle pura, em qualquer mercado."""
+    if not cfg.get("basquete_so_fortes", True):
+        return apostas
+    out = []
+    for a in apostas:
+        if a.get("esporte") == "Basquete":
+            a["ev_pinnacle"] = ev_pinnacle(a)
+            if a["ev_pinnacle"] < cfg["ev_minimo"]:
+                continue
+        out.append(a)
+    if len(out) != len(apostas):
+        print(f"Basquete: {len(apostas) - len(out)} aposta(s) sem valor contra a Pinnacle fora da planilha")
+    return out
+
+
+def mais_fortes_basquete(plan, cfg, agora=None):
+    """Basquete pré-jogo: 1 linha por posição, basquete_max_jogo por jogo e basquete_max_dia por dia, pela ordem do EV contra
+    a Pinnacle (o mercado não pesa; as barradas pela IA com fato concreto vão para o fim). Jogo que já começou e aposta já
+    avisada no Telegram não saem e ocupam vaga. Devolve (plano, chaves cortadas)."""
+    if not cfg.get("basquete_so_fortes", True):
+        return plan, set()
+    agora = agora or datetime.now(timezone.utc)
+    try:
+        avisadas = set(json.loads(ALERTADOS.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        avisadas = set()
+    basq = [p for p in plan if p.get("esporte") == "Basquete"]
+    livre = lambda p: (p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora
+                       and f"{p['jogo']}|{p['mercado']}|{p['selecao']}" not in avisadas)
+    pos, jogo, dia = set(), {}, {}
+
+    def ocupa(p):
+        pos.add(posicao(p))
+        jogo[chave_jogo(p)] = jogo.get(chave_jogo(p), 0) + 1
+        dia[dia_br(p)] = dia.get(dia_br(p), 0) + 1
+    for p in basq:
+        if not livre(p):
+            ocupa(p)
+    cortar = []
+    for p in sorted([p for p in basq if livre(p)], key=lambda p: (bool(p.get("ia_barrou") and p.get("ia_fato")), -(p.get("ev_pinnacle") or 0))):
+        ev = p.get("ev_pinnacle")  # apostas anteriores à regra não têm o campo: saem, e voltam na coleta se ainda valerem
+        if (ev is None or ev < cfg["ev_minimo"] or posicao(p) in pos or jogo.get(chave_jogo(p), 0) >= int(cfg.get("basquete_max_jogo", 2))
+                or dia.get(dia_br(p), 0) >= int(cfg.get("basquete_max_dia", 5))):
+            cortar.append(p)
+        else:
+            ocupa(p)
+    if cortar:
+        print(f"Basquete: {len(cortar)} aposta(s) fora das mais fortes do dia")
+    ids = {id(p) for p in cortar}
+    return [p for p in plan if id(p) not in ids], {(p["evento_id"], p["mercado"], p["selecao"]) for p in cortar}
+
+
 def unificar_inicio(plan, ref=()):
     """Um horário só por jogo: o mais citado entre as linhas do jogo (e da planilha de referência), empate = o mais cedo.
     O horário que a fonte deu fica em inicio_fonte."""
@@ -569,11 +630,21 @@ def registrar_planilha(res):
                          "ia_barrou": ia_segura(a), "ia_fato": a["analise"]["parecer"].get("fato_contra") or ""}
                         if (a.get("analise") or {}).get("parecer") else {}),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
+                     **({"ev_pinnacle": a["ev_pinnacle"]} if a.get("ev_pinnacle") is not None else {}),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
         novas += 1
     cfg = carregar_config()
+    atuais = {(chave_jogo(a), a["mercado"], a["selecao"]): a["ev_pinnacle"] for a in res["apostas"] if a.get("ev_pinnacle") is not None}
+    for p in plan:  # pendentes anotadas antes da regra das mais fortes
+        k = (chave_jogo(p), p["mercado"], p["selecao"])
+        if p["resultado"] == "pendente" and p.get("ev_pinnacle") is None and k in atuais:
+            p["ev_pinnacle"] = atuais[k]
+        elif p["resultado"] == "pendente" and p.get("ev_pinnacle") is None and p.get("esporte") == "Basquete" and p["mercado"] in ("h2h", "spreads"):
+            p["ev_pinnacle"] = p["ev"]  # vencedor e handicap nunca usam o perfil da NBA: o EV anotado já é o da Pinnacle
+    plan, fracas = mais_fortes_basquete(plan, cfg, agora)
     plan, cortadas = limitar_linhas(plan, cfg, agora)
+    cortadas |= fracas
     if cortadas:  # linha cortada pelo limite também não vai para o Telegram
         res["apostas"] = [a for a in res["apostas"] if (a.get("evento_id"), a["mercado"], a["selecao"]) not in cortadas]
         novas = sum(1 for p in plan if p.get("detectada") == res["atualizado"])
@@ -833,6 +904,9 @@ def ia_segura(a):
 def alertar(cfg, res):
     """Manda no Telegram/WhatsApp as value bets novas acima do EV de alerta (uma por seleção, melhor odd)."""
     if not canais(cfg):
+        return 0
+    if not cfg.get("alerta_pre_jogo", True):  # escolha do usuário: Telegram só para o ao vivo; o pré-jogo fica no site
+        print("Aviso pré-jogo desligado (alerta_pre_jogo): apostas só no site")
         return 0
     teste = "--reenviar" in sys.argv  # teste: manda mesmo as já avisadas e não marca como avisadas
     ja = set() if teste else (set(json.loads(ALERTADOS.read_text(encoding="utf-8"))) if ALERTADOS.exists() else set())
@@ -1242,6 +1316,7 @@ if __name__ == "__main__":
     if so_publicar:
         print(f"Planilha: {liquidar(cfg)} resultado(s) preenchido(s).")
     elif not r["demo"]:
+        r["apostas"] = confirmadas_basquete(r["apostas"], cfg)
         antes = len(r["apostas"])
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
         print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
