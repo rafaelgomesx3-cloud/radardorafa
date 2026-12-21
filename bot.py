@@ -679,6 +679,18 @@ def canais(cfg):
     return c
 
 
+def em_partes(linhas, limite=3800):
+    """Junta as linhas em mensagens de até `limite` caracteres (o Telegram recusa acima de 4096), sem cortar linha no meio."""
+    partes, atual = [], ""
+    for t in linhas:
+        if atual and len(atual) + 1 + len(t) > limite:
+            partes.append(atual)
+            atual = t
+        else:
+            atual = f"{atual}\n{t}" if atual else t
+    return [p for p in partes + [atual] if p.strip()]
+
+
 def enviar(cfg, linhas):
     """linhas: lista de (texto, negrito?). Manda em todos os canais configurados."""
     import html
@@ -686,7 +698,8 @@ def enviar(cfg, linhas):
     for canal in canais(cfg):
         try:
             if canal == "telegram":
-                enviar_telegram(cfg, "\n".join(f"<b>{html.escape(t)}</b>" if b else html.escape(t) for t, b in linhas))
+                for parte in em_partes([f"<b>{html.escape(t)}</b>" if b and t else html.escape(t) for t, b in linhas]):
+                    enviar_telegram(cfg, parte)
             else:
                 enviar_whatsapp(cfg, "\n".join(f"*{t}*" if b else t for t, b in linhas))
         except Exception as e:
