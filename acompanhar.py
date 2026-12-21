@@ -1,0 +1,99 @@
+"""Acompanhamento de perto dos jogos principais (só com a chave paga da The Odds API): total de gols/pontos da Pinnacle com
+preço atual a cada 90 s. Sem plano pago não faz nada. As apostas passam pelas mesmas regras do monitor; a trava de preço de
+até 60 s continua, e entre uma consulta e outra a confirmação avulsa (confirmar.py) cobre o que aparecer."""
+import json
+import time
+from datetime import datetime, timezone
+
+import bot
+import confirmar
+import coletor
+
+LIGAS = ["soccer_uefa_champs_league", "soccer_epl", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga",
+         "soccer_france_ligue_one", "soccer_brazil_campeonato", "soccer_conmebol_copa_libertadores", "soccer_uefa_europa_league",
+         "basketball_nba"]
+CUSTO = {"Futebol": 60, "Basquete": 95}  # créditos estimados por jogo a cada 90 s
+JOGOS = {}  # evento_id -> {"estado", "mudou", "ult", "linhas", "gerado"}
+VAZIO = {}  # esporte -> consultas seguidas sem preço: para de gastar se o mercado não existir
+
+
+def _vaga(cfg, uso, eid, esporte):
+    """Há crédito para este jogo? Guarda acompanhar_reserva para as confirmações e divide 60% futebol, 40% basquete."""
+    teto = confirmar.tetos(cfg, uso)[0]
+    if not confirmar._COTA["pago"] or uso["usadas"] >= teto:
+        return False
+    verba = max(0, teto - int(cfg.get("acompanhar_reserva", 100))) * (0.6 if esporte == "Futebol" else 0.4)
+    ac = uso.setdefault("acomp", {})
+    meus = {k: v["n"] for k, v in ac.items() if v["esporte"] == esporte}
+    if sum(meus.values()) >= verba:
+        return False
+    return eid in meus or len(meus) < int(verba // CUSTO[esporte])
+
+
+def _consultar(cfg, uso, j, eid, esporte, p):
+    try:
+        ev = confirmar.evento_api(cfg, p, time.monotonic())
+        if not ev:
+            return
+        d, _, _ = bot._get(f"/sports/{p['sport_key']}/events/{ev['id']}/odds",
+                           {"apiKey": cfg["api_key"], "bookmakers": "pinnacle", "markets": "alternate_totals", "oddsFormat": "decimal"})
+    except Exception as e:  # nunca imprime a URL: ela leva a chave
+        cod = getattr(e, "code", "")
+        print(f"acompanhamento: {type(e).__name__} {cod}", flush=True)
+        if cod in (401, 429):
+            confirmar._PAUSA["ate"] = time.monotonic() + 3600
+        return
+    uso["usadas"] += 1
+    if eid not in uso["acomp"]:
+        uso["acomp"][eid] = {"esporte": esporte, "jogo": p["jogo"], "n": 0}
+        print(f"acompanhando de perto: {p['jogo']}", flush=True)
+    uso["acomp"][eid]["n"] += 1
+    confirmar.ARQ.write_text(json.dumps(uso, ensure_ascii=False, indent=1), encoding="utf-8")
+    mk = next((k for b in d.get("bookmakers", []) if b.get("key") == "pinnacle" for k in b.get("markets", []) if k.get("key") == "alternate_totals"), None)
+    linhas = {}
+    for o in (mk or {}).get("outcomes", []):
+        linhas.setdefault(float(o["point"]), {})[o["name"].lower()] = o["price"]
+    j["linhas"] = {l: x for l, x in linhas.items() if set(x) == {"over", "under"}}
+    j["gerado"] = datetime.fromisoformat(mk["last_update"].replace("Z", "+00:00")) if mk else None
+    VAZIO[esporte] = 0 if j["linhas"] else VAZIO.get(esporte, 0) + 1
+
+
+def precos(cfg, esporte, sport_key, eid, casa, fora, inicio, estado=None, calmo=False):
+    """(linhas {pontos: {over, under}}, idade em s) do jogo acompanhado, ou None. estado = placar no futebol: quando muda,
+    o preço anterior deixa de valer e há consulta nova. calmo = intervalo: consulta menos."""
+    if not cfg.get("acompanhar_ativo", True) or not cfg.get("api_key") or sport_key not in cfg.get("acompanhar_ligas", LIGAS):
+        return None
+    t, eid = time.monotonic(), str(eid)
+    j = JOGOS.setdefault(eid, {"estado": estado, "mudou": None, "mudou_t": None, "ult": None, "linhas": {}, "gerado": None})
+    if j["estado"] != estado:
+        j.update(estado=estado, mudou=datetime.now(timezone.utc), mudou_t=t)
+    espera = cfg.get("acompanhar_calmo_seg", 300) if calmo else cfg.get("acompanhar_seg", 90)
+    vence = j["ult"] is None or t - j["ult"] >= espera - 10  # folga: o monitor passa a cada ~30 s
+    if j["mudou_t"] is not None and j["ult"] is not None and j["ult"] < j["mudou_t"] + 15:  # gol: dá 15 s para a Pinnacle reabrir
+        vence = t >= j["mudou_t"] + 15
+    if vence and t >= confirmar._PAUSA["ate"] and VAZIO.get(esporte, 0) < 10:
+        uso = confirmar._uso()
+        try:
+            vaga = _vaga(cfg, uso, eid, esporte)
+        except Exception as e:
+            print(f"acompanhamento, cota: {type(e).__name__}", flush=True)
+            vaga = False
+        if vaga:
+            j["ult"] = t
+            _consultar(cfg, uso, j, eid, esporte, {"sport_key": sport_key, "casa_time": casa, "fora_time": fora, "inicio": inicio, "jogo": f"{casa} x {fora}"})
+    if not j["linhas"] or not j["gerado"] or (j["mudou"] and j["gerado"] < j["mudou"]):
+        return None
+    idade = max(0.0, (datetime.now(timezone.utc) - j["gerado"]).total_seconds())
+    return (j["linhas"], idade) if idade <= 150 else None
+
+
+def futebol(cfg, sport_key, ev, gc, gf, calmo):
+    """Preço no formato de aovivo.pinnacle_ao_vivo, só com gols do jogo inteiro."""
+    r = precos(cfg, "Futebol", sport_key, ev["id"], ev["homeName"], ev["awayName"], ev["start"], f"{gc}-{gf}", calmo)
+    return r and {"h2h": {}, "gols": r[0], "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": r[1], "placar": (gc, gf)}
+
+
+def basquete(cfg, sport_key, e):
+    """Preço no formato de aovivo_nba.pinnacle_nba, só com o total de pontos."""
+    r = precos(cfg, "Basquete", sport_key, e["id"], e["homeName"], e["awayName"], e["start"])
+    return r and {"h2h": {}, "spreads": {}, "totals": r[0], "times": {"home": {}, "away": {}}, "idade": r[1]}

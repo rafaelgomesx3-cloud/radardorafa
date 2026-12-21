@@ -11,6 +11,7 @@ import json
 from datetime import datetime, timezone
 
 import analista
+import acompanhar
 import barradas
 import bot
 import coletor
@@ -165,7 +166,10 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         return []
     alertas, ev_min, ev_max = [], cfg.get("aovivo_ev_minimo", 0.03), cfg.get("ev_maximo", 0.15)
     reais, sombra = (avisados, por_jogo, alertas), (barradas.AVISADOS, barradas.POR_JOGO, [])
-    for x in evs:
+    acompanhado = False
+    for x, reto in ((x, r) for x in evs for r in (True, False)):
+        if reto:
+            acompanhado = False
         e, ld = x["event"], x.get("liveData") or {}
         clock, placar = ld.get("matchClock") or {}, ld.get("score") or {}
         try:
@@ -175,7 +179,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue
         if str(clock.get("periodId", "")).upper().startswith("OVERTIME") or dec > TOT:
             continue
-        if dec > 0:
+        if dec > 0 and reto:
             coletor.RITMO["jogos"] += 1
         restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
         # PAUSA = relógio parado (fim de quarto, intervalo, tempo técnico): odd estável, dá tempo de entrar -> prioridade.
@@ -190,9 +194,15 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             momento_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d} no quarto"
         ev_rol = cfg.get("nba_ev_rolando", 0.06)
         chave_pin = next((k for k in pin if analista.casar(e["homeName"], [k[0]], 0.6) and analista.casar(e["awayName"], [k[1]], 0.6)), None)
-        if not chave_pin or dec < 6 or restante < 2:
+        if dec < 6 or restante < 2:
             continue
-        pl_pin = PLACAR_PIN.get(chave_pin)
+        perto = acompanhar.basquete(cfg, SK, e) if reto and not (q == 4 and abs(pc - pf) >= 20) else None  # chave paga: total de pontos com preço atual
+        if reto:
+            acompanhado = perto is not None
+        if not (perto if reto else chave_pin):
+            continue
+        idade_p = perto["idade"] if reto else IDADE_PIN.get("s")
+        pl_pin = None if reto else PLACAR_PIN.get(chave_pin)
         placar_ok = not pl_pin or None in pl_pin or abs(pl_pin[0] - pc) + abs(pl_pin[1] - pf) <= 3
         # o placar da Pinnacle vem de outra cópia, com idade própria: só serve para barrar se ele mesmo for recente.
         # Placar velho não diz nada sobre o preço, que tem a trava de idade logo abaixo (e a divergência máxima com a Kambi)
@@ -202,7 +212,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if q == 4 and abs(pc - pf) >= 20:
             continue  # garbage time
         # cópia velha da Pinnacle = EV falso: segue as mesmas regras, mas só anota em silêncio (barradas.py)
-        avisados, por_jogo, alertas = reais if coletor.preco_fresco(cfg, IDADE_PIN.get("s"), "basquete") else sombra
+        avisados, por_jogo, alertas = reais if coletor.preco_fresco(cfg, idade_p, "basquete, de perto" if reto else "basquete") else sombra
         if por_jogo.get(e["id"], 0) >= 2:
             continue  # teto de entradas por jogo
         try:
@@ -210,7 +220,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         except Exception:
             coletor.RITMO["falha"] = True
             continue
-        P = pin[chave_pin]
+        P = perto if reto else dict(pin[chave_pin], totals={}) if acompanhado else pin[chave_pin]
         tot_pin = min(P["totals"], key=lambda l: abs(P["totals"][l]["over"] - P["totals"][l]["under"]), default=None)
         if e["id"] not in PRE_TOTAL and tot_pin:
             PRE_TOTAL[e["id"]] = tot_pin  # linha do 1º momento visto = expectativa de pontos
@@ -323,7 +333,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                  "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": "Q4 forte", "mercado": merc, "selecao": rot,
                                  "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
                                  "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
-                                 "placar_alerta": f"{pc} x {pf}", "idade_justa": None if IDADE_PIN.get("s") is None else round(IDADE_PIN["s"]), "placar_pin": "igual" if placar_ok else "atrasado", "momento": q4_txt, "placar": "", "resultado": "pendente",
+                                 "placar_alerta": f"{pc} x {pf}", "idade_justa": None if idade_p is None else round(idade_p), "placar_pin": "igual" if placar_ok else "atrasado", "momento": q4_txt, "placar": "", "resultado": "pendente",
                                  "lucro": 0.0, "lucro_unidade": 0.0},
                                 [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + f" · {bot.com_bandeira(NOME, SK)}", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
@@ -389,7 +399,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                           "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": tipo, "mercado": merc, "selecao": rot,
                           "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
                           "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
-                          "placar_alerta": f"{pc} x {pf}", "idade_justa": None if IDADE_PIN.get("s") is None else round(IDADE_PIN["s"]), "placar_pin": "igual" if placar_ok else "atrasado", "momento": leitura, "placar": "", "resultado": "pendente",
+                          "placar_alerta": f"{pc} x {pf}", "idade_justa": None if idade_p is None else round(idade_p), "placar_pin": "igual" if placar_ok else "atrasado", "momento": leitura, "placar": "", "resultado": "pendente",
                           "lucro": 0.0, "lucro_unidade": 0.0}
             if not filtro and not parado and evp < ev_rol:
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"

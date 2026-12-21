@@ -15,6 +15,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import acompanhar
 import barradas
 import confirmar
 import bot
@@ -500,7 +501,10 @@ def checar(cfg, fav, avisados):
     alertas = []
     reais, sombra = (avisados, alertas), (barradas.AVISADOS, [])
     ev_min = cfg.get("aovivo_ev_minimo", 0.03)
-    for e in d.get("events", []):
+    acompanhado = False
+    for e, reto in ((x, r) for x in d.get("events", []) for r in (True, False)):
+        if reto:
+            acompanhado = False
         ev, live = e.get("event", {}), e.get("liveData", {})
         caminho = "/".join(p.get("termKey", "") for p in ev.get("path", []))
         liga = next((n for c, n in CAMINHOS.items() if caminho == c or caminho.endswith("/" + c.split("/", 1)[1])), None)
@@ -515,27 +519,37 @@ def checar(cfg, fav, avisados):
             continue
         if minuto is None:
             continue
-        coletor.RITMO["jogos"] += 1
-        registrar_momento(e, liga, minuto)
+        if reto:
+            coletor.RITMO["jogos"] += 1
+            registrar_momento(e, liga, minuto)
         mom = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
-        if pin is None:
-            try:
-                pin = pinnacle_ao_vivo()
-            except Exception as ex:
-                print(f"pinnacle ao vivo: {ex}", flush=True)
-                coletor.RITMO["falha"] = True
-                pin = {}
-        cat = lambda n: tuple(t for t in ("(W)", "U19", "U20", "U21", "U23", "II", "Reserves", "Women") if t in n.split() or t in n)
-        cands = [k for k in pin if casar(casa, [k[0]], 0.6) and casar(fora, [k[1]], 0.6) and cat(k[0]) == cat(casa) and cat(k[1]) == cat(fora)]
-        # trava: a Pinnacle tem que estar no MESMO placar (senão é outro jogo parecido ou preço atrasado)
-        cands = [k for k in cands if (pin[k].get("placar") or (None, None)) == (gc, gf)]
-        if len(cands) != 1:
-            continue
-        pk = cands[0]
-        P = pin[pk]
+        if reto:  # jogo acompanhado de perto (chave paga): total de gols com preço atual
+            relogio = live.get("matchClock") or {}
+            P = acompanhar.futebol(cfg, SPORT.get(liga, ""), ev, gc, gf, minuto >= 45 and relogio.get("running") is False) if 8 <= minuto <= 80 and abs(gc - gf) < 3 else None
+            acompanhado = P is not None
+            if not P:
+                continue
+        else:
+            if pin is None:
+                try:
+                    pin = pinnacle_ao_vivo()
+                except Exception as ex:
+                    print(f"pinnacle ao vivo: {ex}", flush=True)
+                    coletor.RITMO["falha"] = True
+                    pin = {}
+            cat = lambda n: tuple(t for t in ("(W)", "U19", "U20", "U21", "U23", "II", "Reserves", "Women") if t in n.split() or t in n)
+            cands = [k for k in pin if casar(casa, [k[0]], 0.6) and casar(fora, [k[1]], 0.6) and cat(k[0]) == cat(casa) and cat(k[1]) == cat(fora)]
+            # trava: a Pinnacle tem que estar no MESMO placar (senão é outro jogo parecido ou preço atrasado)
+            cands = [k for k in cands if (pin[k].get("placar") or (None, None)) == (gc, gf)]
+            if len(cands) != 1:
+                continue
+            pk = cands[0]
+            P = pin[pk]
+            if acompanhado:
+                P = dict(P, gols={})  # os gols já foram vistos com o preço atual; aqui ficam os outros mercados
         # trava: a Pinnacle entrega cópias de até 15 min; com preço velho o Over parece ter valor sem ter
         # (segue as mesmas regras, mas a aposta só é anotada em silêncio, em barradas.py)
-        avisados, alertas = reais if coletor.preco_fresco(cfg, P.get("idade"), "futebol") else sombra
+        avisados, alertas = reais if coletor.preco_fresco(cfg, P.get("idade"), "futebol, de perto" if reto else "futebol") else sombra
         e["_idade"] = None if P.get("idade") is None else round(P["idade"])
         sk = SPORT.get(liga, "")
         nec_c, nec_f = contexto.necessidade(sk, casa), contexto.necessidade(sk, fora)

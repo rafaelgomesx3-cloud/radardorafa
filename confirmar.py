@@ -58,9 +58,21 @@ def ev_descontado(p):
     return p["ev"]
 
 
+def evento_api(cfg, p, agora):
+    """O jogo da aposta na lista da The Odds API (não gasta crédito), ou None."""
+    sk = p["sport_key"]
+    if sk not in _EVENTOS or agora - _EVENTOS[sk][0] > 1800:
+        _EVENTOS[sk] = (agora, bot._get(f"/sports/{sk}/events", {"apiKey": cfg["api_key"]})[0])
+    ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+    return next((e for e in _EVENTOS[sk][1] if casar(p["casa_time"], [e["home_team"]], 0.6) and casar(p["fora_time"], [e["away_team"]], 0.6)
+                 and abs((datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - ini).total_seconds()) <= 3 * 3600), None)
+
+
 def vale_gastar(cfg, p):
     """O desconto é uma média: com crédito sobrando, consulta também quem ficou um pouco abaixo de zero. Isso não solta
     alerta sozinho: quem decide é o preço atual da Pinnacle."""
+    if _COTA["pago"]:
+        return p.get("idade_justa") is not None  # com a chave paga não há filtro antes do crédito
     return p.get("idade_justa") is not None and ev_descontado(p) > -cfg.get("aovivo_confirma_folga", 0.05)
 
 
@@ -144,11 +156,7 @@ def tentar(cfg, cands, plan, pre=()):
             continue
         try:
             sk = p["sport_key"]
-            if sk not in _EVENTOS or agora - _EVENTOS[sk][0] > 1800:
-                _EVENTOS[sk] = (agora, bot._get(f"/sports/{sk}/events", {"apiKey": cfg["api_key"]})[0])
-            ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
-            ev = next((e for e in _EVENTOS[sk][1] if casar(p["casa_time"], [e["home_team"]], 0.6) and casar(p["fora_time"], [e["away_team"]], 0.6)
-                       and abs((datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - ini).total_seconds()) <= 3 * 3600), None)
+            ev = evento_api(cfg, p, agora)
             if not ev:
                 p["confirmacao"] = "jogo fora da The Odds API"
                 continue
