@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 
 import bot
 
+NOME_COTA = {"btts": "Ambas Marcam", "basquete": "Basquete", "futebol": "Futebol", "escanteios": "Escanteios"}
 GRUPO = {"gols_time": "Gols do time", "h2h_1t": "1x2 do 1º tempo", "gols_1t": "Gols 1º tempo", "spreads_1t": "Handicap 1º tempo", "h2h": "1x2", "totals": "Gols", "spreads": "Handicap", "escanteios": "Escanteios", "escanteios_time": "Escanteios",
          "chutes_gol": "Chutes ao gol", "chutes_gol_time": "Chutes ao gol", "finalizacoes": "Finalizações",
          "finalizacoes_time": "Finalizações"}
@@ -29,6 +30,36 @@ def clv(linhas):
         return "sem fechamento capturado"
     pos = sum(x > 0 for x in c)
     return f"CLV médio {sum(c) / len(c) * 100:+.1f}% em {len(c)} aposta(s) | {pos / len(c) * 100:.0f}% bateram o fechamento"
+
+
+def grupo_credito(p):
+    """Grupo da cota da The Odds API a que a aposta pertence (mesma divisão de bot.GRUPOS_COTA)."""
+    if p["mercado"] in ("btts", "escanteios"):
+        return p["mercado"]
+    return "basquete" if p.get("esporte") == "Basquete" else "futebol"
+
+
+def ranking_creditos(dirig, medicao, un):
+    """Grupos ordenados pelo CLV médio das consultas dirigidas, com margem de 95%: base para rever a ordem em 30/12."""
+    creditos = {}
+    for chave, (n, _) in medicao.items():
+        esp, merc = chave.split("|")
+        g = "btts" if merc == "btts" else "escanteios" if "corners" in merc else "basquete" if esp == "Basquete" else "futebol"
+        creditos[g] = creditos.get(g, 0) + n
+    itens = []
+    for g in bot.GRUPOS_COTA:
+        ps = [p for p in dirig if grupo_credito(p) == g]
+        c = [p["clv"] * 100 for p in ps if p.get("clv") is not None]
+        media = sum(c) / len(c) if c else None
+        if len(c) < 10:
+            txt = (f"CLV {media:+.1f}%, " if c else "") + f"só {len(c)} medida(s), pouco para decidir"
+        else:
+            m = 1.96 * (sum((x - media) ** 2 for x in c) / (len(c) - 1) / len(c)) ** 0.5
+            veredito = "positivo" if media - m > 0 else "negativo" if media + m < 0 else "inconclusivo"
+            txt = f"CLV {media:+.1f}% (±{m:.1f}) em {len(c)}, {veredito}"
+        itens.append((len(c) >= 10, media if media is not None else -999,
+                      f"    {NOME_COTA[g]}: {txt} | ~{creditos.get(g, 0)} créditos no mês, {len(ps)} aposta(s) | {resumo(ps, un)}"))
+    return [t for *_, t in sorted(itens, key=lambda i: i[:2], reverse=True)]
 
 
 def _ler(nome):
@@ -76,9 +107,8 @@ def main():
     # consultas dirigidas na The Odds API (desde 21/12/2026, no lugar da busca paga de 1x2)
     dirig = [p for p in plan if p.get("busca") == "dirigida"]
     linhas += [("", False), (f"Consultas dirigidas em outras casas ({len(dirig)}):", True), ("  " + clv(dirig) + " | " + resumo(dirig, un), False)]
-    for m in sorted({p["mercado"] for p in dirig}):
-        ms = [p for p in dirig if p["mercado"] == m]
-        linhas.append((f"    {GRUPO.get(m, m)} ({len(ms)}): " + clv(ms) + " | " + resumo(ms, un), False))
+    uso = _ler("btts_odds_api.json") or {}
+    linhas += [(t, False) for t in ranking_creditos(dirig, uso.get("medicao", {}), un)]
     # modelo de chutes/escanteios: antes x depois do ajuste de 20/12/2026 (backtest)
     dep = [p for p in plan if p.get("versao_modelo")]
     ant = [p for p in plan if not p.get("versao_modelo") and p["mercado"].startswith(("chutes_gol", "finalizacoes", "escanteios"))]
