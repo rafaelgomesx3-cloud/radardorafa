@@ -804,6 +804,7 @@ def liquidar_quase():
     return liquidar_av(PLAN_QUASE)
 
 
+SAUDE = RAIZ / "dados" / "saude_aovivo.json"  # consultas aceitas e recusadas por fonte (risco de bloqueio)
 PUSH_ESTADO = RAIZ / "dados" / "push_estado.json"  # resultados e contagens de greens/reds já enviados ao celular
 GREEN, RED = ("ganhou", "meia vitória"), ("perdeu", "meia derrota")
 
@@ -876,7 +877,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1010,6 +1011,13 @@ def republicar(sh, motivo):
 _ULT_PUB = -1e9
 
 
+def salvar_saude():
+    try:
+        coletor.guardar_saude(SAUDE)
+    except Exception as e:
+        print(f"saúde das fontes: {e}", flush=True)
+
+
 def pausa(cfg):
     """Segundos até a próxima volta: rápido só com jogo em andamento; se a Kambi ou a Pinnacle falhou, volta ao ritmo normal
     (não insiste em fonte que pode estar limitando)."""
@@ -1063,6 +1071,7 @@ def main(minutos):
                 print(f"disponibilidade Unibet: {e}", flush=True)
             ult_disp = time.monotonic()
         if time.monotonic() - ult_git > 10 * 60:
+            salvar_saude()
             guardar_no_github()
             ult_git = time.monotonic()
         try:
@@ -1126,6 +1135,7 @@ def main(minutos):
                   + (", fonte de odds falhou" if coletor.RITMO["falha"] else "") + ")", flush=True)
             ritmo_ant = espera
         time.sleep(espera)
+    salvar_saude()  # o fim do turno também entra no commit do workflow
 
 
 if __name__ == "__main__":

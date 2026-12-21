@@ -1012,6 +1012,7 @@ def main():
         print(f"tenis: {len(apostas)} value bet(s), {len(novas)} nova(s)", flush=True)
         for a in novas:
             print(" | ".join(t for t, _ in msg_pre(cfg, a) if t), flush=True)
+        coletor.guardar_saude(coletor.SAUDE_BOT)
     if "--aovivo" in args:
         fim = time.monotonic() + float(args[args.index("--aovivo") + 1]) * 60
         avisados = _ler(AVISADOS, [])

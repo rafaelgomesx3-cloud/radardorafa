@@ -69,6 +69,31 @@ def _ler(nome):
         return []
 
 
+def risco_bloqueio():
+    """Consultas aceitas e recusadas pela Unibet (Kambi) e pela Pinnacle, por dia."""
+    dias = {}
+    for arq in ("saude_aovivo.json", "saude_bot.json"):
+        for dia, fontes in (_ler(arq) or {}).items():
+            for f, c in fontes.items():
+                d = dias.setdefault(f, {}).setdefault(dia, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0, "ultimas": []})
+                for k in ("ok", "recusas", "falhas", "poupadas"):
+                    d[k] += c.get(k, 0)
+                if c.get("ultima"):
+                    d["ultimas"].append(c["ultima"])
+    l = [("", False), ("RISCO DE BLOQUEIO (Unibet e Pinnacle):", True)]
+    if not dias:
+        return l + [("  sem medição ainda", False)]
+    for f in sorted(dias):
+        for dia, d in sorted(dias[f].items()):
+            tot = d["ok"] + d["recusas"]
+            taxa = d["recusas"] / tot * 100 if tot else 0
+            nivel = "baixo" if not d["recusas"] else "atenção" if taxa < 1 else "ALTO"
+            l.append((f"  {f} {dia[8:]}/{dia[5:7]}: {nivel} | {d['ok']} aceitas, {d['recusas']} recusadas ({taxa:.1f}%), {d['falhas']} outras falhas"
+                      + (f", {d['poupadas']} poupadas no descanso" if d["poupadas"] else "")
+                      + (f" | última recusa {', '.join(d['ultimas'])}" if d["ultimas"] else ""), False))
+    return l
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = bot.carregar_config()
@@ -148,6 +173,7 @@ def main():
         import historico_ia
         if "--enviar" not in sys.argv:  # não vai ao Telegram (pedido do usuário): fica guardada para a análise do dia 30
             linhas += historico_ia.relatorio(bot.ler_planilha())
+            linhas += risco_bloqueio()
     except Exception as e:
         print(f"histórico da IA: {e}")
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco

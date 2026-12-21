@@ -1186,6 +1186,12 @@ if __name__ == "__main__":
             aovivo.atualizar_favoritos(aovivo._ler(aovivo.FAVORITOS, {}))
         except Exception as e:
             print(f"favoritos: {e}")
+    if not r["demo"]:
+        try:
+            import coletor
+            coletor.guardar_saude(coletor.SAUDE_BOT)
+        except Exception as e:
+            print(f"saúde das fontes: {e}")
     if "--publicar" in sys.argv:
         publicar(r, cfg, sys.argv[sys.argv.index("--publicar") + 1])
     if ("--alertar" in sys.argv or "--whatsapp" in sys.argv) and not r["demo"]:

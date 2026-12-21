@@ -11,8 +11,10 @@ import io
 import json
 import math
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
 PIN = "https://guest.api.arcadia.pinnacle.com/0.1"
@@ -59,9 +61,76 @@ QUASE_VALOR = []  # seleções com preço justo da Pinnacle em que a Kambi ficou
 RITMO = {"jogos": 0, "falha": False}
 
 
+# proteção contra bloqueio: se a fonte recusar (401/403/429/451), o robô para de consultá-la por um tempo, que dobra a cada
+# nova recusa (1, 2, 4... até 30 min). 429 (excesso de consultas) para na hora; as outras, na 2ª recusa seguida.
+RECUSAS = (401, 403, 429, 451)
+_FONTE = {}   # fonte -> {"seguidas": n, "ate": relógio monotônico até quando fica em descanso}
+_SAUDE = {}   # fonte -> contagem desde a última gravação
+
+
+class EmDescanso(RuntimeError):
+    pass
+
+
+def _fonte(url):
+    return "Pinnacle" if url.startswith(PIN) else "Unibet (Kambi)" if url.startswith(KAMBI) else "outras"
+
+
 def _json(url, timeout=25):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-        return json.load(r)
+    f = _fonte(url)
+    est = _FONTE.setdefault(f, {"seguidas": 0, "ate": 0.0})
+    c = _SAUDE.setdefault(f, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
+    falta = est["ate"] - time.monotonic()
+    if est["ate"] and falta > 0:
+        c["poupadas"] += 1
+        raise EmDescanso(f"{f} em descanso por mais {falta:.0f} s (recusou consultas)")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+            d = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code not in RECUSAS:
+            c["falhas"] += 1
+            raise
+        c["recusas"] += 1
+        c["ultima"] = f"{datetime.now(TZ_BR):%d/%m %H:%M} HTTP {e.code}"
+        est["seguidas"] += 1
+        n = est["seguidas"] - (0 if e.code == 429 else 1)
+        if n > 0:
+            espera = min(60 * 2 ** (n - 1), 1800)
+            try:  # a própria fonte pode dizer quanto esperar
+                espera = max(espera, min(int((e.headers or {}).get("Retry-After") or 0), 3600))
+            except ValueError:
+                pass
+            est["ate"] = time.monotonic() + espera
+            print(f"PROTEÇÃO: {f} recusou (HTTP {e.code}, {est['seguidas']}ª seguida); sem consultar por {espera // 60} min", flush=True)
+        raise
+    except Exception:
+        c["falhas"] += 1
+        raise
+    est["seguidas"], est["ate"] = 0, 0.0
+    c["ok"] += 1
+    return d
+
+
+SAUDE_BOT = Path(__file__).parent / "dados" / "saude_bot.json"  # só o bot.yml grava; o monitor ao vivo tem o dele
+
+
+def guardar_saude(arq):
+    """Soma as contagens no arquivo, por dia e fonte, para acompanhar o risco de bloqueio (relatorio.py)."""
+    if not any(v for c in _SAUDE.values() for v in c.values()):
+        return
+    try:
+        tudo = json.loads(arq.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        tudo = {}
+    dia = tudo.setdefault(f"{datetime.now(TZ_BR):%Y-%m-%d}", {})
+    for f, c in _SAUDE.items():
+        d = dia.setdefault(f, {})
+        for k, v in c.items():
+            d[k] = v if k == "ultima" else d.get(k, 0) + v
+    arq.parent.mkdir(exist_ok=True)
+    arq.write_text(json.dumps(tudo, ensure_ascii=False, indent=1), encoding="utf-8")
+    _SAUDE.clear()
 
 
 def _dec(americano):
