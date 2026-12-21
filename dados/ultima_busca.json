@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-20T20:31:32.059526+00:00",
  "demo": false,
- "eventos_analisados": 32,
+ "eventos_analisados": 45,
  "esportes": [
   "soccer_epl",
   "soccer_spain_la_liga",
@@ -16,280 +16,224 @@
  ],
  "apostas": [
   {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "LA Clippers x Indiana Pacers",
-   "inicio": "2026-12-21T03:08:00Z",
+   "esporte": "Futebol",
+   "liga": "Süper Lig",
+   "jogo": "Trabzonspor x Kocaelispor",
+   "inicio": "2026-12-21T17:00:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754471",
-   "sport_key": "basketball_nba",
-   "casa_time": "LA Clippers",
-   "fora_time": "Indiana Pacers",
+   "evento_id": "k1028328496",
+   "sport_key": "soccer_turkey_super_league",
+   "casa_time": "Trabzonspor",
+   "fora_time": "Kocaelispor",
    "origem": "coletor",
-   "mercado": "pontos_1t_time",
-   "selecao": "Indiana Pacers Under 58.5",
-   "odd": 1.95,
-   "odd_justa": 1.891,
-   "prob": 0.5289,
-   "ev": 0.0314,
-   "stake": 82.56,
-   "stake_pct": 0.0083,
-   "unidades": 0.83,
+   "mercado": "escanteios",
+   "selecao": "Over 8.5",
+   "odd": 1.64,
+   "odd_justa": 1.599,
+   "prob": 0.6254,
+   "ev": 0.0256,
+   "stake": 99.99,
+   "stake_pct": 0.01,
+   "unidades": 1.0,
    "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Indiana Pacers Over 58.5": 1.971,
-     "Indiana Pacers Under 58.5": 1.877
+     "Over 8.5": 1.51,
+     "Under 8.5": 2.43
     },
     "prob_justa": {
-     "Indiana Pacers Over 58.5": 0.4711,
-     "Indiana Pacers Under 58.5": 0.5289
+     "Over 8.5": 0.6254,
+     "Under 8.5": 0.3746
     },
     "melhores": {
-     "Indiana Pacers Over 58.5": {
-      "odd": 1.78,
+     "Under 8.5": {
+      "odd": 2.08,
       "casa": "Unibet (Kambi)"
      },
-     "Indiana Pacers Under 58.5": {
-      "odd": 1.95,
+     "Over 8.5": {
+      "odd": 1.64,
       "casa": "Unibet (Kambi)"
      }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 57.0,
-     "prob_over_perfil": 0.4333
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5127,
+    "p_mercado": 0.6254,
     "p_modelo": null,
-    "p_final": 0.5127,
-    "ev_ajustado": -0.0002,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "p_final": 0.6254,
+    "ev_ajustado": 0.0256,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/tur.1)",
     "ultimos_5": [
-     "LA Clippers: 2026-12-07 L 105-104 fora vs Minnesota Timberwolves; 2026-12-11 L 127-113 casa vs Houston Rockets; 2026-12-14 L 111-106 OT fora vs San Antonio Spurs; 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat",
-     "Indiana Pacers: 2026-12-08 W 138-110 casa vs Miami Heat; 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers"
+     "Trabzonspor: 2026-11-30 W 1-0 fora vs Goztepe; 2026-12-06 W 3-0 casa vs Çorum FK; 2026-12-10 W 2-0 casa vs Jablonec; 2026-12-13 L 3-1 fora vs Fenerbahce; 2026-12-17 L 2-1 fora vs Red Star Belgrade",
+     "Kocaelispor: 2026-11-07 W 2-0 fora vs Eyupspor; 2026-11-21 D 2-2 casa vs Fenerbahce; 2026-11-29 W 1-0 fora vs Çorum FK; 2026-12-06 D 2-2 fora vs Erzurum BB; 2026-12-13 W 2-1 casa vs Genclerbirligi"
     ],
     "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+     "Trabzonspor: 3º, 34 pts em 15 jogos, saldo +21",
+     "Kocaelispor: 7º, 27 pts em 15 jogos, saldo +6",
+     "Konyaspor: 12º, 17 pts em 16 jogos, saldo -8"
     ],
-    "lesoes": [
-     "LA Clippers: Yanic Konan Niederhauser - Out (Toe)",
-     "LA Clippers: Aaron Gordon - Out (Not Injury Related)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Indiana Pacers: Braden Smith - Out (Shoulder)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
+    "lesoes": [],
     "escalacoes": [],
     "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (5-21, 26/82 jogos)",
-     "Indiana Pacers: 11º no Eastern Conf. (11-16, 27/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
+     "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
+     "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
     ],
-    "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.7 posses/jogo | ataque 107.5 pts/100 posses | defesa 114.3 sofridos/100 | saldo -6.8/100 | eFG 53.1% | TS 57.1% | 3PT 37.0% | perdas 15.9% das posses | reb. ofensivos 10.1 | lances livres tentados 22.8/jogo",
-     "Indiana Pacers: ritmo ~100.9 posses/jogo | ataque 112.3 pts/100 posses | defesa 112.5 sofridos/100 | saldo -0.2/100 | eFG 54.3% | TS 57.9% | 3PT 34.9% | perdas 13.2% das posses | reb. ofensivos 10.3 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~100.8 posses projetadas (LA Clippers 100.7 x Indiana Pacers 100.9; ritmo médio) -> projeção LA Clippers 111 x 114 Indiana Pacers = 225 pts (ataque de um x defesa do outro, por posse)"
+    "mando": [
+     "Trabzonspor em casa (7 jogos): 2.71 gols feitos e 0.14 sofridos por jogo (no geral 2.13 x 0.73) | gol depois dos 70' em 57% dos jogos (marcou em 57%) | 16% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 34.821",
+     "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "basq_descanso": [
-     "LA Clippers: último jogo há 2.1 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 3.1 dia(s) | 2 jogo(s) nos últimos 7 dias"
+    "arbitro": [],
+    "xg": [
+     "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
+     "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
     ],
-    "basq_contexto": [
-     "LA Clippers (mandante): 5-21 | em casa 4-7 | fora 1-14 | últimos 10 1-9 | sequência L6 | 108.3 feitos x 115.1 sofridos | posição para playoffs 14",
-     "Indiana Pacers (visitante): 11-16 | em casa 6-7 | fora 5-8 | últimos 10 6-4 | sequência L1 | 113.4 feitos x 113.6 sofridos | posição para playoffs 11"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 44.8% x visitante 55.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/20 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "LA Clippers (em casa, 11 jogos): marca Q1 29.5 Q2 29.1 Q3 27.7 Q4 26.8 | sofre Q1 28.0 Q2 26.7 Q3 29.5 Q4 30.3 | melhor quarto Q2 (+2.4 de saldo), pior Q4 (-3.5) | 1º tempo 58.5 x 2º tempo 54.5 pts (liga: 56.3 x 55.9)",
-     "Indiana Pacers (fora, 13 jogos): marca Q1 30.9 Q2 28.0 Q3 28.9 Q4 29.6 | sofre Q1 28.2 Q2 29.7 Q3 31.4 Q4 27.9 | melhor quarto Q1 (+2.7 de saldo), pior Q3 (-2.5) | 1º tempo 58.9 x 2º tempo 58.5 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
-     "[média] [20/12 | Sports Illustrated] Zubac returns to LA as Pacers look to take down Garland, Clippers",
-     "[média] [20/12 | Yahoo Sports] Pacers vs. Clippers Injury Report: 7 Players Ruled Out",
-     "[alta] [21/12 | NBA.com] Indiana Pacers vs LA Clippers Dec 20, 2026 Game Summary",
-     "[alta] [19/12 | Reuters] Heat extend hot streak, Clippers’ long skid with victory",
-     "[média] [21/12 | Yahoo Sports] Lakers make huge Luka Doncic injury report update for Pacers game",
-     "[média] [20/12 | Yahoo Sports] Pacers get good news on injury report on F Johnny Furphy",
-     "[média] [19/12 | Sports Illustrated] With Braden Smith injured, Pacers sign guard ahead of road trip",
-     "[média] [19/12 | Sports Illustrated] 4 guards the Pacers should target in trade after Haliburton's latest injury",
-     "[média] [18/12 | Sports Illustrated] Latest Tyrese Haliburton Injury Update is Bad News for the Pacers"
+     "[alta] [21/12 | The New York Times] Kocaelispor vs Trabzonspor Box Score - December 21, 2026 - The Athletic",
+     "[alta] [17/12 | BBC] Red Star Belgrade vs Trabzonspor: UEFA Conference League stats & head-to-head",
+     "[alta] [18/12 | The New York Times] Kasimpasa Istanbul vs Trabzonspor Box Score - January 24, 2027 - The Athletic",
+     "[alta] [17/12 | ESPN] Red Star 2-1 Trabzonspor (17 Dec, 2026) Team Stats",
+     "[baixa] [18/12 | Transfermarkt] 1461 Iskele Trabzonspor",
+     "[alta] [20/12 | The New York Times] Genclerbirligi SK vs Kocaelispor Box Score - December 13, 2026 - The Athletic",
+     "[alta] [19/12 | The New York Times] Istanbul Basaksehir vs Kocaelispor Box Score - January 23, 2027 - The Athletic",
+     "[alta] [19/12 | ESPN] Istanbul BB 2-0 Kocaelispor (16 Aug, 2026) Team Stats - ESPN (UK)",
+     "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
+     "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
     ],
     "parecer": {
      "fatos_chave": [
-      "Tyrese Haliburton (principal armador do Pacers) está fora por lesão no jarrete [alta - ESPN].",
-      "LA Clippers cede em média apenas 54,7 pontos no 1º tempo jogando em casa [alta - ESPN].",
-      "Unibet oferece odd 1.95 para o Under 58.5 no 1T, superior ao preço da casa sharp Pinnacle (1.877) [alta - Pinnacle/Unibet]."
+      "Trabzonspor em casa tem média forte de 2.71 gols feitos e forte pressão de torcida (ESPN)",
+      "Kocaelispor atua fora de casa com média de 1.25 gols feitos e 1.12 sofridos (ESPN)",
+      "Trabzonspor ocupa a 3ª posição na Süper Lig e busca encostar na liderança (ESPN)"
      ],
-     "analise": "O Indiana Pacers atua desfalcado de seu principal facilitador ofensivo, Tyrese Haliburton, o que reduz o ritmo e a eficiência de criação no início da partida. Do outro lado, o LA Clippers mostra solidez defensiva nos dois primeiros quartos em seus domínios, permitindo média de 54,7 pontos na primeira metade. Com a linha estabelecida em 58.5 pontos, a cotação de 1.95 na Unibet apresenta valor esperado positivo frente à projeção ajustada pelo desfalque.",
-     "prob_final": 0.55,
+     "analise": "O Trabzonspor faz excelente campanha como mandante na Süper Lig e recebe o Kocaelispor precisando vencer para manter a caça aos líderes. Com o apoio da forte torcida local, o volume ofensivo tende a ser alto, o que favorece mercados de cantos e finalizações. As cotações da Pinnacle oferecem EV positivo real para as linhas de escanteios mapeadas.",
+     "prob_final": 0.625,
      "veredito": "APOSTAR",
-     "odd_minima": 1.82,
-     "resumo": "Aposta Marginal (55%): Indiana Pacers Under 58.5 pts no 1º tempo a 1.95 tem valor devido ao desfalque de Haliburton e forte defesa inicial do Clippers em casa.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-21T03:05:35.389920+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Cleveland Cavaliers x New York Knicks",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754476",
-   "sport_key": "basketball_nba",
-   "casa_time": "Cleveland Cavaliers",
-   "fora_time": "New York Knicks",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 219.5",
-   "odd": 1.92,
-   "odd_justa": 1.876,
-   "prob": 0.5331,
-   "ev": 0.0235,
-   "stake": 63.8,
-   "stake_pct": 0.0064,
-   "unidades": 0.64,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 219.5": 1.877,
-     "Under 219.5": 1.971
-    },
-    "prob_justa": {
-     "Over 219.5": 0.5127,
-     "Under 219.5": 0.4873
-    },
-    "melhores": {
-     "Over 219.5": {
-      "odd": 1.92,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 219.5": {
-      "odd": 1.88,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 223.0,
-     "prob_over_perfil": 0.5806
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5127,
-    "p_modelo": null,
-    "p_final": 0.5127,
-    "ev_ajustado": -0.0156,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Cleveland Cavaliers: 2026-12-13 L 116-106 casa vs Golden State Warriors; 2026-12-16 L 117-113 casa vs San Antonio Spurs; 2026-12-17 W 130-112 fora vs Orlando Magic; 2026-12-19 L 118-109 fora vs Detroit Pistons; 2026-12-20 W 119-115 casa vs Utah Jazz",
-     "New York Knicks: 2026-12-11 W 114-103 fora vs Charlotte Hornets; 2026-12-13 L 104-98 fora vs Miami Heat; 2026-12-15 W 113-107 fora vs Houston Rockets; 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards"
-    ],
-    "tabela": [
-     "New York: ?º, ? pts em ? jogos, saldo ?",
-     "Cleveland: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (Back)",
-     "New York Knicks: Miles McBride - Out (Groin)",
-     "New York Knicks: Landry Shamet - Out (Calf)",
-     "New York Knicks: Jalen Brunson - Out (Wrist)",
-     "New York Knicks: Mohamed Diawara - Out (Calf)",
-     "New York Knicks: Jordan Clarkson - Out (Foot)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Cleveland Cavaliers: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)",
-     "New York Knicks: 6º no Eastern Conf. (15-13, 28/82 jogos) - defendendo vaga direta nos playoffs (0.5 jogo(s) sobre o 7º)"
-    ],
-    "basq_eficiencia": [
-     "Cleveland Cavaliers: ritmo ~101.4 posses/jogo | ataque 113.5 pts/100 posses | defesa 115.9 sofridos/100 | saldo -2.5/100 | eFG 54.7% | TS 58.2% | 3PT 36.0% | perdas 13.7% das posses | reb. ofensivos 11.4 | lances livres tentados 24.4/jogo",
-     "New York Knicks: ritmo ~97.8 posses/jogo | ataque 111.8 pts/100 posses | defesa 109.0 sofridos/100 | saldo +2.9/100 | eFG 53.1% | TS 56.6% | 3PT 36.5% | perdas 13.0% das posses | reb. ofensivos 11.6 | lances livres tentados 20.5/jogo",
-     "PACE do jogo: ~99.6 posses projetadas (Cleveland Cavaliers 101.4 x New York Knicks 97.8; ritmo médio) -> projeção Cleveland Cavaliers 111 x 113 New York Knicks = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Cleveland Cavaliers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "New York Knicks: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Cleveland Cavaliers (mandante): 12-17 | em casa 8-8 | fora 4-9 | últimos 10 3-7 | sequência W1 | 115.3 feitos x 117.6 sofridos | posição para playoffs 10",
-     "New York Knicks (visitante): 15-13 | em casa 7-6 | fora 8-7 | últimos 10 3-7 | sequência L1 | 109.4 feitos x 106.6 sofridos | posição para playoffs 6"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.6% x visitante 51.4% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: NY leads series 2-1 (4 jogos previstos)",
-     "2026-11-08: Cleveland Cavaliers 97 x New York Knicks 109",
-     "2026-11-12: New York Knicks 107 x Cleveland Cavaliers 115",
-     "2026-11-26: New York Knicks 121 x Cleveland Cavaliers 102"
-    ],
-    "basq_quartos": [
-     "Cleveland Cavaliers (em casa, 16 jogos): marca Q1 29.9 Q2 29.3 Q3 29.1 Q4 27.8 | sofre Q1 29.0 Q2 29.0 Q3 28.5 Q4 29.4 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-1.6) | 1º tempo 59.2 x 2º tempo 56.9 pts (liga: 56.3 x 55.9)",
-     "New York Knicks (fora, 15 jogos): marca Q1 27.9 Q2 25.9 Q3 27.1 Q4 26.7 | sofre Q1 27.9 Q2 26.3 Q3 28.8 Q4 23.9 | melhor quarto Q4 (+2.8 de saldo), pior Q3 (-1.7) | 1º tempo 53.8 x 2º tempo 53.8 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [20/12 | Sports Illustrated] Jazz vs Cavaliers: Injuries, X-Factors, and Storylines",
-     "[média] [20/12 | Sports Illustrated] Jazz Injury Report vs. Cavaliers: Utah Rules Out 2 Players Ahead of Tipoff",
-     "[alta] [21/12 | Reuters] Cavaliers snap five-game home slide, rally past Jazz",
-     "[alta] [21/12 | NBA.com] Cleveland Cavaliers vs. Utah Jazz - 3rd Quarter Highlights",
-     "[alta] [21/12 | NBA.com] Utah Jazz vs Cleveland Cavaliers Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [20/12 | The New York Times] Knicks coaches and staff receive championship rings after weekslong wait: Source - The Athletic",
-     "[alta] [20/12 | ESPN] New York Knicks",
-     "[alta] [19/12 | ESPN] New York Knicks 2026-27 NBA Regular Season Stats",
-     "[alta] [19/12 | The Guardian] ‘It’s unacceptable’: Mike Brown tears into struggling Knicks after seventh loss in 10 games",
-     "[alta] [19/12 | NBA.com] Highlights: Alex Sarr records 18 points in win vs. New York Knicks | Washington Wizards"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "New York Knicks sem Jalen Brunson lesionado (alta - ESPN)",
-      "Cleveland Cavaliers em situação de back-to-back (alta - ESPN)",
-      "Projeção de ritmo e eficiência aponta para 224 pontos, acima da linha de 219.5 (alta - ESPN)"
-     ],
-     "analise": "O ritmo projetado de posses e as deficiências defensivas recentes do Cleveland Cavaliers, somadas à ausência do armador titular Jalen Brunson nos Knicks, criam um cenário dinâmico. O modelo indica uma projeção de 224 pontos totais, superando a linha de 219.5 oferecida no mercado. Apesar do back-to-back dos Cavs, a fragilidade defensiva de ambas as equipes sustenta valor no Over.",
-     "prob_final": 0.56,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.85,
-     "resumo": "Marginal (56%) - Over 219.5",
+     "odd_minima": 1.6,
+     "resumo": "Valor confirmado no Over 8.5 escanteios com base no preço justo da Pinnacle.",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T03:05:52.033499+00:00",
+    "analisado_em": "2026-12-21T07:44:17.014587+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Süper Lig",
+   "jogo": "Trabzonspor x Kocaelispor",
+   "inicio": "2026-12-21T17:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028328496",
+   "sport_key": "soccer_turkey_super_league",
+   "casa_time": "Trabzonspor",
+   "fora_time": "Kocaelispor",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 9.5",
+   "odd": 2.04,
+   "odd_justa": 1.991,
+   "prob": 0.5022,
+   "ev": 0.0245,
+   "stake": 58.93,
+   "stake_pct": 0.0059,
+   "unidades": 0.59,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 9.5": 1.893,
+     "Under 9.5": 1.909
+    },
+    "prob_justa": {
+     "Over 9.5": 0.5022,
+     "Under 9.5": 0.4978
+    },
+    "melhores": {
+     "Under 9.5": {
+      "odd": 1.67,
+      "casa": "Unibet (Kambi)"
+     },
+     "Over 9.5": {
+      "odd": 2.04,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5022,
+    "p_modelo": null,
+    "p_final": 0.5022,
+    "ev_ajustado": 0.0245,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/tur.1)",
+    "ultimos_5": [
+     "Trabzonspor: 2026-11-30 W 1-0 fora vs Goztepe; 2026-12-06 W 3-0 casa vs Çorum FK; 2026-12-10 W 2-0 casa vs Jablonec; 2026-12-13 L 3-1 fora vs Fenerbahce; 2026-12-17 L 2-1 fora vs Red Star Belgrade",
+     "Kocaelispor: 2026-11-07 W 2-0 fora vs Eyupspor; 2026-11-21 D 2-2 casa vs Fenerbahce; 2026-11-29 W 1-0 fora vs Çorum FK; 2026-12-06 D 2-2 fora vs Erzurum BB; 2026-12-13 W 2-1 casa vs Genclerbirligi"
+    ],
+    "tabela": [
+     "Trabzonspor: 3º, 34 pts em 15 jogos, saldo +21",
+     "Kocaelispor: 7º, 27 pts em 15 jogos, saldo +6",
+     "Konyaspor: 12º, 17 pts em 16 jogos, saldo -8"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
+     "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
+    ],
+    "mando": [
+     "Trabzonspor em casa (7 jogos): 2.71 gols feitos e 0.14 sofridos por jogo (no geral 2.13 x 0.73) | gol depois dos 70' em 57% dos jogos (marcou em 57%) | 16% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 34.821",
+     "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "xg": [
+     "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
+     "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [21/12 | The New York Times] Kocaelispor vs Trabzonspor Box Score - December 21, 2026 - The Athletic",
+     "[alta] [17/12 | BBC] Red Star Belgrade vs Trabzonspor: UEFA Conference League stats & head-to-head",
+     "[alta] [18/12 | The New York Times] Kasimpasa Istanbul vs Trabzonspor Box Score - January 24, 2027 - The Athletic",
+     "[alta] [17/12 | ESPN] Red Star 2-1 Trabzonspor (17 Dec, 2026) Team Stats",
+     "[baixa] [18/12 | Transfermarkt] 1461 Iskele Trabzonspor",
+     "[alta] [20/12 | The New York Times] Genclerbirligi SK vs Kocaelispor Box Score - December 13, 2026 - The Athletic",
+     "[alta] [19/12 | The New York Times] Istanbul Basaksehir vs Kocaelispor Box Score - January 23, 2027 - The Athletic",
+     "[alta] [19/12 | ESPN] Istanbul BB 2-0 Kocaelispor (16 Aug, 2026) Team Stats - ESPN (UK)",
+     "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
+     "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Trabzonspor em casa tem média forte de 2.71 gols feitos e forte pressão de torcida (ESPN)",
+      "Kocaelispor atua fora de casa com média de 1.25 gols feitos e 1.12 sofridos (ESPN)",
+      "Trabzonspor ocupa a 3ª posição na Süper Lig e busca encostar na liderança (ESPN)"
+     ],
+     "analise": "O Trabzonspor faz excelente campanha como mandante na Süper Lig e recebe o Kocaelispor precisando vencer para manter a caça aos líderes. Com o apoio da forte torcida local, o volume ofensivo tende a ser alto, o que favorece mercados de cantos e finalizações. As cotações da Pinnacle oferecem EV positivo real para as linhas de escanteios mapeadas.",
+     "prob_final": 0.502,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.99,
+     "resumo": "Over 9.5 escanteios apresenta EV positivo e alinhamento com a pressão esperada do mandante.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T07:44:17.014608+00:00",
     "com_escalacao": false
    }
   }
@@ -298,10 +242,10 @@
  "cota_usada": "128",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-21T03:04:10.320138+00:00",
+  "rodou": "2026-12-21T07:40:17.759098+00:00",
   "revisao": true,
-  "analisadas": 2,
-  "confirmadas": 0,
-  "descartadas": 2
+  "analisadas": 4,
+  "confirmadas": 4,
+  "descartadas": 0
  }
 }

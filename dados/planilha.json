@@ -1671,12 +1671,16 @@
   "lucro_unidade": 0.0,
   "selo": "",
   "ev_ajustado": null,
-  "veredito_ia": "",
+  "veredito_ia": "NAO APOSTAR",
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 55.08,
   "stake_pct": 0.0055,
-  "extra": false
+  "extra": false,
+  "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
+  "ia_em": "2026-12-21T07:42:17.280897+00:00",
+  "ia_confianca": "baixa",
+  "ia_barrou": true
  },
  {
   "evento_id": "k1028754476",
@@ -1702,12 +1706,16 @@
   "lucro_unidade": 0.0,
   "selo": "",
   "ev_ajustado": null,
-  "veredito_ia": "",
+  "veredito_ia": "NAO APOSTAR",
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 61.14,
   "stake_pct": 0.0061,
-  "extra": false
+  "extra": false,
+  "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
+  "ia_em": "2026-12-21T07:42:17.280918+00:00",
+  "ia_confianca": "baixa",
+  "ia_barrou": true
  },
  {
   "evento_id": "k1028328496",
@@ -1733,12 +1741,16 @@
   "lucro_unidade": 0.0,
   "selo": "",
   "ev_ajustado": null,
-  "veredito_ia": "",
+  "veredito_ia": "APOSTAR",
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 58.93,
   "stake_pct": 0.0059,
-  "extra": true
+  "extra": true,
+  "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
+  "ia_em": "2026-12-21T07:44:17.014608+00:00",
+  "ia_confianca": "media",
+  "ia_barrou": false
  },
  {
   "evento_id": "k1028328496",
@@ -1764,11 +1776,15 @@
   "lucro_unidade": 0.0,
   "selo": "",
   "ev_ajustado": null,
-  "veredito_ia": "",
+  "veredito_ia": "APOSTAR",
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 99.99,
   "stake_pct": 0.01,
-  "extra": false
+  "extra": false,
+  "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
+  "ia_em": "2026-12-21T07:44:17.014587+00:00",
+  "ia_confianca": "media",
+  "ia_barrou": false
  }
 ]
