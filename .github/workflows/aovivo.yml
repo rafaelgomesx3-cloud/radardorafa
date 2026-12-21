@@ -32,6 +32,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p dados
@@ -41,5 +42,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
-          for f in dados/favoritos.json dados/aovivo_avisados.json dados/planilha_aovivo.json dados/planilha_aovivo.csv dados/planilha_quase.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/fechamento.json dados/disponibilidade.json; do [ -f "$f" ] && git add -f "$f"; done; true
+          for f in dados/favoritos.json dados/aovivo_avisados.json dados/planilha_aovivo.json dados/planilha_aovivo.csv dados/planilha_quase.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/fechamento.json dados/disponibilidade.json dados/push_estado.json; do [ -f "$f" ] && git add -f "$f"; done; true
           git diff --cached --quiet || (git commit -m "Monitor ao vivo [skip ci]" && git pull --rebase -X theirs && git push) || true

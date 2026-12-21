@@ -26,7 +26,7 @@ NOMES_GRUPO = {
 
 
 SEGREDOS_ENV = {"api_key": "ODDS_API_KEY", "whatsapp_numero": "WHATSAPP_NUMERO", "whatsapp_apikey": "WHATSAPP_APIKEY",
-                "telegram_token": "TELEGRAM_TOKEN", "telegram_chat_id": "TELEGRAM_CHAT_ID"}
+                "telegram_token": "TELEGRAM_TOKEN", "telegram_chat_id": "TELEGRAM_CHAT_ID", "ntfy_topico": "NTFY_TOPICO"}
 
 
 def carregar_config():
@@ -696,12 +696,32 @@ def enviar_telegram(cfg, texto_html):
         raise RuntimeError("Telegram recusou: " + str(resp.get("description")))
 
 
+def enviar_ntfy(cfg, linhas, prioridade=3):
+    """Push no celular pelo app ntfy (https://github.com/binwiederhier/ntfy, grátis): título = 1ª linha, corpo = o resto.
+    prioridade: 3 normal, 4 alta (ao vivo). O tópico funciona como senha: fica só no segredo NTFY_TOPICO."""
+    textos = [t for t, _ in linhas]
+    while textos and not textos[0].strip():
+        textos.pop(0)
+    if not textos:
+        return
+    corpo = "\n".join(textos[1:]).strip() or textos[0]
+    if len(corpo.encode("utf-8")) > 3800:  # acima de 4096 bytes o ntfy transforma a mensagem em anexo
+        corpo = corpo.encode("utf-8")[:3750].decode("utf-8", "ignore").rsplit("\n", 1)[0] + "\n(continua no Telegram)"
+    dados = {"topic": cfg["ntfy_topico"].strip(), "title": textos[0][:200], "message": corpo, "priority": prioridade,
+             "click": cfg.get("site", "https://rafaelgomesx3-cloud.github.io/radardorafa/")}
+    req = urllib.request.Request("https://ntfy.sh/", json.dumps(dados).encode("utf-8"), {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=10) as r:
+        r.read()
+
+
 def canais(cfg):
     c = []
     if cfg.get("telegram_token") and cfg.get("telegram_chat_id"):
         c.append("telegram")
     if cfg.get("whatsapp_numero") and cfg.get("whatsapp_apikey"):
         c.append("whatsapp")
+    if (cfg.get("ntfy_topico") or "").strip():
+        c.append("ntfy")
     return c
 
 
@@ -717,18 +737,26 @@ def em_partes(linhas, limite=3800):
     return [p for p in partes + [atual] if p.strip()]
 
 
-def enviar(cfg, linhas):
-    """linhas: lista de (texto, negrito?). Manda em todos os canais configurados."""
+def enviar(cfg, linhas, push=None):
+    """linhas: lista de (texto, negrito?). Manda em todos os canais configurados.
+    push: prioridade do push no celular (3 normal, 4 alta); None = sem push. Só as apostas ao vivo usam push (pedido do usuário)."""
     import html
     erros = []
-    for canal in canais(cfg):
+    lista = canais(cfg)
+    for canal in lista:
         try:
             if canal == "telegram":
                 for parte in em_partes([f"<b>{html.escape(t)}</b>" if b and t else html.escape(t) for t, b in linhas]):
                     enviar_telegram(cfg, parte)
+            elif canal == "ntfy":
+                if push:
+                    enviar_ntfy(cfg, linhas, push)
             else:
                 enviar_whatsapp(cfg, "\n".join(f"*{t}*" if b else t for t, b in linhas))
         except Exception as e:
+            if canal == "ntfy" and len(lista) > 1:  # push é um extra: se falhar, não atrapalha o alerta nem a planilha
+                print(f"push ntfy falhou: {e}", flush=True)
+                continue
             erros.append(f"{canal}: {e}")
     if erros:
         raise RuntimeError("; ".join(erros))

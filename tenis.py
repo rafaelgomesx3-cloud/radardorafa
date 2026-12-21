@@ -975,7 +975,7 @@ def rodar_aovivo(cfg, avisados):
     plan = _ler(PLAN_AV, [])
     for linha, msg in al:
         try:
-            bot.enviar(cfg, msg)
+            bot.enviar(cfg, msg, push=4)
         except Exception as e:
             print(f"tenis telegram: {e}", flush=True)
         plan.append(linha)

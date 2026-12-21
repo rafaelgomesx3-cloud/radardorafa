@@ -796,13 +796,79 @@ def liquidar_quase():
     return liquidar_av(PLAN_QUASE)
 
 
+PUSH_ESTADO = RAIZ / "dados" / "push_estado.json"  # resultados e contagens de greens/reds já enviados ao celular
+GREEN, RED = ("ganhou", "meia vitória"), ("perdeu", "meia derrota")
+
+
+def _contagem_push(ps):
+    """Só a contagem de greens e reds (pedido do usuário)."""
+    return f"{sum(p['resultado'] in GREEN for p in ps)} green {sum(p['resultado'] in RED for p in ps)} red"
+
+
+def push_resultados(cfg, agora=None):
+    """Push no celular: green/red de cada jogo encerrado e a contagem de greens e reds (ao vivo e pré-jogo)
+    às 14:00 e às 23:00 (Brasília). O alerta de aposta pré-jogo não gera push (pedido do usuário)."""
+    from datetime import timedelta
+    if not (cfg.get("ntfy_topico") or "").strip():
+        return 0
+    agora = (agora or datetime.now(timezone.utc)).astimezone(bot.TZ_BR)
+    plan = _ler(PLAN_AV, []) + _ler(tenis.PLAN_AV, [])
+    pre = _planilha_pre() + _tenis_pre()
+    ids_pre = {id(p) for p in pre}
+    chave = lambda p: (f"pre|{p.get('evento_id')}|{p['mercado']}|{p['selecao']}" if id(p) in ids_pre
+                       else f"{p.get('evento_id')}|{p['mercado']}|{p['selecao']}|{p.get('detectada')}")
+    feitas = [p for p in plan + pre if p["resultado"] in GREEN + RED + ("anulada",)]
+    est = _ler(PUSH_ESTADO, None)
+    grava = lambda: PUSH_ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
+    if est is None:  # 1ª vez: o que já estava conferido não vira aviso
+        est = {"resultados": [chave(p) for p in feitas], "contagens": []}
+        grava()
+    ja, jogos, n = set(est["resultados"]), {}, 0
+    for p in feitas:
+        if chave(p) not in ja:
+            jogos.setdefault((id(p) in ids_pre, p.get("evento_id")), []).append(p)
+    for (eh_pre, _), ps in jogos.items():
+        g, r = sum(p["resultado"] in GREEN for p in ps), sum(p["resultado"] in RED for p in ps)
+        titulo = " ".join(x for x in (f"✅ {g if g > 1 else ''} GREEN" if g else "", f"❌ {r if r > 1 else ''} RED" if r else "") if x).replace("  ", " ") or "➖ ANULADA"
+        linhas = [(f"{titulo} · {ps[0]['jogo']}", True),
+                  (f"{'Pré-jogo' if eh_pre else 'Ao vivo'} · final {str(ps[0]['placar']).split(' | ')[0]}", False)]
+        for p in ps[:4]:  # enxuto: até 4 apostas por aviso (a contagem do título inclui todas)
+            ic = "✅ GREEN" if p["resultado"] in GREEN else "❌ RED" if p["resultado"] in RED else "➖ ANULADA"
+            sel = "Empate" if p["selecao"] == "Draw" else p["selecao"]
+            merc = "" if p["mercado"] in ("h2h", "totals", "spreads") else bot.MERCADOS_PT.get(p["mercado"], p["mercado"]) + ": "
+            linhas.append((f"{ic} · {merc}{sel} @ {p['odd']:.2f}", False))
+        if len(ps) > 4:
+            linhas.append((f"+{len(ps) - 4} no site", False))
+        bot.enviar_ntfy(cfg, linhas)
+        est["resultados"] = (est["resultados"] + [chave(p) for p in ps])[-3000:]
+        grava()
+        n += 1
+    for dia in (agora - timedelta(days=1), agora):
+        for h in (14, 23):
+            hora = dia.replace(hour=h, minute=0, second=0, microsecond=0)
+            k = f"{hora:%Y-%m-%d %H}"
+            if not hora <= agora < hora + timedelta(hours=3) or k in est["contagens"]:  # 3h de folga se o turno do GitHub atrasar
+                continue
+            do_dia = lambda ps, d: [p for p in ps if bot.dia_br(p) == bot.dia_br({"inicio": d.isoformat()})]
+            hoje_av, hoje_pre = do_dia(plan, hora), do_dia(pre, hora)
+            linhas = [(f"📊 {h}h · Hoje: {_contagem_push(hoje_av + hoje_pre)}", True),
+                      (f"Ao vivo: {_contagem_push(hoje_av)} · Pré: {_contagem_push(hoje_pre)}", False)]
+            ont = hora - timedelta(days=1)  # só às 14h: jogos da noite costumam terminar depois do aviso das 23h
+            linhas.append(((f"Ontem: {_contagem_push(do_dia(plan + pre, ont))} · " if h == 14 else "") + f"Total: {_contagem_push(plan + pre)}", False))
+            bot.enviar_ntfy(cfg, linhas)
+            est["contagens"] = (est["contagens"] + [k])[-60:]
+            grava()
+            n += 1
+    return n
+
+
 def guardar_no_github():
     """No GitHub Actions: salva a planilha ao vivo no repositório a cada ~30 min (o site a publica na rodada seguinte)."""
     import os
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -832,6 +898,17 @@ def _planilha_pre(sh=None):
         if r.returncode == 0 and r.stdout.strip():
             return json.loads(r.stdout)
     return bot.ler_planilha()
+
+
+def _tenis_pre():
+    """Tênis pré-jogo: mesma ideia de _planilha_pre, logo depois do fetch que ela faz."""
+    import os
+    import subprocess
+    if os.environ.get("GITHUB_ACTIONS"):
+        r = subprocess.run(["git", "show", "origin/main:dados/planilha_tenis.json"], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+        if r.returncode == 0 and r.stdout.strip():
+            return json.loads(r.stdout)
+    return _ler(tenis.PLAN, [])
 
 
 def capturar_fechamento(janela_min=15):
@@ -1012,7 +1089,7 @@ def main(minutos):
                     linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {livre / cfg['banca'] * 100:.1f}% da banca = R$ {livre:.0f} (teto de exposição)", t), b)
                               if "R$" in t and t.startswith("EV") else (t, b) for t, b in linhas]
                 if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
-                    bot.enviar(cfg, linhas)
+                    bot.enviar(cfg, linhas, push=4)
                 plan.append(linha)
                 print(" | ".join(t for t, _ in linhas if t), flush=True)
             if al:
@@ -1020,6 +1097,10 @@ def main(minutos):
                 AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
         except Exception as e:
             print(f"erro: {e}", flush=True)
+        try:
+            push_resultados(cfg)
+        except Exception as e:  # não marca como enviado: tenta de novo na próxima volta
+            print(f"push resultados: {e}", flush=True)
         time.sleep(60)
 
 
