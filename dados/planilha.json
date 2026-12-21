@@ -1767,7 +1767,11 @@
   "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
   "ia_em": "2026-12-21T11:41:36.237210+00:00",
   "ia_confianca": "media",
-  "ia_barrou": false
+  "ia_barrou": false,
+  "odd_fech": 2.147,
+  "clv": -0.0498,
+  "fech_min_antes": 6,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028328496",
@@ -1802,7 +1806,11 @@
   "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
   "ia_em": "2026-12-21T11:41:36.237185+00:00",
   "ia_confianca": "media",
-  "ia_barrou": false
+  "ia_barrou": false,
+  "odd_fech": 1.689,
+  "clv": -0.029,
+  "fech_min_antes": 6,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028754473",
@@ -3054,7 +3062,11 @@
   "desajustada": false,
   "stake_kelly": 80.02,
   "stake_pct": 0.0055,
-  "extra": true
+  "extra": true,
+  "odd_fech": 1.608,
+  "clv": 0.0261,
+  "fech_min_antes": 6,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028328496",
@@ -3085,6 +3097,10 @@
   "desajustada": false,
   "stake_kelly": 105.22,
   "stake_pct": 0.0072,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.485,
+  "clv": 0.0236,
+  "fech_min_antes": 6,
+  "clv_estimado": false
  }
 ]
