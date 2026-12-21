@@ -165,7 +165,7 @@ function render() {
   const linhas = base.filter(p => !fr || p.resultado === fr).slice().reverse();
   const res = p => `<td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td>`;
   const sel = p => `${esc(p.selecao === "Draw" ? "Empate" : p.selecao)}${p.extra ? ' <span class="pill" title="Linha extra: mesma aposta em outra linha do jogo, fora das estatísticas">extra</span>' : ""}<small>${esc(mercNome(p.mercado))}</small>`;
-  const clvTd = p => typeof p.clv === "number" ? `<td class="n ${p.clv > 0 ? "ok" : p.clv < 0 ? "bad" : ""}" title="Fechamento Pinnacle (justa): ${p.odd_fech.toFixed(2)}${p.fech_min_antes != null ? ", " + p.fech_min_antes + " min antes" : ""}">${(p.clv > 0 ? "+" : "") + pct(p.clv)}</td>` : `<td class="n mut">—</td>`;
+  const clvTd = p => typeof p.clv === "number" ? `<td class="n ${p.clv > 0 ? "ok" : p.clv < 0 ? "bad" : ""}" title="Fechamento Pinnacle (justa): ${p.odd_fech.toFixed(2)}${p.fech_min_antes != null ? ", " + p.fech_min_antes + " min antes" : ""}${p.clv_estimado ? ". Estimado: a linha exata saiu do ar" : ""}">${p.clv_estimado ? "≈ " : ""}${(p.clv > 0 ? "+" : "") + pct(p.clv)}</td>` : `<td class="n mut">—</td>`;
   if (modo === "aovivo") {
     // mesmo molde do pré-jogo: tipo do alerta como selo no jogo, leitura do momento ao passar o mouse
     $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${esc(p.liga)}</td>

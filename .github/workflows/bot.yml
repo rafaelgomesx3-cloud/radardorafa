@@ -17,7 +17,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["web/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "historico_ia.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "tenis.py", "config.json", ".github/workflows/bot.yml"]
+    paths: ["web/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "historico_ia.py", "clv.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "tenis.py", "config.json", ".github/workflows/bot.yml"]
 
 permissions:
   contents: write

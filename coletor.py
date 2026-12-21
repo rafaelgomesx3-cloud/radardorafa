@@ -796,9 +796,17 @@ def fechamento(apostas):
             pr = prob_fechamento(p, pj)
         except Exception:
             pr = None
+        ref = None
+        if not pr:  # a linha exata saiu do ar (o mercado andou): estima pela linha mais próxima da Pinnacle
+            try:
+                import clv
+                pr, ref = clv.estimar(p, pj, _PER_FECH, _num_final, casar, _shin) or (None, None)
+            except Exception as e:
+                print(f"fechamento estimado {p.get('jogo')}: {e}", flush=True)
         if pr and 0 < pr < 1:
             out[bot.chave_fech(p)] = {"odd_justa": round(1 / pr, 3), "prob": round(pr, 4), "capturada": agora.isoformat(timespec="seconds"),
-                                      "min_antes": round((ini - agora).total_seconds() / 60)}
+                                      "min_antes": round((ini - agora).total_seconds() / 60),
+                                      **({"linha_ref": ref} if ref is not None else {})}
     return out
 
 

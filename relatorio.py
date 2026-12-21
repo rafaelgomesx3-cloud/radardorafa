@@ -5,6 +5,7 @@ import sys
 from datetime import datetime, timezone
 
 import bot
+import clv as clv_calc
 
 NOME_COTA = {"btts": "Ambas Marcam", "basquete": "Basquete", "futebol": "Futebol", "escanteios": "Escanteios"}
 GRUPO = {"gols_time": "Gols do time", "h2h_1t": "1x2 do 1º tempo", "gols_1t": "Gols 1º tempo", "spreads_1t": "Handicap 1º tempo", "h2h": "1x2", "totals": "Gols", "spreads": "Handicap", "escanteios": "Escanteios", "escanteios_time": "Escanteios",
@@ -25,11 +26,22 @@ def resumo(linhas, un):
 
 def clv(linhas):
     """CLV médio (odd anotada x odd justa da Pinnacle no fechamento): positivo de forma consistente = valor de verdade."""
-    c = [p["clv"] for p in linhas if p.get("clv") is not None]
+    com = [p for p in linhas if p.get("clv") is not None]
+    c = [p["clv"] for p in com]
     if not c:
         return "sem fechamento capturado"
     pos = sum(x > 0 for x in c)
-    return f"CLV médio {sum(c) / len(c) * 100:+.1f}% em {len(c)} aposta(s) | {pos / len(c) * 100:.0f}% bateram o fechamento"
+    est = sum(bool(p.get("clv_estimado")) for p in com)
+    return (f"CLV médio {sum(c) / len(c) * 100:+.1f}% em {len(c)} aposta(s) de {len({bot.chave_jogo(p) for p in com})} jogo(s)"
+            + (f", {est} estimada(s)" if est else "") + f" | {pos / len(c) * 100:.0f}% bateram o fechamento")
+
+
+def clv_por_jogo(linhas):
+    """Média e margem de 95% contando cada jogo uma vez (apostas do mesmo jogo andam juntas)."""
+    md, m, n = clv_calc.por_jogo([(bot.chave_jogo(p), p["clv"] * 100) for p in linhas if p.get("clv") is not None])
+    if not n:
+        return "sem fechamento capturado"
+    return f"{md:+.1f}%" + (f" (±{m:.1f})" if m is not None else "") + f" em {n} jogo(s): {clv_calc.veredito(md, m)}"
 
 
 def grupo_credito(p):
@@ -54,9 +66,7 @@ def ranking_creditos(dirig, medicao, un):
         if len(c) < 10:
             txt = (f"CLV {media:+.1f}%, " if c else "") + f"só {len(c)} medida(s), pouco para decidir"
         else:
-            m = 1.96 * (sum((x - media) ** 2 for x in c) / (len(c) - 1) / len(c)) ** 0.5
-            veredito = "positivo" if media - m > 0 else "negativo" if media + m < 0 else "inconclusivo"
-            txt = f"CLV {media:+.1f}% (±{m:.1f}) em {len(c)}, {veredito}"
+            txt = f"CLV {media:+.1f}% em {len(c)}; por jogo {clv_por_jogo(ps)}"
         itens.append((len(c) >= 10, media if media is not None else -999,
                       f"    {NOME_COTA[g]}: {txt} | ~{creditos.get(g, 0)} créditos no mês, {len(ps)} aposta(s) | {resumo(ps, un)}"))
     return [t for *_, t in sorted(itens, key=lambda i: i[:2], reverse=True)]
@@ -112,7 +122,11 @@ def main():
               ("Só linha principal (maior EV de cada posição): " + resumo(princ, un), False),
               (f"Só linhas extras ({len(extras)}): " + resumo(extras, un), False),
               ("", False), ("CLV (valor contra o fechamento da Pinnacle):", True),
-              ("Pré-jogo: " + clv(plan), False)]
+              ("Pré-jogo: " + clv(plan), False),
+              ("Contando cada jogo uma vez: " + clv_por_jogo(plan), False)]
+    if any(p.get("clv_estimado") for p in plan):  # linha exata sumiu no fechamento: medida à parte para conferência
+        linhas += [("  Só linha exata: " + clv_por_jogo([p for p in plan if not p.get("clv_estimado")]), False),
+                   ("  Só estimadas: " + clv_por_jogo([p for p in plan if p.get("clv_estimado")]), False)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan if p.get("clv") is not None}):
         linhas.append((f"  {gname}: " + clv([p for p in plan if GRUPO.get(p["mercado"], p["mercado"]) == gname]), False))
     # mercados novos do futebol (desde 20/12/2026), à parte para não misturar com os que já estavam no teste
@@ -155,6 +169,7 @@ def main():
     for esp in ("Futebol", "Basquete"):
         if any(p.get("esporte") == esp and p.get("clv") is not None for p in plan):
             linhas.append((f"  {esp}: " + clv([p for p in plan if p.get("esporte") == esp]), False))
+            linhas.append((f"    por jogo: " + clv_por_jogo([p for p in plan if p.get("esporte") == esp]), False))
     linhas += [
               ("", False), ("Por mercado:", True)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan}):

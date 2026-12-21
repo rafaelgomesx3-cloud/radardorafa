@@ -375,6 +375,7 @@ def aplicar_fechamento(plan):
             p["odd_fech"] = f["odd_justa"]
             p["clv"] = round(p["odd"] / f["odd_justa"] - 1, 4)
             p["fech_min_antes"] = f.get("min_antes")
+            p["clv_estimado"] = "linha_ref" in f  # a linha exata sumiu; odd justa estimada pela linha mais próxima
     return plan
 
 
