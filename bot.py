@@ -747,7 +747,8 @@ def alertar(cfg, res):
     return len(novas)
 
 BTTS_USO = RAIZ / "dados" / "btts_odds_api.json"  # uso diário das consultas extras na The Odds API
-MERC_API = {"h2h": "h2h", "totals": "totals", "spreads": "spreads", "btts": "btts"}
+MERC_API = {"h2h": "h2h", "totals": "totals", "spreads": "spreads", "btts": "btts",
+            "escanteios": "alternate_totals_corners"}
 
 
 def _preco_api(d, it, casar, excl):
@@ -758,7 +759,7 @@ def _preco_api(d, it, casar, excl):
         alvo_nome = "Yes" if sel == "Sim" else "No"
     elif merc == "h2h":
         alvo_nome = "Draw" if sel == "Draw" else sel
-    elif merc == "totals":
+    elif merc in ("totals", "escanteios"):
         alvo_nome, alvo_ponto = sel.split()[0], float(sel.split()[1])
     elif merc == "spreads":
         nome, pt = sel.rsplit(" ", 1)
@@ -771,7 +772,7 @@ def _preco_api(d, it, casar, excl):
             if mk.get("key") != MERC_API[merc]:
                 continue
             for o in mk.get("outcomes", []):
-                nome_ok = (o.get("name") == alvo_nome if merc in ("btts", "totals") or alvo_nome == "Draw"
+                nome_ok = (o.get("name") == alvo_nome if merc in ("btts", "totals", "escanteios") or alvo_nome == "Draw"
                            else casar(alvo_nome, [o.get("name", "")], 0.6) is not None)
                 if nome_ok and (alvo_ponto is None or abs(float(o.get("point", 1e9)) - alvo_ponto) < 1e-6):
                     if not melhor or o["price"] > melhor[1]:
@@ -799,13 +800,13 @@ def dividir_btts(cfg, metodo_btts, uso, agora):
     return cedo, noite, len(cedo) + max(0, limite - len(melhores)) // 2
 
 
-def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
+def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=()):
     """Melhor odd entre as casas da The Odds API, só onde vale a pena: jogos que passaram no método Ambas Marcam
     e seleções em que a Pinnacle dá o preço justo e a Kambi ficou um pouco abaixo do EV mínimo.
     Uma consulta por jogo com só os mercados necessários (custo = nº de mercados), região "eu",
     teto de créditos por dia e nunca abaixo da reserva da cota do mês. Usa só a casa com a melhor odd."""
     import calendar
-    if not cfg.get("api_key") or not (metodo_btts or quase_valor):
+    if not cfg.get("api_key") or not (metodo_btts or quase_valor or escanteios):
         return "nada a consultar"
     hoje_br = datetime.now(TZ_BR).date()
     hoje = hoje_br.isoformat()
@@ -836,6 +837,9 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
         g["itens"].append(q)
         g["prio"] = max(g["prio"], q["ev_kambi"])
     ja = {(a["jogo"], a["mercado"], a["selecao"]) for a in r["apostas"] if a.get("origem") == "odds_api"}
+    # 3ª prioridade: escanteios (consulta própria, só com o que sobrar nesta busca)
+    for e in escanteios:
+        por_jogo[e["base"]["jogo"] + " (escanteios)"] = {"base": e["base"], "itens": e["itens"], "prio": -2 + e["ev_kambi"]}
     eventos_api, novas, consultas = {}, 0, 0
     for jogo, g in sorted(por_jogo.items(), key=lambda kv: -kv[1]["prio"]):
         b = g["base"]
@@ -870,7 +874,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
                 pass
         melhor_item = None
         for it in g["itens"]:
-            if (jogo, it["mercado"], it["selecao"]) in ja:
+            if (b["jogo"], it["mercado"], it["selecao"]) in ja:
                 continue
             m = _preco_api(d, it, casar, excl)
             if not m:
@@ -981,7 +985,7 @@ if __name__ == "__main__":
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
             # só nas duas buscas do dia (08:00 e 17:00); as revisões de 2 em 2 h não gastam cota
             if not sem_odds:
-                print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR)}")
+                print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR, coletor.ESCANTEIOS_PIN)}")
         except Exception as e:
             print(f"API grátis falhou: {e}")
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:

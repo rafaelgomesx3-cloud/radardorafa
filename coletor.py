@@ -49,6 +49,7 @@ LIGAS_BASQ = [
 ]
 PERFIL_BASQ = {"NBA": "nba", "EuroLeague": "euroleague"}
 METODO_BTTS = []  # jogos que passaram no método Ambas Marcam (com ou sem valor na Kambi): o bot busca odds melhores
+ESCANTEIOS_PIN = []  # total de escanteios com preço justo da Pinnacle e sem valor na Kambi (3ª prioridade da cota extra)
 QUASE_VALOR = []  # seleções com preço justo da Pinnacle em que a Kambi ficou um pouco abaixo do EV mínimo
 
 
@@ -421,6 +422,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     apostas, eventos, erros = [], 0, []
     METODO_BTTS.clear()
     QUASE_VALOR.clear()
+    ESCANTEIOS_PIN.clear()
     casa_nome = "Unibet (Kambi)"
     for nome, pin_id, kpath, sport_key, fd in LIGAS + LIGAS_BASQ:
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
@@ -494,6 +496,22 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                         pj_ = {"Over": po, "Under": 1 - po}
                     for lado, odd in k.items():
                         cand.append((campo, f"{lado} {linha:g}", odd, pj_[lado], info, False))
+            if esporte == "Futebol" and pj and pj["escanteios"] and cfg.get("odds_api_escanteios", True):
+                itens, melhor_k = [], -0.5
+                for linha, lados in pj["escanteios"].items():
+                    if linha % 1 != 0.5 or not lados.get("over") or not lados.get("under"):
+                        continue  # linha inteira devolve a aposta e inflaria o EV
+                    pr = _shin({"Over": lados["over"], "Under": lados["under"]})
+                    info = {"referencia": "Pinnacle", "n_casas": 2, "melhores": {},
+                            "odds_referencia": {f"Over {linha:g}": lados["over"], f"Under {linha:g}": lados["under"]},
+                            "prob_justa": {f"{l} {linha:g}": round(p, 4) for l, p in pr.items()}}
+                    for lado, p in pr.items():
+                        k = (of["escanteios"].get(linha) or {}).get(lado)
+                        if k and cfg["odd_minima"] <= k <= cfg["odd_maxima"]:
+                            melhor_k = max(melhor_k, p * k - 1)
+                        itens.append({"base": dict(base), "mercado": "escanteios", "selecao": f"{lado} {linha:g}", "p": p, "info": info})
+                if itens and melhor_k < cfg["ev_minimo"]:
+                    ESCANTEIOS_PIN.append({"base": dict(base), "itens": itens, "ev_kambi": melhor_k})
             # AMBAS MARCAM (método): só "Sim", e só quando o cenário do método se confirma; preço justo = Pinnacle
             if esporte == "Futebol" and pj and len(pj.get("btts") or {}) == 2 and len(of.get("btts") or {}) == 2 and cfg.get("btts", True):
                 try:
