@@ -1663,7 +1663,11 @@
   "ia_em": "2026-12-21T07:42:17.280897+00:00",
   "ia_confianca": "baixa",
   "ia_barrou": true,
-  "ev_pinnacle": 0.0264
+  "ev_pinnacle": 0.0264,
+  "odd_fech": 2.274,
+  "clv": -0.0325,
+  "fech_min_antes": 7,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028328496",
@@ -1996,6 +2000,10 @@
   "busca": "dirigida",
   "stake_kelly": 74.15,
   "stake_pct": 0.0074,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.907,
+  "clv": 0.0016,
+  "fech_min_antes": 7,
+  "clv_estimado": false
  }
 ]
