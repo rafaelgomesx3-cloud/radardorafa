@@ -608,7 +608,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                                                                  "prob_mercado": round(pm[lado], 4)}, True))
             for mercado, sel, odd, p, info, por_modelo in cand:
                 ev = (p * odd - 1) * info.get("fator_ev", 1)
-                if (not por_modelo and mercado in ("h2h", "totals", "spreads") and not (esporte == "Futebol" and mercado in NOVOS_FUT) and cfg.get("odds_api_quase_ev", -0.04) <= ev < cfg["ev_minimo"]
+                if (not por_modelo and mercado in ("h2h", "totals", "spreads", "pontos_time", "pontos_1t", "gols_time") and cfg.get("odds_api_quase_ev", -0.04) <= ev < cfg["ev_minimo"]
                         and cfg["odd_minima"] <= odd <= cfg["odd_maxima"]):
                     QUASE_VALOR.append({"base": dict(base), "mercado": mercado, "selecao": sel, "p": p, "info": info, "ev_kambi": ev})
                 na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]

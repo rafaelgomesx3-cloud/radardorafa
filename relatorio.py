@@ -73,6 +73,12 @@ def main():
             linhas.append((f"    {GRUPO.get(m, m)} ({len(ms)}): " + clv(ms) + " | " + resumo(ms, un), False))
     else:
         linhas.append(("  nenhuma aposta ainda", False))
+    # consultas dirigidas na The Odds API (desde 21/12/2026, no lugar da busca paga de 1x2)
+    dirig = [p for p in plan if p.get("busca") == "dirigida"]
+    linhas += [("", False), (f"Consultas dirigidas em outras casas ({len(dirig)}):", True), ("  " + clv(dirig) + " | " + resumo(dirig, un), False)]
+    for m in sorted({p["mercado"] for p in dirig}):
+        ms = [p for p in dirig if p["mercado"] == m]
+        linhas.append((f"    {GRUPO.get(m, m)} ({len(ms)}): " + clv(ms) + " | " + resumo(ms, un), False))
     # modelo de chutes/escanteios: antes x depois do ajuste de 20/12/2026 (backtest)
     dep = [p for p in plan if p.get("versao_modelo")]
     ant = [p for p in plan if not p.get("versao_modelo") and p["mercado"].startswith(("chutes_gol", "finalizacoes", "escanteios"))]

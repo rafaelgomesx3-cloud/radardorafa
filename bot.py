@@ -168,6 +168,13 @@ def analisar_evento(ev, cfg, grupo):
 def buscar(cfg):
     if not cfg.get("api_key"):
         raise RuntimeError("Coloque sua chave da The Odds API em config.json (campo api_key).")
+    if not cfg.get("busca_paga_1x2", False):
+        # o 1x2 vem de graça da Unibet/Pinnacle (coletor); a cota vai para consultas dirigidas (odds_api_melhor_preco)
+        try:
+            _, restantes, usadas = _get("/sports", {"apiKey": cfg["api_key"]})  # não gasta cota: só lê quanto resta
+        except Exception as e:
+            return montar_resultado([], 0, [], None, None, [f"cota: {type(e).__name__}"], demo=False)
+        return montar_resultado([], 0, [], restantes, usadas, [], demo=False)
     chaves, ativos = escolher_esportes(cfg)
     apostas, eventos, restantes, usadas, erros = [], 0, None, None, []
     params = {"apiKey": cfg["api_key"], "regions": cfg["regioes"], "markets": cfg["mercados"],
@@ -496,6 +503,7 @@ def registrar_planilha(res):
                      "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
+                     **({"busca": a["busca"]} if a.get("busca") else {}),
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
         novas += 1
     cfg = carregar_config()
@@ -747,19 +755,23 @@ def alertar(cfg, res):
     return len(novas)
 
 BTTS_USO = RAIZ / "dados" / "btts_odds_api.json"  # uso diário das consultas extras na The Odds API
-MERC_API = {"h2h": "h2h", "totals": "totals", "spreads": "spreads", "btts": "btts",
+GRUPOS_COTA = ("btts", "basquete", "futebol", "escanteios")  # ordem de prioridade da cota
+MERC_API = {"pontos_time": "team_totals", "gols_time": "team_totals", "pontos_1t": "totals_h1", "h2h": "h2h", "totals": "totals", "spreads": "spreads", "btts": "btts",
             "escanteios": "alternate_totals_corners"}
 
 
 def _preco_api(d, it, casar, excl):
     """Melhor odd (casa, odd) da seleção `it` na resposta de odds de um evento da The Odds API."""
     b, merc, sel = it["base"], it["mercado"], it["selecao"]
-    alvo_nome, alvo_ponto = None, None
+    alvo_nome, alvo_ponto, alvo_time = None, None, None
     if merc == "btts":
         alvo_nome = "Yes" if sel == "Sim" else "No"
     elif merc == "h2h":
         alvo_nome = "Draw" if sel == "Draw" else sel
-    elif merc in ("totals", "escanteios"):
+    elif merc in ("pontos_time", "gols_time"):
+        alvo_time, alvo_nome, pt = sel.rsplit(" ", 2)
+        alvo_ponto = float(pt)
+    elif merc in ("totals", "escanteios", "pontos_1t"):
         alvo_nome, alvo_ponto = sel.split()[0], float(sel.split()[1])
     elif merc == "spreads":
         nome, pt = sel.rsplit(" ", 1)
@@ -772,19 +784,31 @@ def _preco_api(d, it, casar, excl):
             if mk.get("key") != MERC_API[merc]:
                 continue
             for o in mk.get("outcomes", []):
-                nome_ok = (o.get("name") == alvo_nome if merc in ("btts", "totals", "escanteios") or alvo_nome == "Draw"
+                nome_ok = (o.get("name") == alvo_nome if merc not in ("h2h", "spreads") or alvo_nome == "Draw"
                            else casar(alvo_nome, [o.get("name", "")], 0.6) is not None)
+                if alvo_time and not (o.get("description") and casar(o["description"], [b["casa_time"], b["fora_time"]], 0.6)
+                                      == (b["casa_time"] if alvo_time == b["casa_time"] else b["fora_time"])):
+                    continue
                 if nome_ok and (alvo_ponto is None or abs(float(o.get("point", 1e9)) - alvo_ponto) < 1e-6):
                     if not melhor or o["price"] > melhor[1]:
                         melhor = (bk.get("title", bk.get("key")), o["price"])
     return melhor
 
 
-def dividir_btts(cfg, metodo_btts, uso, agora):
+def limite_creditos(cfg, cota, usadas, hoje_br):
+    """Créditos para gastar hoje: a cota que resta dividida pelos dias até a renovação (dia 1º), com um máximo por dia."""
+    import calendar
+    maximo = int(cfg.get("odds_api_creditos_dia_max", 28))
+    if cota is None:
+        return min(maximo, 8)
+    dias = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
+    return max(0, min(maximo, (cota + usadas) // dias))
+
+
+def dividir_btts(cfg, metodo_btts, uso, agora, limite):
     """Escolhe os melhores jogos de Ambas Marcam do dia (maior chance de "Sim" na Pinnacle, até btts_jogos_dia) e divide
     pelas buscas das 08:00 e 17:00: cada jogo é consultado na busca do horário dele, então o horário com os melhores
-    jogos leva mais. Devolve (jogos para consultar agora, jogos que ficam para as 17:00, teto de créditos até esta busca)."""
-    limite = int(cfg.get("odds_api_extra_creditos_dia", 8))
+    jogos leva mais. Devolve (jogos agora, jogos que ficam para as 17:00, teto de créditos até esta busca, corte)."""
     ini = lambda m: datetime.fromisoformat(m["base"]["inicio"].replace("Z", "+00:00"))
     br = agora.astimezone(TZ_BR)
     vagas = max(0, int(cfg.get("btts_jogos_dia", 5)) - uso.get("btts", 0))
@@ -792,63 +816,71 @@ def dividir_btts(cfg, metodo_btts, uso, agora):
             and ini(m).astimezone(TZ_BR).date() == br.date()]
     melhores = sorted(cand, key=lambda m: -m["p_sim"])[:vagas]
     if br.hour >= 13:
-        return melhores, [], limite
+        return melhores, [], limite, None
     h, mi = map(int, cfg.get("btts_corte_noite", "18:30").split(":"))  # folga: o GitHub atrasa a busca das 17:00 até ~1h
     corte = br.replace(hour=h, minute=mi, second=0, microsecond=0)
     cedo, noite = [m for m in melhores if ini(m) <= corte], [m for m in melhores if ini(m) > corte]
     # créditos: os da noite ficam reservados; o que sobra do Ambas Marcam (outros mercados) é meio a meio
-    return cedo, noite, len(cedo) + max(0, limite - len(melhores)) // 2
+    return cedo, noite, min(limite, len(cedo) + max(0, limite - len(melhores)) // 2), corte
 
 
 def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=()):
-    """Melhor odd entre as casas da The Odds API, só onde vale a pena: jogos que passaram no método Ambas Marcam
-    e seleções em que a Pinnacle dá o preço justo e a Kambi ficou um pouco abaixo do EV mínimo.
-    Uma consulta por jogo com só os mercados necessários (custo = nº de mercados), região "eu",
-    teto de créditos por dia e nunca abaixo da reserva da cota do mês. Usa só a casa com a melhor odd."""
-    import calendar
+    """Consultas dirigidas na The Odds API: procura a melhor odd entre as casas só onde a Pinnacle dá o preço justo e a
+    Unibet (grátis) não deu valor. Uma consulta por jogo, só com os mercados necessários (1 crédito por mercado).
+    Prioridade: Ambas Marcam > basquete > futebol > escanteios. Cada grupo tem uma cota; o que ele não usa passa adiante."""
     if not cfg.get("api_key") or not (metodo_btts or quase_valor or escanteios):
         return "nada a consultar"
-    hoje_br = datetime.now(TZ_BR).date()
-    hoje = hoje_br.isoformat()
-    uso = json.loads(BTTS_USO.read_text(encoding="utf-8")) if BTTS_USO.exists() else {}
-    if uso.get("dia") != hoje:
-        uso = {"dia": hoje, "usadas": 0, "jogos": []}
     agora = datetime.now(timezone.utc)
-    btts_agora, btts_noite, limite = dividir_btts(cfg, metodo_btts, uso, agora)
+    hoje_br = datetime.now(TZ_BR).date()
+    velho = json.loads(BTTS_USO.read_text(encoding="utf-8")) if BTTS_USO.exists() else {}
+    uso = velho if velho.get("dia") == hoje_br.isoformat() else {"dia": hoje_br.isoformat(), "usadas": 0, "jogos": []}
+    # medição por esporte|mercado: [consultas, consultas em que alguma casa tinha preço]; recomeça a cada mês
+    med = velho.get("medicao", {}) if velho.get("dia", "")[:7] == uso["dia"][:7] else {}
+    uso["medicao"] = med
     try:
         cota = int(float(r.get("cota_restante")))
     except (TypeError, ValueError):
         cota = None
-    dias_rest = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
-    reserva = dias_rest * int(cfg.get("cota_reserva_por_dia", 12)) + 15
+    limite = limite_creditos(cfg, cota, uso["usadas"], hoje_br)
+    btts_agora, btts_noite, teto, corte = dividir_btts(cfg, metodo_btts, uso, agora, limite)
     excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])] + ["pinnacle"]  # Pinnacle é a referência, não a casa
     from analista import casar
     print(f"Ambas Marcam: {len(btts_agora)} jogo(s) nesta busca, {len(btts_noite)} para as 17:00 ({len(metodo_btts)} no método)")
-    # agrupa por jogo; prioridade: método Ambas Marcam, depois o que ficou mais perto do EV mínimo
-    por_jogo = {}
+    filas = {g: {} for g in GRUPOS_COTA}
     for m in btts_agora:
-        por_jogo.setdefault(m["base"]["jogo"], {"base": m["base"], "itens": [], "prio": 1.0})["itens"].append(
-            {"base": m["base"], "mercado": "btts", "selecao": "Sim", "p": m["p_sim"], "info": m["info"]})
+        filas["btts"][m["base"]["jogo"]] = {"base": m["base"], "prio": m["p_sim"], "itens": [
+            {"base": m["base"], "mercado": "btts", "selecao": "Sim", "p": m["p_sim"], "info": m["info"], "ev_kambi": 0}]}
     com_btts = {m["base"]["jogo"] for m in btts_agora + btts_noite}
     for q in quase_valor:
-        if q["base"]["jogo"] in com_btts:
+        if q["base"]["jogo"] in com_btts or q["mercado"] not in MERC_API:
             continue  # jogo do Ambas Marcam: a consulta custa 1 crédito e garante a vaga dos outros
-        g = por_jogo.setdefault(q["base"]["jogo"], {"base": q["base"], "itens": [], "prio": -1.0})
+        fila = filas["basquete" if q["base"].get("esporte") == "Basquete" else "futebol"]
+        g = fila.setdefault(q["base"]["jogo"], {"base": q["base"], "itens": [], "prio": -1.0})
         g["itens"].append(q)
         g["prio"] = max(g["prio"], q["ev_kambi"])
+    for e in escanteios:  # consulta própria
+        filas["escanteios"][e["base"]["jogo"] + " (escanteios)"] = {"base": e["base"], "itens": e["itens"], "prio": e["ev_kambi"]}
     ja = {(a["jogo"], a["mercado"], a["selecao"]) for a in r["apostas"] if a.get("origem") == "odds_api"}
-    # 3ª prioridade: escanteios (consulta própria, só com o que sobrar nesta busca)
-    for e in escanteios:
-        por_jogo[e["base"]["jogo"] + " (escanteios)"] = {"base": e["base"], "itens": e["itens"], "prio": -2 + e["ev_kambi"]}
-    eventos_api, novas, consultas = {}, 0, 0
-    for jogo, g in sorted(por_jogo.items(), key=lambda kv: -kv[1]["prio"]):
+    est = {"cota": cota, "novas": 0, "consultas": 0}
+    eventos_api = {}
+
+    def consultar(jogo, g, ate):
         b = g["base"]
         ini = datetime.fromisoformat(b["inicio"].replace("Z", "+00:00"))
-        if jogo in uso["jogos"] or ini <= agora or ini.astimezone(TZ_BR).date() != hoje_br:
-            continue
-        mercs = sorted({MERC_API[it["mercado"]] for it in g["itens"]})
-        if uso["usadas"] + len(mercs) > limite or (cota is not None and cota - len(mercs) < reserva):
-            continue
+        if jogo in uso["jogos"] or ini <= agora or ini.astimezone(TZ_BR).date() != hoje_br or (corte and ini > corte):
+            return  # de manhã, o que começa depois do corte fica para a busca das 17:00
+        esp = b.get("esporte", "Futebol")
+        melhor_ev = {}  # mercado da API -> quão perto do valor a Unibet chegou
+        for it in g["itens"]:
+            mk = MERC_API[it["mercado"]]
+            n, com = med.get(f"{esp}|{mk}", [0, 0])
+            if n >= 4 and not com:
+                continue  # 4 consultas e nenhuma casa com esse mercado: para de gastar com ele neste mês
+            melhor_ev[mk] = max(melhor_ev.get(mk, -9), it.get("ev_kambi", 0))
+        mercs = sorted(melhor_ev, key=lambda m: -melhor_ev[m])[:int(cfg.get("odds_api_mercados_por_jogo", 3))]
+        mercs = mercs[:max(0, ate - uso["usadas"])]
+        if not mercs or (est["cota"] is not None and est["cota"] < len(mercs)):
+            return
         try:
             if b["sport_key"] not in eventos_api:  # lista de eventos: não gasta cota
                 eventos_api[b["sport_key"]], _, _ = _get(f"/sports/{b['sport_key']}/events", {"apiKey": cfg["api_key"]})
@@ -856,38 +888,47 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=()):
                        if abs((datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - ini).total_seconds()) <= 3 * 3600
                        and casar(b["casa_time"], [e["home_team"]], 0.6) and casar(b["fora_time"], [e["away_team"]], 0.6)), None)
             if not ev:
-                continue
+                return
             d, rest, _ = _get(f"/sports/{b['sport_key']}/events/{ev['id']}/odds",
                               {"apiKey": cfg["api_key"], "regions": "eu", "markets": ",".join(mercs), "oddsFormat": "decimal"})
         except Exception as e:
-            print(f"  odds api {jogo}: {e}")
-            continue
-        uso["usadas"] += len(mercs)
+            print(f"  odds api {jogo}: {type(e).__name__} {getattr(e, 'code', '')}")
+            return
+        custo = len(mercs)
+        try:
+            novo = int(float(rest))
+            if est["cota"] is not None and 0 <= est["cota"] - novo <= len(mercs):
+                custo = est["cota"] - novo  # custo real informado pela API
+            est["cota"] = novo
+            r["cota_restante"] = rest
+        except (TypeError, ValueError):
+            pass
+        uso["usadas"] += custo
         uso["jogos"].append(jogo)
         uso["btts"] = uso.get("btts", 0) + ("btts" in mercs)
-        consultas += 1
-        if rest is not None:
-            r["cota_restante"] = rest
-            try:
-                cota = int(float(rest))
-            except ValueError:
-                pass
+        est["consultas"] += 1
+        tem = {mk.get("key") for bk in d.get("bookmakers", []) for mk in bk.get("markets", [])
+               if not any(x in (bk.get("key", "") + bk.get("title", "")).lower() for x in excl)}
+        for m in mercs:
+            v = med.setdefault(f"{esp}|{m}", [0, 0])
+            v[0] += 1
+            v[1] += m in tem
         melhor_item = None
         for it in g["itens"]:
-            if (b["jogo"], it["mercado"], it["selecao"]) in ja:
+            if MERC_API[it["mercado"]] not in mercs or (b["jogo"], it["mercado"], it["selecao"]) in ja:
                 continue
             m = _preco_api(d, it, casar, excl)
             if not m:
                 continue
             casa, odd = m
             p = it["p"]
-            ev_ = p * odd - 1
+            ev_ = (p * odd - 1) * it["info"].get("fator_ev", 1)
             na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
             desaj = cfg.get("desajuste_ev_minimo", 0.08) <= ev_ <= cfg.get("desajuste_ev_maximo", 0.25)
             print(f"  {jogo} {it['mercado']} {it['selecao']}: melhor {odd} ({casa}) x justa {1 / p:.2f} -> EV {ev_ * 100:.1f}%")
             if ((na_faixa and cfg["ev_minimo"] <= ev_ <= cfg.get("ev_maximo", 0.15)) or desaj) and (not melhor_item or ev_ > melhor_item[0]):
                 melhor_item = (ev_, it, casa, odd, na_faixa, desaj)
-        if melhor_item:  # uma aposta por jogo: a de maior EV, na casa de melhor odd
+        if melhor_item:  # uma aposta por consulta: a de maior EV, na casa de melhor odd
             ev_, it, casa, odd, na_faixa, desaj = melhor_item
             p = it["p"]
             frac = min(ev_ / (odd - 1) * cfg["fracao_kelly"], cfg["aposta_maxima_pct"] if na_faixa else cfg.get("desajuste_aposta_maxima_pct", 0.02))
@@ -896,11 +937,33 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=()):
                                  "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4),
                                  "unidades": round(cfg["banca"] * frac / cfg.get("unidade", 100), 2),
                                  "referencia": "Pinnacle", "mercado_info": it["info"], "desajustada": desaj and not na_faixa,
-                                 "por_modelo": False})
-            novas += 1
+                                 "por_modelo": False, "busca": "dirigida"})
+            est["novas"] += 1
+
+    ordem = {g: sorted(f.items(), key=lambda kv: -kv[1]["prio"]) for g, f in filas.items()}
+    for jogo, g in ordem["btts"]:
+        consultar(jogo, g, teto)
+    # cotas do dia inteiro (manhã + tarde), depois de separar o Ambas Marcam; o que um grupo não usar passa ao próximo
+    cotas = cfg.get("odds_api_divisao", {"basquete": 0.52, "futebol": 0.30, "escanteios": 0.18})
+    livre = max(0, limite - uso.get("btts", 0) - len(btts_noite))
+    sobra = 0
+    for nome in GRUPOS_COTA[1:]:
+        antes = uso["usadas"]
+        direito = max(0, round(livre * cotas.get(nome, 0)) - uso.setdefault("grupos", {}).get(nome, 0)) + sobra
+        for jogo, g in ordem[nome]:
+            consultar(jogo, g, min(teto, antes + direito))
+        gasto = uso["usadas"] - antes
+        uso["grupos"][nome] = uso["grupos"].get(nome, 0) + gasto
+        sobra = 0 if corte else direito - gasto  # de manhã a sobra do basquete fica guardada para os jogos da noite
+    for nome in GRUPOS_COTA[1:]:  # ainda sobrou: volta pela ordem de prioridade
+        if corte:
+            break  # de manhã não gasta além da cota: a sobra fica para as 17:00
+        for jogo, g in ordem[nome]:
+            consultar(jogo, g, teto)
+    novas, consultas = est["novas"], est["consultas"]
     BTTS_USO.write_text(json.dumps(uso, ensure_ascii=False), encoding="utf-8")
     r["apostas"].sort(key=lambda a: a["ev"], reverse=True)
-    return f"{consultas} jogo(s) consultado(s), {uso['usadas']}/{limite} créditos extras hoje, {novas} aposta(s) nova(s)"
+    return f"{consultas} jogo(s) consultado(s), {uso['usadas']}/{limite} créditos hoje, {novas} aposta(s) nova(s)"
 
 
 def demo(cfg):
@@ -934,7 +997,7 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = carregar_config()
     usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
-    if "--busca-extra" in sys.argv and CACHE.exists():
+    if "--busca-extra" in sys.argv and CACHE.exists() and cfg.get("busca_paga_1x2", False):
         # 2ª busca do dia (17:00): só se a cota do mês sobrar; guarda ~12 consultas por dia restante do mês
         import calendar
         hoje = datetime.now(timezone.utc)
