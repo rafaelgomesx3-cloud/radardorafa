@@ -1,155 +1,9 @@
 {
- "atualizado": "2026-12-20T20:31:32.059526+00:00",
+ "atualizado": "2026-12-21T11:38:31.688991+00:00",
  "demo": false,
- "eventos_analisados": 71,
- "esportes": [
-  "soccer_epl",
-  "soccer_spain_la_liga",
-  "soccer_italy_serie_a",
-  "soccer_germany_bundesliga",
-  "soccer_france_ligue_one",
-  "soccer_uefa_champs_league",
-  "basketball_nba",
-  "basketball_euroleague",
-  "mma_mixed_martial_arts",
-  "soccer_efl_champ"
- ],
+ "eventos_analisados": 13,
+ "esportes": [],
  "apostas": [
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Charlotte Hornets x Philadelphia 76ers",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754473",
-   "sport_key": "basketball_nba",
-   "casa_time": "Charlotte Hornets",
-   "fora_time": "Philadelphia 76ers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Charlotte Hornets Over 107.5",
-   "odd": 2.18,
-   "odd_justa": 2.105,
-   "prob": 0.475,
-   "ev": 0.0355,
-   "stake": 75.16,
-   "stake_pct": 0.0075,
-   "unidades": 0.75,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Charlotte Hornets Over 107.5": 2.15,
-     "Charlotte Hornets Under 107.5": 1.73
-    },
-    "prob_justa": {
-     "Charlotte Hornets Over 107.5": 0.475,
-     "Charlotte Hornets Under 107.5": 0.525
-    },
-    "melhores": {
-     "Charlotte Hornets Over 107.5": {
-      "odd": 2.18,
-      "casa": "Unibet (Kambi)"
-     },
-     "Charlotte Hornets Under 107.5": {
-      "odd": 1.63,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 108.9,
-     "prob_over_perfil": 0.5484
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4435,
-    "p_modelo": null,
-    "p_final": 0.4435,
-    "ev_ajustado": -0.0331,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Charlotte Hornets: 2026-12-13 W 96-90 fora vs Washington Wizards; 2026-12-15 W 110-99 casa vs Toronto Raptors; 2026-12-17 W 109-86 casa vs LA Clippers; 2026-12-19 W 121-109 casa vs Oklahoma City Thunder; 2026-12-19 L 119-108 OT casa vs Portland Trail Blazers",
-     "Philadelphia 76ers: 2026-12-05 L 107-98 fora vs Atlanta Hawks; 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?",
-     "Charlotte: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Charlotte Hornets: Kon Knueppel - Out (Hamstring)",
-     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Dominick Barlow - Day-To-Day (Illness)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Charlotte Hornets: 14º no Eastern Conf. (9-18, 27/82 jogos) - brigando pelo play-in (2.5 jogo(s) do 10º)",
-     "Philadelphia 76ers: 2º no Eastern Conf. (19-9, 28/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Charlotte Hornets: ritmo ~96.7 posses/jogo | ataque 107.3 pts/100 posses | defesa 112.6 sofridos/100 | saldo -5.3/100 | eFG 50.3% | TS 54.4% | 3PT 33.6% | perdas 16.6% das posses | reb. ofensivos 14.8 | lances livres tentados 20.1/jogo",
-     "Philadelphia 76ers: ritmo ~99.3 posses/jogo | ataque 112.1 pts/100 posses | defesa 112.9 sofridos/100 | saldo -0.8/100 | eFG 52.5% | TS 57.0% | 3PT 33.9% | perdas 11.6% das posses | reb. ofensivos 9.9 | lances livres tentados 25.0/jogo",
-     "PACE do jogo: ~98.0 posses projetadas (Charlotte Hornets 96.7 x Philadelphia 76ers 99.3; ritmo médio) -> projeção Charlotte Hornets 108 x 110 Philadelphia 76ers = 218 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Charlotte Hornets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Philadelphia 76ers: último jogo há 4.0 dia(s) | 2 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Charlotte Hornets (mandante): 9-18 | em casa 7-9 | fora 2-9 | últimos 10 5-5 | sequência L1 | 103.8 feitos x 108.9 sofridos | posição para playoffs 14",
-     "Philadelphia 76ers (visitante): 19-9 | em casa 11-5 | fora 8-4 | últimos 10 5-5 | sequência W1 | 111.3 feitos x 112.1 sofridos | posição para playoffs 2"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 38.5% x visitante 61.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: PHI leads series 1-0 (4 jogos previstos)",
-     "2026-10-31: Charlotte Hornets 104 x Philadelphia 76ers 109"
-    ],
-    "basq_quartos": [
-     "Charlotte Hornets (em casa, 16 jogos): marca Q1 26.8 Q2 28.1 Q3 27.6 Q4 23.9 | sofre Q1 28.9 Q2 27.2 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+2.0 de saldo), pior Q4 (-4.8) | 1º tempo 54.9 x 2º tempo 51.4 pts (liga: 56.3 x 55.9)",
-     "Philadelphia 76ers (fora, 12 jogos): marca Q1 27.8 Q2 31.3 Q3 25.3 Q4 25.8 | sofre Q1 30.0 Q2 26.8 Q3 28.8 Q4 27.4 | melhor quarto Q2 (+4.5 de saldo), pior Q3 (-3.4) | 1º tempo 59.1 x 2º tempo 51.1 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [19/12 | AP News] Hornets’ Brandon Miller leaves OKC game with concussion-like symptoms, unable to return",
-     "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
-     "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
-     "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
-     "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
-     "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
-     "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
-     "[média] [20/12 | MARCA] How LeBron James changed everything in Philadelphia",
-     "[média] [21/12 | Yahoo Sports] Lakers will get a break during Christmas Day showdown versus 76ers"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
-     ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.444,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.15,
-     "resumo": "Linha muito alta para o momento do time. (Sem valor)",
-     "fato_contra": "EV ajustado de -3.3% com projeção limitada de ataque dos Hornets",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130817+00:00",
-    "com_escalacao": false
-   }
-  },
   {
    "esporte": "Basquete",
    "liga": "NBA",
@@ -167,22 +21,22 @@
    "mercado": "totals",
    "selecao": "Over 211.5",
    "odd": 1.79,
-   "odd_justa": 1.731,
-   "prob": 0.5779,
-   "ev": 0.0344,
-   "stake": 108.77,
-   "stake_pct": 0.0109,
-   "unidades": 1.09,
+   "odd_justa": 1.707,
+   "prob": 0.5857,
+   "ev": 0.0484,
+   "stake": 153.04,
+   "stake_pct": 0.0153,
+   "unidades": 1.53,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 211.5": 1.781,
-     "Under 211.5": 2.1
+     "Over 211.5": 1.746,
+     "Under 211.5": 2.15
     },
     "prob_justa": {
-     "Over 211.5": 0.5426,
-     "Under 211.5": 0.4574
+     "Over 211.5": 0.5538,
+     "Under 211.5": 0.4462
     },
     "melhores": {
      "Over 211.5": {
@@ -203,10 +57,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5426,
+    "p_mercado": 0.5538,
     "p_modelo": null,
-    "p_final": 0.5426,
-    "ev_ajustado": -0.0287,
+    "p_final": 0.5538,
+    "ev_ajustado": -0.0087,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -260,7 +114,7 @@
      "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
      "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
      "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
+     "[média] [19/12 | Yahoo Sports] Ajay Mitchell exits Thunder-Hornets NBA game with apparent knee injury",
      "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
      "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
      "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
@@ -269,154 +123,20 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
+      "Joel Embiid está fora por lesão no tornozelo [Yahoo Sports]",
+      "Brandon Miller saiu com sintomas de concussão no último jogo [AP News]",
+      "Projeção de ritmo de 98.0 posses e média de 218 pontos projetados [ESPN]"
      ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.543,
+     "analise": "Com as ausências de peso de Joel Embiid nos 76ers e a dúvida/possível ausência de Brandon Miller nos Hornets, o volume ofensivo de ambas as equipes sofre impacto direto. O ritmo projetado de 98.0 posses aponta para uma média justa em torno de 218 pontos, deixando algumas linhas de Over com EV negativo frente ao mercado da Pinnacle. As linhas mais baixas apresentam EV negativo devido ao ajuste de mercado, tornando a aposta desfavorável.",
+     "prob_final": 0.554,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.781,
-     "resumo": "Linha principal sem EV positivo. (Sem valor)",
-     "fato_contra": "EV ajustado de -2.9% para o total do jogo",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130804+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Charlotte Hornets x Philadelphia 76ers",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754473",
-   "sport_key": "basketball_nba",
-   "casa_time": "Charlotte Hornets",
-   "fora_time": "Philadelphia 76ers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Charlotte Hornets Over 108.5",
-   "odd": 2.35,
-   "odd_justa": 2.272,
-   "prob": 0.4401,
-   "ev": 0.0343,
-   "stake": 63.59,
-   "stake_pct": 0.0064,
-   "unidades": 0.64,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Charlotte Hornets Over 108.5": 2.32,
-     "Charlotte Hornets Under 108.5": 1.629
-    },
-    "prob_justa": {
-     "Charlotte Hornets Over 108.5": 0.4401,
-     "Charlotte Hornets Under 108.5": 0.5599
-    },
-    "melhores": {
-     "Charlotte Hornets Over 108.5": {
-      "odd": 2.35,
-      "casa": "Unibet (Kambi)"
-     },
-     "Charlotte Hornets Under 108.5": {
-      "odd": 1.54,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 108.9,
-     "prob_over_perfil": 0.5138
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4086,
-    "p_modelo": null,
-    "p_final": 0.4086,
-    "ev_ajustado": -0.0398,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Charlotte Hornets: 2026-12-13 W 96-90 fora vs Washington Wizards; 2026-12-15 W 110-99 casa vs Toronto Raptors; 2026-12-17 W 109-86 casa vs LA Clippers; 2026-12-19 W 121-109 casa vs Oklahoma City Thunder; 2026-12-19 L 119-108 OT casa vs Portland Trail Blazers",
-     "Philadelphia 76ers: 2026-12-05 L 107-98 fora vs Atlanta Hawks; 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?",
-     "Charlotte: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Charlotte Hornets: Kon Knueppel - Out (Hamstring)",
-     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Dominick Barlow - Day-To-Day (Illness)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Charlotte Hornets: 14º no Eastern Conf. (9-18, 27/82 jogos) - brigando pelo play-in (2.5 jogo(s) do 10º)",
-     "Philadelphia 76ers: 2º no Eastern Conf. (19-9, 28/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Charlotte Hornets: ritmo ~96.7 posses/jogo | ataque 107.3 pts/100 posses | defesa 112.6 sofridos/100 | saldo -5.3/100 | eFG 50.3% | TS 54.4% | 3PT 33.6% | perdas 16.6% das posses | reb. ofensivos 14.8 | lances livres tentados 20.1/jogo",
-     "Philadelphia 76ers: ritmo ~99.3 posses/jogo | ataque 112.1 pts/100 posses | defesa 112.9 sofridos/100 | saldo -0.8/100 | eFG 52.5% | TS 57.0% | 3PT 33.9% | perdas 11.6% das posses | reb. ofensivos 9.9 | lances livres tentados 25.0/jogo",
-     "PACE do jogo: ~98.0 posses projetadas (Charlotte Hornets 96.7 x Philadelphia 76ers 99.3; ritmo médio) -> projeção Charlotte Hornets 108 x 110 Philadelphia 76ers = 218 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Charlotte Hornets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Philadelphia 76ers: último jogo há 4.0 dia(s) | 2 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Charlotte Hornets (mandante): 9-18 | em casa 7-9 | fora 2-9 | últimos 10 5-5 | sequência L1 | 103.8 feitos x 108.9 sofridos | posição para playoffs 14",
-     "Philadelphia 76ers (visitante): 19-9 | em casa 11-5 | fora 8-4 | últimos 10 5-5 | sequência W1 | 111.3 feitos x 112.1 sofridos | posição para playoffs 2"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 38.5% x visitante 61.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: PHI leads series 1-0 (4 jogos previstos)",
-     "2026-10-31: Charlotte Hornets 104 x Philadelphia 76ers 109"
-    ],
-    "basq_quartos": [
-     "Charlotte Hornets (em casa, 16 jogos): marca Q1 26.8 Q2 28.1 Q3 27.6 Q4 23.9 | sofre Q1 28.9 Q2 27.2 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+2.0 de saldo), pior Q4 (-4.8) | 1º tempo 54.9 x 2º tempo 51.4 pts (liga: 56.3 x 55.9)",
-     "Philadelphia 76ers (fora, 12 jogos): marca Q1 27.8 Q2 31.3 Q3 25.3 Q4 25.8 | sofre Q1 30.0 Q2 26.8 Q3 28.8 Q4 27.4 | melhor quarto Q2 (+4.5 de saldo), pior Q3 (-3.4) | 1º tempo 59.1 x 2º tempo 51.1 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [19/12 | AP News] Hornets’ Brandon Miller leaves OKC game with concussion-like symptoms, unable to return",
-     "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
-     "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
-     "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
-     "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
-     "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
-     "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
-     "[média] [20/12 | MARCA] How LeBron James changed everything in Philadelphia",
-     "[média] [21/12 | Yahoo Sports] Lakers will get a break during Christmas Day showdown versus 76ers"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
-     ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.409,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.32,
-     "resumo": "EV muito desfavorável na linha esticada. (Sem valor)",
-     "fato_contra": "EV ajustado de -4.0% representando a pior relação de valor do boletim",
+     "odd_minima": 1.81,
+     "resumo": "Sem valor na linha 211.5 com EV negativo.",
+     "fato_contra": "EV ajustado negativo de -0.9% mapeado pela Pinnacle para a linha de 211.5",
      "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130823+00:00",
+    "analisado_em": "2026-12-21T11:43:48.142016+00:00",
     "com_escalacao": false
    }
   },
@@ -434,49 +154,49 @@
    "casa_time": "Charlotte Hornets",
    "fora_time": "Philadelphia 76ers",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Charlotte Hornets Over 106.5",
-   "odd": 2.02,
-   "odd_justa": 1.957,
-   "prob": 0.5111,
-   "ev": 0.0324,
-   "stake": 79.44,
-   "stake_pct": 0.0079,
-   "unidades": 0.79,
+   "mercado": "totals",
+   "selecao": "Over 215.5",
+   "odd": 2.12,
+   "odd_justa": 2.023,
+   "prob": 0.4943,
+   "ev": 0.0479,
+   "stake": 106.85,
+   "stake_pct": 0.0107,
+   "unidades": 1.07,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Charlotte Hornets Over 106.5": 2.0,
-     "Charlotte Hornets Under 106.5": 1.855
+     "Over 215.5": 2.08,
+     "Under 215.5": 1.794
     },
     "prob_justa": {
-     "Charlotte Hornets Over 106.5": 0.5111,
-     "Charlotte Hornets Under 106.5": 0.4889
+     "Over 215.5": 0.4617,
+     "Under 215.5": 0.5383
     },
     "melhores": {
-     "Charlotte Hornets Over 106.5": {
-      "odd": 2.02,
+     "Over 215.5": {
+      "odd": 2.12,
       "casa": "Unibet (Kambi)"
      },
-     "Charlotte Hornets Under 106.5": {
+     "Under 215.5": {
       "odd": 1.73,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 108.9,
-     "prob_over_perfil": 0.5826
+     "pontos_esperados": 218.5,
+     "prob_over_perfil": 0.5703
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4805,
+    "p_mercado": 0.4617,
     "p_modelo": null,
-    "p_final": 0.4805,
-    "ev_ajustado": -0.0295,
+    "p_final": 0.4617,
+    "ev_ajustado": -0.0212,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -530,7 +250,7 @@
      "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
      "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
      "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
+     "[média] [19/12 | Yahoo Sports] Ajay Mitchell exits Thunder-Hornets NBA game with apparent knee injury",
      "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
      "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
      "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
@@ -539,19 +259,20 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
+      "Joel Embiid está fora por lesão no tornozelo [Yahoo Sports]",
+      "Brandon Miller saiu com sintomas de concussão no último jogo [AP News]",
+      "Projeção de ritmo de 98.0 posses e média de 218 pontos projetados [ESPN]"
      ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.48,
+     "analise": "Com as ausências de peso de Joel Embiid nos 76ers e a dúvida/possível ausência de Brandon Miller nos Hornets, o volume ofensivo de ambas as equipes sofre impacto direto. O ritmo projetado de 98.0 posses aponta para uma média justa em torno de 218 pontos, deixando algumas linhas de Over com EV negativo frente ao mercado da Pinnacle. As linhas mais baixas apresentam EV negativo devido ao ajuste de mercado, tornando a aposta desfavorável.",
+     "prob_final": 0.462,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.0,
-     "resumo": "Probabilidade baixa para o total individual. (Sem valor)",
-     "fato_contra": "EV ajustado de -2.9% e baixa probabilidade real estimada",
+     "odd_minima": 2.16,
+     "resumo": "Sem valor na linha 215.5 com EV negativo.",
+     "fato_contra": "EV ajustado negativo de -2.1% mapeado pela Pinnacle para a linha de 215.5",
      "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130813+00:00",
+    "analisado_em": "2026-12-21T11:43:48.142054+00:00",
     "com_escalacao": false
    }
   },
@@ -569,49 +290,49 @@
    "casa_time": "Charlotte Hornets",
    "fora_time": "Philadelphia 76ers",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Charlotte Hornets Over 105.5",
-   "odd": 1.89,
-   "odd_justa": 1.831,
-   "prob": 0.5461,
-   "ev": 0.032,
-   "stake": 90.01,
-   "stake_pct": 0.009,
-   "unidades": 0.9,
+   "mercado": "totals",
+   "selecao": "Over 214.5",
+   "odd": 2.02,
+   "odd_justa": 1.932,
+   "prob": 0.5176,
+   "ev": 0.0455,
+   "stake": 111.62,
+   "stake_pct": 0.0112,
+   "unidades": 1.12,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Charlotte Hornets Over 105.5": 1.862,
-     "Charlotte Hornets Under 105.5": 1.98
+     "Over 214.5": 1.98,
+     "Under 214.5": 1.87
     },
     "prob_justa": {
-     "Charlotte Hornets Over 105.5": 0.5461,
-     "Charlotte Hornets Under 105.5": 0.4539
+     "Over 214.5": 0.4851,
+     "Under 214.5": 0.5149
     },
     "melhores": {
-     "Charlotte Hornets Over 105.5": {
-      "odd": 1.89,
+     "Over 214.5": {
+      "odd": 2.02,
       "casa": "Unibet (Kambi)"
      },
-     "Charlotte Hornets Under 105.5": {
-      "odd": 1.85,
+     "Under 214.5": {
+      "odd": 1.8,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 108.9,
-     "prob_over_perfil": 0.6162
+     "pontos_esperados": 218.5,
+     "prob_over_perfil": 0.5933
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.516,
+    "p_mercado": 0.4851,
     "p_modelo": null,
-    "p_final": 0.516,
-    "ev_ajustado": -0.0248,
+    "p_final": 0.4851,
+    "ev_ajustado": -0.02,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -665,7 +386,7 @@
      "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
      "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
      "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
+     "[média] [19/12 | Yahoo Sports] Ajay Mitchell exits Thunder-Hornets NBA game with apparent knee injury",
      "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
      "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
      "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
@@ -674,19 +395,156 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
+      "Joel Embiid está fora por lesão no tornozelo [Yahoo Sports]",
+      "Brandon Miller saiu com sintomas de concussão no último jogo [AP News]",
+      "Projeção de ritmo de 98.0 posses e média de 218 pontos projetados [ESPN]"
      ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.516,
+     "analise": "Com as ausências de peso de Joel Embiid nos 76ers e a dúvida/possível ausência de Brandon Miller nos Hornets, o volume ofensivo de ambas as equipes sofre impacto direto. O ritmo projetado de 98.0 posses aponta para uma média justa em torno de 218 pontos, deixando algumas linhas de Over com EV negativo frente ao mercado da Pinnacle. As linhas mais baixas apresentam EV negativo devido ao ajuste de mercado, tornando a aposta desfavorável.",
+     "prob_final": 0.485,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.862,
-     "resumo": "Margem desfavorável e EV negativo. (Sem valor)",
-     "fato_contra": "EV ajustado de -2.5% com probabilidade inferior à margem de lucro da casa",
+     "odd_minima": 2.06,
+     "resumo": "Sem valor na linha 214.5 com EV negativo.",
+     "fato_contra": "EV ajustado negativo de -2.0% mapeado pela Pinnacle para a linha de 214.5",
      "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130799+00:00",
+    "analisado_em": "2026-12-21T11:43:48.142051+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Charlotte Hornets x Philadelphia 76ers",
+   "inicio": "2026-12-22T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754473",
+   "sport_key": "basketball_nba",
+   "casa_time": "Charlotte Hornets",
+   "fora_time": "Philadelphia 76ers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 213.5",
+   "odd": 1.93,
+   "odd_justa": 1.847,
+   "prob": 0.5413,
+   "ev": 0.0447,
+   "stake": 120.14,
+   "stake_pct": 0.012,
+   "unidades": 1.2,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 213.5": 1.893,
+     "Under 213.5": 1.962
+    },
+    "prob_justa": {
+     "Over 213.5": 0.5093,
+     "Under 213.5": 0.4907
+    },
+    "melhores": {
+     "Over 213.5": {
+      "odd": 1.93,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 213.5": {
+      "odd": 1.87,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 218.5,
+     "prob_over_perfil": 0.616
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5093,
+    "p_modelo": null,
+    "p_final": 0.5093,
+    "ev_ajustado": -0.0171,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Charlotte Hornets: 2026-12-13 W 96-90 fora vs Washington Wizards; 2026-12-15 W 110-99 casa vs Toronto Raptors; 2026-12-17 W 109-86 casa vs LA Clippers; 2026-12-19 W 121-109 casa vs Oklahoma City Thunder; 2026-12-19 L 119-108 OT casa vs Portland Trail Blazers",
+     "Philadelphia 76ers: 2026-12-05 L 107-98 fora vs Atlanta Hawks; 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks"
+    ],
+    "tabela": [
+     "Philadelphia: ?º, ? pts em ? jogos, saldo ?",
+     "Charlotte: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Charlotte Hornets: Kon Knueppel - Out (Hamstring)",
+     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
+     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
+     "Philadelphia 76ers: Dominick Barlow - Day-To-Day (Illness)",
+     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Charlotte Hornets: 14º no Eastern Conf. (9-18, 27/82 jogos) - brigando pelo play-in (2.5 jogo(s) do 10º)",
+     "Philadelphia 76ers: 2º no Eastern Conf. (19-9, 28/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Charlotte Hornets: ritmo ~96.7 posses/jogo | ataque 107.3 pts/100 posses | defesa 112.6 sofridos/100 | saldo -5.3/100 | eFG 50.3% | TS 54.4% | 3PT 33.6% | perdas 16.6% das posses | reb. ofensivos 14.8 | lances livres tentados 20.1/jogo",
+     "Philadelphia 76ers: ritmo ~99.3 posses/jogo | ataque 112.1 pts/100 posses | defesa 112.9 sofridos/100 | saldo -0.8/100 | eFG 52.5% | TS 57.0% | 3PT 33.9% | perdas 11.6% das posses | reb. ofensivos 9.9 | lances livres tentados 25.0/jogo",
+     "PACE do jogo: ~98.0 posses projetadas (Charlotte Hornets 96.7 x Philadelphia 76ers 99.3; ritmo médio) -> projeção Charlotte Hornets 108 x 110 Philadelphia 76ers = 218 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Charlotte Hornets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Philadelphia 76ers: último jogo há 4.0 dia(s) | 2 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Charlotte Hornets (mandante): 9-18 | em casa 7-9 | fora 2-9 | últimos 10 5-5 | sequência L1 | 103.8 feitos x 108.9 sofridos | posição para playoffs 14",
+     "Philadelphia 76ers (visitante): 19-9 | em casa 11-5 | fora 8-4 | últimos 10 5-5 | sequência W1 | 111.3 feitos x 112.1 sofridos | posição para playoffs 2"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 38.5% x visitante 61.5% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: PHI leads series 1-0 (4 jogos previstos)",
+     "2026-10-31: Charlotte Hornets 104 x Philadelphia 76ers 109"
+    ],
+    "basq_quartos": [
+     "Charlotte Hornets (em casa, 16 jogos): marca Q1 26.8 Q2 28.1 Q3 27.6 Q4 23.9 | sofre Q1 28.9 Q2 27.2 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+2.0 de saldo), pior Q4 (-4.8) | 1º tempo 54.9 x 2º tempo 51.4 pts (liga: 56.3 x 55.9)",
+     "Philadelphia 76ers (fora, 12 jogos): marca Q1 27.8 Q2 31.3 Q3 25.3 Q4 25.8 | sofre Q1 30.0 Q2 26.8 Q3 28.8 Q4 27.4 | melhor quarto Q2 (+4.5 de saldo), pior Q3 (-3.4) | 1º tempo 59.1 x 2º tempo 51.1 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [19/12 | AP News] Hornets’ Brandon Miller leaves OKC game with concussion-like symptoms, unable to return",
+     "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
+     "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
+     "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
+     "[média] [19/12 | Yahoo Sports] Ajay Mitchell exits Thunder-Hornets NBA game with apparent knee injury",
+     "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
+     "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
+     "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
+     "[média] [20/12 | MARCA] How LeBron James changed everything in Philadelphia",
+     "[média] [21/12 | Yahoo Sports] Lakers will get a break during Christmas Day showdown versus 76ers"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Joel Embiid está fora por lesão no tornozelo [Yahoo Sports]",
+      "Brandon Miller saiu com sintomas de concussão no último jogo [AP News]",
+      "Projeção de ritmo de 98.0 posses e média de 218 pontos projetados [ESPN]"
+     ],
+     "analise": "Com as ausências de peso de Joel Embiid nos 76ers e a dúvida/possível ausência de Brandon Miller nos Hornets, o volume ofensivo de ambas as equipes sofre impacto direto. O ritmo projetado de 98.0 posses aponta para uma média justa em torno de 218 pontos, deixando algumas linhas de Over com EV negativo frente ao mercado da Pinnacle. As linhas mais baixas apresentam EV negativo devido ao ajuste de mercado, tornando a aposta desfavorável.",
+     "prob_final": 0.509,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.97,
+     "resumo": "Sem valor na linha 213.5 com EV negativo.",
+     "fato_contra": "EV ajustado negativo de -1.7% mapeado pela Pinnacle para a linha de 213.5",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:43:48.142044+00:00",
     "com_escalacao": false
    }
   },
@@ -707,22 +565,22 @@
    "mercado": "totals",
    "selecao": "Over 210.5",
    "odd": 1.72,
-   "odd_justa": 1.668,
-   "prob": 0.5995,
-   "ev": 0.0311,
-   "stake": 108.14,
-   "stake_pct": 0.0108,
-   "unidades": 1.08,
+   "odd_justa": 1.647,
+   "prob": 0.6072,
+   "ev": 0.0443,
+   "stake": 153.93,
+   "stake_pct": 0.0154,
+   "unidades": 1.54,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 210.5": 1.714,
-     "Under 210.5": 2.2
+     "Over 210.5": 1.68,
+     "Under 210.5": 2.25
     },
     "prob_justa": {
-     "Over 210.5": 0.5644,
-     "Under 210.5": 0.4356
+     "Over 210.5": 0.5754,
+     "Under 210.5": 0.4246
     },
     "melhores": {
      "Over 210.5": {
@@ -743,10 +601,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5644,
+    "p_mercado": 0.5754,
     "p_modelo": null,
-    "p_final": 0.5644,
-    "ev_ajustado": -0.0292,
+    "p_final": 0.5754,
+    "ev_ajustado": -0.0103,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -800,7 +658,7 @@
      "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
      "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
      "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
+     "[média] [19/12 | Yahoo Sports] Ajay Mitchell exits Thunder-Hornets NBA game with apparent knee injury",
      "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
      "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
      "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
@@ -809,154 +667,20 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
+      "Joel Embiid está fora por lesão no tornozelo [Yahoo Sports]",
+      "Brandon Miller saiu com sintomas de concussão no último jogo [AP News]",
+      "Projeção de ritmo de 98.0 posses e média de 218 pontos projetados [ESPN]"
      ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.564,
+     "analise": "Com as ausências de peso de Joel Embiid nos 76ers e a dúvida/possível ausência de Brandon Miller nos Hornets, o volume ofensivo de ambas as equipes sofre impacto direto. O ritmo projetado de 98.0 posses aponta para uma média justa em torno de 218 pontos, deixando algumas linhas de Over com EV negativo frente ao mercado da Pinnacle. As linhas mais baixas apresentam EV negativo devido ao ajuste de mercado, tornando a aposta desfavorável.",
+     "prob_final": 0.575,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.714,
-     "resumo": "EV negativo apesar da probabilidade base. (Sem valor)",
-     "fato_contra": "EV ajustado de -2.9% com ausência de Embiid afetando a eficiência visitante",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130809+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Charlotte Hornets x Philadelphia 76ers",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754473",
-   "sport_key": "basketball_nba",
-   "casa_time": "Charlotte Hornets",
-   "fora_time": "Philadelphia 76ers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Charlotte Hornets Over 104.5",
-   "odd": 1.77,
-   "odd_justa": 1.72,
-   "prob": 0.5814,
-   "ev": 0.0291,
-   "stake": 94.36,
-   "stake_pct": 0.0094,
-   "unidades": 0.94,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Charlotte Hornets Over 104.5": 1.741,
-     "Charlotte Hornets Under 104.5": 2.13
-    },
-    "prob_justa": {
-     "Charlotte Hornets Over 104.5": 0.5814,
-     "Charlotte Hornets Under 104.5": 0.4186
-    },
-    "melhores": {
-     "Charlotte Hornets Over 104.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     },
-     "Charlotte Hornets Under 104.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 108.9,
-     "prob_over_perfil": 0.6489
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5524,
-    "p_modelo": null,
-    "p_final": 0.5524,
-    "ev_ajustado": -0.0222,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Charlotte Hornets: 2026-12-13 W 96-90 fora vs Washington Wizards; 2026-12-15 W 110-99 casa vs Toronto Raptors; 2026-12-17 W 109-86 casa vs LA Clippers; 2026-12-19 W 121-109 casa vs Oklahoma City Thunder; 2026-12-19 L 119-108 OT casa vs Portland Trail Blazers",
-     "Philadelphia 76ers: 2026-12-05 L 107-98 fora vs Atlanta Hawks; 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?",
-     "Charlotte: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Charlotte Hornets: Kon Knueppel - Out (Hamstring)",
-     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Dominick Barlow - Day-To-Day (Illness)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Charlotte Hornets: 14º no Eastern Conf. (9-18, 27/82 jogos) - brigando pelo play-in (2.5 jogo(s) do 10º)",
-     "Philadelphia 76ers: 2º no Eastern Conf. (19-9, 28/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Charlotte Hornets: ritmo ~96.7 posses/jogo | ataque 107.3 pts/100 posses | defesa 112.6 sofridos/100 | saldo -5.3/100 | eFG 50.3% | TS 54.4% | 3PT 33.6% | perdas 16.6% das posses | reb. ofensivos 14.8 | lances livres tentados 20.1/jogo",
-     "Philadelphia 76ers: ritmo ~99.3 posses/jogo | ataque 112.1 pts/100 posses | defesa 112.9 sofridos/100 | saldo -0.8/100 | eFG 52.5% | TS 57.0% | 3PT 33.9% | perdas 11.6% das posses | reb. ofensivos 9.9 | lances livres tentados 25.0/jogo",
-     "PACE do jogo: ~98.0 posses projetadas (Charlotte Hornets 96.7 x Philadelphia 76ers 99.3; ritmo médio) -> projeção Charlotte Hornets 108 x 110 Philadelphia 76ers = 218 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Charlotte Hornets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Philadelphia 76ers: último jogo há 4.0 dia(s) | 2 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Charlotte Hornets (mandante): 9-18 | em casa 7-9 | fora 2-9 | últimos 10 5-5 | sequência L1 | 103.8 feitos x 108.9 sofridos | posição para playoffs 14",
-     "Philadelphia 76ers (visitante): 19-9 | em casa 11-5 | fora 8-4 | últimos 10 5-5 | sequência W1 | 111.3 feitos x 112.1 sofridos | posição para playoffs 2"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 38.5% x visitante 61.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: PHI leads series 1-0 (4 jogos previstos)",
-     "2026-10-31: Charlotte Hornets 104 x Philadelphia 76ers 109"
-    ],
-    "basq_quartos": [
-     "Charlotte Hornets (em casa, 16 jogos): marca Q1 26.8 Q2 28.1 Q3 27.6 Q4 23.9 | sofre Q1 28.9 Q2 27.2 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+2.0 de saldo), pior Q4 (-4.8) | 1º tempo 54.9 x 2º tempo 51.4 pts (liga: 56.3 x 55.9)",
-     "Philadelphia 76ers (fora, 12 jogos): marca Q1 27.8 Q2 31.3 Q3 25.3 Q4 25.8 | sofre Q1 30.0 Q2 26.8 Q3 28.8 Q4 27.4 | melhor quarto Q2 (+4.5 de saldo), pior Q3 (-3.4) | 1º tempo 59.1 x 2º tempo 51.1 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [19/12 | AP News] Hornets’ Brandon Miller leaves OKC game with concussion-like symptoms, unable to return",
-     "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
-     "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
-     "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
-     "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
-     "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
-     "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
-     "[média] [20/12 | MARCA] How LeBron James changed everything in Philadelphia",
-     "[média] [21/12 | Yahoo Sports] Lakers will get a break during Christmas Day showdown versus 76ers"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
-     ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.552,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.741,
-     "resumo": "Sem valor por EV negativo e desfalque de Miller. (Sem valor)",
-     "fato_contra": "EV ajustado de -2.2% e ausência de Brandon Miller em dúvida por concussão (AP News)",
+     "odd_minima": 1.74,
+     "resumo": "Sem valor na linha 210.5 com EV negativo.",
+     "fato_contra": "EV ajustado negativo de -1.0% mapeado pela Pinnacle para a linha de 210.5",
      "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130771+00:00",
+    "analisado_em": "2026-12-21T11:43:48.142039+00:00",
     "com_escalacao": false
    }
   },
@@ -977,22 +701,22 @@
    "mercado": "totals",
    "selecao": "Over 212.5",
    "odd": 1.85,
-   "odd_justa": 1.801,
-   "prob": 0.5551,
-   "ev": 0.027,
-   "stake": 79.47,
-   "stake_pct": 0.0079,
-   "unidades": 0.79,
+   "odd_justa": 1.776,
+   "prob": 0.563,
+   "ev": 0.0416,
+   "stake": 122.44,
+   "stake_pct": 0.0122,
+   "unidades": 1.22,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 212.5": 1.855,
-     "Under 212.5": 2.0
+     "Over 212.5": 1.82,
+     "Under 212.5": 2.05
     },
     "prob_justa": {
-     "Over 212.5": 0.5195,
-     "Under 212.5": 0.4805
+     "Over 212.5": 0.5308,
+     "Under 212.5": 0.4692
     },
     "melhores": {
      "Over 212.5": {
@@ -1013,10 +737,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5195,
+    "p_mercado": 0.5308,
     "p_modelo": null,
-    "p_final": 0.5195,
-    "ev_ajustado": -0.0388,
+    "p_final": 0.5308,
+    "ev_ajustado": -0.018,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -1070,7 +794,7 @@
      "[alta] [19/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/18/26",
      "[média] [21/12 | Yahoo Sports] 76ers’ Joel Embiid out for Hornets game after worrying injury setback",
      "[média] [20/12 | Yahoo Sports] Full injury report for Joel Embiid, Sixers vs. Hornets on the road",
-     "[alta] [20/12 | Reuters] Ja Morant scores 31 as Trail Blazers surge past Hornets in OT",
+     "[média] [19/12 | Yahoo Sports] Ajay Mitchell exits Thunder-Hornets NBA game with apparent knee injury",
      "[média] [20/12 | Yahoo Sports] 76ers C Joel Embiid reportedly out at least 1 week with ankle injury, won't play vs. Lakers on Christmas",
      "[média] [20/12 | Yahoo Sports] Philadelphia 76ers Injury Update: Illness Could Sideline Key Contributor vs. Hornets",
      "[média] [19/12 | Yahoo Sports] Philadelphia 76ers: Jaylen Brown's Return Tells Us Something Intriguing About Tyrese Maxey",
@@ -1079,19 +803,20 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Charlotte Hornets: Brandon Miller left OKC game with concussion-like symptoms, unable to return (AP News)",
-      "Philadelphia 76ers: Joel Embiid out for Hornets game with ankle injury (Yahoo Sports)"
+      "Joel Embiid está fora por lesão no tornozelo [Yahoo Sports]",
+      "Brandon Miller saiu com sintomas de concussão no último jogo [AP News]",
+      "Projeção de ritmo de 98.0 posses e média de 218 pontos projetados [ESPN]"
      ],
-     "analise": "O confronto reúne os Hornets lidando com a ausência recente de Brandon Miller e os 76ers sem Joel Embiid, gerando impacto ofensivo em ambos os lados. As projeções apontam um ritmo moderado de 98.0 posses, o que limita a explosão de pontos nas linhas mais altas. Com EV negativo em todas as opções de mercado calculadas, a recomendação padrão é de afastamento dessas linhas.",
-     "prob_final": 0.519,
+     "analise": "Com as ausências de peso de Joel Embiid nos 76ers e a dúvida/possível ausência de Brandon Miller nos Hornets, o volume ofensivo de ambas as equipes sofre impacto direto. O ritmo projetado de 98.0 posses aponta para uma média justa em torno de 218 pontos, deixando algumas linhas de Over com EV negativo frente ao mercado da Pinnacle. As linhas mais baixas apresentam EV negativo devido ao ajuste de mercado, tornando a aposta desfavorável.",
+     "prob_final": 0.531,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.855,
-     "resumo": "Retorno esperado negativo. (Sem valor)",
-     "fato_contra": "EV ajustado de -3.9% no total principal",
-     "confianca": "alta"
+     "odd_minima": 1.88,
+     "resumo": "Sem valor na linha 212.5 com EV negativo.",
+     "fato_contra": "EV ajustado negativo de -1.8% mapeado pela Pinnacle para a linha de 212.5",
+     "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T11:05:51.130820+00:00",
+    "analisado_em": "2026-12-21T11:43:48.142048+00:00",
     "com_escalacao": false
    }
   },
@@ -1149,23 +874,7 @@
     "p_final": 0.6254,
     "ev_ajustado": 0.0256,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Trabzonspor é 3º colocado com média de 2,71 gols feitos em casa e forte pressão torcedora de 34 mil pessoas [alta | ESPN].",
-      "Probabilidade Shin da Pinnacle aponta EV+ de +2.6% no Over 8.5 e +2.5% no Over 9.5 perante as odds da Unibet [alta | Pinnacle].",
-      "Sem confirmação de desfalques defensivos ou ofensivos titulares que alterem o volume de jogo [alta | ESPN]."
-     ],
-     "analise": "O Trabzonspor entra focado na briga pelo título e costuma impor ritmo ofensivo forte atuando em seus domínios. As probabilidades desajustadas da Pinnacle frente à Unibet indicam EV positivo para as linhas de escanteios Over 8.5 e Over 9.5. Como não há fatos concretos de desfalques relevantes que reduzam a produção ofensiva, o padrão do método é mantido para ambas as entradas.",
-     "prob_final": 0.625,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.6,
-     "resumo": "Valor no Over 8.5 escanteios com EV+ de 2,6% frente às odds da Pinnacle.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-21T11:08:23.693391+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (soccer/tur.1)",
     "ultimos_5": [
      "Trabzonspor: 2026-11-30 W 1-0 fora vs Goztepe; 2026-12-06 W 3-0 casa vs Çorum FK; 2026-12-10 W 2-0 casa vs Jablonec; 2026-12-13 L 3-1 fora vs Fenerbahce; 2026-12-17 L 2-1 fora vs Red Star Belgrade",
      "Kocaelispor: 2026-11-07 W 2-0 fora vs Eyupspor; 2026-11-21 D 2-2 casa vs Fenerbahce; 2026-11-29 W 1-0 fora vs Çorum FK; 2026-12-06 D 2-2 fora vs Erzurum BB; 2026-12-13 W 2-1 casa vs Genclerbirligi"
@@ -1177,23 +886,6 @@
     ],
     "lesoes": [],
     "escalacoes": [],
-    "xg": [
-     "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
-     "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | BBC] Tottenham agree to sell Richarlison to Trabzonspor",
-     "[alta] [21/12 | The New York Times] Trabzonspor strike €12m Richarlison deal with Tottenham, striker yet to agree to move",
-     "[alta] [21/12 | The New York Times] Kocaelispor vs Trabzonspor Box Score - December 21, 2026 - The Athletic",
-     "[média] [21/12 | The Telegraph] Richarlison to leave Tottenham for Trabzonspor in £10m deal",
-     "[média] [21/12 | Yahoo Sports] 🚨 BREAKING: Trabzonspor 'reach agreement' with Spurs to sign Richarlison",
-     "[alta] [21/12 | The New York Times] Fenerbahce Istanbul vs Kocaelispor Box Score - November 21, 2026 - The Athletic",
-     "[alta] [20/12 | The New York Times] Erzurumspor FK vs Kocaelispor Box Score - December 06, 2026 - The Athletic",
-     "[alta] [19/12 | ESPN] Istanbul BB 2-0 Kocaelispor (16 Aug, 2026) Team Stats - ESPN (UK)",
-     "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
-     "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
-    ],
     "contexto_tabela": [
      "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
      "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
@@ -1203,7 +895,178 @@
      "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
     ],
     "arbitro": [],
-    "fonte": "ESPN (soccer/tur.1)"
+    "xg": [
+     "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
+     "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [21/12 | BBC] Tottenham agree to sell Richarlison to Trabzonspor",
+     "[alta] [21/12 | ESPN Brasil] Tottenham e Trabzonspor têm princípio de acordo por Richarlison",
+     "[alta] [21/12 | The Guardian] Tottenham agree €10m deal with Trabzonspor for sale of Richarlison",
+     "[alta] [21/12 | The New York Times] Trabzonspor strike €12m Richarlison deal with Tottenham, striker yet to agree to move",
+     "[alta] [21/12 | The New York Times] Kocaelispor vs Trabzonspor Box Score - December 21, 2026 - The Athletic",
+     "[alta] [21/12 | The New York Times] Fenerbahce Istanbul vs Kocaelispor Box Score - November 21, 2026 - The Athletic",
+     "[alta] [20/12 | The New York Times] Erzurumspor FK vs Kocaelispor Box Score - December 06, 2026 - The Athletic",
+     "[alta] [19/12 | ESPN] Istanbul BB 2-0 Kocaelispor (16 Aug, 2026) Team Stats - ESPN (UK)",
+     "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
+     "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Trabzonspor ocupa a 3ª posição com 34 pontos e forte campanha em casa na Süper Lig [alta - ESPN]",
+      "Kocaelispor está na 7ª colocação com 27 pontos, mantendo desempenho competitivo como visitante [alta - ESPN]",
+      "Notícias sobre negociação envolvendo Richarlison ainda não afetam a escalação para esta partida [alta - BBC]"
+     ],
+     "analise": "O Trabzonspor busca encostar no topo da Süper Lig empurrado por sua forte torcida em casa, enquanto o Kocaelispor faz campanha sólida no meio da tabela. As linhas de escanteio refletem o volume esperado para equipes com bom rendimento ofensivo recente. O mercado apresenta EV+ real validado pelas cotações da Pinnacle, sem desfalques confirmados que alterem a dinâmica das cobranças de canto.",
+     "prob_final": 0.625,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.6,
+     "resumo": "Valor identificado no Over 8.5 escanteios com base no preço justo da Pinnacle.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:41:36.237185+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "inicio": "2026-12-22T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754478",
+   "sport_key": "basketball_nba",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Sacramento Kings",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 216.5",
+   "odd": 1.81,
+   "odd_justa": 1.766,
+   "prob": 0.5663,
+   "ev": 0.0249,
+   "stake": 76.99,
+   "stake_pct": 0.0077,
+   "unidades": 0.77,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 216.5": 1.781,
+     "Under 216.5": 2.1
+    },
+    "prob_justa": {
+     "Over 216.5": 0.5426,
+     "Under 216.5": 0.4574
+    },
+    "melhores": {
+     "Over 216.5": {
+      "odd": 1.81,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 216.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 221.8,
+     "prob_over_perfil": 0.6214
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5426,
+    "p_modelo": null,
+    "p_final": 0.5426,
+    "ev_ajustado": -0.0178,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
+     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
+    ],
+    "tabela": [
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Orlando Magic: Jonathan Isaac - Out (Knee)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
+     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
+     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
+     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
+    ],
+    "basq_quartos": [
+     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
+     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
+     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
+     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
+     "[alta] [19/12 | Reuters] NBA roundup: Jalen Suggs’ career night spurs Magic to win over Nets",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | Reuters] Giannis Antetokounmpo, Heat cruise past struggling Kings",
+     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Sacramento Kings em situação de back-to-back, jogando ontem contra o Miami Heat [alta]",
+      "Orlando Magic sem suas principais estrelas lesionadas, incluindo Paolo Banchero e Franz Wagner [alta]",
+      "Projeção de ritmo de 99.3 posses aponta para uma expectativa de 221 pontos totais pelo modelo de eficiência [alta]"
+     ],
+     "analise": "O confronto reúne duas equipes com desfalques importantes e dinâmicas de eficiência distintas, sendo o Sacramento em back-to-back e péssima defesa fora de casa (117.1 por 100 posses). Apesar das ausências de peso no Orlando Magic, o ritmo projetado e a fragilidade defensiva dos Kings criam valor nas linhas moderadas de Over. A linha de 216.5 oferece EV positivo suficiente para validação pelo método quantitativo.",
+     "prob_final": 0.543,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.78,
+     "resumo": "Marginal (54.3%): Over 216.5 com EV positivo frente à Pinnacle.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:47:06.209660+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -1260,23 +1123,7 @@
     "p_final": 0.5022,
     "ev_ajustado": 0.0245,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Trabzonspor é 3º colocado com média de 2,71 gols feitos em casa e forte pressão torcedora de 34 mil pessoas [alta | ESPN].",
-      "Probabilidade Shin da Pinnacle aponta EV+ de +2.6% no Over 8.5 e +2.5% no Over 9.5 perante as odds da Unibet [alta | Pinnacle].",
-      "Sem confirmação de desfalques defensivos ou ofensivos titulares que alterem o volume de jogo [alta | ESPN]."
-     ],
-     "analise": "O Trabzonspor entra focado na briga pelo título e costuma impor ritmo ofensivo forte atuando em seus domínios. As probabilidades desajustadas da Pinnacle frente à Unibet indicam EV positivo para as linhas de escanteios Over 8.5 e Over 9.5. Como não há fatos concretos de desfalques relevantes que reduzam a produção ofensiva, o padrão do método é mantido para ambas as entradas.",
-     "prob_final": 0.502,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.99,
-     "resumo": "Over 9.5 escanteios apresenta EV+ de 2,5% na odd 2.04 da Unibet.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-21T11:08:23.693418+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (soccer/tur.1)",
     "ultimos_5": [
      "Trabzonspor: 2026-11-30 W 1-0 fora vs Goztepe; 2026-12-06 W 3-0 casa vs Çorum FK; 2026-12-10 W 2-0 casa vs Jablonec; 2026-12-13 L 3-1 fora vs Fenerbahce; 2026-12-17 L 2-1 fora vs Red Star Belgrade",
      "Kocaelispor: 2026-11-07 W 2-0 fora vs Eyupspor; 2026-11-21 D 2-2 casa vs Fenerbahce; 2026-11-29 W 1-0 fora vs Çorum FK; 2026-12-06 D 2-2 fora vs Erzurum BB; 2026-12-13 W 2-1 casa vs Genclerbirligi"
@@ -1288,23 +1135,6 @@
     ],
     "lesoes": [],
     "escalacoes": [],
-    "xg": [
-     "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
-     "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | BBC] Tottenham agree to sell Richarlison to Trabzonspor",
-     "[alta] [21/12 | The New York Times] Trabzonspor strike €12m Richarlison deal with Tottenham, striker yet to agree to move",
-     "[alta] [21/12 | The New York Times] Kocaelispor vs Trabzonspor Box Score - December 21, 2026 - The Athletic",
-     "[média] [21/12 | The Telegraph] Richarlison to leave Tottenham for Trabzonspor in £10m deal",
-     "[média] [21/12 | Yahoo Sports] 🚨 BREAKING: Trabzonspor 'reach agreement' with Spurs to sign Richarlison",
-     "[alta] [21/12 | The New York Times] Fenerbahce Istanbul vs Kocaelispor Box Score - November 21, 2026 - The Athletic",
-     "[alta] [20/12 | The New York Times] Erzurumspor FK vs Kocaelispor Box Score - December 06, 2026 - The Athletic",
-     "[alta] [19/12 | ESPN] Istanbul BB 2-0 Kocaelispor (16 Aug, 2026) Team Stats - ESPN (UK)",
-     "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
-     "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
-    ],
     "contexto_tabela": [
      "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
      "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
@@ -1314,18 +1144,571 @@
      "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
     ],
     "arbitro": [],
-    "fonte": "ESPN (soccer/tur.1)"
+    "xg": [
+     "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
+     "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [21/12 | BBC] Tottenham agree to sell Richarlison to Trabzonspor",
+     "[alta] [21/12 | ESPN Brasil] Tottenham e Trabzonspor têm princípio de acordo por Richarlison",
+     "[alta] [21/12 | The Guardian] Tottenham agree €10m deal with Trabzonspor for sale of Richarlison",
+     "[alta] [21/12 | The New York Times] Trabzonspor strike €12m Richarlison deal with Tottenham, striker yet to agree to move",
+     "[alta] [21/12 | The New York Times] Kocaelispor vs Trabzonspor Box Score - December 21, 2026 - The Athletic",
+     "[alta] [21/12 | The New York Times] Fenerbahce Istanbul vs Kocaelispor Box Score - November 21, 2026 - The Athletic",
+     "[alta] [20/12 | The New York Times] Erzurumspor FK vs Kocaelispor Box Score - December 06, 2026 - The Athletic",
+     "[alta] [19/12 | ESPN] Istanbul BB 2-0 Kocaelispor (16 Aug, 2026) Team Stats - ESPN (UK)",
+     "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
+     "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Trabzonspor ocupa a 3ª posição com 34 pontos e forte campanha em casa na Süper Lig [alta - ESPN]",
+      "Kocaelispor está na 7ª colocação com 27 pontos, mantendo desempenho competitivo como visitante [alta - ESPN]",
+      "Notícias sobre negociação envolvendo Richarlison ainda não afetam a escalação para esta partida [alta - BBC]"
+     ],
+     "analise": "O Trabzonspor busca encostar no topo da Süper Lig empurrado por sua forte torcida em casa, enquanto o Kocaelispor faz campanha sólida no meio da tabela. As linhas de escanteio refletem o volume esperado para equipes com bom rendimento ofensivo recente. O mercado apresenta EV+ real validado pelas cotações da Pinnacle, sem desfalques confirmados que alterem a dinâmica das cobranças de canto.",
+     "prob_final": 0.502,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.99,
+     "resumo": "Oportunidade confirmada no Over 9.5 escanteios considerando o EV+ ajustado.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:41:36.237210+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "inicio": "2026-12-22T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754478",
+   "sport_key": "basketball_nba",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Sacramento Kings",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 217.5",
+   "odd": 1.89,
+   "odd_justa": 1.846,
+   "prob": 0.5417,
+   "ev": 0.0239,
+   "stake": 67.08,
+   "stake_pct": 0.0067,
+   "unidades": 0.67,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 217.5": 1.862,
+     "Under 217.5": 1.99
+    },
+    "prob_justa": {
+     "Over 217.5": 0.5173,
+     "Under 217.5": 0.4827
+    },
+    "melhores": {
+     "Over 217.5": {
+      "odd": 1.89,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 217.5": {
+      "odd": 1.92,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 221.8,
+     "prob_over_perfil": 0.5988
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5173,
+    "p_modelo": null,
+    "p_final": 0.5173,
+    "ev_ajustado": -0.0224,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
+     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
+    ],
+    "tabela": [
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Orlando Magic: Jonathan Isaac - Out (Knee)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
+     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
+     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
+     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
+    ],
+    "basq_quartos": [
+     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
+     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
+     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
+     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
+     "[alta] [19/12 | Reuters] NBA roundup: Jalen Suggs’ career night spurs Magic to win over Nets",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | Reuters] Giannis Antetokounmpo, Heat cruise past struggling Kings",
+     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Sacramento Kings em situação de back-to-back, jogando ontem contra o Miami Heat [alta]",
+      "Orlando Magic sem suas principais estrelas lesionadas, incluindo Paolo Banchero e Franz Wagner [alta]",
+      "Projeção de ritmo de 99.3 posses aponta para uma expectativa de 221 pontos totais pelo modelo de eficiência [alta]"
+     ],
+     "analise": "O confronto reúne duas equipes com desfalques importantes e dinâmicas de eficiência distintas, sendo o Sacramento em back-to-back e péssima defesa fora de casa (117.1 por 100 posses). Apesar das ausências de peso no Orlando Magic, o ritmo projetado e a fragilidade defensiva dos Kings criam valor nas linhas moderadas de Over. A linha de 216.5 oferece EV positivo suficiente para validação pelo método quantitativo.",
+     "prob_final": 0.517,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.86,
+     "resumo": "Sem valor ideal (-2.2% EV ajustado pelas probabilidades de mercado).",
+     "fato_contra": "",
+     "confianca": "baixa"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:47:06.209683+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "inicio": "2026-12-22T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754478",
+   "sport_key": "basketball_nba",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Sacramento Kings",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 218.5",
+   "odd": 1.97,
+   "odd_justa": 1.925,
+   "prob": 0.5195,
+   "ev": 0.0234,
+   "stake": 60.36,
+   "stake_pct": 0.006,
+   "unidades": 0.6,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 218.5": 1.952,
+     "Under 218.5": 1.917
+    },
+    "prob_justa": {
+     "Over 218.5": 0.4953,
+     "Under 218.5": 0.5047
+    },
+    "melhores": {
+     "Over 218.5": {
+      "odd": 1.97,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 218.5": {
+      "odd": 1.84,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 221.8,
+     "prob_over_perfil": 0.5759
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.4953,
+    "p_modelo": null,
+    "p_final": 0.4953,
+    "ev_ajustado": -0.0242,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
+     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
+    ],
+    "tabela": [
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Orlando Magic: Jonathan Isaac - Out (Knee)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
+     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
+     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
+     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
+    ],
+    "basq_quartos": [
+     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
+     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
+     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
+     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
+     "[alta] [19/12 | Reuters] NBA roundup: Jalen Suggs’ career night spurs Magic to win over Nets",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | Reuters] Giannis Antetokounmpo, Heat cruise past struggling Kings",
+     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Sacramento Kings em situação de back-to-back, jogando ontem contra o Miami Heat [alta]",
+      "Orlando Magic sem suas principais estrelas lesionadas, incluindo Paolo Banchero e Franz Wagner [alta]",
+      "Projeção de ritmo de 99.3 posses aponta para uma expectativa de 221 pontos totais pelo modelo de eficiência [alta]"
+     ],
+     "analise": "O confronto reúne duas equipes com desfalques importantes e dinâmicas de eficiência distintas, sendo o Sacramento em back-to-back e péssima defesa fora de casa (117.1 por 100 posses). Apesar das ausências de peso no Orlando Magic, o ritmo projetado e a fragilidade defensiva dos Kings criam valor nas linhas moderadas de Over. A linha de 216.5 oferece EV positivo suficiente para validação pelo método quantitativo.",
+     "prob_final": 0.495,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.95,
+     "resumo": "Sem valor: EV negativo na linha de 218.5.",
+     "fato_contra": "Probabilidade implícita de mercado abaixo do preço justo da Pinnacle com EV negativo de -2.4% [alta]",
+     "confianca": "baixa"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:47:06.209688+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "La Liga",
+   "jogo": "Athletic Bilbao x Real Betis",
+   "inicio": "2026-12-21T20:00:00Z",
+   "casa": "1xBet",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028209156",
+   "sport_key": "soccer_spain_la_liga",
+   "casa_time": "Athletic Bilbao",
+   "fora_time": "Real Betis",
+   "origem": "odds_api",
+   "mercado": "totals",
+   "selecao": "Over 2.5",
+   "odd": 1.71,
+   "odd_justa": 1.673,
+   "prob": 0.5977,
+   "ev": 0.0221,
+   "stake": 77.89,
+   "stake_pct": 0.0078,
+   "unidades": 0.78,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 2.5": 1.629,
+     "Under 2.5": 2.39
+    },
+    "prob_justa": {
+     "Over 2.5": 0.5977,
+     "Under 2.5": 0.4023
+    },
+    "melhores": {
+     "Over 2.5": {
+      "odd": 1.63,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 2.5": {
+      "odd": 2.23,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "busca": "dirigida",
+   "analise": {
+    "p_mercado": 0.5977,
+    "p_modelo": 0.5374,
+    "p_final": 0.5796,
+    "ev_ajustado": -0.0088,
+    "selo": "descartada",
+    "fonte": "ESPN (soccer/esp.1)",
+    "ultimos_5": [
+     "Athletic Club: 2026-12-01 W 2-0 fora vs Numancia; 2026-12-06 D 1-1 casa vs Real Madrid; 2026-12-09 W 5-0 fora vs Rayo Vallecano; 2026-12-13 D 1-1 fora vs Deportivo; 2026-12-17 W 6-0 fora vs Granada",
+     "Real Betis: 2026-12-01 W 3-1 fora vs CD Extremadura; 2026-12-06 W 6-5 fora vs Atlético Madrid; 2026-12-09 D 0-0 casa vs Como; 2026-12-12 D 1-1 casa vs Racing Santander; 2026-12-15 W 3-0 fora vs Zamora CF"
+    ],
+    "tabela": [
+     "Real Betis: 4º, 31 pts em 16 jogos, saldo +5"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Real Betis: 4º com 31 pts (rodada 16/38) - confortável na zona de vaga (Champions League)"
+    ],
+    "mando": [
+     "Real Betis fora de casa (8 jogos): 1.88 gols feitos e 1.62 sofridos por jogo (no geral 1.75 x 1.44) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 38%) | 33% dos gols feitos e 31% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "xg": [
+     "Ath Bilbao (últimos 6 jogos): 1.50 gols pró e 1.33 contra por jogo; xG 2.12 pró e 0.94 contra",
+     "Betis (últimos 6 jogos): 2.00 gols pró e 1.50 contra por jogo; xG 1.61 pró e 1.70 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [19/12 | Yahoo Sports] PREVIEW | Athletic Bilbao vs Real Betis: team news, lineups, predictions (La Liga 21/12)",
+     "[média] [20/12 | LANCE!] Tempo Real | Athletic Bilbao x Betis",
+     "[baixa] [19/12 | Transfermarkt] Match Centre - SD Ponferradina : Bilbao Athletic",
+     "[baixa] [18/12 | Transfermarkt] Athletic Bilbao - Real Betis Sevilla prediction & tips 21.12.2026",
+     "[baixa] [17/12 | Transfermarkt] Athletic Bilbao",
+     "[alta] [21/12 | BBC] Athletic Club vs Real Betis: Spanish La Liga stats & head-to-head",
+     "[alta] [20/12 | ESPN Deportes] En Español-Athletic Club vs. Real Betis 21/12/26 - Mira Partido en vivo",
+     "[alta] [18/12 | The New York Times] Castellón vs Real Betis Box Score - January 05, 2027 - The Athletic",
+     "[baixa] [19/12 | Transfermarkt] Real Betis Balompié"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Real Betis fora de casa apresenta média alta de 1.88 gols feitos e 1.62 sofridos (ESPN)",
+      "Probabilidade de mercado da Pinnacle para o Over 2.5 aponta odd justa de 1.629",
+      "EV ajustado da linha Over 2.5 em 1.71 ficou negativo (-0.9%) devido ao preço oferecido"
+     ],
+     "analise": "O confronto reúne duas equipes com médias ofensivas elevadas, mas o mercado da Pinnacle já precifica fortemente o Over 2.5 com base na probabilidade implícita. Com um EV ajustado ligeiramente negativo e o preço da 1xBet sem margem de valor real, a aposta perde o apelo matemático.",
+     "prob_final": 0.58,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.75,
+     "resumo": "Over 2.5 sem valor na odd de 1.71 devido ao preço ajustado da Pinnacle.",
+     "fato_contra": "EV ajustado negativo (-0.9%) com preço justo da Pinnacle em 1.629 para o Over 2.5",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:45:22.592601+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "inicio": "2026-12-22T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754478",
+   "sport_key": "basketball_nba",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Sacramento Kings",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 219.5",
+   "odd": 2.06,
+   "odd_justa": 2.017,
+   "prob": 0.4957,
+   "ev": 0.0212,
+   "stake": 49.97,
+   "stake_pct": 0.005,
+   "unidades": 0.5,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 219.5": 2.04,
+     "Under 219.5": 1.826
+    },
+    "prob_justa": {
+     "Over 219.5": 0.4713,
+     "Under 219.5": 0.5287
+    },
+    "melhores": {
+     "Over 219.5": {
+      "odd": 2.06,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 219.5": {
+      "odd": 1.77,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 221.8,
+     "prob_over_perfil": 0.5528
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.4713,
+    "p_modelo": null,
+    "p_final": 0.4713,
+    "ev_ajustado": -0.0292,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
+     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
+    ],
+    "tabela": [
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Orlando Magic: Jonathan Isaac - Out (Knee)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
+     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
+     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
+     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
+    ],
+    "basq_quartos": [
+     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
+     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
+     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
+     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
+     "[alta] [19/12 | Reuters] NBA roundup: Jalen Suggs’ career night spurs Magic to win over Nets",
+     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | Reuters] Giannis Antetokounmpo, Heat cruise past struggling Kings",
+     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Sacramento Kings em situação de back-to-back, jogando ontem contra o Miami Heat [alta]",
+      "Orlando Magic sem suas principais estrelas lesionadas, incluindo Paolo Banchero e Franz Wagner [alta]",
+      "Projeção de ritmo de 99.3 posses aponta para uma expectativa de 221 pontos totais pelo modelo de eficiência [alta]"
+     ],
+     "analise": "O confronto reúne duas equipes com desfalques importantes e dinâmicas de eficiência distintas, sendo o Sacramento em back-to-back e péssima defesa fora de casa (117.1 por 100 posses). Apesar das ausências de peso no Orlando Magic, o ritmo projetado e a fragilidade defensiva dos Kings criam valor nas linhas moderadas de Over. A linha de 216.5 oferece EV positivo suficiente para validação pelo método quantitativo.",
+     "prob_final": 0.471,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.04,
+     "resumo": "Sem valor: EV fortemente negativo na linha de 219.5.",
+     "fato_contra": "Probabilidade implícita de mercado inferior ao limiar necessário, gerando EV de -2.9% [alta]",
+     "confianca": "baixa"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T11:47:06.209691+00:00",
+    "com_escalacao": false
    }
   }
  ],
- "cota_restante": "372",
+ "cota_restante": "360",
  "cota_usada": "128",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-21T11:02:55.470880+00:00",
-  "revisao": true,
-  "analisadas": 10,
+  "rodou": "2026-12-21T11:38:31.761098+00:00",
+  "revisao": false,
+  "analisadas": 13,
   "confirmadas": 2,
-  "descartadas": 8
+  "descartadas": 11
  }
 }
