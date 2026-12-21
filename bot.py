@@ -768,16 +768,24 @@ def _preco_api(d, it, casar, excl):
     return melhor
 
 
-def divisao_buscas(cfg, agora):
-    """Divide a cota extra entre as duas buscas do dia (08:00 e 17:00 de Brasília).
-    Devolve (teto de créditos acumulado até esta busca, corte): de manhã gasta até metade e os jogos de Ambas Marcam que
-    começam depois do corte ficam para a busca das 17:00; à tarde o teto é o do dia inteiro e não há corte."""
+def dividir_btts(cfg, metodo_btts, uso, agora):
+    """Escolhe os melhores jogos de Ambas Marcam do dia (maior chance de "Sim" na Pinnacle, até btts_jogos_dia) e divide
+    pelas buscas das 08:00 e 17:00: cada jogo é consultado na busca do horário dele, então o horário com os melhores
+    jogos leva mais. Devolve (jogos para consultar agora, jogos que ficam para as 17:00, teto de créditos até esta busca)."""
     limite = int(cfg.get("odds_api_extra_creditos_dia", 8))
+    ini = lambda m: datetime.fromisoformat(m["base"]["inicio"].replace("Z", "+00:00"))
     br = agora.astimezone(TZ_BR)
+    vagas = max(0, int(cfg.get("btts_jogos_dia", 5)) - uso.get("btts", 0))
+    cand = [m for m in metodo_btts if m["base"]["jogo"] not in uso["jogos"] and ini(m) > agora
+            and ini(m).astimezone(TZ_BR).date() == br.date()]
+    melhores = sorted(cand, key=lambda m: -m["p_sim"])[:vagas]
     if br.hour >= 13:
-        return limite, None
-    h, m = map(int, cfg.get("btts_corte_noite", "18:30").split(":"))  # folga: o GitHub atrasa a busca das 17:00 até ~1h
-    return limite // 2, br.replace(hour=h, minute=m, second=0, microsecond=0)
+        return melhores, [], limite
+    h, mi = map(int, cfg.get("btts_corte_noite", "18:30").split(":"))  # folga: o GitHub atrasa a busca das 17:00 até ~1h
+    corte = br.replace(hour=h, minute=mi, second=0, microsecond=0)
+    cedo, noite = [m for m in melhores if ini(m) <= corte], [m for m in melhores if ini(m) > corte]
+    # créditos: os da noite ficam reservados; o que sobra do Ambas Marcam (outros mercados) é meio a meio
+    return cedo, noite, len(cedo) + max(0, limite - len(melhores)) // 2
 
 
 def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
@@ -793,7 +801,8 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
     uso = json.loads(BTTS_USO.read_text(encoding="utf-8")) if BTTS_USO.exists() else {}
     if uso.get("dia") != hoje:
         uso = {"dia": hoje, "usadas": 0, "jogos": []}
-    limite, corte = divisao_buscas(cfg, datetime.now(timezone.utc))
+    agora = datetime.now(timezone.utc)
+    btts_agora, btts_noite, limite = dividir_btts(cfg, metodo_btts, uso, agora)
     try:
         cota = int(float(r.get("cota_restante")))
     except (TypeError, ValueError):
@@ -801,14 +810,17 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
     dias_rest = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
     reserva = dias_rest * int(cfg.get("cota_reserva_por_dia", 12)) + 15
     excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])] + ["pinnacle"]  # Pinnacle é a referência, não a casa
-    agora = datetime.now(timezone.utc)
     from analista import casar
+    print(f"Ambas Marcam: {len(btts_agora)} jogo(s) nesta busca, {len(btts_noite)} para as 17:00 ({len(metodo_btts)} no método)")
     # agrupa por jogo; prioridade: método Ambas Marcam, depois o que ficou mais perto do EV mínimo
     por_jogo = {}
-    for m in metodo_btts:
+    for m in btts_agora:
         por_jogo.setdefault(m["base"]["jogo"], {"base": m["base"], "itens": [], "prio": 1.0})["itens"].append(
             {"base": m["base"], "mercado": "btts", "selecao": "Sim", "p": m["p_sim"], "info": m["info"]})
+    com_btts = {m["base"]["jogo"] for m in btts_agora + btts_noite}
     for q in quase_valor:
+        if q["base"]["jogo"] in com_btts:
+            continue  # jogo do Ambas Marcam: a consulta custa 1 crédito e garante a vaga dos outros
         g = por_jogo.setdefault(q["base"]["jogo"], {"base": q["base"], "itens": [], "prio": -1.0})
         g["itens"].append(q)
         g["prio"] = max(g["prio"], q["ev_kambi"])
@@ -818,9 +830,6 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
         b = g["base"]
         ini = datetime.fromisoformat(b["inicio"].replace("Z", "+00:00"))
         if jogo in uso["jogos"] or ini <= agora or ini.astimezone(TZ_BR).date() != hoje_br:
-            continue
-        if corte and ini > corte and any(it["mercado"] == "btts" for it in g["itens"]):
-            print(f"  {jogo}: Ambas Marcam fica para a busca das 17:00")
             continue
         mercs = sorted({MERC_API[it["mercado"]] for it in g["itens"]})
         if uso["usadas"] + len(mercs) > limite or (cota is not None and cota - len(mercs) < reserva):
@@ -840,6 +849,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
             continue
         uso["usadas"] += len(mercs)
         uso["jogos"].append(jogo)
+        uso["btts"] = uso.get("btts", 0) + ("btts" in mercs)
         consultas += 1
         if rest is not None:
             r["cota_restante"] = rest
