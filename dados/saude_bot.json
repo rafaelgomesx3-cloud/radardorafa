@@ -1,20 +1,21 @@
 {
  "2026-12-21": {
   "Unibet (Kambi)": {
-   "ok": 1346,
+   "ok": 1376,
    "recusas": 0,
-   "falhas": 41,
+   "falhas": 42,
    "poupadas": 0
   },
   "Pinnacle": {
-   "ok": 1884,
-   "recusas": 26,
+   "ok": 1927,
+   "recusas": 28,
    "falhas": 0,
    "poupadas": 19,
-   "ultima": "21/12 17:40 HTTP 401",
+   "ultima": "21/12 17:56 HTTP 401",
    "quais": {
     "/leagues/2627/matchups (sem cópia no cache)": 1,
-    "/leagues/1835/matchups (sem cópia no cache)": 1
+    "/leagues/1835/matchups (sem cópia no cache)": 2,
+    "/leagues/2630/matchups (sem cópia no cache)": 1
    }
   }
  }
