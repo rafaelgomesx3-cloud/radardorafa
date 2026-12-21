@@ -64,7 +64,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p dados
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds"
+          if [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds --so-publicar"
+          elif [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
           elif [ "${{ github.event.schedule }}" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
           elif [ "${{ github.event.schedule }}" = "0 20 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
           else FLAGS="--alertar --analisar"; fi

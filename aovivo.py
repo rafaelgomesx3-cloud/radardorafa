@@ -47,10 +47,13 @@ def atualizar_favoritos(fav):
     """Guarda a odd pré-jogo da Pinnacle de cada jogo das 20 ligas (antes de começar)."""
     agora = datetime.now(timezone.utc)
     for nome, pin_id, *_ in coletor.LIGAS:
+        if coletor.liga_vazia(pin_id):
+            continue  # liga parada: volta a ser consultada em 3 h
         try:
             jogos = coletor.pinnacle(pin_id)
         except Exception:
             continue
+        coletor.marcar_vazia(pin_id, not jogos)
         for j in jogos.values():
             try:
                 ini = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))

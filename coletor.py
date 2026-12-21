@@ -67,6 +67,23 @@ RECUSAS = (401, 403, 429, 451)
 _FONTE = {}   # fonte -> {"seguidas": n, "ate": relógio monotônico até quando fica em descanso}
 _SAUDE = {}   # fonte -> contagem desde a última gravação
 
+# 401 da Pinnacle (causa achada em 21/12/2026): a API só responde sem autorização quando a Cloudflare tem uma cópia guardada
+# (até 15 min). Sem cópia, a consulta chega à origem e volta 401 "No authorization token provided". Acontece mais em liga
+# parada, que quase ninguém abre: por isso liga sem jogos fica VAZIA_SEG sem ser consultada pelos favoritos.
+VAZIA_SEG = 3 * 3600
+_VAZIAS = {}  # id da liga na Pinnacle -> relógio monotônico em que foi vista sem jogos
+
+
+def marcar_vazia(liga_id, vazia=True):
+    if vazia:
+        _VAZIAS[liga_id] = time.monotonic()
+    else:
+        _VAZIAS.pop(liga_id, None)
+
+
+def liga_vazia(liga_id):
+    return liga_id in _VAZIAS and time.monotonic() - _VAZIAS[liga_id] < VAZIA_SEG
+
 
 class EmDescanso(RuntimeError):
     pass
@@ -120,6 +137,14 @@ def _json(url, timeout=25):
             raise
         c["recusas"] += 1
         c["ultima"] = f"{datetime.now(TZ_BR):%d/%m %H:%M} HTTP {e.code}"
+        try:
+            corpo = e.read(300).decode("utf-8", "replace")
+        except Exception:
+            corpo = ""
+        motivo = "sem cópia no cache" if e.code == 401 and "No authorization token" in corpo else f"HTTP {e.code}"
+        qual = f"{url.split('?')[0].replace(PIN, '').replace(KAMBI, '')} ({motivo})"
+        c.setdefault("quais", {})[qual] = c.get("quais", {}).get(qual, 0) + 1
+        print(f"RECUSA {f}: HTTP {e.code} em {qual}", flush=True)
         est["seguidas"] += 1
         n = est["seguidas"] - (0 if e.code == 429 else 1)
         if n > 0:
@@ -154,7 +179,11 @@ def guardar_saude(arq):
     for f, c in _SAUDE.items():
         d = dia.setdefault(f, {})
         for k, v in c.items():
-            d[k] = v if k == "ultima" else d.get(k, 0) + v
+            if k == "quais":
+                for q, n in v.items():
+                    d.setdefault(k, {})[q] = d.get(k, {}).get(q, 0) + n
+            else:
+                d[k] = v if k == "ultima" else d.get(k, 0) + v
     arq.parent.mkdir(exist_ok=True)
     arq.write_text(json.dumps(tudo, ensure_ascii=False, indent=1), encoding="utf-8")
     _SAUDE.clear()
@@ -540,6 +569,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
         except Exception as e:
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
                 AGENDA_COMPLETA = False
+            else:
+                marcar_vazia(pin_id)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
         kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (fim_dia if so_hoje else agora + timedelta(days=7))]
         if not kev:

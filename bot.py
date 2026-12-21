@@ -1208,7 +1208,11 @@ if __name__ == "__main__":
         print(f"{a['ev']*100:5.1f}%  {a['odd']:>5}  (justa {a['odd_justa']})  {a['selecao']:<20} {a['jogo']:<35} {a['casa']}  R$ {a['stake']}")
     for e in r["erros"]:
         print("ERRO", e)
-    if cfg.get("coletor_gratis") and not r["demo"]:  # nossa API grátis: Pinnacle + Kambi, 20 ligas, sem cota
+    # rodada pedida pelo monitor: só confere resultados e publica o site (não consulta Pinnacle/Unibet nem registra apostas)
+    so_publicar = "--so-publicar" in sys.argv and sem_odds
+    if so_publicar:
+        print("Modo só publicar: sem coleta de odds")
+    if cfg.get("coletor_gratis") and not r["demo"] and not so_publicar:  # nossa API grátis: Pinnacle + Kambi, 20 ligas, sem cota
         try:
             import coletor
             extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True))
@@ -1235,7 +1239,9 @@ if __name__ == "__main__":
         print(f"Pareceres da IA anotados na planilha: {anotar_pareceres(r['apostas'] + pend)}")
         CACHE.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Analista: {r['analista']}")
-    if not r["demo"]:
+    if so_publicar:
+        print(f"Planilha: {liquidar(cfg)} resultado(s) preenchido(s).")
+    elif not r["demo"]:
         antes = len(r["apostas"])
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
         print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
@@ -1246,7 +1252,7 @@ if __name__ == "__main__":
             print(f"Histórico da IA: {historico_ia.conferir()} resultado(s) de apostas fora da planilha")
         except Exception as e:
             print(f"histórico da IA: {e}")
-    if not r["demo"] and cfg.get("coletor_gratis"):
+    if not r["demo"] and cfg.get("coletor_gratis") and not so_publicar:
         try:  # odds pré-jogo da Pinnacle para o monitor ao vivo saber quem é o favorito
             import aovivo
             aovivo.atualizar_favoritos(aovivo._ler(aovivo.FAVORITOS, {}))

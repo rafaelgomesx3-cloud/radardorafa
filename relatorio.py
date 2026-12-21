@@ -85,9 +85,11 @@ def risco_bloqueio():
     for arq in ("saude_aovivo.json", "saude_bot.json"):
         for dia, fontes in (_ler(arq) or {}).items():
             for f, c in fontes.items():
-                d = dias.setdefault(f, {}).setdefault(dia, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0, "ultimas": []})
+                d = dias.setdefault(f, {}).setdefault(dia, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0, "ultimas": [], "quais": {}})
                 for k in ("ok", "recusas", "falhas", "poupadas"):
                     d[k] += c.get(k, 0)
+                for q, n in (c.get("quais") or {}).items():
+                    d["quais"][q] = d["quais"].get(q, 0) + n
                 if c.get("ultima"):
                     d["ultimas"].append(c["ultima"])
     l = [("", False), ("RISCO DE BLOQUEIO (Unibet e Pinnacle):", True)]
@@ -101,6 +103,8 @@ def risco_bloqueio():
             l.append((f"  {f} {dia[8:]}/{dia[5:7]}: {nivel} | {d['ok']} aceitas, {d['recusas']} recusadas ({taxa:.1f}%), {d['falhas']} outras falhas"
                       + (f", {d['poupadas']} poupadas no descanso" if d["poupadas"] else "")
                       + (f" | última recusa {', '.join(d['ultimas'])}" if d["ultimas"] else ""), False))
+            for q, n in sorted(d["quais"].items(), key=lambda t: -t[1])[:8]:
+                l.append((f"    {n}x {q}", False))
     return l
 
 
