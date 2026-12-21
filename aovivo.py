@@ -16,6 +16,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import barradas
+import confirmar
 import bot
 import aovivo_nba
 import tenis
@@ -755,6 +756,7 @@ def checar(cfg, fav, avisados):
                             _msg(cfg, ("⭐ Super favorito" if tipo == "SUPER FAVORITO" else "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
                                  rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
     barradas.FILA += [x[0] for x in sombra[1]]
+    barradas.CANDS += sombra[1]
     return reais[1]
 
 
@@ -920,7 +922,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1119,6 +1121,7 @@ def main(minutos):
             guardar_no_github()
             ult_git = time.monotonic()
         try:
+            barradas.CANDS.clear()
             al = checar(cfg, fav, avisados)
             if cfg.get("aovivo_nba", True):
                 try:
@@ -1127,6 +1130,20 @@ def main(minutos):
                         al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")
                 except Exception as ex:
                     print(f"nba ao vivo: {ex}", flush=True)
+            try:  # preço velho: as melhores ganham uma segunda chance com o preço de agora (até N por dia)
+                planilha = _ler(PLAN_AV, []) if al or barradas.CANDS else []
+                al = [x for x in al if not confirmar.repetida(x[0], [p for p in planilha if p.get("confirmada")])]
+                novas = confirmar.tentar(cfg, barradas.CANDS, planilha + [x[0] for x in al],
+                                         bot.ler_planilha() if barradas.CANDS else [])
+                for linha, _ in novas:
+                    barradas.FILA[:] = [p for p in barradas.FILA if (p["evento_id"], p["mercado"], p["selecao"], p["detectada"])
+                                        != (linha["evento_id"], linha["mercado"], linha["selecao"], linha["detectada"])]
+                    if linha["esporte"] == "Basquete":
+                        i = int(linha["evento_id"][1:])
+                        por_jogo_nba[i] = por_jogo_nba.get(i, 0) + 1
+                al += novas
+            except Exception as ex:
+                print(f"confirmação ao vivo: {type(ex).__name__}", flush=True)
             try:
                 if barradas.gravar():
                     print("barradas pela trava do preço velho: anotadas em silêncio", flush=True)

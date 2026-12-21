@@ -406,4 +406,5 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                           + (f" (folga de {folga:.0f} pts sobre a linha)" if folga is not None else "")
                                           + (f"; {fortes[0]}" if fortes else ""), False)]))
     barradas.FILA += [x[0] for x in sombra[2]]
+    barradas.CANDS += sombra[2]
     return reais[2]

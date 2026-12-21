@@ -1,0 +1,166 @@
+"""Confirmação ao vivo pela The Odds API: a aposta barrada por preço velho da Pinnacle ganha uma segunda chance com o preço
+da própria Pinnacle gerado há segundos. Cada confirmação gasta 1 crédito; o máximo por dia fica em aovivo_confirma_dia."""
+import json
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import bot
+import coletor
+from analista import casar
+
+ARQ = Path(__file__).resolve().parent / "dados" / "confirmacoes_aovivo.json"
+MERC = {("Futebol", "totals"): "alternate_totals", ("Futebol", "gols_1t"): "alternate_totals_h1", ("Futebol", "h2h"): "h2h",
+        ("Futebol", "escanteios"): "alternate_totals_corners", ("Basquete", "totals"): "alternate_totals", ("Basquete", "h2h"): "h2h",
+        ("Basquete", "spreads"): "alternate_spreads", ("Basquete", "pontos_time"): "alternate_team_totals"}
+# vantagem falsa que cada minuto de atraso cria no Over do futebol (medido em 21/12/2026 com jogos ao vivo)
+FALSO_MIN = {"totals": 0.016, "escanteios": 0.016, "gols_1t": 0.036}
+_EVENTOS = {}  # sport_key -> (hora, lista de jogos); essa lista não gasta crédito
+_PAUSA = {"ate": 0.0}
+
+
+def _uso():
+    # o "dia" vira às 6h de Brasília: a noite da NBA conta inteira no mesmo dia
+    dia = (datetime.now(bot.TZ_BR) - timedelta(hours=6)).date().isoformat()
+    try:
+        u = json.loads(ARQ.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        u = {}
+    if u.get("dia") != dia:
+        u = {"dia": dia, "usadas": 0, "futebol": 0, "jogos": {}, "log": u.get("log", [])}
+    return u
+
+
+def vale_gastar(p):
+    """Descontada a vantagem falsa do atraso, ainda pode haver valor? (só o Over do futebol infla sempre para o mesmo lado)"""
+    idade = p.get("idade_justa")
+    if idade is None:
+        return False
+    if p["esporte"] == "Futebol" and p["selecao"].startswith("Over "):
+        return p["ev"] - FALSO_MIN.get(p["mercado"], 0) * idade / 60 > 0
+    return True
+
+
+def chance_justa(p, d, agora):
+    """(chance justa, idade em segundos) da aposta p na resposta da The Odds API, ou None."""
+    sel, m = p["selecao"], p["mercado"]
+    alvo = MERC[(p["esporte"], m)]
+    mk = next((k for b in d.get("bookmakers", []) if b.get("key") == "pinnacle" for k in b.get("markets", []) if k.get("key") == alvo), None)
+    if not mk:
+        return None
+    idade = max(0.0, (agora - datetime.fromisoformat(mk["last_update"].replace("Z", "+00:00"))).total_seconds())
+    lado_de = lambda nome: "Draw" if nome == "Draw" else casar(nome, [p["casa_time"], p["fora_time"]], 0.6)
+    odds, meu = {}, None
+    if m == "h2h":
+        odds, meu = {lado_de(o["name"]): o["price"] for o in mk["outcomes"]}, sel
+        if len(odds) != (3 if p["esporte"] == "Futebol" else 2):
+            return None
+    elif m == "spreads":
+        nome, linha = sel.rsplit(" ", 1)
+        meu = nome
+        for o in mk["outcomes"]:
+            t = lado_de(o["name"])
+            if t and abs(float(o["point"]) - (float(linha) if t == nome else -float(linha))) < 1e-6:
+                odds[t] = o["price"]
+    else:
+        resto, linha = sel.rsplit(" ", 1)
+        time_, meu = resto.rsplit(" ", 1) if m == "pontos_time" else (None, resto)
+        for o in mk["outcomes"]:
+            if abs(float(o["point"]) - float(linha)) < 1e-6 and (not time_ or lado_de(o.get("description") or "") == time_):
+                odds[o["name"]] = o["price"]
+    if meu not in odds or None in odds or len(odds) != (3 if m == "h2h" and p["esporte"] == "Futebol" else 2):
+        return None
+    return coletor._shin(odds)[meu], idade
+
+
+def _atualizar(cfg, p, msg, pj, idade):
+    """Aposta e mensagem com o preço justo novo."""
+    ev = pj * p["odd"] - 1
+    if p["esporte"] == "Futebol":
+        frac = min(ev / (p["odd"] - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
+        stake, txt = cfg["banca"] * frac, f"{frac * 100:.1f}% da banca = R$ {cfg['banca'] * frac:.0f}"
+    else:
+        un = 0.5 if ev < 0.06 else 1.0 if ev < 0.10 else 1.5
+        stake = un * cfg.get("unidade", 100)
+        frac, txt = stake / cfg["banca"], f"{un:g} un = R$ {stake:.0f}"
+    novo = dict(p, odd_justa=round(1 / pj, 3), ev=round(ev, 4), stake=round(stake, 2), stake_pct=round(frac, 4),
+                idade_justa=round(idade), idade_velha=p.get("idade_justa"), confirmada=True)
+    minima = 1 / pj * (1 + cfg.get("aovivo_ev_minimo", 0.03))
+    linhas = [(f"EV {ev * 100:.1f}% · {txt}", b) if t.startswith("EV ") else (re.sub(r"mín [\d.]+", f"mín {minima:.2f}", t), b)
+              for t, b in msg if not t.startswith("➕")]  # as outras linhas não foram confirmadas
+    return novo, linhas
+
+
+def cabe(cfg, p, pend):
+    """Ainda há espaço nos tetos de exposição (jogo e dia)? Sem espaço o alerta não sairia: não gasta crédito."""
+    ch, dia = bot.chave_jogo(p), bot.dia_br(p)
+    livre = min(cfg["banca"] * cfg.get("exposicao_max_jogo", 0.05) - sum(x["stake"] for x in pend if bot.chave_jogo(x) == ch),
+                cfg["banca"] * cfg.get("exposicao_max_dia", 0.30) - sum(x["stake"] for x in pend if bot.dia_br(x) == dia))
+    return livre >= cfg.get("unidade", 100) * 0.2
+
+
+def tentar(cfg, cands, plan, pre=()):
+    """Confirma as melhores candidatas [(aposta, mensagem)] dentro da cota do dia. Devolve as que viram alerta de verdade."""
+    lote, agora = [c for c in cands if c[1]], time.monotonic()
+    cands.clear()
+    teto = int(cfg.get("aovivo_confirma_dia", 7))
+    if not lote or not teto or not cfg.get("api_key") or agora < _PAUSA["ate"]:
+        return []
+    uso, out = _uso(), []
+    pend = [x for x in list(pre) + plan if x.get("resultado") == "pendente"]
+    for p, msg in sorted(lote, key=lambda c: -c[0]["ev"]):
+        jogo, fut = p["evento_id"], p["esporte"] == "Futebol"
+        if uso["usadas"] >= teto or (fut and uso["futebol"] >= cfg.get("aovivo_confirma_futebol", 4)) or uso["jogos"].get(jogo, 0) >= 2:
+            continue
+        if (p["esporte"], p["mercado"]) not in MERC or not vale_gastar(p) or repetida(p, plan):
+            continue
+        if not fut and sum(x["evento_id"] == jogo for x in plan + [o[0] for o in out]) >= 2:
+            continue  # teto de entradas por jogo do basquete
+        if not cabe(cfg, p, pend + [o[0] for o in out]):
+            p["confirmacao"] = "sem espaço no teto de exposição"
+            continue
+        try:
+            sk = p["sport_key"]
+            if sk not in _EVENTOS or agora - _EVENTOS[sk][0] > 1800:
+                _EVENTOS[sk] = (agora, bot._get(f"/sports/{sk}/events", {"apiKey": cfg["api_key"]})[0])
+            ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+            ev = next((e for e in _EVENTOS[sk][1] if casar(p["casa_time"], [e["home_team"]], 0.6) and casar(p["fora_time"], [e["away_team"]], 0.6)
+                       and abs((datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) - ini).total_seconds()) <= 3 * 3600), None)
+            if not ev:
+                p["confirmacao"] = "jogo fora da The Odds API"
+                continue
+            d, resta, _ = bot._get(f"/sports/{sk}/events/{ev['id']}/odds", {"apiKey": cfg["api_key"], "bookmakers": "pinnacle",
+                                   "markets": MERC[(p["esporte"], p["mercado"])], "oddsFormat": "decimal"})
+        except Exception as e:  # nunca imprime a URL: ela leva a chave
+            cod = getattr(e, "code", "")
+            print(f"confirmação ao vivo: {type(e).__name__} {cod}", flush=True)
+            if cod in (401, 429):
+                _PAUSA["ate"] = agora + 3600  # cota acabou ou chave recusada: não insiste
+                break
+            continue
+        uso["usadas"] += 1
+        uso["futebol"] += fut
+        uso["jogos"][jogo] = uso["jogos"].get(jogo, 0) + 1
+        r = chance_justa(p, d, datetime.now(timezone.utc))
+        parado = any(x in str(p["minuto"]) for x in ("intervalo", "fim do", "técnico"))
+        minimo = cfg.get("aovivo_ev_minimo", 0.03) if fut or parado else cfg.get("nba_ev_rolando", 0.06)
+        maximo = cfg.get("desajuste_ev_maximo", 0.25) if "desajustada" in p["tipo"] else cfg.get("ev_maximo", 0.15)
+        ev_novo = r and r[0] * p["odd"] - 1
+        ok = bool(r and r[1] <= cfg.get("aovivo_idade_max_seg", 60) and minimo <= ev_novo <= maximo)
+        p["confirmacao"] = "linha sem preço" if not r else f"EV {ev_novo * 100:.1f}% com preço de {r[1]:.0f} s"
+        uso["log"] = (uso["log"] + [{"hora": datetime.now(timezone.utc).isoformat()[:19], "esporte": p["esporte"], "jogo": p["jogo"], "mercado": p["mercado"],
+                      "selecao": p["selecao"], "odd": p["odd"], "ev_velho": p["ev"], "idade_velha": p.get("idade_justa"),
+                      "ev_novo": None if not r else round(ev_novo, 4), "idade_nova": None if not r else round(r[1]), "alertou": ok}])[-300:]
+        print(f"confirmação {uso['usadas']}/{teto}: {p['jogo']} {p['selecao']} @ {p['odd']} | EV {p['ev'] * 100:.1f}% -> {p['confirmacao']}"
+              f" | {'ALERTA' if ok else 'segue barrada'} | créditos {resta}", flush=True)
+        ARQ.write_text(json.dumps(uso, ensure_ascii=False, indent=1), encoding="utf-8")
+        if ok:
+            out.append(_atualizar(cfg, p, msg, *r))
+    return out
+
+
+def repetida(p, plan):
+    """A mesma aposta já foi alertada (mesma linha, ou outra linha com o mesmo placar)?"""
+    return any(x["evento_id"] == p["evento_id"] and bot.posicao(x) == bot.posicao(p)
+               and (x["selecao"] == p["selecao"] or x.get("placar_alerta") == p.get("placar_alerta")) for x in plan)

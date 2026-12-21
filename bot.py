@@ -929,7 +929,8 @@ def limite_creditos(cfg, cota, usadas, hoje_br):
     if cota is None:
         return min(maximo, 8)
     dias = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
-    return max(0, min(maximo, (cota + usadas) // dias))
+    ao_vivo = int(cfg.get("aovivo_confirma_dia", 0))  # reservado para as confirmações do monitor ao vivo (confirmar.py)
+    return max(0, min(maximo, (cota + usadas) // dias - ao_vivo))
 
 
 def dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda=None):

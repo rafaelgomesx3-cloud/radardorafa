@@ -17,6 +17,7 @@ def ler(arq):
 AVISADOS = ler(ARQ_AV)  # listas próprias: a aposta barrada não pode impedir o alerta de verdade minutos depois
 POR_JOGO = {}
 FILA = []
+CANDS = []  # (aposta, mensagem) desta volta, para a confirmação pela The Odds API (confirmar.py)
 
 
 def gravar():
