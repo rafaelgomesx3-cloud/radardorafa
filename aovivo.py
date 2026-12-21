@@ -994,12 +994,14 @@ def conferir_disponibilidade():
     disp = _ler(bot.DISPONIBILIDADE, {})
     alvo = {"5": [], "15": []}
     for p in _planilha_pre():
-        if p.get("resultado") != "pendente" or "kambi" not in p.get("casa", "").lower() or not p.get("detectada"):
-            continue
+        if p.get("resultado") != "pendente" or "kambi" not in p.get("casa", "").lower() or not p.get("registrada"):
+            continue  # "detectada" repete a hora da última busca completa; só "registrada" é a hora real da aposta
         if datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) <= agora:
             continue  # jogo começou: a odd pré-jogo não existe mais
-        idade = (agora - datetime.fromisoformat(p["detectada"].replace("Z", "+00:00"))).total_seconds() / 60
+        idade = (agora - datetime.fromisoformat(p["registrada"].replace("Z", "+00:00"))).total_seconds() / 60
         d = disp.get(bot.chave_fech(p), {})
+        if d.get("registrada") != p["registrada"]:
+            d = {}  # a aposta saiu da planilha e voltou: mede de novo
         if "5" not in d and 5 <= idade < 14:
             alvo["5"].append((p, idade))
         elif "15" not in d and 15 <= idade < 40:
@@ -1013,7 +1015,9 @@ def conferir_disponibilidade():
             ch = bot.chave_fech(p)
             if ch not in odds:
                 continue
-            disp.setdefault(ch, {"odd_alerta": p["odd"]})[k] = {"odd": odds[ch], "min": round(idade)}
+            if disp.get(ch, {}).get("registrada") != p["registrada"]:
+                disp[ch] = {"odd_alerta": p["odd"], "registrada": p["registrada"]}
+            disp[ch][k] = {"odd": odds[ch], "min": round(idade)}
             n += 1
     if n:
         bot.DISPONIBILIDADE.write_text(json.dumps(disp, ensure_ascii=False, indent=1), encoding="utf-8")

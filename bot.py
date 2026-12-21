@@ -429,8 +429,8 @@ def aplicar_disponibilidade(plan):
         return plan
     for p in plan:
         d = disp.get(chave_fech(p))
-        if not d:
-            continue
+        if not d or d.get("registrada") != p.get("registrada"):
+            continue  # sem medida, ou medida de quando a aposta entrou antes, saiu e voltou
         for k in ("5", "15"):
             if k in d:
                 odd = d[k].get("odd")
@@ -621,7 +621,7 @@ def registrar_planilha(res):
         vistos.add(chave)
         plan.append({**{k: a[k] for k in ("evento_id", "sport_key", "esporte", "liga", "jogo", "casa_time", "fora_time",
                                           "inicio", "mercado", "selecao", "casa", "odd", "odd_justa", "prob", "ev", "stake")},
-                     "detectada": res["atualizado"], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0,
+                     "detectada": res["atualizado"], "registrada": agora.isoformat(), "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0,
                      "selo": (a.get("analise") or {}).get("selo", ""),
                      "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
@@ -647,7 +647,7 @@ def registrar_planilha(res):
     cortadas |= fracas
     if cortadas:  # linha cortada pelo limite também não vai para o Telegram
         res["apostas"] = [a for a in res["apostas"] if (a.get("evento_id"), a["mercado"], a["selecao"]) not in cortadas]
-        novas = sum(1 for p in plan if p.get("detectada") == res["atualizado"])
+        novas = sum(1 for p in plan if p.get("registrada") == agora.isoformat())
     plan = equilibrar_exposicao(plan, cfg)
     st = {(p["evento_id"], p["mercado"], p["selecao"]): p["stake"] for p in plan}
     for a in res["apostas"]:  # o alerta do Telegram sai com o stake já equilibrado

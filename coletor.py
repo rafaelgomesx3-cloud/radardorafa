@@ -912,9 +912,11 @@ def conferir_kambi(apostas):
             try:
                 cache[eid] = kambi_ofertas({"id": eid[1:], "homeName": p["casa_time"], "awayName": p["fora_time"]})
                 time.sleep(0.15)
-            except Exception:
-                cache[eid] = None  # evento saiu do ar
+            except Exception as e:  # só 404 quer dizer que o evento saiu do ar; falha de rede ou descanso não é "odd sumiu"
+                cache[eid] = None if getattr(e, "code", None) == 404 else False
         of = cache[eid]
+        if of is False:
+            continue
         try:
             out[bot.chave_fech(p)] = odd_kambi(p, of) if of else None
         except Exception:
