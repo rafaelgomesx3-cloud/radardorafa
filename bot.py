@@ -400,7 +400,7 @@ def confirmadas_basquete(apostas, cfg):
     return out
 
 
-def mais_fortes_basquete(plan, cfg, agora=None):
+def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     """Basquete pré-jogo: 1 linha por posição, basquete_max_jogo por jogo e basquete_max_dia por dia, pela ordem do EV contra
     a Pinnacle (o mercado não pesa; as barradas pela IA com fato concreto vão para o fim). Jogo que já começou e aposta já
     avisada no Telegram não saem e ocupam vaga. Devolve (plano, chaves cortadas)."""
@@ -412,8 +412,10 @@ def mais_fortes_basquete(plan, cfg, agora=None):
     except (OSError, ValueError):
         avisadas = set()
     basq = [p for p in plan if p.get("esporte") == "Basquete"]
+    # só disputa vaga a aposta registrada NESTA rodada: a de rodada anterior já está no site (o usuário pode ter apostado)
+    rodada = (rodada or agora).isoformat()
     livre = lambda p: (p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora
-                       and f"{p['jogo']}|{p['mercado']}|{p['selecao']}" not in avisadas)
+                       and f"{p['jogo']}|{p['mercado']}|{p['selecao']}" not in avisadas and (p.get("registrada") or "") >= rodada)
     pos, jogo, dia = set(), {}, {}
 
     def ocupa(p):
@@ -685,7 +687,7 @@ def registrar_planilha(res):
             p["ev_pinnacle"] = atuais[k]
         elif p["resultado"] == "pendente" and p.get("ev_pinnacle") is None and p.get("esporte") == "Basquete" and p["mercado"] in ("h2h", "spreads"):
             p["ev_pinnacle"] = p["ev"]  # vencedor e handicap nunca usam o perfil da NBA: o EV anotado já é o da Pinnacle
-    plan, fracas = mais_fortes_basquete(plan, cfg, agora)
+    plan, fracas = mais_fortes_basquete(plan, cfg, agora, agora)
     plan, cortadas = limitar_linhas(plan, cfg, agora)
     cortadas |= fracas
     if cortadas:  # linha cortada pelo limite também não vai para o Telegram
@@ -1423,6 +1425,10 @@ if __name__ == "__main__":
         print(f"Analista: {r['analista']}")
     if so_publicar:
         print(f"Planilha: {liquidar(cfg)} resultado(s) preenchido(s).")
+        if not r["demo"]:  # o site não pode mostrar aposta que os filtros cortaram (o cache é de antes deles)
+            r["apostas"] = valor_em_todos_metodos(confirmadas_basquete(r["apostas"], cfg), cfg)
+            na_planilha = {(p["evento_id"], p["mercado"], p["selecao"]) for p in ler_planilha()}
+            r["apostas"] = [a for a in r["apostas"] if a.get("esporte") != "Basquete" or (a.get("evento_id"), a["mercado"], a["selecao"]) in na_planilha]
     elif not r["demo"]:
         r["apostas"] = valor_em_todos_metodos(confirmadas_basquete(r["apostas"], cfg), cfg)
         antes = len(r["apostas"])

@@ -166,7 +166,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         return []
     alertas, ev_min, ev_max = [], cfg.get("aovivo_ev_minimo", 0.03), cfg.get("ev_maximo", 0.15)
     reais, sombra = (avisados, por_jogo, alertas), (barradas.AVISADOS, barradas.POR_JOGO, [])
-    acompanhado = False
+    acompanhado, ofertas = False, {}
     for x, reto in ((x, r) for x in evs for r in (True, False)):
         if reto:
             acompanhado = False
@@ -216,7 +216,9 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if por_jogo.get(e["id"], 0) >= 2:
             continue  # teto de entradas por jogo
         try:
-            of = coletor.kambi_ofertas(e)
+            if e["id"] not in ofertas:  # uma consulta por jogo, mesmo com as duas passadas
+                ofertas[e["id"]] = coletor.kambi_ofertas(e)
+            of = ofertas[e["id"]]
         except Exception:
             coletor.RITMO["falha"] = True
             continue

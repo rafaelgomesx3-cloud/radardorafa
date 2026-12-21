@@ -568,9 +568,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
             kev = kambi_eventos(kpath)
         except Exception as e:
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
-                AGENDA_COMPLETA = False
-            else:
-                marcar_vazia(pin_id)
+                AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
         kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (fim_dia if so_hoje else agora + timedelta(days=7))]
         if not kev:

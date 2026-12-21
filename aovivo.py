@@ -52,7 +52,9 @@ def atualizar_favoritos(fav):
             continue  # liga parada: volta a ser consultada em 3 h
         try:
             jogos = coletor.pinnacle(pin_id)
-        except Exception:
+        except Exception as e:
+            if getattr(e, "code", None) == 401 or "401" in str(e):  # liga parada sem cópia em cache: não insiste por 3 h
+                coletor.marcar_vazia(pin_id)
             continue
         coletor.marcar_vazia(pin_id, not jogos)
         for j in jogos.values():
@@ -119,7 +121,17 @@ def pinnacle_ao_vivo():
     return {k: j for k, j in out.items() if j["h2h"] or j["gols"] or j["escanteios"]}
 
 
+_K_VOLTA = {}  # evento -> totais da Kambi desta volta (as duas passadas do jogo acompanhado usam a mesma consulta)
+
+
 def kambi_totais_ao_vivo(evento_id):
+    if evento_id in _K_VOLTA:
+        return _K_VOLTA[evento_id]
+    _K_VOLTA[evento_id] = _kambi_totais_ao_vivo(evento_id)
+    return _K_VOLTA[evento_id]
+
+
+def _kambi_totais_ao_vivo(evento_id):
     """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro) e "gols_1t"."""
     d = coletor._json(f"{coletor.KAMBI}/betoffer/event/{evento_id}.json?lang=en_GB&market=GB")
     out = {"gols": {}, "escanteios": {}, "gols_1t": {}}
@@ -496,6 +508,7 @@ def _stake(cfg, evp, odd):
 
 
 def checar(cfg, fav, avisados):
+    _K_VOLTA.clear()
     d = coletor._json(KAMBI_LIVE)
     pin = None
     alertas = []

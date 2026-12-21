@@ -14,7 +14,8 @@ LIGAS = ["soccer_uefa_champs_league", "soccer_epl", "soccer_spain_la_liga", "soc
          "basketball_nba"]
 CUSTO = {"Futebol": 60, "Basquete": 95}  # créditos estimados por jogo a cada 90 s
 JOGOS = {}  # evento_id -> {"estado", "mudou", "ult", "linhas", "gerado"}
-VAZIO = {}  # esporte -> consultas seguidas sem preço: para de gastar se o mercado não existir
+VAZIO = {}  # esporte -> consultas seguidas sem preço
+VAZIO_ATE = {}  # esporte -> pausa (monotonic) após 10 vazias seguidas: volta a tentar depois de 30 min
 
 
 def _vaga(cfg, uso, eid, esporte):
@@ -57,7 +58,11 @@ def _consultar(cfg, uso, j, eid, esporte, p):
         linhas.setdefault(float(o["point"]), {})[o["name"].lower()] = o["price"]
     j["linhas"] = {l: x for l, x in linhas.items() if set(x) == {"over", "under"}}
     j["gerado"] = datetime.fromisoformat(mk["last_update"].replace("Z", "+00:00")) if mk else None
+    j["buscado"] = datetime.now(timezone.utc)
     VAZIO[esporte] = 0 if j["linhas"] else VAZIO.get(esporte, 0) + 1
+    if VAZIO[esporte] >= 10:
+        VAZIO[esporte], VAZIO_ATE[esporte] = 0, time.monotonic() + 1800
+        print(f"acompanhamento ({esporte}): 10 consultas sem preço seguidas, pausa de 30 min", flush=True)
 
 
 def precos(cfg, esporte, sport_key, eid, casa, fora, inicio, estado=None, calmo=False):
@@ -76,7 +81,7 @@ def precos(cfg, esporte, sport_key, eid, casa, fora, inicio, estado=None, calmo=
     vence = j["ult"] is None or t - j["ult"] >= espera - 10  # folga: o monitor passa a cada ~30 s
     if j["mudou_t"] is not None and j["ult"] is not None and j["ult"] < j["mudou_t"] + 15:  # gol: dá 15 s para a Pinnacle reabrir
         vence = t >= j["mudou_t"] + 15
-    if vence and t >= confirmar._PAUSA["ate"] and VAZIO.get(esporte, 0) < 10:
+    if vence and t >= confirmar._PAUSA["ate"] and t >= VAZIO_ATE.get(esporte, 0):
         uso = confirmar._uso()
         try:
             vaga = _vaga(cfg, uso, eid, esporte)
@@ -88,8 +93,10 @@ def precos(cfg, esporte, sport_key, eid, casa, fora, inicio, estado=None, calmo=
             _consultar(cfg, uso, j, eid, esporte, {"sport_key": sport_key, "casa_time": casa, "fora_time": fora, "inicio": inicio, "jogo": f"{casa} x {fora}"})
     if not j["linhas"] or not j["gerado"] or (j["mudou"] and j["gerado"] < j["mudou"]):
         return None
-    idade = max(0.0, (datetime.now(timezone.utc) - j["gerado"]).total_seconds())
-    return (j["linhas"], idade) if idade <= 150 else None
+    agora = datetime.now(timezone.utc)
+    # idade = desde a consulta (+10 s de atraso da The Odds API), nunca acima da última mudança da Pinnacle
+    idade = max(0.0, min((agora - j["gerado"]).total_seconds(), (agora - j.get("buscado", j["gerado"])).total_seconds() + 10))
+    return (j["linhas"], idade) if idade <= cfg.get("aovivo_idade_max_seg", 60) else None  # fora da trava: vale o caminho normal
 
 
 def futebol(cfg, sport_key, ev, gc, gf, calmo):
