@@ -1158,8 +1158,6 @@ def main(minutos):
             if al:
                 plan = _ler(PLAN_AV, [])
             pre = bot.ler_planilha() if al else []
-            cap_j = cfg["banca"] * cfg.get("exposicao_max_jogo", 0.05)
-            cap_d = cfg["banca"] * cfg.get("exposicao_max_dia", 0.30)
             for linha, linhas in al:
                 # regra do projeto: a mesma aposta em no máximo N linhas (padrão 2 no basquete)
                 n_max = bot.limite_linhas(cfg, linha)
@@ -1167,14 +1165,8 @@ def main(minutos):
                     print(f"limite de {n_max} linhas, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
                     continue
                 # equilíbrio de capital: pré-jogo + ao vivo do mesmo jogo somados não passam do teto por jogo
-                ch = bot.chave_jogo(linha)
-                pend = [p for p in pre + plan if p.get("resultado") == "pendente"]
-                usado = sum(p["stake"] for p in pend if bot.chave_jogo(p) == ch)
-                dia = bot.dia_br(linha)
-                usado_dia = sum(p["stake"] for p in pend if bot.dia_br(p) == dia)
-                livre = round(min(cap_j - usado, cap_d - usado_dia), 2)
+                livre, qual = bot.livre_aovivo(cfg, linha, pre, plan)
                 if livre < cfg.get("unidade", 100) * 0.2:
-                    qual = "do jogo" if cap_j - usado <= cap_d - usado_dia else "do dia"
                     print(f"teto {qual} atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
                     continue
                 if linha["stake"] > livre:

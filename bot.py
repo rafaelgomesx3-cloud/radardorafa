@@ -455,6 +455,20 @@ def dia_br(p):
     return (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - timedelta(hours=3)).date().isoformat()
 
 
+def livre_aovivo(cfg, p, pre, vivo):
+    """(R$ livres para a aposta ao vivo p, teto que limita): por jogo e por dia somando o pré-jogo, e dentro da parte do
+    teto diário reservada ao vivo (exposicao_aovivo_dia). Só contam as pendentes."""
+    b, ch, dia = cfg["banca"], chave_jogo(p), dia_br(p)
+    pre, vivo = ([x for x in l if x.get("resultado") == "pendente"] for l in (pre, vivo))
+    soma = lambda l, f, v: sum(x["stake"] for x in l if f(x) == v)
+    opcoes = [(b * cfg.get("exposicao_max_jogo", 0.05) - soma(pre + vivo, chave_jogo, ch), "do jogo"),
+              (b * cfg.get("exposicao_max_dia", 0.30) - soma(pre + vivo, dia_br, dia), "do dia")]
+    if cfg.get("exposicao_aovivo_dia"):
+        opcoes.append((b * cfg["exposicao_aovivo_dia"] - soma(vivo, dia_br, dia), "do ao vivo"))
+    livre, qual = min(opcoes)
+    return round(livre, 2), qual
+
+
 def equilibrar_exposicao(plan, cfg, agora=None):
     """Equilíbrio de capital: no máximo exposicao_max_jogo da banca por jogo (linhas do mesmo jogo são correlacionadas)
     e exposicao_max_dia por dia. Quando passa, o stake é dividido proporcional ao Kelly de cada linha (que já pesa o EV).
@@ -463,6 +477,7 @@ def equilibrar_exposicao(plan, cfg, agora=None):
     agora = agora or datetime.now(timezone.utc)
     banca = cfg["banca"]
     cap_j, cap_d = banca * cfg.get("exposicao_max_jogo", 0.05), banca * cfg.get("exposicao_max_dia", 0.30)
+    cap_d -= banca * cfg.get("exposicao_aovivo_dia", 0)  # parte do teto diário reservada aos alertas ao vivo
     ini = lambda p: datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
     pend = [p for p in plan if p["resultado"] == "pendente"]
     fut = [p for p in pend if ini(p) > agora]

@@ -92,12 +92,9 @@ def _atualizar(cfg, p, msg, pj, idade):
     return novo, linhas
 
 
-def cabe(cfg, p, pend):
-    """Ainda há espaço nos tetos de exposição (jogo e dia)? Sem espaço o alerta não sairia: não gasta crédito."""
-    ch, dia = bot.chave_jogo(p), bot.dia_br(p)
-    livre = min(cfg["banca"] * cfg.get("exposicao_max_jogo", 0.05) - sum(x["stake"] for x in pend if bot.chave_jogo(x) == ch),
-                cfg["banca"] * cfg.get("exposicao_max_dia", 0.30) - sum(x["stake"] for x in pend if bot.dia_br(x) == dia))
-    return livre >= cfg.get("unidade", 100) * 0.2
+def cabe(cfg, p, pre, vivo):
+    """Ainda há espaço nos tetos de exposição? Sem espaço o alerta não sairia: não gasta crédito."""
+    return bot.livre_aovivo(cfg, p, pre, vivo)[0] >= cfg.get("unidade", 100) * 0.2
 
 
 def tentar(cfg, cands, plan, pre=()):
@@ -108,7 +105,6 @@ def tentar(cfg, cands, plan, pre=()):
     if not lote or not teto or not cfg.get("api_key") or agora < _PAUSA["ate"]:
         return []
     uso, out = _uso(), []
-    pend = [x for x in list(pre) + plan if x.get("resultado") == "pendente"]
     for p, msg in sorted(lote, key=lambda c: -c[0]["ev"]):
         jogo, fut = p["evento_id"], p["esporte"] == "Futebol"
         if uso["usadas"] >= teto or (fut and uso["futebol"] >= cfg.get("aovivo_confirma_futebol", 4)) or uso["jogos"].get(jogo, 0) >= 2:
@@ -117,7 +113,7 @@ def tentar(cfg, cands, plan, pre=()):
             continue
         if not fut and sum(x["evento_id"] == jogo for x in plan + [o[0] for o in out]) >= 2:
             continue  # teto de entradas por jogo do basquete
-        if not cabe(cfg, p, pend + [o[0] for o in out]):
+        if not cabe(cfg, p, list(pre), plan + [o[0] for o in out]):
             p["confirmacao"] = "sem espaço no teto de exposição"
             continue
         try:
