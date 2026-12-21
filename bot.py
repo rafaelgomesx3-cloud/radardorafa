@@ -1088,6 +1088,25 @@ def limite_creditos(cfg, cota, usadas, hoje_br, usada_mes=None):
     return max(0, min(maximo, (cota + usadas) // dias - ao_vivo))
 
 
+def usa_cota(cfg, sem_odds, args, agora=None):
+    """As buscas (08:00 e 17:00) e as revisões de 2 em 2 h podem gastar a cota da The Odds API; push e "só publicar" não.
+    De madrugada não gasta: o limite do dia é o mesmo, e com o dia andando há mais jogos e mercados abertos."""
+    if not sem_odds:
+        return True
+    hora = (agora or datetime.now(timezone.utc)).astimezone(TZ_BR).hour
+    return bool("--analisar" in args and cfg.get("odds_api_nas_revisoes", True) and hora >= int(cfg.get("odds_api_hora_inicio", 8)))
+
+
+def atualizar_cota(cfg, r):
+    """Lê a cota de agora (a consulta /sports é grátis): na revisão, a que está no cache é a da busca anterior."""
+    try:
+        _, resta, usada = _get("/sports", {"apiKey": cfg["api_key"]})
+        if resta is not None:
+            r["cota_restante"], r["cota_usada"] = resta, usada
+    except Exception as e:
+        print(f"cota da The Odds API: {type(e).__name__}")
+
+
 def dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda=None):
     """Escolhe os melhores jogos de Ambas Marcam do dia (maior chance de "Sim" na Pinnacle, até btts_jogos_dia) e divide
     pelas buscas das 08:00 e 17:00: cada jogo é consultado na busca do horário dele, então o horário com os melhores
@@ -1136,6 +1155,8 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
     except (TypeError, ValueError):
         usada_mes = None
     limite = limite_creditos(cfg, cota, uso["usadas"], hoje_br, usada_mes)
+    if uso["usadas"] >= limite:
+        return f"limite do dia já usado ({uso['usadas']}/{limite} créditos)"
     btts_agora, btts_noite, teto, corte = dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda)
     excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])] + ["pinnacle"]  # Pinnacle é a referência, não a casa
     from analista import casar
@@ -1342,8 +1363,9 @@ if __name__ == "__main__":
             r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
             r["erros"] = r.get("erros", []) + errs
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
-            # só nas duas buscas do dia (08:00 e 17:00); as revisões de 2 em 2 h não gastam cota
-            if not sem_odds:
+            if usa_cota(cfg, sem_odds, sys.argv):
+                if sem_odds:
+                    atualizar_cota(cfg, r)
                 print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR, coletor.ESCANTEIOS_PIN, coletor.AGENDA if coletor.AGENDA_COMPLETA else None)}")
         except Exception as e:
             print(f"API grátis falhou: {e}")
