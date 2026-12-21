@@ -342,6 +342,48 @@ def ev_pinnacle(a):
     return round((p * a["odd"] - 1) * mi.get("fator_ev", 1), 4)
 
 
+def _sem_margem(odds):
+    """Probabilidades justas por três contas clássicas: multiplicativa, aditiva e potência."""
+    inv = [1 / o for o in odds]
+    soma, n = sum(inv), len(inv)
+    a, b = 0.2, 5.0
+    for _ in range(60):  # potência: acha k com soma(inv ** k) = 1
+        k = (a + b) / 2
+        a, b = (k, b) if sum(x ** k for x in inv) > 1 else (a, k)
+    return [x / soma for x in inv], [x - (soma - 1) / n for x in inv], [x ** k for x in inv]
+
+
+def ev_minimo_metodos(a):
+    """Menor EV da aposta entre as contas de tirar a margem da Pinnacle (Shin e as três acima). None = sem os preços da
+    Pinnacle para conferir (chutes e finalizações, que usam modelo próprio)."""
+    mi = a.get("mercado_info") or {}
+    ref = mi.get("odds_referencia") or {}
+    if a.get("por_modelo") or a["selecao"] not in ref or len(ref) < 2 or any(not o or o <= 1 for o in ref.values()):
+        return None
+    i = list(ref).index(a["selecao"])
+    evs = [(p[i] * a["odd"] - 1) * mi.get("fator_ev", 1) for p in _sem_margem(list(ref.values()))]
+    return round(min(evs + [ev_pinnacle(a)]), 4)
+
+
+def valor_em_todos_metodos(apostas, cfg):
+    """Pré-jogo de futebol e basquete: só segue a aposta com o EV mínimo em todas as contas. Corta principalmente zebra,
+    onde o valor depende da fórmula escolhida."""
+    if not cfg.get("valor_todos_metodos", True):
+        return apostas
+    out = []
+    for a in apostas:
+        if a.get("esporte") in ("Futebol", "Basquete"):
+            ev = ev_minimo_metodos(a)
+            if ev is not None:
+                a["ev_min_metodos"] = ev
+                if ev < cfg["ev_minimo"]:
+                    continue
+        out.append(a)
+    if len(out) != len(apostas):
+        print(f"Valor em todas as contas: {len(apostas) - len(out)} aposta(s) reprovada(s)")
+    return out
+
+
 def confirmadas_basquete(apostas, cfg):
     """Basquete pré-jogo: só segue a aposta com valor também contra a Pinnacle pura, em qualquer mercado."""
     if not cfg.get("basquete_so_fortes", True):
@@ -631,6 +673,7 @@ def registrar_planilha(res):
                         if (a.get("analise") or {}).get("parecer") else {}),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
                      **({"ev_pinnacle": a["ev_pinnacle"]} if a.get("ev_pinnacle") is not None else {}),
+                     **({"ev_min_metodos": a["ev_min_metodos"]} if a.get("ev_min_metodos") is not None else {}),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
         novas += 1
@@ -1316,7 +1359,7 @@ if __name__ == "__main__":
     if so_publicar:
         print(f"Planilha: {liquidar(cfg)} resultado(s) preenchido(s).")
     elif not r["demo"]:
-        r["apostas"] = confirmadas_basquete(r["apostas"], cfg)
+        r["apostas"] = valor_em_todos_metodos(confirmadas_basquete(r["apostas"], cfg), cfg)
         antes = len(r["apostas"])
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
         print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
