@@ -1,0 +1,25 @@
+{
+ "2026-12-21": {
+  "groq": {
+   "ok": 1,
+   "erro": 1,
+   "modelos": {
+    "Groq (openai/gpt-oss-120b)": 1
+   },
+   "ultimo_erro": "HTTP Error 429: Too Many Requests"
+  },
+  "gpt": {
+   "ok": 0,
+   "erro": 1,
+   "modelos": {},
+   "ultimo_erro": "Expecting value: line 1 column 1 (char 0)"
+  },
+  "gemini": {
+   "ok": 2,
+   "erro": 0,
+   "modelos": {
+    "Gemini (gemini-3.5-flash-lite)": 2
+   }
+  }
+ }
+}

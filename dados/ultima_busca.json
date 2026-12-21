@@ -1,697 +1,284 @@
 {
  "atualizado": "2026-12-21T20:27:59.973493+00:00",
  "demo": false,
- "eventos_analisados": 17,
+ "eventos_analisados": 25,
  "esportes": [],
  "apostas": [
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Brooklyn Nets x Portland Trail Blazers",
-   "inicio": "2026-12-22T00:30:00Z",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "inicio": "2026-12-22T00:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754479",
+   "evento_id": "k1028754478",
    "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "Portland Trail Blazers",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Sacramento Kings",
    "origem": "coletor",
    "mercado": "totals",
-   "selecao": "Over 218.5",
-   "odd": 1.84,
-   "odd_justa": 1.737,
-   "prob": 0.5757,
-   "ev": 0.0594,
-   "stake": 176.69,
-   "stake_pct": 0.0177,
-   "unidades": 1.77,
+   "selecao": "Over 214.5",
+   "odd": 1.78,
+   "odd_justa": 1.685,
+   "prob": 0.5934,
+   "ev": 0.0562,
+   "stake": 180.15,
+   "stake_pct": 0.018,
+   "unidades": 1.8,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 218.5": 1.769,
-     "Under 218.5": 2.13
+     "Over 214.5": 1.725,
+     "Under 214.5": 2.2
     },
     "prob_justa": {
-     "Over 218.5": 0.5479,
-     "Under 218.5": 0.4521
+     "Over 214.5": 0.5626,
+     "Under 214.5": 0.4374
     },
     "melhores": {
-     "Over 218.5": {
-      "odd": 1.84,
+     "Over 214.5": {
+      "odd": 1.78,
       "casa": "Unibet (Kambi)"
      },
-     "Under 218.5": {
-      "odd": 1.97,
+     "Under 214.5": {
+      "odd": 2.05,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 224.6,
-     "prob_over_perfil": 0.6407
+     "pontos_esperados": 221.8,
+     "prob_over_perfil": 0.6652
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5479,
+    "p_mercado": 0.5626,
     "p_modelo": null,
-    "p_final": 0.5479,
-    "ev_ajustado": 0.0081,
+    "p_final": 0.5626,
+    "ev_ajustado": 0.0014,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Brooklyn Nets está em situação de back-to-back, tendo jogado ontem (ESPN)",
-      "Brooklyn Nets possui desfalques importantes confirmados por descanso ou lesão, incluindo Trey Murphy III e Mikel Brown Jr. (ESPN)",
-      "Portland Trail Blazers joga desfalcado de Damian Lillard (ESPN)"
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
      ],
-     "analise": "O confronto reúne o Brooklyn Nets em back-to-back e o Portland Trail Blazers, com projeção de ritmo moderado e médias combinadas que apontam para uma pontuação em torno de 225 pontos. As linhas mais baixas oferecem valor matemático real devido à eficiência defensiva ruim dos Nets somada ao pace dos Blazers, superando a precificação da Pinnacle. Contudo, o cansaço dos mandantes e os desfalques pesados de ambas as equipes limitam a margem nas linhas mais altas.",
-     "prob_final": 0.548,
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
+     "prob_final": 0.563,
      "veredito": "APOSTAR",
-     "odd_minima": 1.82,
-     "resumo": "Over 218.5 apresenta leve valor positivo no preço atual. Aposta Marginal.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:29:12.279663+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-13 L 115-105 casa vs Boston Celtics; 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards",
-     "Portland Trail Blazers: 2026-12-11 L 129-95 fora vs Dallas Mavericks; 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets"
-    ],
-    "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Egor Demin - Day-To-Day (Hip)",
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Mikel Brown Jr. - Out (Rest)",
-     "Brooklyn Nets: Trey Murphy III - Out (Rest)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "Portland Trail Blazers: Jrue Holiday - Day-To-Day (Shoulder)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Blazers Get Jrue Holiday Injury Update Ahead of Nets Game",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[alta] [20/12 | NBA.com] Highlights: Washington Wizards at Brooklyn Nets",
-     "[alta] [20/12 | NBA.com] Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets.",
-     "[média] [21/12 | Yahoo Sports] Trail Blazers Announce Jrue Holiday Injury Update Before Nets Game",
-     "[média] [19/12 | Yahoo Sports] Damian Lillard Headlines Latest Portland Trail Blazers Injury Report vs. Hornets",
-     "[alta] [20/12 | NBA.com] PHOTOS » Trail Blazers 119 vs. Charlotte Hornets 108 on December 19, 2026",
-     "[alta] [20/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 119, Charlotte Hornets 108 | Dec. 19, 2026",
-     "[alta] [20/12 | NBA.com] Ja Morant Highlights (31 Points, 7 Assists) | Trail Blazers 119, Hornets 108 | Dec. 19, 2026"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.1 posses/jogo | ataque 110.4 pts/100 posses | defesa 115.5 sofridos/100 | saldo -5.1/100 | eFG 54.3% | TS 58.2% | 3PT 37.2% | perdas 16.4% das posses | reb. ofensivos 11.2 | lances livres tentados 24.9/jogo",
-     "Portland Trail Blazers: ritmo ~101.8 posses/jogo | ataque 111.8 pts/100 posses | defesa 108.5 sofridos/100 | saldo +3.3/100 | eFG 53.4% | TS 57.3% | 3PT 34.7% | perdas 15.5% das posses | reb. ofensivos 13.4 | lances livres tentados 26.3/jogo",
-     "PACE do jogo: ~100.9 posses projetadas (Brooklyn Nets 100.1 x Portland Trail Blazers 101.8; ritmo médio) -> projeção Brooklyn Nets 110 x 115 Portland Trail Blazers = 225 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 10-18 | em casa 3-10 | fora 7-8 | últimos 10 6-4 | sequência W1 | 110.5 feitos x 115.6 sofridos | posição para playoffs 12",
-     "Portland Trail Blazers (visitante): 17-11 | em casa 7-6 | fora 10-5 | últimos 10 5-5 | sequência W2 | 113.8 feitos x 110.4 sofridos | posição para playoffs 6"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 22.4% x visitante 77.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (10-18, 28/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Portland Trail Blazers: 6º no Western Conf. (17-11, 28/82 jogos) - defendendo vaga direta nos playoffs (0.5 jogo(s) sobre o 7º)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 13 jogos): marca Q1 25.7 Q2 29.2 Q3 25.2 Q4 27.3 | sofre Q1 28.3 Q2 29.9 Q3 31.1 Q4 26.4 | melhor quarto Q4 (+0.9 de saldo), pior Q3 (-5.9) | 1º tempo 54.8 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Portland Trail Blazers (fora, 15 jogos): marca Q1 27.3 Q2 31.2 Q3 29.0 Q4 27.5 | sofre Q1 28.3 Q2 30.6 Q3 26.5 Q4 25.8 | melhor quarto Q3 (+2.5 de saldo), pior Q1 (-1.0) | 1º tempo 58.5 x 2º tempo 56.5 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x Portland Trail Blazers",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754479",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "Portland Trail Blazers",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 217.5",
-   "odd": 1.77,
-   "odd_justa": 1.671,
-   "prob": 0.5985,
-   "ev": 0.0593,
-   "stake": 192.62,
-   "stake_pct": 0.0193,
-   "unidades": 1.93,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 217.5": 1.699,
-     "Under 217.5": 2.24
-    },
-    "prob_justa": {
-     "Over 217.5": 0.5711,
-     "Under 217.5": 0.4289
-    },
-    "melhores": {
-     "Over 217.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 217.5": {
-      "odd": 2.06,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.6,
-     "prob_over_perfil": 0.6625
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5711,
-    "p_modelo": null,
-    "p_final": 0.5711,
-    "ev_ajustado": 0.0108,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Brooklyn Nets está em situação de back-to-back, tendo jogado ontem (ESPN)",
-      "Brooklyn Nets possui desfalques importantes confirmados por descanso ou lesão, incluindo Trey Murphy III e Mikel Brown Jr. (ESPN)",
-      "Portland Trail Blazers joga desfalcado de Damian Lillard (ESPN)"
-     ],
-     "analise": "O confronto reúne o Brooklyn Nets em back-to-back e o Portland Trail Blazers, com projeção de ritmo moderado e médias combinadas que apontam para uma pontuação em torno de 225 pontos. As linhas mais baixas oferecem valor matemático real devido à eficiência defensiva ruim dos Nets somada ao pace dos Blazers, superando a precificação da Pinnacle. Contudo, o cansaço dos mandantes e os desfalques pesados de ambas as equipes limitam a margem nas linhas mais altas.",
-     "prob_final": 0.571,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.75,
-     "resumo": "Over 217.5 com EV+ sólido e ritmo projetado favorável. Aposta Boa.",
+     "odd_minima": 1.78,
+     "resumo": "Marginal",
      "fato_contra": "",
      "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:29:12.279643+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344453+00:00",
     "com_escalacao": false,
     "ultimos_5": [
-     "Brooklyn Nets: 2026-12-13 L 115-105 casa vs Boston Celtics; 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards",
-     "Portland Trail Blazers: 2026-12-11 L 129-95 fora vs Dallas Mavericks; 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets"
+     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
+     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
     ],
     "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Brooklyn Nets: Egor Demin - Day-To-Day (Hip)",
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Mikel Brown Jr. - Out (Rest)",
-     "Brooklyn Nets: Trey Murphy III - Out (Rest)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "Portland Trail Blazers: Jrue Holiday - Day-To-Day (Shoulder)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Orlando Magic: Jonathan Isaac - Out (Knee)",
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
     ],
     "escalacoes": [],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [21/12 | Sports Illustrated] Blazers Get Jrue Holiday Injury Update Ahead of Nets Game",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[alta] [20/12 | NBA.com] Highlights: Washington Wizards at Brooklyn Nets",
-     "[alta] [20/12 | NBA.com] Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets.",
-     "[média] [21/12 | Yahoo Sports] Trail Blazers Announce Jrue Holiday Injury Update Before Nets Game",
-     "[média] [19/12 | Yahoo Sports] Damian Lillard Headlines Latest Portland Trail Blazers Injury Report vs. Hornets",
-     "[alta] [20/12 | NBA.com] PHOTOS » Trail Blazers 119 vs. Charlotte Hornets 108 on December 19, 2026",
-     "[alta] [20/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 119, Charlotte Hornets 108 | Dec. 19, 2026",
-     "[alta] [20/12 | NBA.com] Ja Morant Highlights (31 Points, 7 Assists) | Trail Blazers 119, Hornets 108 | Dec. 19, 2026"
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
+     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
+     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
+     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
     ],
     "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.1 posses/jogo | ataque 110.4 pts/100 posses | defesa 115.5 sofridos/100 | saldo -5.1/100 | eFG 54.3% | TS 58.2% | 3PT 37.2% | perdas 16.4% das posses | reb. ofensivos 11.2 | lances livres tentados 24.9/jogo",
-     "Portland Trail Blazers: ritmo ~101.8 posses/jogo | ataque 111.8 pts/100 posses | defesa 108.5 sofridos/100 | saldo +3.3/100 | eFG 53.4% | TS 57.3% | 3PT 34.7% | perdas 15.5% das posses | reb. ofensivos 13.4 | lances livres tentados 26.3/jogo",
-     "PACE do jogo: ~100.9 posses projetadas (Brooklyn Nets 100.1 x Portland Trail Blazers 101.8; ritmo médio) -> projeção Brooklyn Nets 110 x 115 Portland Trail Blazers = 225 pts (ataque de um x defesa do outro, por posse)"
+     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
+     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Brooklyn Nets: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Brooklyn Nets (mandante): 10-18 | em casa 3-10 | fora 7-8 | últimos 10 6-4 | sequência W1 | 110.5 feitos x 115.6 sofridos | posição para playoffs 12",
-     "Portland Trail Blazers (visitante): 17-11 | em casa 7-6 | fora 10-5 | últimos 10 5-5 | sequência W2 | 113.8 feitos x 110.4 sofridos | posição para playoffs 6"
+     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
+     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 22.4% x visitante 77.6% de vitória"
+     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
+     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
     ],
     "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (10-18, 28/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Portland Trail Blazers: 6º no Western Conf. (17-11, 28/82 jogos) - defendendo vaga direta nos playoffs (0.5 jogo(s) sobre o 7º)"
+     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
     ],
     "basq_quartos": [
-     "Brooklyn Nets (em casa, 13 jogos): marca Q1 25.7 Q2 29.2 Q3 25.2 Q4 27.3 | sofre Q1 28.3 Q2 29.9 Q3 31.1 Q4 26.4 | melhor quarto Q4 (+0.9 de saldo), pior Q3 (-5.9) | 1º tempo 54.8 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Portland Trail Blazers (fora, 15 jogos): marca Q1 27.3 Q2 31.2 Q3 29.0 Q4 27.5 | sofre Q1 28.3 Q2 30.6 Q3 26.5 Q4 25.8 | melhor quarto Q3 (+2.5 de saldo), pior Q1 (-1.0) | 1º tempo 58.5 x 2º tempo 56.5 pts (liga: 56.3 x 55.9)"
-    ]
+     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
+    ],
+    "fonte": "ESPN (basketball/nba)"
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Brooklyn Nets x Portland Trail Blazers",
-   "inicio": "2026-12-22T00:30:00Z",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "inicio": "2026-12-22T00:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754479",
+   "evento_id": "k1028754478",
    "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "Portland Trail Blazers",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Sacramento Kings",
    "origem": "coletor",
    "mercado": "totals",
-   "selecao": "Over 221.5",
-   "odd": 2.1,
-   "odd_justa": 1.984,
-   "prob": 0.5041,
-   "ev": 0.0586,
-   "stake": 133.11,
-   "stake_pct": 0.0133,
-   "unidades": 1.33,
+   "selecao": "Over 215.5",
+   "odd": 1.85,
+   "odd_justa": 1.754,
+   "prob": 0.57,
+   "ev": 0.0546,
+   "stake": 160.53,
+   "stake_pct": 0.0161,
+   "unidades": 1.61,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 221.5": 2.03,
-     "Under 221.5": 1.84
+     "Over 215.5": 1.8,
+     "Under 215.5": 2.09
     },
     "prob_justa": {
-     "Over 221.5": 0.4746,
-     "Under 221.5": 0.5254
+     "Over 215.5": 0.5385,
+     "Under 215.5": 0.4615
     },
     "melhores": {
-     "Over 221.5": {
-      "odd": 2.1,
+     "Over 215.5": {
+      "odd": 1.85,
       "casa": "Unibet (Kambi)"
      },
-     "Under 221.5": {
-      "odd": 1.74,
+     "Under 215.5": {
+      "odd": 1.96,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 224.6,
-     "prob_over_perfil": 0.5729
+     "pontos_esperados": 221.8,
+     "prob_over_perfil": 0.6435
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4746,
+    "p_mercado": 0.5385,
     "p_modelo": null,
-    "p_final": 0.4746,
-    "ev_ajustado": -0.0034,
+    "p_final": 0.5385,
+    "ev_ajustado": -0.0037,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Brooklyn Nets está em situação de back-to-back, tendo jogado ontem (ESPN)",
-      "Brooklyn Nets possui desfalques importantes confirmados por descanso ou lesão, incluindo Trey Murphy III e Mikel Brown Jr. (ESPN)",
-      "Portland Trail Blazers joga desfalcado de Damian Lillard (ESPN)"
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
      ],
-     "analise": "O confronto reúne o Brooklyn Nets em back-to-back e o Portland Trail Blazers, com projeção de ritmo moderado e médias combinadas que apontam para uma pontuação em torno de 225 pontos. As linhas mais baixas oferecem valor matemático real devido à eficiência defensiva ruim dos Nets somada ao pace dos Blazers, superando a precificação da Pinnacle. Contudo, o cansaço dos mandantes e os desfalques pesados de ambas as equipes limitam a margem nas linhas mais altas.",
-     "prob_final": 0.475,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.1,
-     "resumo": "Linha esticada com EV negativo e probabilidade abaixo do preço justo.",
-     "fato_contra": "EV ajustado negativo (-0.3%) apontado pela precificação sharp da Pinnacle para a linha de 221.5.",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:29:12.279673+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-13 L 115-105 casa vs Boston Celtics; 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards",
-     "Portland Trail Blazers: 2026-12-11 L 129-95 fora vs Dallas Mavericks; 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets"
-    ],
-    "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Egor Demin - Day-To-Day (Hip)",
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Mikel Brown Jr. - Out (Rest)",
-     "Brooklyn Nets: Trey Murphy III - Out (Rest)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "Portland Trail Blazers: Jrue Holiday - Day-To-Day (Shoulder)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Blazers Get Jrue Holiday Injury Update Ahead of Nets Game",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[alta] [20/12 | NBA.com] Highlights: Washington Wizards at Brooklyn Nets",
-     "[alta] [20/12 | NBA.com] Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets.",
-     "[média] [21/12 | Yahoo Sports] Trail Blazers Announce Jrue Holiday Injury Update Before Nets Game",
-     "[média] [19/12 | Yahoo Sports] Damian Lillard Headlines Latest Portland Trail Blazers Injury Report vs. Hornets",
-     "[alta] [20/12 | NBA.com] PHOTOS » Trail Blazers 119 vs. Charlotte Hornets 108 on December 19, 2026",
-     "[alta] [20/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 119, Charlotte Hornets 108 | Dec. 19, 2026",
-     "[alta] [20/12 | NBA.com] Ja Morant Highlights (31 Points, 7 Assists) | Trail Blazers 119, Hornets 108 | Dec. 19, 2026"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.1 posses/jogo | ataque 110.4 pts/100 posses | defesa 115.5 sofridos/100 | saldo -5.1/100 | eFG 54.3% | TS 58.2% | 3PT 37.2% | perdas 16.4% das posses | reb. ofensivos 11.2 | lances livres tentados 24.9/jogo",
-     "Portland Trail Blazers: ritmo ~101.8 posses/jogo | ataque 111.8 pts/100 posses | defesa 108.5 sofridos/100 | saldo +3.3/100 | eFG 53.4% | TS 57.3% | 3PT 34.7% | perdas 15.5% das posses | reb. ofensivos 13.4 | lances livres tentados 26.3/jogo",
-     "PACE do jogo: ~100.9 posses projetadas (Brooklyn Nets 100.1 x Portland Trail Blazers 101.8; ritmo médio) -> projeção Brooklyn Nets 110 x 115 Portland Trail Blazers = 225 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 10-18 | em casa 3-10 | fora 7-8 | últimos 10 6-4 | sequência W1 | 110.5 feitos x 115.6 sofridos | posição para playoffs 12",
-     "Portland Trail Blazers (visitante): 17-11 | em casa 7-6 | fora 10-5 | últimos 10 5-5 | sequência W2 | 113.8 feitos x 110.4 sofridos | posição para playoffs 6"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 22.4% x visitante 77.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (10-18, 28/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Portland Trail Blazers: 6º no Western Conf. (17-11, 28/82 jogos) - defendendo vaga direta nos playoffs (0.5 jogo(s) sobre o 7º)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 13 jogos): marca Q1 25.7 Q2 29.2 Q3 25.2 Q4 27.3 | sofre Q1 28.3 Q2 29.9 Q3 31.1 Q4 26.4 | melhor quarto Q4 (+0.9 de saldo), pior Q3 (-5.9) | 1º tempo 54.8 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Portland Trail Blazers (fora, 15 jogos): marca Q1 27.3 Q2 31.2 Q3 29.0 Q4 27.5 | sofre Q1 28.3 Q2 30.6 Q3 26.5 Q4 25.8 | melhor quarto Q3 (+2.5 de saldo), pior Q1 (-1.0) | 1º tempo 58.5 x 2º tempo 56.5 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x Portland Trail Blazers",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754479",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "Portland Trail Blazers",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 219.5",
-   "odd": 1.92,
-   "odd_justa": 1.815,
-   "prob": 0.551,
-   "ev": 0.0578,
-   "stake": 157.18,
-   "stake_pct": 0.0157,
-   "unidades": 1.57,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 219.5": 1.855,
-     "Under 219.5": 2.02
-    },
-    "prob_justa": {
-     "Over 219.5": 0.522,
-     "Under 219.5": 0.478
-    },
-    "melhores": {
-     "Over 219.5": {
-      "odd": 1.92,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 219.5": {
-      "odd": 1.89,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.6,
-     "prob_over_perfil": 0.6185
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.522,
-    "p_modelo": null,
-    "p_final": 0.522,
-    "ev_ajustado": 0.0023,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Brooklyn Nets está em situação de back-to-back, tendo jogado ontem (ESPN)",
-      "Brooklyn Nets possui desfalques importantes confirmados por descanso ou lesão, incluindo Trey Murphy III e Mikel Brown Jr. (ESPN)",
-      "Portland Trail Blazers joga desfalcado de Damian Lillard (ESPN)"
-     ],
-     "analise": "O confronto reúne o Brooklyn Nets em back-to-back e o Portland Trail Blazers, com projeção de ritmo moderado e médias combinadas que apontam para uma pontuação em torno de 225 pontos. As linhas mais baixas oferecem valor matemático real devido à eficiência defensiva ruim dos Nets somada ao pace dos Blazers, superando a precificação da Pinnacle. Contudo, o cansaço dos mandantes e os desfalques pesados de ambas as equipes limitam a margem nas linhas mais altas.",
-     "prob_final": 0.522,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.00",
-     "odd_minima": 2.0,
-     "resumo": "Over 219.5 com margem estreita e EV marginal. Exige melhor preço.",
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
+     "prob_final": 0.538,
+     "veredito": "APOSTAR SE A ODD FOR >= 1.86",
+     "odd_minima": 1.86,
+     "resumo": "Sem valor",
      "fato_contra": "",
-     "confianca": "baixa"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:29:12.279669+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-13 L 115-105 casa vs Boston Celtics; 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards",
-     "Portland Trail Blazers: 2026-12-11 L 129-95 fora vs Dallas Mavericks; 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets"
-    ],
-    "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Egor Demin - Day-To-Day (Hip)",
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Mikel Brown Jr. - Out (Rest)",
-     "Brooklyn Nets: Trey Murphy III - Out (Rest)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "Portland Trail Blazers: Jrue Holiday - Day-To-Day (Shoulder)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Blazers Get Jrue Holiday Injury Update Ahead of Nets Game",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[alta] [20/12 | NBA.com] Highlights: Washington Wizards at Brooklyn Nets",
-     "[alta] [20/12 | NBA.com] Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets.",
-     "[média] [21/12 | Yahoo Sports] Trail Blazers Announce Jrue Holiday Injury Update Before Nets Game",
-     "[média] [19/12 | Yahoo Sports] Damian Lillard Headlines Latest Portland Trail Blazers Injury Report vs. Hornets",
-     "[alta] [20/12 | NBA.com] PHOTOS » Trail Blazers 119 vs. Charlotte Hornets 108 on December 19, 2026",
-     "[alta] [20/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 119, Charlotte Hornets 108 | Dec. 19, 2026",
-     "[alta] [20/12 | NBA.com] Ja Morant Highlights (31 Points, 7 Assists) | Trail Blazers 119, Hornets 108 | Dec. 19, 2026"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.1 posses/jogo | ataque 110.4 pts/100 posses | defesa 115.5 sofridos/100 | saldo -5.1/100 | eFG 54.3% | TS 58.2% | 3PT 37.2% | perdas 16.4% das posses | reb. ofensivos 11.2 | lances livres tentados 24.9/jogo",
-     "Portland Trail Blazers: ritmo ~101.8 posses/jogo | ataque 111.8 pts/100 posses | defesa 108.5 sofridos/100 | saldo +3.3/100 | eFG 53.4% | TS 57.3% | 3PT 34.7% | perdas 15.5% das posses | reb. ofensivos 13.4 | lances livres tentados 26.3/jogo",
-     "PACE do jogo: ~100.9 posses projetadas (Brooklyn Nets 100.1 x Portland Trail Blazers 101.8; ritmo médio) -> projeção Brooklyn Nets 110 x 115 Portland Trail Blazers = 225 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 10-18 | em casa 3-10 | fora 7-8 | últimos 10 6-4 | sequência W1 | 110.5 feitos x 115.6 sofridos | posição para playoffs 12",
-     "Portland Trail Blazers (visitante): 17-11 | em casa 7-6 | fora 10-5 | últimos 10 5-5 | sequência W2 | 113.8 feitos x 110.4 sofridos | posição para playoffs 6"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 22.4% x visitante 77.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (10-18, 28/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Portland Trail Blazers: 6º no Western Conf. (17-11, 28/82 jogos) - defendendo vaga direta nos playoffs (0.5 jogo(s) sobre o 7º)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 13 jogos): marca Q1 25.7 Q2 29.2 Q3 25.2 Q4 27.3 | sofre Q1 28.3 Q2 29.9 Q3 31.1 Q4 26.4 | melhor quarto Q4 (+0.9 de saldo), pior Q3 (-5.9) | 1º tempo 54.8 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Portland Trail Blazers (fora, 15 jogos): marca Q1 27.3 Q2 31.2 Q3 29.0 Q4 27.5 | sofre Q1 28.3 Q2 30.6 Q3 26.5 Q4 25.8 | melhor quarto Q3 (+2.5 de saldo), pior Q1 (-1.0) | 1º tempo 58.5 x 2º tempo 56.5 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x Portland Trail Blazers",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754479",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "Portland Trail Blazers",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 222.5",
-   "odd": 2.18,
-   "odd_justa": 2.077,
-   "prob": 0.4814,
-   "ev": 0.0494,
-   "stake": 104.75,
-   "stake_pct": 0.0105,
-   "unidades": 1.05,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 222.5": 2.13,
-     "Under 222.5": 1.769
-    },
-    "prob_justa": {
-     "Over 222.5": 0.4521,
-     "Under 222.5": 0.5479
-    },
-    "melhores": {
-     "Over 222.5": {
-      "odd": 2.18,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 222.5": {
-      "odd": 1.68,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.6,
-     "prob_over_perfil": 0.5498
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4521,
-    "p_modelo": null,
-    "p_final": 0.4521,
-    "ev_ajustado": -0.0144,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Brooklyn Nets está em situação de back-to-back, tendo jogado ontem (ESPN)",
-      "Brooklyn Nets possui desfalques importantes confirmados por descanso ou lesão, incluindo Trey Murphy III e Mikel Brown Jr. (ESPN)",
-      "Portland Trail Blazers joga desfalcado de Damian Lillard (ESPN)"
-     ],
-     "analise": "O confronto reúne o Brooklyn Nets em back-to-back e o Portland Trail Blazers, com projeção de ritmo moderado e médias combinadas que apontam para uma pontuação em torno de 225 pontos. As linhas mais baixas oferecem valor matemático real devido à eficiência defensiva ruim dos Nets somada ao pace dos Blazers, superando a precificação da Pinnacle. Contudo, o cansaço dos mandantes e os desfalques pesados de ambas as equipes limitam a margem nas linhas mais altas.",
-     "prob_final": 0.452,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": null,
-     "resumo": "Sem valor matemático; probabilidade real abaixo do implicado pela odd.",
-     "fato_contra": "EV ajustado fortemente negativo (-1.4%) projetado pelo mercado sharp da Pinnacle.",
      "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:29:12.279677+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344460+00:00",
     "com_escalacao": false,
     "ultimos_5": [
-     "Brooklyn Nets: 2026-12-13 L 115-105 casa vs Boston Celtics; 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards",
-     "Portland Trail Blazers: 2026-12-11 L 129-95 fora vs Dallas Mavericks; 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets"
+     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
+     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
     ],
     "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Brooklyn Nets: Egor Demin - Day-To-Day (Hip)",
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Mikel Brown Jr. - Out (Rest)",
-     "Brooklyn Nets: Trey Murphy III - Out (Rest)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "Portland Trail Blazers: Jrue Holiday - Day-To-Day (Shoulder)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Orlando Magic: Jonathan Isaac - Out (Knee)",
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)"
     ],
     "escalacoes": [],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [21/12 | Sports Illustrated] Blazers Get Jrue Holiday Injury Update Ahead of Nets Game",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[alta] [20/12 | NBA.com] Highlights: Washington Wizards at Brooklyn Nets",
-     "[alta] [20/12 | NBA.com] Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets.",
-     "[média] [21/12 | Yahoo Sports] Trail Blazers Announce Jrue Holiday Injury Update Before Nets Game",
-     "[média] [19/12 | Yahoo Sports] Damian Lillard Headlines Latest Portland Trail Blazers Injury Report vs. Hornets",
-     "[alta] [20/12 | NBA.com] PHOTOS » Trail Blazers 119 vs. Charlotte Hornets 108 on December 19, 2026",
-     "[alta] [20/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 119, Charlotte Hornets 108 | Dec. 19, 2026",
-     "[alta] [20/12 | NBA.com] Ja Morant Highlights (31 Points, 7 Assists) | Trail Blazers 119, Hornets 108 | Dec. 19, 2026"
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
+     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
+     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
+     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
     ],
     "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.1 posses/jogo | ataque 110.4 pts/100 posses | defesa 115.5 sofridos/100 | saldo -5.1/100 | eFG 54.3% | TS 58.2% | 3PT 37.2% | perdas 16.4% das posses | reb. ofensivos 11.2 | lances livres tentados 24.9/jogo",
-     "Portland Trail Blazers: ritmo ~101.8 posses/jogo | ataque 111.8 pts/100 posses | defesa 108.5 sofridos/100 | saldo +3.3/100 | eFG 53.4% | TS 57.3% | 3PT 34.7% | perdas 15.5% das posses | reb. ofensivos 13.4 | lances livres tentados 26.3/jogo",
-     "PACE do jogo: ~100.9 posses projetadas (Brooklyn Nets 100.1 x Portland Trail Blazers 101.8; ritmo médio) -> projeção Brooklyn Nets 110 x 115 Portland Trail Blazers = 225 pts (ataque de um x defesa do outro, por posse)"
+     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
+     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
+     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Brooklyn Nets: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Brooklyn Nets (mandante): 10-18 | em casa 3-10 | fora 7-8 | últimos 10 6-4 | sequência W1 | 110.5 feitos x 115.6 sofridos | posição para playoffs 12",
-     "Portland Trail Blazers (visitante): 17-11 | em casa 7-6 | fora 10-5 | últimos 10 5-5 | sequência W2 | 113.8 feitos x 110.4 sofridos | posição para playoffs 6"
+     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
+     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 22.4% x visitante 77.6% de vitória"
+     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
+     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
     ],
     "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (10-18, 28/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Portland Trail Blazers: 6º no Western Conf. (17-11, 28/82 jogos) - defendendo vaga direta nos playoffs (0.5 jogo(s) sobre o 7º)"
+     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
     ],
     "basq_quartos": [
-     "Brooklyn Nets (em casa, 13 jogos): marca Q1 25.7 Q2 29.2 Q3 25.2 Q4 27.3 | sofre Q1 28.3 Q2 29.9 Q3 31.1 Q4 26.4 | melhor quarto Q4 (+0.9 de saldo), pior Q3 (-5.9) | 1º tempo 54.8 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Portland Trail Blazers (fora, 15 jogos): marca Q1 27.3 Q2 31.2 Q3 29.0 Q4 27.5 | sofre Q1 28.3 Q2 30.6 Q3 26.5 Q4 25.8 | melhor quarto Q3 (+2.5 de saldo), pior Q1 (-1.0) | 1º tempo 58.5 x 2º tempo 56.5 pts (liga: 56.3 x 55.9)"
-    ]
+     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
+     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
+    ],
+    "fonte": "ESPN (basketball/nba)",
+    "mudou_de": "APOSTAR SE A ODD FOR >= 1.90"
    }
   },
   {
@@ -711,22 +298,22 @@
    "mercado": "totals",
    "selecao": "Over 216.5",
    "odd": 1.93,
-   "odd_justa": 1.842,
-   "prob": 0.543,
-   "ev": 0.0479,
-   "stake": 128.77,
-   "stake_pct": 0.0129,
-   "unidades": 1.29,
+   "odd_justa": 1.834,
+   "prob": 0.5453,
+   "ev": 0.0525,
+   "stake": 141.06,
+   "stake_pct": 0.0141,
+   "unidades": 1.41,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 216.5": 1.901,
-     "Under 216.5": 1.971
+     "Over 216.5": 1.885,
+     "Under 216.5": 1.98
     },
     "prob_justa": {
-     "Over 216.5": 0.5093,
-     "Under 216.5": 0.4907
+     "Over 216.5": 0.5127,
+     "Under 216.5": 0.4873
     },
     "melhores": {
      "Over 216.5": {
@@ -747,164 +334,27 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5093,
+    "p_mercado": 0.5127,
     "p_modelo": null,
-    "p_final": 0.5093,
-    "ev_ajustado": -0.017,
+    "p_final": 0.5127,
+    "ev_ajustado": -0.0104,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
      ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
-     "prob_final": 0.507,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.97,
-     "resumo": "Linha de 216.5 perfeitamente equilibrada pelo mercado, sem margem de valor.",
-     "fato_contra": "Probabilidade implícita e preço justo da Pinnacle indicam EV ajustado negativo (-2.6%) [alta, Pinnacle]",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265386+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 214.5",
-   "odd": 1.77,
-   "odd_justa": 1.693,
-   "prob": 0.5907,
-   "ev": 0.0456,
-   "stake": 148.12,
-   "stake_pct": 0.0148,
-   "unidades": 1.48,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 214.5": 1.735,
-     "Under 214.5": 2.18
-    },
-    "prob_justa": {
-     "Over 214.5": 0.5588,
-     "Under 214.5": 0.4412
-    },
-    "melhores": {
-     "Over 214.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 214.5": {
-      "odd": 2.06,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.6652
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5588,
-    "p_modelo": null,
-    "p_final": 0.5588,
-    "ev_ajustado": -0.0109,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
-     ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
-     "prob_final": 0.558,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.79,
-     "resumo": "Boa probabilidade estatística para o Over 214.5 pelas defesas permeáveis.",
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
+     "prob_final": 0.513,
+     "veredito": "APOSTAR SE A ODD FOR >= 1.95",
+     "odd_minima": 1.95,
+     "resumo": "Sem valor",
      "fato_contra": "",
      "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265366+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344466+00:00",
     "com_escalacao": false,
     "ultimos_5": [
      "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
@@ -927,16 +377,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
      "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
      "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
      "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
      "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
     ],
     "basq_eficiencia": [
      "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
@@ -965,282 +415,9 @@
     "basq_quartos": [
      "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x Portland Trail Blazers",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754479",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "Portland Trail Blazers",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 220.5",
-   "odd": 1.98,
-   "odd_justa": 1.897,
-   "prob": 0.5272,
-   "ev": 0.0438,
-   "stake": 111.75,
-   "stake_pct": 0.0112,
-   "unidades": 1.12,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 220.5": 1.943,
-     "Under 220.5": 1.926
-    },
-    "prob_justa": {
-     "Over 220.5": 0.4977,
-     "Under 220.5": 0.5023
-    },
-    "melhores": {
-     "Over 220.5": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 220.5": {
-      "odd": 1.82,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.6,
-     "prob_over_perfil": 0.5959
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4977,
-    "p_modelo": null,
-    "p_final": 0.4977,
-    "ev_ajustado": -0.0145,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Brooklyn Nets está em situação de back-to-back, tendo jogado ontem (ESPN)",
-      "Brooklyn Nets possui desfalques importantes confirmados por descanso ou lesão, incluindo Trey Murphy III e Mikel Brown Jr. (ESPN)",
-      "Portland Trail Blazers joga desfalcado de Damian Lillard (ESPN)"
-     ],
-     "analise": "O confronto reúne o Brooklyn Nets em back-to-back e o Portland Trail Blazers, com projeção de ritmo moderado e médias combinadas que apontam para uma pontuação em torno de 225 pontos. As linhas mais baixas oferecem valor matemático real devido à eficiência defensiva ruim dos Nets somada ao pace dos Blazers, superando a precificação da Pinnacle. Contudo, o cansaço dos mandantes e os desfalques pesados de ambas as equipes limitam a margem nas linhas mais altas.",
-     "prob_final": 0.498,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": null,
-     "resumo": "Linha sem EV+ real após ajuste de mercado e contexto de desfalques.",
-     "fato_contra": "EV ajustado de -1.5% calculado sobre a referência da Pinnacle em 220.5.",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:29:12.279680+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-13 L 115-105 casa vs Boston Celtics; 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards",
-     "Portland Trail Blazers: 2026-12-11 L 129-95 fora vs Dallas Mavericks; 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets"
     ],
-    "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Egor Demin - Day-To-Day (Hip)",
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Mikel Brown Jr. - Out (Rest)",
-     "Brooklyn Nets: Trey Murphy III - Out (Rest)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "Portland Trail Blazers: Jrue Holiday - Day-To-Day (Shoulder)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Blazers Get Jrue Holiday Injury Update Ahead of Nets Game",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[alta] [20/12 | NBA.com] Highlights: Washington Wizards at Brooklyn Nets",
-     "[alta] [20/12 | NBA.com] Highlights: Anthony Davis hits 20K career point milestone against Brooklyn Nets.",
-     "[média] [21/12 | Yahoo Sports] Trail Blazers Announce Jrue Holiday Injury Update Before Nets Game",
-     "[média] [19/12 | Yahoo Sports] Damian Lillard Headlines Latest Portland Trail Blazers Injury Report vs. Hornets",
-     "[alta] [20/12 | NBA.com] PHOTOS » Trail Blazers 119 vs. Charlotte Hornets 108 on December 19, 2026",
-     "[alta] [20/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 119, Charlotte Hornets 108 | Dec. 19, 2026",
-     "[alta] [20/12 | NBA.com] Ja Morant Highlights (31 Points, 7 Assists) | Trail Blazers 119, Hornets 108 | Dec. 19, 2026"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.1 posses/jogo | ataque 110.4 pts/100 posses | defesa 115.5 sofridos/100 | saldo -5.1/100 | eFG 54.3% | TS 58.2% | 3PT 37.2% | perdas 16.4% das posses | reb. ofensivos 11.2 | lances livres tentados 24.9/jogo",
-     "Portland Trail Blazers: ritmo ~101.8 posses/jogo | ataque 111.8 pts/100 posses | defesa 108.5 sofridos/100 | saldo +3.3/100 | eFG 53.4% | TS 57.3% | 3PT 34.7% | perdas 15.5% das posses | reb. ofensivos 13.4 | lances livres tentados 26.3/jogo",
-     "PACE do jogo: ~100.9 posses projetadas (Brooklyn Nets 100.1 x Portland Trail Blazers 101.8; ritmo médio) -> projeção Brooklyn Nets 110 x 115 Portland Trail Blazers = 225 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 10-18 | em casa 3-10 | fora 7-8 | últimos 10 6-4 | sequência W1 | 110.5 feitos x 115.6 sofridos | posição para playoffs 12",
-     "Portland Trail Blazers (visitante): 17-11 | em casa 7-6 | fora 10-5 | últimos 10 5-5 | sequência W2 | 113.8 feitos x 110.4 sofridos | posição para playoffs 6"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 22.4% x visitante 77.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (10-18, 28/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Portland Trail Blazers: 6º no Western Conf. (17-11, 28/82 jogos) - defendendo vaga direta nos playoffs (0.5 jogo(s) sobre o 7º)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 13 jogos): marca Q1 25.7 Q2 29.2 Q3 25.2 Q4 27.3 | sofre Q1 28.3 Q2 29.9 Q3 31.1 Q4 26.4 | melhor quarto Q4 (+0.9 de saldo), pior Q3 (-5.9) | 1º tempo 54.8 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Portland Trail Blazers (fora, 15 jogos): marca Q1 27.3 Q2 31.2 Q3 29.0 Q4 27.5 | sofre Q1 28.3 Q2 30.6 Q3 26.5 Q4 25.8 | melhor quarto Q3 (+2.5 de saldo), pior Q1 (-1.0) | 1º tempo 58.5 x 2º tempo 56.5 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 215.5",
-   "odd": 1.84,
-   "odd_justa": 1.764,
-   "prob": 0.567,
-   "ev": 0.0433,
-   "stake": 128.98,
-   "stake_pct": 0.0129,
-   "unidades": 1.29,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 215.5": 1.813,
-     "Under 215.5": 2.07
-    },
-    "prob_justa": {
-     "Over 215.5": 0.5342,
-     "Under 215.5": 0.4658
-    },
-    "melhores": {
-     "Over 215.5": {
-      "odd": 1.84,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 215.5": {
-      "odd": 1.97,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.6435
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5342,
-    "p_modelo": null,
-    "p_final": 0.5342,
-    "ev_ajustado": -0.017,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
-     ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
-     "prob_final": 0.533,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.90",
-     "odd_minima": 1.9,
-     "resumo": "Margem estreita no Over 215.5, exigindo preço ligeramente melhor.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265372+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
+    "fonte": "ESPN (basketball/nba)",
+    "mudou_de": "NAO APOSTAR"
    }
   },
   {
@@ -1260,22 +437,22 @@
    "mercado": "totals",
    "selecao": "Over 219.5",
    "odd": 2.2,
-   "odd_justa": 2.119,
-   "prob": 0.472,
-   "ev": 0.0384,
-   "stake": 80.1,
-   "stake_pct": 0.008,
-   "unidades": 0.8,
+   "odd_justa": 2.104,
+   "prob": 0.4753,
+   "ev": 0.0458,
+   "stake": 95.33,
+   "stake_pct": 0.0095,
+   "unidades": 0.95,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 219.5": 2.2,
-     "Under 219.5": 1.725
+     "Over 219.5": 2.18,
+     "Under 219.5": 1.741
     },
     "prob_justa": {
-     "Over 219.5": 0.4374,
-     "Under 219.5": 0.5626
+     "Over 219.5": 0.4422,
+     "Under 219.5": 0.5578
     },
     "melhores": {
      "Over 219.5": {
@@ -1296,27 +473,27 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4374,
+    "p_mercado": 0.4422,
     "p_modelo": null,
-    "p_final": 0.4374,
-    "ev_ajustado": -0.0377,
+    "p_final": 0.4422,
+    "ev_ajustado": -0.0272,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
      ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
-     "prob_final": 0.437,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.29,
-     "resumo": "Sem valor matemático para o Over 219.5 nesta odd.",
-     "fato_contra": "Preço justo da Pinnacle aponta probabilidade baixa (43.7%) para o Over 219.5, gerando EV negativo pelo método [alta, Pinnacle]",
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
+     "prob_final": 0.442,
+     "veredito": "APOSTAR SE A ODD FOR >= 2.27",
+     "odd_minima": 2.27,
+     "resumo": "Sem valor",
+     "fato_contra": "",
      "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265377+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344481+00:00",
     "com_escalacao": false,
     "ultimos_5": [
      "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
@@ -1339,16 +516,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
      "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
      "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
      "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
      "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
     ],
     "basq_eficiencia": [
      "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
@@ -1377,7 +554,9 @@
     "basq_quartos": [
      "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
+    ],
+    "fonte": "ESPN (basketball/nba)",
+    "mudou_de": "NAO APOSTAR"
    }
   },
   {
@@ -1397,22 +576,22 @@
    "mercado": "totals",
    "selecao": "Over 218.5",
    "odd": 2.1,
-   "odd_justa": 2.023,
-   "prob": 0.4943,
-   "ev": 0.0381,
-   "stake": 86.66,
-   "stake_pct": 0.0087,
-   "unidades": 0.87,
+   "odd_justa": 2.011,
+   "prob": 0.4972,
+   "ev": 0.0442,
+   "stake": 100.5,
+   "stake_pct": 0.01,
+   "unidades": 1.0,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 218.5": 2.1,
-     "Under 218.5": 1.794
+     "Over 218.5": 2.08,
+     "Under 218.5": 1.806
     },
     "prob_justa": {
-     "Over 218.5": 0.4594,
-     "Under 218.5": 0.5406
+     "Over 218.5": 0.4635,
+     "Under 218.5": 0.5365
     },
     "melhores": {
      "Over 218.5": {
@@ -1433,27 +612,27 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4594,
+    "p_mercado": 0.4635,
     "p_modelo": null,
-    "p_final": 0.4594,
-    "ev_ajustado": -0.0353,
+    "p_final": 0.4635,
+    "ev_ajustado": -0.0266,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
      ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
-     "prob_final": 0.459,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.18,
-     "resumo": "Sem valor no Over 218.5 pela precificação sharp.",
-     "fato_contra": "EV ajustado de -3.5% aponta que a linha de 218.5 está excessivamente alta para as expectativas do modelo [alta, Pinnacle]",
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
+     "prob_final": 0.464,
+     "veredito": "APOSTAR SE A ODD FOR >= 2.16",
+     "odd_minima": 2.16,
+     "resumo": "Sem valor",
+     "fato_contra": "",
      "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265389+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344476+00:00",
     "com_escalacao": false,
     "ultimos_5": [
      "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
@@ -1476,16 +655,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
      "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
      "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
      "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
      "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
     ],
     "basq_eficiencia": [
      "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
@@ -1514,7 +693,9 @@
     "basq_quartos": [
      "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
+    ],
+    "fonte": "ESPN (basketball/nba)",
+    "mudou_de": "NAO APOSTAR"
    }
   },
   {
@@ -1534,22 +715,22 @@
    "mercado": "totals",
    "selecao": "Over 217.5",
    "odd": 2.0,
-   "odd_justa": 1.932,
-   "prob": 0.5175,
-   "ev": 0.035,
-   "stake": 87.4,
-   "stake_pct": 0.0087,
-   "unidades": 0.87,
+   "odd_justa": 1.92,
+   "prob": 0.5207,
+   "ev": 0.0415,
+   "stake": 103.69,
+   "stake_pct": 0.0104,
+   "unidades": 1.04,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 217.5": 2.0,
-     "Under 217.5": 1.87
+     "Over 217.5": 1.98,
+     "Under 217.5": 1.885
     },
     "prob_justa": {
-     "Over 217.5": 0.4826,
-     "Under 217.5": 0.5174
+     "Over 217.5": 0.4873,
+     "Under 217.5": 0.5127
     },
     "melhores": {
      "Over 217.5": {
@@ -1570,27 +751,27 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4826,
+    "p_mercado": 0.4873,
     "p_modelo": null,
-    "p_final": 0.4826,
-    "ev_ajustado": -0.0348,
+    "p_final": 0.4873,
+    "ev_ajustado": -0.0255,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
      ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
-     "prob_final": 0.483,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.07,
-     "resumo": "EV negativo detectado na linha de 217.5 pontos.",
-     "fato_contra": "Modelo de mercado precifica o Over 217.5 abaixo do necessário para EV positivo considerando o ritmo projetado [alta, Pinnacle]",
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
+     "prob_final": 0.487,
+     "veredito": "APOSTAR SE A ODD FOR >= 2.05",
+     "odd_minima": 2.05,
+     "resumo": "Sem valor",
+     "fato_contra": "",
      "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265381+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344471+00:00",
     "com_escalacao": false,
     "ultimos_5": [
      "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
@@ -1613,16 +794,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
      "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
      "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
      "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
      "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
     ],
     "basq_eficiencia": [
      "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
@@ -1651,7 +832,144 @@
     "basq_quartos": [
      "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
+    ],
+    "fonte": "ESPN (basketball/nba)",
+    "mudou_de": "NAO APOSTAR"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Miami Heat x Chicago Bulls",
+   "inicio": "2026-12-22T00:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754449",
+   "sport_key": "basketball_nba",
+   "casa_time": "Miami Heat",
+   "fora_time": "Chicago Bulls",
+   "origem": "coletor",
+   "mercado": "pontos_1t_time",
+   "selecao": "Miami Heat Over 59.5",
+   "odd": 1.94,
+   "odd_justa": 1.87,
+   "prob": 0.5346,
+   "ev": 0.0372,
+   "stake": 98.83,
+   "stake_pct": 0.0099,
+   "unidades": 0.99,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Miami Heat Over 59.5": 1.909,
+     "Miami Heat Under 59.5": 1.943
+    },
+    "prob_justa": {
+     "Miami Heat Over 59.5": 0.5346,
+     "Miami Heat Under 59.5": 0.4654
+    },
+    "melhores": {
+     "Miami Heat Over 59.5": {
+      "odd": 1.94,
+      "casa": "Unibet (Kambi)"
+     },
+     "Miami Heat Under 59.5": {
+      "odd": 1.79,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 61.9,
+     "prob_over_perfil": 0.6047
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5046,
+    "p_modelo": null,
+    "p_final": 0.5046,
+    "ev_ajustado": -0.0211,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
+     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
+    ],
+    "tabela": [
+     "Chicago: ?º, ? pts em ? jogos, saldo ?",
+     "Miami: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
+     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
+     "Chicago Bulls: Jalen Smith - Out (Calf)",
+     "Chicago Bulls: Caleb Wilson - Out (Hand)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
+     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
+     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
+     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
+     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
+     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
+     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
+    ],
+    "basq_quartos": [
+     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
+     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
+     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
+     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
+     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
+     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
+     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
+     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
+     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
+     "[alta] [20/12 | Reuters] NBA roundup: Cooper Flagg pours in 48 points, Mavs handle Bulls",
+     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Miami Heat possui média de 60.7 pontos no 1º tempo jogando em casa (ESPN)",
+      "Chicago Bulls sofre em média 30.7 pontos no 2º quarto fora de casa (ESPN)",
+      "Miami Heat está em situação de back-to-back, tendo jogado ontem (ESPN)"
+     ],
+     "analise": "O Miami Heat apresenta forte produção ofensiva no primeiro tempo atuando em casa, superando consistentemente a marca de 60 pontos nos primeiros dois quartos. O Chicago Bulls demonstra fragilidade defensiva longe de seus domínios, especialmente no segundo quarto, permitindo pontuações elevadas aos adversários. Apesar do fator back-to-back para o Heat, as métricas de ritmo e eficiência projetam um cenário favorável para a linha estipulada.",
+     "prob_final": 0.505,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.98,
+     "resumo": "Sem valor (EV negativo)",
+     "fato_contra": "EV ajustado negativo de -2.1% apontado pelo mercado de referência da Pinnacle com probabilidade implícita de Shin em 50.5%",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T22:53:44.918466+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -1792,276 +1110,6 @@
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754449",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 122.5",
-   "odd": 2.08,
-   "odd_justa": 2.017,
-   "prob": 0.4957,
-   "ev": 0.031,
-   "stake": 71.86,
-   "stake_pct": 0.0072,
-   "unidades": 0.72,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 122.5": 2.02,
-     "Miami Heat Under 122.5": 1.813
-    },
-    "prob_justa": {
-     "Miami Heat Over 122.5": 0.4957,
-     "Miami Heat Under 122.5": 0.5043
-    },
-    "melhores": {
-     "Miami Heat Over 122.5": {
-      "odd": 2.08,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 122.5": {
-      "odd": 1.68,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.0,
-     "prob_over_perfil": 0.5516
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4717,
-    "p_modelo": null,
-    "p_final": 0.4717,
-    "ev_ajustado": -0.0188,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Miami Heat joga em back-to-back após partida contra o Sacramento Kings (ESPN)",
-      "Chicago Bulls tem desfalques confirmados de Jalen Smith e Caleb Wilson, além de dúvidas como Nic Claxton (ESPN)",
-      "Projeção de ritmo indica jogo rápido com pace projetado de 103.2 posses (ESPN)"
-     ],
-     "analise": "O confronto coloca frente a frente um Miami Heat forte em casa mas em situação de back-to-back e um Chicago Bulls com desfalques importantes na rotação. O ritmo projetado de 103.2 posses favorece um jogo de alta pontuação, com o modelo indicando total em torno de 234 pontos. As linhas secundárias de pontos do Miami encontram resistência pelo cansaço do back-to-back, mas o mercado principal de total apresenta valor aproveitável.",
-     "prob_final": 0.474,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.11,
-     "resumo": "Sem valor: Probabilidade abaixo do preço justo na linha de 122.5",
-     "fato_contra": "Miami Heat joga em back-to-back (ESPN), limitando a eficiência esperada em linhas mais esticadas de pontuação individual.",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:43.204108+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
-     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Miami Heat: Andrew Wiggins - Day-To-Day (Back)",
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
-     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
-     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
-     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
-     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
-     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
-     "[alta] [21/12 | ESPN] Chicago Bulls Roster",
-     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs",
-     "[alta] [20/12 | NBA.com] Chicago Bulls vs Dallas Mavericks Dec 19, 2026 Game - Scores, Stats & Highlights"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
-     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
-     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
-    ],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
-     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
-     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754449",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 121.5",
-   "odd": 1.93,
-   "odd_justa": 1.879,
-   "prob": 0.5322,
-   "ev": 0.0272,
-   "stake": 73.12,
-   "stake_pct": 0.0073,
-   "unidades": 0.73,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 121.5": 1.893,
-     "Miami Heat Under 121.5": 1.962
-    },
-    "prob_justa": {
-     "Miami Heat Over 121.5": 0.5322,
-     "Miami Heat Under 121.5": 0.4678
-    },
-    "melhores": {
-     "Miami Heat Over 121.5": {
-      "odd": 1.93,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 121.5": {
-      "odd": 1.8,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.0,
-     "prob_over_perfil": 0.5858
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5093,
-    "p_modelo": null,
-    "p_final": 0.5093,
-    "ev_ajustado": -0.0171,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Miami Heat joga em back-to-back após partida contra o Sacramento Kings (ESPN)",
-      "Chicago Bulls tem desfalques confirmados de Jalen Smith e Caleb Wilson, além de dúvidas como Nic Claxton (ESPN)",
-      "Projeção de ritmo indica jogo rápido com pace projetado de 103.2 posses (ESPN)"
-     ],
-     "analise": "O confronto coloca frente a frente um Miami Heat forte em casa mas em situação de back-to-back e um Chicago Bulls com desfalques importantes na rotação. O ritmo projetado de 103.2 posses favorece um jogo de alta pontuação, com o modelo indicando total em torno de 234 pontos. As linhas secundárias de pontos do Miami encontram resistência pelo cansaço do back-to-back, mas o mercado principal de total apresenta valor aproveitável.",
-     "prob_final": 0.51,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.96,
-     "resumo": "Sem valor: EV ajustado negativo para o Over 121.5",
-     "fato_contra": "Miami Heat joga em back-to-back (ESPN), limitando a eficiência esperada em linhas mais esticadas de pontuação individual.",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:43.204112+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
-     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Miami Heat: Andrew Wiggins - Day-To-Day (Back)",
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
-     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
-     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
-     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
-     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
-     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
-     "[alta] [21/12 | ESPN] Chicago Bulls Roster",
-     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs",
-     "[alta] [20/12 | NBA.com] Chicago Bulls vs Dallas Mavericks Dec 19, 2026 Game - Scores, Stats & Highlights"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
-     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
-     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
-    ],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
-     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
-     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
    "jogo": "Orlando Magic x Sacramento Kings",
    "inicio": "2026-12-22T00:00:00Z",
    "casa": "888sport",
@@ -2115,20 +1163,20 @@
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
      ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
      "prob_final": 0.538,
      "veredito": "APOSTAR",
      "odd_minima": 1.86,
-     "resumo": "Valor marginal no spread esticado do Sacramento Kings fora de casa.",
+     "resumo": "Sem valor",
      "fato_contra": "",
      "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265343+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344437+00:00",
     "com_escalacao": false,
     "ultimos_5": [
      "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
@@ -2151,16 +1199,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
      "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
      "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
      "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
      "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
     ],
     "basq_eficiencia": [
      "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
@@ -2189,547 +1237,149 @@
     "basq_quartos": [
      "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
+    ],
+    "fonte": "ESPN (basketball/nba)"
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-22T00:30:00Z",
+   "jogo": "San Antonio Spurs x Milwaukee Bucks",
+   "inicio": "2026-12-22T01:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754449",
+   "evento_id": "k1028754454",
    "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
+   "casa_time": "San Antonio Spurs",
+   "fora_time": "Milwaukee Bucks",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 120.5",
-   "odd": 1.81,
-   "odd_justa": 1.762,
-   "prob": 0.5674,
-   "ev": 0.027,
-   "stake": 83.37,
-   "stake_pct": 0.0083,
-   "unidades": 0.83,
+   "mercado": "pontos_1t",
+   "selecao": "Under 110.5",
+   "odd": 1.8,
+   "odd_justa": 1.756,
+   "prob": 0.5694,
+   "ev": 0.0249,
+   "stake": 77.79,
+   "stake_pct": 0.0078,
+   "unidades": 0.78,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Miami Heat Over 120.5": 1.758,
-     "Miami Heat Under 120.5": 2.09
+     "Over 110.5": 2.14,
+     "Under 110.5": 1.752
     },
     "prob_justa": {
-     "Miami Heat Over 120.5": 0.5674,
-     "Miami Heat Under 120.5": 0.4326
+     "Over 110.5": 0.4306,
+     "Under 110.5": 0.5694
     },
     "melhores": {
-     "Miami Heat Over 120.5": {
-      "odd": 1.81,
+     "Over 110.5": {
+      "odd": 1.94,
       "casa": "Unibet (Kambi)"
      },
-     "Miami Heat Under 120.5": {
-      "odd": 1.93,
+     "Under 110.5": {
+      "odd": 1.8,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 124.0,
-     "prob_over_perfil": 0.6193
+     "pontos_esperados": 107.0,
+     "prob_over_perfil": 0.3894
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5452,
+    "p_mercado": 0.5517,
     "p_modelo": null,
-    "p_final": 0.5452,
-    "ev_ajustado": -0.0132,
+    "p_final": 0.5517,
+    "ev_ajustado": -0.0069,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Miami Heat joga em back-to-back após partida contra o Sacramento Kings (ESPN)",
-      "Chicago Bulls tem desfalques confirmados de Jalen Smith e Caleb Wilson, além de dúvidas como Nic Claxton (ESPN)",
-      "Projeção de ritmo indica jogo rápido com pace projetado de 103.2 posses (ESPN)"
-     ],
-     "analise": "O confronto coloca frente a frente um Miami Heat forte em casa mas em situação de back-to-back e um Chicago Bulls com desfalques importantes na rotação. O ritmo projetado de 103.2 posses favorece um jogo de alta pontuação, com o modelo indicando total em torno de 234 pontos. As linhas secundárias de pontos do Miami encontram resistência pelo cansaço do back-to-back, mas o mercado principal de total apresenta valor aproveitável.",
-     "prob_final": 0.547,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.85,
-     "resumo": "Sem valor: EV ajustado negativo para o Over 120.5",
-     "fato_contra": "Miami Heat joga em back-to-back (ESPN), limitando a eficiência esperada em linhas mais esticadas de pontuação individual.",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:43.204104+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
-     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
+     "San Antonio Spurs: 2026-12-14 W 111-106 OT casa vs LA Clippers; 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans",
+     "Milwaukee Bucks: 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns; 2026-12-21 L 116-101 casa vs Golden State Warriors"
     ],
     "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
+     "Milwaukee: ?º, ? pts em ? jogos, saldo ?",
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Miami Heat: Andrew Wiggins - Day-To-Day (Back)",
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
-     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)"
+     "San Antonio Spurs: Devin Vassell - Out (Hip)",
+     "San Antonio Spurs: Victor Wembanyama - Out (Rest)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)",
+     "Milwaukee Bucks: Caris LeVert - Out (Knee)",
+     "Milwaukee Bucks: Kyle Kuzma - Out (Groin)",
+     "Milwaukee Bucks: Jaime Jaquez Jr. - Out (Ankle)",
+     "Milwaukee Bucks: Tyler Herro - Out (Back)",
+     "Milwaukee Bucks: Myles Turner - Out (Knee)"
     ],
     "escalacoes": [],
+    "contexto_tabela": [
+     "San Antonio Spurs: 1º no Western Conf. (24-6, 30/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
+     "Milwaukee Bucks: 15º no Eastern Conf. (5-25, 30/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.0 pts/100 posses | defesa 105.2 sofridos/100 | saldo +9.8/100 | eFG 53.2% | TS 57.4% | 3PT 33.8% | perdas 12.1% das posses | reb. ofensivos 12.3 | lances livres tentados 25.3/jogo",
+     "Milwaukee Bucks: ritmo ~100.9 posses/jogo | ataque 108.8 pts/100 posses | defesa 119.4 sofridos/100 | saldo -10.6/100 | eFG 52.8% | TS 55.9% | 3PT 35.8% | perdas 15.1% das posses | reb. ofensivos 12.5 | lances livres tentados 21.0/jogo",
+     "PACE do jogo: ~101.0 posses projetadas (San Antonio Spurs 101.0 x Milwaukee Bucks 100.9; ritmo médio) -> projeção San Antonio Spurs 118 x 108 Milwaukee Bucks = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "San Antonio Spurs: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
+     "Milwaukee Bucks: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "San Antonio Spurs (mandante): 24-6 | em casa 11-4 | fora 13-2 | últimos 10 8-2 | sequência W1 | 116.2 feitos x 106.3 sofridos | posição para playoffs 1",
+     "Milwaukee Bucks (visitante): 5-25 | em casa 4-12 | fora 1-13 | últimos 10 3-7 | sequência L7 | 109.8 feitos x 120.5 sofridos | posição para playoffs 15"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 94.4% x visitante 5.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MIL leads series 1-0 (2 jogos previstos)",
+     "2026-12-01: Milwaukee Bucks 132 x San Antonio Spurs 125"
+    ],
+    "basq_quartos": [
+     "San Antonio Spurs (em casa, 15 jogos): marca Q1 27.7 Q2 28.9 Q3 29.6 Q4 27.0 | sofre Q1 26.1 Q2 27.1 Q3 25.3 Q4 25.7 | melhor quarto Q3 (+4.3 de saldo), pior Q4 (+1.3) | 1º tempo 56.7 x 2º tempo 56.6 pts (liga: 56.3 x 55.9)",
+     "Milwaukee Bucks (fora, 14 jogos): marca Q1 23.1 Q2 25.4 Q3 31.8 Q4 28.2 | sofre Q1 28.1 Q2 30.2 Q3 33.4 Q4 30.2 | melhor quarto Q3 (-1.6 de saldo), pior Q1 (-5.0) | 1º tempo 48.4 x 2º tempo 60.0 pts (liga: 56.3 x 55.9)"
+    ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
-     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
-     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
-     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
-     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
-     "[alta] [21/12 | ESPN] Chicago Bulls Roster",
-     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs",
-     "[alta] [20/12 | NBA.com] Chicago Bulls vs Dallas Mavericks Dec 19, 2026 Game - Scores, Stats & Highlights"
+     "[média] [21/12 | Yahoo Sports] Bucks vs. Spurs Injury Report: 10 Players Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[média] [21/12 | Sports Illustrated] Is Victor Wembanyama Playing Tonight? (Injury Update, Betting Impact for Spurs vs. Bucks)",
+     "[alta] [21/12 | Reuters] Spurs separate in third quarter to continue Pelicans’ skid",
+     "[alta] [21/12 | NBA.com] Milwaukee Bucks vs San Antonio Spurs Dec 21, 2026 Game Summary",
+     "[alta] [20/12 | Sky Sports] Milwaukee Bucks fined $15m and general manager suspended for NBA salary cap rules breach over Gary Trent Jr deal",
+     "[média] [21/12 | Yahoo Sports] Spurs vs. Bucks GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[alta] [21/12 | Reuters] Stephen Curry's fourth-quarter surge carries Warriors past Bucks",
+     "[alta] [21/12 | The New York Times] The Bounce: The Bucks’ future looks bleak after NBA punishment - The Athletic",
+     "[alta] [20/12 | BBC] Bucks fined $15m for Trent Jr salary cap breach"
     ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
-     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
-     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
-    ],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
-     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
-     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754449",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 233.5",
-   "odd": 1.84,
-   "odd_justa": 1.795,
-   "prob": 0.5571,
-   "ev": 0.0251,
-   "stake": 74.68,
-   "stake_pct": 0.0075,
-   "unidades": 0.75,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 233.5": 1.758,
-     "Under 233.5": 2.13
-    },
-    "prob_justa": {
-     "Over 233.5": 0.5497,
-     "Under 233.5": 0.4503
-    },
-    "melhores": {
-     "Over 233.5": {
-      "odd": 1.84,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 233.5": {
-      "odd": 1.97,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 236.7,
-     "prob_over_perfil": 0.5745
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5497,
-    "p_modelo": null,
-    "p_final": 0.5497,
-    "ev_ajustado": 0.0114,
-    "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Miami Heat joga em back-to-back após partida contra o Sacramento Kings (ESPN)",
-      "Chicago Bulls tem desfalques confirmados de Jalen Smith e Caleb Wilson, além de dúvidas como Nic Claxton (ESPN)",
-      "Projeção de ritmo indica jogo rápido com pace projetado de 103.2 posses (ESPN)"
+      "San Antonio Spurs jogando em back-to-back e sem Wembanyama, Fox, Vassell e Johnson [Yahoo Sports]",
+      "Milwaukee Bucks também em back-to-back e desfigurado com 5 desfalques importantes, incluindo Herro e Turner [Yahoo Sports]",
+      "Ambos os times chegam cansados após jogos ontem, o que impacta a eficiência ofensiva inicial [ESPN]"
      ],
-     "analise": "O confronto coloca frente a frente um Miami Heat forte em casa mas em situação de back-to-back e um Chicago Bulls com desfalques importantes na rotação. O ritmo projetado de 103.2 posses favorece um jogo de alta pontuação, com o modelo indicando total em torno de 234 pontos. As linhas secundárias de pontos do Miami encontram resistência pelo cansaço do back-to-back, mas o mercado principal de total apresenta valor aproveitável.",
-     "prob_final": 0.55,
+     "analise": "O jogo apresenta forte desgaste físico com ambas as equipes em back-to-back e extensas listas de desfalques importantes. Com os Spurs poupando seu principal astro Victor Wembanyama e outros titulares, e os Bucks também desfalcados, a tendência é de um ritmo inicial mais cadenciado e menor eficiência ofensiva no primeiro tempo.",
+     "prob_final": 0.552,
      "veredito": "APOSTAR",
-     "odd_minima": 1.82,
-     "resumo": "Marginal: Over 233.5 com bom ritmo projetado e deficiências defensivas dos Bulls",
+     "odd_minima": 1.81,
+     "resumo": "Marginal: Under 110.5 no 1T com leve valor pelo cansaço e desfalques",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:43.204077+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
-     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Miami Heat: Andrew Wiggins - Day-To-Day (Back)",
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
-     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
-     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
-     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
-     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
-     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
-     "[alta] [21/12 | ESPN] Chicago Bulls Roster",
-     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs",
-     "[alta] [20/12 | NBA.com] Chicago Bulls vs Dallas Mavericks Dec 19, 2026 Game - Scores, Stats & Highlights"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
-     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
-     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
-    ],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
-     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
-     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754449",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 119.5",
-   "odd": 1.7,
-   "odd_justa": 1.658,
-   "prob": 0.603,
-   "ev": 0.025,
-   "stake": 89.41,
-   "stake_pct": 0.0089,
-   "unidades": 0.89,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 119.5": 1.649,
-     "Miami Heat Under 119.5": 2.26
-    },
-    "prob_justa": {
-     "Miami Heat Over 119.5": 0.603,
-     "Miami Heat Under 119.5": 0.397
-    },
-    "melhores": {
-     "Miami Heat Over 119.5": {
-      "odd": 1.7,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 119.5": {
-      "odd": 2.06,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.0,
-     "prob_over_perfil": 0.6519
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.582,
-    "p_modelo": null,
-    "p_final": 0.582,
-    "ev_ajustado": -0.0106,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Miami Heat joga em back-to-back após partida contra o Sacramento Kings (ESPN)",
-      "Chicago Bulls tem desfalques confirmados de Jalen Smith e Caleb Wilson, além de dúvidas como Nic Claxton (ESPN)",
-      "Projeção de ritmo indica jogo rápido com pace projetado de 103.2 posses (ESPN)"
-     ],
-     "analise": "O confronto coloca frente a frente um Miami Heat forte em casa mas em situação de back-to-back e um Chicago Bulls com desfalques importantes na rotação. O ritmo projetado de 103.2 posses favorece um jogo de alta pontuação, com o modelo indicando total em torno de 234 pontos. As linhas secundárias de pontos do Miami encontram resistência pelo cansaço do back-to-back, mas o mercado principal de total apresenta valor aproveitável.",
-     "prob_final": 0.584,
-     "veredito": "APOSTAR SE A ODD FOR >= X",
-     "odd_minima": 1.75,
-     "resumo": "Marginal: Heat Over 119.5 esbarra no cansaço do back-to-back mas tem boa eficiência ofensiva",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:43.204098+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
-     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Miami Heat: Andrew Wiggins - Day-To-Day (Back)",
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
-     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
-     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
-     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
-     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
-     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
-     "[alta] [21/12 | ESPN] Chicago Bulls Roster",
-     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs",
-     "[alta] [20/12 | NBA.com] Chicago Bulls vs Dallas Mavericks Dec 19, 2026 Game - Scores, Stats & Highlights"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
-     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
-     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
-    ],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
-     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
-     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754449",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 123.5",
-   "odd": 2.23,
-   "odd_justa": 2.176,
-   "prob": 0.4597,
-   "ev": 0.025,
-   "stake": 50.89,
-   "stake_pct": 0.0051,
-   "unidades": 0.51,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 123.5": 2.18,
-     "Miami Heat Under 123.5": 1.699
-    },
-    "prob_justa": {
-     "Miami Heat Over 123.5": 0.4597,
-     "Miami Heat Under 123.5": 0.5403
-    },
-    "melhores": {
-     "Miami Heat Over 123.5": {
-      "odd": 2.23,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 123.5": {
-      "odd": 1.6,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.0,
-     "prob_over_perfil": 0.517
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4351,
-    "p_modelo": null,
-    "p_final": 0.4351,
-    "ev_ajustado": -0.0298,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Miami Heat joga em back-to-back após partida contra o Sacramento Kings (ESPN)",
-      "Chicago Bulls tem desfalques confirmados de Jalen Smith e Caleb Wilson, além de dúvidas como Nic Claxton (ESPN)",
-      "Projeção de ritmo indica jogo rápido com pace projetado de 103.2 posses (ESPN)"
-     ],
-     "analise": "O confronto coloca frente a frente um Miami Heat forte em casa mas em situação de back-to-back e um Chicago Bulls com desfalques importantes na rotação. O ritmo projetado de 103.2 posses favorece um jogo de alta pontuação, com o modelo indicando total em torno de 234 pontos. As linhas secundárias de pontos do Miami encontram resistência pelo cansaço do back-to-back, mas o mercado principal de total apresenta valor aproveitável.",
-     "prob_final": 0.437,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.29,
-     "resumo": "Sem valor: Linha de 123.5 esticada demais considerando o desgaste físico recente",
-     "fato_contra": "Miami Heat joga em back-to-back (ESPN), limitando a eficiência esperada em linhas mais esticadas de pontuação individual.",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:43.204116+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
-     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Miami Heat: Andrew Wiggins - Day-To-Day (Back)",
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
-     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
-     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
-     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
-     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
-     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
-     "[alta] [21/12 | ESPN] Chicago Bulls Roster",
-     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs",
-     "[alta] [20/12 | NBA.com] Chicago Bulls vs Dallas Mavericks Dec 19, 2026 Game - Scores, Stats & Highlights"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
-     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
-     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
-    ],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
-     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
-     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
-    ]
+    "analisado_em": "2026-12-21T22:53:28.217863+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -2746,67 +1396,51 @@
    "casa_time": "Orlando Magic",
    "fora_time": "Sacramento Kings",
    "origem": "coletor",
-   "mercado": "pontos_q1_time",
-   "selecao": "Sacramento Kings Under 26.5",
-   "odd": 1.81,
-   "odd_justa": 1.771,
-   "prob": 0.5645,
-   "ev": 0.0218,
-   "stake": 67.2,
-   "stake_pct": 0.0067,
-   "unidades": 0.67,
+   "mercado": "pontos_q1",
+   "selecao": "Under 55.5",
+   "odd": 1.96,
+   "odd_justa": 1.914,
+   "prob": 0.5223,
+   "ev": 0.0238,
+   "stake": 61.99,
+   "stake_pct": 0.0062,
+   "unidades": 0.62,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Sacramento Kings Over 26.5": 2.04,
-     "Sacramento Kings Under 26.5": 1.813
+     "Over 55.5": 1.87,
+     "Under 55.5": 1.952
     },
     "prob_justa": {
-     "Sacramento Kings Over 26.5": 0.4355,
-     "Sacramento Kings Under 26.5": 0.5645
+     "Over 55.5": 0.4777,
+     "Under 55.5": 0.5223
     },
     "melhores": {
-     "Sacramento Kings Over 26.5": {
-      "odd": 1.91,
+     "Over 55.5": {
+      "odd": 1.79,
       "casa": "Unibet (Kambi)"
      },
-     "Sacramento Kings Under 26.5": {
-      "odd": 1.81,
+     "Under 55.5": {
+      "odd": 1.96,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 24.1,
-     "prob_over_perfil": 0.3566
+     "pontos_esperados": 53.2,
+     "prob_over_perfil": 0.3993
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5307,
+    "p_mercado": 0.4888,
     "p_modelo": null,
-    "p_final": 0.5307,
-    "ev_ajustado": -0.0395,
+    "p_final": 0.4888,
+    "ev_ajustado": -0.042,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Sacramento Kings está em situação de back-to-back, tendo jogado no dia anterior contra o Miami Heat [alta, ESPN]",
-      "Sacramento Kings possui várias baixas importantes por lesão, incluindo Keegan Murray [média, Sports Illustrated]",
-      "Orlando Magic joga desfalcado de importantes nomes como Paolo Banchero e Franz Wagner [alta, ESPN]"
-     ],
-     "analise": "O Orlando Magic recebe o Sacramento Kings em um confronto onde os visitantes enfrentam desgaste físico evidente por jogarem em back-to-back e acumularem desfalques importantes. O ritmo projetado aponta para um duelo de cerca de 99 posses, mas a fragilidade defensiva do Sacramento abre espaço para o Magic impor seu ritmo. As linhas de totais e handicaps refletem o ajuste de mercado considerando as ausências pesadas de ambos os lados.",
-     "prob_final": 0.531,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.90",
-     "odd_minima": 1.9,
-     "resumo": "Leve valor no Under do Q1 para os Kings em mercado secundário.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:28:23.265393+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
      "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
@@ -2825,19 +1459,9 @@
      "Sacramento Kings: Ben Simmons - Out (Achilles)"
     ],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[média] [20/12 | Yahoo Sports] Magic Star Paolo Banchero Drops Major Injury Update",
-     "[média] [20/12 | Sports Illustrated] Goga Bitadze Injury Update Hurts Magic Moving Forward",
-     "[média] [19/12 | Sports Illustrated] Hawks - Magic Preview: Injuries, Odds, Score Prediction & Projected Starters",
-     "[média] [20/12 | Sports Illustrated] Sacramento Kings Injury Report: Every Status vs. Miami Heat",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Giannis Antetokounmpo, Bam Adebayo lead Heat to 12th straight home win, 119-107 over Kings",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights"
+    "contexto_tabela": [
+     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
     ],
     "basq_eficiencia": [
      "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
@@ -2859,25 +1483,193 @@
      "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
      "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
     ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
     "basq_quartos": [
      "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
      "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ]
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
+     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
+     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
+     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
+     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
+     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
+     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
+     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
+      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
+      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
+     ],
+     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
+     "prob_final": 0.489,
+     "veredito": "APOSTAR SE A ODD FOR >= 2.05",
+     "odd_minima": 2.05,
+     "resumo": "Sem valor",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-21T22:52:58.344486+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "San Antonio Spurs x Milwaukee Bucks",
+   "inicio": "2026-12-22T01:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754454",
+   "sport_key": "basketball_nba",
+   "casa_time": "San Antonio Spurs",
+   "fora_time": "Milwaukee Bucks",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 109.5",
+   "odd": 1.91,
+   "odd_justa": 1.868,
+   "prob": 0.5353,
+   "ev": 0.0225,
+   "stake": 61.78,
+   "stake_pct": 0.0062,
+   "unidades": 0.62,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 109.5": 2.0,
+     "Under 109.5": 1.877
+    },
+    "prob_justa": {
+     "Over 109.5": 0.4647,
+     "Under 109.5": 0.5353
+    },
+    "melhores": {
+     "Over 109.5": {
+      "odd": 1.83,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 109.5": {
+      "odd": 1.91,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 107.0,
+     "prob_over_perfil": 0.4204
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5164,
+    "p_modelo": null,
+    "p_final": 0.5164,
+    "ev_ajustado": -0.0137,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "San Antonio Spurs: 2026-12-14 W 111-106 OT casa vs LA Clippers; 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans",
+     "Milwaukee Bucks: 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns; 2026-12-21 L 116-101 casa vs Golden State Warriors"
+    ],
+    "tabela": [
+     "Milwaukee: ?º, ? pts em ? jogos, saldo ?",
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "San Antonio Spurs: Devin Vassell - Out (Hip)",
+     "San Antonio Spurs: Victor Wembanyama - Out (Rest)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)",
+     "Milwaukee Bucks: Caris LeVert - Out (Knee)",
+     "Milwaukee Bucks: Kyle Kuzma - Out (Groin)",
+     "Milwaukee Bucks: Jaime Jaquez Jr. - Out (Ankle)",
+     "Milwaukee Bucks: Tyler Herro - Out (Back)",
+     "Milwaukee Bucks: Myles Turner - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "San Antonio Spurs: 1º no Western Conf. (24-6, 30/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
+     "Milwaukee Bucks: 15º no Eastern Conf. (5-25, 30/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.0 pts/100 posses | defesa 105.2 sofridos/100 | saldo +9.8/100 | eFG 53.2% | TS 57.4% | 3PT 33.8% | perdas 12.1% das posses | reb. ofensivos 12.3 | lances livres tentados 25.3/jogo",
+     "Milwaukee Bucks: ritmo ~100.9 posses/jogo | ataque 108.8 pts/100 posses | defesa 119.4 sofridos/100 | saldo -10.6/100 | eFG 52.8% | TS 55.9% | 3PT 35.8% | perdas 15.1% das posses | reb. ofensivos 12.5 | lances livres tentados 21.0/jogo",
+     "PACE do jogo: ~101.0 posses projetadas (San Antonio Spurs 101.0 x Milwaukee Bucks 100.9; ritmo médio) -> projeção San Antonio Spurs 118 x 108 Milwaukee Bucks = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "San Antonio Spurs: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
+     "Milwaukee Bucks: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "San Antonio Spurs (mandante): 24-6 | em casa 11-4 | fora 13-2 | últimos 10 8-2 | sequência W1 | 116.2 feitos x 106.3 sofridos | posição para playoffs 1",
+     "Milwaukee Bucks (visitante): 5-25 | em casa 4-12 | fora 1-13 | últimos 10 3-7 | sequência L7 | 109.8 feitos x 120.5 sofridos | posição para playoffs 15"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 94.4% x visitante 5.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MIL leads series 1-0 (2 jogos previstos)",
+     "2026-12-01: Milwaukee Bucks 132 x San Antonio Spurs 125"
+    ],
+    "basq_quartos": [
+     "San Antonio Spurs (em casa, 15 jogos): marca Q1 27.7 Q2 28.9 Q3 29.6 Q4 27.0 | sofre Q1 26.1 Q2 27.1 Q3 25.3 Q4 25.7 | melhor quarto Q3 (+4.3 de saldo), pior Q4 (+1.3) | 1º tempo 56.7 x 2º tempo 56.6 pts (liga: 56.3 x 55.9)",
+     "Milwaukee Bucks (fora, 14 jogos): marca Q1 23.1 Q2 25.4 Q3 31.8 Q4 28.2 | sofre Q1 28.1 Q2 30.2 Q3 33.4 Q4 30.2 | melhor quarto Q3 (-1.6 de saldo), pior Q1 (-5.0) | 1º tempo 48.4 x 2º tempo 60.0 pts (liga: 56.3 x 55.9)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Bucks vs. Spurs Injury Report: 10 Players Ruled Out",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[média] [21/12 | Sports Illustrated] Is Victor Wembanyama Playing Tonight? (Injury Update, Betting Impact for Spurs vs. Bucks)",
+     "[alta] [21/12 | Reuters] Spurs separate in third quarter to continue Pelicans’ skid",
+     "[alta] [21/12 | NBA.com] Milwaukee Bucks vs San Antonio Spurs Dec 21, 2026 Game Summary",
+     "[alta] [20/12 | Sky Sports] Milwaukee Bucks fined $15m and general manager suspended for NBA salary cap rules breach over Gary Trent Jr deal",
+     "[média] [21/12 | Yahoo Sports] Spurs vs. Bucks GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[alta] [21/12 | Reuters] Stephen Curry's fourth-quarter surge carries Warriors past Bucks",
+     "[alta] [21/12 | The New York Times] The Bounce: The Bucks’ future looks bleak after NBA punishment - The Athletic",
+     "[alta] [20/12 | BBC] Bucks fined $15m for Trent Jr salary cap breach"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "San Antonio Spurs jogando em back-to-back e sem Wembanyama, Fox, Vassell e Johnson [Yahoo Sports]",
+      "Milwaukee Bucks também em back-to-back e desfigurado com 5 desfalques importantes, incluindo Herro e Turner [Yahoo Sports]",
+      "Ambos os times chegam cansados após jogos ontem, o que impacta a eficiência ofensiva inicial [ESPN]"
+     ],
+     "analise": "O jogo apresenta forte desgaste físico com ambas as equipes em back-to-back e extensas listas de desfalques importantes. Com os Spurs poupando seu principal astro Victor Wembanyama e outros titulares, e os Bucks também desfalcados, a tendência é de um ritmo inicial mais cadenciado e menor eficiência ofensiva no primeiro tempo.",
+     "prob_final": 0.516,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.94,
+     "resumo": "Sem valor: EV negativo na linha de 109.5 pontos no primeiro tempo",
+     "fato_contra": "EV ajustado negativo de -1.4% na linha de 109.5 da Pinnacle [Pinnacle/Unibet]",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T22:53:28.217878+00:00",
+    "com_escalacao": false
    }
   }
  ],
- "cota_restante": "341",
- "cota_usada": "159",
+ "cota_restante": "340",
+ "cota_usada": "160",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-21T20:56:33.326189+00:00",
+  "rodou": "2026-12-21T22:52:43.230930+00:00",
   "revisao": true,
-  "analisadas": 21,
+  "analisadas": 12,
   "confirmadas": 1,
-  "descartadas": 20
+  "descartadas": 11
  }
 }
