@@ -434,14 +434,17 @@ Contexto do campeonato pesa: time que precisa vencer (título, vaga, fuga do reb
 aos dois favorece jogo travado (Under). Cruze isso com a odd antes de decidir.
 Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto cada time finaliza e cede), mando e momento
 (últimos 5 x temporada); jogo decisivo, time poupando titulares ou com goleador fora mudam o volume de chutes.
-Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). Com EV+ e confiança média, pode recomendar APOSTAR;
-reserve "NAO APOSTAR" para EV negativo ou fato grave contra a aposta.
+Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). O MÉTODO VEM PRIMEIRO: a aposta só chegou
+até você porque o preço justo mostrou valor. O padrão é APOSTAR. Use "NAO APOSTAR" somente com um FATO CONCRETO dos dados abaixo,
+de confiança alta ou média, que derrube o valor daquela linha (ex.: titular decisivo fora anunciado há pouco, time reserva
+confirmado), e escreva-o em "fato_contra" com a fonte. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
+Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: nesses casos aprove e baixe a confiança.
 CONFIANÇA de cada linha: é o quanto você confia no MÉTODO que achou o valor e nos dados, não a chance de a aposta ganhar.
 Parta da "Força do método" informada na linha e ajuste:
 - alta: método forte, dados do jogo completos (lesões, momento) e nenhum fato relevante contra.
 - media: método médio, ou método forte com algum dado faltando ou fato contrário pequeno.
 - baixa: método fraco, dados essenciais faltando, titular importante em dúvida que mude a linha, ou fatos que se contradizem.
-Não dê "alta" por padrão. Confiança baixa significa que a aposta NÃO será avisada ao apostador.
+Não dê "alta" por padrão. A confiança aparece no aviso ao apostador; ela não barra a aposta.
 O jogo pode ter várias linhas em análise: avalie CADA UMA (linhas mais altas/baixas do mesmo mercado têm probabilidades
 diferentes) e devolva um item em "linhas" para cada id, sem pular nenhum.
 Responda APENAS com JSON válido, em português do Brasil:
@@ -451,6 +454,7 @@ Responda APENAS com JSON válido, em português do Brasil:
             "prob_final":0.00,
             "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
             "odd_minima":0.00,
+            "fato_contra":"fato concreto e fonte, só se NAO APOSTAR; senão vazio",
             "confianca":"alta|media|baixa",
             "resumo":"1 frase para notificação no celular"}]}"""
 
@@ -591,7 +595,7 @@ def separar_pareceres(resposta, n, apostas=()):
         except (TypeError, ValueError, AttributeError):
             continue
         if 1 <= i <= n and str(l.get("veredito") or "").strip():
-            out[i] = {**geral, **{c: l.get(c) for c in ("prob_final", "veredito", "odd_minima", "resumo")},
+            out[i] = {**geral, **{c: l.get(c) for c in ("prob_final", "veredito", "odd_minima", "resumo", "fato_contra")},
                       "confianca": _confianca(l.get("confianca") or resposta.get("confianca"), apostas[i - 1] if len(apostas) >= i else None)}
     if not out:
         raise RuntimeError("resposta sem veredito por linha")

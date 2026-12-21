@@ -137,6 +137,7 @@ def main():
     linhas += [("", False), ("Por filtro:", True),
                ("Gemini disse APOSTAR: " + resumo([p for p in plan if p.get("veredito_ia", "").upper().startswith("APOSTAR")], un), False),
                ("Gemini disse NÃO: " + resumo([p for p in plan if "NAO" in p.get("veredito_ia", "").upper().replace("Ã", "A")], un), False),
+               ("IA barrou (fato concreto contra): " + resumo([p for p in plan if p.get("ia_barrou")], un) + " | " + clv([p for p in plan if p.get("ia_barrou")]), False),
                *[(f"IA com confiança {n}: " + resumo(ps, un) + " | " + clv(ps), False) for c, n in (("alta", "alta"), ("media", "média"), ("baixa", "baixa"))
                  if (ps := [p for p in plan if p.get("ia_confianca") == c])],
                ("Sem parecer da IA: " + resumo([p for p in plan if not p.get("veredito_ia")], un), False),

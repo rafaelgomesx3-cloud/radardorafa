@@ -483,6 +483,7 @@ def anotar_pareceres(apostas):
             continue
         p["veredito_ia"], p["ia_modelo"], p["ia_em"] = an["parecer"]["veredito"], an.get("ia", ""), an.get("analisado_em")
         p["ia_confianca"] = an["parecer"].get("confianca", "")
+        p["ia_barrou"] = ia_segura({"analise": an})
         n += 1
     if n:
         salvar_planilha(plan)
@@ -524,7 +525,8 @@ def registrar_planilha(res):
                      "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
                      **({"ia_modelo": a["analise"].get("ia", ""), "ia_em": a["analise"].get("analisado_em"),
-                         "ia_confianca": a["analise"]["parecer"].get("confianca", "")}
+                         "ia_confianca": a["analise"]["parecer"].get("confianca", ""),
+                         "ia_barrou": ia_segura(a)}
                         if (a.get("analise") or {}).get("parecer") else {}),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
@@ -733,23 +735,12 @@ def enviar(cfg, linhas):
 
 
 def ia_segura(a):
-    """Motivo para NÃO avisar a aposta segundo o parecer da IA, ou None se pode avisar (sem parecer também avisa)."""
-    import re
+    """True se a IA barra o aviso: só quando reprova E aponta um fato concreto contra. Dúvida ou confiança baixa não barram:
+    o método (preço justo) vem primeiro, e a ressalva vai escrita no aviso."""
     p = (a.get("analise") or {}).get("parecer") or {}
-    v = (p.get("veredito") or "").upper().replace("Ã", "A")
-    if "NAO" in v:
-        return "reprovada"
-    if p.get("confianca") == "baixa":
-        return "confiança baixa"
-    if " SE " in v:  # "APOSTAR SE A ODD FOR >= X": hoje a odd está abaixo do que a IA exige?
-        m = re.search(r"(\d+(?:[.,]\d+)?)", v)
-        try:
-            minima = float(m.group(1).replace(",", ".")) if m else float(p.get("odd_minima") or 0)
-        except (TypeError, ValueError):
-            minima = 0
-        if a["odd"] < minima - 0.004:
-            return "odd abaixo da mínima da IA"
-    return None
+    fato = " ".join(str(p.get("fato_contra") or "").split())
+    vazio = fato.lower().strip(" .-") in ("", "vazio", "nenhum", "nenhuma", "não há", "nao ha", "n/a", "null", "none") or len(fato) < 12
+    return "NAO" in (p.get("veredito") or "").upper().replace("Ã", "A") and not vazio
 
 
 def alertar(cfg, res):
@@ -764,15 +755,14 @@ def alertar(cfg, res):
         an = a.get("analise") or {}
         if an.get("selo") == "descartada":
             continue  # o analista (Shin + modelo) não confirmou valor
-        motivo = ia_segura(a)
-        if motivo:  # fica na planilha para conferir se a IA acerta ao segurar
-            seguras[k] = motivo
+        if ia_segura(a):  # fica na planilha para conferir se a IA acerta ao barrar
+            seguras[k] = an["parecer"]["fato_contra"]
             continue
         ev_ref = an.get("ev_ajustado", a["ev"])
         if ev_ref >= cfg.get("alerta_ev_minimo", 0.04) and k not in ja:
             melhores.setdefault(k, []).append(a)
-    if seguras:
-        print("Sem aviso por causa da IA: " + ", ".join(f"{list(seguras.values()).count(m)} {m}" for m in sorted(set(seguras.values()))))
+    for k, fato in seguras.items():
+        print(f"Sem aviso (IA apontou fato contra): {k} | {fato[:160]}")
     novas = []
     for k, lst in melhores.items():
         lst.sort(key=lambda x: -x["odd"])
@@ -809,7 +799,8 @@ def alertar(cfg, res):
                    (f"EV {ev * 100:.1f}% · {a['stake_pct'] * 100:.1f}% da banca = R$ {a['stake']:.0f}", False)]
         if p:
             conf = {"alta": "alta", "media": "média", "baixa": "baixa"}.get(p.get("confianca"))
-            linhas.append((f"🤖 {p.get('veredito', '?')}" + (f" · confiança {conf}" if conf else "") + (f": {p['resumo']}" if p.get("resumo") else ""), False))
+            contra = "NAO" in (p.get("veredito") or "").upper().replace("Ã", "A")
+            linhas.append(("🤖 " + ("IA com ressalva, sem fato concreto contra" if contra else p.get("veredito", "?")) + (f" · confiança {conf}" if conf else "") + (f": {p['resumo']}" if p.get("resumo") else ""), False))
         else:
             linhas.append(("🤖 sem parecer da IA", False))
         ja.add(k)
