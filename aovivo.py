@@ -434,7 +434,7 @@ def liquidar_av(arq=None):
             r = None
         if r:
             p["placar"], p["resultado"] = r
-            p["lucro_unidade"] = round(p["odd"] - 1, 4) if r[1] == "ganhou" else -1.0 if r[1] == "perdeu" else 0.0
+            p["lucro_unidade"] = bot.lucro_un(p["odd"], r[1])
             p["lucro"] = round(p["stake"] * p["lucro_unidade"], 2)
             feitas += 1
         elif agora > ini + timedelta(days=2):

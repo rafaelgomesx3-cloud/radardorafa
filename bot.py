@@ -211,7 +211,8 @@ def ler_planilha():
     return json.loads(PLANILHA.read_text(encoding="utf-8")) if PLANILHA.exists() else []
 
 
-GRUPO_CONFLITO = {"h2h": "resultado", "spreads": "resultado", "totals": "gols", "btts": "gols"}
+GRUPO_CONFLITO = {"h2h": "resultado", "spreads": "resultado", "totals": "gols", "btts": "gols",
+                  "h2h_1t": "resultado_1t", "spreads_1t": "resultado_1t"}
 _GEN_TIME = {"fc", "cf", "sc", "ac", "afc", "cd", "ud", "sd", "rc", "rcd", "ss", "as", "us", "fk", "sk", "bk", "bc", "kk",
              "club", "de", "del", "the", "1.", "real", "athletic", "sporting", "city", "united"}
 
@@ -272,8 +273,10 @@ def sem_duplicatas(plan, chave=lambda p: (p.get("evento_id"), p["mercado"], p["s
 
 
 def limite_linhas(cfg, p):
-    """Regra do projeto: a mesma aposta (posição) entra em no máximo N linhas (padrão 2) nos esportes da lista."""
-    if p.get("esporte", "Futebol") not in cfg.get("linhas_max_esportes", ["Basquete"]):
+    """Regra do projeto: a mesma aposta (posição) entra em no máximo N linhas (padrão 2) nos esportes da lista e nos
+    mercados novos do futebol (handicap, gols por time, 1º tempo), que têm muitas linhas quase iguais."""
+    if (p.get("esporte", "Futebol") not in cfg.get("linhas_max_esportes", ["Basquete"])
+            and p["mercado"] not in cfg.get("linhas_max_mercados", ["spreads", "gols_time", "gols_1t", "spreads_1t"])):
         return None
     return int(cfg.get("linhas_max_por_aposta", 2))
 
@@ -384,11 +387,11 @@ def direcao(a):
     m, sel = a["mercado"], a["selecao"]
     if m == "btts":
         return "mais" if sel == "Sim" else "menos"
-    if m == "h2h":
+    if m in ("h2h", "h2h_1t"):
         if sel == "Draw":
             return "empate"
         return chave_jogo({"inicio": "", "casa_time": sel, "fora_time": ""})[1]
-    if m == "spreads":
+    if m in ("spreads", "spreads_1t"):
         return chave_jogo({"inicio": "", "casa_time": sel.rsplit(" ", 1)[0], "fora_time": ""})[1]
     lado = next((x for x in ("Over", "Under") if x in sel.split()), sel)
     return {"Over": "mais", "Under": "menos"}.get(lado, lado)
@@ -528,7 +531,14 @@ def _resultado(p, placar):
         diff = meu + float(linha) - outro
     else:
         return None
-    return "ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada"
+    from analista import _res_linha
+    return _res_linha(diff)
+
+
+def lucro_un(odd, resultado):
+    """Lucro por unidade apostada (meia vitória = metade do lucro; meia derrota = perde metade)."""
+    return {"ganhou": round(odd - 1, 4), "meia vitória": round((odd - 1) / 2, 4),
+            "meia derrota": -0.5, "perdeu": -1.0}.get(resultado, 0.0)
 
 
 def liquidar(cfg):
@@ -549,7 +559,7 @@ def liquidar(cfg):
             if not r:
                 continue
             p["placar"], p["resultado"] = r
-            p["lucro_unidade"] = round(p["odd"] - 1, 4) if r[1] == "ganhou" else -1.0 if r[1] == "perdeu" else 0.0
+            p["lucro_unidade"] = lucro_un(p["odd"], r[1])
             p["lucro"] = round(p["stake"] * p["lucro_unidade"], 2)
             feitas += 1
         pend = [p for p in pend if p["resultado"] == "pendente"]
@@ -585,7 +595,7 @@ def liquidar(cfg):
             pl = fim[p["evento_id"]]
             p["placar"] = f"{pl.get(p['casa_time'], 0):g} x {pl.get(p['fora_time'], 0):g}"
             p["resultado"] = r
-            p["lucro_unidade"] = round(p["odd"] - 1, 4) if r == "ganhou" else -1.0 if r == "perdeu" else 0.0
+            p["lucro_unidade"] = lucro_un(p["odd"], r)
             p["lucro"] = round(p["stake"] * p["lucro_unidade"], 2)
             feitas += 1
     # jogos muito antigos sem placar (API só guarda 3 dias): marca para não ficar pendente para sempre
@@ -621,7 +631,7 @@ def salvar_planilha(plan):
             num(p.get("odd_5min", "")), {True: "sim", False: "não"}.get(p.get("disp_5min"), ""),
             num(p.get("odd_15min", "")), {True: "sim", False: "não"}.get(p.get("disp_15min"), "")]))
     PLANILHA_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
-MERCADOS_PT = {"btts": "Ambas marcam", "h2h": "Vencedor (1x2)", "totals": "Total (gols/pontos)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time", "pontos_time": "Pontos do time", "pontos_1t": "Pontos 1º tempo", "pontos_1t_time": "Pontos do time 1º tempo", "pontos_q1": "Pontos 1º quarto", "pontos_q1_time": "Pontos do time 1º quarto", "pontos_q2": "Pontos 2º quarto", "pontos_q3": "Pontos 3º quarto", "pontos_q4": "Pontos 4º quarto"}
+MERCADOS_PT = {"gols_time": "Gols do time", "h2h_1t": "Resultado do 1º tempo", "gols_1t": "Gols no 1º tempo", "spreads_1t": "Handicap do 1º tempo", "btts": "Ambas marcam", "h2h": "Vencedor (1x2)", "totals": "Total (gols/pontos)", "spreads": "Handicap", "escanteios": "Escanteios (total)", "escanteios_time": "Escanteios do time", "chutes_gol": "Chutes ao gol (total)", "chutes_gol_time": "Chutes ao gol do time", "finalizacoes": "Finalizações (total)", "finalizacoes_time": "Finalizações do time", "pontos_time": "Pontos do time", "pontos_1t": "Pontos 1º tempo", "pontos_1t_time": "Pontos do time 1º tempo", "pontos_q1": "Pontos 1º quarto", "pontos_q1_time": "Pontos do time 1º quarto", "pontos_q2": "Pontos 2º quarto", "pontos_q3": "Pontos 3º quarto", "pontos_q4": "Pontos 4º quarto"}
 TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)
 
 

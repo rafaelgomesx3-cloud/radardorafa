@@ -6,17 +6,17 @@ from datetime import datetime, timezone
 
 import bot
 
-GRUPO = {"h2h": "1x2", "totals": "Gols", "spreads": "Handicap", "escanteios": "Escanteios", "escanteios_time": "Escanteios",
+GRUPO = {"gols_time": "Gols do time", "h2h_1t": "1x2 do 1º tempo", "gols_1t": "Gols 1º tempo", "spreads_1t": "Handicap 1º tempo", "h2h": "1x2", "totals": "Gols", "spreads": "Handicap", "escanteios": "Escanteios", "escanteios_time": "Escanteios",
          "chutes_gol": "Chutes ao gol", "chutes_gol_time": "Chutes ao gol", "finalizacoes": "Finalizações",
          "finalizacoes_time": "Finalizações"}
 
 
 def resumo(linhas, un):
-    fech = [p for p in linhas if p["resultado"] in ("ganhou", "perdeu", "anulada")]
+    fech = [p for p in linhas if p["resultado"] in ("ganhou", "perdeu", "anulada", "meia vitória", "meia derrota")]
     if not fech:
         return "sem apostas conferidas"
-    g = sum(p["resultado"] == "ganhou" for p in fech)
-    pe = sum(p["resultado"] == "perdeu" for p in fech)
+    g = sum(p["resultado"] in ("ganhou", "meia vitória") for p in fech)
+    pe = sum(p["resultado"] in ("perdeu", "meia derrota") for p in fech)
     st, lu = sum(p["stake"] for p in fech), sum(p["lucro"] for p in fech)
     roi = lu / st * 100 if st else 0
     return f"{g}V {pe}D | {lu / un:+.2f} un (R$ {lu:+.2f}) | ROI {roi:+.1f}%"
@@ -59,6 +59,20 @@ def main():
               ("Pré-jogo: " + clv(plan), False)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan if p.get("clv") is not None}):
         linhas.append((f"  {gname}: " + clv([p for p in plan if GRUPO.get(p["mercado"], p["mercado"]) == gname]), False))
+    # mercados novos do futebol (desde 20/12/2026), à parte para não misturar com os que já estavam no teste
+    from coletor import NOVOS_FUT
+    eh_novo = lambda p: p.get("esporte") == "Futebol" and p.get("origem") == "coletor" and p["mercado"] in NOVOS_FUT
+    novos = [p for p in plan if eh_novo(p)]
+    linhas += [("", False), ("Mercados novos do futebol (handicap, gols do time, 1º tempo):", True)]
+    if novos:
+        antigos = [p for p in plan if not eh_novo(p)]
+        linhas += [(f"  Só os novos ({len(novos)}): " + clv(novos) + " | " + resumo(novos, un), False),
+                   ("  Sem os novos: " + clv(antigos) + " | " + resumo(antigos, un), False)]
+        for m in sorted({p["mercado"] for p in novos}):
+            ms = [p for p in novos if p["mercado"] == m]
+            linhas.append((f"    {GRUPO.get(m, m)} ({len(ms)}): " + clv(ms) + " | " + resumo(ms, un), False))
+    else:
+        linhas.append(("  nenhuma aposta ainda", False))
     # a odd ainda estava na Unibet 5 e 15 min depois? (o valor anotado dava para pegar de verdade?)
     linhas += [("", False), ("Odd ainda disponível na Unibet:", True)]
     for k in ("5", "15"):

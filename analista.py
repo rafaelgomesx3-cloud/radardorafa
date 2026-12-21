@@ -590,7 +590,7 @@ def enriquecer(res, cfg, revisao=False):
             print(f"  modelo {a['jogo']}: {e}")
             p_mod, pares = None, None
         p_fin = 0.7 * p_merc + 0.3 * p_mod if p_mod is not None else p_merc
-        ev = p_fin * a["odd"] - 1
+        ev = (p_fin * a["odd"] - 1) * mi.get("fator_ev", 1)  # linhas que devolvem parte da aposta valem menos
         resumo[k] = {"p_mercado": round(p_merc, 4), "p_modelo": round(p_mod, 4) if p_mod is not None else None,
                      "p_final": round(p_fin, 4), "ev_ajustado": round(ev, 4), "pares": pares,
                      "selo": "confirmada" if ev >= cfg["ev_minimo"] else "descartada"}
@@ -737,6 +737,12 @@ def euroleague_info(a):
     return out
 
 
+def _res_linha(diff):
+    """Resultado contra a linha. Linhas ,25/,75 (asiáticas) dividem a aposta em duas: meia vitória ou meia derrota."""
+    return ("ganhou" if diff > 0.3 else "meia vitória" if diff > 0 else "anulada" if diff == 0
+            else "meia derrota" if diff > -0.3 else "perdeu")
+
+
 def resultado_espn(p):
     """Resultado final de uma aposta da planilha pela ESPN: (placar_txt, ganhou/perdeu/anulada) ou None."""
     if p.get("sport_key") == "basketball_euroleague":  # API oficial da EuroLeague no mesmo formato
@@ -766,6 +772,18 @@ def resultado_espn(p):
                      if x.get("name") in ESTAT.values() and str(x.get("displayValue", "")).replace(".", "").isdigit()}
     merc, sel = p["mercado"], p["selecao"]
     placar = f"{gc:g} x {gf:g}"
+    if merc in ("h2h_1t", "gols_1t", "spreads_1t"):  # futebol, 1º tempo: gols por tempo da ESPN
+        g1 = {k: (c.get("linescores") or [None])[0] for k, c in lados.items()}
+        if any(x is None or len(lados[k].get("linescores") or []) < 2 for k, x in g1.items()):
+            return None
+        gc, gf = (float(g1[k].get("displayValue") or g1[k].get("value") or 0) for k in ("home", "away"))
+        placar += f" | 1t: {gc:g} x {gf:g}"
+        merc = {"h2h_1t": "h2h", "gols_1t": "totals", "spreads_1t": "spreads"}[merc]
+    if merc == "gols_time":
+        resto, linha = sel.rsplit(" ", 1)
+        time_, lado_txt = resto.rsplit(" ", 1)
+        diff = (gc if casar(time_, [p["casa_time"], p["fora_time"]]) == p["casa_time"] else gf) - float(linha)
+        return placar, _res_linha(diff if lado_txt == "Over" else -diff)
     if merc == "h2h":
         venc = p["casa_time"] if gc > gf else p["fora_time"] if gf > gc else "Draw"
         return placar, ("ganhou" if sel == venc else "perdeu")
@@ -775,8 +793,7 @@ def resultado_espn(p):
     if merc == "spreads":
         time_, linha = sel.rsplit(" ", 1)
         meu, outro = (gc, gf) if time_ == p["casa_time"] else (gf, gc)
-        diff = meu + float(linha) - outro
-        return placar, ("ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada")
+        return placar, _res_linha(meu + float(linha) - outro)
     if merc.startswith("pontos_"):  # basquete: total por time, 1º tempo e quartos (placar por quarto da ESPN)
         qs = {k: [float(x.get("displayValue") or x.get("value") or 0) for x in c.get("linescores", [])] for k, c in lados.items()}
         per = merc.replace("pontos_", "").replace("_time", "")
@@ -815,5 +832,4 @@ def resultado_espn(p):
     else:
         return None
     diff = valor - float(linha)
-    diff = diff if lado_txt == "Over" else -diff
-    return placar, ("ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada")
+    return placar, _res_linha(diff if lado_txt == "Over" else -diff)

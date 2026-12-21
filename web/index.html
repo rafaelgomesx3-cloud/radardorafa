@@ -49,7 +49,7 @@
     <button class="b" id="pCsv">Baixar esta planilha (Excel / Google Planilhas)</button>
     <select id="pDia" title="Dia do jogo (pré-jogo) ou do alerta (ao vivo), no horário de Brasília"><option value="">Todos os dias</option></select>
     <select id="pLinhas" title="Linhas extras: a mesma aposta em outra linha do mesmo jogo (Over 108.5 e Over 110.5), permitidas pelas regras do projeto. Por padrão entram todas; escolha 'Só linha principal' para ver a de maior EV de cada posição."><option value="">Todas as linhas</option><option value="principal">Só linha principal</option></select>
-    <select id="pFiltro"><option value="">Todos os resultados</option><option>pendente</option><option>ganhou</option><option>perdeu</option><option>anulada</option><option>sem placar</option></select>
+    <select id="pFiltro"><option value="">Todos os resultados</option><option>pendente</option><option>ganhou</option><option>meia vitória</option><option>perdeu</option><option>meia derrota</option><option>anulada</option><option>sem placar</option></select>
     <select id="pMercado"><option value="">Todos os mercados</option></select>
     <select id="pTipo" class="hid"><option value="">Todos os tipos</option></select>
     <select id="pIa"><option value="">Qualquer veredito da IA</option><option value="APOSTAR">IA: apostar</option><option value="NAO">IA: não apostar</option><option value="-">Sem parecer da IA</option></select>
@@ -62,7 +62,8 @@ const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&
 const pct = (x, d=1) => (x*100).toFixed(d).replace(".", ",") + "%", brl = x => "R$ " + Number(x).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
 const hora = s => new Date(s).toLocaleString("pt-BR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
 const dt = s => new Date(s).toLocaleString("pt-BR", {weekday:"short", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
-const MERC = {btts:"Ambas marcam", h2h:"1x2", totals:"Gols", spreads:"Handicap", escanteios:"Escanteios", escanteios_time:"Escanteios do time", chutes_gol:"Chutes ao gol", chutes_gol_time:"Chutes ao gol do time", finalizacoes:"Finalizações", finalizacoes_time:"Finalizações do time", pontos_time:"Pontos do time", pontos_1t:"Pontos 1º tempo", pontos_1t_time:"Pontos do time 1º tempo", pontos_q1:"Pontos 1º quarto", pontos_q1_time:"Pontos do time 1º quarto", pontos_q2:"Pontos 2º quarto", pontos_q3:"Pontos 3º quarto", pontos_q4:"Pontos 4º quarto"};
+const VIT = ["ganhou", "meia vitória"], DER = ["perdeu", "meia derrota"], FIM = [...VIT, ...DER, "anulada"];
+const MERC = {gols_time:"Gols do time", h2h_1t:"1x2 do 1º tempo", gols_1t:"Gols 1º tempo", spreads_1t:"Handicap 1º tempo", btts:"Ambas marcam", h2h:"1x2", totals:"Gols", spreads:"Handicap", escanteios:"Escanteios", escanteios_time:"Escanteios do time", chutes_gol:"Chutes ao gol", chutes_gol_time:"Chutes ao gol do time", finalizacoes:"Finalizações", finalizacoes_time:"Finalizações do time", pontos_time:"Pontos do time", pontos_1t:"Pontos 1º tempo", pontos_1t_time:"Pontos do time 1º tempo", pontos_q1:"Pontos 1º quarto", pontos_q1_time:"Pontos do time 1º quarto", pontos_q2:"Pontos 2º quarto", pontos_q3:"Pontos 3º quarto", pontos_q4:"Pontos 4º quarto"};
 const UNID = 100;
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 let planilha = [], todas = [], modo = "pre", esporte = "Futebol";
@@ -100,8 +101,8 @@ async function carregar() {
 const ARQS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"];
 async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no cabeçalho
   const ls = (await Promise.all(ARQS.map(a => fetch(a + ".json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).catch(() => [])))).flat();
-  const pr = ls, fech = pr.filter(p => ["ganhou", "perdeu", "anulada"].includes(p.resultado));
-  const g = fech.filter(p => p.resultado === "ganhou").length, pe = fech.filter(p => p.resultado === "perdeu").length;
+  const pr = ls, fech = pr.filter(p => FIM.includes(p.resultado));
+  const g = fech.filter(p => VIT.includes(p.resultado)).length, pe = fech.filter(p => DER.includes(p.resultado)).length;
   const st = fech.reduce((s, p) => s + p.stake, 0), lu = fech.reduce((s, p) => s + p.lucro, 0);
   const cor = lu > 0 ? "ok" : lu < 0 ? "bad" : "";
   $("#geral").title = `Todas as planilhas somadas (futebol, basquete e tênis, pré-jogo e ao vivo), todas as linhas. ${ls.filter(p => p.extra).length} delas são linhas extras (mesma aposta em outra linha do jogo).`;
@@ -136,8 +137,8 @@ function render() {
   const base = planilha.filter(p => (!fm || p.mercado === fm) && (!fi || iaDe(p) === fi) && (!ft || p.tipo === ft) && noDia(p, fd) && (!fl || !p.extra));
   const comClv = base.filter(p => typeof p.clv === "number");
   const clvMed = comClv.length ? comClv.reduce((s, p) => s + p.clv, 0) / comClv.length : null;
-  const fech = base.filter(p => ["ganhou", "perdeu", "anulada"].includes(p.resultado));
-  const g = fech.filter(p => p.resultado === "ganhou").length, pe = fech.filter(p => p.resultado === "perdeu").length;
+  const fech = base.filter(p => FIM.includes(p.resultado));
+  const g = fech.filter(p => VIT.includes(p.resultado)).length, pe = fech.filter(p => DER.includes(p.resultado)).length;
   const stake = fech.reduce((s, p) => s + p.stake, 0), lucro = fech.reduce((s, p) => s + p.lucro, 0);
   $("#pTiles").innerHTML = [["Apostas anotadas", base.length], ["Pendentes", base.filter(p => p.resultado === "pendente").length],
     ["Acertos", g + pe ? `${g}/${g + pe} (${pct(g / (g + pe), 0)})` : "—"], ["Lucro", brl(lucro)],
@@ -146,7 +147,7 @@ function render() {
       + ` (${comClv.filter(p => p.clv > 0).length}/${comClv.length})`]] : [])]
     .map(([l, v]) => `<div class="tile"${l === "CLV médio" ? ' title="Média da odd anotada contra a odd justa da Pinnacle no fechamento. Entre parênteses: quantas bateram o fechamento. É o melhor sinal de valor em amostra pequena."' : ""}><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("");
   const linhas = base.filter(p => !fr || p.resultado === fr).slice().reverse();
-  const res = p => `<td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td>`;
+  const res = p => `<td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td>`;
   const sel = p => `${esc(p.selecao === "Draw" ? "Empate" : p.selecao)}${p.extra ? ' <span class="pill" title="Linha extra: mesma aposta em outra linha do jogo, fora das estatísticas">extra</span>' : ""}<small>${esc(mercNome(p.mercado))}</small>`;
   const clvTd = p => typeof p.clv === "number" ? `<td class="n ${p.clv > 0 ? "ok" : p.clv < 0 ? "bad" : ""}" title="Fechamento Pinnacle (justa): ${p.odd_fech.toFixed(2)}${p.fech_min_antes != null ? ", " + p.fech_min_antes + " min antes" : ""}">${(p.clv > 0 ? "+" : "") + pct(p.clv)}</td>` : `<td class="n mut">—</td>`;
   if (modo === "aovivo") {
@@ -164,7 +165,7 @@ function render() {
     <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
     <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td>${clvTd(p)}<td class="n">${brl(p.stake)}</td>
     <td class="mut" title="${esc(p.modelo ? `Elo ${p.modelo.elo.join(" x ")} · saque ${p.modelo.saque.map(x => Math.round(x * 100)).join("/")}% · ${p.modelo.estilo.join(" x ")} · forma ${p.modelo.forma5.join(" / ")} · H2H ${p.modelo.h2h.geral}` : "")}">${esc(p.faixa ? p.faixa + " " + pct(p.prob, 0) : p.veredito_ia || "—")}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>
-    <td class="${p.resultado === "ganhou" ? "ok" : p.resultado === "perdeu" ? "bad" : "mut"}">${esc(p.resultado)}</td>
+    <td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td>
     <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
     : `<tr><td colspan="13" class="mut">Nada anotado com esses filtros.</td></tr>`;
 }

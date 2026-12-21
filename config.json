@@ -122,7 +122,9 @@
   "tenis_ev_aovivo": 0.06,
   "tenis_ev_rolando": 0.1,
   "tenis_max_por_jogo": 2,
+  "futebol_mercados_novos": true,
   "linhas_max_por_aposta": 2,
+  "linhas_max_mercados": ["spreads", "gols_time", "gols_1t", "spreads_1t"],
   "linhas_max_esportes": [
     "Basquete"
   ]

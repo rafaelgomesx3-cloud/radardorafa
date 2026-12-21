@@ -72,7 +72,8 @@ def pinnacle(liga_id):
         ps = {p.get("alignment"): p.get("name") for p in m.get("participants", [])}
         if "home" in ps and "away" in ps:
             jogos[m["id"]] = {"casa": ps["home"], "fora": ps["away"], "inicio": m.get("startTime"),
-                              "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {}, "parciais": {}, "btts": {}}
+                              "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {}, "parciais": {}, "btts": {},
+                              "h2h_1t": {}, "spreads_1t": {}}
     btts = {}  # especial "Both Teams To Score?": matchupId -> (jogo pai, {participantId: "Sim"/"Não"})
     for m in ms:  # escanteios vêm como um "jogo filho" (units = Corners)
         if m.get("type") == "matchup" and m.get("units") == "Corners" and m.get("parentId") in jogos:
@@ -96,6 +97,14 @@ def pinnacle(liga_id):
             if "over" in pr and "under" in pr and pr["over"].get("points") is not None:
                 chave = (mk.get("period"), mk.get("side") if mk["type"] == "team_total" else None)
                 j["parciais"].setdefault(chave, {})[float(pr["over"]["points"])] = {"over": _dec(pr["over"]["price"]), "under": _dec(pr["under"]["price"])}
+            continue
+        if j and mid not in filhos and mk.get("period") == 1 and mk.get("status") == "open":  # 1º tempo: resultado e handicap
+            if mk.get("type") == "moneyline" and not mk.get("isAlternate"):
+                j["h2h_1t"] = {p["designation"]: _dec(p["price"]) for p in mk["prices"]}
+            elif mk.get("type") == "spread":
+                lados = {p["designation"]: (_dec(p["price"]), p.get("points")) for p in mk["prices"]}
+                if "home" in lados and "away" in lados and lados["home"][1] is not None:
+                    j["spreads_1t"][float(lados["home"][1])] = {"home": lados["home"][0], "away": lados["away"][0]}
             continue
         if not j or mk.get("period") != 0 or mk.get("status") != "open":
             continue
@@ -125,7 +134,7 @@ def kambi_ofertas(evento):
     d = _json(f"{KAMBI}/betoffer/event/{evento['id']}.json?lang=en_GB&market=GB")
     casa, fora = evento.get("homeName"), evento.get("awayName")
     out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": {}, "parciais": {},
-           "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}, "btts": {}}
+           "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}, "btts": {}, "h2h_1t": {}, "spreads_1t": {}}
     for b in d.get("betOffers", []):
         rotulo = b.get("criterion", {}).get("label", "")
         if b.get("suspended"):
@@ -138,6 +147,26 @@ def kambi_ofertas(evento):
         if rotulo == "Full Time":
             m = {"OT_ONE": casa, "OT_CROSS": "Draw", "OT_TWO": fora}
             out["h2h"] = {m[o["type"]]: o["odds"] / 1000 for o in res if o.get("type") in m}
+            continue
+        if rotulo == "Half Time":  # futebol: resultado do 1º tempo
+            m = {"OT_ONE": casa, "OT_CROSS": "Draw", "OT_TWO": fora}
+            out["h2h_1t"] = {m[o["type"]]: o["odds"] / 1000 for o in res if o.get("type") in m}
+            continue
+        if rotulo in ("Asian Handicap", "Asian Handicap - 1st Half", "Handicap"):  # futebol, 2 lados; chave = linha do mandante
+            um = next((o for o in res if o.get("participant") == casa and o.get("line") is not None), None)
+            dois = next((o for o in res if o.get("participant") == fora and o.get("line") is not None), None)
+            if len(res) == 2 and um and dois and um["line"] == -dois["line"]:
+                d_ = out["spreads_1t" if rotulo.endswith("1st Half") else "spreads"].setdefault(um["line"] / 1000, {})
+                for lado, o in (("home", um), ("away", dois)):
+                    d_[lado] = max(d_.get(lado, 0), o["odds"] / 1000)
+            continue
+        if rotulo in ("Total Goals - 1st Half", "Asian Total - 1st Half", f"Total Goals by {casa}", f"Total Goals by {fora}"):
+            chave = (1, None) if rotulo.endswith("1st Half") else (0, "home" if rotulo.endswith(f" by {casa}") else "away")
+            for o in res:
+                if o.get("type") in ("OT_OVER", "OT_UNDER") and o.get("line") is not None:
+                    d_ = out["parciais"].setdefault(chave, {}).setdefault(o["line"] / 1000, {})
+                    lado = "Over" if o["type"] == "OT_OVER" else "Under"
+                    d_[lado] = max(d_.get(lado, 0), o["odds"] / 1000)
             continue
         if rotulo == "Moneyline - Including Overtime":  # basquete
             m = {"OT_ONE": casa, "OT_TWO": fora}
@@ -290,6 +319,68 @@ def _shin(odds):
         return {k: v / t for k, v in inv.items()}
 
 
+# ---------------------------------------------------------------- mercados novos do futebol (20/12/2026)
+NOVOS_FUT = {"spreads", "gols_time", "h2h_1t", "gols_1t", "spreads_1t"}
+
+
+def _fator_ev(corte, cobre):
+    """Quanto do EV simples (p x odd - 1) vale de verdade quando parte da aposta pode ser devolvida.
+    corte = valor que o resultado precisa passar; cobre = {corte em ,5: prob. de passar}. Linha ,5 = 1 (sem devolução);
+    linha inteira = 1 - P(empatar com a linha); linha ,25/,75 = 1 - metade disso. None = sem dado para calcular."""
+    if corte % 1 == 0.5:
+        return 1.0
+    a = round(corte)
+    if a - 0.5 not in cobre or a + 0.5 not in cobre:
+        return None
+    devolve = cobre[a - 0.5] - cobre[a + 0.5]
+    if not 0 < devolve < 1:
+        return None
+    return 1 - devolve * (1 if corte % 1 == 0 else 0.5)
+
+
+def candidatos_novos(casa, fora, pj, of, casa_nome):
+    """Handicap asiático, gols por time e 1º tempo (resultado, gols, handicap): preço justo da Pinnacle, odd da Kambi.
+    Devolve [(mercado, seleção, odd, prob_justa, info, False)] como os outros mercados."""
+    out = []
+
+    def junta(merc, ref, odds, fator=1.0):
+        pr = _shin(ref)
+        info = {"referencia": "Pinnacle", "n_casas": 2, "odds_referencia": ref, "fator_ev": round(fator, 4),
+                "prob_justa": {k: round(v, 4) for k, v in pr.items()},
+                "melhores": {k: {"odd": v, "casa": casa_nome} for k, v in odds.items()}}
+        out.extend((merc, sel, odd, pr[sel], info, False) for sel, odd in odds.items() if sel in pr)
+
+    for suf in ("", "_1t"):
+        h = {k: v for k, v in pj["h2h" + suf].items() if v}
+        ph = _shin(h) if len(h) == 3 else None
+        if suf and ph and len(of["h2h_1t"]) == 3:
+            junta("h2h_1t", {casa: h["home"], "Draw": h["draw"], fora: h["away"]}, of["h2h_1t"])
+        cobre = {-l: _shin(x)["home"] for l, x in pj["spreads" + suf].items() if l % 1 == 0.5}
+        if ph:  # vencer = handicap -0,5; não perder = +0,5
+            cobre.setdefault(0.5, ph["home"])
+            cobre.setdefault(-0.5, 1 - ph["away"])
+        for linha, lados in pj["spreads" + suf].items():
+            k = of["spreads" + suf].get(linha)
+            f = _fator_ev(-linha, cobre) if k and len(k) == 2 else None
+            if f is None:
+                continue
+            nomes = {"home": f"{casa} {linha + 0.0:+g}", "away": f"{fora} {0.0 - linha:+g}"}
+            # -0,5 é a mesma aposta que o time vencer (já coberta pelo 1x2): não entra duas vezes
+            odds = {nomes[l]: o for l, o in k.items() if (linha if l == "home" else -linha) != -0.5}
+            junta("spreads" + suf, {nomes[l]: o for l, o in lados.items()}, odds, f)
+    for chave, merc, time_ in (((0, "home"), "gols_time", casa), ((0, "away"), "gols_time", fora), ((1, None), "gols_1t", None)):
+        linhas = pj["parciais"].get(chave) or {}
+        cobre = {l: _shin({"o": x["over"], "u": x["under"]})["o"] for l, x in linhas.items() if l % 1 == 0.5}
+        for linha, x in linhas.items():
+            k = (of["parciais"].get(chave) or {}).get(linha)
+            f = _fator_ev(linha, cobre) if k and len(k) == 2 else None
+            if f is None:
+                continue
+            rot = lambda l: (f"{time_} " if time_ else "") + f"{l} {linha:g}"
+            junta(merc, {rot("Over"): x["over"], rot("Under"): x["under"]}, {rot(l): o for l, o in k.items()}, f)
+    return out
+
+
 PER_NBA = {0: "jogo", 1: "1t", 3: "q1", 4: "q2", 5: "q3", 6: "q4"}
 
 
@@ -410,7 +501,12 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                     cand.append(("btts", "Sim", of["btts"]["Sim"], pj_["Sim"], info, False))
                     if pj_["Sim"] * of["btts"]["Sim"] - 1 < cfg["ev_minimo"]:  # Kambi já paga valor? então não gasta cota
                         METODO_BTTS.append({"base": dict(base), "p_sim": pj_["Sim"], "info": info})
-            if pj and pj.get("spreads") and of["spreads"]:  # handicap (basquete): referência Pinnacle
+            if esporte == "Futebol" and pj and cfg.get("futebol_mercados_novos", True):
+                try:
+                    cand += candidatos_novos(casa, fora, pj, of, casa_nome)
+                except Exception as e:
+                    erros.append(f"mercados novos {base['jogo']}: {e}")
+            if esporte == "Basquete" and pj and pj.get("spreads") and of["spreads"]:  # handicap (basquete): referência Pinnacle
                 for linha, lados in pj["spreads"].items():
                     k = of["spreads"].get(linha)
                     if not k or len(k) != 2:
@@ -482,8 +578,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                                                                  "prob_modelo": round(po if lado == "Over" else 1 - po, 4),
                                                                  "prob_mercado": round(pm[lado], 4)}, True))
             for mercado, sel, odd, p, info, por_modelo in cand:
-                ev = p * odd - 1
-                if (not por_modelo and mercado in ("h2h", "totals", "spreads") and cfg.get("odds_api_quase_ev", -0.04) <= ev < cfg["ev_minimo"]
+                ev = (p * odd - 1) * info.get("fator_ev", 1)
+                if (not por_modelo and mercado in ("h2h", "totals", "spreads") and not (esporte == "Futebol" and mercado in NOVOS_FUT) and cfg.get("odds_api_quase_ev", -0.04) <= ev < cfg["ev_minimo"]
                         and cfg["odd_minima"] <= odd <= cfg["odd_maxima"]):
                     QUASE_VALOR.append({"base": dict(base), "mercado": mercado, "selecao": sel, "p": p, "info": info, "ev_kambi": ev})
                 na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
@@ -510,8 +606,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
 
 # ---------------------------------------------------------------- fechamento (CLV)
 _PER_FECH = {"pontos_time": 0, "pontos_1t": 1, "pontos_1t_time": 1, "pontos_q1": 3, "pontos_q1_time": 3,
-             "pontos_q2": 4, "pontos_q3": 5, "pontos_q4": 6}
-MERCADOS_FECH = {"h2h", "totals", "escanteios", "spreads", "btts", *_PER_FECH}
+             "pontos_q2": 4, "pontos_q3": 5, "pontos_q4": 6, "gols_time": 0, "gols_1t": 1}
+MERCADOS_FECH = {"h2h", "totals", "escanteios", "spreads", "btts", "h2h_1t", "spreads_1t", *_PER_FECH}
 
 
 def _num_final(sel):
@@ -525,8 +621,8 @@ def prob_fechamento(p, pj):
     from analista import casar
     m, sel = p["mercado"], p["selecao"]
     lado_time = lambda nome: "home" if casar(nome, [p["casa_time"], p["fora_time"]]) == p["casa_time"] else "away"
-    if m == "h2h":
-        ref = {k: v for k, v in pj["h2h"].items() if v}
+    if m in ("h2h", "h2h_1t"):
+        ref = {k: v for k, v in pj[m].items() if v}
         if len(ref) < 2:
             return None
         alvo = "draw" if sel == "Draw" else lado_time(sel)
@@ -536,10 +632,10 @@ def prob_fechamento(p, pj):
     linha = _num_final(sel)
     if linha is None:
         return None
-    if m == "spreads":
+    if m in ("spreads", "spreads_1t"):
         time_ = sel[: sel.rfind(" ")].strip()
         lado = lado_time(time_)
-        lados = pj["spreads"].get(linha if lado == "home" else -linha)
+        lados = pj[m].get(linha if lado == "home" else -linha)
         return _shin(lados).get(lado) if lados and len(lados) == 2 else None
     lado_ou = "Over" if " Over " in f" {sel} " else "Under" if " Under " in f" {sel} " else None
     if not lado_ou:
@@ -599,16 +695,16 @@ def fechamento(apostas):
 def odd_kambi(p, of):
     """Odd atual da Kambi para a seleção da aposta p (ofertas of de kambi_ofertas), ou None se saiu do ar."""
     m, sel = p["mercado"], p["selecao"]
-    if m in ("h2h", "btts"):
+    if m in ("h2h", "btts", "h2h_1t"):
         return of[m].get(sel)
     linha = _num_final(sel)
     if linha is None:
         return None
-    if m == "spreads":
+    if m in ("spreads", "spreads_1t"):
         time_ = sel[: sel.rfind(" ")].strip()
         if time_ == p["casa_time"]:
-            return (of["spreads"].get(linha) or {}).get("home")
-        return (of["spreads"].get(-linha) or {}).get("away")
+            return (of[m].get(linha) or {}).get("home")
+        return (of[m].get(-linha) or {}).get("away")
     lado = "Over" if " Over " in f" {sel} " else "Under" if " Under " in f" {sel} " else None
     if not lado:
         return None
