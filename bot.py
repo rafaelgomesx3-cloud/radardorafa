@@ -805,7 +805,7 @@ def limite_creditos(cfg, cota, usadas, hoje_br):
     return max(0, min(maximo, (cota + usadas) // dias))
 
 
-def dividir_btts(cfg, metodo_btts, uso, agora, limite):
+def dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda=None):
     """Escolhe os melhores jogos de Ambas Marcam do dia (maior chance de "Sim" na Pinnacle, até btts_jogos_dia) e divide
     pelas buscas das 08:00 e 17:00: cada jogo é consultado na busca do horário dele, então o horário com os melhores
     jogos leva mais. Devolve (jogos agora, jogos que ficam para as 17:00, teto de créditos até esta busca, corte)."""
@@ -820,11 +820,18 @@ def dividir_btts(cfg, metodo_btts, uso, agora, limite):
     h, mi = map(int, cfg.get("btts_corte_noite", "18:30").split(":"))  # folga: o GitHub atrasa a busca das 17:00 até ~1h
     corte = br.replace(hour=h, minute=mi, second=0, microsecond=0)
     cedo, noite = [m for m in melhores if ini(m) <= corte], [m for m in melhores if ini(m) > corte]
-    # créditos: os da noite ficam reservados; o que sobra do Ambas Marcam (outros mercados) é meio a meio
-    return cedo, noite, min(limite, len(cedo) + max(0, limite - len(melhores)) // 2), corte
+    # guarda para a noite até metade do que sobra do Ambas Marcam, conforme os jogos que existem à noite;
+    # sem jogo à noite, libera tudo de manhã. Agenda desconhecida (falha na coleta): guarda metade, por segurança
+    livre = max(0, limite - len(melhores))
+    guardar = livre - livre // 2
+    if agenda is not None:
+        n = sum(1 for i in agenda if (d := datetime.fromisoformat(i.replace("Z", "+00:00"))) > corte
+                and d.astimezone(TZ_BR).date() == br.date())
+        guardar = min(guardar, n * int(cfg.get("odds_api_mercados_por_jogo", 3)))
+    return cedo, noite, min(limite, len(cedo) + livre - guardar), corte
 
 
-def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=()):
+def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agenda=None):
     """Consultas dirigidas na The Odds API: procura a melhor odd entre as casas só onde a Pinnacle dá o preço justo e a
     Unibet (grátis) não deu valor. Uma consulta por jogo, só com os mercados necessários (1 crédito por mercado).
     Prioridade: Ambas Marcam > basquete > futebol > escanteios. Cada grupo tem uma cota; o que ele não usa passa adiante."""
@@ -842,7 +849,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=()):
     except (TypeError, ValueError):
         cota = None
     limite = limite_creditos(cfg, cota, uso["usadas"], hoje_br)
-    btts_agora, btts_noite, teto, corte = dividir_btts(cfg, metodo_btts, uso, agora, limite)
+    btts_agora, btts_noite, teto, corte = dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda)
     excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])] + ["pinnacle"]  # Pinnacle é a referência, não a casa
     from analista import casar
     print(f"Ambas Marcam: {len(btts_agora)} jogo(s) nesta busca, {len(btts_noite)} para as 17:00 ({len(metodo_btts)} no método)")
@@ -954,10 +961,8 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=()):
             consultar(jogo, g, min(teto, antes + direito))
         gasto = uso["usadas"] - antes
         uso["grupos"][nome] = uso["grupos"].get(nome, 0) + gasto
-        sobra = 0 if corte else direito - gasto  # de manhã a sobra do basquete fica guardada para os jogos da noite
+        sobra = direito - gasto  # de manhã, o que é da noite já está protegido pelo teto
     for nome in GRUPOS_COTA[1:]:  # ainda sobrou: volta pela ordem de prioridade
-        if corte:
-            break  # de manhã não gasta além da cota: a sobra fica para as 17:00
         for jogo, g in ordem[nome]:
             consultar(jogo, g, teto)
     novas, consultas = est["novas"], est["consultas"]
@@ -1048,7 +1053,7 @@ if __name__ == "__main__":
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
             # só nas duas buscas do dia (08:00 e 17:00); as revisões de 2 em 2 h não gastam cota
             if not sem_odds:
-                print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR, coletor.ESCANTEIOS_PIN)}")
+                print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR, coletor.ESCANTEIOS_PIN, coletor.AGENDA if coletor.AGENDA_COMPLETA else None)}")
         except Exception as e:
             print(f"API grátis falhou: {e}")
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:

@@ -49,6 +49,8 @@ LIGAS_BASQ = [
 ]
 PERFIL_BASQ = {"NBA": "nba", "EuroLeague": "euroleague"}
 METODO_BTTS = []  # jogos que passaram no método Ambas Marcam (com ou sem valor na Kambi): o bot busca odds melhores
+AGENDA = []  # início de todos os jogos vistos na última coleta (reserva de créditos da noite)
+AGENDA_COMPLETA = False  # False se alguma liga falhou: aí a reserva da noite fica no padrão
 ESCANTEIOS_PIN = []  # total de escanteios com preço justo da Pinnacle e sem valor na Kambi (3ª prioridade da cota extra)
 QUASE_VALOR = []  # seleções com preço justo da Pinnacle em que a Kambi ficou um pouco abaixo do EV mínimo
 
@@ -423,19 +425,26 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     METODO_BTTS.clear()
     QUASE_VALOR.clear()
     ESCANTEIOS_PIN.clear()
+    AGENDA.clear()
+    global AGENDA_COMPLETA
+    AGENDA_COMPLETA = True
     casa_nome = "Unibet (Kambi)"
     for nome, pin_id, kpath, sport_key, fd in LIGAS + LIGAS_BASQ:
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
         if time.monotonic() - inicio_t > limite_seg:
             erros.append("coletor: tempo esgotado")
+            AGENDA_COMPLETA = False
             break
         try:
             kev = kambi_eventos(kpath)
-        except Exception:
+        except Exception as e:
+            if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
+                AGENDA_COMPLETA = False
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
         kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (fim_dia if so_hoje else agora + timedelta(days=7))]
         if not kev:
             continue
+        AGENDA.extend(e["start"] for e in kev)
         try:
             pin = pinnacle(pin_id)
         except Exception as e:
