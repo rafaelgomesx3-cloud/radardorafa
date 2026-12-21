@@ -44,6 +44,7 @@ def quase(avisados, chave, linha, motivo):
 PRE_TOTAL = {}  # evento Kambi -> linha de total do 1º momento visto (expectativa de pontos)
 
 
+IDADE_PIN = {}  # {"s": idade em segundos do preço ao vivo da Pinnacle}
 PLACAR_PIN = {}  # (casa, fora) -> placar ao vivo na Pinnacle
 
 
@@ -61,7 +62,10 @@ def pinnacle_nba(liga_pin=None):
     out = {}
     if not reg:
         return out
-    for mk in coletor._json(f"{coletor.PIN}/sports/4/markets/live/straight"):
+    url = f"{coletor.PIN}/sports/4/markets/live/straight"
+    mercados = coletor._json(url)
+    IDADE_PIN["s"] = coletor.IDADE.get(url)
+    for mk in mercados:
         mid = mk.get("matchupId")
         if mid not in reg or mk.get("period") != 0 or mk.get("status") != "open":
             continue
@@ -188,6 +192,11 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue  # garbage time
         if por_jogo.get(e["id"], 0) >= 2:
             continue  # teto de entradas por jogo
+        if not coletor.preco_fresco(cfg, IDADE_PIN.get("s"), "basquete"):  # cópia velha da Pinnacle = EV falso
+            tots = pin[chave_pin]["totals"]
+            if e["id"] not in PRE_TOTAL and tots:  # a expectativa de pontos do início continua sendo guardada
+                PRE_TOTAL[e["id"]] = min(tots, key=lambda l: abs(tots[l]["over"] - tots[l]["under"]))
+            continue
         try:
             of = coletor.kambi_ofertas(e)
         except Exception:
@@ -306,7 +315,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                  "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": "Q4 forte", "mercado": merc, "selecao": rot,
                                  "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
                                  "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
-                                 "placar_alerta": f"{pc} x {pf}", "momento": q4_txt, "placar": "", "resultado": "pendente",
+                                 "placar_alerta": f"{pc} x {pf}", "idade_justa": round(IDADE_PIN["s"]), "momento": q4_txt, "placar": "", "resultado": "pendente",
                                  "lucro": 0.0, "lucro_unidade": 0.0},
                                 [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + f" · {bot.com_bandeira(NOME, SK)}", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
@@ -372,7 +381,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                           "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": tipo, "mercado": merc, "selecao": rot,
                           "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
                           "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
-                          "placar_alerta": f"{pc} x {pf}", "momento": leitura, "placar": "", "resultado": "pendente",
+                          "placar_alerta": f"{pc} x {pf}", "idade_justa": round(IDADE_PIN["s"]), "momento": leitura, "placar": "", "resultado": "pendente",
                           "lucro": 0.0, "lucro_unidade": 0.0}
             if not filtro and not parado and evp < ev_rol:
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"

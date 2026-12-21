@@ -89,6 +89,19 @@ def _idade(h):
         return None
 
 
+_FRESCO = {}  # esporte -> última situação avisada no log
+
+
+def preco_fresco(cfg, idade, esporte):
+    """Trava de todos os alertas ao vivo que usam a Pinnacle: o preço justo tem que ter sido gerado há pouco."""
+    ok = idade is not None and idade <= cfg.get("aovivo_idade_max_seg", 60)
+    if _FRESCO.get(esporte) != ok:
+        _FRESCO[esporte] = ok
+        print(f"{datetime.now(timezone.utc):%H:%M} preço da Pinnacle ({esporte}): " + ("recente, alertas liberados" if ok else "antigo, alertas em espera")
+              + ("" if idade is None else f" ({idade:.0f} s)"), flush=True)
+    return ok
+
+
 def _json(url, timeout=25):
     f = _fonte(url)
     est = _FONTE.setdefault(f, {"seguidas": 0, "ate": 0.0})

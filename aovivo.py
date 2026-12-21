@@ -83,7 +83,7 @@ def pinnacle_ao_vivo():
             cantos_de[m["id"]] = ((nome(ps["home"]), nome(ps["away"])),
                                   ((ps["home"].get("state") or {}).get("score"), (ps["away"].get("state") or {}).get("score")))
     out = {}
-    novo = lambda: {"h2h": {}, "gols": {}, "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": None}
+    novo = lambda: {"h2h": {}, "gols": {}, "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": idade}
     url = f"{coletor.PIN}/sports/29/markets/live/straight"
     mercados = coletor._json(url)
     idade = coletor.IDADE.get(url)
@@ -93,7 +93,7 @@ def pinnacle_ao_vivo():
         mid = mk.get("matchupId")
         if mk.get("period") == 1 and mk.get("type") == "total" and mid in reg:  # gols só do 1º tempo
             j = out.setdefault(reg[mid], novo())
-            j["placar"], j["idade"] = placar_de.get(reg[mid]), idade
+            j["placar"] = placar_de.get(reg[mid])
             j["gols_1t"][float(mk["prices"][0]["points"])] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
         if mk.get("period") != 0:
             continue
@@ -403,7 +403,7 @@ def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, 
             "casa_time": ev["homeName"], "fora_time": ev["awayName"], "tipo": tipo, "mercado": mercado, "selecao": selecao,
             "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / justa_p, 3), "ev": round(evp, 4),
             "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4), "minuto": minuto,
-            "placar_alerta": f"{gc} x {gf}", "momento": _txt_momento(mom, ev["homeName"], ev["awayName"]),
+            "placar_alerta": f"{gc} x {gf}", "idade_justa": e.get("_idade"), "momento": _txt_momento(mom, ev["homeName"], ev["awayName"]),
             "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0}
 
 
@@ -527,6 +527,10 @@ def checar(cfg, fav, avisados):
             continue
         pk = cands[0]
         P = pin[pk]
+        # trava: a Pinnacle entrega cópias de até 15 min; com preço velho o Over parece ter valor sem ter
+        if not coletor.preco_fresco(cfg, P.get("idade"), "futebol"):
+            continue
+        e["_idade"] = round(P["idade"])
         sk = SPORT.get(liga, "")
         nec_c, nec_f = contexto.necessidade(sk, casa), contexto.necessidade(sk, fora)
         ctx_txt = [x["txt"] for x in (nec_c, nec_f) if x]
@@ -753,12 +757,10 @@ def checar(cfg, fav, avisados):
 
 def _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados):
     """Over de gols só do 1º tempo: mesmo valor e mesma pressão do over comum, dos 10 aos 35 min, e só com o preço da
-    Pinnacle recém-gerado. A chance de gol no 1º tempo cai a cada minuto: preço de alguns minutos atrás vira EV falso."""
+    Pinnacle recém-gerado (trava em checar). A chance de gol no 1º tempo cai a cada minuto: preço de alguns minutos atrás vira EV falso."""
     if not cfg.get("aovivo_gols_1t", True) or pid != "FIRST_HALF":
         return []
     if not cfg.get("gols_1t_minuto_min", 10) <= minuto <= cfg.get("gols_1t_minuto_max", 35):
-        return []
-    if P.get("idade") is None or P["idade"] > cfg.get("gols_1t_idade_max_seg", 60):
         return []
     chave = f"{e['event']['id']}|gols_1t|Over|{gc}-{gf}"  # um aviso por placar
     if chave in avisados:
@@ -767,8 +769,7 @@ def _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados)
     if not melhor:
         return []
     linha, odd, evp, pj = melhor
-    reg = dict(_linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
-               idade_justa=round(P["idade"]))
+    reg = _linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom)
     if not momento_ok(mom, "gols", "Over"):
         if mom and not (mom["verm_c"] or mom["verm_f"]):
             quase(avisados, chave, reg, "momento do jogo")
