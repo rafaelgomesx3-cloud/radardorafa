@@ -2,7 +2,7 @@
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import bot
 import clv as clv_calc
@@ -108,6 +108,24 @@ def risco_bloqueio():
     return l
 
 
+def uso_ia(hoje):
+    """Uso do GPT (GitHub Models, 1ª opção) e do Gemini (reserva) no dia e no teste."""
+    u = _ler("uso_ia.json") or {}
+    if not isinstance(u, dict) or not u:
+        return [("", False), ("Uso das IAs: nenhum parecer registrado ainda", True)]
+    def txt(d):
+        ok, er = d.get("ok", 0), d.get("erro", 0)
+        mods = ", ".join(f"{m.split('(')[-1].rstrip(')')} {n}" for m, n in d.get("modelos", {}).items())
+        return f"{ok} parecer(es), {er} falha(s)" + (f" [{mods}]" if mods else "") + (f" | último erro: {d['ultimo_erro']}" if er and d.get("ultimo_erro") else "")
+    out = [("", False), ("Uso das IAs (GPT primeiro, Gemini reserva):", True)]
+    for dia in (hoje.isoformat(), (hoje - timedelta(days=1)).isoformat()):
+        if dia in u:
+            out += [(f"{dia[8:]}/{dia[5:7]} {n}: " + txt(u[dia].get(k, {})), False) for n, k in (("GPT", "gpt"), ("Gemini", "gemini"))]
+    tot = {k: sum(v.get(k, {}).get("ok", 0) for v in u.values()) for k in ("gpt", "gemini")}
+    out.append((f"Total registrado: GPT {tot['gpt']} | Gemini {tot['gemini']}", False))
+    return out
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = bot.carregar_config()
@@ -179,8 +197,10 @@ def main():
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan}):
         linhas.append((f"{gname}: " + resumo([p for p in plan if GRUPO.get(p["mercado"], p["mercado"]) == gname], un), False))
     linhas += [("", False), ("Por filtro:", True),
-               ("Gemini disse APOSTAR: " + resumo([p for p in plan if p.get("veredito_ia", "").upper().startswith("APOSTAR")], un), False),
-               ("Gemini disse NÃO: " + resumo([p for p in plan if "NAO" in p.get("veredito_ia", "").upper().replace("Ã", "A")], un), False),
+               *[(f"Parecer do {n}: " + resumo(ps, un) + " | " + clv(ps), False) for n, k in (("GPT", "GitHub"), ("Gemini", "Gemini"))
+                 if (ps := [p for p in plan if p.get("ia_modelo", "").startswith(k)])],
+               ("IA disse APOSTAR: " + resumo([p for p in plan if p.get("veredito_ia", "").upper().startswith("APOSTAR")], un), False),
+               ("IA disse NÃO: " + resumo([p for p in plan if "NAO" in p.get("veredito_ia", "").upper().replace("Ã", "A")], un), False),
                ("IA barrou (fato concreto contra): " + resumo([p for p in plan if p.get("ia_barrou")], un) + " | " + clv([p for p in plan if p.get("ia_barrou")]), False),
                *[(f"IA com confiança {n}: " + resumo(ps, un) + " | " + clv(ps), False) for c, n in (("alta", "alta"), ("media", "média"), ("baixa", "baixa"))
                  if (ps := [p for p in plan if p.get("ia_confianca") == c])],
@@ -188,6 +208,7 @@ def main():
                ("Odds desajustadas: " + resumo([p for p in plan if p.get("desajustada")], un), False),
                ("API própria (Pinnacle+Kambi): " + resumo([p for p in plan if p.get("origem") == "coletor"], un), False),
                ("The Odds API: " + resumo([p for p in plan if p.get("origem", "odds_api") == "odds_api"], un), False)]
+    linhas += uso_ia(hoje)
     try:
         import historico_ia
         if "--enviar" not in sys.argv:  # não vai ao Telegram (pedido do usuário): fica guardada para a análise do dia 30

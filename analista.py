@@ -20,6 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree as ET
 
@@ -526,19 +527,42 @@ def github_models(prompt):
 
 
 _ia_falhou = set()
+USO_IA = Path(__file__).resolve().parent / "dados" / "uso_ia.json"
+
+
+def anotar_uso(nome, ok, detalhe=""):
+    """Conta pareceres e falhas de cada IA por dia (relatório diário mostra o uso das duas)."""
+    try:
+        u = json.loads(USO_IA.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        u = {}
+    dia = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    d = u.setdefault(dia, {}).setdefault(nome, {"ok": 0, "erro": 0, "modelos": {}})
+    d["ok" if ok else "erro"] += 1
+    if ok and detalhe:
+        d["modelos"][detalhe] = d["modelos"].get(detalhe, 0) + 1
+    elif detalhe:
+        d["ultimo_erro"] = detalhe[:100]
+    u = {k: v for k, v in sorted(u.items())[-40:]}
+    USO_IA.parent.mkdir(exist_ok=True)
+    USO_IA.write_text(json.dumps(u, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def parecer(prompt):
+    """GPT do GitHub Models primeiro, Gemini se ele falhar (pedido do usuário, 21/12/2026)."""
     erros = []
-    for nome, f in (("gemini", gemini), ("github", github_models)):
+    for nome, f in (("gpt", github_models), ("gemini", gemini)):
         if nome in _ia_falhou:
             continue
         try:
-            return f(prompt)
+            r = f(prompt)
+            anotar_uso(nome, True, r[1])
+            return r
         except Exception as e:
             erros.append(f"{nome}: {str(e)[:120]}")
-            if "sem " in str(e) or nome == "gemini" and "429" in str(e):
-                _ia_falhou.add(nome)  # cota do dia acabou: não insiste
+            anotar_uso(nome, False, str(e))
+            if "sem " in str(e) or "429" in str(e) or "tempo do analista" in str(e):
+                _ia_falhou.add(nome)  # cota do dia acabou: não insiste nesta rodada
     raise RuntimeError("; ".join(erros))
 
 
