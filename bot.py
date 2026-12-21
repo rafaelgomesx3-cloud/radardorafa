@@ -406,14 +406,14 @@ def direcao(a):
 
 def resolver_conflitos(apostas, plan=()):
     """No mesmo jogo e grupo só convivem apostas no MESMO sentido; o sentido é o da aposta já registrada na planilha
-    ou, se não houver, o da melhor (aprovada pela IA, maior EV ajustado). Linhas a mais no mesmo sentido continuam."""
+    ou, se não houver, o da melhor pelo método (valor confirmado, sem fato concreto contra, maior EV ajustado). Linhas a mais no mesmo sentido continuam."""
     ocupados = {}
     for p in plan:
         ocupados.setdefault((chave_jogo(p), grupo_conflito(p)), direcao(p))
     def nota(a):
         an = a.get("analise") or {}
-        v = ((an.get("parecer") or {}).get("veredito") or "").upper().replace("Ã", "A")
-        aprov = 0 if "NAO" in v or an.get("selo") == "descartada" else 2 if "APOSTAR" in v else 1
+        # o método decide (valor confirmado e maior EV); a IA só pesa se apontou fato concreto contra
+        aprov = 0 if an.get("selo") == "descartada" else 1 if ia_segura(a) else 2
         return (aprov, an.get("ev_ajustado", a["ev"]), a["odd"])
     escolhidas, out = dict(ocupados), []
     for a in sorted(apostas, key=nota, reverse=True):
@@ -500,7 +500,7 @@ def registrar_planilha(res):
     futuras = [p for p in plan if p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora]
     if futuras:
         como_aposta = [dict(p, analise={"ev_ajustado": p.get("ev_ajustado") or p["ev"], "selo": p.get("selo"),
-                                        "parecer": {"veredito": p.get("veredito_ia", "")}}) for p in futuras]
+                                        "parecer": {"veredito": "NAO APOSTAR", "fato_contra": "barrada pela IA"} if p.get("ia_barrou") else {}}) for p in futuras]
         manter = {(p["evento_id"], p["mercado"], p["selecao"]) for p in resolver_conflitos(como_aposta, [x for x in plan if x not in futuras])}
         fora = [p for p in futuras if (p["evento_id"], p["mercado"], p["selecao"]) not in manter]
         if fora:
