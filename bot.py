@@ -1071,7 +1071,16 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
         dias = 31  # dia da renovação ainda não confirmado: conta o mês cheio, para nunca faltar
     total = max(0, min(int(cfg.get("odds_api_pago_dia_max", 2000)), (cota + usadas_hoje) // dias))
     vivo = int(total * cfg.get("odds_api_pago_parte_vivo", 0.75))
+    if cfg.get("odds_api_prioridade_vivo", True):
+        vivo = max(vivo, total - int(cfg.get("odds_api_pre_dia", 3)))
     return {"pre": total - vivo, "vivo": vivo}
+
+
+def creditos_vivo(cfg, cota, usadas, hoje_br):
+    """Plano grátis: créditos do ao vivo hoje = cota que resta / dias até renovar (dia 1º), menos a parte do pré-jogo."""
+    import calendar
+    dias = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
+    return max(0, min(int(cfg.get("odds_api_vivo_dia_max", 40)), (cota + usadas) // dias - int(cfg.get("odds_api_pre_dia", 3))))
 
 
 def limite_creditos(cfg, cota, usadas, hoje_br, usada_mes=None):
@@ -1081,6 +1090,8 @@ def limite_creditos(cfg, cota, usadas, hoje_br, usada_mes=None):
     if pago:
         return pago["pre"]
     maximo = int(cfg.get("odds_api_creditos_dia_max", 28))
+    if cfg.get("odds_api_prioridade_vivo", True):
+        maximo = int(cfg.get("odds_api_pre_dia", 3))
     if cota is None:
         return min(maximo, 8)
     dias = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
@@ -1137,6 +1148,10 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
     """Consultas dirigidas na The Odds API: procura a melhor odd entre as casas só onde a Pinnacle dá o preço justo e a
     Unibet (grátis) não deu valor. Uma consulta por jogo, só com os mercados necessários (1 crédito por mercado).
     Prioridade: Ambas Marcam > basquete > futebol > escanteios. Cada grupo tem uma cota; o que ele não usa passa adiante."""
+    if cfg.get("odds_api_prioridade_vivo", True):
+        # Pinnacle e Unibet já cobrem de graça: não gasta. Sobra o escanteio com preço na Pinnacle e sem odd na Unibet
+        metodo_btts, quase_valor = [], []
+        escanteios = [e for e in escanteios if e["ev_kambi"] <= -0.5]
     if not cfg.get("api_key") or not (metodo_btts or quase_valor or escanteios):
         return "nada a consultar"
     agora = datetime.now(timezone.utc)

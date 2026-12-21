@@ -18,7 +18,7 @@ MERC = {("Futebol", "totals"): "alternate_totals", ("Futebol", "gols_1t"): "alte
 FALSO_MIN = {"totals": 0.016, "escanteios": 0.016, "gols_1t": 0.036}
 _EVENTOS = {}  # sport_key -> (hora, lista de jogos); essa lista não gasta crédito
 _PAUSA = {"ate": 0.0}
-_COTA = {"ate": 0.0, "pago": None}
+_COTA = {"ate": 0.0, "pago": None, "gratis": None}
 
 
 def _uso():
@@ -41,9 +41,13 @@ def tetos(cfg, uso):
         _, resta, usada = bot._get("/sports", {"apiKey": cfg["api_key"]})  # não gasta crédito: só lê a cota
         hoje = datetime.fromisoformat(uso["dia"]).date()
         _COTA["pago"] = bot.plano_pago(cfg, int(float(resta)), int(float(usada)), uso["usadas"], hoje)
+        _COTA["gratis"] = bot.creditos_vivo(cfg, int(float(resta)), uso["usadas"], hoje) if cfg.get("odds_api_prioridade_vivo", True) else None
+        print(f"cota da The Odds API: {resta} restantes; ao vivo hoje: {uso['usadas']}/{_COTA['pago']['vivo'] if _COTA['pago'] else _COTA['gratis']}", flush=True)
     if _COTA["pago"]:
         n = _COTA["pago"]["vivo"]
         return n, int(n * 0.6), int(cfg.get("aovivo_confirma_jogo_pago", 12))
+    if _COTA["gratis"] is not None:  # futebol até 60%: guarda parte para a noite da NBA
+        return _COTA["gratis"], int(_COTA["gratis"] * 0.6), int(cfg.get("aovivo_confirma_jogo", 4))
     return int(cfg.get("aovivo_confirma_dia", 7)), int(cfg.get("aovivo_confirma_futebol", 4)), 2
 
 
