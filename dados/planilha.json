@@ -103,7 +103,7 @@
   "odd_justa": 2.641,
   "prob": 0.3786,
   "ev": 0.0413,
-  "stake": 40.68,
+  "stake": 38.68,
   "detectada": "2026-12-20T15:05:05.897320+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -115,7 +115,7 @@
   "origem": "odds_api",
   "desajustada": false,
   "stake_kelly": 117.89,
-  "stake_pct": 0.0041,
+  "stake_pct": 0.0039,
   "inicio_fonte": "2026-12-21T01:10:00Z",
   "extra": false
  },
@@ -266,9 +266,9 @@
   "stake_kelly": 237.75,
   "stake_pct": 0.008,
   "extra": false,
-  "odd_fech": 2.27,
-  "clv": 0.0044,
-  "fech_min_antes": 11
+  "odd_fech": 2.256,
+  "clv": 0.0106,
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754380",
@@ -330,9 +330,9 @@
   "stake_kelly": 232.54,
   "stake_pct": 0.0079,
   "extra": false,
-  "odd_fech": 1.855,
-  "clv": 0.0189,
-  "fech_min_antes": 11
+  "odd_fech": 1.841,
+  "clv": 0.0266,
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754383",
@@ -452,9 +452,9 @@
   "stake_kelly": 129.67,
   "stake_pct": 0.0044,
   "extra": true,
-  "odd_fech": 2.5,
-  "clv": -0.04,
-  "fech_min_antes": 11
+  "odd_fech": 2.475,
+  "clv": -0.0303,
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754354",
@@ -662,9 +662,9 @@
   "stake_kelly": 242.27,
   "stake_pct": 0.0082,
   "extra": false,
-  "odd_fech": 2.091,
-  "clv": -0.0626,
-  "fech_min_antes": 11
+  "odd_fech": 2.081,
+  "clv": -0.0581,
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754380",
@@ -774,7 +774,7 @@
   "odd_justa": 1.98,
   "prob": 0.505,
   "ev": 0.0605,
-  "stake": 124.01,
+  "stake": 117.11,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -786,7 +786,7 @@
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 275.15,
-  "stake_pct": 0.0124,
+  "stake_pct": 0.0117,
   "extra": false
  },
  {
@@ -805,7 +805,7 @@
   "odd_justa": 1.931,
   "prob": 0.518,
   "ev": 0.0463,
-  "stake": 102.35,
+  "stake": 96.65,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -817,7 +817,7 @@
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 227.09,
-  "stake_pct": 0.0102,
+  "stake_pct": 0.0097,
   "extra": false
  },
  {
@@ -836,7 +836,7 @@
   "odd_justa": 1.887,
   "prob": 0.5301,
   "ev": 0.0442,
-  "stake": 102.7,
+  "stake": 96.99,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -848,7 +848,7 @@
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 227.88,
-  "stake_pct": 0.0103,
+  "stake_pct": 0.0097,
   "extra": false
  },
  {
@@ -1027,7 +1027,7 @@
   "odd_justa": 1.604,
   "prob": 0.6233,
   "ev": 0.0221,
-  "stake": 38.97,
+  "stake": 36.8,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1039,8 +1039,8 @@
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 86.47,
-  "stake_pct": 0.0039,
-  "extra": false
+  "stake_pct": 0.0037,
+  "extra": true
  },
  {
   "evento_id": "k1028754360",
@@ -1058,7 +1058,7 @@
   "odd_justa": 2.226,
   "prob": 0.4493,
   "ev": 0.0919,
-  "stake": 55.41,
+  "stake": 52.7,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1070,7 +1070,7 @@
   "origem": "coletor",
   "desajustada": true,
   "stake_kelly": 160.6,
-  "stake_pct": 0.0055,
+  "stake_pct": 0.0053,
   "extra": false
  },
  {
@@ -1089,7 +1089,7 @@
   "odd_justa": 2.062,
   "prob": 0.4849,
   "ev": 0.0911,
-  "stake": 62.85,
+  "stake": 59.77,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1101,7 +1101,7 @@
   "origem": "coletor",
   "desajustada": true,
   "stake_kelly": 182.15,
-  "stake_pct": 0.0063,
+  "stake_pct": 0.006,
   "extra": true
  },
  {
@@ -1120,7 +1120,7 @@
   "odd_justa": 1.896,
   "prob": 0.5275,
   "ev": 0.0814,
-  "stake": 66.88,
+  "stake": 63.6,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1132,7 +1132,7 @@
   "origem": "coletor",
   "desajustada": true,
   "stake_kelly": 193.83,
-  "stake_pct": 0.0067,
+  "stake_pct": 0.0064,
   "extra": false
  },
  {
@@ -1165,9 +1165,9 @@
   "stake_kelly": 57.85,
   "stake_pct": 0.002,
   "extra": true,
-  "odd_fech": 1.887,
-  "clv": 0.0281,
-  "fech_min_antes": 11
+  "odd_fech": 1.899,
+  "clv": 0.0216,
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754360",
@@ -1185,7 +1185,7 @@
   "odd_justa": 1.778,
   "prob": 0.5626,
   "ev": 0.0801,
-  "stake": 75.11,
+  "stake": 71.43,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1197,7 +1197,7 @@
   "origem": "coletor",
   "desajustada": true,
   "stake_kelly": 217.68,
-  "stake_pct": 0.0075,
+  "stake_pct": 0.0071,
   "extra": true
  },
  {
@@ -1232,7 +1232,7 @@
   "extra": false,
   "odd_fech": 1.864,
   "clv": 0.0032,
-  "fech_min_antes": 11
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754354",
@@ -1264,9 +1264,9 @@
   "stake_kelly": 75.37,
   "stake_pct": 0.0025,
   "extra": false,
-  "odd_fech": 1.805,
-  "clv": 0.0305,
-  "fech_min_antes": 11
+  "odd_fech": 1.818,
+  "clv": 0.0231,
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754360",
@@ -1284,7 +1284,7 @@
   "odd_justa": 1.792,
   "prob": 0.558,
   "ev": 0.0211,
-  "stake": 21.93,
+  "stake": 20.86,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1296,7 +1296,7 @@
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 63.57,
-  "stake_pct": 0.0022,
+  "stake_pct": 0.0021,
   "extra": false
  },
  {
@@ -1331,38 +1331,7 @@
   "extra": true,
   "odd_fech": 1.783,
   "clv": 0.0039,
-  "fech_min_antes": 11
- },
- {
-  "evento_id": "k1028754364",
-  "sport_key": "basketball_nba",
-  "esporte": "Basquete",
-  "liga": "NBA",
-  "jogo": "Boston Celtics x Detroit Pistons",
-  "casa_time": "Boston Celtics",
-  "fora_time": "Detroit Pistons",
-  "inicio": "2026-12-21T01:00:00Z",
-  "mercado": "pontos_time",
-  "selecao": "Detroit Pistons Over 101.5",
-  "casa": "Unibet (Kambi)",
-  "odd": 1.73,
-  "odd_justa": 1.695,
-  "prob": 0.59,
-  "ev": 0.0207,
-  "stake": 31.97,
-  "detectada": "2026-12-20T20:31:32.059526+00:00",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0,
-  "selo": "",
-  "ev_ajustado": null,
-  "veredito_ia": "",
-  "origem": "coletor",
-  "desajustada": false,
-  "stake_kelly": 70.94,
-  "stake_pct": 0.0032,
-  "extra": true
+  "fech_min_antes": 1
  },
  {
   "evento_id": "k1028754360",
@@ -1380,7 +1349,7 @@
   "odd_justa": 2.102,
   "prob": 0.4758,
   "ev": 0.0467,
-  "stake": 33.55,
+  "stake": 31.91,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1392,7 +1361,7 @@
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 97.23,
-  "stake_pct": 0.0034,
+  "stake_pct": 0.0032,
   "extra": true
  },
  {
@@ -1411,7 +1380,7 @@
   "odd_justa": 1.955,
   "prob": 0.5114,
   "ev": 0.0536,
-  "stake": 43.59,
+  "stake": 41.46,
   "detectada": "2026-12-20T20:31:32.059526+00:00",
   "placar": "",
   "resultado": "pendente",
@@ -1423,7 +1392,69 @@
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 126.34,
-  "stake_pct": 0.0044,
+  "stake_pct": 0.0041,
+  "extra": false
+ },
+ {
+  "evento_id": "k1028754364",
+  "sport_key": "basketball_nba",
+  "esporte": "Basquete",
+  "liga": "NBA",
+  "jogo": "Boston Celtics x Detroit Pistons",
+  "casa_time": "Boston Celtics",
+  "fora_time": "Detroit Pistons",
+  "inicio": "2026-12-21T01:00:00Z",
+  "mercado": "pontos_time",
+  "selecao": "Detroit Pistons Over 102.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.87,
+  "odd_justa": 1.793,
+  "prob": 0.5577,
+  "ev": 0.0429,
+  "stake": 52.45,
+  "detectada": "2026-12-20T20:31:32.059526+00:00",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "selo": "",
+  "ev_ajustado": null,
+  "veredito_ia": "",
+  "origem": "coletor",
+  "desajustada": false,
+  "stake_kelly": 123.23,
+  "stake_pct": 0.0052,
+  "extra": false
+ },
+ {
+  "evento_id": "k1028754360",
+  "sport_key": "basketball_nba",
+  "esporte": "Basquete",
+  "liga": "NBA",
+  "jogo": "Milwaukee Bucks x Golden State Warriors",
+  "casa_time": "Milwaukee Bucks",
+  "fora_time": "Golden State Warriors",
+  "inicio": "2026-12-21T01:00:00Z",
+  "mercado": "pontos_1t",
+  "selecao": "Under 113.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.84,
+  "odd_justa": 1.804,
+  "prob": 0.5544,
+  "ev": 0.0201,
+  "stake": 19.59,
+  "detectada": "2026-12-20T20:31:32.059526+00:00",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "selo": "",
+  "ev_ajustado": null,
+  "veredito_ia": "",
+  "origem": "coletor",
+  "desajustada": false,
+  "stake_kelly": 59.69,
+  "stake_pct": 0.002,
   "extra": false
  }
 ]
