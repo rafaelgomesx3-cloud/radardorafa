@@ -241,7 +241,23 @@ $("#bAtualizar").onclick = () => { carregar(); geral(); };
   const b = [...document.querySelectorAll("nav button")].find(x => x.dataset.esp.toLowerCase() === e && x.dataset.modo === m)
     || (location.hash === "#aovivo" && document.querySelector('nav button[data-modo="aovivo"]'));
   if (b) { document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); modo = b.dataset.modo; esporte = b.dataset.esp; } }
-carregar(); geral(); setInterval(() => { carregar(); geral(); }, 5 * 60 * 1000);
+// aba que fica aberta (comum no celular): se o site mudou, recarrega sozinha; ao voltar para a aba, atualiza as apostas
+let versao = null, ultima = Date.now();
+async function novaVersao() {
+  try {
+    const r = await fetch(location.pathname, {cache: "no-store"}); if (!r.ok) return;
+    const t = await r.text();
+    if (versao === null) { versao = t; return; }
+    if (t === versao) return;
+    const marca = t.length + "-" + [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
+    if (sessionStorage.getItem("versaoSite") === marca) return;  // já recarregou por causa desta: não entra em laço
+    sessionStorage.setItem("versaoSite", marca); location.reload();
+  } catch (e) {}
+}
+const tudo = () => { ultima = Date.now(); carregar(); geral(); novaVersao(); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ultima > 60 * 1000) tudo(); });
+window.addEventListener("pageshow", e => { if (e.persisted) tudo(); });
+tudo(); setInterval(tudo, 5 * 60 * 1000);
 </script>
 </body>
 </html>
