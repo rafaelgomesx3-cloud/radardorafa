@@ -63,7 +63,7 @@
   <div class="tiles" id="pTiles"></div>
   <div class="filtros">
     <button class="b" id="pCsv">Baixar esta planilha (Excel / Google Planilhas)</button>
-    <select id="pDia" title="Dia do jogo (pré-jogo) ou do alerta (ao vivo), no horário de Brasília"><option value="">Todos os dias</option></select>
+    <select id="pDia" title="Dia do jogo (pré-jogo) ou do alerta (ao vivo), no horário de Brasília. Abre sempre em Hoje; escolha outro dia para ver os anteriores."><option value="hoje">Hoje</option></select>
     <select id="pLinhas" title="Linhas extras: a mesma aposta em outra linha do mesmo jogo (Over 108.5 e Over 110.5), permitidas pelas regras do projeto. Por padrão entram todas; escolha 'Só linha principal' para ver a de maior EV de cada posição."><option value="">Todas as linhas</option><option value="principal">Só linha principal</option></select>
     <select id="pFiltro"><option value="">Todos os resultados</option><option>pendente</option><option>ganhou</option><option>meia vitória</option><option>perdeu</option><option>meia derrota</option><option>anulada</option><option>sem placar</option></select>
     <select id="pMercado"><option value="">Todos os mercados</option></select>
@@ -71,7 +71,7 @@
     <select id="pIa"><option value="">Qualquer veredito da IA</option><option value="APOSTAR">IA: apostar</option><option value="NAO">IA: não apostar</option><option value="-">Sem parecer da IA</option></select>
   </div>
   <div class="tw"><table><thead id="ph"></thead><tbody id="pb"></tbody></table></div>
-  <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
+  <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. A página abre com os jogos de hoje; para ver dias anteriores, use o filtro de dias. O total no topo soma todos os dias. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
 </main>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -142,10 +142,10 @@ function opcoesDias() {
   const sel = $("#pDia"), atual = sel.value;
   const dias = [...new Set(planilha.map(diaDe).filter(Boolean))].sort().reverse();
   const nome = d => new Date(d + "T12:00:00").toLocaleDateString("pt-BR", {weekday: "short", day: "2-digit", month: "2-digit"});
-  sel.innerHTML = '<option value="">Todos os dias</option><option value="hoje">Hoje</option><option value="ontem">Ontem</option>'
-    + (modo === "pre" ? '<option value="amanha">Amanhã</option>' : "") + '<option value="7d">Últimos 7 dias</option><option value="30d">Últimos 30 dias</option>'
+  sel.innerHTML = '<option value="hoje">Hoje</option><option value="ontem">Ontem</option>'
+    + (modo === "pre" ? '<option value="amanha">Amanhã</option>' : "") + '<option value="7d">Últimos 7 dias</option><option value="30d">Últimos 30 dias</option><option value="">Todos os dias</option>'
     + (dias.length ? '<option disabled>──────────</option>' + dias.map(d => `<option value="${d}">${esc(nome(d))} (${planilha.filter(p => diaDe(p) === d).length})</option>`).join("") : "");
-  sel.value = [...sel.options].some(o => o.value === atual) ? atual : "";
+  sel.value = [...sel.options].some(o => o.value === atual) ? atual : "hoje";  // padrão: só os jogos do dia
 }
 function render() {
   const fr = $("#pFiltro").value, fm = $("#pMercado").value, fi = modo === "pre" ? $("#pIa").value : "", ft = modo === "aovivo" ? $("#pTipo").value : "";
@@ -173,7 +173,7 @@ function render() {
       <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
       <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
       <td class="en">${esc(minNome(p))}<small>${esc(p.placar_alerta)}</small></td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>${res(p)}</tr>`).join("")
-      : `<tr><td colspan="12" class="mut">Nenhuma entrada ao vivo ainda. O monitor anota cada alerta que manda no Telegram.</td></tr>`;
+      : `<tr><td colspan="12" class="mut">${fd === "hoje" ? "Nenhuma entrada ao vivo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nenhuma entrada ao vivo com esses filtros."}</td></tr>`;
     return;
   }
   $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.inicio)}</td><td class="mut">${esc(p.liga)}</td>
@@ -183,7 +183,7 @@ function render() {
     <td class="mut" title="${esc(p.modelo ? `Elo ${p.modelo.elo.join(" x ")} · saque ${p.modelo.saque.map(x => Math.round(x * 100)).join("/")}% · ${p.modelo.estilo.join(" x ")} · forma ${p.modelo.forma5.join(" / ")} · H2H ${p.modelo.h2h.geral}` : "")}">${esc(p.faixa ? p.faixa + " " + pct(p.prob, 0) : p.veredito_ia || "—")}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>
     <td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td>
     <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
-    : `<tr><td colspan="13" class="mut">Nada anotado com esses filtros.</td></tr>`;
+    : `<tr><td colspan="13" class="mut">${fd === "hoje" ? "Nenhum jogo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nada anotado com esses filtros."}</td></tr>`;
 }
 ["#pDia", "#pLinhas", "#pFiltro", "#pMercado", "#pIa", "#pTipo"].forEach(s => $(s).oninput = render);
 function escolher(b) {
