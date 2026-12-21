@@ -482,6 +482,7 @@ def anotar_pareceres(apostas):
                 or p.get("ia_em") == an.get("analisado_em")):
             continue
         p["veredito_ia"], p["ia_modelo"], p["ia_em"] = an["parecer"]["veredito"], an.get("ia", ""), an.get("analisado_em")
+        p["ia_confianca"] = an["parecer"].get("confianca", "")
         n += 1
     if n:
         salvar_planilha(plan)
@@ -522,7 +523,8 @@ def registrar_planilha(res):
                      "selo": (a.get("analise") or {}).get("selo", ""),
                      "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
-                     **({"ia_modelo": a["analise"].get("ia", ""), "ia_em": a["analise"].get("analisado_em")}
+                     **({"ia_modelo": a["analise"].get("ia", ""), "ia_em": a["analise"].get("analisado_em"),
+                         "ia_confianca": a["analise"]["parecer"].get("confianca", "")}
                         if (a.get("analise") or {}).get("parecer") else {}),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
@@ -730,23 +732,47 @@ def enviar(cfg, linhas):
         raise RuntimeError("; ".join(erros))
 
 
+def ia_segura(a):
+    """Motivo para NÃO avisar a aposta segundo o parecer da IA, ou None se pode avisar (sem parecer também avisa)."""
+    import re
+    p = (a.get("analise") or {}).get("parecer") or {}
+    v = (p.get("veredito") or "").upper().replace("Ã", "A")
+    if "NAO" in v:
+        return "reprovada"
+    if p.get("confianca") == "baixa":
+        return "confiança baixa"
+    if " SE " in v:  # "APOSTAR SE A ODD FOR >= X": hoje a odd está abaixo do que a IA exige?
+        m = re.search(r"(\d+(?:[.,]\d+)?)", v)
+        try:
+            minima = float(m.group(1).replace(",", ".")) if m else float(p.get("odd_minima") or 0)
+        except (TypeError, ValueError):
+            minima = 0
+        if a["odd"] < minima - 0.004:
+            return "odd abaixo da mínima da IA"
+    return None
+
+
 def alertar(cfg, res):
     """Manda no Telegram/WhatsApp as value bets novas acima do EV de alerta (uma por seleção, melhor odd)."""
     if not canais(cfg):
         return 0
     teste = "--reenviar" in sys.argv  # teste: manda mesmo as já avisadas e não marca como avisadas
     ja = set() if teste else (set(json.loads(ALERTADOS.read_text(encoding="utf-8"))) if ALERTADOS.exists() else set())
-    melhores = {}
+    melhores, seguras = {}, {}
     for a in res["apostas"]:
         k = f"{a['jogo']}|{a['mercado']}|{a['selecao']}"
         an = a.get("analise") or {}
         if an.get("selo") == "descartada":
             continue  # o analista (Shin + modelo) não confirmou valor
-        if "NAO" in (an.get("parecer") or {}).get("veredito", "").upper().replace("Ã", "A"):
-            continue  # a IA leu os fatos e mandou não apostar
+        motivo = ia_segura(a)
+        if motivo:  # fica na planilha para conferir se a IA acerta ao segurar
+            seguras[k] = motivo
+            continue
         ev_ref = an.get("ev_ajustado", a["ev"])
         if ev_ref >= cfg.get("alerta_ev_minimo", 0.04) and k not in ja:
             melhores.setdefault(k, []).append(a)
+    if seguras:
+        print("Sem aviso por causa da IA: " + ", ".join(f"{list(seguras.values()).count(m)} {m}" for m in sorted(set(seguras.values()))))
     novas = []
     for k, lst in melhores.items():
         lst.sort(key=lambda x: -x["odd"])
@@ -782,7 +808,10 @@ def alertar(cfg, res):
                    (f"➡️ {MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} ({a['casa']})", True),
                    (f"EV {ev * 100:.1f}% · {a['stake_pct'] * 100:.1f}% da banca = R$ {a['stake']:.0f}", False)]
         if p:
-            linhas.append((f"🤖 {p.get('veredito', '?')}" + (f": {p['resumo']}" if p.get("resumo") else ""), False))
+            conf = {"alta": "alta", "media": "média", "baixa": "baixa"}.get(p.get("confianca"))
+            linhas.append((f"🤖 {p.get('veredito', '?')}" + (f" · confiança {conf}" if conf else "") + (f": {p['resumo']}" if p.get("resumo") else ""), False))
+        else:
+            linhas.append(("🤖 sem parecer da IA", False))
         ja.add(k)
     enviar(cfg, linhas)
     if not res.get("demo") and not teste:

@@ -137,6 +137,8 @@ def main():
     linhas += [("", False), ("Por filtro:", True),
                ("Gemini disse APOSTAR: " + resumo([p for p in plan if p.get("veredito_ia", "").upper().startswith("APOSTAR")], un), False),
                ("Gemini disse NÃO: " + resumo([p for p in plan if "NAO" in p.get("veredito_ia", "").upper().replace("Ã", "A")], un), False),
+               *[(f"IA com confiança {n}: " + resumo(ps, un) + " | " + clv(ps), False) for c, n in (("alta", "alta"), ("media", "média"), ("baixa", "baixa"))
+                 if (ps := [p for p in plan if p.get("ia_confianca") == c])],
                ("Sem parecer da IA: " + resumo([p for p in plan if not p.get("veredito_ia")], un), False),
                ("Odds desajustadas: " + resumo([p for p in plan if p.get("desajustada")], un), False),
                ("API própria (Pinnacle+Kambi): " + resumo([p for p in plan if p.get("origem") == "coletor"], un), False),

@@ -436,16 +436,22 @@ Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto c
 (últimos 5 x temporada); jogo decisivo, time poupando titulares ou com goleador fora mudam o volume de chutes.
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). Com EV+ e confiança média, pode recomendar APOSTAR;
 reserve "NAO APOSTAR" para EV negativo ou fato grave contra a aposta.
+CONFIANÇA de cada linha: é o quanto você confia no MÉTODO que achou o valor e nos dados, não a chance de a aposta ganhar.
+Parta da "Força do método" informada na linha e ajuste:
+- alta: método forte, dados do jogo completos (lesões, momento) e nenhum fato relevante contra.
+- media: método médio, ou método forte com algum dado faltando ou fato contrário pequeno.
+- baixa: método fraco, dados essenciais faltando, titular importante em dúvida que mude a linha, ou fatos que se contradizem.
+Não dê "alta" por padrão. Confiança baixa significa que a aposta NÃO será avisada ao apostador.
 O jogo pode ter várias linhas em análise: avalie CADA UMA (linhas mais altas/baixas do mesmo mercado têm probabilidades
 diferentes) e devolva um item em "linhas" para cada id, sem pular nenhum.
 Responda APENAS com JSON válido, em português do Brasil:
 {"fatos_chave":["até 3 fatos do jogo que pesaram, com fonte"],
  "analise":"2 a 4 frases objetivas sobre o jogo",
- "confianca":"alta|media|baixa",
  "linhas":[{"id":1,
             "prob_final":0.00,
             "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
             "odd_minima":0.00,
+            "confianca":"alta|media|baixa",
             "resumo":"1 frase para notificação no celular"}]}"""
 
 
@@ -541,6 +547,18 @@ Classifique a força da aposta no "resumo" pela probabilidade final: Elite (70%+
 Marginal (55-59%) ou Sem valor (<55%), mas o veredito depende do EV, não só da probabilidade."""
 
 
+def forca_metodo(a):
+    """(nível, explicação) do método que achou a aposta: é o ponto de partida da confiança da IA."""
+    m = a["mercado"]
+    if a.get("por_modelo") or a.get("versao_modelo") or m.startswith(("chutes", "finalizacoes", "escanteios_time")):
+        return "fraca/média", "modelo próprio de chutes/escanteios, sem preço da Pinnacle; no backtest ficou só um pouco melhor que a média da liga (confiança máxima: media)"
+    if m == "btts":
+        return "média", "preço justo da Pinnacle + cenário do método Ambas Marcam; backtest de 1.230 jogos: 56,7% de acerto x 55,9% esperado, vantagem não provada"
+    if m in ("h2h", "totals", "spreads"):
+        return "forte", "preço justo da Pinnacle em mercado principal, de alta liquidez"
+    return "média", "preço justo da Pinnacle em mercado secundário (time, tempo, quarto ou escanteios), de menor liquidez"
+
+
 def _linha_txt(i, a, info):
     mi = a.get("mercado_info") or {}
     t = [f"[id {i}] {a['mercado']} | {a['selecao']} @ {a['odd']} na {a['casa']}",
@@ -548,14 +566,24 @@ def _linha_txt(i, a, info):
          f"  [alta] Prob. de mercado (Shin): {info['p_mercado']:.1%}"
          + (f" | [média] modelo {'Dixon-Coles' if a['esporte'] == 'Futebol' else 'próprio'}: {info['p_modelo']:.1%}" if info.get("p_modelo") is not None else "")
          + f" | combinada: {info['p_final']:.1%} -> EV ajustado {info['ev_ajustado']:+.1%}"]
+    t.append("  Força do método: %s (%s)" % forca_metodo(a))
+    if mi.get("metodo_btts"):
+        t.append(f"  [alta] Cenário do método Ambas Marcam: {mi['metodo_btts']}")
     if mi.get("prob_modelo") is not None:
         t.append(f"  [média] Modelo de chutes/escanteios: {mi['prob_modelo']:.1%} | mercado (casa sem margem): {mi.get('prob_mercado') or 0:.1%}")
     return t
 
 
-def separar_pareceres(resposta, n):
+def _confianca(txt, a=None):
+    """Normaliza para alta/media/baixa ("" se a IA não informou); aposta de modelo próprio nunca passa de media."""
+    c = unicodedata.normalize("NFKD", str(txt or "")).encode("ascii", "ignore").decode().lower().strip()
+    c = c if c in ("alta", "media", "baixa") else ""
+    return "media" if c == "alta" and a and forca_metodo(a)[0].startswith("fraca") else c
+
+
+def separar_pareceres(resposta, n, apostas=()):
     """Resposta da IA para o jogo -> {id da linha: parecer no formato de sempre}. Linha sem veredito fica de fora."""
-    geral = {c: resposta.get(c) for c in ("fatos_chave", "analise", "confianca")}
+    geral = {c: resposta.get(c) for c in ("fatos_chave", "analise")}
     out = {}
     for l in resposta.get("linhas") or []:
         try:
@@ -563,7 +591,8 @@ def separar_pareceres(resposta, n):
         except (TypeError, ValueError, AttributeError):
             continue
         if 1 <= i <= n and str(l.get("veredito") or "").strip():
-            out[i] = {**geral, **{c: l.get(c) for c in ("prob_final", "veredito", "odd_minima", "resumo")}}
+            out[i] = {**geral, **{c: l.get(c) for c in ("prob_final", "veredito", "odd_minima", "resumo")},
+                      "confianca": _confianca(l.get("confianca") or resposta.get("confianca"), apostas[i - 1] if len(apostas) >= i else None)}
     if not out:
         raise RuntimeError("resposta sem veredito por linha")
     return out
@@ -726,7 +755,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
         try:
             t0 = time.monotonic()
             resposta, fonte_ia = parecer(montar_prompt([(unicas[k], resumo[k]) for k in ks], info))
-            por_linha = separar_pareceres(resposta, len(ks))
+            por_linha = separar_pareceres(resposta, len(ks), [unicas[k] for k in ks])
             for j, k in enumerate(ks, 1):
                 resumo[k].update({c: v for c, v in info.items() if c != "pares"})
                 if j not in por_linha:
