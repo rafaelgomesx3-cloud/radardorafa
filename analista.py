@@ -542,6 +542,7 @@ def groq(prompt):
 
 
 _ia_falhou = set()
+_IA_ATE = {}  # IA -> monotonic até quando esperar (limite por minuto do Groq: volta sozinha, não sai da rodada)
 USO_IA = Path(__file__).resolve().parent / "dados" / "uso_ia.json"
 
 
@@ -569,6 +570,11 @@ def parecer(prompt):
     for nome, f in (("groq", groq), ("gpt", github_models), ("gemini", gemini)):
         if nome in _ia_falhou:
             continue
+        espera = _IA_ATE.get(nome, 0) - time.monotonic()
+        if 0 < espera <= 20 and time.monotonic() - INICIO + espera < LIMITE_SEG:
+            time.sleep(espera)  # falta pouco para o minuto do Groq liberar: vale esperar
+        elif espera > 0:
+            continue  # ainda no limite: este jogo vai para a próxima IA
         try:
             r = f(prompt)
             anotar_uso(nome, True, r[1])
@@ -577,6 +583,14 @@ def parecer(prompt):
             erros.append(f"{nome}: {str(e)[:120]}")
             if not str(e).startswith("sem "):  # chave não cadastrada não conta como falha
                 anotar_uso(nome, False, str(e))
+            if nome == "groq" and "429" in str(e):
+                h = getattr(e, "headers", None)
+                try:
+                    seg = float((h.get("retry-after") if h else None) or 60)
+                except ValueError:
+                    seg = 60
+                _IA_ATE[nome] = time.monotonic() + min(seg, 4 * 3600)  # limite do minuto (ou do dia): espera e volta
+                continue
             if nome == "gpt" or "sem " in str(e) or "413" in str(e) or "429" in str(e) or "tempo do analista" in str(e):
                 _ia_falhou.add(nome)  # cota acabou ou serviço fora (GitHub Models responde só "OK"): não insiste nesta rodada
     raise RuntimeError("; ".join(erros))
