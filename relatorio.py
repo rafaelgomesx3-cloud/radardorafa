@@ -73,6 +73,12 @@ def main():
             linhas.append((f"    {GRUPO.get(m, m)} ({len(ms)}): " + clv(ms) + " | " + resumo(ms, un), False))
     else:
         linhas.append(("  nenhuma aposta ainda", False))
+    # modelo de chutes/escanteios: antes x depois do ajuste de 20/12/2026 (backtest)
+    dep = [p for p in plan if p.get("versao_modelo")]
+    ant = [p for p in plan if not p.get("versao_modelo") and p["mercado"].startswith(("chutes_gol", "finalizacoes", "escanteios"))]
+    linhas += [("", False), ("Modelo de chutes e escanteios:", True),
+               (f"  Modelo ajustado ({len(dep)}): " + resumo(dep, un), False),
+               (f"  Modelo antigo ou preço da Pinnacle ({len(ant)}): " + resumo(ant, un), False)]
     # a odd ainda estava na Unibet 5 e 15 min depois? (o valor anotado dava para pegar de verdade?)
     linhas += [("", False), ("Odd ainda disponível na Unibet:", True)]
     for k in ("5", "15"):

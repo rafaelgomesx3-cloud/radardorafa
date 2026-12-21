@@ -29,7 +29,8 @@ def _tabela(liga):
                 nota = ((en.get("note") or {}).get("description") or "").lower()
                 ent.append({"time": en["team"]["displayName"], "rank": int(v.get("rank") or 0), "pts": v.get("points") or 0,
                             "jogos": int(v.get("gamesPlayed") or 0), "gp": v.get("pointsFor") or 0, "gc": v.get("pointsAgainst") or 0,
-                            "zona": "+" if any(p in nota for p in POSITIVAS) else "-" if any(n in nota for n in NEGATIVAS) else "",
+                            # negativas primeiro: "Relegation playoff" tem "playoff" no nome, mas é zona de rebaixamento
+                            "zona": "-" if any(n in nota for n in NEGATIVAS) else "+" if any(p in nota for p in POSITIVAS) else "",
                             "nota": (en.get("note") or {}).get("description") or ""})
             ent.sort(key=lambda x: x["rank"] or 99)
             if ent:

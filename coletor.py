@@ -251,12 +251,19 @@ def _nb_acima(media, disp, linha):
     return max(0.0, min(1.0, 1 - cdf))
 
 
+# Ajuste de 20/12/2026: calibrado em 2024/25 e conferido em 2025/26 (11 ligas, ~3.700 jogos cada).
+# Por tipo: (quanto da força relativa vale, dispersão do total do jogo, dispersão por time)
+VERSAO_MODELO = "v2"
+AJUSTE_CHUTES = {"finalizacoes": (0.8, 0.30, 0.65), "chutes_gol": (0.6, 0.10, 0.14), "escanteios": (0.6, 0.14, 0.46)}
+PESO_MOMENTO = 0.15  # últimos 5 jogos; o resto vem dos últimos 38 (qualquer mando, ajustados ao mando pela liga)
+
+
 def modelo_chutes(fd, casa, fora, casar):
     """Médias esperadas de finalizações, chutes ao gol e escanteios de cada time.
 
     - times: ataque de um x defesa do outro, com mando de campo (casa/fora)
     - estilo de jogo: quanto cada time finaliza e cede (perfil ofensivo/defensivo)
-    - momento: últimos 5 jogos (qualquer mando) pesam 50% junto com a temporada
+    - momento: últimos 5 jogos pesam 15%; os últimos 38 pesam 85% (o backtest mostrou que a fase curta é quase só ruído)
     """
     h = historico(fd)
     if len(h) < 100:
@@ -287,19 +294,23 @@ def modelo_chutes(fd, casa, fora, casar):
         af_t, df_t, _ = pro_contra(tf, ch, ca, 10, "fora")     # visitante jogando fora (temporada)
         ac_m, dc_m, _ = pro_contra(tc, ch, ca, 5)              # momento: últimos 5 jogos
         af_m, df_m, _ = pro_contra(tf, ch, ca, 5)
+        ac_l, dc_l, _ = pro_contra(tc, ch, ca, 38)             # base: cerca de uma temporada
+        af_l, df_l, _ = pro_contra(tf, ch, ca, 38)
         if None in (liga_casa, liga_fora, ac_t, dc_t, af_t, df_t, ac_m, dc_m, af_m, df_m):
             return None
         liga_media = (liga_casa + liga_fora) / 2
-        # mistura temporada (com mando) e momento (ajustado ao mando pela proporção da liga)
-        ataque_casa = 0.5 * ac_t + 0.5 * ac_m * liga_casa / liga_media
-        defesa_casa = 0.5 * dc_t + 0.5 * dc_m * liga_fora / liga_media
-        ataque_fora = 0.5 * af_t + 0.5 * af_m * liga_fora / liga_media
-        defesa_fora = 0.5 * df_t + 0.5 * df_m * liga_casa / liga_media
-        # força relativa encolhida 40% rumo à média da liga (evita médias exageradas)
-        mc = liga_casa * (1 + 0.6 * (ataque_casa / liga_casa * defesa_fora / liga_casa - 1))
-        mf = liga_fora * (1 + 0.6 * (ataque_fora / liga_fora * defesa_casa / liga_fora - 1))
-        # dispersão: variância ~ 1,25 x média (a variância bruta da liga criava EV falso nas linhas extremas)
-        res[tipo] = {"casa": mc, "fora": mf, "total": mc + mf, "disp": 0.25, "nomes": (tc, tf)}
+        # mistura temporada e momento, ambos ajustados ao mando pela proporção da liga
+        w = PESO_MOMENTO
+        ataque_casa = ((1 - w) * ac_l + w * ac_m) * liga_casa / liga_media
+        defesa_casa = ((1 - w) * dc_l + w * dc_m) * liga_fora / liga_media
+        ataque_fora = ((1 - w) * af_l + w * af_m) * liga_fora / liga_media
+        defesa_fora = ((1 - w) * df_l + w * df_m) * liga_casa / liga_media
+        # força relativa encolhida rumo à média da liga (evita médias exageradas)
+        forca, disp_total, disp_time = AJUSTE_CHUTES[tipo]
+        mc = liga_casa * (1 + forca * (ataque_casa / liga_casa * defesa_fora / liga_casa - 1))
+        mf = liga_fora * (1 + forca * (ataque_fora / liga_fora * defesa_casa / liga_fora - 1))
+        # dispersão medida em torno da previsão (variância = média x (1 + disp)); por time varia mais que no total
+        res[tipo] = {"casa": mc, "fora": mf, "total": mc + mf, "disp": disp_total, "disp_time": disp_time, "nomes": (tc, tf)}
         contexto += [f"{tc} ({rot}): em casa {ac_t:.1f} a favor / {dc_t:.1f} contra; últimos 5: {ac_m:.1f} / {dc_m:.1f}",
                      f"{tf} ({rot}): fora {af_t:.1f} a favor / {df_t:.1f} contra; últimos 5: {af_m:.1f} / {df_m:.1f}",
                      f"Esperado no jogo ({rot}): {tc} {mc:.1f}, {tf} {mf:.1f}, total {mc + mf:.1f} | média da liga {liga_casa + liga_fora:.1f}"]
@@ -565,7 +576,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                             if len(lados) != 2:
                                 continue  # sem os dois lados não dá para tirar a margem do mercado
                             pm = _shin(lados)
-                            po = _nb_acima(media, m["disp"], linha)
+                            po = _nb_acima(media, m["disp" if time_ is None else "disp_time"], linha)
                             if abs(po - pm["Over"]) > cfg.get("modelo_divergencia_max", 0.12):
                                 continue  # modelo muito longe do mercado: o mais provável é o modelo estar errado
                             for lado, odd in lados.items():
@@ -600,7 +611,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                                 "stake_pct": round(frac, 4),
                                 "unidades": round(cfg["banca"] * frac / cfg.get("unidade", cfg["banca"] / 100), 2),
                                 "referencia": info["referencia"], "mercado_info": info, "desajustada": desaj,
-                                "por_modelo": por_modelo})
+                                "por_modelo": por_modelo, "versao_modelo": VERSAO_MODELO if por_modelo else ""})
     return apostas, eventos, erros
 
 

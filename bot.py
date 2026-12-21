@@ -495,7 +495,8 @@ def registrar_planilha(res):
                      "selo": (a.get("analise") or {}).get("selo", ""),
                      "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
-                     "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada"))})
+                     "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
+                     **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
         novas += 1
     cfg = carregar_config()
     plan, cortadas = limitar_linhas(plan, cfg, agora)
