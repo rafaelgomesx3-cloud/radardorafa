@@ -439,6 +439,7 @@ até você porque o preço justo mostrou valor. O padrão é APOSTAR. Use "NAO A
 de confiança alta ou média, que derrube o valor daquela linha (ex.: titular decisivo fora anunciado há pouco, time reserva
 confirmado), e escreva-o em "fato_contra" com a fonte. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
 Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: nesses casos aprove e baixe a confiança.
+EV, EV ajustado, probabilidade e preço justo NÃO são fatos: o método já fez essa conta, nunca os use em "fato_contra".
 CONFIANÇA de cada linha: é o quanto você confia no MÉTODO que achou o valor e nos dados, não a chance de a aposta ganhar.
 Parta da "Força do método" informada na linha e ajuste:
 - alta: método forte, dados do jogo completos (lesões, momento) e nenhum fato relevante contra.

@@ -8,6 +8,7 @@ import os
 import random
 import re
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -484,6 +485,7 @@ def anotar_pareceres(apostas):
         p["veredito_ia"], p["ia_modelo"], p["ia_em"] = an["parecer"]["veredito"], an.get("ia", ""), an.get("analisado_em")
         p["ia_confianca"] = an["parecer"].get("confianca", "")
         p["ia_barrou"] = ia_segura({"analise": an})
+        p["ia_fato"] = an["parecer"].get("fato_contra") or ""
         n += 1
     if n:
         salvar_planilha(plan)
@@ -500,7 +502,7 @@ def registrar_planilha(res):
     futuras = [p for p in plan if p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora]
     if futuras:
         como_aposta = [dict(p, analise={"ev_ajustado": p.get("ev_ajustado") or p["ev"], "selo": p.get("selo"),
-                                        "parecer": {"veredito": "NAO APOSTAR", "fato_contra": "barrada pela IA"} if p.get("ia_barrou") else {}}) for p in futuras]
+                                        "parecer": {"veredito": "NAO APOSTAR", "barrada": True} if p.get("ia_barrou") else {}}) for p in futuras]
         manter = {(p["evento_id"], p["mercado"], p["selecao"]) for p in resolver_conflitos(como_aposta, [x for x in plan if x not in futuras])}
         fora = [p for p in futuras if (p["evento_id"], p["mercado"], p["selecao"]) not in manter]
         if fora:
@@ -526,7 +528,7 @@ def registrar_planilha(res):
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
                      **({"ia_modelo": a["analise"].get("ia", ""), "ia_em": a["analise"].get("analisado_em"),
                          "ia_confianca": a["analise"]["parecer"].get("confianca", ""),
-                         "ia_barrou": ia_segura(a)}
+                         "ia_barrou": ia_segura(a), "ia_fato": a["analise"]["parecer"].get("fato_contra") or ""}
                         if (a.get("analise") or {}).get("parecer") else {}),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
@@ -762,13 +764,32 @@ def enviar(cfg, linhas, push=None):
         raise RuntimeError("; ".join(erros))
 
 
+# o que conta como fato concreto: notícia de escalação, lesão, suspensão, poupados, clima ou jogo adiado
+FATO_CONCRETO = re.compile(r"\b(les(ao|oes|ionad)|machucad|contundid|desfalque|desfalcad|suspens|poupad|poupar|time (reserva|misto)|"
+                           r"(com|de) reservas|ausencia|ausente|fora\b|cortad|vetad|nao (joga|vai jogar|atua)|escalac|adiad|cancelad|"
+                           r"demitid|minutos (limitad|restrit)|restricao de minutos|chuva forte|vento forte|temporal|neve\b|gramado)")
+# trechos que usam as mesmas palavras sem ser notícia ("joga fora de casa", "sem desfalques")
+FATO_FALSO = re.compile(r"\bfora de casa\b|\b(casa|mandante)\s*(/|e|ou|x)\s*fora\b|\b(joga|jogando|jogar|jogos?|atua|atuando|desempenho|media) fora\b(?! d[oa] (jogo|partida))|"
+                        r"\bfora d[oa] (preco|valor|linha|faixa|curva|padrao)\b|"
+                        r"\b(sem|nenhum|nenhuma|nao ha)( \w+)? (les(ao|oes)|desfalques?|suspens\w+|ausencias?|poupados)\b")
+FATO_DUVIDA = re.compile(r"\bduvida|\bquestionavel|\bpode (ficar|ser|desfalcar)|\bpossivel")
+
+
+def fato_concreto(txt):
+    """True se o texto da IA traz uma notícia que derruba a aposta. EV, probabilidade, preço ou dúvida não servem:
+    disso o método já cuida."""
+    t = unicodedata.normalize("NFKD", str(txt or "")).encode("ascii", "ignore").decode().lower()
+    t = FATO_FALSO.sub(" ", " ".join(t.split()))
+    return bool(FATO_CONCRETO.search(t)) and (not FATO_DUVIDA.search(t) or "confirmad" in t)
+
+
 def ia_segura(a):
     """True se a IA barra o aviso: só quando reprova E aponta um fato concreto contra. Dúvida ou confiança baixa não barram:
     o método (preço justo) vem primeiro, e a ressalva vai escrita no aviso."""
     p = (a.get("analise") or {}).get("parecer") or {}
-    fato = " ".join(str(p.get("fato_contra") or "").split())
-    vazio = fato.lower().strip(" .-") in ("", "vazio", "nenhum", "nenhuma", "não há", "nao ha", "n/a", "null", "none") or len(fato) < 12
-    return "NAO" in (p.get("veredito") or "").upper().replace("Ã", "A") and not vazio
+    if p.get("barrada"):  # já barrada numa rodada anterior (veio da planilha)
+        return True
+    return "NAO" in (p.get("veredito") or "").upper().replace("Ã", "A") and fato_concreto(p.get("fato_contra"))
 
 
 def alertar(cfg, res):
