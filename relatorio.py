@@ -117,12 +117,13 @@ def uso_ia(hoje):
         ok, er = d.get("ok", 0), d.get("erro", 0)
         mods = ", ".join(f"{m.split('(')[-1].rstrip(')')} {n}" for m, n in d.get("modelos", {}).items())
         return f"{ok} parecer(es), {er} falha(s)" + (f" [{mods}]" if mods else "") + (f" | último erro: {d['ultimo_erro']}" if er and d.get("ultimo_erro") else "")
-    out = [("", False), ("Uso das IAs (GPT primeiro, Gemini reserva):", True)]
+    out = [("", False), ("Uso das IAs (GPT no Groq primeiro, Gemini reserva):", True)]
     for dia in (hoje.isoformat(), (hoje - timedelta(days=1)).isoformat()):
         if dia in u:
-            out += [(f"{dia[8:]}/{dia[5:7]} {n}: " + txt(u[dia].get(k, {})), False) for n, k in (("GPT", "gpt"), ("Gemini", "gemini"))]
-    tot = {k: sum(v.get(k, {}).get("ok", 0) for v in u.values()) for k in ("gpt", "gemini")}
-    out.append((f"Total registrado: GPT {tot['gpt']} | Gemini {tot['gemini']}", False))
+            out += [(f"{dia[8:]}/{dia[5:7]} {n}: " + txt(u[dia].get(k, {})), False) for n, k in (("GPT (Groq)", "groq"), ("GPT (GitHub)", "gpt"), ("Gemini", "gemini"))
+                    if k in u[dia] and not (k == "groq" and "sem GROQ" in u[dia][k].get("ultimo_erro", "") and not u[dia][k].get("ok"))]
+    tot = {k: sum(v.get(k, {}).get("ok", 0) for v in u.values()) for k in ("groq", "gpt", "gemini")}
+    out.append((f"Total registrado: GPT no Groq {tot['groq']} | GPT no GitHub {tot['gpt']} | Gemini {tot['gemini']}", False))
     return out
 
 
@@ -197,7 +198,7 @@ def main():
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan}):
         linhas.append((f"{gname}: " + resumo([p for p in plan if GRUPO.get(p["mercado"], p["mercado"]) == gname], un), False))
     linhas += [("", False), ("Por filtro:", True),
-               *[(f"Parecer do {n}: " + resumo(ps, un) + " | " + clv(ps), False) for n, k in (("GPT", "GitHub"), ("Gemini", "Gemini"))
+               *[(f"Parecer do {n}: " + resumo(ps, un) + " | " + clv(ps), False) for n, k in (("GPT (Groq)", "Groq"), ("GPT (GitHub)", "GitHub"), ("Gemini", "Gemini"))
                  if (ps := [p for p in plan if p.get("ia_modelo", "").startswith(k)])],
                ("IA disse APOSTAR: " + resumo([p for p in plan if p.get("veredito_ia", "").upper().startswith("APOSTAR")], un), False),
                ("IA disse NÃO: " + resumo([p for p in plan if "NAO" in p.get("veredito_ia", "").upper().replace("Ã", "A")], un), False),

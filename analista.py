@@ -526,6 +526,21 @@ def github_models(prompt):
     return _json_da_resposta(d["choices"][0]["message"]["content"]), f"GitHub Models ({modelo_})"
 
 
+def groq(prompt):
+    """GPT-OSS (modelo aberto da OpenAI) no Groq, plano grátis: ~100 pedidos/dia e 8 mil tokens/min por modelo."""
+    chave = os.environ.get("GROQ_API_KEY")
+    if not chave:
+        raise RuntimeError("sem GROQ_API_KEY")
+    modelo_ = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+    corpo = {"model": modelo_, "temperature": 0.2, "messages": [{"role": "user", "content": prompt}],
+             "response_format": {"type": "json_object"}}
+    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", json.dumps(corpo).encode(),
+                                 {"Authorization": f"Bearer {chave}", "Content-Type": "application/json", "User-Agent": "radar-analista"})
+    with urllib.request.urlopen(req, timeout=75) as r:
+        d = json.load(r)
+    return _json_da_resposta(d["choices"][0]["message"]["content"]), f"Groq ({modelo_})"
+
+
 _ia_falhou = set()
 USO_IA = Path(__file__).resolve().parent / "dados" / "uso_ia.json"
 
@@ -549,9 +564,9 @@ def anotar_uso(nome, ok, detalhe=""):
 
 
 def parecer(prompt):
-    """GPT do GitHub Models primeiro, Gemini se ele falhar (pedido do usuário, 21/12/2026)."""
+    """GPT primeiro (Groq; o GitHub Models parece desligado), Gemini se falhar (pedido do usuário, 21/12/2026)."""
     erros = []
-    for nome, f in (("gpt", github_models), ("gemini", gemini)):
+    for nome, f in (("groq", groq), ("gpt", github_models), ("gemini", gemini)):
         if nome in _ia_falhou:
             continue
         try:
@@ -560,8 +575,9 @@ def parecer(prompt):
             return r
         except Exception as e:
             erros.append(f"{nome}: {str(e)[:120]}")
-            anotar_uso(nome, False, str(e))
-            if nome == "gpt" or "sem " in str(e) or "429" in str(e) or "tempo do analista" in str(e):
+            if not str(e).startswith("sem "):  # chave não cadastrada não conta como falha
+                anotar_uso(nome, False, str(e))
+            if nome == "gpt" or "sem " in str(e) or "413" in str(e) or "429" in str(e) or "tempo do analista" in str(e):
                 _ia_falhou.add(nome)  # cota acabou ou serviço fora (GitHub Models responde só "OK"): não insiste nesta rodada
     raise RuntimeError("; ".join(erros))
 
