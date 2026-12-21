@@ -193,8 +193,12 @@ def registrar_momento(e, liga_nome, minuto):
             snap.update(esp)
     except Exception:
         pass
-    HIST.setdefault(e["event"]["id"], []).append((minuto, snap))
-    HIST[e["event"]["id"]] = HIST[e["event"]["id"]][-40:]
+    h = HIST.setdefault(e["event"]["id"], [])
+    if h and h[-1][0] == minuto:  # uma leitura por minuto de jogo: a mais nova completa a anterior (o ritmo do robô não muda o histórico)
+        h[-1] = (minuto, {**h[-1][1], **{k: v for k, v in snap.items() if v is not None}})
+    else:
+        h.append((minuto, snap))
+    HIST[e["event"]["id"]] = h[-40:]
 
 
 def momento(evento_id, janela=10):
@@ -495,12 +499,15 @@ def checar(cfg, fav, avisados):
             continue
         if minuto is None:
             continue
+        coletor.RITMO["jogos"] += 1
         registrar_momento(e, liga, minuto)
         mom = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
         if pin is None:
             try:
                 pin = pinnacle_ao_vivo()
-            except Exception:
+            except Exception as ex:
+                print(f"pinnacle ao vivo: {ex}", flush=True)
+                coletor.RITMO["falha"] = True
                 pin = {}
         cat = lambda n: tuple(t for t in ("(W)", "U19", "U20", "U21", "U23", "II", "Reserves", "Women") if t in n.split() or t in n)
         cands = [k for k in pin if casar(casa, [k[0]], 0.6) and casar(fora, [k[1]], 0.6) and cat(k[0]) == cat(casa) and cat(k[1]) == cat(fora)]
@@ -549,6 +556,7 @@ def checar(cfg, fav, avisados):
                 K = kambi_totais_ao_vivo(ev["id"])
                 time.sleep(0.1)
             except Exception:
+                coletor.RITMO["falha"] = True
                 K = {"gols": {}, "escanteios": {}}
             # ---- JOGO DE TROCAÇÃO: empate + perfil ofensivo + os dois atacando agora -> over de gols com valor
             m_tr = cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70)
@@ -1002,6 +1010,15 @@ def republicar(sh, motivo):
 _ULT_PUB = -1e9
 
 
+def pausa(cfg):
+    """Segundos até a próxima volta: rápido só com jogo em andamento; se a Kambi ou a Pinnacle falhou, volta ao ritmo normal
+    (não insiste em fonte que pode estar limitando)."""
+    normal = cfg.get("aovivo_pausa_seg", 60)
+    if coletor.RITMO["jogos"] and not coletor.RITMO["falha"]:
+        return max(20, min(normal, cfg.get("aovivo_pausa_jogo_seg", 30)))
+    return normal
+
+
 def main(minutos):
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = bot.carregar_config()
@@ -1009,7 +1026,9 @@ def main(minutos):
     por_jogo_nba = {}
     fim = time.monotonic() + minutos * 60
     ult_fav = ult_liq = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
+    ritmo_ant = None
     while time.monotonic() < fim:
+        coletor.RITMO.update(jogos=0, falha=False)
         if time.monotonic() - ult_liq > 15 * 60:
             try:
                 n = liquidar_av()
@@ -1101,7 +1120,12 @@ def main(minutos):
             push_resultados(cfg)
         except Exception as e:  # não marca como enviado: tenta de novo na próxima volta
             print(f"push resultados: {e}", flush=True)
-        time.sleep(60)
+        espera = pausa(cfg)
+        if espera != ritmo_ant:
+            print(f"{datetime.now(timezone.utc):%H:%M} ritmo: {espera} s ({coletor.RITMO['jogos']} jogo(s) em andamento"
+                  + (", fonte de odds falhou" if coletor.RITMO["falha"] else "") + ")", flush=True)
+            ritmo_ant = espera
+        time.sleep(espera)
 
 
 if __name__ == "__main__":

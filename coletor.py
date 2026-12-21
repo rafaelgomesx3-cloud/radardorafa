@@ -55,6 +55,10 @@ ESCANTEIOS_PIN = []  # total de escanteios com preço justo da Pinnacle e sem va
 QUASE_VALOR = []  # seleções com preço justo da Pinnacle em que a Kambi ficou um pouco abaixo do EV mínimo
 
 
+# ritmo do monitor ao vivo: jogos em andamento vistos na volta e se alguma fonte de odds falhou (aovivo.pausa decide a espera)
+RITMO = {"jogos": 0, "falha": False}
+
+
 def _json(url, timeout=25):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         return json.load(r)

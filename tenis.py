@@ -482,6 +482,7 @@ def kambi_tenis(ao_vivo=False):
         d = coletor._json(f"{coletor.KAMBI}/listView/tennis.json?lang=en_GB&market=GB&useCombined=true")
     except Exception as e:
         print(f"tenis kambi: {e}", flush=True)
+        coletor.RITMO["falha"] = True
         return []
     out = []
     for e in d.get("events", []):
@@ -923,6 +924,7 @@ def checar_aovivo(cfg, avisados):
         e = estado_kambi(ev.get("_live"), info["bo"])
         if not e:
             continue
+        coletor.RITMO["jogos"] += 1
         odds = {}
         for b in ev.get("_bo", []):
             if (b.get("criterion", {}).get("englishLabel") or b.get("criterion", {}).get("label")) == "Match Odds":

@@ -142,6 +142,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     try:
         evs = coletor._json(kambi_url).get("events", [])
     except Exception:
+        coletor.RITMO["falha"] = True
         return []
     if not evs:
         return []
@@ -149,6 +150,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         pin = pinnacle_nba(pin_id)
     except Exception as ex:
         print(f"pinnacle nba: {ex}", flush=True)
+        coletor.RITMO["falha"] = True
         return []
     alertas, ev_min, ev_max = [], cfg.get("aovivo_ev_minimo", 0.03), cfg.get("ev_maximo", 0.15)
     for x in evs:
@@ -161,6 +163,8 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue
         if str(clock.get("periodId", "")).upper().startswith("OVERTIME") or dec > TOT:
             continue
+        if dec > 0:
+            coletor.RITMO["jogos"] += 1
         restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
         # PAUSA = relógio parado (fim de quarto, intervalo, tempo técnico): odd estável, dá tempo de entrar -> prioridade.
         # Bola rolando: odds mudam muito rápido, só passa valor grande (nba_ev_rolando)
@@ -186,6 +190,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         try:
             of = coletor.kambi_ofertas(e)
         except Exception:
+            coletor.RITMO["falha"] = True
             continue
         P = pin[chave_pin]
         tot_pin = min(P["totals"], key=lambda l: abs(P["totals"][l]["over"] - P["totals"][l]["under"]), default=None)
