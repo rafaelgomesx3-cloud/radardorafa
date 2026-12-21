@@ -15,6 +15,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import barradas
 import bot
 import aovivo_nba
 import tenis
@@ -493,6 +494,7 @@ def checar(cfg, fav, avisados):
     d = coletor._json(KAMBI_LIVE)
     pin = None
     alertas = []
+    reais, sombra = (avisados, alertas), (barradas.AVISADOS, [])
     ev_min = cfg.get("aovivo_ev_minimo", 0.03)
     for e in d.get("events", []):
         ev, live = e.get("event", {}), e.get("liveData", {})
@@ -528,9 +530,9 @@ def checar(cfg, fav, avisados):
         pk = cands[0]
         P = pin[pk]
         # trava: a Pinnacle entrega cópias de até 15 min; com preço velho o Over parece ter valor sem ter
-        if not coletor.preco_fresco(cfg, P.get("idade"), "futebol"):
-            continue
-        e["_idade"] = round(P["idade"])
+        # (segue as mesmas regras, mas a aposta só é anotada em silêncio, em barradas.py)
+        avisados, alertas = reais if coletor.preco_fresco(cfg, P.get("idade"), "futebol") else sombra
+        e["_idade"] = None if P.get("idade") is None else round(P["idade"])
         sk = SPORT.get(liga, "")
         nec_c, nec_f = contexto.necessidade(sk, casa), contexto.necessidade(sk, fora)
         ctx_txt = [x["txt"] for x in (nec_c, nec_f) if x]
@@ -752,7 +754,8 @@ def checar(cfg, fav, avisados):
                                    (casa if s_ == "home" else fora) if s_ != "draw" else "Draw", odd, justa[s_], evp, minuto, gc, gf, mom),
                             _msg(cfg, ("⭐ Super favorito" if tipo == "SUPER FAVORITO" else "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
                                  rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
-    return alertas
+    barradas.FILA += [x[0] for x in sombra[1]]
+    return reais[1]
 
 
 def _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados):
@@ -917,7 +920,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1082,6 +1085,7 @@ def main(minutos):
                 n = liquidar_av()
                 try:
                     liquidar_quase()
+                    liquidar_av(barradas.ARQ)
                 except Exception as ex:
                     print(f"quase: {ex}", flush=True)
                 if n:
@@ -1123,6 +1127,11 @@ def main(minutos):
                         al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")
                 except Exception as ex:
                     print(f"nba ao vivo: {ex}", flush=True)
+            try:
+                if barradas.gravar():
+                    print("barradas pela trava do preço velho: anotadas em silêncio", flush=True)
+            except Exception as ex:
+                print(f"barradas: {ex}", flush=True)
             if cfg.get("tenis_ativo", True):
                 try:
                     if tenis.rodar_aovivo(cfg, avisados):

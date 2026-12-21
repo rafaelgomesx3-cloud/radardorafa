@@ -189,6 +189,8 @@ def main():
         if "--enviar" not in sys.argv:  # não vai ao Telegram (pedido do usuário): fica guardada para a análise do dia 30
             linhas += historico_ia.relatorio(bot.ler_planilha())
             linhas += risco_bloqueio()
+            import barradas
+            linhas += barradas.resumo()
     except Exception as e:
         print(f"histórico da IA: {e}")
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco
