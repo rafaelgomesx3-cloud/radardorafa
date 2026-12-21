@@ -1069,7 +1069,9 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
         dias = max(1, (hoje_br.replace(year=a, month=m, day=ult(a, m)) - hoje_br).days)
     else:
         dias = 31  # dia da renovação ainda não confirmado: conta o mês cheio, para nunca faltar
-    total = max(0, min(int(cfg.get("odds_api_pago_dia_max", 2000)), (cota + usadas_hoje) // dias))
+    import semana  # sobra de segunda a quinta guardada para outros dias (fim de semana) não entra na conta comum
+    base = (cota + usadas_hoje - semana.reservado(hoje_br)) // dias
+    total = max(0, min(int(cfg.get("odds_api_pago_dia_max", 2000)), base) + semana.bonus(hoje_br))
     vivo = int(total * cfg.get("odds_api_pago_parte_vivo", 0.75))
     if cfg.get("odds_api_prioridade_vivo", True):
         vivo = max(vivo, total - int(cfg.get("odds_api_pre_dia", 3)))
@@ -1081,6 +1083,19 @@ def creditos_vivo(cfg, cota, usadas, hoje_br):
     import calendar
     dias = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
     return max(0, min(int(cfg.get("odds_api_vivo_dia_max", 40)), (cota + usadas) // dias - int(cfg.get("odds_api_pre_dia", 3))))
+
+
+def renovacao(cfg, hoje_br, pago):
+    """Data em que a cota da The Odds API renova (None = desconhecida): grátis no dia 1º; paga no odds_api_renova_dia."""
+    import calendar
+    dia = int(cfg.get("odds_api_renova_dia", 0)) if pago else 0
+    if not dia:
+        return None
+    a, m = hoje_br.year, hoje_br.month
+    ult = lambda a, m: min(dia, calendar.monthrange(a, m)[1])
+    if hoje_br.day >= ult(a, m):
+        a, m = (a + 1, 1) if m == 12 else (a, m + 1)
+    return hoje_br.replace(year=a, month=m, day=ult(a, m))
 
 
 def limite_creditos(cfg, cota, usadas, hoje_br, usada_mes=None):

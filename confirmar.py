@@ -29,6 +29,12 @@ def _uso():
     except (OSError, ValueError):
         u = {}
     if u.get("dia") != dia:
+        if u.get("dia"):  # fecha o dia anterior: sobra de segunda a quinta vai para o fim de semana e para os outros dias
+            try:
+                import semana
+                semana.fechar(u["dia"], u.get("usadas", 0), bot.renovacao(bot.carregar_config(), datetime.fromisoformat(u["dia"]).date(), True))
+            except Exception as e:
+                print(f"sobra da semana: {type(e).__name__} {e}", flush=True)
         u = {"dia": dia, "usadas": 0, "futebol": 0, "jogos": {}, "log": u.get("log", [])}
     return u
 
@@ -42,6 +48,9 @@ def tetos(cfg, uso):
         hoje = datetime.fromisoformat(uso["dia"]).date()
         _COTA["pago"] = bot.plano_pago(cfg, int(float(resta)), int(float(usada)), uso["usadas"], hoje)
         _COTA["gratis"] = bot.creditos_vivo(cfg, int(float(resta)), uso["usadas"], hoje) if cfg.get("odds_api_prioridade_vivo", True) else None
+        if _COTA["pago"]:  # regra da sobra da semana: só com a chave paga (pedido do usuário)
+            import semana
+            semana.anotar(uso["dia"], _COTA["pago"]["vivo"])
         print(f"cota da The Odds API: {resta} restantes; ao vivo hoje: {uso['usadas']}/{_COTA['pago']['vivo'] if _COTA['pago'] else _COTA['gratis']}", flush=True)
     if _COTA["pago"]:
         n = _COTA["pago"]["vivo"]
