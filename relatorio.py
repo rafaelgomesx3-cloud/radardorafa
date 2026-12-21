@@ -146,7 +146,8 @@ def main():
                ("The Odds API: " + resumo([p for p in plan if p.get("origem", "odds_api") == "odds_api"], un), False)]
     try:
         import historico_ia
-        linhas += historico_ia.relatorio(bot.ler_planilha())
+        if "--enviar" not in sys.argv:  # não vai ao Telegram (pedido do usuário): fica guardada para a análise do dia 30
+            linhas += historico_ia.relatorio(bot.ler_planilha())
     except Exception as e:
         print(f"histórico da IA: {e}")
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco
