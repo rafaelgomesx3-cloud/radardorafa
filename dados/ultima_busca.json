@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-20T20:31:32.059526+00:00",
  "demo": false,
- "eventos_analisados": 45,
+ "eventos_analisados": 58,
  "esportes": [
   "soccer_epl",
   "soccer_spain_la_liga",
@@ -69,7 +69,23 @@
     "p_final": 0.6254,
     "ev_ajustado": 0.0256,
     "selo": "confirmada",
-    "fonte": "ESPN (soccer/tur.1)",
+    "parecer": {
+     "fatos_chave": [
+      "Trabzonspor em casa tem média forte de 2.71 gols feitos e forte pressão de torcida (ESPN)",
+      "Kocaelispor atua fora de casa com média de 1.25 gols feitos e 1.12 sofridos (ESPN)",
+      "Trabzonspor ocupa a 3ª posição na Süper Lig e busca encostar na liderança (ESPN)"
+     ],
+     "analise": "O Trabzonspor faz excelente campanha como mandante na Süper Lig e recebe o Kocaelispor precisando vencer para manter a caça aos líderes. Com o apoio da forte torcida local, o volume ofensivo tende a ser alto, o que favorece mercados de cantos e finalizações. As cotações da Pinnacle oferecem EV positivo real para as linhas de escanteios mapeadas.",
+     "prob_final": 0.625,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.6,
+     "resumo": "Valor confirmado no Over 8.5 escanteios com base no preço justo da Pinnacle.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T07:44:17.014587+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Trabzonspor: 2026-11-30 W 1-0 fora vs Goztepe; 2026-12-06 W 3-0 casa vs Çorum FK; 2026-12-10 W 2-0 casa vs Jablonec; 2026-12-13 L 3-1 fora vs Fenerbahce; 2026-12-17 L 2-1 fora vs Red Star Belgrade",
      "Kocaelispor: 2026-11-07 W 2-0 fora vs Eyupspor; 2026-11-21 D 2-2 casa vs Fenerbahce; 2026-11-29 W 1-0 fora vs Çorum FK; 2026-12-06 D 2-2 fora vs Erzurum BB; 2026-12-13 W 2-1 casa vs Genclerbirligi"
@@ -81,15 +97,6 @@
     ],
     "lesoes": [],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
-     "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
-    ],
-    "mando": [
-     "Trabzonspor em casa (7 jogos): 2.71 gols feitos e 0.14 sofridos por jogo (no geral 2.13 x 0.73) | gol depois dos 70' em 57% dos jogos (marcou em 57%) | 16% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 34.821",
-     "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
     "xg": [
      "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
      "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
@@ -107,23 +114,15 @@
      "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
      "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Trabzonspor em casa tem média forte de 2.71 gols feitos e forte pressão de torcida (ESPN)",
-      "Kocaelispor atua fora de casa com média de 1.25 gols feitos e 1.12 sofridos (ESPN)",
-      "Trabzonspor ocupa a 3ª posição na Süper Lig e busca encostar na liderança (ESPN)"
-     ],
-     "analise": "O Trabzonspor faz excelente campanha como mandante na Süper Lig e recebe o Kocaelispor precisando vencer para manter a caça aos líderes. Com o apoio da forte torcida local, o volume ofensivo tende a ser alto, o que favorece mercados de cantos e finalizações. As cotações da Pinnacle oferecem EV positivo real para as linhas de escanteios mapeadas.",
-     "prob_final": 0.625,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.6,
-     "resumo": "Valor confirmado no Over 8.5 escanteios com base no preço justo da Pinnacle.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T07:44:17.014587+00:00",
-    "com_escalacao": false
+    "contexto_tabela": [
+     "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
+     "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
+    ],
+    "mando": [
+     "Trabzonspor em casa (7 jogos): 2.71 gols feitos e 0.14 sofridos por jogo (no geral 2.13 x 0.73) | gol depois dos 70' em 57% dos jogos (marcou em 57%) | 16% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 34.821",
+     "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": []
    }
   },
   {
@@ -180,7 +179,23 @@
     "p_final": 0.5022,
     "ev_ajustado": 0.0245,
     "selo": "confirmada",
-    "fonte": "ESPN (soccer/tur.1)",
+    "parecer": {
+     "fatos_chave": [
+      "Trabzonspor em casa tem média forte de 2.71 gols feitos e forte pressão de torcida (ESPN)",
+      "Kocaelispor atua fora de casa com média de 1.25 gols feitos e 1.12 sofridos (ESPN)",
+      "Trabzonspor ocupa a 3ª posição na Süper Lig e busca encostar na liderança (ESPN)"
+     ],
+     "analise": "O Trabzonspor faz excelente campanha como mandante na Süper Lig e recebe o Kocaelispor precisando vencer para manter a caça aos líderes. Com o apoio da forte torcida local, o volume ofensivo tende a ser alto, o que favorece mercados de cantos e finalizações. As cotações da Pinnacle oferecem EV positivo real para as linhas de escanteios mapeadas.",
+     "prob_final": 0.502,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.99,
+     "resumo": "Over 9.5 escanteios apresenta EV positivo e alinhamento com a pressão esperada do mandante.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-21T07:44:17.014608+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Trabzonspor: 2026-11-30 W 1-0 fora vs Goztepe; 2026-12-06 W 3-0 casa vs Çorum FK; 2026-12-10 W 2-0 casa vs Jablonec; 2026-12-13 L 3-1 fora vs Fenerbahce; 2026-12-17 L 2-1 fora vs Red Star Belgrade",
      "Kocaelispor: 2026-11-07 W 2-0 fora vs Eyupspor; 2026-11-21 D 2-2 casa vs Fenerbahce; 2026-11-29 W 1-0 fora vs Çorum FK; 2026-12-06 D 2-2 fora vs Erzurum BB; 2026-12-13 W 2-1 casa vs Genclerbirligi"
@@ -192,15 +207,6 @@
     ],
     "lesoes": [],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
-     "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
-    ],
-    "mando": [
-     "Trabzonspor em casa (7 jogos): 2.71 gols feitos e 0.14 sofridos por jogo (no geral 2.13 x 0.73) | gol depois dos 70' em 57% dos jogos (marcou em 57%) | 16% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 34.821",
-     "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
     "xg": [
      "Trabzonspor (últimos 6 jogos): 1.67 gols pró e 0.50 contra por jogo; xG 1.68 pró e 1.42 contra",
      "Kocaelispor (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.66 pró e 0.86 contra"
@@ -218,23 +224,15 @@
      "[alta] [17/12 | ESPN] Trabzonspor vs. Kocaelispor (Dec 21, 2026) Odds and Spread",
      "[baixa] [19/12 | Transfermarkt] Kocaelispor - Squad by competitive experience (Detailed view)"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Trabzonspor em casa tem média forte de 2.71 gols feitos e forte pressão de torcida (ESPN)",
-      "Kocaelispor atua fora de casa com média de 1.25 gols feitos e 1.12 sofridos (ESPN)",
-      "Trabzonspor ocupa a 3ª posição na Süper Lig e busca encostar na liderança (ESPN)"
-     ],
-     "analise": "O Trabzonspor faz excelente campanha como mandante na Süper Lig e recebe o Kocaelispor precisando vencer para manter a caça aos líderes. Com o apoio da forte torcida local, o volume ofensivo tende a ser alto, o que favorece mercados de cantos e finalizações. As cotações da Pinnacle oferecem EV positivo real para as linhas de escanteios mapeadas.",
-     "prob_final": 0.502,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.99,
-     "resumo": "Over 9.5 escanteios apresenta EV positivo e alinhamento com a pressão esperada do mandante.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T07:44:17.014608+00:00",
-    "com_escalacao": false
+    "contexto_tabela": [
+     "Trabzonspor: 3º com 34 pts (rodada 15/34) - briga pelo título (5 pts do líder)",
+     "Kocaelispor: 7º com 27 pts (rodada 15/34) - meio de tabela"
+    ],
+    "mando": [
+     "Trabzonspor em casa (7 jogos): 2.71 gols feitos e 0.14 sofridos por jogo (no geral 2.13 x 0.73) | gol depois dos 70' em 57% dos jogos (marcou em 57%) | 16% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 34.821",
+     "Kocaelispor fora de casa (8 jogos): 1.25 gols feitos e 1.12 sofridos por jogo (no geral 1.33 x 0.93) | saiu atrás 5x: buscou 2 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": []
    }
   }
  ],
@@ -242,10 +240,10 @@
  "cota_usada": "128",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-21T07:40:17.759098+00:00",
+  "rodou": "2026-12-21T09:17:08.739423+00:00",
   "revisao": true,
-  "analisadas": 4,
-  "confirmadas": 4,
+  "analisadas": 2,
+  "confirmadas": 2,
   "descartadas": 0
  }
 }
