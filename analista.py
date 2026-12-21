@@ -436,14 +436,17 @@ Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto c
 (últimos 5 x temporada); jogo decisivo, time poupando titulares ou com goleador fora mudam o volume de chutes.
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). Com EV+ e confiança média, pode recomendar APOSTAR;
 reserve "NAO APOSTAR" para EV negativo ou fato grave contra a aposta.
+O jogo pode ter várias linhas em análise: avalie CADA UMA (linhas mais altas/baixas do mesmo mercado têm probabilidades
+diferentes) e devolva um item em "linhas" para cada id, sem pular nenhum.
 Responda APENAS com JSON válido, em português do Brasil:
-{"fatos_chave":["até 3 fatos que pesaram, com fonte"],
- "analise":"2 a 4 frases objetivas",
- "prob_final":0.00,
- "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
- "odd_minima":0.00,
+{"fatos_chave":["até 3 fatos do jogo que pesaram, com fonte"],
+ "analise":"2 a 4 frases objetivas sobre o jogo",
  "confianca":"alta|media|baixa",
- "resumo":"1 frase para notificação no celular"}"""
+ "linhas":[{"id":1,
+            "prob_final":0.00,
+            "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
+            "odd_minima":0.00,
+            "resumo":"1 frase para notificação no celular"}]}"""
 
 
 def _json_da_resposta(txt):
@@ -452,15 +455,20 @@ def _json_da_resposta(txt):
     return json.loads(txt[i:f + 1])
 
 
+_sem_cota = set()
+
+
 def gemini(prompt):
     chave = os.environ.get("GEMINI_API_KEY")
     if not chave:
         raise RuntimeError("sem GEMINI_API_KEY")
     corpo = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}).encode()
-    modelos = [m for m in os.environ.get("GEMINI_MODEL", "gemini-3.5-flash,gemini-flash-latest,gemini-3.5-flash-lite").split(",") if m]
+    modelos = [m for m in os.environ.get("GEMINI_MODEL", "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash,gemini-3.5-flash-lite").split(",") if m]
     ultimo = None
     for modelo_ in modelos:
+        if modelo_ in _sem_cota:
+            continue
         for tentativa in range(2):
             if time.monotonic() - INICIO > LIMITE_SEG:
                 raise RuntimeError("tempo do analista esgotado")
@@ -473,12 +481,16 @@ def gemini(prompt):
                 return _json_da_resposta(txt), f"Gemini ({modelo_})"
             except urllib.error.HTTPError as e:
                 ultimo = e
+                print(f"    {modelo_}: HTTP {e.code}", flush=True)
+                if e.code in (404, 429):
+                    _sem_cota.add(modelo_)  # cota do dia/minuto ou modelo indisponível: não insiste nesta rodada
                 if e.code in (500, 502, 503, 504):  # sobrecarregado: espera e tenta de novo
                     time.sleep(8)
                     continue
                 break  # 429 (cota) ou 404: passa para o próximo modelo
             except Exception as e:  # timeout: servidor travado, tenta o próximo modelo
                 ultimo = e
+                print(f"    {modelo_}: {type(e).__name__}", flush=True)
                 break
     raise RuntimeError(f"Gemini falhou: {ultimo}")
 
@@ -529,18 +541,41 @@ Classifique a força da aposta no "resumo" pela probabilidade final: Elite (70%+
 Marginal (55-59%) ou Sem valor (<55%), mas o veredito depende do EV, não só da probabilidade."""
 
 
-def montar_prompt(a, info):
+def _linha_txt(i, a, info):
     mi = a.get("mercado_info") or {}
+    t = [f"[id {i}] {a['mercado']} | {a['selecao']} @ {a['odd']} na {a['casa']}",
+         f"  Pinnacle (casa sharp): {mi.get('odds_referencia') or 'odds não disponíveis'}",
+         f"  [alta] Prob. de mercado (Shin): {info['p_mercado']:.1%}"
+         + (f" | [média] modelo {'Dixon-Coles' if a['esporte'] == 'Futebol' else 'próprio'}: {info['p_modelo']:.1%}" if info.get("p_modelo") is not None else "")
+         + f" | combinada: {info['p_final']:.1%} -> EV ajustado {info['ev_ajustado']:+.1%}"]
+    if mi.get("prob_modelo") is not None:
+        t.append(f"  [média] Modelo de chutes/escanteios: {mi['prob_modelo']:.1%} | mercado (casa sem margem): {mi.get('prob_mercado') or 0:.1%}")
+    return t
+
+
+def separar_pareceres(resposta, n):
+    """Resposta da IA para o jogo -> {id da linha: parecer no formato de sempre}. Linha sem veredito fica de fora."""
+    geral = {c: resposta.get(c) for c in ("fatos_chave", "analise", "confianca")}
+    out = {}
+    for l in resposta.get("linhas") or []:
+        try:
+            i = int(l.get("id"))
+        except (TypeError, ValueError, AttributeError):
+            continue
+        if 1 <= i <= n and str(l.get("veredito") or "").strip():
+            out[i] = {**geral, **{c: l.get(c) for c in ("prob_final", "veredito", "odd_minima", "resumo")}}
+    if not out:
+        raise RuntimeError("resposta sem veredito por linha")
+    return out
+
+
+def montar_prompt(linhas_jogo, dados):
+    """linhas_jogo: [(aposta, info)] do mesmo jogo; dados: o que foi coletado do jogo (ESPN, notícias...)."""
+    a, info = linhas_jogo[0][0], dados
     linhas = [INSTRUCOES, "", "=== JOGO ===",
               f"Agora: {AGORA:%d/%m/%Y %H:%M} UTC | Jogo: {a['jogo']} | {a['esporte']} - {a['liga']} | início {a['inicio']} (UTC)",
-              f"Mercado: {a['mercado']} | Aposta em análise: {a['selecao']} @ {a['odd']} na {a['casa']}",
-              f"Odds da Pinnacle (casa sharp): {mi.get('odds_referencia') or 'não disponíveis'}",
-              f"Melhor odd por lado: {json.dumps({k: v['odd'] for k, v in (mi.get('melhores') or {}).items()}, ensure_ascii=False)}",
-              f"[alta] Prob. de mercado pelo método de Shin: {info['p_mercado']:.1%}",
-              (f"[média] Prob. do modelo Dixon-Coles (temporada atual + anterior, com peso maior p/ jogos recentes): " if a["esporte"] == "Futebol"
-               else "[média] Prob. de modelo próprio: ")
-              + (f"{info['p_modelo']:.1%}" if info.get("p_modelo") is not None else "não disponível para este jogo"),
-              f"Prob. combinada (70% mercado + 30% modelo): {info['p_final']:.1%} -> EV ajustado {info['ev_ajustado']:+.1%}", "",
+              "", f"=== LINHAS EM ANÁLISE ({len(linhas_jogo)}) ===",
+              *[t for i, (x, y) in enumerate(linhas_jogo, 1) for t in _linha_txt(i, x, y)], "",
               "=== DADOS COLETADOS ==="]
     if a.get("esporte") == "Basquete":
         linhas[1:1] = ["", INSTRUCOES_BASQ]
@@ -552,9 +587,9 @@ def montar_prompt(a, info):
                               ("[média] Projeção de modelo", "basq_bpi"), ("[alta] Confronto direto na temporada (ESPN)", "basq_h2h")):
             v = info.get(chave) or []
             linhas.append(f"{titulo}:" + ("".join(f"\n- {x}" for x in v) if v else " nenhum dado"))
-    if mi.get("contexto"):  # mercados de chutes/escanteios: perfil dos times (estilo de jogo e momento)
-        linhas.append("[alta] Perfil de chutes/escanteios (football-data.co.uk):" + "".join(f"\n- {x}" for x in mi["contexto"]))
-        linhas.append(f"[média] Prob. do modelo para esta linha: {mi.get('prob_modelo', 0):.1%} | mercado (casa sem margem): {mi.get('prob_mercado', 0):.1%}")
+    perfil = list(dict.fromkeys(c for x, _ in linhas_jogo for c in (x.get("mercado_info") or {}).get("contexto") or []))
+    if perfil:  # mercados de chutes/escanteios: perfil dos times (estilo de jogo e momento)
+        linhas.append("[alta] Perfil de chutes/escanteios (football-data.co.uk):" + "".join(f"\n- {x}" for x in perfil))
     for titulo, chave in (("[alta] Necessidade no campeonato (tabela ESPN: título, vaga, rebaixamento/eliminação, sem objetivo)", "contexto_tabela"),
                           ("[alta] Mando de campo: em casa x fora, gols depois dos 75' e público (ESPN)", "mando"),
                           ("[alta] Árbitro (football-data; faltas/cartões por jogo = jogo picado ou corrido)", "arbitro"),
@@ -570,15 +605,49 @@ def montar_prompt(a, info):
 
 
 # ---------------------------------------------------------------- orquestração
-def enriquecer(res, cfg, revisao=False):
+def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo):
+    """Jogos para a IA analisar agora (uma análise por jogo, com todas as linhas dele), em ordem de prioridade."""
+    jogos = {}
+    for k in resumo:
+        jogos.setdefault(chave_jogo(unicas[k]), []).append(k)
+    itens = []
+    for ks in jogos.values():
+        h = (datetime.fromisoformat(unicas[ks[0]]["inicio"].replace("Z", "+00:00")) - AGORA).total_seconds() / 3600
+        if h <= 0:
+            continue
+        ks.sort(key=lambda k: (resumo[k]["selo"] != "confirmada", -resumo[k]["ev_ajustado"]))
+        ks = ks[:int(cfg.get("analista_linhas_por_jogo", 14))]
+        falta = any(not resumo[k].get("parecer") for k in ks)
+        feitos = [resumo[k]["analisado_em"] for k in ks if resumo[k].get("analisado_em")]
+        idade = (AGORA - datetime.fromisoformat(max(feitos))).total_seconds() / 3600 if feitos else 99
+        perto = h <= float(cfg.get("revisao_janela_horas", 6))
+        # reanálise perto do jogo (escalação/lesões): só se o parecer tem mais de 3 h e ainda não viu a escalação
+        rever = perto and idade >= 3 and not any(resumo[k].get("com_escalacao") for k in ks)
+        if not falta and not rever:
+            continue
+        itens.append(((not falta, not perto, resumo[ks[0]]["selo"] != "confirmada", -resumo[ks[0]]["ev_ajustado"]), ks))
+    itens.sort(key=lambda t: t[0])
+    n = int(cfg.get("analises_por_revisao", 5) if revisao else cfg.get("analises_por_busca", 6))
+    return [ks for _, ks in itens[:n]]
+
+
+def enriquecer(res, cfg, revisao=False, pendentes=()):
     """Calcula mercado/modelo para todas as apostas e pede parecer da IA para as melhores.
-    revisao=True: roda ao longo do dia, sem buscar odds; reanalisa jogos das próximas horas (escalação/lesões)."""
+    revisao=True: roda ao longo do dia, sem buscar odds; reanalisa jogos das próximas horas (escalação/lesões).
+    pendentes: apostas da planilha ainda sem parecer que já saíram da busca; recebem o parecer em p["analise"]."""
+    from bot import chave_jogo
     antigos = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") or {} for a in res["apostas"]}
     unicas = {}
     for a in res["apostas"]:
         k = (a["jogo"], a["mercado"], a["selecao"])
         if k not in unicas or a["odd"] > unicas[k]["odd"]:
             unicas[k] = a
+    da_busca = {(chave_jogo(a), a["mercado"], a["selecao"]) for a in unicas.values()}
+    avulsas = {}
+    for p in pendentes:
+        if (chave_jogo(p), p["mercado"], p["selecao"]) not in da_busca:
+            k = (p["jogo"], p["mercado"], p["selecao"])
+            avulsas[k] = unicas[k] = p
     resumo = {}
     for k, a in unicas.items():
         mi = a.get("mercado_info") or {}
@@ -601,20 +670,15 @@ def enriquecer(res, cfg, revisao=False):
                   "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
-    fila = sorted([k for k in resumo if resumo[k]["selo"] == "confirmada"], key=lambda k: -resumo[k]["ev_ajustado"])
-    n = int(cfg.get("analises_por_busca", 5))
-    if revisao:
-        def perto(k):
-            h = (datetime.fromisoformat(unicas[k]["inicio"].replace("Z", "+00:00")) - AGORA).total_seconds() / 3600
-            return 0 < h <= float(cfg.get("revisao_janela_horas", 6))
-        fila = [k for k in fila if perto(k) and not resumo[k].get("com_escalacao")]
-        n = int(cfg.get("analises_por_revisao", 3))
-    for i, k in enumerate(fila[:n]):
+    fila = fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo)
+    n = len(fila)
+    for i, ks in enumerate(fila):
         if time.monotonic() - INICIO > LIMITE_SEG:
             print("  tempo do analista esgotado; o resto fica sem parecer")
             break
-        a, info = unicas[k], resumo[k]
-        print(f"  analisando {a['jogo']} - {a['selecao']} ...", flush=True)
+        a = unicas[ks[0]]
+        info = {"pares": resumo[ks[0]].get("pares")}  # dados do jogo, iguais para todas as linhas
+        print(f"  analisando {a['jogo']} ({len(ks)} linha(s)) ...", flush=True)
         try:
             info.update(coletar_espn(a))
         except Exception as e:
@@ -661,20 +725,30 @@ def enriquecer(res, cfg, revisao=False):
             print(f"    notícias: {e}")
         try:
             t0 = time.monotonic()
-            p, fonte_ia = parecer(montar_prompt(a, info))
-            velho = (antigos.get(k, {}).get("parecer") or {}).get("veredito")
-            if velho and velho != p.get("veredito"):
-                info["mudou_de"] = velho
-            info["parecer"] = p
-            info["ia"] = fonte_ia
-            info["analisado_em"] = datetime.now(timezone.utc).isoformat()
-            info["com_escalacao"] = bool(info.get("escalacoes"))
-            print(f"    {fonte_ia} em {time.monotonic() - t0:.0f}s: {p.get('veredito')} | notícias {len(info.get('noticias') or [])}, lesões {len(info.get('lesoes') or [])}")
+            resposta, fonte_ia = parecer(montar_prompt([(unicas[k], resumo[k]) for k in ks], info))
+            por_linha = separar_pareceres(resposta, len(ks))
+            for j, k in enumerate(ks, 1):
+                resumo[k].update({c: v for c, v in info.items() if c != "pares"})
+                if j not in por_linha:
+                    continue
+                velho = (resumo[k].get("parecer") or {}).get("veredito")
+                resumo[k].pop("mudou_de", None)
+                if velho and velho != por_linha[j]["veredito"]:
+                    resumo[k]["mudou_de"] = velho
+                resumo[k].update({"parecer": por_linha[j], "ia": fonte_ia, "analisado_em": datetime.now(timezone.utc).isoformat(),
+                                  "com_escalacao": bool(info.get("escalacoes"))})
+            v = [x["veredito"] for x in por_linha.values()]
+            print(f"    {fonte_ia} em {time.monotonic() - t0:.0f}s: {len(v)}/{len(ks)} linha(s), {sum('NAO' in x.upper().replace('Ã', 'A') for x in v)} reprovada(s) | "
+                  f"notícias {len(info.get('noticias') or [])}, lesões {len(info.get('lesoes') or [])}")
         except Exception as e:
-            info["parecer_erro"] = str(e)[:300]
+            for k in ks:
+                resumo[k]["parecer_erro"] = str(e)[:300]
             print(f"    IA: {e}")
         if i < n - 1:
             time.sleep(13)  # respeita o limite por minuto do plano grátis
+    for k, p in avulsas.items():
+        if resumo[k].get("parecer"):
+            p["analise"] = {c: resumo[k][c] for c in ("parecer", "ia", "analisado_em")}
     for a in res["apostas"]:
         info = resumo.get((a["jogo"], a["mercado"], a["selecao"]))
         if info:

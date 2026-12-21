@@ -468,6 +468,26 @@ def equilibrar_exposicao(plan, cfg, agora=None):
     return plan
 
 
+def anotar_pareceres(apostas):
+    """Leva o parecer da IA para apostas que já estavam na planilha (só antes do jogo; vale o parecer mais recente)."""
+    plan, agora, n = ler_planilha(), datetime.now(timezone.utc), 0
+    por = {}
+    for a in apostas:
+        an = a.get("analise") or {}
+        if (an.get("parecer") or {}).get("veredito"):
+            por[(chave_jogo(a), a["mercado"], a["selecao"])] = an
+    for p in plan:
+        an = por.get((chave_jogo(p), p["mercado"], p["selecao"]))
+        if (not an or p["resultado"] != "pendente" or datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) <= agora
+                or p.get("ia_em") == an.get("analisado_em")):
+            continue
+        p["veredito_ia"], p["ia_modelo"], p["ia_em"] = an["parecer"]["veredito"], an.get("ia", ""), an.get("analisado_em")
+        n += 1
+    if n:
+        salvar_planilha(plan)
+    return n
+
+
 def registrar_planilha(res):
     """Anota cada value bet nova (uma linha por jogo + mercado + seleção, com a melhor odd encontrada)."""
     if res.get("demo"):
@@ -502,6 +522,8 @@ def registrar_planilha(res):
                      "selo": (a.get("analise") or {}).get("selo", ""),
                      "ev_ajustado": (a.get("analise") or {}).get("ev_ajustado"),
                      "veredito_ia": ((a.get("analise") or {}).get("parecer") or {}).get("veredito", ""),
+                     **({"ia_modelo": a["analise"].get("ia", ""), "ia_em": a["analise"].get("analisado_em")}
+                        if (a.get("analise") or {}).get("parecer") else {}),
                      "origem": a.get("origem", "odds_api"), "desajustada": bool(a.get("desajustada")),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
@@ -1071,7 +1093,11 @@ if __name__ == "__main__":
             print(f"API grátis falhou: {e}")
     if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
         import analista
-        analista.enriquecer(r, cfg, revisao=sem_odds)
+        agora_ = datetime.now(timezone.utc)
+        pend = [p for p in ler_planilha() if p["resultado"] == "pendente" and not p.get("veredito_ia")
+                and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora_]
+        analista.enriquecer(r, cfg, revisao=sem_odds, pendentes=pend)
+        print(f"Pareceres da IA anotados na planilha: {anotar_pareceres(r['apostas'] + pend)}")
         CACHE.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Analista: {r['analista']}")
     if not r["demo"]:
