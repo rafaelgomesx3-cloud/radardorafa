@@ -117,7 +117,10 @@
   "stake_kelly": 117.89,
   "stake_pct": 0.0039,
   "inicio_fonte": "2026-12-21T01:10:00Z",
-  "extra": false
+  "extra": false,
+  "odd_fech": 3.801,
+  "clv": -0.2765,
+  "fech_min_antes": 9
  },
  {
   "evento_id": "e37452b3e3fadd50727efd890672c99b",
@@ -787,7 +790,10 @@
   "desajustada": false,
   "stake_kelly": 275.15,
   "stake_pct": 0.0117,
-  "extra": false
+  "extra": false,
+  "odd_fech": 2.01,
+  "clv": 0.0448,
+  "fech_min_antes": 9
  },
  {
   "evento_id": "k1028754364",
@@ -818,7 +824,10 @@
   "desajustada": false,
   "stake_kelly": 227.09,
   "stake_pct": 0.0097,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.955,
+  "clv": 0.0332,
+  "fech_min_antes": 9
  },
  {
   "evento_id": "k1028754364",
@@ -849,7 +858,10 @@
   "desajustada": false,
   "stake_kelly": 227.88,
   "stake_pct": 0.0097,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.972,
+  "clv": -0.001,
+  "fech_min_antes": 9
  },
  {
   "evento_id": "k1028754377",
@@ -1040,7 +1052,10 @@
   "desajustada": false,
   "stake_kelly": 86.47,
   "stake_pct": 0.0037,
-  "extra": true
+  "extra": true,
+  "odd_fech": 1.655,
+  "clv": -0.0091,
+  "fech_min_antes": 9
  },
  {
   "evento_id": "k1028754360",
@@ -1198,7 +1213,10 @@
   "desajustada": true,
   "stake_kelly": 217.68,
   "stake_pct": 0.0071,
-  "extra": true
+  "extra": true,
+  "odd_fech": 2.48,
+  "clv": -0.2258,
+  "fech_min_antes": 9
  },
  {
   "evento_id": "k1028754367",
@@ -1334,37 +1352,6 @@
   "fech_min_antes": 1
  },
  {
-  "evento_id": "k1028754364",
-  "sport_key": "basketball_nba",
-  "esporte": "Basquete",
-  "liga": "NBA",
-  "jogo": "Boston Celtics x Detroit Pistons",
-  "casa_time": "Boston Celtics",
-  "fora_time": "Detroit Pistons",
-  "inicio": "2026-12-21T01:00:00Z",
-  "mercado": "pontos_time",
-  "selecao": "Detroit Pistons Over 101.5",
-  "casa": "Unibet (Kambi)",
-  "odd": 1.73,
-  "odd_justa": 1.695,
-  "prob": 0.59,
-  "ev": 0.0207,
-  "stake": 31.97,
-  "detectada": "2026-12-20T20:31:32.059526+00:00",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0,
-  "selo": "",
-  "ev_ajustado": null,
-  "veredito_ia": "",
-  "origem": "coletor",
-  "desajustada": false,
-  "stake_kelly": 70.94,
-  "stake_pct": 0.0032,
-  "extra": true
- },
- {
   "evento_id": "k1028754360",
   "sport_key": "basketball_nba",
   "esporte": "Basquete",
@@ -1455,7 +1442,10 @@
   "desajustada": false,
   "stake_kelly": 123.23,
   "stake_pct": 0.0052,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.884,
+  "clv": -0.0074,
+  "fech_min_antes": 9
  },
  {
   "evento_id": "k1028754360",
@@ -1486,6 +1476,9 @@
   "desajustada": false,
   "stake_kelly": 59.69,
   "stake_pct": 0.002,
-  "extra": false
+  "extra": false,
+  "odd_fech": 2.058,
+  "clv": -0.1059,
+  "fech_min_antes": 9
  }
 ]
