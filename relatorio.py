@@ -144,6 +144,11 @@ def main():
                ("Odds desajustadas: " + resumo([p for p in plan if p.get("desajustada")], un), False),
                ("API própria (Pinnacle+Kambi): " + resumo([p for p in plan if p.get("origem") == "coletor"], un), False),
                ("The Odds API: " + resumo([p for p in plan if p.get("origem", "odds_api") == "odds_api"], un), False)]
+    try:
+        import historico_ia
+        linhas += historico_ia.relatorio(bot.ler_planilha())
+    except Exception as e:
+        print(f"histórico da IA: {e}")
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco
     bq = [p for p in plan_tudo if p.get("esporte") == "Basquete"]
     if bq:

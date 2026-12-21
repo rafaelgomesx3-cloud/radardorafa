@@ -777,6 +777,11 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
                     resumo[k]["mudou_de"] = velho
                 resumo[k].update({"parecer": por_linha[j], "ia": fonte_ia, "analisado_em": datetime.now(timezone.utc).isoformat(),
                                   "com_escalacao": bool(info.get("escalacoes"))})
+            try:  # guarda cada sugestão para medir a assertividade da IA; se falhar, não atrapalha a análise
+                import historico_ia
+                historico_ia.guardar([historico_ia.registro(unicas[k], resumo[k]) for j, k in enumerate(ks, 1) if j in por_linha])
+            except Exception as e:
+                print(f"    histórico da IA: {e}")
             v = [x["veredito"] for x in por_linha.values()]
             print(f"    {fonte_ia} em {time.monotonic() - t0:.0f}s: {len(v)}/{len(ks)} linha(s), {sum('NAO' in x.upper().replace('Ã', 'A') for x in v)} reprovada(s) | "
                   f"notícias {len(info.get('noticias') or [])}, lesões {len(info.get('lesoes') or [])}")

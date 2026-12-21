@@ -1174,6 +1174,12 @@ if __name__ == "__main__":
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
         print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
+    if not r["demo"]:
+        try:
+            import historico_ia
+            print(f"Histórico da IA: {historico_ia.conferir()} resultado(s) de apostas fora da planilha")
+        except Exception as e:
+            print(f"histórico da IA: {e}")
     if not r["demo"] and cfg.get("coletor_gratis"):
         try:  # odds pré-jogo da Pinnacle para o monitor ao vivo saber quem é o favorito
             import aovivo
