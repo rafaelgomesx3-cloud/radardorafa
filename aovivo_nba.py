@@ -11,6 +11,7 @@ import json
 from datetime import datetime, timezone
 
 import analista
+import bot
 import coletor
 import contexto
 import nba_perfil
@@ -307,7 +308,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                  "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                                  "placar_alerta": f"{pc} x {pf}", "momento": q4_txt, "placar": "", "resultado": "pendente",
                                  "lucro": 0.0, "lucro_unidade": 0.0},
-                                [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + f" · {NOME}", True),
+                                [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + f" · {bot.com_bandeira(NOME, SK)}", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
                                  (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                  (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
@@ -380,7 +381,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 continue
             avisados.append(chave)
             por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
-            alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · {NOME}", True),
+            alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · {bot.com_bandeira(NOME, SK)}", True),
                                          (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
                                          (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                          (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),

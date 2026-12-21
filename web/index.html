@@ -21,6 +21,7 @@
   table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--bd); border-radius:8px; overflow:hidden }
   th,td { padding:8px 10px; border-bottom:1px solid var(--bd); text-align:left; white-space:nowrap } th { font-size:12px; color:var(--mut); font-weight:600; cursor:pointer; user-select:none }
   td.n, th.n { text-align:right; font-variant-numeric:tabular-nums } tr:last-child td { border-bottom:0 }
+  img.bd { width:20px; height:15px; object-fit:cover; border-radius:2px; vertical-align:-2px; margin-right:6px; box-shadow:0 0 0 1px var(--bd) }
   td.jg { white-space:normal; min-width:190px; max-width:260px } td.ap { white-space:normal; min-width:200px; max-width:270px }
   td.ap small { white-space:nowrap } td.ap small, td.en small { display:block; color:var(--mut); font-size:12px } td.en { white-space:normal; min-width:90px; font-size:12px; color:var(--mut) }
   .pill { white-space:nowrap; display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:var(--bg); border:1px solid var(--bd) }
@@ -81,6 +82,9 @@ const dt = s => new Date(s).toLocaleString("pt-BR", {weekday:"short", day:"2-dig
 const VIT = ["ganhou", "meia vitória"], DER = ["perdeu", "meia derrota"], FIM = [...VIT, ...DER, "anulada"];
 const MERC = {gols_time:"Gols do time", h2h_1t:"1x2 do 1º tempo", gols_1t:"Gols 1º tempo", spreads_1t:"Handicap 1º tempo", btts:"Ambas marcam", h2h:"1x2", totals:"Gols", spreads:"Handicap", escanteios:"Escanteios", escanteios_time:"Escanteios do time", chutes_gol:"Chutes ao gol", chutes_gol_time:"Chutes ao gol do time", finalizacoes:"Finalizações", finalizacoes_time:"Finalizações do time", pontos_time:"Pontos do time", pontos_1t:"Pontos 1º tempo", pontos_1t_time:"Pontos do time 1º tempo", pontos_q1:"Pontos 1º quarto", pontos_q1_time:"Pontos do time 1º quarto", pontos_q2:"Pontos 2º quarto", pontos_q3:"Pontos 3º quarto", pontos_q4:"Pontos 4º quarto"};
 const UNID = 100;
+// bandeira do país do campeonato (imagem: o Windows não desenha emoji de bandeira); mesma lista de bot.PAIS_LIGA
+const PAIS = {"soccer_epl": "gb-eng", "soccer_efl_champ": "gb-eng", "soccer_spl": "gb-sct", "soccer_spain_la_liga": "es", "soccer_italy_serie_a": "it", "soccer_germany_bundesliga": "de", "soccer_france_ligue_one": "fr", "soccer_netherlands_eredivisie": "nl", "soccer_portugal_primeira_liga": "pt", "soccer_belgium_first_div": "be", "soccer_turkey_super_league": "tr", "soccer_brazil_campeonato": "br", "soccer_brazil_serie_b": "br", "soccer_argentina_primera_division": "ar", "soccer_usa_mls": "us", "soccer_mexico_ligamx": "mx", "basketball_nba": "us", "soccer_uefa_champs_league": "eu", "soccer_uefa_europa_league": "eu", "soccer_uefa_europa_conference_league": "eu", "basketball_euroleague": "eu"};
+const ligaTd = p => (PAIS[p.sport_key] ? `<img class="bd" src="bandeiras/${PAIS[p.sport_key]}.svg" alt="" width="20" height="15">` : p.sport_key === "soccer_conmebol_copa_libertadores" ? "🌎 " : "") + esc(p.liga);
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 let planilha = [], todas = [], modo = "pre", esporte = "Futebol";
 const espDe = p => p.esporte || "Futebol";
@@ -168,7 +172,7 @@ function render() {
   const clvTd = p => typeof p.clv === "number" ? `<td class="n ${p.clv > 0 ? "ok" : p.clv < 0 ? "bad" : ""}" title="Fechamento Pinnacle (justa): ${p.odd_fech.toFixed(2)}${p.fech_min_antes != null ? ", " + p.fech_min_antes + " min antes" : ""}${p.clv_estimado ? ". Estimado: a linha exata saiu do ar" : ""}">${p.clv_estimado ? "≈ " : ""}${(p.clv > 0 ? "+" : "") + pct(p.clv)}</td>` : `<td class="n mut">—</td>`;
   if (modo === "aovivo") {
     // mesmo molde do pré-jogo: tipo do alerta como selo no jogo, leitura do momento ao passar o mouse
-    $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${esc(p.liga)}</td>
+    $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${ligaTd(p)}</td>
       <td class="jg" title="${esc((p.momento || "").replace(/^Momento /, ""))}">${esc(p.jogo)}${p.tipo && p.tipo.toLowerCase() !== mercNome(p.mercado).toLowerCase() ? ` <span class="pill">${esc(p.tipo)}</span>` : ""}</td>
       <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
       <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
@@ -176,7 +180,7 @@ function render() {
       : `<tr><td colspan="12" class="mut">${fd === "hoje" ? "Nenhuma entrada ao vivo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nenhuma entrada ao vivo com esses filtros."}</td></tr>`;
     return;
   }
-  $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.inicio)}</td><td class="mut">${esc(p.liga)}</td>
+  $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.inicio)}</td><td class="mut">${ligaTd(p)}</td>
     <td class="jg">${esc(p.jogo)}${p.desajustada ? ' <span class="pill">⚡ desajustada</span>' : ""}</td>
     <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
     <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td>${clvTd(p)}<td class="n">${brl(p.stake)}</td>

@@ -26,6 +26,28 @@ NOMES_GRUPO = {
 }
 
 
+# país de cada campeonato (mesmos códigos dos arquivos em web/bandeiras; o site tem a lista igual em web/index.html)
+PAIS_LIGA = {"soccer_epl": "gb-eng", "soccer_efl_champ": "gb-eng", "soccer_spl": "gb-sct", "soccer_spain_la_liga": "es",
+             "soccer_italy_serie_a": "it", "soccer_germany_bundesliga": "de", "soccer_france_ligue_one": "fr",
+             "soccer_netherlands_eredivisie": "nl", "soccer_portugal_primeira_liga": "pt", "soccer_belgium_first_div": "be",
+             "soccer_turkey_super_league": "tr", "soccer_brazil_campeonato": "br", "soccer_brazil_serie_b": "br",
+             "soccer_argentina_primera_division": "ar", "soccer_usa_mls": "us", "soccer_mexico_ligamx": "mx", "basketball_nba": "us",
+             "soccer_uefa_champs_league": "eu", "soccer_uefa_europa_league": "eu", "soccer_uefa_europa_conference_league": "eu",
+             "basketball_euroleague": "eu"}
+
+
+def com_bandeira(liga, sport_key):
+    """Nome do campeonato com o emoji da bandeira na frente (Telegram e push)."""
+    if sport_key == "soccer_conmebol_copa_libertadores":
+        return f"🌎 {liga}"
+    c = PAIS_LIGA.get(sport_key)
+    if not c:
+        return liga
+    if c.startswith("gb-"):  # Inglaterra e Escócia: bandeira preta + letras invisíveis
+        return "\U0001F3F4" + "".join(chr(0xE0000 + ord(x)) for x in c.replace("-", "")) + f"\U000E007F {liga}"
+    return "".join(chr(0x1F1E6 + ord(x) - 97) for x in c) + f" {liga}"
+
+
 SEGREDOS_ENV = {"api_key": "ODDS_API_KEY", "whatsapp_numero": "WHATSAPP_NUMERO", "whatsapp_apikey": "WHATSAPP_APIKEY",
                 "telegram_token": "TELEGRAM_TOKEN", "telegram_chat_id": "TELEGRAM_CHAT_ID", "ntfy_topico": "NTFY_TOPICO"}
 
@@ -843,7 +865,7 @@ def alertar(cfg, res):
         an = a.get("analise") or {}
         p = an.get("parecer") or {}
         ev = an.get("ev_ajustado", a["ev"])
-        linhas += [("", False), (f"{emoji.get(a['esporte'], '🏅')} {a['liga']} · {ini:%d/%m %H:%M}" + (" · ⚡ desajustada" if a.get("desajustada") else ""), False),
+        linhas += [("", False), (f"{emoji.get(a['esporte'], '🏅')} {com_bandeira(a['liga'], a.get('sport_key'))} · {ini:%d/%m %H:%M}" + (" · ⚡ desajustada" if a.get("desajustada") else ""), False),
                    (a["jogo"], False),
                    (f"➡️ {MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} ({a['casa']})", True),
                    (f"EV {ev * 100:.1f}% · {a['stake_pct'] * 100:.1f}% da banca = R$ {a['stake']:.0f}", False)]
