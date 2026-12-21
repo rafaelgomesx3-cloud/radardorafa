@@ -1963,17 +1963,18 @@
   "lucro_unidade": 0.0,
   "selo": "descartada",
   "ev_ajustado": -0.0088,
-  "veredito_ia": "NAO APOSTAR",
+  "veredito_ia": "APOSTAR",
   "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
-  "ia_em": "2026-12-21T11:45:22.592601+00:00",
+  "ia_em": "2026-12-21T15:06:45.329150+00:00",
   "ia_confianca": "media",
-  "ia_barrou": true,
+  "ia_barrou": false,
   "origem": "odds_api",
   "desajustada": false,
   "busca": "dirigida",
   "stake_kelly": 77.89,
   "stake_pct": 0.0063,
-  "extra": false
+  "extra": false,
+  "ia_fato": ""
  },
  {
   "evento_id": "k1028754454",
@@ -2237,7 +2238,12 @@
   "desajustada": false,
   "stake_kelly": 138.63,
   "stake_pct": 0.0084,
-  "extra": false
+  "extra": false,
+  "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
+  "ia_em": "2026-12-21T13:23:38.562026+00:00",
+  "ia_confianca": "media",
+  "ia_barrou": false,
+  "ia_fato": ""
  },
  {
   "evento_id": "k1028754452",
@@ -2422,12 +2428,17 @@
   "lucro_unidade": 0.0,
   "selo": "",
   "ev_ajustado": null,
-  "veredito_ia": "",
+  "veredito_ia": "NAO APOSTAR",
   "origem": "coletor",
   "desajustada": false,
   "stake_kelly": 59.51,
   "stake_pct": 0.0036,
-  "extra": false
+  "extra": false,
+  "ia_modelo": "Gemini (gemini-3.5-flash-lite)",
+  "ia_em": "2026-12-21T13:23:38.562084+00:00",
+  "ia_confianca": "media",
+  "ia_barrou": false,
+  "ia_fato": "EV ajustado negativo (-3.5%) e desgaste físico do Heat em back-to-back [alta, ESPN]"
  },
  {
   "evento_id": "k1028754479",
