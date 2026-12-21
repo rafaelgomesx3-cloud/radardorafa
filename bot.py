@@ -768,6 +768,18 @@ def _preco_api(d, it, casar, excl):
     return melhor
 
 
+def divisao_buscas(cfg, agora):
+    """Divide a cota extra entre as duas buscas do dia (08:00 e 17:00 de Brasília).
+    Devolve (teto de créditos acumulado até esta busca, corte): de manhã gasta até metade e os jogos de Ambas Marcam que
+    começam depois do corte ficam para a busca das 17:00; à tarde o teto é o do dia inteiro e não há corte."""
+    limite = int(cfg.get("odds_api_extra_creditos_dia", 8))
+    br = agora.astimezone(TZ_BR)
+    if br.hour >= 13:
+        return limite, None
+    h, m = map(int, cfg.get("btts_corte_noite", "18:30").split(":"))  # folga: o GitHub atrasa a busca das 17:00 até ~1h
+    return limite // 2, br.replace(hour=h, minute=m, second=0, microsecond=0)
+
+
 def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
     """Melhor odd entre as casas da The Odds API, só onde vale a pena: jogos que passaram no método Ambas Marcam
     e seleções em que a Pinnacle dá o preço justo e a Kambi ficou um pouco abaixo do EV mínimo.
@@ -781,7 +793,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
     uso = json.loads(BTTS_USO.read_text(encoding="utf-8")) if BTTS_USO.exists() else {}
     if uso.get("dia") != hoje:
         uso = {"dia": hoje, "usadas": 0, "jogos": []}
-    limite = int(cfg.get("odds_api_extra_creditos_dia", 8))
+    limite, corte = divisao_buscas(cfg, datetime.now(timezone.utc))
     try:
         cota = int(float(r.get("cota_restante")))
     except (TypeError, ValueError):
@@ -806,6 +818,9 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor):
         b = g["base"]
         ini = datetime.fromisoformat(b["inicio"].replace("Z", "+00:00"))
         if jogo in uso["jogos"] or ini <= agora or ini.astimezone(TZ_BR).date() != hoje_br:
+            continue
+        if corte and ini > corte and any(it["mercado"] == "btts" for it in g["itens"]):
+            print(f"  {jogo}: Ambas Marcam fica para a busca das 17:00")
             continue
         mercs = sorted({MERC_API[it["mercado"]] for it in g["itens"]})
         if uso["usadas"] + len(mercs) > limite or (cota is not None and cota - len(mercs) < reserva):
