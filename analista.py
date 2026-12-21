@@ -495,13 +495,19 @@ def gemini(prompt):
                 print(f"    {modelo_}: HTTP {e.code}", flush=True)
                 if e.code in (404, 429):
                     _sem_cota.add(modelo_)  # cota do dia/minuto ou modelo indisponível: não insiste nesta rodada
-                if e.code in (500, 502, 503, 504):  # sobrecarregado: espera e tenta de novo
-                    time.sleep(8)
+                if e.code in (500, 502, 503, 504):  # sobrecarregado
+                    if modelo_ != modelos[-1]:
+                        _sem_cota.add(modelo_)  # fica de fora pelo resto da rodada; na próxima volta a ser testado
+                        break
+                    if tentativa == 0:  # o último da fila é a reserva: espera e tenta de novo
+                        time.sleep(8)
                     continue
                 break  # 429 (cota) ou 404: passa para o próximo modelo
             except Exception as e:  # timeout: servidor travado, tenta o próximo modelo
                 ultimo = e
                 print(f"    {modelo_}: {type(e).__name__}", flush=True)
+                if isinstance(e, (TimeoutError, urllib.error.URLError)) and modelo_ != modelos[-1]:
+                    _sem_cota.add(modelo_)  # demorou demais: também fica de fora pelo resto da rodada
                 break
     raise RuntimeError(f"Gemini falhou: {ultimo}")
 
