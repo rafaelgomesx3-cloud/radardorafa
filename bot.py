@@ -1060,7 +1060,8 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
     import calendar
     if cota is None or usada_mes is None or cota + usada_mes < 5000:
         return None
-    renova = int(cfg.get("odds_api_renova_dia", 0))
+    import semana
+    renova = int(cfg.get("odds_api_renova_dia", 0)) or semana.renova_dia() or 0
     if renova:
         ult = lambda a, m: min(renova, calendar.monthrange(a, m)[1])
         a, m = hoje_br.year, hoje_br.month
@@ -1069,13 +1070,20 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
         dias = max(1, (hoje_br.replace(year=a, month=m, day=ult(a, m)) - hoje_br).days)
     else:
         dias = 31  # dia da renovação ainda não confirmado: conta o mês cheio, para nunca faltar
-    import semana  # sobra de segunda a quinta guardada para outros dias (fim de semana) não entra na conta comum
+    # sobra de segunda a quinta guardada para outros dias (fim de semana) não entra na conta comum
     base = (cota + usadas_hoje - semana.reservado(hoje_br)) // dias
-    total = max(0, min(int(cfg.get("odds_api_pago_dia_max", 2000)), base) + semana.bonus(hoje_br))
+    # modo "gastar tudo": nos últimos dias antes de renovar, ou antes disso se no ritmo atual (média dos últimos dias,
+    # com folga de 15%) vai sobrar crédito na renovação
+    media = semana.media_uso()
+    fim = bool(renova) and (dias <= int(cfg.get("odds_api_fim_ciclo_dias", 3))
+                            or (media is not None and cota - semana.reservado(hoje_br) > dias * media * 1.15))
+    if not fim:  # nos últimos dias antes de renovar não há teto: crédito não passa para o mês seguinte
+        base = min(int(cfg.get("odds_api_pago_dia_max", 2000)), base)
+    total = max(0, base + semana.bonus(hoje_br))
     vivo = int(total * cfg.get("odds_api_pago_parte_vivo", 0.75))
-    if cfg.get("odds_api_prioridade_vivo", True):
+    if cfg.get("odds_api_prioridade_vivo", True) and not fim:  # fim do ciclo: o pré-jogo volta a consultar tudo
         vivo = max(vivo, total - int(cfg.get("odds_api_pre_dia", 3)))
-    return {"pre": total - vivo, "vivo": vivo}
+    return {"pre": total - vivo, "vivo": vivo, "fim": fim, "dias": dias}
 
 
 def creditos_vivo(cfg, cota, usadas, hoje_br):
@@ -1088,7 +1096,8 @@ def creditos_vivo(cfg, cota, usadas, hoje_br):
 def renovacao(cfg, hoje_br, pago):
     """Data em que a cota da The Odds API renova (None = desconhecida): grátis no dia 1º; paga no odds_api_renova_dia."""
     import calendar
-    dia = int(cfg.get("odds_api_renova_dia", 0)) if pago else 0
+    import semana
+    dia = (int(cfg.get("odds_api_renova_dia", 0)) or semana.renova_dia() or 0) if pago else 0
     if not dia:
         return None
     a, m = hoje_br.year, hoje_br.month
@@ -1163,7 +1172,11 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
     """Consultas dirigidas na The Odds API: procura a melhor odd entre as casas só onde a Pinnacle dá o preço justo e a
     Unibet (grátis) não deu valor. Uma consulta por jogo, só com os mercados necessários (1 crédito por mercado).
     Prioridade: Ambas Marcam > basquete > futebol > escanteios. Cada grupo tem uma cota; o que ele não usa passa adiante."""
-    if cfg.get("odds_api_prioridade_vivo", True):
+    try:
+        pago = plano_pago(cfg, int(float(r.get("cota_restante"))), int(float(r.get("cota_usada"))), 0, datetime.now(TZ_BR).date())
+    except (TypeError, ValueError):
+        pago = None
+    if cfg.get("odds_api_prioridade_vivo", True) and not (pago and pago["fim"]):
         # Pinnacle e Unibet já cobrem de graça: não gasta. Sobra o escanteio com preço na Pinnacle e sem odd na Unibet
         metodo_btts, quase_valor = [], []
         escanteios = [e for e in escanteios if e["ev_kambi"] <= -0.5]

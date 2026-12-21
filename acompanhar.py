@@ -27,6 +27,8 @@ def _vaga(cfg, uso, eid, esporte):
     meus = {k: v["n"] for k, v in ac.items() if v["esporte"] == esporte}
     if sum(meus.values()) >= verba:
         return False
+    if confirmar._COTA["pago"].get("fim"):
+        return True  # últimos dias antes de renovar: acompanha todos os jogos principais que der, até a cota acabar
     return eid in meus or len(meus) < int(verba // CUSTO[esporte])
 
 
@@ -61,13 +63,16 @@ def _consultar(cfg, uso, j, eid, esporte, p):
 def precos(cfg, esporte, sport_key, eid, casa, fora, inicio, estado=None, calmo=False):
     """(linhas {pontos: {over, under}}, idade em s) do jogo acompanhado, ou None. estado = placar no futebol: quando muda,
     o preço anterior deixa de valer e há consulta nova. calmo = intervalo: consulta menos."""
-    if not cfg.get("acompanhar_ativo", True) or not cfg.get("api_key") or sport_key not in cfg.get("acompanhar_ligas", LIGAS):
+    fim = (confirmar._COTA.get("pago") or {}).get("fim")  # últimos dias antes de renovar: todas as ligas do monitor
+    if not cfg.get("acompanhar_ativo", True) or not cfg.get("api_key") or not (fim or sport_key in cfg.get("acompanhar_ligas", LIGAS)):
         return None
     t, eid = time.monotonic(), str(eid)
     j = JOGOS.setdefault(eid, {"estado": estado, "mudou": None, "mudou_t": None, "ult": None, "linhas": {}, "gerado": None})
     if j["estado"] != estado:
         j.update(estado=estado, mudou=datetime.now(timezone.utc), mudou_t=t)
     espera = cfg.get("acompanhar_calmo_seg", 300) if calmo else cfg.get("acompanhar_seg", 90)
+    if (confirmar._COTA.get("pago") or {}).get("fim") and not calmo:
+        espera = min(espera, cfg.get("acompanhar_seg_fim", 60))  # últimos dias antes de renovar: gasta o que sobrou
     vence = j["ult"] is None or t - j["ult"] >= espera - 10  # folga: o monitor passa a cada ~30 s
     if j["mudou_t"] is not None and j["ult"] is not None and j["ult"] < j["mudou_t"] + 15:  # gol: dá 15 s para a Pinnacle reabrir
         vence = t >= j["mudou_t"] + 15

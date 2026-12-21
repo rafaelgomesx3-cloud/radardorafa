@@ -46,6 +46,9 @@ def tetos(cfg, uso):
         _COTA["ate"] = agora + 1800
         _, resta, usada = bot._get("/sports", {"apiKey": cfg["api_key"]})  # não gasta crédito: só lê a cota
         hoje = datetime.fromisoformat(uso["dia"]).date()
+        if int(float(resta)) + int(float(usada)) >= 5000:  # chave paga: aprende o dia em que a assinatura renova
+            import semana
+            semana.observar(int(float(usada)), hoje)
         _COTA["pago"] = bot.plano_pago(cfg, int(float(resta)), int(float(usada)), uso["usadas"], hoje)
         _COTA["gratis"] = bot.creditos_vivo(cfg, int(float(resta)), uso["usadas"], hoje) if cfg.get("odds_api_prioridade_vivo", True) else None
         if _COTA["pago"]:  # regra da sobra da semana: só com a chave paga (pedido do usuário)

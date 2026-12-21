@@ -24,6 +24,33 @@ def _salvar(d):
     ARQ.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def observar(usada, hoje):
+    """Descobre o dia em que a assinatura renova: o 1º dia em que a chave paga aparece (a assinatura começa nele) e, depois,
+    todo dia em que o contador de créditos usados zera."""
+    d = ler()
+    ant = d.get("usada_ant")
+    if d.get("renova") is None or (ant is not None and usada < ant - 50):
+        if d.get("renova") is not None:
+            print(f"The Odds API renovou hoje: créditos usados {ant} -> {usada}", flush=True)
+        d["renova"] = hoje.day
+    if ant != usada:
+        d["usada_ant"] = usada
+        _salvar(d)
+    elif "usada_ant" not in d:
+        _salvar(d)
+
+
+def media_uso(dias=7):
+    """Média de créditos usados por dia no ao vivo nos últimos dias fechados (None sem histórico)."""
+    u = ler().get("usado") or {}
+    ult = [u[k] for k in sorted(u)[-dias:]]
+    return sum(ult) / len(ult) if len(ult) >= 3 else None
+
+
+def renova_dia():
+    return ler().get("renova")
+
+
 def bonus(dia):
     return int(ler()["bonus"].get(dia.isoformat(), 0))
 
@@ -54,6 +81,7 @@ def fechar(dia, usadas, fim=None):
     if dia in d["fechados"] or dia not in d["verba"]:
         return 0
     d["fechados"] = (d["fechados"] + [dia])[-60:]
+    d.setdefault("usado", {})[dia] = int(usadas)
     hoje = date.fromisoformat(dia)
     sobra = max(0, int(d["verba"][dia]) - int(usadas)) if hoje.weekday() <= 3 else 0
     if sobra:
@@ -67,5 +95,6 @@ def fechar(dia, usadas, fim=None):
     corte = (hoje - timedelta(days=40)).isoformat()
     d["verba"] = {k: v for k, v in d["verba"].items() if k >= corte}
     d["bonus"] = {k: v for k, v in d["bonus"].items() if k >= corte}
+    d["usado"] = {k: v for k, v in d["usado"].items() if k >= corte}
     _salvar(d)
     return sobra
