@@ -83,11 +83,20 @@ def pinnacle_ao_vivo():
             cantos_de[m["id"]] = ((nome(ps["home"]), nome(ps["away"])),
                                   ((ps["home"].get("state") or {}).get("score"), (ps["away"].get("state") or {}).get("score")))
     out = {}
-    novo = lambda: {"h2h": {}, "gols": {}, "escanteios": {}, "cantos": None}
-    for mk in coletor._json(f"{coletor.PIN}/sports/29/markets/live/straight"):
-        if mk.get("period") != 0 or mk.get("status") != "open":
+    novo = lambda: {"h2h": {}, "gols": {}, "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": None}
+    url = f"{coletor.PIN}/sports/29/markets/live/straight"
+    mercados = coletor._json(url)
+    idade = coletor.IDADE.get(url)
+    for mk in mercados:
+        if mk.get("status") != "open":
             continue
         mid = mk.get("matchupId")
+        if mk.get("period") == 1 and mk.get("type") == "total" and mid in reg:  # gols só do 1º tempo
+            j = out.setdefault(reg[mid], novo())
+            j["placar"], j["idade"] = placar_de.get(reg[mid]), idade
+            j["gols_1t"][float(mk["prices"][0]["points"])] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
+        if mk.get("period") != 0:
+            continue
         if mid in reg:
             j = out.setdefault(reg[mid], novo())
             j["placar"] = placar_de.get(reg[mid])
@@ -100,16 +109,17 @@ def pinnacle_ao_vivo():
             j = out.setdefault(chave, novo())
             j["cantos"] = cnt
             j["escanteios"][float(mk["prices"][0]["points"])] = {p["designation"]: coletor._dec(p["price"]) for p in mk["prices"]}
-    return out
+    # jogo só com o 1º tempo aberto fica de fora: as outras regras precisam das odds do jogo inteiro
+    return {k: j for k, j in out.items() if j["h2h"] or j["gols"] or j["escanteios"]}
 
 
 def kambi_totais_ao_vivo(evento_id):
-    """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro)."""
+    """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro) e "gols_1t"."""
     d = coletor._json(f"{coletor.KAMBI}/betoffer/event/{evento_id}.json?lang=en_GB&market=GB")
-    out = {"gols": {}, "escanteios": {}}
+    out = {"gols": {}, "escanteios": {}, "gols_1t": {}}
     for b in d.get("betOffers", []):
         rot = b.get("criterion", {}).get("label")
-        campo = {"Total Goals": "gols", "Total Corners": "escanteios"}.get(rot)
+        campo = {"Total Goals": "gols", "Total Corners": "escanteios", "Total Goals - 1st Half": "gols_1t"}.get(rot)
         if not campo or b.get("suspended"):
             continue
         for o in b.get("outcomes", []):
@@ -557,7 +567,9 @@ def checar(cfg, fav, avisados):
                 time.sleep(0.1)
             except Exception:
                 coletor.RITMO["falha"] = True
-                K = {"gols": {}, "escanteios": {}}
+                K = {"gols": {}, "escanteios": {}, "gols_1t": {}}
+            if not decidido:
+                alertas += _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados)
             # ---- JOGO DE TROCAÇÃO: empate + perfil ofensivo + os dois atacando agora -> over de gols com valor
             m_tr = cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70)
             if cfg.get("aovivo_trocacao", True) and gc == gf and m_tr and trocacao_ok(mom) and f"{ev['id']}|trocacao|{gc}-{gf}" not in avisados:
@@ -737,6 +749,33 @@ def checar(cfg, fav, avisados):
                             _msg(cfg, ("⭐ Super favorito" if tipo == "SUPER FAVORITO" else "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
                                  rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
     return alertas
+
+
+def _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados):
+    """Over de gols só do 1º tempo: mesmo valor e mesma pressão do over comum, dos 10 aos 35 min, e só com o preço da
+    Pinnacle recém-gerado. A chance de gol no 1º tempo cai a cada minuto: preço de alguns minutos atrás vira EV falso."""
+    if not cfg.get("aovivo_gols_1t", True) or pid != "FIRST_HALF":
+        return []
+    if not cfg.get("gols_1t_minuto_min", 10) <= minuto <= cfg.get("gols_1t_minuto_max", 35):
+        return []
+    if P.get("idade") is None or P["idade"] > cfg.get("gols_1t_idade_max_seg", 60):
+        return []
+    chave = f"{e['event']['id']}|gols_1t|Over|{gc}-{gf}"  # um aviso por placar
+    if chave in avisados:
+        return []
+    melhor = _melhor_over({"gols": K["gols_1t"]}, {"gols": P["gols_1t"]}, gc, gf, cfg, cfg.get("aovivo_ev_minimo", 0.03))
+    if not melhor:
+        return []
+    linha, odd, evp, pj = melhor
+    reg = dict(_linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
+               idade_justa=round(P["idade"]))
+    if not momento_ok(mom, "gols", "Over"):
+        if mom and not (mom["verm_c"] or mom["verm_f"]):
+            quase(avisados, chave, reg, "momento do jogo")
+        return []
+    avisados.append(chave)
+    return [(reg, _msg(cfg, "⏱️ Gols no 1º tempo", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols SÓ NO 1º TEMPO",
+                       odd, pj, evp, _motivo_mom(mom, "Over")))]
 
 
 def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao=""):

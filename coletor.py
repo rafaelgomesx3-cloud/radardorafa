@@ -76,6 +76,19 @@ def _fonte(url):
     return "Pinnacle" if url.startswith(PIN) else "Unibet (Kambi)" if url.startswith(KAMBI) else "outras"
 
 
+IDADE = {}  # url -> segundos desde que a fonte gerou a resposta (None = não informou)
+
+
+def _idade(h):
+    """Idade da resposta em segundos. A Pinnacle entrega cópias guardadas por até 15 min: preço velho cria EV falso."""
+    from email.utils import parsedate_to_datetime
+    try:
+        lm = (parsedate_to_datetime(h["Date"]) - parsedate_to_datetime(h["Last-Modified"])).total_seconds()
+        return max(lm, float(h.get("Age") or 0), 0.0)
+    except (TypeError, ValueError, KeyError):
+        return None
+
+
 def _json(url, timeout=25):
     f = _fonte(url)
     est = _FONTE.setdefault(f, {"seguidas": 0, "ate": 0.0})
@@ -87,6 +100,7 @@ def _json(url, timeout=25):
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
             d = json.load(r)
+            IDADE[url.split("?")[0]] = _idade(r.headers)
     except urllib.error.HTTPError as e:
         if e.code not in RECUSAS:
             c["falhas"] += 1
