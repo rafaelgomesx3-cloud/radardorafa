@@ -51,14 +51,17 @@ def tetos(cfg, uso):
     return int(cfg.get("aovivo_confirma_dia", 7)), int(cfg.get("aovivo_confirma_futebol", 4)), 2
 
 
-def vale_gastar(p):
-    """Descontada a vantagem falsa do atraso, ainda pode haver valor? (só o Over do futebol infla sempre para o mesmo lado)"""
-    idade = p.get("idade_justa")
-    if idade is None:
-        return False
+def ev_descontado(p):
+    """EV menos a vantagem falsa estimada do atraso (só o Over do futebol infla sempre para o mesmo lado)."""
     if p["esporte"] == "Futebol" and p["selecao"].startswith("Over "):
-        return p["ev"] - FALSO_MIN.get(p["mercado"], 0) * idade / 60 > 0
-    return True
+        return p["ev"] - FALSO_MIN.get(p["mercado"], 0) * (p.get("idade_justa") or 0) / 60
+    return p["ev"]
+
+
+def vale_gastar(cfg, p):
+    """O desconto é uma média: com crédito sobrando, consulta também quem ficou um pouco abaixo de zero. Isso não solta
+    alerta sozinho: quem decide é o preço atual da Pinnacle."""
+    return p.get("idade_justa") is not None and ev_descontado(p) > -cfg.get("aovivo_confirma_folga", 0.05)
 
 
 def chance_justa(p, d, agora):
@@ -128,11 +131,11 @@ def tentar(cfg, cands, plan, pre=()):
     except Exception as e:  # nunca imprime a URL: ela leva a chave
         print(f"cota da The Odds API: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
         teto, teto_fut, teto_jogo = int(cfg.get("aovivo_confirma_dia", 7)), int(cfg.get("aovivo_confirma_futebol", 4)), 2
-    for p, msg in sorted(lote, key=lambda c: -c[0]["ev"]):
+    for p, msg in sorted(lote, key=lambda c: -ev_descontado(c[0])):
         jogo, fut = p["evento_id"], p["esporte"] == "Futebol"
         if uso["usadas"] >= teto or (fut and uso["futebol"] >= teto_fut) or uso["jogos"].get(jogo, 0) >= teto_jogo:
             continue
-        if (p["esporte"], p["mercado"]) not in MERC or not vale_gastar(p) or repetida(p, plan):
+        if (p["esporte"], p["mercado"]) not in MERC or not vale_gastar(cfg, p) or repetida(p, plan):
             continue
         if not fut and sum(x["evento_id"] == jogo for x in plan + [o[0] for o in out]) >= 2:
             continue  # teto de entradas por jogo do basquete
