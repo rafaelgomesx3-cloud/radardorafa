@@ -1960,7 +1960,10 @@
   "desajustada": false,
   "stake_kelly": 67.08,
   "stake_pct": 0.0067,
-  "extra": true
+  "extra": true,
+  "odd_5min": 1.89,
+  "disp_5min": true,
+  "min_conf_5": 9
  },
  {
   "evento_id": "k1028754478",
@@ -1995,7 +1998,10 @@
   "desajustada": false,
   "stake_kelly": 76.99,
   "stake_pct": 0.0077,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.81,
+  "disp_5min": true,
+  "min_conf_5": 9
  },
  {
   "evento_id": "k1028209156",
