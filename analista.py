@@ -561,8 +561,8 @@ def parecer(prompt):
         except Exception as e:
             erros.append(f"{nome}: {str(e)[:120]}")
             anotar_uso(nome, False, str(e))
-            if "sem " in str(e) or "429" in str(e) or "tempo do analista" in str(e):
-                _ia_falhou.add(nome)  # cota do dia acabou: não insiste nesta rodada
+            if nome == "gpt" or "sem " in str(e) or "429" in str(e) or "tempo do analista" in str(e):
+                _ia_falhou.add(nome)  # cota acabou ou serviço fora (GitHub Models responde só "OK"): não insiste nesta rodada
     raise RuntimeError("; ".join(erros))
 
 
