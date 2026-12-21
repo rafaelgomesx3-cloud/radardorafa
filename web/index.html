@@ -31,6 +31,22 @@
   .geral { font-size:13px; font-variant-numeric:tabular-nums } .geral b:not(.ok):not(.bad) { color:var(--tx) }
   dialog { border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--tx); width:min(860px,94vw); padding:16px }
   dialog::backdrop { background:#0008 } dialog textarea { width:100%; height:48vh; font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px }
+  /* modo celular: botão no cabeçalho; cada aposta vira um cartão */
+  .cel header { position:static; padding:12px; gap:8px } .cel h1 { margin:0 } .cel .geral { order:1; width:100% }
+  .cel .acoes { flex-wrap:wrap; justify-content:flex-end } .cel #status { display:none }
+  .cel nav { order:2; width:100%; display:grid; grid-template-rows:auto auto; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px } .cel nav button { padding:10px 4px }
+  .cel main { padding:12px; max-width:520px } .cel button.b { min-height:40px }
+  .cel .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px } .cel .tile { padding:8px 12px } .cel .tile b { font-size:17px }
+  .cel .filtros { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) } .cel .filtros select { width:100%; min-height:42px; font-size:16px }
+  .cel .filtros .hid { display:none } .cel #pCsv { grid-column:1/-1 }
+  .cel table, .cel tbody { display:block; background:none; border:0; overflow:visible } .cel thead { display:none }
+  .cel tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 10px; background:var(--card); border:1px solid var(--bd); border-radius:10px; padding:12px; margin-bottom:10px }
+  .cel td, .cel td.n { display:block; border:0; padding:0; min-width:0; max-width:none; text-align:left; white-space:normal; overflow-wrap:anywhere }
+  .cel td[data-l]::before { content:attr(data-l); display:block; font-size:11px; color:var(--mut) }
+  .cel td[data-l="Início"]::before, .cel td[data-l="Alerta"]::before, .cel td[data-l="Liga"]::before, .cel td.jg::before, .cel td.ap::before { content:none }
+  .cel td[data-l="Início"], .cel td[data-l="Alerta"], .cel td[data-l="Liga"] { font-size:12px; color:var(--mut) }
+  .cel td[data-l="Liga"] { grid-column:span 2; text-align:right } .cel td.jg, .cel td.ap, .cel td[colspan] { grid-column:1/-1 }
+  .cel td.jg { font-weight:600; font-size:15px } .cel td.jg .pill { font-weight:400 }
 </style>
 </head>
 <body>
@@ -41,7 +57,7 @@
     <button data-esp="Basquete" data-modo="pre">🏀 Pré-jogo</button><button data-esp="Basquete" data-modo="aovivo">🏀 Ao vivo</button>
     <button data-esp="Tênis" data-modo="pre">🎾 Pré-jogo</button><button data-esp="Tênis" data-modo="aovivo">🎾 Ao vivo</button>
     <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button></nav>
-  <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bAtualizar">Atualizar</button></div>
+  <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bCel" aria-pressed="false">📱 Modo celular</button><button class="b" id="bAtualizar">Atualizar</button></div>
 </header>
 <main>
   <div class="tiles" id="pTiles"></div>
@@ -193,6 +209,23 @@ $("#pCsv").onclick = () => {  // baixa só a planilha aberta (esporte + pré-jog
   a.href = URL.createObjectURL(new Blob(["\ufeff" + [cab.join(";"), ...lin].join("\n")], {type: "text/csv;charset=utf-8"}));
   a.download = `radar-do-rafa-${esporte.toLowerCase()}-${modo === "pre" ? "pre-jogo" : "ao-vivo"}.csv`; a.click();
 };
+// modo celular: liga sozinho em tela estreita; o toque no botão fica guardado neste aparelho
+const estreita = matchMedia("(max-width: 700px)");
+const celSalvo = () => { try { return localStorage.getItem("modoCelular"); } catch (e) { return null; } };
+function aplicarCel() {
+  const v = celSalvo(), on = v === null ? estreita.matches : v === "1";
+  document.body.classList.toggle("cel", on);
+  $("#bCel").textContent = on ? "🖥️ Modo computador" : "📱 Modo celular"; $("#bCel").setAttribute("aria-pressed", on);
+}
+$("#bCel").onclick = () => {
+  try { localStorage.setItem("modoCelular", document.body.classList.contains("cel") ? "0" : "1"); } catch (e) {}
+  aplicarCel();
+};
+estreita.onchange = aplicarCel; aplicarCel();
+new MutationObserver(() => {  // nome da coluna em cada célula, usado nos cartões
+  const cab = [...document.querySelectorAll("#ph th")].map(t => t.textContent);
+  document.querySelectorAll("#pb tr").forEach(tr => [...tr.cells].forEach((td, i) => { if (!td.hasAttribute("colspan")) td.dataset.l = cab[i] || ""; }));
+}).observe($("#pb"), {childList: true});
 $("#bAtualizar").onclick = () => { carregar(); geral(); };
 { const [e, m] = location.hash.slice(1).split("-");
   const b = [...document.querySelectorAll("nav button")].find(x => x.dataset.esp.toLowerCase() === e && x.dataset.modo === m)
