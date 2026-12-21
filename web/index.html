@@ -22,6 +22,7 @@
   th,td { padding:8px 10px; border-bottom:1px solid var(--bd); text-align:left; white-space:nowrap } th { font-size:12px; color:var(--mut); font-weight:600; cursor:pointer; user-select:none }
   td.n, th.n { text-align:right; font-variant-numeric:tabular-nums } tr:last-child td { border-bottom:0 }
   img.bd { width:20px; height:15px; object-fit:cover; border-radius:2px; vertical-align:-2px; margin-right:6px; box-shadow:0 0 0 1px var(--bd) }
+  img.esc { height:20px; object-fit:contain; border-radius:0; vertical-align:-5px; box-shadow:none }
   td.jg { white-space:normal; min-width:190px; max-width:260px } td.ap { white-space:normal; min-width:200px; max-width:270px }
   td.ap small { white-space:nowrap } td.ap small, td.en small { display:block; color:var(--mut); font-size:12px } td.en { white-space:normal; min-width:90px; font-size:12px; color:var(--mut) }
   .pill { white-space:nowrap; display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:var(--bg); border:1px solid var(--bd) }
@@ -84,7 +85,12 @@ const MERC = {gols_time:"Gols do time", h2h_1t:"1x2 do 1º tempo", gols_1t:"Gols
 const UNID = 100;
 // bandeira do país do campeonato (imagem: o Windows não desenha emoji de bandeira); mesma lista de bot.PAIS_LIGA
 const PAIS = {"soccer_epl": "gb-eng", "soccer_efl_champ": "gb-eng", "soccer_spl": "gb-sct", "soccer_spain_la_liga": "es", "soccer_italy_serie_a": "it", "soccer_germany_bundesliga": "de", "soccer_france_ligue_one": "fr", "soccer_netherlands_eredivisie": "nl", "soccer_portugal_primeira_liga": "pt", "soccer_belgium_first_div": "be", "soccer_turkey_super_league": "tr", "soccer_brazil_campeonato": "br", "soccer_brazil_serie_b": "br", "soccer_argentina_primera_division": "ar", "soccer_usa_mls": "us", "soccer_mexico_ligamx": "mx", "basketball_nba": "us", "soccer_uefa_champs_league": "eu", "soccer_uefa_europa_league": "eu", "soccer_uefa_europa_conference_league": "eu", "basketball_euroleague": "eu"};
-const ligaTd = p => (PAIS[p.sport_key] ? `<img class="bd" src="bandeiras/${PAIS[p.sport_key]}.svg" alt="" width="20" height="15">` : p.sport_key === "soccer_conmebol_copa_libertadores" ? "🌎 " : "") + esc(p.liga);
+// competição entre países: escudo do próprio campeonato (true = tem versão para fundo escuro)
+const ESCUDO = {soccer_uefa_champs_league: ["champions", true], soccer_uefa_europa_league: ["europa", true], soccer_uefa_europa_conference_league: ["conference", true],
+  soccer_conmebol_copa_libertadores: ["libertadores", true], basketball_euroleague: ["euroleague", false]};
+const ligaTd = p => { const e = ESCUDO[p.sport_key], c = PAIS[p.sport_key];
+  return (e ? `<picture>${e[1] ? `<source srcset="bandeiras/${e[0]}-escuro.png" media="(prefers-color-scheme: dark)">` : ""}<img class="bd esc" src="bandeiras/${e[0]}.png" alt="" width="20" height="20"></picture>`
+    : c ? `<img class="bd" src="bandeiras/${c}.svg" alt="" width="20" height="15">` : "") + esc(p.liga); };
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 let planilha = [], todas = [], modo = "pre", esporte = "Futebol";
 const espDe = p => p.esporte || "Futebol";
