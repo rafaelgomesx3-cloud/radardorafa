@@ -262,6 +262,20 @@ def coletar_espn(a):
 _tab_nba = {}
 
 
+def principais_nba(liga, tid, nome, ano):
+    """"Time: Jogador (28.0 pts), ..." com os 5 maiores pontuadores da temporada, ou None."""
+    try:
+        d = json.loads(_get(f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/{liga.split('/')[1]}/seasons/{ano}/types/2/teams/{tid}/leaders?limit=6"))
+        el = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/teams/{tid}/roster"))
+        ids = {str(x.get("id")): x.get("displayName") for x in el.get("athletes", [])}
+        ls = next(c["leaders"] for c in d["categories"] if c.get("name") == "pointsPerGame")
+        js = [(ids.get(re.search(r"/athletes/(\d+)", l["athlete"]["$ref"]).group(1)), l.get("displayValue")) for l in ls[:5]]
+        js = [f"{n} ({v} pts)" for n, v in js if n]
+        return f"{nome}: " + ", ".join(js) if js else None
+    except Exception:
+        return None
+
+
 def basquete_espn(a):
     """Basquete (grátis, ESPN): eficiência por posse estimada, ritmo, descanso/back-to-back, casa x fora,
     projeção do modelo BPI da ESPN e confronto da temporada."""
@@ -320,7 +334,9 @@ def basquete_espn(a):
         eficiencia.append(f"PACE do jogo: ~{posses:.1f} posses projetadas ({h['nome']} {h['poss']:.1f} x {w['nome']} {w['poss']:.1f}; "
                           f"{'jogo rápido' if posses >= 101 else 'jogo lento' if posses <= 97 else 'ritmo médio'}) -> "
                           f"projeção {h['nome']} {pts_h:.0f} x {pts_w:.0f} {w['nome']} = {pts_h + pts_w:.0f} pts (ataque de um x defesa do outro, por posse)")
-    out = {"basq_eficiencia": eficiencia, "basq_descanso": descanso, "basq_contexto": contexto}
+    ano = (s.get("header", {}).get("season") or {}).get("year")
+    princ = [principais_nba(liga, c["team"]["id"], c["team"]["displayName"], ano) for c in comp.get("competitors", [])] if ano else []
+    out = {"basq_eficiencia": eficiencia, "basq_descanso": descanso, "basq_contexto": contexto, "basq_principais": [x for x in princ if x]}
     pr = s.get("predictor") or {}
     if pr.get("homeTeam"):
         out["basq_bpi"] = [f"Modelo BPI da ESPN: mandante {pr['homeTeam'].get('gameProjection')}% x visitante {pr.get('awayTeam', {}).get('gameProjection')}% de vitória"]
@@ -448,9 +464,10 @@ Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto c
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). O MÉTODO VEM PRIMEIRO: a aposta só chegou
 até você porque o preço justo mostrou valor. O padrão é APOSTAR. Use "NAO APOSTAR" somente com um FATO CONCRETO dos dados abaixo,
 de confiança alta ou média, que derrube o valor daquela linha, e escreva-o em "fato_contra" com a fonte.
-DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois, nem três): aprove, cite no resumo e baixe a
+DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois; nem três, se não forem os principais do time): aprove, cite no resumo e baixe a
 confiança se for o caso. Só derruba a aposta por elenco quando o time vai com RESERVAS/MISTO (titulares poupados, confirmado)
-ou está CHEIO DE DESFALQUES: 4 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, e isso
+ou está CHEIO DE DESFALQUES: 4 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, ou 3 que
+sejam TODOS dos principais do time (os melhores: maiores pontuadores, craque, artilheiro, goleiro titular decisivo), e isso
 vai contra a linha (time enfraquecido pode até ajudar um Under dele ou o adversário). Nesse caso cite os nomes no fato.
 PESO DO ELENCO: antes de decidir por desfalques, pese juntos:
 1) quem está fora: principal pontuador/armador, goleiro, artilheiro ou vários do mesmo setor pesam muito; peça de rotação pesa
@@ -464,7 +481,7 @@ Sem dado para algum item, diga "sem dado"; não suponha. Resuma em "peso_elenco"
 PESO DA ODD: antes de reprovar por elenco, baixe a prob_final pelo efeito dos desfalques e refaça prob_final x odd - 1. Se a
 odd ainda paga o risco (EV de 2% ou mais), aprove; só reprove se nem a odd compensa. Diga isso no resumo.
 Em "desfalques" liste só titulares e jogadores importantes da rotação CONFIRMADOS fora (Out, suspenso, poupado); não liste
-dúvida, Day-To-Day, reserva pouco usado nem quem está fora há meses. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
+dúvida, Day-To-Day, reserva pouco usado nem quem está fora há meses. "principal" é true só para os melhores do time. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
 Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: nesses casos aprove e baixe a confiança.
 EV, EV ajustado, probabilidade e preço justo NÃO são fatos: o método já fez essa conta, nunca os use em "fato_contra".
 CONFIANÇA de cada linha: é o quanto você confia no MÉTODO que achou o valor e nos dados, não a chance de a aposta ganhar.
@@ -478,7 +495,7 @@ diferentes) e devolva um item em "linhas" para cada id, sem pular nenhum.
 Responda APENAS com JSON válido, em português do Brasil:
 {"fatos_chave":["até 3 fatos do jogo que pesaram, com fonte"],
  "analise":"2 a 4 frases objetivas sobre o jogo",
- "desfalques":[{"time":"nome do time","jogador":"nome"}],
+ "desfalques":[{"time":"nome do time","jogador":"nome","principal":true}],
  "peso_elenco":{"desfalques":"nenhum|leve|medio|pesado","diferenca_tecnica":"pequena|media|grande|sem dado","superior":"nome do time ou vazio",
                 "importancia":"baixa|media|alta|sem dado"},
  "linhas":[{"id":1,
@@ -698,10 +715,20 @@ def conferir_desfalques(lista, lesoes=(), basquete=False):
     return out
 
 
-def separar_pareceres(resposta, n, apostas=(), lesoes=()):
+def desfalques_principais(lista, desfalques, principais=()):
+    """Dos desfalques já conferidos, quais são dos principais do time: na NBA, os 5 maiores pontuadores (ESPN); sem essa lista
+    para o time (futebol, EuroLeague), vale a indicação da IA."""
+    top = {_norm(l.partition(": ")[0]): {_norm(re.sub(r" \([^)]*\)$", "", x)) for x in l.partition(": ")[2].split(", ")} for l in principais or []}
+    ia = {_norm(str(d.get("jogador"))) for d in lista if isinstance(d, dict) and d.get("principal") is True} if isinstance(lista, list) else set()
+    out = {t: [j for j in js if _norm(j) in top.get(_norm(t), ia)] for t, js in desfalques.items()}
+    return {t: js for t, js in out.items() if js}
+
+
+def separar_pareceres(resposta, n, apostas=(), lesoes=(), principais=()):
     """Resposta da IA para o jogo -> {id da linha: parecer no formato de sempre}. Linha sem veredito fica de fora."""
     geral = {c: resposta.get(c) for c in ("fatos_chave", "analise")}
     geral["desfalques"] = conferir_desfalques(resposta.get("desfalques"), lesoes, bool(apostas) and apostas[0].get("esporte") == "Basquete")
+    geral["desfalques_principais"] = desfalques_principais(resposta.get("desfalques"), geral["desfalques"], principais)
     peso = resposta.get("peso_elenco")
     geral["peso_elenco"] = {k: unicodedata.normalize("NFKD", str(v or "")).encode("ascii", "ignore").decode().lower().strip()[:40]
                             for k, v in peso.items() if k in ("desfalques", "diferenca_tecnica", "superior", "importancia")} if isinstance(peso, dict) else {}
@@ -732,6 +759,7 @@ def montar_prompt(linhas_jogo, dados):
         for titulo, chave in (("[alta] Eficiência da temporada (ESPN; posses estimadas pela fórmula FGA-ORB+TOV+0,44xFTA)", "basq_eficiencia"),
                               ("[alta] Pontos por quarto na temporada, no mando de hoje (placares ESPN / API oficial da EuroLeague)", "basq_quartos"),
                               ("[alta] EuroLeague (API oficial): campanha em casa x fora, últimos 5 e árbitros", "basq_euroleague"),
+                              ("[alta] Principais jogadores: 5 maiores pontuadores da temporada (ESPN)", "basq_principais"),
                               ("[alta] Descanso e sequência de jogos (calendário ESPN)", "basq_descanso"),
                               ("[alta] Campanha, casa x fora e momento (ESPN)", "basq_contexto"),
                               ("[média] Projeção de modelo", "basq_bpi"), ("[alta] Confronto direto na temporada (ESPN)", "basq_h2h")):
@@ -817,7 +845,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
     # mantém o parecer anterior de quem não for reanalisado agora
     for k, info in resumo.items():
         for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias",
-                  "basq_eficiencia", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague"):
+                  "basq_eficiencia", "basq_principais", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
     fila = fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo)
@@ -876,7 +904,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
         try:
             t0 = time.monotonic()
             resposta, fonte_ia = parecer(montar_prompt([(unicas[k], resumo[k]) for k in ks], info))
-            por_linha = separar_pareceres(resposta, len(ks), [unicas[k] for k in ks], info.get("lesoes"))
+            por_linha = separar_pareceres(resposta, len(ks), [unicas[k] for k in ks], info.get("lesoes"), info.get("basq_principais"))
             for j, k in enumerate(ks, 1):
                 resumo[k].update({c: v for c, v in info.items() if c != "pares"})
                 if j not in por_linha:
