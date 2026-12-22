@@ -1043,6 +1043,24 @@ FATO_FALSO = re.compile(r"\bfora de casa\b|\b(casa|mandante)\s*(/|e|ou|x)\s*fora
 FATO_DUVIDA = re.compile(r"\bduvida|\bquestionavel|\bpode (ficar|ser|desfalcar)|\bpossivel")
 
 
+# regra do usuário (22/12/2026): um jogador fora não dispensa a aposta; só time reserva ou cheio de desfalques
+FATO_OUTRO = re.compile(r"\b(adiad|cancelad|jogo suspenso|partida suspensa|demitid|chuva forte|vento forte|temporal|neve\b|gramado)")
+FATO_RESERVA = re.compile(r"\btime (de |todo )?(reserva|misto|alternativo)|\bescalacao (reserva|mista|alternativa)|\b(com|de|so|so com) (os |varios )?reservas\b|"
+                          r"\bpoupa\w*( \w+){0,2} titulares\b|\btitulares( \w+){0,2} poupados\b")
+DESFALQUES_MIN = 3
+FORA_ESPN = re.compile(r"out|susp|injured reserve", re.I)  # situação na lista de lesões da ESPN
+
+
+def desfalque_basta(p):
+    """O fato contra a aposta é maior que um ou dois jogadores fora? Vale time reserva/misto, DESFALQUES_MIN desfalques
+    importantes confirmados no mesmo time (lista conferida em analista.conferir_desfalques) ou fato que não é de elenco."""
+    t = unicodedata.normalize("NFKD", str(p.get("fato_contra") or "")).encode("ascii", "ignore").decode().lower()
+    t = " ".join(t.split())
+    if FATO_OUTRO.search(t) or FATO_RESERVA.search(t):
+        return True
+    return max((len(v) for v in (p.get("desfalques") or {}).values()), default=0) >= DESFALQUES_MIN
+
+
 def fato_concreto(txt):
     """True se o texto da IA traz uma notícia que derruba a aposta. EV, probabilidade, preço ou dúvida não servem:
     disso o método já cuida."""
@@ -1053,11 +1071,11 @@ def fato_concreto(txt):
 
 def ia_segura(a):
     """True se a IA barra o aviso: só quando reprova E aponta um fato concreto contra. Dúvida ou confiança baixa não barram:
-    o método (preço justo) vem primeiro, e a ressalva vai escrita no aviso."""
+    o método (preço justo) vem primeiro, e a ressalva vai escrita no aviso. Um jogador fora também não barra (desfalque_basta)."""
     p = (a.get("analise") or {}).get("parecer") or {}
     if p.get("barrada"):  # já barrada numa rodada anterior (veio da planilha)
         return True
-    return "NAO" in (p.get("veredito") or "").upper().replace("Ã", "A") and fato_concreto(p.get("fato_contra"))
+    return "NAO" in (p.get("veredito") or "").upper().replace("Ã", "A") and fato_concreto(p.get("fato_contra")) and desfalque_basta(p)
 
 
 def alertar(cfg, res):

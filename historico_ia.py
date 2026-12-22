@@ -39,7 +39,7 @@ def registro(a, an):
     return {"em": an.get("analisado_em"), **{c: a.get(c) for c in CAMPOS},
             "prob_metodo": an.get("p_final"), "ev_ajustado": an.get("ev_ajustado"), "selo": an.get("selo"), "modelo": an.get("ia", ""),
             "veredito": p.get("veredito", ""), "confianca": p.get("confianca", ""), "prob_ia": p.get("prob_final"),
-            "odd_minima": p.get("odd_minima"), "fato_contra": p.get("fato_contra") or "", "barrou": bot.ia_segura({"analise": an}),
+            "odd_minima": p.get("odd_minima"), "fato_contra": p.get("fato_contra") or "", "desfalques": p.get("desfalques") or {}, "barrou": bot.ia_segura({"analise": an}),
             "resumo": p.get("resumo") or "", "analise": p.get("analise") or "", "com_escalacao": bool(an.get("com_escalacao"))}
 
 

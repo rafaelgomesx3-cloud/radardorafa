@@ -433,8 +433,8 @@ Cada informação abaixo já vem com o GRAU DE CONFIANÇA da fonte:
 - [baixa] fontes menores ou modelo estatístico com pouca amostra: só como indício.
 Não precisa checar nem reescrever as informações: confie no grau dado e vá direto à análise.
 Não invente nada que não esteja abaixo.
-Parta da probabilidade de MERCADO (Shin) e ajuste só por fatos de confiança alta/média que mudem o jogo (lesão/suspensão
-de titular importante, técnico novo, escalação reserva). EV = prob_final x odd - 1.
+Parta da probabilidade de MERCADO (Shin) e ajuste só por fatos de confiança alta/média que mudem o jogo (time reserva ou
+misto, vários desfalques no mesmo time, técnico novo; um desfalque isolado ajusta pouco, a Pinnacle já o considera). EV = prob_final x odd - 1.
 Mando de campo pesa: use os números do mandante EM CASA e do visitante FORA (não só a média geral); torcida grande
 empurra o mandante. Árbitro que apita muito (mais faltas/paradas) tende a jogo picado, com menos tempo de bola rolando.
 Time que faz muitos gols depois dos 75' (acréscimos incluídos) costuma decidir no fim.
@@ -447,8 +447,13 @@ Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto c
 (últimos 5 x temporada); jogo decisivo, time poupando titulares ou com goleador fora mudam o volume de chutes.
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). O MÉTODO VEM PRIMEIRO: a aposta só chegou
 até você porque o preço justo mostrou valor. O padrão é APOSTAR. Use "NAO APOSTAR" somente com um FATO CONCRETO dos dados abaixo,
-de confiança alta ou média, que derrube o valor daquela linha (ex.: titular decisivo fora anunciado há pouco, time reserva
-confirmado), e escreva-o em "fato_contra" com a fonte. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
+de confiança alta ou média, que derrube o valor daquela linha, e escreva-o em "fato_contra" com a fonte.
+DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois): aprove, cite no resumo e baixe a
+confiança se for o caso. Só derruba a aposta por elenco quando o time vai com RESERVAS/MISTO (titulares poupados, confirmado)
+ou está CHEIO DE DESFALQUES: 3 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, e isso
+vai contra a linha (time enfraquecido pode até ajudar um Under dele ou o adversário). Nesse caso cite os nomes no fato.
+Em "desfalques" liste só titulares e jogadores importantes da rotação CONFIRMADOS fora (Out, suspenso, poupado); não liste
+dúvida, Day-To-Day, reserva pouco usado nem quem está fora há meses. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
 Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: nesses casos aprove e baixe a confiança.
 EV, EV ajustado, probabilidade e preço justo NÃO são fatos: o método já fez essa conta, nunca os use em "fato_contra".
 CONFIANÇA de cada linha: é o quanto você confia no MÉTODO que achou o valor e nos dados, não a chance de a aposta ganhar.
@@ -462,6 +467,7 @@ diferentes) e devolva um item em "linhas" para cada id, sem pular nenhum.
 Responda APENAS com JSON válido, em português do Brasil:
 {"fatos_chave":["até 3 fatos do jogo que pesaram, com fonte"],
  "analise":"2 a 4 frases objetivas sobre o jogo",
+ "desfalques":[{"time":"nome do time","jogador":"nome"}],
  "linhas":[{"id":1,
             "prob_final":0.00,
             "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
@@ -656,9 +662,33 @@ def _confianca(txt, a=None):
     return "media" if c == "alta" and a and forca_metodo(a)[0].startswith("fraca") else c
 
 
-def separar_pareceres(resposta, n, apostas=()):
+def conferir_desfalques(lista, lesoes=(), basquete=False):
+    """Desfalques citados pela IA -> {time: [jogadores]}, só os confirmados. Quem a ESPN dá como dúvida (Day-To-Day) não conta;
+    na NBA a lista da ESPN é completa, então precisa estar nela como fora (a EuroLeague não tem lista)."""
+    from bot import FORA_ESPN
+    nomes = {}
+    for l in lesoes or []:
+        time_, _, resto = l.partition(": ")
+        jog, _, sit = resto.rpartition(" - ")
+        nomes[_norm(jog)] = (time_, bool(FORA_ESPN.match(sit)))
+    out = {}
+    for d in lista if isinstance(lista, list) else []:
+        jog, time_ = (d.get("jogador"), d.get("time")) if isinstance(d, dict) else (None, None)
+        if not jog or not time_:
+            continue
+        espn = nomes.get(_norm(str(jog)))
+        if (espn and not espn[1]) or (basquete and nomes and not espn):
+            continue
+        v = out.setdefault(espn[0] if espn else str(time_), [])
+        if _norm(str(jog)) not in map(_norm, v):
+            v.append(str(jog))
+    return out
+
+
+def separar_pareceres(resposta, n, apostas=(), lesoes=()):
     """Resposta da IA para o jogo -> {id da linha: parecer no formato de sempre}. Linha sem veredito fica de fora."""
     geral = {c: resposta.get(c) for c in ("fatos_chave", "analise")}
+    geral["desfalques"] = conferir_desfalques(resposta.get("desfalques"), lesoes, bool(apostas) and apostas[0].get("esporte") == "Basquete")
     out = {}
     for l in resposta.get("linhas") or []:
         try:
@@ -830,7 +860,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
         try:
             t0 = time.monotonic()
             resposta, fonte_ia = parecer(montar_prompt([(unicas[k], resumo[k]) for k in ks], info))
-            por_linha = separar_pareceres(resposta, len(ks), [unicas[k] for k in ks])
+            por_linha = separar_pareceres(resposta, len(ks), [unicas[k] for k in ks], info.get("lesoes"))
             for j, k in enumerate(ks, 1):
                 resumo[k].update({c: v for c, v in info.items() if c != "pares"})
                 if j not in por_linha:
