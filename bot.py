@@ -366,8 +366,8 @@ def ev_minimo_metodos(a):
 
 
 def valor_em_todos_metodos(apostas, cfg):
-    """Pré-jogo de futebol e basquete: só segue a aposta com o EV mínimo em todas as contas. Corta principalmente zebra,
-    onde o valor depende da fórmula escolhida."""
+    """Pré-jogo de futebol e basquete: só segue a aposta com o EV mínimo em todas as contas. Vale até a odd
+    valor_todos_metodos_odd_max; acima dela só anota ev_min_metodos (no backtest o corte não ajudou nas zebras)."""
     if not cfg.get("valor_todos_metodos", True):
         return apostas
     out = []
@@ -376,7 +376,7 @@ def valor_em_todos_metodos(apostas, cfg):
             ev = ev_minimo_metodos(a)
             if ev is not None:
                 a["ev_min_metodos"] = ev
-                if ev < cfg["ev_minimo"]:
+                if ev < cfg["ev_minimo"] and a["odd"] <= cfg.get("valor_todos_metodos_odd_max", 4.0):
                     continue
         out.append(a)
     if len(out) != len(apostas):
