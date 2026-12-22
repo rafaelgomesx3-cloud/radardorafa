@@ -20,20 +20,24 @@ import coletor
 ARQ = Path(__file__).resolve().parent / "dados" / "planilha_canto_limite.json"
 # chance de sair pelo menos mais 1 canto até o fim do tempo, depois do minuto da chave (minuto da narração)
 BASE = {"1T": {31: .826, 32: .807, 33: .793, 34: .769, 35: .744, 36: .708, 37: .680, 38: .646, 39: .603, 40: .556, 41: .508,
-               42: .446, 43: .392, 44: .317},
-        "FT": {79: .826, 80: .809, 81: .791, 82: .767, 83: .733, 84: .703, 85: .674, 86: .645, 87: .619, 88: .562, 89: .512}}
+               42: .446, 43: .392, 44: .317, 45: 0.239},
+        "FT": {79: .826, 80: .809, 81: .791, 82: .767, 83: .733, 84: .703, 85: .674, 86: .645, 87: .619, 88: .562, 89: .512, 90: 0.453}}
 BONUS = 0.05
-# acréscimo previsto = constante do minuto + pesos das paradas; EFEITO = quanto cada minuto acima da média acelera o canto
+# acréscimo previsto = constante do minuto + paradas do tempo (minutos parados pelo relógio da narração, em segundos) + liga.
+# Fora da amostra: erro médio 0,8 a 1,0 min; "5 ou mais" no fim acerta 82% (acontece em 49%), "3 ou mais" no 1º tempo, 85% (42%).
 MIN_FIM = {"1T": 45, "FT": 90}
-ACR_CONST = {"1T": {32: 1.91, 33: 1.87, 34: 1.82, 35: 1.8, 36: 1.76, 37: 1.72, 38: 1.69, 39: 1.65, 40: 1.62, 41: 1.58, 42: 1.55, 43: 1.52, 44: 1.49},
-             "FT": {80: 3.62, 81: 3.6, 82: 3.58, 83: 3.56, 84: 3.54, 85: 3.52, 86: 3.5, 87: 3.48, 88: 3.45, 89: 3.44}}
-ACR_PESOS = {"1T": {"parado": .70, "paradas": .20, "subs": .24, "var": 1.76, "gols": .30, "dif1": -.41},
-             "FT": {"parado": .56, "paradas": .12, "subs": 0, "var": 1.20, "gols": .09, "dif1": .51}}
+ACR_CONST = {"1T": {31: 1.56, 32: 1.51, 33: 1.47, 34: 1.42, 35: 1.38, 36: 1.33, 37: 1.29, 38: 1.25, 39: 1.2, 40: 1.16, 41: 1.12, 42: 1.08, 43: 1.04, 44: 1, 45: 0.82},
+    "FT": {79: 3.44, 80: 3.4, 81: 3.36, 82: 3.32, 83: 3.28, 84: 3.25, 85: 3.21, 86: 3.18, 87: 3.15, 88: 3.11, 89: 3.07, 90: 2.86}}
+ACR_PESOS = {"1T": {"parado": 0.87, "subs": 0.18, "var": 1.6, "gols": 0.39, "amar": 0.15, "verm": 0.53, "d0": -0.24, "d1": -0.11, "d3": -0.28},
+    "FT": {"parado": 0.61, "subs": 0.07, "var": 1.08, "gols": 0.22, "amar": 0.09, "verm": 0.36, "d0": 0.06, "d1": 0.45, "d3": -1.05}}
+ACR_LIGA = {"1T": {"arg.1": -0.51, "bra.1": 1.4, "bra.2": 1.23, "eng.1": 0.31, "eng.2": -0.06, "esp.1": -0.18, "fra.1": -0.12, "ger.1": -0.09, "ita.1": -0.71, "mex.1": 0.66, "ned.1": -0.71, "por.1": -0.45, "uefa.champions": -0.75, "uefa.europa": -0.59, "usa.1": 0.58},
+    "FT": {"arg.1": -0.06, "bra.1": 1.13, "bra.2": 0.93, "eng.1": 0.43, "eng.2": 0, "esp.1": -0.13, "fra.1": 0.22, "ger.1": -0.72, "ita.1": -0.4, "mex.1": 0.65, "ned.1": -0.83, "por.1": -0.29, "uefa.champions": -0.92, "uefa.europa": -0.85, "usa.1": 0.85}}
 ACR_MEDIA = {"1T": 2.49, "FT": 4.73}
-EFEITO = {"1T": .135, "FT": .12}
+EFEITO = {"1T": 0.12, "FT": 0.145}  # quanto cada minuto acima da média acelera o canto
+ACR_BOM = {"1T": 3, "FT": 5}  # só alerta com pelo menos isto de acréscimo (config canto_limite_acrescimo_min)
 TAXA_ACR = {"1T": .1175, "FT": .1325}  # chance por minuto anunciado: 1 - exp(-taxa x minutos)
 FILA = []      # entradas desta volta, à espera do envio
-NARRACAO = {}  # evento -> {"lances": [(tipo, minuto, minuto de acréscimo)], "placa": {"1T": (minutos, relógio em que foi vista)}}
+NARRACAO = {}  # evento -> {"lances": [(tipo, minuto, minuto de acréscimo, segundo)], "placa": {"1T": (minutos, relógio em que foi vista)}}
 PERIODO = {"FIRST_HALF": "1T", "SECOND_HALF": "FT"}
 SPORT = {l[0]: l[3] for l in coletor.LIGAS}
 
@@ -63,11 +67,13 @@ def narracao(evento_id, comentarios):
             if x in (45, 90):
                 n["placa"].setdefault("1T" if x == 45 else "FT", (min(int(placa[1]), 12), time.monotonic()))
             continue
-        tipo = ("volta" if t.startswith("delay over") else "para" if "delay" in t else "sub" if t.startswith("substitution")
-                else "var" if "var " in t[:12] else "gol" if t.startswith(("goal!", "own goal")) else None)
+        tipo = ("volta" if t.startswith("delay over") else "para" if t.startswith("delay") else "sub" if t.startswith("substitution")
+                else "var" if t.startswith("var") else "gol" if t.startswith(("goal!", "own goal"))
+                else "verm" if "red card" in t or "second yellow" in t else "amar" if "yellow card" in t else None)
         if tipo:
-            lances.append((tipo, x, y))
-    n["lances"] = lances
+            seg = (c.get("time") or {}).get("value")
+            lances.append((tipo, x, y, x * 60 - 30 if seg is None else seg))
+    n["lances"], n["lida"] = lances, len(comentarios or []) > 5  # há ligas sem narração (Bélgica, Escócia, Turquia)
 
 
 def acrescimo(v, tempo):
@@ -78,21 +84,28 @@ def acrescimo(v, tempo):
     if tempo in n["placa"]:
         return n["placa"][tempo][0], "anunciado"
     T, ini = v["min"] + 1, 0 if tempo == "1T" else 45
-    if not n["lances"] or T not in ACR_CONST[tempo]:
+    if not n.get("lida") or T not in ACR_CONST[tempo]:
         return None
-    ls = [(k, x) for k, x, y in sorted(n["lances"], key=lambda l: l[1:]) if ini < x <= T and not (tempo == "1T" and y)]
+    ls = sorted((l for l in n["lances"] if ini < l[1] <= T and not (tempo == "1T" and l[2])), key=lambda l: l[3])
     parado, desde = 0, None
-    for k, x in ls:
+    for k, _, _, seg in ls:
         if k == "para" and desde is None:
-            desde = x
+            desde = seg
         elif k == "volta" and desde is not None:
-            parado, desde = parado + min(x - desde, 12), None
-    if desde is not None:
-        parado += min(T - desde, 12)
+            parado, desde = parado + min(max(seg - desde, 0), 720), None
+    if desde is not None:  # ainda parado
+        parado += min(max(T * 60 - desde, 0), 720)
     q = lambda k: sum(l[0] == k for l in ls)
-    f = {"parado": parado, "paradas": q("para"), "subs": q("sub"), "var": q("var"), "gols": q("gol"),
-         "dif1": abs(v["placar"][0] - v["placar"][1]) <= 1}
-    return round(min(ACR_CONST[tempo][T] + sum(p * f[k] for k, p in ACR_PESOS[tempo].items()), 12), 1), "previsto"
+    dif = abs(v["placar"][0] - v["placar"][1])
+    f = {"parado": parado / 60, "subs": q("sub") if tempo == "1T" else len({l[1] for l in ls if l[0] == "sub"}), "var": q("var"),
+         "gols": q("gol"), "amar": q("amar"), "verm": q("verm"), "d0": dif == 0, "d1": dif == 1, "d3": dif >= 3}
+    return round(min(max(ACR_CONST[tempo][T] + sum(p * f[k] for k, p in ACR_PESOS[tempo].items())
+                         + ACR_LIGA[tempo].get(_liga_espn(v["liga"]), 0), 0), 12), 1), "previsto"
+
+
+def _liga_espn(liga):
+    import analista
+    return analista.ESPN.get(SPORT.get(liga, ""), "").split("/")[-1]
 
 
 def _resta_placa(v, tempo):
@@ -107,15 +120,16 @@ def na_janela(v):
     t = PERIODO.get(v.get("per"))
     if not t or v.get("corre") is False:
         return None  # intervalo, fim ou jogo parado
-    if v["min"] >= MIN_FIM[t] - 1:  # nos acréscimos só com a placa conhecida
-        return t if t in NARRACAO.get(v["id"], {}).get("placa", {}) and _resta_placa(v, t) > 0 else None
+    if t in NARRACAO.get(v["id"], {}).get("placa", {}) and v["min"] >= MIN_FIM[t] - 1:
+        return t if _resta_placa(v, t) > 0 else None
+    # antes da placa: até o minuto 44/89, já contando com o acréscimo previsto
     return t if v["min"] + 1 in BASE[t] else None
 
 
 def chance(v, tempo, mom):
     """(probabilidade de mais 1 canto, motivo). `mom`: últimos 10 minutos (aovivo.momento)."""
     acr, (gc, gf) = acrescimo(v, tempo), v["placar"]
-    if v["min"] >= MIN_FIM[tempo] - 1:
+    if acr and acr[1] == "anunciado" and v["min"] >= MIN_FIM[tempo] - 1:
         return 1 - math.exp(-TAXA_ACR[tempo] * max(_resta_placa(v, tempo), 0)), "acréscimo anunciado"
     p = BASE[tempo][v["min"] + 1]
     if acr:  # mais ou menos acréscimo que a média do futebol
@@ -125,11 +139,11 @@ def chance(v, tempo, mom):
         a, b = ("c", "f") if gc < gf else ("f", "c")
         if pr[a] > pr[b]:
             return p + BONUS, "quem perde por 1 pressiona"
-    return p, "média do minuto"
+    return p, "tempo que falta"
 
 
 def avaliar(cfg, v, K, mom, plan):
-    """Aposta anotada, ou None. Uma por jogo e tempo: a primeira em que a odd paga."""
+    """Aposta anotada, ou None. Uma por jogo e tempo (a primeira em que a odd paga), mais uma se depois surgir bom acréscimo."""
     tempo = na_janela(v)
     if not tempo or not K or not v.get("cantos") or None in v["cantos"]:
         return None
@@ -141,18 +155,21 @@ def avaliar(cfg, v, K, mom, plan):
         return None
     p, motivo = chance(v, tempo, mom)
     ev = p * odd - 1
-    if not cfg.get("canto_limite_ev_minimo", 0.05) <= ev <= cfg.get("desajuste_ev_maximo", 0.25):
+    if ev < cfg.get("canto_limite_ev_minimo", 0.05):
         return None
     ident = f"k{v['id']}"
-    if any(x["evento_id"] == ident and x["tempo"] == tempo for x in plan):
-        return None
     acr = acrescimo(v, tempo)
+    boa = bool(acr and acr[0] >= (cfg.get("canto_limite_acrescimo_min") or ACR_BOM)[tempo])  # bom acréscimo: esta pode alertar
+    alto = ev > cfg.get("desajuste_ev_maximo", 0.25)  # EV acima do teto do projeto: só anota, para medir
+    boa = boa and not alto
+    if any(x["evento_id"] == ident and x["tempo"] == tempo and (x.get("boa") or not boa) for x in plan):
+        return None  # a anotada sem bom acréscimo não ocupa a vaga da boa
     casa, fora = v["jogo"].split(" x ", 1)
     return {"detectada": datetime.now(timezone.utc).isoformat(timespec="seconds"), "inicio": v["inicio"], "esporte": "Futebol",
             "liga": v["liga"], "sport_key": SPORT.get(v["liga"], ""), "evento_id": ident, "jogo": v["jogo"], "casa_time": casa,
             "fora_time": fora, "mercado": "canto_limite", "tempo": tempo, "selecao": f"Over {linha:g}", "linha": linha, "odd": odd,
             "odd_justa": round(1 / p, 3), "prob": round(p, 3), "ev": round(ev, 4), "motivo": motivo, "minuto": v["min"],
-            "acrescimo": acr and acr[0], "acrescimo_tipo": acr and acr[1],
+            "acrescimo": acr and acr[0], "acrescimo_tipo": acr and acr[1], "boa": boa, "ev_alto": alto,
             "placar_alerta": f"{v['placar'][0]} x {v['placar'][1]}", "resultado": "pendente", "lucro_unidade": 0.0}
 
 
@@ -187,10 +204,13 @@ def alertas(cfg, msg):
     cfg = dict(cfg, aovivo_ev_minimo=cfg.get("canto_limite_ev_minimo", 0.05),
                aovivo_aposta_maxima_pct=cfg.get("canto_limite_aposta_maxima_pct", 0.01))
     for a, _ in itens:
+        if not a["boa"]:
+            continue  # só anotada: acréscimo curto ou desconhecido
         frac = min(a["ev"] / (a["odd"] - 1) * cfg["fracao_kelly"], cfg["aovivo_aposta_maxima_pct"])
         gc, gf = a["placar_alerta"].split(" x ")
-        acr = "" if a["acrescimo"] is None else f"; acréscimo {a['acrescimo_tipo']} {a['acrescimo']:g} min"
-        txt = f"{a['linha'] - 0.5:g} cantos até agora; {a['motivo']}{acr}; chance {a['prob']:.0%}"
+        acr = f"⏱️ acréscimo {a['acrescimo_tipo']}: {a['acrescimo']:.0f} min"
+        extra = "; quem perde por 1 pressiona" if a["motivo"].startswith("quem") else ""
+        txt = f"{acr}; {a['linha'] - 0.5:g} cantos até agora{extra}; chance {a['prob']:.0%}"
         sel = f"{a['selecao']} cantos " + ("no 1º tempo" if a["tempo"] == "1T" else "no jogo")
         linha = {k: a[k] for k in ("detectada", "inicio", "esporte", "liga", "sport_key", "evento_id", "jogo", "casa_time", "fora_time",
                                    "selecao", "odd", "odd_justa", "ev", "minuto", "placar_alerta")}
@@ -266,6 +286,7 @@ def resumo():
                 f"{sum(p['prob'] for p in f) / len(f):.0%} | {len(ps) - len(f)} sem resultado")
     out.append(("  Tudo: " + txt(plan), False))
     out.append(("  Alertadas: " + txt([p for p in plan if p.get("alertada")]), False))
+    out.append(("  Só anotadas (acréscimo curto ou desconhecido, ou EV acima do teto): " + txt([p for p in plan if not p.get("boa")]), False))
     for campo, nomes in (("tempo", {"1T": "1º tempo", "FT": "Fim do jogo"}), ("motivo", {})):
         for k in sorted({p[campo] for p in plan}):
             out.append((f"  {nomes.get(k, k)}: " + txt([p for p in plan if p[campo] == k]), False))
