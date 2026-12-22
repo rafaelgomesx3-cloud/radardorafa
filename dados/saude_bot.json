@@ -24,11 +24,11 @@
  },
  "2026-12-22": {
   "Pinnacle": {
-   "ok": 1395,
-   "recusas": 29,
+   "ok": 1441,
+   "recusas": 31,
    "falhas": 0,
    "poupadas": 33,
-   "ultima": "22/12 16:08 HTTP 401",
+   "ultima": "22/12 19:51 HTTP 401",
    "quais": {
     "/leagues/210697/matchups (sem cópia no cache)": 4,
     "/leagues/1835/matchups (sem cópia no cache)": 5,
@@ -41,16 +41,17 @@
     "/leagues/210697/markets/straight (sem cópia no cache)": 3,
     "/leagues/1835/markets/straight (sem cópia no cache)": 2,
     "/leagues/2586/markets/straight (sem cópia no cache)": 1,
-    "/leagues/1834/markets/straight (sem cópia no cache)": 2,
+    "/leagues/1834/markets/straight (sem cópia no cache)": 3,
     "/leagues/2242/markets/straight (sem cópia no cache)": 1,
     "/leagues/2663/matchups (sem cópia no cache)": 1,
-    "/leagues/1834/matchups (sem cópia no cache)": 1
+    "/leagues/1834/matchups (sem cópia no cache)": 1,
+    "/leagues/2421/matchups (sem cópia no cache)": 1
    }
   },
   "Unibet (Kambi)": {
-   "ok": 1357,
+   "ok": 1405,
    "recusas": 0,
-   "falhas": 74,
+   "falhas": 75,
    "poupadas": 0
   }
  }
