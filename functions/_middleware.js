@@ -140,7 +140,7 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
 <label class="lembrar"><input type="checkbox" id="lem" checked> Manter conectado neste aparelho</label>
 <p class="nota">Desmarcado, a sessão termina após 30 minutos sem uso.</p>
 <button id="b" type="submit">Entrar</button><div class="erro" id="e" role="alert"></div></form>
-<p class="copyright-notice">&copy; 2026 radar do rafa. Todos os direitos reservados. &middot; Aviso criado com <a href="https://copyright.com.br/" title="Copyright.com.br" target="_blank" rel="noopener">Copyright.com.br</a></p></main>
+<p class="copyright-notice">&copy; 2026 radar do rafa. Todos os direitos reservados.</p></main>
 <script>
 (()=>{const q=i=>document.getElementById(i),te=new TextEncoder(),b=q("b"),e=q("e"),p=q("p");
 q("olho").onclick=()=>{const v=p.type==="password";p.type=v?"text":"password";q("olho").textContent=v?"Esconder":"Mostrar";q("olho").setAttribute("aria-pressed",v)};
