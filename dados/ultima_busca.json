@@ -1,191 +1,56 @@
 {
  "atualizado": "2026-12-21T20:27:59.973493+00:00",
  "demo": false,
- "eventos_analisados": 34,
+ "eventos_analisados": 46,
  "esportes": [],
  "apostas": [
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Indiana Pacers",
-   "inicio": "2026-12-22T03:08:00Z",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "inicio": "2026-12-23T00:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754455",
+   "evento_id": "k1028754425",
    "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Indiana Pacers",
+   "casa_time": "Washington Wizards",
+   "fora_time": "Toronto Raptors",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Los Angeles Lakers Under 119.5",
-   "odd": 2.23,
-   "odd_justa": 2.161,
-   "prob": 0.4627,
-   "ev": 0.0319,
-   "stake": 64.74,
-   "stake_pct": 0.0065,
-   "unidades": 0.65,
+   "mercado": "totals",
+   "selecao": "Over 221.5",
+   "odd": 2.0,
+   "odd_justa": 1.883,
+   "prob": 0.531,
+   "ev": 0.0621,
+   "stake": 155.15,
+   "stake_pct": 0.0155,
+   "unidades": 1.55,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Los Angeles Lakers Over 119.5": 1.769,
-     "Los Angeles Lakers Under 119.5": 2.09
+     "Over 221.5": 1.943,
+     "Under 221.5": 1.909
     },
     "prob_justa": {
-     "Los Angeles Lakers Over 119.5": 0.5373,
-     "Los Angeles Lakers Under 119.5": 0.4627
+     "Over 221.5": 0.4954,
+     "Under 221.5": 0.5046
     },
     "melhores": {
-     "Los Angeles Lakers Over 119.5": {
-      "odd": 1.61,
+     "Over 221.5": {
+      "odd": 2.0,
       "casa": "Unibet (Kambi)"
      },
-     "Los Angeles Lakers Under 119.5": {
-      "odd": 2.23,
+     "Under 221.5": {
+      "odd": 1.82,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 120.2,
-     "prob_over_perfil": 0.523
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4566,
-    "p_modelo": null,
-    "p_final": 0.4566,
-    "ev_ajustado": 0.0182,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
-     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Adou Thiero - Out (Face)",
-     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
-     "Indiana Pacers: Braden Smith - Out (Illness)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
-     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
-     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
-     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
-     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
-     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
-     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
-     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
-     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
-     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
-     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
-     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
-     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
-     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
-      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
-      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
-     ],
-     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
-     "prob_final": 0.457,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.23,
-     "resumo": "Sem valor (45.7%)",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T03:03:19.894347+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Indiana Pacers",
-   "inicio": "2026-12-22T03:08:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754455",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Los Angeles Lakers Under 120.5",
-   "odd": 2.06,
-   "odd_justa": 1.999,
-   "prob": 0.5003,
-   "ev": 0.0306,
-   "stake": 72.2,
-   "stake_pct": 0.0072,
-   "unidades": 0.72,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Los Angeles Lakers Over 120.5": 1.909,
-     "Los Angeles Lakers Under 120.5": 1.943
-    },
-    "prob_justa": {
-     "Los Angeles Lakers Over 120.5": 0.4997,
-     "Los Angeles Lakers Under 120.5": 0.5003
-    },
-    "melhores": {
-     "Los Angeles Lakers Over 120.5": {
-      "odd": 1.71,
-      "casa": "Unibet (Kambi)"
-     },
-     "Los Angeles Lakers Under 120.5": {
-      "odd": 2.06,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 120.2,
-     "prob_over_perfil": 0.4883
+     "pontos_esperados": 226.4,
+     "prob_over_perfil": 0.6141
     }
    },
    "desajustada": false,
@@ -195,487 +60,511 @@
     "p_mercado": 0.4954,
     "p_modelo": null,
     "p_final": 0.4954,
-    "ev_ajustado": 0.0206,
-    "selo": "confirmada",
+    "ev_ajustado": -0.0092,
+    "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
-     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
+     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
+     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
     ],
     "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?"
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Washington: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Los Angeles Lakers: Adou Thiero - Out (Face)",
-     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
-     "Indiana Pacers: Braden Smith - Out (Illness)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
+     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
+     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
+     "Washington Wizards: Justin Champagnie - Out (Foot)",
+     "Washington Wizards: Jamir Watkins - Out (Knee)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
     ],
     "escalacoes": [],
     "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
-     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
     ],
     "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
-     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
+     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
-     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
+     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
+     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
+     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
+     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
     ],
     "basq_quartos": [
-     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
-     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
+     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
-     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
-     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
-     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
-     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
-     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
-     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
-     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
-     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
-     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return"
     ],
     "parecer": {
      "fatos_chave": [
-      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
-      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
-      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
+      "Lesões de principais pontuadores: Scottie Barnes e Kawhi Leonard (Raptors) fora, Justin Champagnie e Tristan Vukcevic (Wizards) fora – ESPN (alta)",
+      "Ritmo projetado ~99.7 posses/jogo gera projeção de 224 pontos totais – ESPN (alta)",
+      "Necessidade de vitória: Wizards luta por vaga no play‑in, Raptors por vaga direta – ESPN (alta)"
      ],
-     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
+     "analise": "Ambas as equipes chegam com várias ausências de seus principais pontuadores, o que tende a reduzir a pontuação. O ritmo projetado de ~99.7 posses gera uma projeção de 224 pontos, ligeiramente acima das linhas, porém as lesões podem impedir alcançar o over. O Wizards busca vaga no play‑in enquanto o Raptors persegue posição direta, podendo intensificar o jogo, mas o déficit ofensivo dos titulares ausentes pesa contra o total. Assim, o valor nas linhas de over está comprometido.",
      "prob_final": 0.495,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.06,
-     "resumo": "Sem valor (49.5%)",
-     "fato_contra": "",
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.943,
+     "resumo": "Sem valor para Over 221.5 por ausência de principais pontuadores",
+     "fato_contra": "Scottie Barnes e Kawhi Leonard fora (Raptors) e Justin Champagnie fora (Wizards) – ESPN (alta)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T03:03:19.894326+00:00",
+    "analisado_em": "2026-12-22T10:58:55.192321+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Indiana Pacers",
-   "inicio": "2026-12-22T03:08:00Z",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "inicio": "2026-12-23T00:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754455",
+   "evento_id": "k1028754425",
    "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Indiana Pacers",
+   "casa_time": "Washington Wizards",
+   "fora_time": "Toronto Raptors",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Los Angeles Lakers Under 122.5",
-   "odd": 1.79,
-   "odd_justa": 1.746,
-   "prob": 0.5729,
-   "ev": 0.0255,
-   "stake": 80.57,
-   "stake_pct": 0.0081,
-   "unidades": 0.81,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Los Angeles Lakers Over 122.5": 2.21,
-     "Los Angeles Lakers Under 122.5": 1.69
-    },
-    "prob_justa": {
-     "Los Angeles Lakers Over 122.5": 0.4271,
-     "Los Angeles Lakers Under 122.5": 0.5729
-    },
-    "melhores": {
-     "Los Angeles Lakers Over 122.5": {
-      "odd": 1.94,
-      "casa": "Unibet (Kambi)"
-     },
-     "Los Angeles Lakers Under 122.5": {
-      "odd": 1.79,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 120.2,
-     "prob_over_perfil": 0.4195
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5696,
-    "p_modelo": null,
-    "p_final": 0.5696,
-    "ev_ajustado": 0.0196,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
-     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Adou Thiero - Out (Face)",
-     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
-     "Indiana Pacers: Braden Smith - Out (Illness)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
-     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
-     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
-     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
-     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
-     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
-     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
-     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
-     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
-     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
-     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
-     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
-     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
-     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
-      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
-      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
-     ],
-     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
-     "prob_final": 0.57,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.79,
-     "resumo": "Marginal (57%)",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T03:03:19.894341+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Indiana Pacers",
-   "inicio": "2026-12-22T03:08:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754455",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Los Angeles Lakers Under 118.5",
-   "odd": 2.4,
-   "odd_justa": 2.342,
-   "prob": 0.427,
-   "ev": 0.0249,
-   "stake": 44.41,
-   "stake_pct": 0.0044,
-   "unidades": 0.44,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Los Angeles Lakers Over 118.5": 1.662,
-     "Los Angeles Lakers Under 118.5": 2.26
-    },
-    "prob_justa": {
-     "Los Angeles Lakers Over 118.5": 0.573,
-     "Los Angeles Lakers Under 118.5": 0.427
-    },
-    "melhores": {
-     "Los Angeles Lakers Over 118.5": {
-      "odd": 1.52,
-      "casa": "Unibet (Kambi)"
-     },
-     "Los Angeles Lakers Under 118.5": {
-      "odd": 2.4,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 120.2,
-     "prob_over_perfil": 0.5575
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4204,
-    "p_modelo": null,
-    "p_final": 0.4204,
-    "ev_ajustado": 0.009,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
-     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Adou Thiero - Out (Face)",
-     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
-     "Indiana Pacers: Braden Smith - Out (Illness)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
-     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
-     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
-     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
-     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
-     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
-     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
-     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
-     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
-     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
-     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
-     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
-     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
-     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
-      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
-      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
-     ],
-     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
-     "prob_final": 0.42,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.4,
-     "resumo": "Sem valor (42%)",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T03:03:19.894356+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Indiana Pacers",
-   "inicio": "2026-12-22T03:08:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754455",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Los Angeles Lakers Under 121.5",
+   "mercado": "totals",
+   "selecao": "Over 220.5",
    "odd": 1.91,
-   "odd_justa": 1.865,
-   "prob": 0.5361,
-   "ev": 0.024,
-   "stake": 65.86,
-   "stake_pct": 0.0066,
-   "unidades": 0.66,
+   "odd_justa": 1.803,
+   "prob": 0.5548,
+   "ev": 0.0596,
+   "stake": 163.76,
+   "stake_pct": 0.0164,
+   "unidades": 1.64,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Los Angeles Lakers Over 121.5": 2.04,
-     "Los Angeles Lakers Under 121.5": 1.806
+     "Over 220.5": 1.862,
+     "Under 220.5": 2.01
     },
     "prob_justa": {
-     "Los Angeles Lakers Over 121.5": 0.4639,
-     "Los Angeles Lakers Under 121.5": 0.5361
+     "Over 220.5": 0.5198,
+     "Under 220.5": 0.4802
     },
     "melhores": {
-     "Los Angeles Lakers Over 121.5": {
-      "odd": 1.82,
-      "casa": "Unibet (Kambi)"
-     },
-     "Los Angeles Lakers Under 121.5": {
+     "Over 220.5": {
       "odd": 1.91,
       "casa": "Unibet (Kambi)"
+     },
+     "Under 220.5": {
+      "odd": 1.9,
+      "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 120.2,
-     "prob_over_perfil": 0.4537
+     "pontos_esperados": 226.4,
+     "prob_over_perfil": 0.6364
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5318,
+    "p_mercado": 0.5198,
     "p_modelo": null,
-    "p_final": 0.5318,
-    "ev_ajustado": 0.0157,
+    "p_final": 0.5198,
+    "ev_ajustado": -0.0072,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
-     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
+     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
+     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
     ],
     "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?"
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Washington: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Los Angeles Lakers: Adou Thiero - Out (Face)",
-     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
-     "Indiana Pacers: Braden Smith - Out (Illness)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
+     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
+     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
+     "Washington Wizards: Justin Champagnie - Out (Foot)",
+     "Washington Wizards: Jamir Watkins - Out (Knee)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
     ],
     "escalacoes": [],
     "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
-     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
     ],
     "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
-     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
+     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
-     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
+     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
+     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
+     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
+     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
     ],
     "basq_quartos": [
-     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
-     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
+     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
-     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
-     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
-     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
-     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
-     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
-     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
-     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
-     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
-     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return"
     ],
     "parecer": {
      "fatos_chave": [
-      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
-      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
-      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
+      "Lesões de principais pontuadores: Scottie Barnes e Kawhi Leonard (Raptors) fora, Justin Champagnie e Tristan Vukcevic (Wizards) fora – ESPN (alta)",
+      "Ritmo projetado ~99.7 posses/jogo gera projeção de 224 pontos totais – ESPN (alta)",
+      "Necessidade de vitória: Wizards luta por vaga no play‑in, Raptors por vaga direta – ESPN (alta)"
      ],
-     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
-     "prob_final": 0.532,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.91,
-     "resumo": "Sem valor (53.2%)",
-     "fato_contra": "",
+     "analise": "Ambas as equipes chegam com várias ausências de seus principais pontuadores, o que tende a reduzir a pontuação. O ritmo projetado de ~99.7 posses gera uma projeção de 224 pontos, ligeiramente acima das linhas, porém as lesões podem impedir alcançar o over. O Wizards busca vaga no play‑in enquanto o Raptors persegue posição direta, podendo intensificar o jogo, mas o déficit ofensivo dos titulares ausentes pesa contra o total. Assim, o valor nas linhas de over está comprometido.",
+     "prob_final": 0.52,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.862,
+     "resumo": "Sem valor para Over 220.5 por faltas de principais anotadores",
+     "fato_contra": "Scottie Barnes e Kawhi Leonard fora (Raptors) e Justin Champagnie fora (Wizards) – ESPN (alta)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T03:03:19.894352+00:00",
+    "analisado_em": "2026-12-22T10:58:55.192312+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "inicio": "2026-12-23T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754425",
+   "sport_key": "basketball_nba",
+   "casa_time": "Washington Wizards",
+   "fora_time": "Toronto Raptors",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 219.5",
+   "odd": 1.83,
+   "odd_justa": 1.73,
+   "prob": 0.578,
+   "ev": 0.0577,
+   "stake": 173.9,
+   "stake_pct": 0.0174,
+   "unidades": 1.74,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 219.5": 1.775,
+     "Under 219.5": 2.1
+    },
+    "prob_justa": {
+     "Over 219.5": 0.5436,
+     "Under 219.5": 0.4564
+    },
+    "melhores": {
+     "Over 219.5": {
+      "odd": 1.83,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 219.5": {
+      "odd": 1.98,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 226.4,
+     "prob_over_perfil": 0.6583
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5436,
+    "p_modelo": null,
+    "p_final": 0.5436,
+    "ev_ajustado": -0.0052,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
+     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
+    ],
+    "tabela": [
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Washington: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
+     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
+     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
+     "Washington Wizards: Justin Champagnie - Out (Foot)",
+     "Washington Wizards: Jamir Watkins - Out (Knee)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
+     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
+     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
+     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
+    ],
+    "basq_quartos": [
+     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Lesões de principais pontuadores: Scottie Barnes e Kawhi Leonard (Raptors) fora, Justin Champagnie e Tristan Vukcevic (Wizards) fora – ESPN (alta)",
+      "Ritmo projetado ~99.7 posses/jogo gera projeção de 224 pontos totais – ESPN (alta)",
+      "Necessidade de vitória: Wizards luta por vaga no play‑in, Raptors por vaga direta – ESPN (alta)"
+     ],
+     "analise": "Ambas as equipes chegam com várias ausências de seus principais pontuadores, o que tende a reduzir a pontuação. O ritmo projetado de ~99.7 posses gera uma projeção de 224 pontos, ligeiramente acima das linhas, porém as lesões podem impedir alcançar o over. O Wizards busca vaga no play‑in enquanto o Raptors persegue posição direta, podendo intensificar o jogo, mas o déficit ofensivo dos titulares ausentes pesa contra o total. Assim, o valor nas linhas de over está comprometido.",
+     "prob_final": 0.544,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.775,
+     "resumo": "Sem valor para Over 219.5 devido a ausências de principais pontuadores",
+     "fato_contra": "Scottie Barnes e Kawhi Leonard fora (Raptors) e Justin Champagnie fora (Wizards) – ESPN (alta)",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T10:58:55.192279+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "inicio": "2026-12-23T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754425",
+   "sport_key": "basketball_nba",
+   "casa_time": "Washington Wizards",
+   "fora_time": "Toronto Raptors",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 218.5",
+   "odd": 1.75,
+   "odd_justa": 1.666,
+   "prob": 0.6003,
+   "ev": 0.0505,
+   "stake": 168.45,
+   "stake_pct": 0.0168,
+   "unidades": 1.68,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 218.5": 1.709,
+     "Under 218.5": 2.21
+    },
+    "prob_justa": {
+     "Over 218.5": 0.5663,
+     "Under 218.5": 0.4337
+    },
+    "melhores": {
+     "Over 218.5": {
+      "odd": 1.75,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 218.5": {
+      "odd": 2.08,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 226.4,
+     "prob_over_perfil": 0.6796
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5663,
+    "p_modelo": null,
+    "p_final": 0.5663,
+    "ev_ajustado": -0.0089,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
+     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
+    ],
+    "tabela": [
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Washington: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
+     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
+     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
+     "Washington Wizards: Justin Champagnie - Out (Foot)",
+     "Washington Wizards: Jamir Watkins - Out (Knee)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
+     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
+     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
+     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
+    ],
+    "basq_quartos": [
+     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Lesões de principais pontuadores: Scottie Barnes e Kawhi Leonard (Raptors) fora, Justin Champagnie e Tristan Vukcevic (Wizards) fora – ESPN (alta)",
+      "Ritmo projetado ~99.7 posses/jogo gera projeção de 224 pontos totais – ESPN (alta)",
+      "Necessidade de vitória: Wizards luta por vaga no play‑in, Raptors por vaga direta – ESPN (alta)"
+     ],
+     "analise": "Ambas as equipes chegam com várias ausências de seus principais pontuadores, o que tende a reduzir a pontuação. O ritmo projetado de ~99.7 posses gera uma projeção de 224 pontos, ligeiramente acima das linhas, porém as lesões podem impedir alcançar o over. O Wizards busca vaga no play‑in enquanto o Raptors persegue posição direta, podendo intensificar o jogo, mas o déficit ofensivo dos titulares ausentes pesa contra o total. Assim, o valor nas linhas de over está comprometido.",
+     "prob_final": 0.566,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.709,
+     "resumo": "Sem valor para Over 218.5 devido a lesões de estrelas",
+     "fato_contra": "Scottie Barnes e Kawhi Leonard fora (Raptors) e Justin Champagnie fora (Wizards) – ESPN (alta)",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T10:58:55.192317+00:00",
     "com_escalacao": false
    }
   }
@@ -684,10 +573,10 @@
  "cota_usada": "160",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-22T03:02:55.674269+00:00",
+  "rodou": "2026-12-22T10:58:30.480589+00:00",
   "revisao": true,
-  "analisadas": 5,
-  "confirmadas": 1,
+  "analisadas": 4,
+  "confirmadas": 0,
   "descartadas": 4
  }
 }
