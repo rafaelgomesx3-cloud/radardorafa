@@ -1046,12 +1046,9 @@ def guardar_no_github():
         if pre:
             republicar(sh, f"{pre} resultado(s) pré-jogo na ESPN")
         return
-    sh("git", "commit", "-m", "Planilha ao vivo [skip ci]")
-    for _ in range(3):
-        sh("git", "pull", "--rebase", "-X", "theirs")
-        if sh("git", "push").returncode == 0:
-            break
-        time.sleep(5)
+    r = sh("bash", "guardar.sh", "Planilha ao vivo [skip ci]")
+    if r.stdout.strip():
+        print(r.stdout.strip(), flush=True)
     republicar(sh, "planilha ao vivo")
 
 

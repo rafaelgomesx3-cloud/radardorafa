@@ -36,6 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # a versão de AGORA: sem isto, a rodada que esperou na fila começa com código e planilha de quando foi pedida
 
       - uses: actions/setup-python@v5
         with:
@@ -83,7 +85,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
           for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json dados/favoritos.json dados/btts_odds_api.json dados/planilha_tenis.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/ia_historico.jsonl dados/ia_resultados.json dados/saude_bot.json dados/uso_ia.json dados/nomes.json dados/pre_cortadas.json dados/relatorios/*.txt; do [ -f "$f" ] && git add -f "$f"; done; true
-          git diff --cached --quiet || (git commit -m "Atualiza planilha automática [skip ci]" && git pull --rebase -X theirs && git push)
+          bash guardar.sh "Atualiza planilha automática [skip ci]"
 
       # site: só Cloudflare Pages, com login (o GitHub Pages, aberto, foi desligado em 22/12/2026 a pedido do usuário)
       - name: Publicar na Cloudflare Pages
