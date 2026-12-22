@@ -1193,6 +1193,17 @@ def main(minutos):
                 plan = _ler(PLAN_AV, [])
             pre = bot.ler_planilha() if al else []
             for linha, linhas in al:
+                # coerência (pedido do usuário, 22/12): não alerta o lado OPOSTO de uma aposta ainda aberta no mesmo jogo
+                # (pré-jogo ou ao vivo; ex.: 76ers -4.5 no Q1 e Hornets -3.5 no Q3). Vai para quase entradas, para medir no dia 30.
+                contra = bot.contra_aberta(linha, pre + plan)
+                if contra:
+                    print(f"contra aposta aberta ({contra['selecao']}), sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+                    try:
+                        aovivo_nba.quase(avisados, f"contra|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
+                                         "contra aposta aberta")
+                    except Exception as ex:
+                        print(f"quase entrada: {ex}", flush=True)
+                    continue
                 # regra do projeto: a mesma aposta em no máximo N linhas (padrão 2 no basquete)
                 n_max = bot.limite_linhas(cfg, linha)
                 if n_max is not None and sum(bot.posicao(p) == bot.posicao(linha) for p in plan) >= n_max:

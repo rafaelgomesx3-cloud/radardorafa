@@ -168,7 +168,7 @@ def tentar(cfg, cands, plan, pre=()):
         jogo, fut = p["evento_id"], p["esporte"] == "Futebol"
         if uso["usadas"] >= teto or (fut and uso["futebol"] >= teto_fut) or uso["jogos"].get(jogo, 0) >= teto_jogo:
             continue
-        if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan):
+        if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan) or bot.contra_aberta(p, list(pre) + plan + [o[0] for o in out]):
             continue
         if not fut and sum(x["evento_id"] == jogo for x in plan + [o[0] for o in out]) >= 2:
             continue  # teto de entradas por jogo do basquete

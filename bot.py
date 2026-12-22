@@ -555,6 +555,24 @@ def resolver_conflitos(apostas, plan=()):
     return out
 
 
+def contra_aberta(a, abertas):
+    """Aposta pendente do mesmo jogo e grupo que aponta para o lado OPOSTO de a (ou None). Usada no ao vivo: o método
+    não se contradiz no meio do jogo (vitória/handicap de um time x do outro, Over x Under)."""
+    try:
+        k, d = (chave_jogo(a), grupo_conflito(a)), direcao(a)
+    except Exception:
+        return None
+    for p in abertas:
+        if p.get("resultado") != "pendente" or p is a:
+            continue
+        try:
+            if (chave_jogo(p), grupo_conflito(p)) == k and direcao(p) != d:
+                return p
+        except Exception:
+            continue
+    return None
+
+
 def dia_br(p):
     """Dia do jogo no horário de Brasília (jogo da NBA às 00:00 UTC conta no dia anterior)."""
     return (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - timedelta(hours=3)).date().isoformat()
