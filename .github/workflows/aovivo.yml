@@ -43,6 +43,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
-          for f in dados/favoritos.json dados/aovivo_avisados.json dados/planilha_aovivo.json dados/planilha_aovivo.csv dados/planilha_quase.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/fechamento.json dados/disponibilidade.json dados/push_estado.json dados/saude_aovivo.json dados/planilha_barradas.json dados/barradas_avisados.json dados/confirmacoes_aovivo.json dados/cota_semana.json dados/planilha_canto_limite.json; do [ -f "$f" ] && git add -f "$f"; done; true
+          for f in dados/favoritos.json dados/aovivo_avisados.json dados/planilha_aovivo.json dados/planilha_aovivo.csv dados/planilha_quase.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/fechamento.json dados/disponibilidade.json dados/push_estado.json dados/saude_aovivo.json dados/planilha_barradas.json dados/barradas_avisados.json dados/confirmacoes_aovivo.json dados/cota_semana.json dados/planilha_canto_limite.json dados/cs2/jogos.json dados/cs2/forca.json; do [ -f "$f" ] && git add -f "$f"; done; true
           [ -d dados/cantos ] && git add -f dados/cantos; true
           git diff --cached --quiet || (git commit -m "Monitor ao vivo [skip ci]" && git pull --rebase -X theirs && git push) || true

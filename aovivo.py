@@ -24,6 +24,7 @@ import aovivo_nba
 import tenis
 import coletor
 import contexto
+import cs2
 import fotos_cantos
 import futebol_perfil
 from analista import casar
@@ -970,7 +971,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, fotos_cantos.PASTA, canto_limite.ARQ) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, fotos_cantos.PASTA, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1272,6 +1273,7 @@ def main(minutos):
             canto_limite.marcar(despachar(cfg, canto_limite.alertas(cfg, _msg), avisados))
         except Exception as ex:
             print(f"canto limite (alerta): {ex}", flush=True)
+        cs2.em_paralelo(cfg)  # modo oculto: só anota
         espera = pausa(cfg)
         if espera != ritmo_ant:
             print(f"{datetime.now(timezone.utc):%H:%M} ritmo: {espera} s ({coletor.RITMO['jogos']} jogo(s) em andamento"
