@@ -102,12 +102,18 @@ const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>
   aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Entrada</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>"};
 const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", "A"); return !v ? "-" : v.includes("NAO") ? "NAO" : "APOSTAR"; };
 
+const _lidas = {};  // a mesma planilha pedida duas vezes na mesma atualização vira um acesso só
+function lerArq(nome) {
+  const m = _lidas[nome];
+  if (!m || Date.now() - m.t > 5000) _lidas[nome] = {t: Date.now(), p: fetch(nome + ".json", {cache: "no-store"})};
+  return _lidas[nome].p.then(r => r.clone());
+}
 async function carregar() {
   $("#status").textContent = "carregando...";
   try {
     const arq = (esporte === "Tênis" ? "planilha_tenis" : "planilha") + (modo === "pre" ? "" : "_aovivo");
     let r = LOCAL && modo === "pre" && esporte !== "Tênis" ? await fetch("/api/planilha", {cache: "no-store"}).catch(() => null) : null;
-    if (!r || !r.ok) r = await fetch(arq + ".json", {cache: "no-store"});
+    if (!r || !r.ok) r = await lerArq(arq);
     if (r.status === 401) return location.reload();  // a sessão acabou: volta para a tela de login
     todas = r.ok ? await r.json() : [];
     if (modo === "pre") $("#bOutros").classList.toggle("hid", !todas.some(p => !["Futebol", "Basquete"].includes(espDe(p))));
@@ -127,7 +133,7 @@ async function carregar() {
 }
 const ARQS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"];
 async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no cabeçalho
-  const ls = (await Promise.all(ARQS.map(a => fetch(a + ".json", {cache: "no-store"}).then(r => r.ok ? r.json() : []).catch(() => [])))).flat();
+  const ls = (await Promise.all(ARQS.map(a => lerArq(a).then(r => r.ok ? r.json() : []).catch(() => [])))).flat();
   const pr = ls, fech = pr.filter(p => FIM.includes(p.resultado));
   const g = fech.filter(p => VIT.includes(p.resultado)).length, pe = fech.filter(p => DER.includes(p.resultado)).length;
   const st = fech.reduce((s, p) => s + p.stake, 0), lu = fech.reduce((s, p) => s + p.lucro, 0);
@@ -269,7 +275,7 @@ async function novaVersao() {
 const tudo = () => { ultima = Date.now(); carregar(); geral(); novaVersao(); };
 document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ultima > 60 * 1000) tudo(); });
 window.addEventListener("pageshow", e => { if (e.persisted) tudo(); });
-tudo(); setInterval(tudo, 5 * 60 * 1000);
+tudo(); setInterval(() => { if (!document.hidden) tudo(); }, 5 * 60 * 1000);  // aba escondida não gasta acesso; ao voltar, atualiza
 </script>
 </body>
 </html>

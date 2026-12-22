@@ -9,7 +9,8 @@ import urllib.request
 from pathlib import Path
 
 SITE = "https://radardorafa.pages.dev/"
-ARQS = ("index.html", "apostas.json", "criterios.json", "planilha.json", "planilha_aovivo.json")
+ARQS = ("index.html", "versao.txt")
+PLANILHAS = ("planilha.json", "planilha_aovivo.json")  # vêm do GitHub na hora do acesso (functions/_middleware.js)
 
 
 def _robo():
@@ -24,7 +25,7 @@ def _robo():
 def aberto(site=SITE):
     """Arquivos que saem SEM login (não pode haver nenhum)."""
     out = []
-    for a in ("", "planilha.json", "planilha.csv", "criterios.json", "bandeiras/de.svg"):
+    for a in ("", "planilha.json", "planilha.csv", "criterios.json", "versao.txt"):
         try:
             urllib.request.urlopen(urllib.request.Request(site + a, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).close()
             out.append(f"{a or 'página'} aberto sem login")
@@ -42,6 +43,15 @@ def diferencas(site=SITE, pasta="web"):
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", **_robo()}), timeout=20) as r:
                 if r.read() != (Path(pasta) / a).read_bytes():
                     ruins.append(f"{a} desatualizado")
+        except Exception as e:
+            ruins.append(f"{a}: {type(e).__name__} {getattr(e, 'code', '')}".strip())
+    for a in PLANILHAS:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(site + a, headers={"User-Agent": "Mozilla/5.0", **_robo()}), timeout=20) as r:
+                if not isinstance(json.loads(r.read()), list):
+                    ruins.append(f"{a} inválida")
+                elif r.headers.get("X-Dados") != "github":
+                    ruins.append(f"{a}: o site não conseguiu ler do GitHub (mostra a cópia antiga)")
         except Exception as e:
             ruins.append(f"{a}: {type(e).__name__} {getattr(e, 'code', '')}".strip())
     return ruins
@@ -62,11 +72,34 @@ def avisar(ruins):
         print(f"aviso falhou: {type(e).__name__}")  # sem a mensagem: o tópico é secreto
 
 
+def versao(pasta="web"):
+    """Código do que obriga a publicar de novo: página, imagens, login e usuários (as planilhas não contam)."""
+    import hashlib
+    raiz, h = Path(__file__).resolve().parent, hashlib.sha256()
+    arqs = [p for p in Path(pasta).rglob("*") if p.is_file() and p.suffix not in (".json", ".csv", ".txt")]
+    for p in sorted(arqs, key=lambda p: p.as_posix()) + [Path(pasta) / "_routes.json", raiz / "functions" / "_middleware.js", raiz / "site_usuarios.js"]:
+        h.update(p.name.encode() + p.read_bytes())
+    return h.hexdigest()
+
+
+def precisa_publicar():
+    """Grava web/versao.txt e diz se o site no ar é outro. Na dúvida (site fora, erro), publica."""
+    v = versao()
+    Path("web/versao.txt").write_text(v, encoding="utf-8")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(SITE + "versao.txt", headers={"User-Agent": "Mozilla/5.0", **_robo()}), timeout=20) as r:
+            return r.read().decode() != v
+    except Exception:
+        return True
+
+
 if __name__ == "__main__":
+    if "--precisa" in sys.argv:
+        sys.exit(0 if precisa_publicar() else 1)
     for tentativa in range(4):  # a troca de versão pode levar alguns segundos
         ruins = diferencas() + aberto()
         if not ruins:
-            print("SITE OK: no ar, igual ao publicado e fechado para quem não tem login")
+            print("SITE OK: no ar, atualizado e fechado para quem não tem login")
             sys.exit(0)
         if tentativa < 3:
             time.sleep(10)

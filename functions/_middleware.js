@@ -53,6 +53,18 @@ async function entrar(request) {
   return r;
 }
 
+// As planilhas mudam dezenas de vezes por dia, e o plano grátis fala em 500 publicações por mês. Por isso elas vêm do repositório na
+// hora do acesso (cópia de até 2 min na Cloudflare); se o GitHub falhar, vale a cópia que foi junto na última publicação.
+const PLANILHAS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"].map(n => `/${n}.json`);
+async function planilha(rota) {
+  try {
+    const r = await fetch("https://raw.githubusercontent.com/rafaelgomesx3-cloud/radardorafa/main/dados" + rota,
+      { cf: { cacheTtlByStatus: { "200-299": 120, "400-599": 0 }, cacheEverything: true }, signal: AbortSignal.timeout(5000) });
+    const t = r.ok ? (await r.text()).trim() : "";
+    return t.startsWith("[") && t.endsWith("]") ? t : null;
+  } catch (e) { return null; }
+}
+
 export async function onRequest({ request, next }) {
   const rota = new URL(request.url).pathname;
   if (!DADOS.segredo) return new Response("Site em manutenção.", { status: 503, headers: BASE });  // sem cadastro, fecha: nunca abre
@@ -64,7 +76,9 @@ export async function onRequest({ request, next }) {
   }
   const robo = request.headers.get("X-Robo"), s = robo ? null : await sessao(request);
   if (s || (robo && igual(robo, await hmac("robo")))) {
-    const a = await next(), r = new Response(a.body, a);
+    const d = PLANILHAS.includes(rota) ? await planilha(rota) : null;
+    const a = d ? new Response(d, { headers: { "Content-Type": "application/json" } }) : await next(), r = new Response(a.body, a);
+    if (PLANILHAS.includes(rota)) r.headers.set("X-Dados", d ? "github" : "copia");
     r.headers.set("Cache-Control", "private, no-cache");
     r.headers.set("X-Robots-Tag", BASE["X-Robots-Tag"]);
     if (s && !s.longa) for (const c of await cookies(s.login, s.u, false)) r.headers.append("Set-Cookie", c);  // renova os 30 min
