@@ -1043,22 +1043,34 @@ FATO_FALSO = re.compile(r"\bfora de casa\b|\b(casa|mandante)\s*(/|e|ou|x)\s*fora
 FATO_DUVIDA = re.compile(r"\bduvida|\bquestionavel|\bpode (ficar|ser|desfalcar)|\bpossivel")
 
 
-# regra do usuário (22/12/2026): um jogador fora não dispensa a aposta; só time reserva ou cheio de desfalques
+# regra do usuário (22/12/2026): até 3 jogadores fora não dispensa a aposta; só time reserva ou 4+ desfalques, e se a odd não compensar
 FATO_OUTRO = re.compile(r"\b(adiad|cancelad|jogo suspenso|partida suspensa|demitid|chuva forte|vento forte|temporal|neve\b|gramado)")
 FATO_RESERVA = re.compile(r"\btime (de |todo )?(reserva|misto|alternativo)|\bescalacao (reserva|mista|alternativa)|\b(com|de|so|so com) (os |varios )?reservas\b|"
                           r"\bpoupa\w*( \w+){0,2} titulares\b|\btitulares( \w+){0,2} poupados\b")
-DESFALQUES_MIN = 3
+DESFALQUES_MIN = 4
 FORA_ESPN = re.compile(r"out|susp|injured reserve", re.I)  # situação na lista de lesões da ESPN
 
 
+def odd_compensa(p):
+    """Peso da odd: com a chance da IA, já descontados os desfalques, a odd ainda dá o EV mínimo? Sem os números, não."""
+    try:
+        prob = float(str(p.get("prob_final")).replace("%", "").replace(",", "."))
+        prob = prob / 100 if prob > 1 else prob
+        return prob * float(p["odd_analisada"]) - 1 >= carregar_config()["ev_minimo"] - 1e-9
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def desfalque_basta(p):
-    """O fato contra a aposta é maior que um ou dois jogadores fora? Vale time reserva/misto, DESFALQUES_MIN desfalques
+    """O fato contra a aposta é maior que poucos jogadores fora, e a odd não compensa? Vale time reserva/misto, DESFALQUES_MIN desfalques
     importantes confirmados no mesmo time (lista conferida em analista.conferir_desfalques) ou fato que não é de elenco."""
     t = unicodedata.normalize("NFKD", str(p.get("fato_contra") or "")).encode("ascii", "ignore").decode().lower()
     t = " ".join(t.split())
-    if FATO_OUTRO.search(t) or FATO_RESERVA.search(t):
+    if FATO_OUTRO.search(t):
         return True
-    return max((len(v) for v in (p.get("desfalques") or {}).values()), default=0) >= DESFALQUES_MIN
+    if odd_compensa(p):
+        return False
+    return bool(FATO_RESERVA.search(t)) or max((len(v) for v in (p.get("desfalques") or {}).values()), default=0) >= DESFALQUES_MIN
 
 
 def fato_concreto(txt):
@@ -1524,6 +1536,8 @@ if __name__ == "__main__":
     print(f"{r['eventos_analisados']} eventos, {len(r['apostas'])} value bets. Cota restante: {r['cota_restante']}")
     for a in r["apostas"][:20]:
         print(f"{a['ev']*100:5.1f}%  {a['odd']:>5}  (justa {a['odd_justa']})  {a['selecao']:<20} {a['jogo']:<35} {a['casa']}  R$ {a['stake']}")
+    if sem_odds:
+        r["erros"] = []  # erros da busca guardada são antigos; os desta rodada aparecem depois da coleta
     for e in r["erros"]:
         print("ERRO", e)
     # rodada pedida pelo monitor: só confere resultados e publica o site (não consulta Pinnacle/Unibet nem registra apostas)
@@ -1543,6 +1557,8 @@ if __name__ == "__main__":
             r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
             r["erros"] = r.get("erros", []) + errs
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
+            for e in errs:
+                print("ERRO", e)
             if usa_cota(cfg, sem_odds, sys.argv):
                 if sem_odds:
                     atualizar_cota(cfg, r)

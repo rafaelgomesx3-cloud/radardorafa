@@ -448,10 +448,12 @@ Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto c
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). O MÉTODO VEM PRIMEIRO: a aposta só chegou
 até você porque o preço justo mostrou valor. O padrão é APOSTAR. Use "NAO APOSTAR" somente com um FATO CONCRETO dos dados abaixo,
 de confiança alta ou média, que derrube o valor daquela linha, e escreva-o em "fato_contra" com a fonte.
-DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois): aprove, cite no resumo e baixe a
+DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois, nem três): aprove, cite no resumo e baixe a
 confiança se for o caso. Só derruba a aposta por elenco quando o time vai com RESERVAS/MISTO (titulares poupados, confirmado)
-ou está CHEIO DE DESFALQUES: 3 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, e isso
+ou está CHEIO DE DESFALQUES: 4 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, e isso
 vai contra a linha (time enfraquecido pode até ajudar um Under dele ou o adversário). Nesse caso cite os nomes no fato.
+PESO DA ODD: antes de reprovar por elenco, baixe a prob_final pelo efeito dos desfalques e refaça prob_final x odd - 1. Se a
+odd ainda paga o risco (EV de 2% ou mais), aprove; só reprove se nem a odd compensa. Diga isso no resumo.
 Em "desfalques" liste só titulares e jogadores importantes da rotação CONFIRMADOS fora (Out, suspenso, poupado); não liste
 dúvida, Day-To-Day, reserva pouco usado nem quem está fora há meses. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
 Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: nesses casos aprove e baixe a confiança.
@@ -696,7 +698,7 @@ def separar_pareceres(resposta, n, apostas=(), lesoes=()):
         except (TypeError, ValueError, AttributeError):
             continue
         if 1 <= i <= n and str(l.get("veredito") or "").strip():
-            out[i] = {**geral, **{c: l.get(c) for c in ("prob_final", "veredito", "odd_minima", "resumo", "fato_contra")},
+            out[i] = {**geral, "odd_analisada": apostas[i - 1].get("odd") if len(apostas) >= i else None, **{c: l.get(c) for c in ("prob_final", "veredito", "odd_minima", "resumo", "fato_contra")},
                       "confianca": _confianca(l.get("confianca") or resposta.get("confianca"), apostas[i - 1] if len(apostas) >= i else None)}
     if not out:
         raise RuntimeError("resposta sem veredito por linha")
