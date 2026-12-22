@@ -73,7 +73,9 @@ def narracao(evento_id, comentarios):
         if tipo:
             seg = (c.get("time") or {}).get("value")
             lances.append((tipo, x, y, x * 60 - 30 if seg is None else seg))
-    n["lances"], n["lida"] = lances, len(comentarios or []) > 5  # há ligas sem narração (Bélgica, Escócia, Turquia)
+    n["lances"], n["lida"] = lances, any("foul by" in t or t.startswith(("attempt", "corner,"))
+                                         for t in ((c.get("text") or "").lower() for c in comentarios or []))
+    # sem faltas e chutes é só o resumo (quase sempre em Bélgica, Escócia e Turquia): não traz as paradas, não dá para prever
 
 
 def acrescimo(v, tempo):
