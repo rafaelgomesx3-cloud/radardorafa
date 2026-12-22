@@ -1,12 +1,12 @@
 {
  "dia": "2026-12-22",
- "usadas": 9,
- "futebol": 1,
+ "usadas": 10,
+ "futebol": 2,
  "jogos": {
   "k1028562695": 2,
   "k1028562683": 4,
   "k1028562684": 2,
-  "k1028239157": 1
+  "k1028239157": 2
  },
  "log": [
   {
@@ -436,6 +436,19 @@
    "idade_velha": 316,
    "ev_novo": -0.3242,
    "idade_nova": 26,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T22:29:24",
+   "esporte": "Futebol",
+   "jogo": "Sporting Lisbon x Estoril",
+   "mercado": "escanteios",
+   "selecao": "Over 12.5",
+   "odd": 1.82,
+   "ev_velho": 0.0401,
+   "idade_velha": 186,
+   "ev_novo": null,
+   "idade_nova": null,
    "alertou": false
   }
  ]
