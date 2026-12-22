@@ -21,7 +21,7 @@ PIN = "https://guest.api.arcadia.pinnacle.com/0.1"
 KAMBI = "https://eu-offering-api.kambicdn.com/offering/v2018/ub"
 TZ_BR = timezone(timedelta(hours=-3))
 
-# 20 principais ligas: nome, id na Pinnacle, caminho na Kambi, chave da The Odds API (p/ analista/ESPN), código football-data
+# campeonatos acompanhados: nome, id na Pinnacle, caminho na Kambi, chave da The Odds API (p/ analista/ESPN), código football-data
 LIGAS = [
     ("Premier League", 1980, "football/england/premier_league", "soccer_epl", "E0"),
     ("Championship", 1977, "football/england/the_championship", "soccer_efl_champ", "E1"),
@@ -43,7 +43,41 @@ LIGAS = [
     ("Europa League", 2630, "football/europa_league", "soccer_uefa_europa_league", None),
     ("Conference League", 214101, "football/conference_league", "soccer_uefa_europa_conference_league", None),
     ("Libertadores", 1875, "football/copa_libertadores", "soccer_conmebol_copa_libertadores", None),
+    # 22/12/2026: 2ª divisão alemã e copas dos 10 países de liga mais forte (no fim: as ligas principais são coletadas antes)
+    ("2. Bundesliga", 1843, "football/germany/2__bundesliga", "soccer_germany_bundesliga2", "D2"),
+    ("FA Cup", 1979, "football/england/fa_cup", "soccer_fa_cup", None),
+    ("Copa da Liga Inglesa", 1982, "football/england/efl_cup", "soccer_england_efl_cup", None),
+    ("Copa do Rei", 2462, "football/spain/copa_del_rey", "soccer_spain_copa_del_rey", None),
+    ("Copa da Itália", 2147, "football/italy/coppa_italia", "soccer_italy_coppa_italia", None),
+    ("Copa da Alemanha", 2067, "football/germany/dfb_pokal", "soccer_germany_dfb_pokal", None),
+    ("Copa da França", 2032, "football/france/coupe_de_france", "soccer_france_coupe_de_france", None),
+    ("Taça de Portugal", 2384, "football/portugal/taca_de_portugal", "soccer_portugal_taca", None),
+    ("Copa da Holanda", 1930, "football/netherlands/knvb_beker", "soccer_netherlands_knvb_beker", None),
+    ("Copa do Brasil", 1833, "football/brazil/copa_do_brasil", "soccer_brazil_copa_do_brasil", None),
+    ("Copa da Bélgica", 1819, "football/belgium/beker_van_belgie", "soccer_belgium_cup", None),
+    ("Copa da Turquia", 2586, "football/turkey/turkiye_kupasi", "soccer_turkey_cup", None),
 ]
+# copas nacionais: param por semanas, e a Pinnacle responde 401 para liga parada. Várias recusas seguidas ligariam a pausa de
+# proteção e tirariam as ligas principais do ar; por isso o monitor só consulta a Pinnacle se a Unibet tiver jogo perto.
+COPAS = {l[3] for l in LIGAS[21:]}
+SO_COM_JOGO = COPAS | {"soccer_germany_bundesliga2"}
+SEM_ODDS_API = {"soccer_portugal_taca", "soccer_netherlands_knvb_beker", "soccer_brazil_copa_do_brasil", "soccer_belgium_cup", "soccer_turkey_cup"}
+_COM_JOGO = {}  # caminho na Kambi -> (hora, inícios dos jogos)
+
+
+def jogo_perto(kpath, horas=48):
+    """A Unibet tem jogo desta liga nas próximas `horas`? (lista guardada por 3 h)"""
+    t = time.monotonic()
+    if kpath not in _COM_JOGO or t - _COM_JOGO[kpath][0] > VAZIA_SEG:
+        try:
+            ini = [e["start"] for e in kambi_eventos(kpath) if e.get("homeName") and e.get("awayName")]
+        except EmDescanso:
+            return False
+        except Exception:
+            ini = []
+        _COM_JOGO[kpath] = (t, ini)
+    agora = datetime.now(timezone.utc)
+    return any(agora < datetime.fromisoformat(i.replace("Z", "+00:00")) <= agora + timedelta(hours=horas) for i in _COM_JOGO[kpath][1])
 # basquete: mesmo formato (sem código football-data)
 LIGAS_BASQ = [
     ("NBA", 487, "basketball/nba", "basketball_nba", None),
@@ -545,7 +579,7 @@ def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info, liga="nb
 
 
 def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
-    """Coleta as 20 ligas e devolve (apostas, eventos, erros) no formato do bot.py."""
+    """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py."""
     from analista import casar
     inicio_t = time.monotonic()
     agora = datetime.now(timezone.utc)

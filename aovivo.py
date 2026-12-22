@@ -49,7 +49,9 @@ def _ler(p, padrao):
 def atualizar_favoritos(fav):
     """Guarda a odd pré-jogo da Pinnacle de cada jogo das 20 ligas (antes de começar)."""
     agora = datetime.now(timezone.utc)
-    for nome, pin_id, *_ in coletor.LIGAS:
+    for nome, pin_id, kpath, sk, _ in coletor.LIGAS:
+        if sk in coletor.SO_COM_JOGO and not coletor.jogo_perto(kpath):
+            continue
         if coletor.liga_vazia(pin_id):
             continue  # liga parada: volta a ser consultada em 3 h
         try:

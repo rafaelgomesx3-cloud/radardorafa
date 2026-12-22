@@ -82,6 +82,9 @@ def ev_descontado(p):
 def evento_api(cfg, p, agora):
     """O jogo da aposta na lista da The Odds API (não gasta crédito), ou None."""
     sk = p["sport_key"]
+    import coletor
+    if sk in coletor.SEM_ODDS_API:
+        return None
     if sk not in _EVENTOS or agora - _EVENTOS[sk][0] > 1800:
         _EVENTOS[sk] = (agora, bot._get(f"/sports/{sk}/events", {"apiKey": cfg["api_key"]})[0])
     ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))

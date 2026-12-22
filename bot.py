@@ -33,7 +33,10 @@ PAIS_LIGA = {"soccer_epl": "gb-eng", "soccer_efl_champ": "gb-eng", "soccer_spl":
              "soccer_turkey_super_league": "tr", "soccer_brazil_campeonato": "br", "soccer_brazil_serie_b": "br",
              "soccer_argentina_primera_division": "ar", "soccer_usa_mls": "us", "soccer_mexico_ligamx": "mx", "basketball_nba": "us",
              "soccer_uefa_champs_league": "eu", "soccer_uefa_europa_league": "eu", "soccer_uefa_europa_conference_league": "eu",
-             "basketball_euroleague": "eu"}
+             "basketball_euroleague": "eu", "soccer_germany_bundesliga2": "de", "soccer_fa_cup": "gb-eng", "soccer_england_efl_cup": "gb-eng",
+             "soccer_spain_copa_del_rey": "es", "soccer_italy_coppa_italia": "it", "soccer_germany_dfb_pokal": "de",
+             "soccer_france_coupe_de_france": "fr", "soccer_portugal_taca": "pt", "soccer_netherlands_knvb_beker": "nl",
+             "soccer_brazil_copa_do_brasil": "br", "soccer_belgium_cup": "be", "soccer_turkey_cup": "tr"}
 
 
 def com_bandeira(liga, sport_key):
@@ -1264,6 +1267,9 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
         ini = datetime.fromisoformat(b["inicio"].replace("Z", "+00:00"))
         if jogo in uso["jogos"] or ini <= agora or ini.astimezone(TZ_BR).date() != hoje_br or (corte and ini > corte):
             return  # de manhã, o que começa depois do corte fica para a busca das 17:00
+        import coletor
+        if b["sport_key"] in coletor.SEM_ODDS_API:
+            return  # copa que a The Odds API não tem
         esp = b.get("esporte", "Futebol")
         melhor_ev = {}  # mercado da API -> quão perto do valor a Unibet chegou
         for it in g["itens"]:

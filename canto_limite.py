@@ -166,7 +166,10 @@ def contexto_jogo(v, tempo):
     if "rebaixamento" in txt:
         out.append("briga contra o rebaixamento")
     import analista
-    for g in contexto._tabela(analista.ESPN.get(sk, "")):
+    import coletor
+    if sk in coletor.COPAS:
+        out.append("copa nacional")
+    for g in contexto._tabela(analista.ESPN[sk]) if sk in analista.ESPN else []:
         nomes = [e["time"] for e in g]
         a, b = contexto.achar(casa, nomes), contexto.achar(fora, nomes)
         if a and b and a != b:
@@ -308,7 +311,11 @@ def cantos_do_jogo(s):
     mins = [re.match(r"\d+", (c.get("time") or {}).get("displayValue") or "") for c in s.get("commentary") or []
             if (c.get("text") or "").startswith("Corner,")]
     ok = tot is not None and len(mins) == tot and all(mins)
-    return {"FT": tot, "1T": sum(int(m[0]) <= 45 for m in mins) if ok else None}
+    ft = tot
+    import analista
+    if analista.teve_prorrogacao(s):  # o total oficial inclui a prorrogação: conta só até os 90 (com acréscimos)
+        ft = sum(int(m[0]) <= 90 for m in mins) if ok else None
+    return {"FT": ft, "1T": sum(int(m[0]) <= 45 for m in mins) if ok else None}
 
 
 def liquidar(agora=None):

@@ -38,6 +38,11 @@ ESPN = {"soccer_epl": "soccer/eng.1", "soccer_efl_champ": "soccer/eng.2", "socce
         "soccer_uefa_europa_league": "soccer/uefa.europa", "soccer_brazil_campeonato": "soccer/bra.1",
         "soccer_brazil_serie_b": "soccer/bra.2", "soccer_conmebol_copa_libertadores": "soccer/conmebol.libertadores",
         "soccer_spl": "soccer/sco.1", "soccer_usa_mls": "soccer/usa.1", "soccer_argentina_primera_division": "soccer/arg.1",
+        "soccer_germany_bundesliga2": "soccer/ger.2", "soccer_fa_cup": "soccer/eng.fa", "soccer_england_efl_cup": "soccer/eng.league_cup",
+        "soccer_spain_copa_del_rey": "soccer/esp.copa_del_rey", "soccer_italy_coppa_italia": "soccer/ita.coppa_italia",
+        "soccer_germany_dfb_pokal": "soccer/ger.dfb_pokal", "soccer_france_coupe_de_france": "soccer/fra.coupe_de_france",
+        "soccer_portugal_taca": "soccer/por.taca.portugal", "soccer_netherlands_knvb_beker": "soccer/ned.cup",
+        "soccer_brazil_copa_do_brasil": "soccer/bra.copa_do_brazil",  # copas da Bélgica e da Turquia: a ESPN não tem
         "soccer_mexico_ligamx": "soccer/mex.1", "soccer_uefa_europa_conference_league": "soccer/uefa.europa.conf",
         "basketball_nba": "basketball/nba", "mma_mixed_martial_arts": "mma/ufc"}
 FD = {"soccer_epl": "E0", "soccer_efl_champ": "E1", "soccer_spain_la_liga": "SP1", "soccer_italy_serie_a": "I1",
@@ -916,6 +921,13 @@ def _res_linha(diff):
             else "meia derrota" if diff > -0.3 else "perdeu")
 
 
+def teve_prorrogacao(s):
+    """Futebol: o jogo foi além dos 90 minutos? As apostas valem só o tempo normal (com os acréscimos)."""
+    c = s.get("header", {}).get("competitions", [{}])[0]
+    return (c.get("status", {}).get("type", {}).get("name") in ("STATUS_FINAL_AET", "STATUS_FINAL_PEN")
+            or any(len(x.get("linescores") or []) > 2 for x in c.get("competitors", [])))
+
+
 def resultado_espn(p):
     """Resultado final de uma aposta da planilha pela ESPN: (placar_txt, ganhou/perdeu/anulada) ou None."""
     if p.get("sport_key") == "basketball_euroleague":  # API oficial da EuroLeague no mesmo formato
@@ -944,7 +956,13 @@ def resultado_espn(p):
         est[lado] = {x["name"]: float(x["displayValue"]) for x in t.get("statistics", [])
                      if x.get("name") in ESTAT.values() and str(x.get("displayValue", "")).replace(".", "").isdigit()}
     merc, sel = p["mercado"], p["selecao"]
-    placar = f"{gc:g} x {gf:g}"
+    prorrogou = p.get("sport_key", "").startswith("soccer") and teve_prorrogacao(s)
+    if prorrogou:  # placar dos 90 minutos; as estatísticas da ESPN somam a prorrogação, então só valem os escanteios da narração
+        if any(len(lados[k].get("linescores") or []) < 2 for k in ("home", "away")):
+            return None
+        gc, gf = (sum(float(x.get("displayValue") or x.get("value") or 0) for x in lados[k]["linescores"][:2]) for k in ("home", "away"))
+        est = {}
+    placar = f"{gc:g} x {gf:g}" + (" (90 min)" if prorrogou else "")
     if merc in ("h2h_1t", "gols_1t", "spreads_1t"):  # futebol, 1º tempo: gols por tempo da ESPN
         g1 = {k: (c.get("linescores") or [None])[0] for k, c in lados.items()}
         if any(x is None or len(lados[k].get("linescores") or []) < 2 for k, x in g1.items()):
@@ -1007,6 +1025,9 @@ def resultado_espn(p):
             lado_txt, linha = sel.rsplit(" ", 1)
             a, b = est.get("home", {}).get(chave), est.get("away", {}).get(chave)
             valor = None if a is None or b is None else a + b
+            if prorrogou and base == "escanteios":
+                import canto_limite
+                valor = canto_limite.cantos_do_jogo(s)["FT"]
         if valor is None:
             return None
         placar += f" | {base}: {valor:g}"
