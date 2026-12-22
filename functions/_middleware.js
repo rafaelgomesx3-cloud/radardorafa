@@ -38,7 +38,30 @@ async function sessao(request) {
 const BASE = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer" };
 const json = (d, status) => new Response(JSON.stringify(d), { status, headers: { ...BASE, "Content-Type": "application/json" } });
 
-async function entrar(request) {
+// E-mail ao admin (Resend) só no PRIMEIRO acesso de cada usuário, em qualquer aparelho. Quem já entrou fica marcado no KV "AVISOS".
+// Sem o KV não envia, para nunca repetir; se o envio falhar, tenta de novo no próximo login. O dono não gera aviso.
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+async function primeiroAcesso(login, u, env) {
+  try {
+    const a = DADOS.aviso || {}, marca = "pa:" + login;
+    if (login === "dono" || !a.chave || !a.email || !env.AVISOS || await env.AVISOS.get(marca)) return;
+    const quando = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+    const r = await fetch(a.url || "https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + a.chave, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: "Radar do Rafa <onboarding@resend.dev>", to: [a.email], subject: `Radar do Rafa · Primeiro acesso: ${u.nome || login}`,
+        html: `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;color:#18233a"><p><b>${esc(u.nome || login)}</b> (${esc(login)}) entrou no Radar do Rafa pela primeira vez.</p>`
+          + (u.exp ? `<p>Acesso válido até ${new Date(u.exp).toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })}.</p>` : "")
+          + `<p style="color:#5f6b7f;font-size:13px">${esc(quando)} (Brasília)</p></div>`,
+      }),
+    });
+    if (r.ok) await env.AVISOS.put(marca, new Date().toISOString());
+    else console.log("aviso de primeiro acesso: HTTP " + r.status);
+  } catch (e) { console.log("aviso de primeiro acesso: " + e.name); }
+}
+
+async function entrar(request, env, waitUntil) {
   let d;
   try { d = await request.json(); } catch (e) { return json({ erro: "pedido" }, 400); }
   const login = String(d.u || "").trim().toLowerCase(), u = usuario(login);
@@ -48,6 +71,7 @@ async function entrar(request) {
     return json({ erro: "senha" }, 401);
   }
   if (vencido(u)) return json({ erro: "vencido", em: u.exp }, 403);
+  waitUntil(primeiroAcesso(login, u, env));  // não atrasa nem impede a entrada
   const r = json({ ok: true }, 200);
   for (const c of await cookies(login, u, !!d.lem)) r.headers.append("Set-Cookie", c);
   return r;
@@ -65,10 +89,10 @@ async function planilha(rota) {
   } catch (e) { return null; }
 }
 
-export async function onRequest({ request, next }) {
+export async function onRequest({ request, next, env, waitUntil }) {
   const rota = new URL(request.url).pathname;
   if (!DADOS.segredo) return new Response("Site em manutenção.", { status: 503, headers: BASE });  // sem cadastro, fecha: nunca abre
-  if (rota === "/entrar" && request.method === "POST") return entrar(request);
+  if (rota === "/entrar" && request.method === "POST") return entrar(request, env, waitUntil);
   if (rota === "/sair") {
     const r = new Response(null, { status: 303, headers: { ...BASE, Location: "/" } });
     for (const n of ["radar", "radar_curta"]) r.headers.append("Set-Cookie", `${n}=; Path=/; Max-Age=0; Secure; SameSite=Lax`);

@@ -93,6 +93,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           USUARIOS_SITE: ${{ secrets.USUARIOS_SITE }}   # login do site (usuarios_site.py)
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}         # e-mail no primeiro acesso de cada usuário
+          AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
         run: |
           python usuarios_site.py --gerar-modulo
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare ainda não configurada"; exit 0; fi
@@ -100,6 +102,11 @@ jobs:
           if [ "${{ github.event.schedule }}" != "0 9 * * *" ] && ! python conferir_site.py --precisa; then echo "Cloudflare: nada novo na página, publicação poupada"; exit 0; fi
           python conferir_site.py --precisa || true   # grava web/versao.txt
           npx --yes wrangler@4 pages project create radardorafa --production-branch main || true   # só cria na 1ª vez
+          # KV que lembra quem já entrou (e-mail só no primeiro acesso); precisa de "Workers KV Storage: Edit" no token
+          acha() { npx --yes wrangler@4 kv namespace list 2>/dev/null | python -c "import json,sys; t=sys.stdin.read(); i=t.find('['); print(next((n['id'] for n in json.loads(t[i:]) if n['title'].endswith('radar-avisos')),'') if i>=0 else '')" 2>/dev/null || true; }
+          ID=$(acha); if [ -z "$ID" ]; then npx --yes wrangler@4 kv namespace create radar-avisos >/dev/null 2>&1 || true; ID=$(acha); fi
+          printf 'name = "radardorafa"\npages_build_output_dir = "web"\ncompatibility_date = "2026-12-01"\n' > wrangler.toml
+          if [ -n "$ID" ]; then printf '\n[[kv_namespaces]]\nbinding = "AVISOS"\nid = "%s"\n' "$ID" >> wrangler.toml; echo "KV dos avisos: ligado"; else echo "KV dos avisos: sem permissão no token (e-mail de primeiro acesso não sai)"; fi
           npx --yes wrangler@4 pages deploy web --project-name radardorafa --branch main --commit-dirty=true --commit-message "site" && python limpar_publicacoes.py
 
       - name: Conferir o site na Cloudflare
