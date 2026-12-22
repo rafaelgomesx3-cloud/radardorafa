@@ -23,6 +23,7 @@ import aovivo_nba
 import tenis
 import coletor
 import contexto
+import fotos_cantos
 import futebol_perfil
 from analista import casar
 
@@ -510,6 +511,7 @@ def _stake(cfg, evp, odd):
 def checar(cfg, fav, avisados):
     _K_VOLTA.clear()
     d = coletor._json(KAMBI_LIVE)
+    fotos_cantos.comecar()
     pin = None
     alertas = []
     reais, sombra = (avisados, alertas), (barradas.AVISADOS, [])
@@ -535,6 +537,10 @@ def checar(cfg, fav, avisados):
         if reto:
             coletor.RITMO["jogos"] += 1
             registrar_momento(e, liga, minuto)
+            try:
+                fotos_cantos.ver(e, liga, minuto, gc, gf, HIST[ev["id"]][-1][1])
+            except Exception as ex:
+                print(f"foto dos cantos: {ex}", flush=True)
         mom = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
         if reto:  # jogo acompanhado de perto (chave paga): total de gols com preço atual
             relogio = live.get("matchClock") or {}
@@ -558,6 +564,10 @@ def checar(cfg, fav, avisados):
                 continue
             pk = cands[0]
             P = pin[pk]
+            try:
+                fotos_cantos.pinnacle(ev["id"], P)
+            except Exception as ex:
+                print(f"foto dos cantos: {ex}", flush=True)
             if acompanhado:
                 P = dict(P, gols={})  # os gols já foram vistos com o preço atual; aqui ficam os outros mercados
         # trava: a Pinnacle entrega cópias de até 15 min; com preço velho o Over parece ter valor sem ter
@@ -952,7 +962,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, fotos_cantos.PASTA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1232,6 +1242,10 @@ def main(minutos):
             push_resultados(cfg)
         except Exception as e:  # não marca como enviado: tenta de novo na próxima volta
             print(f"push resultados: {e}", flush=True)
+        try:  # por último, para não atrasar alerta nenhum
+            fotos_cantos.gravar(cfg, _K_VOLTA, kambi_totais_ao_vivo)
+        except Exception as ex:
+            print(f"foto dos cantos: {ex}", flush=True)
         espera = pausa(cfg)
         if espera != ritmo_ant:
             print(f"{datetime.now(timezone.utc):%H:%M} ritmo: {espera} s ({coletor.RITMO['jogos']} jogo(s) em andamento"
