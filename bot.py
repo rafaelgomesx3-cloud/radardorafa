@@ -238,6 +238,7 @@ def montar_resultado(apostas, eventos, chaves, restantes, usadas, erros, demo):
 ALERTADOS = RAIZ / "dados" / "alertados.json"
 PLANILHA = RAIZ / "dados" / "planilha.json"
 PLANILHA_CSV = RAIZ / "dados" / "planilha.csv"
+PRE_CORTADAS = RAIZ / "dados" / "pre_cortadas.json"
 
 
 def ler_planilha():
@@ -312,6 +313,67 @@ def cheio_basquete(cfg, p, plan):
         return False
     ch = chave_jogo(p)
     return sum(x.get("esporte") == "Basquete" and chave_jogo(x) == ch for x in plan) >= int(cfg.get("basquete_max_jogo", 2))
+
+
+def tipo_basquete(p):
+    """"pontos" (over/under do jogo, do time ou do tempo) ou "resultado" (vencedor e handicap)."""
+    return "pontos" if {"Over", "Under"} & set(p["selecao"].split()) else "resultado"
+
+
+def mesmo_tipo_basquete(p, plan):
+    """O jogo já tem aposta de basquete do mesmo tipo? (o valor daquele tipo já foi usado)"""
+    if p.get("esporte") != "Basquete":
+        return False
+    ch, t = chave_jogo(p), tipo_basquete(p)
+    return any(x.get("esporte") == "Basquete" and chave_jogo(x) == ch and tipo_basquete(x) == t for x in plan)
+
+
+def escolher_basquete(cfg, cands, plan, ev=lambda p: p.get("ev") or 0, pode=lambda p, aceitas: True):
+    """Regra do usuário (22/12/2026) para as vagas de cada jogo de basquete. cands = apostas novas aprovadas; plan = as que
+    já saíram. 1ª vaga: maior EV. Seguinte: o outro tipo; repete o tipo só sem outra opção ou com EV basquete_mesmo_tipo_ev
+    acima dela, e nunca se o tipo já tinha aposta antes (o valor já foi usado). Devolve as escolhidas, por EV."""
+    n, folga = int(cfg.get("basquete_max_jogo", 2)), cfg.get("basquete_mesmo_tipo_ev", 0.02)
+    jogos, out = {}, []
+    for p in sorted(cands, key=lambda p: -ev(p)):
+        jogos.setdefault(chave_jogo(p), []).append(p)
+    for ch, fila in jogos.items():
+        antes = [x for x in plan if x.get("esporte") == "Basquete" and chave_jogo(x) == ch]
+        usados, aceitas = {tipo_basquete(x) for x in antes}, []
+        while len(antes) + len(aceitas) < n:
+            livres = [p for p in fila if not any(p is x for x in aceitas) and tipo_basquete(p) not in usados and pode(p, aceitas)]
+            if not livres:
+                break
+            tem = {tipo_basquete(x) for x in aceitas}
+            outro = next((p for p in livres if tipo_basquete(p) not in tem), None)
+            mesmo = next((p for p in livres if tipo_basquete(p) in tem), None)
+            aceitas.append(mesmo if outro is None or (mesmo and ev(mesmo) - ev(outro) >= folga - 1e-9) else outro)
+        out += aceitas
+    return sorted(out, key=lambda p: -ev(p))
+
+
+def dividir_basquete(cfg, novas):
+    """Apostas novas do mesmo tipo no mesmo jogo dividem o valor de uma só (o da 1ª, de maior EV)."""
+    grupos = {}
+    for p in novas:
+        grupos.setdefault((chave_jogo(p), tipo_basquete(p)), []).append(p)
+    for ps in grupos.values():
+        if len(ps) > 1:
+            parte = ps[0]["stake"] / len(ps)
+            for p in ps:
+                p["stake_inteiro"], p["stake"] = p["stake"], round(min(p["stake"], parte), 2)
+                p["stake_pct"] = round(p["stake"] / cfg["banca"], 4)
+
+
+def anotar_cortadas(ps):
+    """Basquete pré-jogo cortado pelas vagas do jogo: só anota (sem resultado), para comparar com a regra antiga."""
+    try:
+        d = json.loads(PRE_CORTADAS.read_text(encoding="utf-8")) if PRE_CORTADAS.exists() else []
+        vistas = {chave_fech(p) for p in d}
+        novas = [dict(p) for p in ps if chave_fech(p) not in vistas]
+        if novas:
+            PRE_CORTADAS.write_text(json.dumps(d + novas, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:
+        print(f"cortadas do basquete: {e}")
 
 
 def limite_linhas(cfg, p):
@@ -414,7 +476,7 @@ def confirmadas_basquete(apostas, cfg):
 
 def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     """Basquete pré-jogo: 1 linha por posição, basquete_max_jogo por jogo e basquete_max_dia por dia, pela ordem do EV contra
-    a Pinnacle (o mercado não pesa; as barradas pela IA com fato concreto vão para o fim). Jogo que já começou e aposta já
+    a Pinnacle (as barradas pela IA com fato concreto vão para o fim); a escolha dentro do jogo é de escolher_basquete. Jogo que já começou e aposta já
     avisada no Telegram não saem e ocupam vaga. Devolve (plano, chaves cortadas)."""
     if not cfg.get("basquete_so_fortes", True):
         return plan, set()
@@ -428,23 +490,28 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     rodada = (rodada or agora).isoformat()
     livre = lambda p: (p["resultado"] == "pendente" and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora
                        and f"{p['jogo']}|{p['mercado']}|{p['selecao']}" not in avisadas and (p.get("registrada") or "") >= rodada)
-    pos, jogo, dia = set(), {}, {}
+    pos, dia = set(), {}
 
     def ocupa(p):
         pos.add(posicao(p))
-        jogo[chave_jogo(p)] = jogo.get(chave_jogo(p), 0) + 1
         dia[dia_br(p)] = dia.get(dia_br(p), 0) + 1
     for p in basq:
         if not livre(p):
             ocupa(p)
-    cortar = []
-    for p in sorted([p for p in basq if livre(p)], key=lambda p: (bool(p.get("ia_barrou") and p.get("ia_fato")), -(p.get("ev_pinnacle") or 0))):
-        ev = p.get("ev_pinnacle")  # apostas anteriores à regra não têm o campo: saem, e voltam na coleta se ainda valerem
-        if (ev is None or ev < cfg["ev_minimo"] or posicao(p) in pos or jogo.get(chave_jogo(p), 0) >= int(cfg.get("basquete_max_jogo", 2))
-                or dia.get(dia_br(p), 0) >= int(cfg.get("basquete_max_dia", 5))):
-            cortar.append(p)
-        else:
+    disputa = [p for p in basq if livre(p)]
+    # apostas anteriores à regra não têm ev_pinnacle: saem, e voltam na coleta se ainda valerem
+    boas = [p for p in disputa if p.get("ev_pinnacle") is not None and p["ev_pinnacle"] >= cfg["ev_minimo"] and posicao(p) not in pos]
+    nota = lambda p: p["ev_pinnacle"] - (1 if p.get("ia_barrou") and p.get("ia_fato") else 0)
+    escolhidas = escolher_basquete(cfg, boas, [p for p in basq if not livre(p)], nota,
+                                   lambda p, ac: all(posicao(p) != posicao(x) for x in ac))
+    ficam = []
+    for p in escolhidas:
+        if dia.get(dia_br(p), 0) < int(cfg.get("basquete_max_dia", 5)):
             ocupa(p)
+            ficam.append(p)
+    dividir_basquete(cfg, ficam)
+    cortar = [p for p in disputa if not any(p is x for x in ficam)]
+    anotar_cortadas([p for p in boas if not any(p is x for x in escolhidas)])
     if cortar:
         print(f"Basquete: {len(cortar)} aposta(s) fora das mais fortes do dia")
     ids = {id(p) for p in cortar}

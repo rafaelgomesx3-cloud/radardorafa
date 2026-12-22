@@ -1201,8 +1201,12 @@ def despachar(cfg, al, avisados):
     if not al:
         return []
     plan, pre, enviadas = _ler(PLAN_AV, []), bot.ler_planilha(), []
-    # basquete tem só 2 vagas por jogo: as de maior EV entram primeiro (futebol e canto limite seguem na ordem em que vieram)
-    al = [x for x in al if x[0].get("esporte") != "Basquete"] + sorted((x for x in al if x[0].get("esporte") == "Basquete"), key=lambda x: -x[0]["ev"])
+    # basquete tem só 2 vagas por jogo: bot.escolher_basquete decide quais (futebol e canto limite seguem na ordem em que vieram)
+    basq = sorted((x for x in al if x[0].get("esporte") == "Basquete"), key=lambda x: -x[0]["ev"])
+    vagas = bot.escolher_basquete(cfg, [x[0] for x in basq], pre + plan, pode=lambda p, ac: not bot.contra_aberta(p, pre + plan + ac))
+    bot.dividir_basquete(cfg, vagas)
+    na_vaga = {id(p) for p in vagas}
+    al = [x for x in al if x[0].get("esporte") != "Basquete"] + [x for x in basq if id(x[0]) in na_vaga] + [x for x in basq if id(x[0]) not in na_vaga]
     for linha, linhas in al:
         # coerência (pedido do usuário, 22/12): não alerta o lado OPOSTO de uma aposta ainda aberta no mesmo jogo
         # (pré-jogo ou ao vivo; ex.: 76ers -4.5 no Q1 e Hornets -3.5 no Q3). Vai para quase entradas, para medir no dia 30.
@@ -1215,10 +1219,11 @@ def despachar(cfg, al, avisados):
             except Exception as ex:
                 print(f"quase entrada: {ex}", flush=True)
             continue
-        if bot.cheio_basquete(cfg, linha, pre + plan):
-            print(f"limite de apostas por jogo, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+        if linha.get("esporte") == "Basquete" and id(linha) not in na_vaga:
+            motivo = "limite de apostas por jogo" if bot.cheio_basquete(cfg, linha, pre + plan) else "mesmo tipo já apostado no jogo"
+            print(f"{motivo}, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
             try:  # anota em silêncio, para medir se o limite ajuda
-                aovivo_nba.quase(avisados, f"limite|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha, "limite de apostas por jogo")
+                aovivo_nba.quase(avisados, f"limite|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha, motivo)
             except Exception as ex:
                 print(f"quase entrada: {ex}", flush=True)
             continue
@@ -1232,6 +1237,10 @@ def despachar(cfg, al, avisados):
         if livre < cfg.get("unidade", 100) * 0.2:
             print(f"teto {qual} atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
             continue
+        if linha.get("stake_inteiro"):
+            un = linha["stake"] / cfg.get("unidade", 100)
+            linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {un:.2g} un = R$ {linha['stake']:.0f} (valor dividido: 2 do mesmo tipo no jogo)", t), b)
+                      if "R$" in t and t.startswith("EV") else (t, b) for t, b in linhas]
         if linha["stake"] > livre:
             linha["stake_kelly"], linha["stake"] = linha["stake"], livre
             linha["stake_pct"] = round(livre / cfg["banca"], 4)
