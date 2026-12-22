@@ -217,7 +217,9 @@ def main():
             linhas += historico_ia.relatorio(bot.ler_planilha())
             linhas += risco_bloqueio()
             import barradas
+            import canto_limite
             linhas += barradas.resumo()
+            linhas += canto_limite.resumo()
     except Exception as e:
         print(f"histórico da IA: {e}")
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco

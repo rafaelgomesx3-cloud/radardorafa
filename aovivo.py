@@ -17,6 +17,7 @@ from pathlib import Path
 
 import acompanhar
 import barradas
+import canto_limite
 import confirmar
 import bot
 import aovivo_nba
@@ -135,10 +136,11 @@ def kambi_totais_ao_vivo(evento_id):
 def _kambi_totais_ao_vivo(evento_id):
     """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro) e "gols_1t"."""
     d = coletor._json(f"{coletor.KAMBI}/betoffer/event/{evento_id}.json?lang=en_GB&market=GB")
-    out = {"gols": {}, "escanteios": {}, "gols_1t": {}}
+    out = {"gols": {}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}}
     for b in d.get("betOffers", []):
         rot = b.get("criterion", {}).get("label")
-        campo = {"Total Goals": "gols", "Total Corners": "escanteios", "Total Goals - 1st Half": "gols_1t"}.get(rot)
+        campo = {"Total Goals": "gols", "Total Corners": "escanteios", "Total Goals - 1st Half": "gols_1t",
+                 "Total Corners - 1st Half": "escanteios_1t"}.get(rot)
         if not campo or b.get("suspended"):
             continue
         for o in b.get("outcomes", []):
@@ -962,7 +964,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, fotos_cantos.PASTA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, fotos_cantos.PASTA, canto_limite.ARQ) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1132,6 +1134,7 @@ def main(minutos):
                 try:
                     liquidar_quase()
                     liquidar_av(barradas.ARQ)
+                    canto_limite.liquidar()
                 except Exception as ex:
                     print(f"quase: {ex}", flush=True)
                 if n:
@@ -1243,7 +1246,7 @@ def main(minutos):
         except Exception as e:  # não marca como enviado: tenta de novo na próxima volta
             print(f"push resultados: {e}", flush=True)
         try:  # por último, para não atrasar alerta nenhum
-            fotos_cantos.gravar(cfg, _K_VOLTA, kambi_totais_ao_vivo)
+            fotos_cantos.gravar(cfg, _K_VOLTA, kambi_totais_ao_vivo, momento)
         except Exception as ex:
             print(f"foto dos cantos: {ex}", flush=True)
         espera = pausa(cfg)

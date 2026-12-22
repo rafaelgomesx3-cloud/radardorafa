@@ -8,6 +8,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
+import canto_limite
 import coletor
 
 PASTA = Path(__file__).resolve().parent / "dados" / "cantos"
@@ -38,7 +39,7 @@ def pinnacle(evento_id, P):
                       None if P.get("idade") is None else round(P["idade"]), P.get("cantos"))
 
 
-def gravar(cfg, prontas, consultar, agora=None):
+def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
     """Guarda a foto dos jogos que mudaram de minuto. `prontas`: odds da Unibet já consultadas nesta volta pelo monitor; as
     outras são consultadas aqui, no máximo cantos_foto_consultas por volta (para não pesar na Unibet nem atrasar alertas)."""
     if not LIDA[0] or not cfg.get("cantos_foto", True):
@@ -46,8 +47,11 @@ def gravar(cfg, prontas, consultar, agora=None):
     LIDA[0] = False
     agora = agora or datetime.now(coletor.TZ_BR)
     hora = agora.isoformat(timespec="seconds")
-    novos = sorted((i for i, v in VISTOS.items() if FEITA.get(i) != (v["per"], v["min"])), key=lambda i: COM_ODD.get(i, 0))
+    novos = sorted((i for i, v in VISTOS.items() if FEITA.get(i) != (v["per"], v["min"])), 
+                   key=lambda i: (not canto_limite.na_janela(VISTOS[i]), COM_ODD.get(i, 0)))  # janela do canto limite primeiro
     resta, inicio, linhas = cfg.get("cantos_foto_consultas", 8), time.monotonic(), []
+    odds = lambda K, campo: None if K is None else {f"{l:g}": [o.get("Over"), o.get("Under")] for l, o in sorted((K.get(campo) or {}).items())}
+    fotos = []
     for i in novos:
         K = prontas.get(i)
         if K is None and resta > 0 and time.monotonic() - inicio < 10:
@@ -60,9 +64,14 @@ def gravar(cfg, prontas, consultar, agora=None):
             COM_ODD[i] = time.monotonic()
         pin, idade, cantos_pin = PIN.get(i, (None, None, None))
         linhas.append({"hora": hora, **VISTOS[i],
-                       "uni": None if K is None else {f"{l:g}": [o.get("Over"), o.get("Under")] for l, o in sorted(K["escanteios"].items())},
+                       "uni": odds(K, "escanteios"), "uni_1t": odds(K, "escanteios_1t"),
                        "pin": pin, "pin_idade": idade, "pin_cantos": cantos_pin})
+        fotos.append((VISTOS[i], K))
         FEITA[i] = (VISTOS[i]["per"], VISTOS[i]["min"])
+    try:
+        canto_limite.rodar(cfg, fotos, momento)
+    except Exception as ex:
+        print(f"canto limite: {ex}", flush=True)
     ULTIMA.update(VISTOS)
     for i in [i for i in ULTIMA if i not in VISTOS]:  # saiu da lista ao vivo
         u = ULTIMA.pop(i)
