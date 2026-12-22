@@ -292,7 +292,9 @@ def pinnacle(liga_id):
 # ---------------------------------------------------------------- Kambi
 def kambi_eventos(caminho):
     d = _json(f"{KAMBI}/listView/{caminho}.json?lang=en_GB&market=GB&useCombined=true")
-    return [e["event"] for e in d.get("events", []) if e["event"].get("state") == "NOT_STARTED"]
+    # sem homeName/awayName = aposta de campeão da liga, não é jogo; _ofertas = odds da listagem (nomes.py confere o par)
+    return [{**e["event"], "_ofertas": e.get("betOffers", [])} for e in d.get("events", [])
+            if e["event"].get("state") == "NOT_STARTED" and e["event"].get("homeName") and e["event"].get("awayName")]
 
 
 def kambi_ofertas(evento):
@@ -581,6 +583,7 @@ def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info, liga="nb
 def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py."""
     from analista import casar
+    import nomes
     inicio_t = time.monotonic()
     agora = datetime.now(timezone.utc)
     fim_dia = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59).astimezone(timezone.utc)
@@ -604,6 +607,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
                 AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
+        semana = kev  # todos os jogos abertos: os nomes são aprendidos dias antes do jogo
         kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (fim_dia if so_hoje else agora + timedelta(days=7))]
         if not kev:
             continue
@@ -613,6 +617,10 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
         except Exception as e:
             erros.append(f"pinnacle {nome}: {e}")
             pin = {}
+        try:
+            nomes.aprender(nome, semana, list(pin.values()))
+        except Exception as e:
+            erros.append(f"nomes {nome}: {e}")
         for ke in kev:
             ini = datetime.fromisoformat(ke["start"].replace("Z", "+00:00"))
             pj = None

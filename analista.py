@@ -87,6 +87,7 @@ def casar(nome, opcoes, minimo=0.6):
     """Acha o nome equivalente em outra fonte (nomes de times variam entre sites)."""
     if not opcoes:
         return None
+    import nomes as nomes_
     alvo = ALIAS.get(_norm(nome), _norm(nome))
     tok = lambda s: {t for t in _norm(s).split() if t not in STOP} or set(_norm(s).split())
     melhor, nota = None, 0.0
@@ -95,6 +96,9 @@ def casar(nome, opcoes, minimo=0.6):
         ta, to = tok(alvo), tok(o)
         b = len(ta & to) / max(1, min(len(ta), len(to)))
         n = max(a, 0.5 * a + 0.5 * b)
+        no = _norm(o)  # nome idêntico, mesmo apelido ou par aprendido (nomes.py): certeza
+        if no and (no == _norm(nome) or ALIAS.get(no, no) == alvo or nomes_.par(_norm(nome), no)):
+            n = 1.0
         if n > nota:
             melhor, nota = o, n
     return melhor if nota >= minimo else None
