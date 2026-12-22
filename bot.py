@@ -305,6 +305,15 @@ def sem_duplicatas(plan, chave=lambda p: (p.get("evento_id"), p["mercado"], p["s
     return out
 
 
+def cheio_basquete(cfg, p, plan):
+    """Regra do usuário (22/12/2026): no máximo 2 apostas por jogo de basquete (basquete_max_jogo), pré-jogo e ao vivo somados,
+    contando cada linha, no mesmo mercado ou em mercados diferentes."""
+    if p.get("esporte") != "Basquete":
+        return False
+    ch = chave_jogo(p)
+    return sum(x.get("esporte") == "Basquete" and chave_jogo(x) == ch for x in plan) >= int(cfg.get("basquete_max_jogo", 2))
+
+
 def limite_linhas(cfg, p):
     """Regra do projeto: a mesma aposta (posição) entra em no máximo N linhas (padrão 2) nos esportes da lista e nos
     mercados novos do futebol (handicap, gols por time, 1º tempo), que têm muitas linhas quase iguais."""

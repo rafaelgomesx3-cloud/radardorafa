@@ -1136,6 +1136,8 @@ def despachar(cfg, al, avisados):
     if not al:
         return []
     plan, pre, enviadas = _ler(PLAN_AV, []), bot.ler_planilha(), []
+    # basquete tem só 2 vagas por jogo: as de maior EV entram primeiro (futebol e canto limite seguem na ordem em que vieram)
+    al = [x for x in al if x[0].get("esporte") != "Basquete"] + sorted((x for x in al if x[0].get("esporte") == "Basquete"), key=lambda x: -x[0]["ev"])
     for linha, linhas in al:
         # coerência (pedido do usuário, 22/12): não alerta o lado OPOSTO de uma aposta ainda aberta no mesmo jogo
         # (pré-jogo ou ao vivo; ex.: 76ers -4.5 no Q1 e Hornets -3.5 no Q3). Vai para quase entradas, para medir no dia 30.
@@ -1145,6 +1147,13 @@ def despachar(cfg, al, avisados):
             try:
                 aovivo_nba.quase(avisados, f"contra|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
                                  "contra aposta aberta")
+            except Exception as ex:
+                print(f"quase entrada: {ex}", flush=True)
+            continue
+        if bot.cheio_basquete(cfg, linha, pre + plan):
+            print(f"limite de apostas por jogo, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            try:  # anota em silêncio, para medir se o limite ajuda
+                aovivo_nba.quase(avisados, f"limite|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha, "limite de apostas por jogo")
             except Exception as ex:
                 print(f"quase entrada: {ex}", flush=True)
             continue
@@ -1228,6 +1237,11 @@ def main(minutos):
             al = checar(cfg, fav, avisados)
             if cfg.get("aovivo_nba", True):
                 try:
+                    por_jogo_nba.clear()  # vagas usadas = o que está na planilha (vale entre turnos; alerta barrado não ocupa vaga)
+                    for p in _ler(PLAN_AV, []):
+                        if p.get("esporte") == "Basquete" and str(p.get("evento_id", ""))[1:].isdigit():
+                            i = int(p["evento_id"][1:])
+                            por_jogo_nba[i] = por_jogo_nba.get(i, 0) + 1
                     al += aovivo_nba.checar(cfg, avisados, por_jogo_nba)
                     if cfg.get("aovivo_euroleague", True):
                         al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")

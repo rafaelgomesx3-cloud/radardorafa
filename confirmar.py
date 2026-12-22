@@ -173,7 +173,7 @@ def tentar(cfg, cands, plan, pre=()):
             continue
         if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan) or bot.contra_aberta(p, list(pre) + plan + [o[0] for o in out]):
             continue
-        if not fut and sum(x["evento_id"] == jogo for x in plan + [o[0] for o in out]) >= 2:
+        if bot.cheio_basquete(cfg, p, list(pre) + plan + [o[0] for o in out]):
             continue  # teto de entradas por jogo do basquete
         if not cabe(cfg, p, list(pre), plan + [o[0] for o in out]):
             p["confirmacao"] = "sem espaço no teto de exposição"
