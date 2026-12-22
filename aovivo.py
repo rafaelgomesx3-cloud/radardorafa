@@ -26,6 +26,7 @@ import coletor
 import contexto
 import cs2
 import fotos_cantos
+import linha_baixa
 import futebol_perfil
 from analista import casar
 
@@ -744,6 +745,13 @@ def checar(cfg, fav, avisados):
                         for evx, lx, ox, pjx in extras:
                             alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {lx:g}", ox, pjx, evx, minuto, gc, gf, mom), []))
 
+            # ---- CAÇADOR DE LINHAS BAIXAS: Over de cantos numa linha que a Pinnacle não oferece, abaixo da principal dela
+            if not decidido and "escanteios" not in por_campo:
+                try:
+                    alertas += _linha_baixa(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, avisados)
+                except Exception as ex:
+                    print(f"linha baixa: {ex}", flush=True)
+
         # ---- favorito / super favorito perdendo
         if not (cfg.get("aovivo_minuto_min", 10) <= minuto <= cfg.get("aovivo_minuto_max", 75)):
             continue
@@ -805,8 +813,34 @@ def checar(cfg, fav, avisados):
                             _msg(cfg, ("⭐ Super favorito" if tipo == "SUPER FAVORITO" else "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
                                  rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
     barradas.FILA += [x[0] for x in sombra[1]]
-    barradas.CANDS += sombra[1]
+    barradas.CANDS += [x for x in sombra[1] if x[0]["tipo"] != linha_baixa.TIPO]  # a Pinnacle não tem essa linha: não gasta crédito
     return reais[1]
+
+
+def _linha_baixa(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, avisados):
+    """Caçador de linhas baixas (linha_baixa.py): só Over, com os cantos da Unibet e da Pinnacle iguais e o momento confirmando."""
+    if not cfg.get("linha_baixa", True) or not P.get("cantos") or None in P["cantos"]:
+        return []
+    eid = e["event"]["id"]
+    snap = HIST[eid][-1][1] if HIST.get(eid) else {}
+    if (snap.get("cantos_c"), snap.get("cantos_f")) != tuple(P["cantos"]):
+        return []  # uma das casas ainda não contou o último canto: a linha pareceria baixa sem ser
+    achou = linha_baixa.cacar(cfg, K["escanteios"], P["escanteios"], sum(P["cantos"]))
+    chave = f"{eid}|escanteios|Over|{P['cantos']}"  # a mesma do alerta comum: um aviso por contagem de cantos
+    if not achou or chave in avisados or chave.replace("|Over|", "|Under|") in avisados:
+        return []
+    linha, odd, evp, pj, ref, principal = achou
+    cfg = dict(cfg, aovivo_ev_minimo=cfg.get("linha_baixa_ev_minimo", 0.05),
+               aovivo_aposta_maxima_pct=cfg.get("linha_baixa_aposta_maxima_pct", 0.01))
+    reg = _linha(cfg, e, liga, linha_baixa.TIPO, "escanteios", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom)
+    reg.update(linha_ref=ref, linha_principal=principal, cantos_alerta=sum(P["cantos"]))
+    if not momento_ok(mom, "escanteios", "Over"):
+        if mom and not (mom["verm_c"] or mom["verm_f"]):
+            quase(avisados, f"{chave}|baixa", reg, "momento do jogo")
+        return []
+    avisados.append(chave)
+    return [(reg, _msg(cfg, "🎯 Linha baixa de cantos", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} escanteios", odd, pj, evp,
+                       f"Pinnacle trabalha com {principal:g}; {sum(P['cantos'])} cantos até agora; " + _motivo_mom(mom, "Over")))]
 
 
 def _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados):
