@@ -840,16 +840,33 @@ def enviar_whatsapp(cfg, texto):
 
 
 def enviar_telegram(cfg, texto_html):
-    """Envia mensagem pelo seu bot do Telegram (API oficial, grátis)."""
-    token, chat = cfg.get("telegram_token", "").strip(), str(cfg.get("telegram_chat_id", "")).strip()
-    if not token or not chat:
+    """Envia mensagem pelo seu bot do Telegram (API oficial, grátis).
+    telegram_chat_id aceita vários números separados por vírgula: cada um recebe no chat pessoal.
+    Se um destinatário falhar, os outros recebem mesmo assim; só dá erro se nenhum receber."""
+    token = cfg.get("telegram_token", "").strip()
+    chats = [c for c in re.split(r"[,;\s]+", str(cfg.get("telegram_chat_id", ""))) if c]
+    if not token or not chats:
         raise RuntimeError("Preencha telegram_token e telegram_chat_id.")
-    dados = urllib.parse.urlencode({"chat_id": chat, "text": texto_html, "parse_mode": "HTML",
-                                    "disable_web_page_preview": "true"}).encode()
-    with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", dados, timeout=30) as r:
-        resp = json.loads(r.read().decode("utf-8"))
-    if not resp.get("ok"):
-        raise RuntimeError("Telegram recusou: " + str(resp.get("description")))
+    erros = []
+    for n, chat in enumerate(chats, 1):
+        dados = urllib.parse.urlencode({"chat_id": chat, "text": texto_html, "parse_mode": "HTML",
+                                        "disable_web_page_preview": "true"}).encode()
+        try:
+            with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", dados, timeout=30) as r:
+                resp = json.loads(r.read().decode("utf-8"))
+            if not resp.get("ok"):
+                raise RuntimeError(str(resp.get("description")))
+        except Exception as e:  # sem expor o número do chat nem o token no log
+            msg = str(e).replace(token, "***")
+            try:
+                msg = json.loads(e.read().decode("utf-8")).get("description") or msg  # ex.: "chat not found", "bot was blocked"
+            except Exception:
+                pass
+            erros.append(f"destinatário {n}: {msg}")
+    if erros:
+        print("Telegram: " + "; ".join(erros))
+        if len(erros) == len(chats):
+            raise RuntimeError("Telegram recusou: " + "; ".join(erros))
 
 
 def enviar_ntfy(cfg, linhas, prioridade=3):
