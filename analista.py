@@ -937,6 +937,12 @@ def resultado_espn(p):
         lados = {k: {"score": g[o]["score"], "linescores": [{"value": (g[o].get("partials") or {}).get(f"partials{i}") or 0} for i in range(1, 5)]}
                  for k, o in (("home", "local"), ("away", "road"))}
         s = {}
+    elif p.get("sport_key", "").startswith("soccer") and p["sport_key"] not in ESPN:  # copas da Bélgica e da Turquia: placar da Unibet
+        import fotos_cantos
+        s = fotos_cantos.resumo_unibet(p.get("evento_id"))
+        if not s:
+            return None
+        lados = {c["homeAway"]: c for c in s["header"]["competitions"][0]["competitors"]}
     else:
         liga, eid = espn_evento({"sport_key": p.get("sport_key", ""), "inicio": p["inicio"],
                                  "casa_time": p["casa_time"], "fora_time": p["fora_time"]})
@@ -1005,6 +1011,9 @@ def resultado_espn(p):
     if merc == "escanteios_1t":
         import canto_limite
         valor = canto_limite.cantos_do_jogo(s)["1T"]
+        if valor is None:
+            import fotos_cantos
+            valor = fotos_cantos.cantos_vistos(p.get("evento_id"), "1T")
         if valor is None:
             return None
         lado_txt, linha = sel.rsplit(" ", 1)

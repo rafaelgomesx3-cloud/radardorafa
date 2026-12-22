@@ -44,6 +44,12 @@ ACR_MEDIA = {"1T": 2.49, "FT": 4.73}
 EFEITO = {"1T": 0.12, "FT": 0.145}  # quanto cada minuto acima da média acelera o canto
 ACR_BOM = {"1T": 3, "FT": 5}  # só alerta com pelo menos isto de acréscimo (config canto_limite_acrescimo_min)
 TAXA_ACR = {"1T": .1175, "FT": .1325}  # chance por minuto anunciado: 1 - exp(-taxa x minutos)
+# Sem narração (Bélgica, Escócia, Turquia, 2. Bundesliga, várias copas): estimativa do fim do jogo só com gols e cartões do 2º tempo e
+# placar, vistos na Unibet. Em 1.259 jogos, com cada liga fora do treino: "5,5 ou mais" acerta placa de 5+ em 73% (94 jogos) e o
+# ganho na chance de canto não se confirmou. Por isso só anota, nunca alerta nem mexe na chance. No 1º tempo não prevê nada.
+EST_CONST = {79: 4.42, 80: 4.4, 81: 4.39, 82: 4.38, 83: 4.37, 84: 4.36, 85: 4.35, 86: 4.34, 87: 4.32, 88: 4.31, 89: 4.29, 90: 4.15}
+EST_PESOS = {"gols": .12, "amar": .15, "verm": .87, "d0": -.22, "d1": .41, "d3": -1.25}
+EST_BOM = 5.5
 FILA = []      # entradas desta volta, à espera do envio
 NARRACAO = {}  # evento -> {"lances": [(tipo, minuto, minuto de acréscimo, segundo)], "placa": {"1T": (minutos, relógio em que foi vista)}}
 PERIODO = {"FIRST_HALF": "1T", "SECOND_HALF": "FT"}
@@ -111,6 +117,18 @@ def acrescimo(v, tempo):
          "gols": q("gol"), "amar": q("amar"), "verm": q("verm"), "d0": dif == 0, "d1": dif == 1, "d3": dif >= 3}
     return round(min(max(ACR_CONST[tempo][T] + sum(p * f[k] for k, p in ACR_PESOS[tempo].items())
                          + ACR_LIGA[tempo].get(_liga_espn(v["liga"]), 0), 0), 12), 1), "previsto"
+
+
+def estimado(v, tempo):
+    """Acréscimo estimado sem narração (só fim do jogo), ou None se o monitor não viu o fim do 1º tempo."""
+    import fotos_cantos
+    a = (fotos_cantos._placares().get(str(v["id"])) or {}).get("1T") or {}
+    if tempo != "FT" or v["min"] + 1 not in EST_CONST or not a.get("ok") or not a.get("amar") or not v.get("amar"):
+        return None
+    dif = abs(v["placar"][0] - v["placar"][1])
+    f = {"gols": sum(v["placar"]) - sum(a["placar"]), "amar": sum(v["amar"]) - sum(a["amar"]), "verm": 0,
+         "d0": dif == 0, "d1": dif == 1, "d3": dif >= 3}  # com expulsão a entrada já é descartada
+    return round(min(max(EST_CONST[v["min"] + 1] + sum(p * f[k] for k, p in EST_PESOS.items()), 0), 12), 1)
 
 
 def _liga_espn(liga):
@@ -221,6 +239,7 @@ def avaliar(cfg, v, K, mom, plan):
         return None
     ident = f"k{v['id']}"
     acr = acrescimo(v, tempo)
+    est = None if acr else estimado(v, tempo)
     boa = bool(acr and acr[0] >= (cfg.get("canto_limite_acrescimo_min") or ACR_BOM)[tempo])  # bom acréscimo: esta pode alertar
     alto = ev > cfg.get("desajuste_ev_maximo", 0.25)  # EV acima do teto do projeto: só anota, para medir
     boa = boa and not alto
@@ -231,7 +250,7 @@ def avaliar(cfg, v, K, mom, plan):
             "liga": v["liga"], "sport_key": SPORT.get(v["liga"], ""), "evento_id": ident, "jogo": v["jogo"], "casa_time": casa,
             "fora_time": fora, "mercado": "canto_limite", "tempo": tempo, "selecao": f"Over {linha:g}", "linha": linha, "odd": odd,
             "odd_justa": round(1 / p, 3), "prob": round(p, 3), "ev": round(ev, 4), "motivo": motivo, "minuto": v["min"],
-            "acrescimo": acr and acr[0], "acrescimo_tipo": acr and acr[1], "boa": boa, "ev_alto": alto,
+            "acrescimo": acr and acr[0], "acrescimo_tipo": acr and acr[1], "acrescimo_estimado": est, "boa": boa, "ev_alto": alto,
             "placar_alerta": f"{v['placar'][0]} x {v['placar'][1]}", "resultado": "pendente", "lucro_unidade": 0.0}
 
 
@@ -253,6 +272,8 @@ def rodar(cfg, fotos, momento):
         if a:
             try:
                 a["contexto"] = contexto_jogo(v, a["tempo"])
+                if a["acrescimo_estimado"] is not None:
+                    a["contexto"].append("sem narração, estimado " + ("5,5+" if a["acrescimo_estimado"] >= EST_BOM else "menos de 5,5"))
             except Exception as ex:  # contexto nunca segura o alerta
                 print(f"canto limite, contexto: {ex}", flush=True)
             plan.append(a)
@@ -334,6 +355,9 @@ def liquidar(agora=None):
                     total = cantos_do_jogo(s)[p["tempo"]]
         except Exception:
             pass
+        if total is None:
+            import fotos_cantos
+            total = fotos_cantos.cantos_vistos(p["evento_id"], p["tempo"])  # sem narração ou sem ESPN: contagem da Unibet
         if total is not None:
             g = total > p["linha"]
             p.update(cantos=total, resultado="ganhou" if g else "perdeu", lucro_unidade=round(p["odd"] - 1, 3) if g else -1.0)
