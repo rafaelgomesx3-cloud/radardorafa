@@ -274,7 +274,9 @@ def main():
     if "--guardar" in sys.argv:  # fica no repositório para a análise do dia 30 (não vai ao Telegram)
         pasta = Path("dados/relatorios")
         pasta.mkdir(parents=True, exist_ok=True)
-        (pasta / f"{hoje}.txt").write_text("\n".join(t for t, _ in linhas) + "\n", encoding="utf-8")
+        # o cron do GitHub atrasa: rodada de madrugada (antes das 6h) fecha o dia anterior
+        dia_rel = (datetime.now(bot.TZ_BR) - timedelta(hours=6)).date()
+        (pasta / f"{dia_rel}.txt").write_text("\n".join(t for t, _ in linhas) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
