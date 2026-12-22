@@ -262,6 +262,58 @@ def coletar_espn(a):
 _tab_nba = {}
 
 
+NBA_SIGLA = dict(x.split("=") for x in ("ATL=Hawks|BOS=Celtics|CLE=Cavaliers|NOP=Pelicans|CHI=Bulls|DAL=Mavericks|DEN=Nuggets|GSW=Warriors|HOU=Rockets|"
+                 "LAC=Clippers|LAL=Lakers|MIA=Heat|MIL=Bucks|MIN=Timberwolves|BKN=Nets|NYK=Knicks|ORL=Magic|IND=Pacers|PHI=76ers|PHX=Suns|POR=Trail Blazers|"
+                 "SAC=Kings|SAS=Spurs|OKC=Thunder|TOR=Raptors|UTA=Jazz|MEM=Grizzlies|WAS=Wizards|DET=Pistons|CHA=Hornets").split("|"))
+_LISTA_NBA = {}
+
+
+def lista_nba(inicio):
+    """Lista oficial da NBA do dia do jogo: {apelido do time: {"titulares", "confirmado", "ativos", "fora"}}. Os inativos e os
+    titulares confirmados saem cerca de 30 min antes do jogo."""
+    dia = (datetime.fromisoformat(inicio.replace("Z", "+00:00")) - timedelta(hours=5)).strftime("%Y%m%d")
+    if dia not in _LISTA_NBA:
+        d = json.loads(_get(f"https://stats.nba.com/js/data/leaders/00_daily_lineups_{dia}.json", 15, {"Referer": "https://www.nba.com/"}))
+        out = {}
+        for g in d.get("games", []):
+            for lado in ("homeTeam", "awayTeam"):
+                ps = (g.get(lado) or {}).get("players") or []
+                conf = [p for p in ps if p.get("lineupStatus") == "Confirmed"]
+                tit = [p["playerName"] for p in conf if p.get("position")]
+                out[NBA_SIGLA.get(g[lado].get("teamAbbreviation"), "?")] = {
+                    "confirmado": len(tit) >= 5, "titulares": tit if len(tit) >= 5 else [p["playerName"] for p in ps if p.get("position")],
+                    "ativos": [p["playerName"] for p in conf if p.get("rosterStatus") == "Active"],
+                    "fora": [p["playerName"] for p in conf if p.get("rosterStatus") == "Inactive"]}
+        _LISTA_NBA[dia] = out
+    return _LISTA_NBA[dia]
+
+
+def aplicar_lista_nba(info, a, lista):
+    """Escalação oficial no lugar da dúvida da ESPN: quem está inativo vira "Out" e quem foi liberado deixa de ser dúvida. Só
+    acrescenta inativo que a ESPN não citou se for líder do time (os outros são reservas e contratos de duas vias)."""
+    les, esc = list(info.get("lesoes") or []), []
+    lideres = " ".join(_norm(x) for x in info.get("basq_principais") or [])
+    for nome in (a["casa_time"], a["fora_time"]):
+        t = next((v for k, v in lista.items() if nome.endswith(k)), None)
+        if not t:
+            continue
+        if t["titulares"]:
+            esc.append(f"{nome} (titulares {'confirmados' if t['confirmado'] else 'prováveis'}, NBA): " + ", ".join(t["titulares"]))
+        fora, ativos, vistos = {_norm(x): x for x in t["fora"]}, {_norm(x) for x in t["ativos"]}, set()
+        for i, l in enumerate(les):
+            time_, _, resto = l.partition(": ")
+            jog = _norm(resto.rpartition(" - ")[0])
+            if casar(nome, [time_], 0.7) and jog in fora:
+                vistos.add(jog)
+                les[i] = f"{time_}: {fora[jog]} - Out (confirmado na lista oficial da NBA)"
+            elif casar(nome, [time_], 0.7) and jog in ativos:
+                les[i] = f"{time_}: {resto.rpartition(' - ')[0]} - Liberado para jogar (lista oficial da NBA)"
+        les += [f"{nome}: {x} - Out (confirmado na lista oficial da NBA)" for k, x in fora.items() if k not in vistos and k in lideres]
+    info["lesoes"] = les
+    if esc:
+        info["escalacoes"] = esc
+
+
 def principais_nba(liga, tid, nome, ano):
     """"Time: Jogador (28.0 pontos), ..." com os líderes da temporada: 2 maiores pontuadores, 1º em assistências e 1º em rebotes."""
     try:
@@ -775,7 +827,7 @@ def montar_prompt(linhas_jogo, dados):
                           ("[alta] Mando de campo: em casa x fora, gols depois dos 75' e público (ESPN)", "mando"),
                           ("[alta] Árbitro (football-data; faltas/cartões por jogo = jogo picado ou corrido)", "arbitro"),
                           ("[alta] Últimos 5 jogos (ESPN)", "ultimos_5"), ("[alta] Tabela (ESPN)", "tabela"),
-                          ("[alta] Lesões (ESPN)", "lesoes"), ("[alta] Escalações confirmadas (ESPN)", "escalacoes"),
+                          ("[alta] Lesões (ESPN)", "lesoes"), ("[alta] Escalações (confirmadas, ou prováveis se indicado)", "escalacoes"),
                           ("[alta] Gols e xG recentes (football-data.co.uk)", "xg"), ("[média] Força Elo (clubelo.com)", "elo"),
                           ("Notícias (grau de confiança de cada fonte entre colchetes)", "noticias")):
         if a.get("esporte") == "Basquete" and chave in ("tabela", "xg", "elo", "mando", "arbitro"):
@@ -786,7 +838,7 @@ def montar_prompt(linhas_jogo, dados):
 
 
 # ---------------------------------------------------------------- orquestração
-def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo):
+def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao=False):
     """Jogos para a IA analisar agora (uma análise por jogo, com todas as linhas dele), em ordem de prioridade."""
     jogos = {}
     for k in resumo:
@@ -804,7 +856,7 @@ def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo):
         perto = h <= float(cfg.get("revisao_janela_horas", 6))
         # reanálise perto do jogo (escalação/lesões): só se o parecer tem mais de 3 h e ainda não viu a escalação
         rever = perto and idade >= 3 and not any(resumo[k].get("com_escalacao") for k in ks)
-        if not falta and not rever:
+        if not falta and not rever and not escalacao:
             continue
         itens.append(((not falta, not perto, resumo[ks[0]]["selo"] != "confirmada", -resumo[ks[0]]["ev_ajustado"]), ks))
     itens.sort(key=lambda t: t[0])
@@ -812,9 +864,10 @@ def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo):
     return [ks for _, ks in itens[:n]]
 
 
-def enriquecer(res, cfg, revisao=False, pendentes=()):
+def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
     """Calcula mercado/modelo para todas as apostas e pede parecer da IA para as melhores.
     revisao=True: roda ao longo do dia, sem buscar odds; reanalisa jogos das próximas horas (escalação/lesões).
+    escalacao=True: 20 min antes do jogo, reanalisa tudo o que recebeu (só os jogos com aposta pendente).
     pendentes: apostas da planilha ainda sem parecer que já saíram da busca; recebem o parecer em p["analise"]."""
     from bot import chave_jogo
     antigos = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") or {} for a in res["apostas"]}
@@ -851,7 +904,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
                   "basq_eficiencia", "basq_principais", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
-    fila = fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo)
+    fila = fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao)
     n = len(fila)
     for i, ks in enumerate(fila):
         if time.monotonic() - INICIO > LIMITE_SEG:
@@ -897,6 +950,10 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
                 info.update(basquete_espn(a))
             except Exception as e:
                 print(f"    ESPN basquete: {e}")
+            try:
+                aplicar_lista_nba(info, a, lista_nba(a["inicio"]))
+            except Exception as e:  # sem a lista oficial, vale a lista de lesões da ESPN
+                print(f"    lista oficial da NBA: {e}")
         info["xg"] = xg_recente(a, info.get("pares"))
         info["elo"] = elo(a)
         try:
@@ -917,7 +974,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=()):
                 if velho and velho != por_linha[j]["veredito"]:
                     resumo[k]["mudou_de"] = velho
                 resumo[k].update({"parecer": por_linha[j], "ia": fonte_ia, "analisado_em": datetime.now(timezone.utc).isoformat(),
-                                  "com_escalacao": bool(info.get("escalacoes"))})
+                                  "com_escalacao": any("confirmados" in x for x in info.get("escalacoes") or [])})
             try:  # guarda cada sugestão para medir a assertividade da IA; se falhar, não atrapalha a análise
                 import historico_ia
                 historico_ia.guardar([historico_ia.registro(unicas[k], resumo[k]) for j, k in enumerate(ks, 1) if j in por_linha])

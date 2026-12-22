@@ -1567,7 +1567,23 @@ if __name__ == "__main__":
                 print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR, coletor.ESCANTEIOS_PIN, coletor.AGENDA if coletor.AGENDA_COMPLETA else None)}")
         except Exception as e:
             print(f"API grátis falhou: {e}")
-    if "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
+    if "--escalacao" in sys.argv and sem_odds and not r["demo"]:
+        # pedida pelo monitor 20 min antes do jogo: a IA revê as apostas pendentes com a escalação; sem coleta e sem créditos
+        import analista
+        agora_ = datetime.now(timezone.utc)
+        perto = [p for p in ler_planilha() if p["resultado"] == "pendente"
+                 and timedelta(0) < datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - agora_ <= timedelta(minutes=45)]
+        try:
+            print(f"Lista oficial da NBA: {len(analista.lista_nba(agora_.isoformat()))} times", flush=True)
+        except Exception as e:
+            print(f"Lista oficial da NBA indisponível: {e}", flush=True)
+        ks = {(chave_jogo(p), p["mercado"], p["selecao"]) for p in perto}
+        parte = {"apostas": [a for a in r["apostas"] if (chave_jogo(a), a["mercado"], a["selecao"]) in ks]}
+        if perto:
+            analista.enriquecer(parte, cfg, revisao=True, pendentes=perto, escalacao=True)
+            print(f"Pareceres da IA anotados na planilha: {anotar_pareceres(parte['apostas'] + perto)}")
+        print(f"Revisão da escalação: {len(perto)} aposta(s) em jogos que vão começar")
+    elif "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
         import analista
         agora_ = datetime.now(timezone.utc)
         pend = [p for p in ler_planilha() if p["resultado"] == "pendente" and not p.get("veredito_ia")

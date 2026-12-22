@@ -15,6 +15,10 @@ on:
         description: "Só atualizar planilhas e site (sem odds pagas e sem IA)"
         type: boolean
         default: false
+      escalacao:
+        description: "20 min antes do jogo: IA revê as apostas pendentes com a escalação (sem coleta de odds)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["web/**", "functions/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "historico_ia.py", "clv.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "tenis.py", "config.json", ".github/workflows/bot.yml"]
@@ -61,13 +65,14 @@ jobs:
         run: |
           mkdir -p dados
           if [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds --so-publicar"
+          elif [ "${{ inputs.escalacao }}" = "true" ]; then FLAGS="--sem-odds --so-publicar --escalacao"
           elif [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
           elif [ "${{ github.event.schedule }}" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
           elif [ "${{ github.event.schedule }}" = "0 15 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
           else FLAGS="--alertar --analisar"; fi
           if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
           # tênis (odds grátis: Pinnacle + Kambi): busca pré-jogo em toda rodada agendada; no push só confere resultados
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ]; then python tenis.py --liquidar || true
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ] || [ "${{ inputs.escalacao }}" = "true" ]; then python tenis.py --liquidar || true
           else python tenis.py --pre --alertar || true; fi
           python bot.py --auto $FLAGS --publicar web
           # relatório do dia guardado em dados/relatorios (não vai ao Telegram), uma vez por dia (rodada das 23:15 de Brasília = 02:15 UTC)

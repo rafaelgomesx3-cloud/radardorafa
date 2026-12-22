@@ -1179,6 +1179,32 @@ def republicar(sh, motivo):
 _ULT_PUB = -1e9
 
 
+def revisar_escalacao(cfg, avisados, sh=None, agora=None):
+    """20 min antes de cada jogo com aposta pré-jogo pendente, pede a revisão da IA com a escalação (a da NBA sai ~30 min
+    antes). Uma vez por horário de jogo; se já há rodada na fila, tenta de novo na próxima volta."""
+    import os
+    import subprocess
+    if sh is None and not os.environ.get("GITHUB_ACTIONS"):
+        return False
+    antes = cfg.get("escalacao_min_antes", 20)
+    agora = agora or datetime.now(timezone.utc)
+    falta = lambda p: (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - agora).total_seconds() / 60
+    horas = {p["inicio"] for p in bot.ler_planilha() if antes and p["resultado"] == "pendente" and 4 <= falta(p) <= antes}
+    novas = [h for h in sorted(horas) if f"escalacao|{h}" not in avisados]
+    if not novas:
+        return False
+    sh = sh or (lambda *a: subprocess.run(a, cwd=RAIZ, capture_output=True, text=True, timeout=60))
+    f = sh("gh", "run", "list", "--workflow", "bot.yml", "-L", "10", "--json", "status", "-q", ".[].status")
+    if f.returncode == 0 and any(x in ("pending", "queued", "waiting", "requested") for x in f.stdout.split()):
+        return False
+    r = sh("gh", "workflow", "run", "bot.yml", "-f", "escalacao=true")
+    print("revisão da escalação:", "pedida" if r.returncode == 0 else r.stderr.strip()[:200], flush=True)
+    if r.returncode == 0:
+        avisados += [f"escalacao|{h}" for h in novas]
+        AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
+    return r.returncode == 0
+
+
 def salvar_saude():
     try:
         coletor.guardar_saude(SAUDE)
@@ -1290,6 +1316,10 @@ def main(minutos):
             atualizar_favoritos(fav)
             ult_fav = time.monotonic()
             print(f"{datetime.now(timezone.utc):%H:%M} favoritos conhecidos: {len(fav)}", flush=True)
+        try:
+            revisar_escalacao(cfg, avisados)
+        except Exception as e:
+            print(f"revisão da escalação: {e}", flush=True)
         if time.monotonic() - ult_fech > 5 * 60:
             try:
                 capturar_fechamento()
