@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-22T11:35:35.850375+00:00",
+ "atualizado": "2026-12-22T15:45:13.513507+00:00",
  "demo": false,
- "eventos_analisados": 32,
+ "eventos_analisados": 10,
  "esportes": [],
  "apostas": [
   {
@@ -21,22 +21,22 @@
    "mercado": "totals",
    "selecao": "Over 221.5",
    "odd": 1.97,
-   "odd_justa": 1.852,
-   "prob": 0.54,
-   "ev": 0.0638,
-   "stake": 164.47,
-   "stake_pct": 0.0164,
-   "unidades": 1.64,
+   "odd_justa": 1.863,
+   "prob": 0.5367,
+   "ev": 0.0572,
+   "stake": 147.47,
+   "stake_pct": 0.0147,
+   "unidades": 1.47,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 221.5": 1.909,
-     "Under 221.5": 1.971
+     "Over 221.5": 1.926,
+     "Under 221.5": 1.952
     },
     "prob_justa": {
-     "Over 221.5": 0.5082,
-     "Under 221.5": 0.4918
+     "Over 221.5": 0.5035,
+     "Under 221.5": 0.4965
     },
     "melhores": {
      "Over 221.5": {
@@ -57,10 +57,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5082,
+    "p_mercado": 0.5035,
     "p_modelo": null,
-    "p_final": 0.5082,
-    "ev_ajustado": 0.0012,
+    "p_final": 0.5035,
+    "ev_ajustado": -0.0082,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -128,302 +128,20 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Pace projetado ~99.7 posses → total esperado ~224 pts (ESPN – alta)",
-      "Raptors com Scottie Barnes e Kawhi Leonard fora (ESPN – alta)",
-      "Wizards em casa 5-8, últimos 5 jogos 2‑3‑0‑0‑1 (ESPN – alta)"
+      "Scottie Barnes (Raptors) está fora (knee) – ESPN [alta]",
+      "Kawhi Leonard (Raptors) está fora (knee) – ESPN [alta]",
+      "Tristan Vukcevic e Justin Champagnie (Wizards) estão fora – ESPN [alta]"
      ],
-     "analise": "O ritmo de jogo indica um total próximo a 224 pontos, favorecendo o over. As ausências de Barnes e Leonard reduzem o potencial ofensivo dos Raptors, pressionando ainda mais o total. O Wizards tem desempenho irregular em casa, mas ainda tem capacidade de pontuar acima da média. O over 219.5 apresenta leve vantagem de valor.",
-     "prob_final": 0.508,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.969,
-     "resumo": "Sem valor – Over 221.5",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T15:02:07.628530+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Washington Wizards x Toronto Raptors",
-   "inicio": "2026-12-23T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754425",
-   "sport_key": "basketball_nba",
-   "casa_time": "Washington Wizards",
-   "fora_time": "Toronto Raptors",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 223.5",
-   "odd": 2.16,
-   "odd_justa": 2.032,
-   "prob": 0.4921,
-   "ev": 0.063,
-   "stake": 135.68,
-   "stake_pct": 0.0136,
-   "unidades": 1.36,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 223.5": 2.1,
-     "Under 223.5": 1.794
-    },
-    "prob_justa": {
-     "Over 223.5": 0.4594,
-     "Under 223.5": 0.5406
-    },
-    "melhores": {
-     "Over 223.5": {
-      "odd": 2.16,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 223.5": {
-      "odd": 1.7,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 226.4,
-     "prob_over_perfil": 0.5685
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4594,
-    "p_modelo": null,
-    "p_final": 0.4594,
-    "ev_ajustado": -0.0077,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
-     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
-    ],
-    "tabela": [
-     "Toronto: ?º, ? pts em ? jogos, saldo ?",
-     "Washington: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
-     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
-     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
-     "Washington Wizards: Justin Champagnie - Out (Foot)",
-     "Washington Wizards: Jamir Watkins - Out (Knee)",
-     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
-     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
-     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
-     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
-     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
-     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
-     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
-    ],
-    "basq_quartos": [
-     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
-     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] What Washington Wizards Can Prove vs. Cavaliers, Injured Raptors",
-     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
-     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
-     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
-     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
-     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
-     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado ~99.7 posses → total esperado ~224 pts (ESPN – alta)",
-      "Raptors com Scottie Barnes e Kawhi Leonard fora (ESPN – alta)",
-      "Wizards em casa 5-8, últimos 5 jogos 2‑3‑0‑0‑1 (ESPN – alta)"
-     ],
-     "analise": "O ritmo de jogo indica um total próximo a 224 pontos, favorecendo o over. As ausências de Barnes e Leonard reduzem o potencial ofensivo dos Raptors, pressionando ainda mais o total. O Wizards tem desempenho irregular em casa, mas ainda tem capacidade de pontuar acima da média. O over 219.5 apresenta leve vantagem de valor.",
-     "prob_final": 0.459,
+     "analise": "Washington tem ritmo ligeiramente inferior e saldo negativo, enquanto Toronto apresenta leve saldo positivo. As ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo dos Raptors, e os Wizards também perdem Vukcevic e Champagnie. O ritmo projetado (~99,7 posses) indica um total próximo de 224 pontos, porém as lesões de pontuadores chave diminuem a probabilidade de superar as linhas de Over. Assim, as apostas em Over apresentam pouco ou nenhum valor.",
+     "prob_final": 0.503,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.179,
-     "resumo": "Sem valor – Over 223.5",
-     "fato_contra": "Scottie Barnes está fora (knee) – ESPN (alta)",
-     "confianca": "alta"
+     "odd_minima": 1.97,
+     "resumo": "Sem valor - Over 221.5 não recomendado",
+     "fato_contra": "Scottie Barnes (Raptors) está fora (knee) – ESPN",
+     "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T15:02:07.628543+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Washington Wizards x Toronto Raptors",
-   "inicio": "2026-12-23T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754425",
-   "sport_key": "basketball_nba",
-   "casa_time": "Washington Wizards",
-   "fora_time": "Toronto Raptors",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 222.5",
-   "odd": 2.06,
-   "odd_justa": 1.938,
-   "prob": 0.516,
-   "ev": 0.0629,
-   "stake": 148.33,
-   "stake_pct": 0.0148,
-   "unidades": 1.48,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 222.5": 2.0,
-     "Under 222.5": 1.877
-    },
-    "prob_justa": {
-     "Over 222.5": 0.4836,
-     "Under 222.5": 0.5164
-    },
-    "melhores": {
-     "Over 222.5": {
-      "odd": 2.06,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 222.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 226.4,
-     "prob_over_perfil": 0.5915
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4836,
-    "p_modelo": null,
-    "p_final": 0.4836,
-    "ev_ajustado": -0.0037,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
-     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
-    ],
-    "tabela": [
-     "Toronto: ?º, ? pts em ? jogos, saldo ?",
-     "Washington: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
-     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
-     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
-     "Washington Wizards: Justin Champagnie - Out (Foot)",
-     "Washington Wizards: Jamir Watkins - Out (Knee)",
-     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
-     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
-     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
-     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
-     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
-     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
-     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
-    ],
-    "basq_quartos": [
-     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
-     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] What Washington Wizards Can Prove vs. Cavaliers, Injured Raptors",
-     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
-     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
-     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
-     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
-     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
-     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado ~99.7 posses → total esperado ~224 pts (ESPN – alta)",
-      "Raptors com Scottie Barnes e Kawhi Leonard fora (ESPN – alta)",
-      "Wizards em casa 5-8, últimos 5 jogos 2‑3‑0‑0‑1 (ESPN – alta)"
-     ],
-     "analise": "O ritmo de jogo indica um total próximo a 224 pontos, favorecendo o over. As ausências de Barnes e Leonard reduzem o potencial ofensivo dos Raptors, pressionando ainda mais o total. O Wizards tem desempenho irregular em casa, mas ainda tem capacidade de pontuar acima da média. O over 219.5 apresenta leve vantagem de valor.",
-     "prob_final": 0.484,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.066,
-     "resumo": "Sem valor – Over 222.5",
-     "fato_contra": "Scottie Barnes está fora (knee) – ESPN (alta)",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T15:02:07.628539+00:00",
+    "analisado_em": "2026-12-22T15:46:13.263737+00:00",
     "com_escalacao": false
    }
   },
@@ -444,22 +162,22 @@
    "mercado": "totals",
    "selecao": "Over 219.5",
    "odd": 1.81,
-   "odd_justa": 1.705,
-   "prob": 0.5866,
-   "ev": 0.0618,
-   "stake": 190.85,
-   "stake_pct": 0.0191,
-   "unidades": 1.91,
+   "odd_justa": 1.713,
+   "prob": 0.5838,
+   "ev": 0.0566,
+   "stake": 174.82,
+   "stake_pct": 0.0175,
+   "unidades": 1.75,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 219.5": 1.746,
-     "Under 219.5": 2.17
+     "Over 219.5": 1.758,
+     "Under 219.5": 2.15
     },
     "prob_justa": {
-     "Over 219.5": 0.556,
-     "Under 219.5": 0.444
+     "Over 219.5": 0.5519,
+     "Under 219.5": 0.4481
     },
     "melhores": {
      "Over 219.5": {
@@ -480,28 +198,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.556,
+    "p_mercado": 0.5519,
     "p_modelo": null,
-    "p_final": 0.556,
-    "ev_ajustado": 0.0063,
+    "p_final": 0.5519,
+    "ev_ajustado": -0.0011,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado ~99.7 posses → total esperado ~224 pts (ESPN – alta)",
-      "Raptors com Scottie Barnes e Kawhi Leonard fora (ESPN – alta)",
-      "Wizards em casa 5-8, últimos 5 jogos 2‑3‑0‑0‑1 (ESPN – alta)"
-     ],
-     "analise": "O ritmo de jogo indica um total próximo a 224 pontos, favorecendo o over. As ausências de Barnes e Leonard reduzem o potencial ofensivo dos Raptors, pressionando ainda mais o total. O Wizards tem desempenho irregular em casa, mas ainda tem capacidade de pontuar acima da média. O over 219.5 apresenta leve vantagem de valor.",
-     "prob_final": 0.556,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.799,
-     "resumo": "Marginal – Over 219.5",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T15:02:07.628517+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
      "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
@@ -522,19 +224,9 @@
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
     ],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] What Washington Wizards Can Prove vs. Cavaliers, Injured Raptors",
-     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
-     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
-     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
-     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
-     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
-     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?"
+    "contexto_tabela": [
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
     ],
     "basq_eficiencia": [
      "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
@@ -557,16 +249,323 @@
      "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
      "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
     ],
+    "basq_quartos": [
+     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Yahoo Sports] What Washington Wizards Can Prove vs. Cavaliers, Injured Raptors",
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
+     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Scottie Barnes (Raptors) está fora (knee) – ESPN [alta]",
+      "Kawhi Leonard (Raptors) está fora (knee) – ESPN [alta]",
+      "Tristan Vukcevic e Justin Champagnie (Wizards) estão fora – ESPN [alta]"
+     ],
+     "analise": "Washington tem ritmo ligeiramente inferior e saldo negativo, enquanto Toronto apresenta leve saldo positivo. As ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo dos Raptors, e os Wizards também perdem Vukcevic e Champagnie. O ritmo projetado (~99,7 posses) indica um total próximo de 224 pontos, porém as lesões de pontuadores chave diminuem a probabilidade de superar as linhas de Over. Assim, as apostas em Over apresentam pouco ou nenhum valor.",
+     "prob_final": 0.552,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.81,
+     "resumo": "Marginal - Over 219.5 não recomendado devido a ausências de principais pontuadores",
+     "fato_contra": "Scottie Barnes (Raptors) está fora (knee) – ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T15:46:13.263719+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "inicio": "2026-12-23T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754425",
+   "sport_key": "basketball_nba",
+   "casa_time": "Washington Wizards",
+   "fora_time": "Toronto Raptors",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 223.5",
+   "odd": 2.16,
+   "odd_justa": 2.045,
+   "prob": 0.4891,
+   "ev": 0.0565,
+   "stake": 121.74,
+   "stake_pct": 0.0122,
+   "unidades": 1.22,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 223.5": 2.12,
+     "Under 223.5": 1.781
+    },
+    "prob_justa": {
+     "Over 223.5": 0.4551,
+     "Under 223.5": 0.5449
+    },
+    "melhores": {
+     "Over 223.5": {
+      "odd": 2.16,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 223.5": {
+      "odd": 1.7,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 226.4,
+     "prob_over_perfil": 0.5685
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.4551,
+    "p_modelo": null,
+    "p_final": 0.4551,
+    "ev_ajustado": -0.017,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
+     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
+    ],
+    "tabela": [
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Washington: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
+     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
+     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
+     "Washington Wizards: Justin Champagnie - Out (Foot)",
+     "Washington Wizards: Jamir Watkins - Out (Knee)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
+    ],
+    "escalacoes": [],
     "contexto_tabela": [
      "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
      "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
+     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
+     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
+     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
     ],
     "basq_quartos": [
      "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
      "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
     ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Yahoo Sports] What Washington Wizards Can Prove vs. Cavaliers, Injured Raptors",
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
+     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Scottie Barnes (Raptors) está fora (knee) – ESPN [alta]",
+      "Kawhi Leonard (Raptors) está fora (knee) – ESPN [alta]",
+      "Tristan Vukcevic e Justin Champagnie (Wizards) estão fora – ESPN [alta]"
+     ],
+     "analise": "Washington tem ritmo ligeiramente inferior e saldo negativo, enquanto Toronto apresenta leve saldo positivo. As ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo dos Raptors, e os Wizards também perdem Vukcevic e Champagnie. O ritmo projetado (~99,7 posses) indica um total próximo de 224 pontos, porém as lesões de pontuadores chave diminuem a probabilidade de superar as linhas de Over. Assim, as apostas em Over apresentam pouco ou nenhum valor.",
+     "prob_final": 0.455,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.16,
+     "resumo": "Sem valor - Over 223.5 não recomendado",
+     "fato_contra": "Scottie Barnes (Raptors) está fora (knee) – ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T15:46:13.263744+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "inicio": "2026-12-23T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754425",
+   "sport_key": "basketball_nba",
+   "casa_time": "Washington Wizards",
+   "fora_time": "Toronto Raptors",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 222.5",
+   "odd": 2.06,
+   "odd_justa": 1.95,
+   "prob": 0.5127,
+   "ev": 0.0562,
+   "stake": 132.62,
+   "stake_pct": 0.0133,
+   "unidades": 1.33,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 222.5": 2.02,
+     "Under 222.5": 1.862
+    },
+    "prob_justa": {
+     "Over 222.5": 0.479,
+     "Under 222.5": 0.521
+    },
+    "melhores": {
+     "Over 222.5": {
+      "odd": 2.06,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 222.5": {
+      "odd": 1.77,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 226.4,
+     "prob_over_perfil": 0.5915
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.479,
+    "p_modelo": null,
+    "p_final": 0.479,
+    "ev_ajustado": -0.0133,
+    "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
-    "mudou_de": "NAO APOSTAR"
+    "ultimos_5": [
+     "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
+     "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
+    ],
+    "tabela": [
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Washington: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Washington Wizards: Will Riley - Day-To-Day (Toe)",
+     "Washington Wizards: Tre Johnson - Day-To-Day (Knee)",
+     "Washington Wizards: Tristan Vukcevic - Out (Hip)",
+     "Washington Wizards: Justin Champagnie - Out (Foot)",
+     "Washington Wizards: Jamir Watkins - Out (Knee)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
+     "Toronto Raptors: ritmo ~99.8 posses/jogo | ataque 112.2 pts/100 posses | defesa 111.8 sofridos/100 | saldo +0.4/100 | eFG 52.1% | TS 55.8% | 3PT 33.6% | perdas 12.6% das posses | reb. ofensivos 13.1 | lances livres tentados 25.8/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Washington Wizards 99.7 x Toronto Raptors 99.8; ritmo médio) -> projeção Washington Wizards 110 x 114 Toronto Raptors = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Washington Wizards: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Washington Wizards (mandante): 10-19 | em casa 5-8 | fora 5-11 | últimos 10 3-7 | sequência L1 | 108.8 feitos x 115.2 sofridos | posição para playoffs 14",
+     "Toronto Raptors (visitante): 12-16 | em casa 7-8 | fora 5-8 | últimos 10 5-5 | sequência W2 | 111.9 feitos x 111.5 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 50.2% x visitante 49.8% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
+     "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
+    ],
+    "basq_quartos": [
+     "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Yahoo Sports] What Washington Wizards Can Prove vs. Cavaliers, Injured Raptors",
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Raptors Give Timeline for Scottie Barnes Injury Return",
+     "[média] [19/12 | Sports Illustrated] Does Jakob Poeltl's Injury Force the Raptors to Make a Trade?"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Scottie Barnes (Raptors) está fora (knee) – ESPN [alta]",
+      "Kawhi Leonard (Raptors) está fora (knee) – ESPN [alta]",
+      "Tristan Vukcevic e Justin Champagnie (Wizards) estão fora – ESPN [alta]"
+     ],
+     "analise": "Washington tem ritmo ligeiramente inferior e saldo negativo, enquanto Toronto apresenta leve saldo positivo. As ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo dos Raptors, e os Wizards também perdem Vukcevic e Champagnie. O ritmo projetado (~99,7 posses) indica um total próximo de 224 pontos, porém as lesões de pontuadores chave diminuem a probabilidade de superar as linhas de Over. Assim, as apostas em Over apresentam pouco ou nenhum valor.",
+     "prob_final": 0.479,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.06,
+     "resumo": "Sem valor - Over 222.5 não recomendado",
+     "fato_contra": "Scottie Barnes (Raptors) está fora (knee) – ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T15:46:13.263741+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -586,22 +585,22 @@
    "mercado": "totals",
    "selecao": "Over 220.5",
    "odd": 1.88,
-   "odd_justa": 1.775,
-   "prob": 0.5633,
-   "ev": 0.0591,
-   "stake": 167.8,
-   "stake_pct": 0.0168,
-   "unidades": 1.68,
+   "odd_justa": 1.785,
+   "prob": 0.5603,
+   "ev": 0.0534,
+   "stake": 151.62,
+   "stake_pct": 0.0152,
+   "unidades": 1.52,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 220.5": 1.82,
-     "Under 220.5": 2.06
+     "Over 220.5": 1.833,
+     "Under 220.5": 2.04
     },
     "prob_justa": {
-     "Over 220.5": 0.532,
-     "Under 220.5": 0.468
+     "Over 220.5": 0.5277,
+     "Under 220.5": 0.4723
     },
     "melhores": {
      "Over 220.5": {
@@ -622,10 +621,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.532,
+    "p_mercado": 0.5277,
     "p_modelo": null,
-    "p_final": 0.532,
-    "ev_ajustado": 0.0002,
+    "p_final": 0.5277,
+    "ev_ajustado": -0.008,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -693,20 +692,20 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Pace projetado ~99.7 posses → total esperado ~224 pts (ESPN – alta)",
-      "Raptors com Scottie Barnes e Kawhi Leonard fora (ESPN – alta)",
-      "Wizards em casa 5-8, últimos 5 jogos 2‑3‑0‑0‑1 (ESPN – alta)"
+      "Scottie Barnes (Raptors) está fora (knee) – ESPN [alta]",
+      "Kawhi Leonard (Raptors) está fora (knee) – ESPN [alta]",
+      "Tristan Vukcevic e Justin Champagnie (Wizards) estão fora – ESPN [alta]"
      ],
-     "analise": "O ritmo de jogo indica um total próximo a 224 pontos, favorecendo o over. As ausências de Barnes e Leonard reduzem o potencial ofensivo dos Raptors, pressionando ainda mais o total. O Wizards tem desempenho irregular em casa, mas ainda tem capacidade de pontuar acima da média. O over 219.5 apresenta leve vantagem de valor.",
-     "prob_final": 0.532,
+     "analise": "Washington tem ritmo ligeiramente inferior e saldo negativo, enquanto Toronto apresenta leve saldo positivo. As ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo dos Raptors, e os Wizards também perdem Vukcevic e Champagnie. O ritmo projetado (~99,7 posses) indica um total próximo de 224 pontos, porém as lesões de pontuadores chave diminuem a probabilidade de superar as linhas de Over. Assim, as apostas em Over apresentam pouco ou nenhum valor.",
+     "prob_final": 0.528,
      "veredito": "NAO APOSTAR",
      "odd_minima": 1.88,
-     "resumo": "Sem valor – Over 220.5",
-     "fato_contra": "Scottie Barnes está fora (knee) – ESPN (alta)",
-     "confianca": "alta"
+     "resumo": "Sem valor - Over 220.5 não recomendado",
+     "fato_contra": "Scottie Barnes (Raptors) está fora (knee) – ESPN",
+     "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T15:02:07.628535+00:00",
+    "analisado_em": "2026-12-22T15:46:13.263732+00:00",
     "com_escalacao": false
    }
   },
@@ -727,23 +726,23 @@
    "mercado": "gols_time",
    "selecao": "Académico Viseu Over 0.5",
    "odd": 1.67,
-   "odd_justa": 1.631,
-   "prob": 0.613,
-   "ev": 0.0237,
-   "stake": 88.49,
-   "stake_pct": 0.0088,
-   "unidades": 0.88,
+   "odd_justa": 1.636,
+   "prob": 0.6114,
+   "ev": 0.021,
+   "stake": 78.35,
+   "stake_pct": 0.0078,
+   "unidades": 0.78,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Académico Viseu Over 0.5": 1.581,
-     "Académico Viseu Under 0.5": 2.46
+     "Académico Viseu Over 0.5": 1.585,
+     "Académico Viseu Under 0.5": 2.45
     },
     "fator_ev": 1.0,
     "prob_justa": {
-     "Académico Viseu Over 0.5": 0.613,
-     "Académico Viseu Under 0.5": 0.387
+     "Académico Viseu Over 0.5": 0.6114,
+     "Académico Viseu Under 0.5": 0.3886
     },
     "melhores": {
      "Académico Viseu Over 0.5": {
@@ -760,10 +759,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.613,
+    "p_mercado": 0.6114,
     "p_modelo": null,
-    "p_final": 0.613,
-    "ev_ajustado": 0.0237,
+    "p_final": 0.6114,
+    "ev_ajustado": 0.021,
     "selo": "confirmada",
     "fonte": "ESPN (soccer/por.1)",
     "ultimos_5": [
@@ -791,29 +790,26 @@
     ],
     "elo": [],
     "noticias": [
-     "[média] [21/12 | A Bola] Bruno Pinheiro revela lesão e aponta: «SC Braga é um dos grandes do futebol português»",
-     "[média] [21/12 | Record] Jogos em Direto - FC Porto vs SC Braga - Jornal Record",
-     "[média] [21/12 | A Bola] SC Braga preparado para o Académico de Viseu: «Temos armas para ferir o adversário»",
-     "[média] [20/12 | A Bola] Baliza do SC Braga volta a precisar de um cadeado seguro",
-     "[média] [19/12 | A Bola] Horta projeta sucesso para o SC Braga: «Podemos ser felizes e conquistar um troféu»",
+     "[média] [21/12 | Record] Robinho espreita marca redonda no Académico Viseu",
+     "[média] [19/12 | Record] João Guilherme já tem na mira o registo goleador da época de estreia no Académico Viseu",
      "[baixa] [19/12 | Transfermarkt] Sporting Braga – Académico de Viseu prediction 22.12.2026 – Betting"
     ],
     "parecer": {
      "fatos_chave": [
-      "Braga em casa tem 1.67 gols feitos e 1.17 sofridos por jogo (ESPN)",
-      "Académico Viseu fora marca 1.43 gols por partida (ESPN)",
-      "Probabilidade de mercado (Shin) para Over 0.5 do Académico Viseu: 61.3% (alta)"
+      "Braga tem média de 1.67 gols feitos em casa (ESPN)",
+      "Académico Viseu marca 1.43 gols por jogo fora (ESPN)",
+      "Probabilidade de mercado (Shin) 61.1% (Pinnacle)"
      ],
-     "analise": "O Académico Viseu tem média de 1.43 gols como visitante e xG acima de 1.3, mostrando boa capacidade ofensiva. O Braga, mesmo em casa, cede 1.17 gols por jogo, favorecendo gols de ambos os lados. A probabilidade de mercado de 61.3% combinada com odds de 1.67 gera EV positivo, sem fato concreto que contrarie a aposta.",
-     "prob_final": 0.613,
+     "analise": "Ambas as equipes estão no meio da tabela e apresentam boa produção ofensiva, especialmente em casa para o Braga e fora para o Académico. O Académico tem média acima de 1 gol por partida como visitante, indicando alta chance de marcar. A odd de 1.67 está acima da odd justa da Pinnacle (1.585), gerando valor positivo.",
+     "prob_final": 0.61,
      "veredito": "APOSTAR",
-     "odd_minima": 1.63,
-     "resumo": "Académico Viseu tem alta chance de marcar (over 0.5) - odds favoráveis",
+     "odd_minima": 1.585,
+     "resumo": "Apostar Over 0.5 no Académico Viseu (odd 1.67) – EV positivo",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T15:01:48.290487+00:00",
+    "analisado_em": "2026-12-22T15:45:53.898672+00:00",
     "com_escalacao": false
    }
   }
@@ -822,8 +818,8 @@
  "cota_usada": "176",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-22T15:01:00.958873+00:00",
-  "revisao": true,
+  "rodou": "2026-12-22T15:45:13.614309+00:00",
+  "revisao": false,
   "analisadas": 6,
   "confirmadas": 1,
   "descartadas": 5
