@@ -1,10 +1,12 @@
 {
  "dia": "2026-12-21",
- "usadas": 3,
+ "usadas": 11,
  "futebol": 1,
  "jogos": {
   "k1029562260": 1,
-  "k1028754476": 2
+  "k1028754476": 4,
+  "k1028754478": 3,
+  "k1028754449": 3
  },
  "log": [
   {
@@ -44,6 +46,110 @@
    "idade_velha": 429,
    "ev_novo": null,
    "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T00:48:41",
+   "esporte": "Basquete",
+   "jogo": "Cleveland Cavaliers x New York Knicks",
+   "mercado": "spreads",
+   "selecao": "Cleveland Cavaliers -8.5",
+   "odd": 1.82,
+   "ev_velho": 0.1004,
+   "idade_velha": 67,
+   "ev_novo": -0.153,
+   "idade_nova": 868,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T00:48:41",
+   "esporte": "Basquete",
+   "jogo": "Cleveland Cavaliers x New York Knicks",
+   "mercado": "spreads",
+   "selecao": "Cleveland Cavaliers -9.5",
+   "odd": 1.94,
+   "ev_velho": 0.0987,
+   "idade_velha": 67,
+   "ev_novo": -0.1624,
+   "idade_nova": 868,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T00:48:41",
+   "esporte": "Basquete",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "mercado": "totals",
+   "selecao": "Over 223.5",
+   "odd": 2.12,
+   "ev_velho": 0.0692,
+   "idade_velha": 67,
+   "ev_novo": 0.1168,
+   "idade_nova": 7,
+   "alertou": true
+  },
+  {
+   "hora": "2026-12-22T00:48:42",
+   "esporte": "Basquete",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "mercado": "totals",
+   "selecao": "Over 221.5",
+   "odd": 1.9,
+   "ev_velho": 0.0674,
+   "idade_velha": 67,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T00:48:42",
+   "esporte": "Basquete",
+   "jogo": "Orlando Magic x Sacramento Kings",
+   "mercado": "totals",
+   "selecao": "Over 222.5",
+   "odd": 2.0,
+   "ev_velho": 0.0659,
+   "idade_velha": 67,
+   "ev_novo": 0.112,
+   "idade_nova": 7,
+   "alertou": true
+  },
+  {
+   "hora": "2026-12-22T00:55:08",
+   "esporte": "Basquete",
+   "jogo": "Miami Heat x Chicago Bulls",
+   "mercado": "spreads",
+   "selecao": "Miami Heat -9.5",
+   "odd": 2.05,
+   "ev_velho": 0.0639,
+   "idade_velha": 455,
+   "ev_novo": -0.0122,
+   "idade_nova": 8,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T00:56:14",
+   "esporte": "Basquete",
+   "jogo": "Miami Heat x Chicago Bulls",
+   "mercado": "spreads",
+   "selecao": "Miami Heat -8.5",
+   "odd": 1.97,
+   "ev_velho": 0.0912,
+   "idade_velha": 520,
+   "ev_novo": 0.0152,
+   "idade_nova": 11,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T00:56:14",
+   "esporte": "Basquete",
+   "jogo": "Miami Heat x Chicago Bulls",
+   "mercado": "spreads",
+   "selecao": "Miami Heat -7.5",
+   "odd": 1.84,
+   "ev_velho": 0.0809,
+   "idade_velha": 520,
+   "ev_novo": 0.0116,
+   "idade_nova": 11,
    "alertou": false
   }
  ]
