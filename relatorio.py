@@ -53,7 +53,7 @@ def grupo_credito(p):
 
 
 def ranking_creditos(dirig, medicao, un):
-    """Grupos ordenados pelo CLV médio das consultas dirigidas, com margem de 95%: base para rever a ordem em 30/12."""
+    """Grupos ordenados pelo CLV médio das consultas dirigidas, com margem de 95%: base para rever a ordem na análise final (04/01/2027)."""
     creditos = {}
     for chave, (n, _) in medicao.items():
         esp, merc = chave.split("|")
@@ -213,7 +213,7 @@ def main():
     linhas += uso_ia(hoje)
     try:
         import historico_ia
-        if "--enviar" not in sys.argv:  # não vai ao Telegram (pedido do usuário): fica guardada para a análise do dia 30
+        if "--enviar" not in sys.argv:  # não vai ao Telegram (pedido do usuário): fica guardada para a análise final (04/01/2027)
             linhas += historico_ia.relatorio(bot.ler_planilha())
             linhas += risco_bloqueio()
             import barradas
@@ -268,12 +268,12 @@ def main():
     except Exception:
         pass
     if dia_n >= dias:
-        linhas += [("", False), ("Teste de 10 dias concluído: peça ao Claude para analisar e ajustar o bot.", True)]
-    linhas.append(("Obs.: 10 dias é amostra pequena; sorte pesa muito. Olhe o ROI por mercado com cautela.", False))
+        linhas += [("", False), (f"Teste de {dias} dias concluído: peça ao Claude para analisar e ajustar o bot.", True)]
+    linhas.append((f"Obs.: {dias} dias é amostra pequena; sorte pesa muito. Olhe o ROI por mercado com cautela.", False))
     print("\n".join(t for t, _ in linhas))
     if "--enviar" in sys.argv:
         bot.enviar(cfg, linhas)
-    if "--guardar" in sys.argv:  # fica no repositório para a análise do dia 30 (não vai ao Telegram)
+    if "--guardar" in sys.argv:  # fica no repositório para a análise final, 04/01/2027 (não vai ao Telegram)
         pasta = Path("dados/relatorios")
         pasta.mkdir(parents=True, exist_ok=True)
         # o cron do GitHub atrasa: rodada de madrugada (antes das 6h) fecha o dia anterior
