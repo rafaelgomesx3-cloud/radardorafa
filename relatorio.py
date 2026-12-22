@@ -171,6 +171,8 @@ def main():
     # consultas dirigidas na The Odds API (desde 21/12/2026, no lugar da busca paga de 1x2)
     dirig = [p for p in plan if p.get("busca") == "dirigida"]
     linhas += [("", False), (f"Consultas dirigidas em outras casas ({len(dirig)}):", True), ("  " + clv(dirig) + " | " + resumo(dirig, un), False)]
+    pose = [p for p in plan if p.get("busca") == "pos_escalacao"]
+    linhas += [("", False), (f"NBA pós-escalação ({len(pose)}):", True), ("  " + clv(pose) + " | " + resumo(pose, un), False)]
     uso = _ler("btts_odds_api.json") or {}
     linhas += [(t, False) for t in ranking_creditos(dirig, uso.get("medicao", {}), un)]
     # modelo de chutes/escanteios: antes x depois do ajuste de 20/12/2026 (backtest)

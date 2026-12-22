@@ -580,8 +580,9 @@ def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info, liga="nb
     return 0.7 * p_pin_over + 0.3 * p_mod
 
 
-def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
-    """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py."""
+def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None):
+    """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py. so_ligas: só essas; ate_min: só jogos que
+    começam em até N minutos (usado depois da escalação da NBA)."""
     from analista import casar
     import nomes as nomes_
     inicio_t = time.monotonic()
@@ -596,6 +597,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     AGENDA_COMPLETA = True
     casa_nome = "Unibet (Kambi)"
     for nome, pin_id, kpath, sport_key, fd in LIGAS + LIGAS_BASQ:
+        if so_ligas and nome not in so_ligas:
+            continue
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
         if time.monotonic() - inicio_t > limite_seg:
             erros.append("coletor: tempo esgotado")
@@ -608,7 +611,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
                 AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
         semana = kev  # todos os jogos abertos: os nomes são aprendidos dias antes do jogo
-        kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (fim_dia if so_hoje else agora + timedelta(days=7))]
+        kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (agora + timedelta(minutes=ate_min) if ate_min else fim_dia if so_hoje else agora + timedelta(days=7))]
         if not kev:
             continue
         AGENDA.extend(e["start"] for e in kev)

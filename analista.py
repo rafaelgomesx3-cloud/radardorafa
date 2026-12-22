@@ -288,6 +288,12 @@ def lista_nba(inicio):
     return _LISTA_NBA[dia]
 
 
+def jogos_nba(dia):
+    """Horários (UTC) dos jogos da NBA do dia (data de Nova York), pela ESPN."""
+    d = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={dia:%Y%m%d}", 15))
+    return [e["date"] for e in d.get("events", [])]
+
+
 def aplicar_lista_nba(info, a, lista):
     """Escalação oficial no lugar da dúvida da ESPN: quem está inativo vira "Out" e quem foi liberado deixa de ser dúvida. Só
     acrescenta inativo que a ESPN não citou se for líder do time (os outros são reservas e contratos de duas vias)."""

@@ -1179,18 +1179,39 @@ def republicar(sh, motivo):
 _ULT_PUB = -1e9
 
 
+_NBA_HORAS = {"t": -1e9, "h": []}
+
+
+def horas_nba(agora):
+    """Horários dos jogos da NBA de hoje (ESPN, relidos a cada 30 min)."""
+    if time.monotonic() - _NBA_HORAS["t"] > 30 * 60:
+        _NBA_HORAS["t"] = time.monotonic()
+        import analista
+        from datetime import timedelta
+        _NBA_HORAS["h"] = analista.jogos_nba(agora - timedelta(hours=9))
+    return _NBA_HORAS["h"]
+
+
 def revisar_escalacao(cfg, avisados, sh=None, agora=None):
     """20 min antes de cada jogo com aposta pré-jogo pendente, pede a revisão da IA com a escalação (a da NBA sai ~30 min
-    antes). Uma vez por horário de jogo; se já há rodada na fila, tenta de novo na próxima volta."""
+    antes) e, na NBA, a busca pós-escalação (bot.pos_escalacao, com ou sem aposta pendente). Uma vez por horário de jogo; se já há rodada na fila, tenta de novo na próxima volta."""
     import os
     import subprocess
     if sh is None and not os.environ.get("GITHUB_ACTIONS"):
         return False
     antes = cfg.get("escalacao_min_antes", 20)
     agora = agora or datetime.now(timezone.utc)
-    falta = lambda p: (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - agora).total_seconds() / 60
+    ini = lambda h: datetime.fromisoformat(h.replace("Z", "+00:00"))
+    falta = lambda p: (ini(p["inicio"]) - agora).total_seconds() / 60
     horas = {p["inicio"] for p in bot.ler_planilha() if antes and p["resultado"] == "pendente" and 4 <= falta(p) <= antes}
-    novas = [h for h in sorted(horas) if f"escalacao|{h}" not in avisados]
+    if antes and cfg.get("nba_pos_escalacao", True):
+        try:
+            horas |= {h for h in horas_nba(agora) if 4 <= falta({"inicio": h}) <= antes}
+        except Exception as e:
+            print(f"jogos da NBA: {e}", flush=True)
+    feitas = [ini(x.split("|", 1)[1]) for x in avisados if x.startswith("escalacao|")]
+    # as fontes divergem uns minutos no horário do mesmo jogo: 12 min de folga para não pedir duas vezes
+    novas = [h for h in sorted(horas) if not any(abs((ini(h) - f).total_seconds()) <= 12 * 60 for f in feitas)]
     if not novas:
         return False
     sh = sh or (lambda *a: subprocess.run(a, cwd=RAIZ, capture_output=True, text=True, timeout=60))

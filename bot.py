@@ -8,6 +8,7 @@ import os
 import random
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -474,6 +475,76 @@ def confirmadas_basquete(apostas, cfg):
     return out
 
 
+_NBA_DIA = {}
+
+
+def reserva_nba(cfg, dia):
+    """Vagas do dia guardadas para depois da escalação da NBA (0 em dia sem NBA; se a ESPN falhar, guarda)."""
+    n = int(cfg.get("nba_pos_escalacao_vagas", 2)) if cfg.get("nba_pos_escalacao", True) else 0
+    if n and dia not in _NBA_DIA:
+        try:
+            import analista
+            _NBA_DIA[dia] = bool(analista.jogos_nba(datetime.fromisoformat(dia)))
+        except Exception:
+            _NBA_DIA[dia] = True
+    return n if n and _NBA_DIA[dia] else 0
+
+
+def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.utc)):
+    """Indicações da NBA depois da escalação (pedido do usuário, 22/12/2026): com a lista oficial dos dois times publicada e o
+    preço da Pinnacle RENOVADO (a cópia dela pode ter até 15 min e ser anterior à escalação), procura valor na Unibet com as
+    mesmas regras do pré-jogo. Sem lista ou sem preço novo até 7 min antes do jogo, não indica nada. Só site."""
+    if not cfg.get("nba_pos_escalacao", True):
+        return 0
+    import analista
+    import coletor
+    ini = lambda e: datetime.fromisoformat(e["start"].replace("Z", "+00:00"))
+    minutos = lambda e: (ini(e) - relogio()).total_seconds() / 60
+    jogos = [e for e in coletor.kambi_eventos("basketball/nba") if 7 <= minutos(e) <= 35]
+    if not jogos:
+        return 0
+    pin_id = next(l[1] for l in coletor.LIGAS_BASQ if l[0] == "NBA")
+    url, maxima = f"{coletor.PIN}/leagues/{pin_id}/markets/straight", cfg.get("nba_pos_escalacao_idade_seg", 180)
+    fresco = lambda: coletor.IDADE.get(url) is not None and coletor.IDADE[url] <= maxima
+    while True:
+        try:
+            analista._LISTA_NBA.clear()
+            lista = analista.lista_nba(jogos[0]["start"])
+        except Exception as e:
+            print(f"pós-escalação: lista da NBA: {e}", flush=True)
+            lista = {}
+        tem = lambda nome: any(nome.endswith(k) and v["ativos"] for k, v in lista.items())
+        prontos = [e for e in jogos if tem(e["homeName"]) and tem(e["awayName"])]
+        try:
+            coletor._json(url)
+        except Exception as e:
+            coletor.IDADE.pop(url, None)
+            print(f"pós-escalação: Pinnacle: {e}", flush=True)
+        acaba = min(minutos(e) for e in jogos) < 7.8
+        if prontos and fresco() and (len(prontos) == len(jogos) or acaba):
+            break
+        if acaba:
+            print(f"pós-escalação: sem indicação ({len(prontos)}/{len(jogos)} jogo(s) com lista oficial; preço da Pinnacle com {coletor.IDADE.get(url)} s)", flush=True)
+            return 0
+        espera(45)
+    extra, _, erros = coletor.buscar_gratis(cfg, so_hoje=False, so_ligas={"NBA"}, ate_min=35)
+    for e in erros:
+        print("ERRO", e)
+    if not fresco():
+        print("pós-escalação: o preço da Pinnacle voltou velho, sem indicação", flush=True)
+        return 0
+    ids = {f"k{e['id']}" for e in prontos}
+    extra = [dict(a, busca="pos_escalacao") for a in extra if a["evento_id"] in ids]
+    extra = resolver_conflitos(valor_em_todos_metodos(confirmadas_basquete(extra, cfg), cfg), ler_planilha())
+    res = {"atualizado": relogio().isoformat(), "apostas": extra, "erros": []}
+    if extra:
+        analista.INICIO = time.monotonic()  # o tempo de espera não conta no limite da análise
+        analista.enriquecer(res, cfg, revisao=True, escalacao=True)
+    n = registrar_planilha(res) if extra else 0
+    print(f"pós-escalação: {len(prontos)} jogo(s), {len(extra)} com valor, {n} indicada(s) no site", flush=True)
+    return n
+
+
 def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     """Basquete pré-jogo: 1 linha por posição, basquete_max_jogo por jogo e basquete_max_dia por dia, pela ordem do EV contra
     a Pinnacle (as barradas pela IA com fato concreto vão para o fim); a escolha dentro do jogo é de escolher_basquete. Jogo que já começou e aposta já
@@ -498,6 +569,15 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     for p in basq:
         if not livre(p):
             ocupa(p)
+    teto_dia, pos_esc = int(cfg.get("basquete_max_dia", 5)), lambda p: p.get("busca") == "pos_escalacao"
+    antes = {}  # dia -> apostas que não são pós-escalação (as reservadas ficam para depois da escalação da NBA)
+    for p in basq:
+        if not livre(p) and not pos_esc(p):
+            antes[dia_br(p)] = antes.get(dia_br(p), 0) + 1
+
+    def tem_vaga(p):
+        d = dia_br(p)
+        return dia.get(d, 0) < teto_dia and (pos_esc(p) or antes.get(d, 0) < teto_dia - reserva_nba(cfg, d))
     disputa = [p for p in basq if livre(p)]
     # apostas anteriores à regra não têm ev_pinnacle: saem, e voltam na coleta se ainda valerem
     boas = [p for p in disputa if p.get("ev_pinnacle") is not None and p["ev_pinnacle"] >= cfg["ev_minimo"] and posicao(p) not in pos]
@@ -506,8 +586,10 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
                                    lambda p, ac: all(posicao(p) != posicao(x) for x in ac))
     ficam = []
     for p in escolhidas:
-        if dia.get(dia_br(p), 0) < int(cfg.get("basquete_max_dia", 5)):
+        if tem_vaga(p):
             ocupa(p)
+            if not pos_esc(p):
+                antes[dia_br(p)] = antes.get(dia_br(p), 0) + 1
             ficam.append(p)
     dividir_basquete(cfg, ficam)
     cortar = [p for p in disputa if not any(p is x for x in ficam)]
@@ -1582,7 +1664,11 @@ if __name__ == "__main__":
         if perto:
             analista.enriquecer(parte, cfg, revisao=True, pendentes=perto, escalacao=True)
             print(f"Pareceres da IA anotados na planilha: {anotar_pareceres(parte['apostas'] + perto)}")
-        print(f"Revisão da escalação: {len(perto)} aposta(s) em jogos que vão começar")
+        print(f"Revisão da escalação: {len(perto)} aposta(s) em jogos que vão começar", flush=True)
+        try:
+            pos_escalacao(cfg)
+        except Exception as e:
+            print(f"ERRO pós-escalação: {type(e).__name__} {e}", flush=True)
     elif "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
         import analista
         agora_ = datetime.now(timezone.utc)
