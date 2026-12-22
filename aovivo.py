@@ -172,6 +172,10 @@ def _espn_stats(e, liga_nome):
     if not eid:
         return None
     d = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+    try:
+        canto_limite.narracao(ev["id"], d.get("commentary"))
+    except Exception as ex:
+        print(f"narração (acréscimos): {ex}", flush=True)
     comp = d.get("header", {}).get("competitions", [{}])[0]
     id_casa = next((c["team"]["id"] for c in comp.get("competitors", []) if c.get("homeAway") == "home"), None)
     out = {}

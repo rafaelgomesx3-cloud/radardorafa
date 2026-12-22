@@ -15,7 +15,7 @@ PASTA = Path(__file__).resolve().parent / "dados" / "cantos"
 VISTOS = {}   # evento -> leitura desta volta
 PIN = {}      # evento -> (linhas, idade em segundos, cantos segundo a Pinnacle) desta volta
 ULTIMA = {}   # evento -> última leitura (para a linha final)
-FEITA = {}    # evento -> (período, minuto) da última foto
+FEITA = {}    # evento -> (período, minuto, placa de acréscimos já vista?) da última foto
 COM_ODD = {}  # evento -> relógio da última consulta à Unibet: quem espera há mais tempo passa na frente
 LIDA = [False]  # a lista de jogos ao vivo foi lida nesta volta?
 
@@ -31,7 +31,20 @@ def ver(e, liga, minuto, gc, gf, snap):
     par = lambda k: None if snap.get(f"{k}_c") is None and snap.get(f"{k}_f") is None else [snap.get(f"{k}_c"), snap.get(f"{k}_f")]
     VISTOS[ev["id"]] = {"id": ev["id"], "liga": liga, "jogo": f"{ev.get('homeName')} x {ev.get('awayName')}", "inicio": ev.get("start"),
                         "per": ((e.get("liveData") or {}).get("matchClock") or {}).get("periodId"), "min": minuto, "placar": [gc, gf],
+                        "corre": ((e.get("liveData") or {}).get("matchClock") or {}).get("running"),
                         **{k: par(k) for k in ("cantos", "verm", "chutes", "gol", "cruz", "posse")}}
+
+
+def _acr(v):
+    t = canto_limite.PERIODO.get(v["per"])
+    try:
+        return canto_limite.acrescimo(v, t) if t else None
+    except Exception:
+        return None
+
+
+def _chave(v):
+    return v["per"], v["min"], (_acr(v) or ("", ""))[1] == "anunciado"
 
 
 def pinnacle(evento_id, P):
@@ -47,7 +60,7 @@ def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
     LIDA[0] = False
     agora = agora or datetime.now(coletor.TZ_BR)
     hora = agora.isoformat(timespec="seconds")
-    novos = sorted((i for i, v in VISTOS.items() if FEITA.get(i) != (v["per"], v["min"])), 
+    novos = sorted((i for i, v in VISTOS.items() if FEITA.get(i) != _chave(v)), 
                    key=lambda i: (not canto_limite.na_janela(VISTOS[i]), COM_ODD.get(i, 0)))  # janela do canto limite primeiro
     resta, inicio, linhas = cfg.get("cantos_foto_consultas", 8), time.monotonic(), []
     odds = lambda K, campo: None if K is None else {f"{l:g}": [o.get("Over"), o.get("Under")] for l, o in sorted((K.get(campo) or {}).items())}
@@ -65,9 +78,9 @@ def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
         pin, idade, cantos_pin = PIN.get(i, (None, None, None))
         linhas.append({"hora": hora, **VISTOS[i],
                        "uni": odds(K, "escanteios"), "uni_1t": odds(K, "escanteios_1t"),
-                       "pin": pin, "pin_idade": idade, "pin_cantos": cantos_pin})
+                       "pin": pin, "pin_idade": idade, "pin_cantos": cantos_pin, "acrescimo": _acr(VISTOS[i])})
         fotos.append((VISTOS[i], K))
-        FEITA[i] = (VISTOS[i]["per"], VISTOS[i]["min"])
+        FEITA[i] = _chave(VISTOS[i])
     try:
         canto_limite.rodar(cfg, fotos, momento)
     except Exception as ex:
