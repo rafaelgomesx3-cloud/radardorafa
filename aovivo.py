@@ -8,6 +8,7 @@ Roda em turnos de ~5h50 no GitHub Actions (4 por dia = 24h). A cada minuto:
      tem EV entre o mínimo e o máximo realista contra a Pinnacle ao vivo
 Uso: python aovivo.py [minutos]
 """
+import html
 import json
 import re
 import sys
@@ -942,6 +943,46 @@ def _contagem_push(ps):
     return f"{sum(p['resultado'] in GREEN for p in ps)} green {sum(p['resultado'] in RED for p in ps)} red"
 
 
+def _aviso_resultado(ps, rotulo, maximo):
+    """Linhas do aviso de green/red de um jogo encerrado (celular e grupo do Telegram)."""
+    g, r = sum(p["resultado"] in GREEN for p in ps), sum(p["resultado"] in RED for p in ps)
+    titulo = " ".join(x for x in (f"✅ {g if g > 1 else ''} GREEN" if g else "", f"❌ {r if r > 1 else ''} RED" if r else "") if x).replace("  ", " ") or "➖ ANULADA"
+    linhas = [(f"{titulo} · {ps[0]['jogo']}", True), (f"{rotulo} · final {str(ps[0]['placar']).split(' | ')[0]}", False)]
+    for p in ps[:maximo]:
+        ic = "✅ GREEN" if p["resultado"] in GREEN else "❌ RED" if p["resultado"] in RED else "➖ ANULADA"
+        sel = "Empate" if p["selecao"] == "Draw" else p["selecao"]
+        merc = "" if p["mercado"] in ("h2h", "totals", "spreads") else bot.MERCADOS_PT.get(p["mercado"], p["mercado"]) + ": "
+        linhas.append((f"{ic} · {merc}{sel} @ {p['odd']:.2f}", False))
+    if len(ps) > maximo:
+        linhas.append((f"+{len(ps) - maximo} no site", False))
+    return linhas
+
+
+def telegram_resultados(cfg):
+    """Green/red no grupo do Telegram, um aviso por jogo encerrado (pedido do usuário, 22/12/2026). Só apostas AO VIVO,
+    as únicas alertadas no grupo. O controle ("telegram" em push_estado.json) é separado do celular: um falhar não afeta o outro."""
+    if not cfg.get("telegram_resultados", True):
+        return 0
+    chave = lambda p: f"{p.get('evento_id')}|{p['mercado']}|{p['selecao']}|{p.get('detectada')}"
+    feitas = [p for p in _ler(PLAN_AV, []) + _ler(tenis.PLAN_AV, []) if p["resultado"] in GREEN + RED + ("anulada",)]
+    est = _ler(PUSH_ESTADO, None)
+    if est is None:
+        return 0  # push_resultados cria o arquivo na 1ª volta
+    grava = lambda: PUSH_ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
+    if "telegram" not in est:  # 1ª vez: o que já estava conferido não vira aviso
+        est["telegram"] = [chave(p) for p in feitas]
+        grava()
+    ja, jogos = set(est["telegram"]), {}
+    for p in feitas:
+        if chave(p) not in ja:
+            jogos.setdefault(p.get("evento_id"), []).append(p)
+    for ps in jogos.values():
+        bot.enviar_telegram(cfg, "\n".join(f"<b>{html.escape(t)}</b>" if b else html.escape(t) for t, b in _aviso_resultado(ps, "Ao vivo", 10)))
+        est["telegram"] = (est["telegram"] + [chave(p) for p in ps])[-3000:]
+        grava()
+    return len(jogos)
+
+
 def push_resultados(cfg, agora=None):
     """Push no celular: green/red de cada jogo encerrado e a contagem de greens e reds (ao vivo e pré-jogo)
     às 14:00 e às 23:00 (Brasília). O alerta de aposta pré-jogo não gera push (pedido do usuário)."""
@@ -965,18 +1006,8 @@ def push_resultados(cfg, agora=None):
         if chave(p) not in ja:
             jogos.setdefault((id(p) in ids_pre, p.get("evento_id")), []).append(p)
     for (eh_pre, _), ps in jogos.items():
-        g, r = sum(p["resultado"] in GREEN for p in ps), sum(p["resultado"] in RED for p in ps)
-        titulo = " ".join(x for x in (f"✅ {g if g > 1 else ''} GREEN" if g else "", f"❌ {r if r > 1 else ''} RED" if r else "") if x).replace("  ", " ") or "➖ ANULADA"
-        linhas = [(f"{titulo} · {ps[0]['jogo']}", True),
-                  (f"{'Pré-jogo' if eh_pre else 'Ao vivo'} · final {str(ps[0]['placar']).split(' | ')[0]}", False)]
-        for p in ps[:4]:  # enxuto: até 4 apostas por aviso (a contagem do título inclui todas)
-            ic = "✅ GREEN" if p["resultado"] in GREEN else "❌ RED" if p["resultado"] in RED else "➖ ANULADA"
-            sel = "Empate" if p["selecao"] == "Draw" else p["selecao"]
-            merc = "" if p["mercado"] in ("h2h", "totals", "spreads") else bot.MERCADOS_PT.get(p["mercado"], p["mercado"]) + ": "
-            linhas.append((f"{ic} · {merc}{sel} @ {p['odd']:.2f}", False))
-        if len(ps) > 4:
-            linhas.append((f"+{len(ps) - 4} no site", False))
-        bot.enviar_ntfy(cfg, linhas)
+        # enxuto: até 4 apostas por aviso (a contagem do título inclui todas)
+        bot.enviar_ntfy(cfg, _aviso_resultado(ps, "Pré-jogo" if eh_pre else "Ao vivo", 4))
         est["resultados"] = (est["resultados"] + [chave(p) for p in ps])[-3000:]
         grava()
         n += 1
@@ -1313,6 +1344,10 @@ def main(minutos):
             push_resultados(cfg)
         except Exception as e:  # não marca como enviado: tenta de novo na próxima volta
             print(f"push resultados: {e}", flush=True)
+        try:
+            telegram_resultados(cfg)
+        except Exception as e:
+            print(f"resultados no Telegram: {e}", flush=True)
         try:  # depois dos outros alertas, para não atrasar nenhum
             fotos_cantos.gravar(cfg, _K_VOLTA, kambi_totais_ao_vivo, momento)
         except Exception as ex:
