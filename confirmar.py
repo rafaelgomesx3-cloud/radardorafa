@@ -13,7 +13,9 @@ from analista import casar
 ARQ = Path(__file__).resolve().parent / "dados" / "confirmacoes_aovivo.json"
 MERC = {("Futebol", "totals"): "alternate_totals", ("Futebol", "gols_1t"): "alternate_totals_h1", ("Futebol", "h2h"): "h2h",
         ("Futebol", "escanteios"): "alternate_totals_corners", ("Basquete", "totals"): "alternate_totals", ("Basquete", "h2h"): "h2h",
-        ("Basquete", "spreads"): "alternate_spreads", ("Basquete", "pontos_time"): "alternate_team_totals"}
+        ("Basquete", "spreads"): "alternate_spreads"}
+# Pontos do time saiu em 22/12/2026 (pedido do usuário): em 21/12 a Pinnacle da The Odds API não trouxe a linha em quase
+# todas as consultas desse mercado (crédito gasto sem resposta). Sem confirmação, a aposta com preço velho fica nas barradas.
 # vantagem falsa que cada minuto de atraso cria no Over do futebol (medido em 21/12/2026 com jogos ao vivo)
 FALSO_MIN = {"totals": 0.016, "escanteios": 0.016, "gols_1t": 0.036}
 _EVENTOS = {}  # sport_key -> (hora, lista de jogos); essa lista não gasta crédito
