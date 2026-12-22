@@ -1,1663 +1,681 @@
 {
  "atualizado": "2026-12-21T20:27:59.973493+00:00",
  "demo": false,
- "eventos_analisados": 25,
+ "eventos_analisados": 34,
  "esportes": [],
  "apostas": [
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
+   "jogo": "Los Angeles Lakers x Indiana Pacers",
+   "inicio": "2026-12-22T03:08:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754478",
+   "evento_id": "k1028754455",
    "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Indiana Pacers",
    "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 214.5",
-   "odd": 1.78,
-   "odd_justa": 1.685,
-   "prob": 0.5934,
-   "ev": 0.0562,
-   "stake": 180.15,
-   "stake_pct": 0.018,
-   "unidades": 1.8,
+   "mercado": "pontos_time",
+   "selecao": "Los Angeles Lakers Under 119.5",
+   "odd": 2.23,
+   "odd_justa": 2.161,
+   "prob": 0.4627,
+   "ev": 0.0319,
+   "stake": 64.74,
+   "stake_pct": 0.0065,
+   "unidades": 0.65,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 214.5": 1.725,
-     "Under 214.5": 2.2
+     "Los Angeles Lakers Over 119.5": 1.769,
+     "Los Angeles Lakers Under 119.5": 2.09
     },
     "prob_justa": {
-     "Over 214.5": 0.5626,
-     "Under 214.5": 0.4374
+     "Los Angeles Lakers Over 119.5": 0.5373,
+     "Los Angeles Lakers Under 119.5": 0.4627
     },
     "melhores": {
-     "Over 214.5": {
-      "odd": 1.78,
+     "Los Angeles Lakers Over 119.5": {
+      "odd": 1.61,
       "casa": "Unibet (Kambi)"
      },
-     "Under 214.5": {
-      "odd": 2.05,
+     "Los Angeles Lakers Under 119.5": {
+      "odd": 2.23,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.6652
+     "pontos_esperados": 120.2,
+     "prob_over_perfil": 0.523
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5626,
+    "p_mercado": 0.4566,
     "p_modelo": null,
-    "p_final": 0.5626,
-    "ev_ajustado": 0.0014,
+    "p_final": 0.4566,
+    "ev_ajustado": 0.0182,
     "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
+     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Adou Thiero - Out (Face)",
+     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
+     "Indiana Pacers: Braden Smith - Out (Illness)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
+     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
+     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
+     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
+     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
+     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
+     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
+     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
+     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
+     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
+     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
+     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
+     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
+     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
+     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
+      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
+      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
+      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
      ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.563,
+     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
+     "prob_final": 0.457,
      "veredito": "APOSTAR",
-     "odd_minima": 1.78,
-     "resumo": "Marginal",
+     "odd_minima": 2.23,
+     "resumo": "Sem valor (45.7%)",
      "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344453+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 215.5",
-   "odd": 1.85,
-   "odd_justa": 1.754,
-   "prob": 0.57,
-   "ev": 0.0546,
-   "stake": 160.53,
-   "stake_pct": 0.0161,
-   "unidades": 1.61,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 215.5": 1.8,
-     "Under 215.5": 2.09
-    },
-    "prob_justa": {
-     "Over 215.5": 0.5385,
-     "Under 215.5": 0.4615
-    },
-    "melhores": {
-     "Over 215.5": {
-      "odd": 1.85,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 215.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.6435
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5385,
-    "p_modelo": null,
-    "p_final": 0.5385,
-    "ev_ajustado": -0.0037,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
-     ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.538,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.86",
-     "odd_minima": 1.86,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344460+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)",
-    "mudou_de": "APOSTAR SE A ODD FOR >= 1.90"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 216.5",
-   "odd": 1.93,
-   "odd_justa": 1.834,
-   "prob": 0.5453,
-   "ev": 0.0525,
-   "stake": 141.06,
-   "stake_pct": 0.0141,
-   "unidades": 1.41,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 216.5": 1.885,
-     "Under 216.5": 1.98
-    },
-    "prob_justa": {
-     "Over 216.5": 0.5127,
-     "Under 216.5": 0.4873
-    },
-    "melhores": {
-     "Over 216.5": {
-      "odd": 1.93,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 216.5": {
-      "odd": 1.88,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.6214
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5127,
-    "p_modelo": null,
-    "p_final": 0.5127,
-    "ev_ajustado": -0.0104,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
-     ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.513,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.95",
-     "odd_minima": 1.95,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344466+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)",
-    "mudou_de": "NAO APOSTAR"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 219.5",
-   "odd": 2.2,
-   "odd_justa": 2.104,
-   "prob": 0.4753,
-   "ev": 0.0458,
-   "stake": 95.33,
-   "stake_pct": 0.0095,
-   "unidades": 0.95,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 219.5": 2.18,
-     "Under 219.5": 1.741
-    },
-    "prob_justa": {
-     "Over 219.5": 0.4422,
-     "Under 219.5": 0.5578
-    },
-    "melhores": {
-     "Over 219.5": {
-      "odd": 2.2,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 219.5": {
-      "odd": 1.67,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.5528
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4422,
-    "p_modelo": null,
-    "p_final": 0.4422,
-    "ev_ajustado": -0.0272,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
-     ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.442,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.27",
-     "odd_minima": 2.27,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344481+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)",
-    "mudou_de": "NAO APOSTAR"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 218.5",
-   "odd": 2.1,
-   "odd_justa": 2.011,
-   "prob": 0.4972,
-   "ev": 0.0442,
-   "stake": 100.5,
-   "stake_pct": 0.01,
-   "unidades": 1.0,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 218.5": 2.08,
-     "Under 218.5": 1.806
-    },
-    "prob_justa": {
-     "Over 218.5": 0.4635,
-     "Under 218.5": 0.5365
-    },
-    "melhores": {
-     "Over 218.5": {
-      "odd": 2.1,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 218.5": {
-      "odd": 1.74,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.5759
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4635,
-    "p_modelo": null,
-    "p_final": 0.4635,
-    "ev_ajustado": -0.0266,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
-     ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.464,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.16",
-     "odd_minima": 2.16,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344476+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)",
-    "mudou_de": "NAO APOSTAR"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 217.5",
-   "odd": 2.0,
-   "odd_justa": 1.92,
-   "prob": 0.5207,
-   "ev": 0.0415,
-   "stake": 103.69,
-   "stake_pct": 0.0104,
-   "unidades": 1.04,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 217.5": 1.98,
-     "Under 217.5": 1.885
-    },
-    "prob_justa": {
-     "Over 217.5": 0.4873,
-     "Under 217.5": 0.5127
-    },
-    "melhores": {
-     "Over 217.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 217.5": {
-      "odd": 1.8,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 221.8,
-     "prob_over_perfil": 0.5988
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4873,
-    "p_modelo": null,
-    "p_final": 0.4873,
-    "ev_ajustado": -0.0255,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
-     ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.487,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.05",
-     "odd_minima": 2.05,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344471+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)",
-    "mudou_de": "NAO APOSTAR"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-22T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754449",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_1t_time",
-   "selecao": "Miami Heat Over 59.5",
-   "odd": 1.94,
-   "odd_justa": 1.87,
-   "prob": 0.5346,
-   "ev": 0.0372,
-   "stake": 98.83,
-   "stake_pct": 0.0099,
-   "unidades": 0.99,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 59.5": 1.909,
-     "Miami Heat Under 59.5": 1.943
-    },
-    "prob_justa": {
-     "Miami Heat Over 59.5": 0.5346,
-     "Miami Heat Under 59.5": 0.4654
-    },
-    "melhores": {
-     "Miami Heat Over 59.5": {
-      "odd": 1.94,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 59.5": {
-      "odd": 1.79,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 61.9,
-     "prob_over_perfil": 0.6047
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5046,
-    "p_modelo": null,
-    "p_final": 0.5046,
-    "ev_ajustado": -0.0211,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Miami Heat: 2026-12-13 W 104-98 casa vs New York Knicks; 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings",
-     "Chicago Bulls: 2026-12-13 W 115-107 casa vs Houston Rockets; 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Pelvis)",
-     "Chicago Bulls: Nic Claxton - Day-To-Day (Groin)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 3º no Eastern Conf. (19-9, 28/82 jogos)",
-     "Chicago Bulls: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.6 posses/jogo | ataque 114.4 pts/100 posses | defesa 111.6 sofridos/100 | saldo +2.8/100 | eFG 55.3% | TS 58.9% | 3PT 35.3% | perdas 13.7% das posses | reb. ofensivos 11.2 | lances livres tentados 28.4/jogo",
-     "Chicago Bulls: ritmo ~102.9 posses/jogo | ataque 111.5 pts/100 posses | defesa 115.6 sofridos/100 | saldo -4.1/100 | eFG 54.2% | TS 58.0% | 3PT 35.0% | perdas 15.0% das posses | reb. ofensivos 11.5 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.2 posses projetadas (Miami Heat 103.6 x Chicago Bulls 102.9; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 19-9 | em casa 12-3 | fora 7-6 | últimos 10 8-2 | sequência W2 | 118.5 feitos x 115.6 sofridos | posição para playoffs 3",
-     "Chicago Bulls (visitante): 12-16 | em casa 6-9 | fora 6-7 | últimos 10 6-4 | sequência L1 | 114.7 feitos x 118.9 sofridos | posição para playoffs 9"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 75.4% x visitante 24.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 1-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 15 jogos): marca Q1 31.8 Q2 28.9 Q3 32.1 Q4 29.8 | sofre Q1 26.8 Q2 28.3 Q3 28.6 Q4 30.3 | melhor quarto Q1 (+5.0 de saldo), pior Q4 (-0.5) | 1º tempo 60.7 x 2º tempo 61.9 pts (liga: 56.3 x 55.9)",
-     "Chicago Bulls (fora, 13 jogos): marca Q1 24.3 Q2 28.9 Q3 28.6 Q4 29.4 | sofre Q1 29.8 Q2 30.7 Q3 29.9 Q4 29.5 | melhor quarto Q4 (-0.2 de saldo), pior Q1 (-5.5) | 1º tempo 53.2 x 2º tempo 58.0 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | NBA.com] Coach Woodson - 12/20/26 at Heat",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Sports Illustrated] Is Giannis Antetokounmpo Playing Tonight? (Injury Update, Betting Impact for Bulls vs. Heat)",
-     "[média] [21/12 | Sports Illustrated] Bulls Injury Update: Jalen Smith Out Again, Will Noa Essengue Return vs. Heat?",
-     "[alta] [21/12 | NBA.com] Game Recap: Heat 119, Kings 107",
-     "[média] [21/12 | Yahoo Sports] Chicago Bulls Announce Injury Report vs. Miami Heat (Dec. 21)",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[média] [19/12 | Sports Illustrated] Bulls at Spurs (7:00 PM CT): Stats Comparison, Starting Lineups, Prediction, More",
-     "[alta] [20/12 | Reuters] NBA roundup: Cooper Flagg pours in 48 points, Mavs handle Bulls",
-     "[alta] [19/12 | Reuters] Norman Powell’s late heroics lift Bulls past Spurs"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Miami Heat possui média de 60.7 pontos no 1º tempo jogando em casa (ESPN)",
-      "Chicago Bulls sofre em média 30.7 pontos no 2º quarto fora de casa (ESPN)",
-      "Miami Heat está em situação de back-to-back, tendo jogado ontem (ESPN)"
-     ],
-     "analise": "O Miami Heat apresenta forte produção ofensiva no primeiro tempo atuando em casa, superando consistentemente a marca de 60 pontos nos primeiros dois quartos. O Chicago Bulls demonstra fragilidade defensiva longe de seus domínios, especialmente no segundo quarto, permitindo pontuações elevadas aos adversários. Apesar do fator back-to-back para o Heat, as métricas de ritmo e eficiência projetam um cenário favorável para a linha estipulada.",
-     "prob_final": 0.505,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.98,
-     "resumo": "Sem valor (EV negativo)",
-     "fato_contra": "EV ajustado negativo de -2.1% apontado pelo mercado de referência da Pinnacle com probabilidade implícita de Shin em 50.5%",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T22:53:44.918466+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T03:03:19.894347+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Charlotte Hornets x Philadelphia 76ers",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Betsson",
-   "referencia": "Pinnacle",
+   "jogo": "Los Angeles Lakers x Indiana Pacers",
+   "inicio": "2026-12-22T03:08:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754473",
+   "evento_id": "k1028754455",
    "sport_key": "basketball_nba",
-   "casa_time": "Charlotte Hornets",
-   "fora_time": "Philadelphia 76ers",
-   "origem": "odds_api",
-   "mercado": "totals",
-   "selecao": "Over 213.5",
-   "odd": 1.88,
-   "odd_justa": 1.818,
-   "prob": 0.5502,
-   "ev": 0.0344,
-   "stake": 97.66,
-   "stake_pct": 0.0098,
-   "unidades": 0.98,
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Los Angeles Lakers Under 120.5",
+   "odd": 2.06,
+   "odd_justa": 1.999,
+   "prob": 0.5003,
+   "ev": 0.0306,
+   "stake": 72.2,
+   "stake_pct": 0.0072,
+   "unidades": 0.72,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 213.5": 1.855,
-     "Under 213.5": 2.02
+     "Los Angeles Lakers Over 120.5": 1.909,
+     "Los Angeles Lakers Under 120.5": 1.943
     },
     "prob_justa": {
-     "Over 213.5": 0.522,
-     "Under 213.5": 0.478
+     "Los Angeles Lakers Over 120.5": 0.4997,
+     "Los Angeles Lakers Under 120.5": 0.5003
     },
     "melhores": {
-     "Over 213.5": {
+     "Los Angeles Lakers Over 120.5": {
+      "odd": 1.71,
+      "casa": "Unibet (Kambi)"
+     },
+     "Los Angeles Lakers Under 120.5": {
+      "odd": 2.06,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 120.2,
+     "prob_over_perfil": 0.4883
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.4954,
+    "p_modelo": null,
+    "p_final": 0.4954,
+    "ev_ajustado": 0.0206,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
+     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Adou Thiero - Out (Face)",
+     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
+     "Indiana Pacers: Braden Smith - Out (Illness)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
+     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
+     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
+     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
+     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
+     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
+     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
+     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
+     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
+     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
+     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
+     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
+     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
+     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
+     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
+      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
+      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
+     ],
+     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
+     "prob_final": 0.495,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.06,
+     "resumo": "Sem valor (49.5%)",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T03:03:19.894326+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Los Angeles Lakers x Indiana Pacers",
+   "inicio": "2026-12-22T03:08:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754455",
+   "sport_key": "basketball_nba",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Los Angeles Lakers Under 122.5",
+   "odd": 1.79,
+   "odd_justa": 1.746,
+   "prob": 0.5729,
+   "ev": 0.0255,
+   "stake": 80.57,
+   "stake_pct": 0.0081,
+   "unidades": 0.81,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Los Angeles Lakers Over 122.5": 2.21,
+     "Los Angeles Lakers Under 122.5": 1.69
+    },
+    "prob_justa": {
+     "Los Angeles Lakers Over 122.5": 0.4271,
+     "Los Angeles Lakers Under 122.5": 0.5729
+    },
+    "melhores": {
+     "Los Angeles Lakers Over 122.5": {
+      "odd": 1.94,
+      "casa": "Unibet (Kambi)"
+     },
+     "Los Angeles Lakers Under 122.5": {
+      "odd": 1.79,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 120.2,
+     "prob_over_perfil": 0.4195
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5696,
+    "p_modelo": null,
+    "p_final": 0.5696,
+    "ev_ajustado": 0.0196,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
+     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Adou Thiero - Out (Face)",
+     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
+     "Indiana Pacers: Braden Smith - Out (Illness)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
+     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
+     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
+     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
+     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
+     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
+     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
+     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
+     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
+     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
+     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
+     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
+     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
+     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
+     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
+      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
+      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
+     ],
+     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
+     "prob_final": 0.57,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.79,
+     "resumo": "Marginal (57%)",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T03:03:19.894341+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Los Angeles Lakers x Indiana Pacers",
+   "inicio": "2026-12-22T03:08:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754455",
+   "sport_key": "basketball_nba",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Los Angeles Lakers Under 118.5",
+   "odd": 2.4,
+   "odd_justa": 2.342,
+   "prob": 0.427,
+   "ev": 0.0249,
+   "stake": 44.41,
+   "stake_pct": 0.0044,
+   "unidades": 0.44,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Los Angeles Lakers Over 118.5": 1.662,
+     "Los Angeles Lakers Under 118.5": 2.26
+    },
+    "prob_justa": {
+     "Los Angeles Lakers Over 118.5": 0.573,
+     "Los Angeles Lakers Under 118.5": 0.427
+    },
+    "melhores": {
+     "Los Angeles Lakers Over 118.5": {
+      "odd": 1.52,
+      "casa": "Unibet (Kambi)"
+     },
+     "Los Angeles Lakers Under 118.5": {
+      "odd": 2.4,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 120.2,
+     "prob_over_perfil": 0.5575
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.4204,
+    "p_modelo": null,
+    "p_final": 0.4204,
+    "ev_ajustado": 0.009,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
+     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Adou Thiero - Out (Face)",
+     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
+     "Indiana Pacers: Braden Smith - Out (Illness)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
+     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
+     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
+     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
+     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
+     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
+     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
+     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
+     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
+     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
+     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
+     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
+     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
+     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
+     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
+      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
+      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
+     ],
+     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
+     "prob_final": 0.42,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.4,
+     "resumo": "Sem valor (42%)",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T03:03:19.894356+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Los Angeles Lakers x Indiana Pacers",
+   "inicio": "2026-12-22T03:08:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754455",
+   "sport_key": "basketball_nba",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Los Angeles Lakers Under 121.5",
+   "odd": 1.91,
+   "odd_justa": 1.865,
+   "prob": 0.5361,
+   "ev": 0.024,
+   "stake": 65.86,
+   "stake_pct": 0.0066,
+   "unidades": 0.66,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Los Angeles Lakers Over 121.5": 2.04,
+     "Los Angeles Lakers Under 121.5": 1.806
+    },
+    "prob_justa": {
+     "Los Angeles Lakers Over 121.5": 0.4639,
+     "Los Angeles Lakers Under 121.5": 0.5361
+    },
+    "melhores": {
+     "Los Angeles Lakers Over 121.5": {
       "odd": 1.82,
       "casa": "Unibet (Kambi)"
      },
-     "Under 213.5": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 218.5,
-     "prob_over_perfil": 0.616
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "busca": "dirigida",
-   "analise": {
-    "p_mercado": 0.522,
-    "p_modelo": null,
-    "p_final": 0.522,
-    "ev_ajustado": -0.0186,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Joel Embiid está fora do jogo devido a uma lesão no tornozelo [alta, ESPN Brasil]",
-      "Projeção de ritmo de 98.0 posses aponta para uma expectativa de 218 pontos totais [alta, dados oficiais da temporada]",
-      "Charlotte Hornets tem alta carga recente com 4 jogos nos últimos 7 dias [alta, calendário ESPN]"
-     ],
-     "analise": "O confronto reúne duas equipes com deficiências defensivas parecidas, projetando um ritmo moderado-alto em torno de 98 posses. No entanto, a ausência de Joel Embiid afeta a eficiência ofensiva dos 76ers, enquanto o cansaço dos Hornets após sequência pesada de jogos pode impactar o aproveitamento ofensivo. O mercado ajustou bem a linha de totais e o EV ajustado negativo indica que não há margem de valor real na linha atual de 213.5.",
-     "prob_final": 0.522,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.95,
-     "resumo": "EV negativo na linha de 213.5 impede a aposta no Over",
-     "fato_contra": "EV ajustado negativo (-1.9%) e ausência de Joel Embiid reduzindo o teto ofensivo dos 76ers [alta, Pinnacle e ESPN Brasil]",
-     "confianca": ""
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T20:29:49.607590+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Charlotte Hornets: 2026-12-13 W 96-90 fora vs Washington Wizards; 2026-12-15 W 110-99 casa vs Toronto Raptors; 2026-12-17 W 109-86 casa vs LA Clippers; 2026-12-19 W 121-109 casa vs Oklahoma City Thunder; 2026-12-19 L 119-108 OT casa vs Portland Trail Blazers",
-     "Philadelphia 76ers: 2026-12-05 L 107-98 fora vs Atlanta Hawks; 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks"
-    ],
-    "tabela": [
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?",
-     "Charlotte: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Charlotte Hornets: Kon Knueppel - Out (Hamstring)",
-     "Philadelphia 76ers: Rayan Rupert - Out (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Dominick Barlow - Day-To-Day (Illness)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [20/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/19/26",
-     "[média] [21/12 | Yahoo Sports] “Charlotte Is In The Toilet” – Charles Barkley Apologizes To LaMelo Ball For Doubting His Game After Witnessing Hornets Crumble",
-     "[média] [21/12 | Yahoo] 76ers vs. Hornets Injury Report: Final Status for Joel Embiid, Kon Knueppel Revealed",
-     "[média] [21/12 | Yahoo Sports] 76ers vs. Hornets Injury Report: 4 Players Ruled Out",
-     "[alta] [20/12 | NBA.com] PHOTOS » Trail Blazers 119 vs. Charlotte Hornets 108 on December 19, 2026",
-     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
-     "[média] [21/12 | Yahoo Sports] Dean Wade’s Return Sparks 76ers Frontcourt Rotation Debate",
-     "[média] [21/12 | Yahoo Sports] Philadelphia 76ers Injury Update: New Details Emerge on Joel Embiid's Absence",
-     "[média] [21/12 | Yahoo Sports] Hornets vs. 76ers: How to watch, projected lineups and more",
-     "[média] [21/12 | Yahoo Sports] Betting the 76ers vs. Hornets Over"
-    ],
-    "basq_eficiencia": [
-     "Charlotte Hornets: ritmo ~96.7 posses/jogo | ataque 107.3 pts/100 posses | defesa 112.6 sofridos/100 | saldo -5.3/100 | eFG 50.3% | TS 54.4% | 3PT 33.6% | perdas 16.6% das posses | reb. ofensivos 14.8 | lances livres tentados 20.1/jogo",
-     "Philadelphia 76ers: ritmo ~99.3 posses/jogo | ataque 112.1 pts/100 posses | defesa 112.9 sofridos/100 | saldo -0.8/100 | eFG 52.5% | TS 57.0% | 3PT 33.9% | perdas 11.6% das posses | reb. ofensivos 9.9 | lances livres tentados 25.0/jogo",
-     "PACE do jogo: ~98.0 posses projetadas (Charlotte Hornets 96.7 x Philadelphia 76ers 99.3; ritmo médio) -> projeção Charlotte Hornets 108 x 110 Philadelphia 76ers = 218 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Charlotte Hornets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Philadelphia 76ers: último jogo há 4.0 dia(s) | 2 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Charlotte Hornets (mandante): 9-18 | em casa 7-9 | fora 2-9 | últimos 10 5-5 | sequência L1 | 103.8 feitos x 108.9 sofridos | posição para playoffs 14",
-     "Philadelphia 76ers (visitante): 19-9 | em casa 11-5 | fora 8-4 | últimos 10 5-5 | sequência W1 | 111.3 feitos x 112.1 sofridos | posição para playoffs 2"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 38.5% x visitante 61.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: PHI leads series 1-0 (4 jogos previstos)",
-     "2026-10-31: Charlotte Hornets 104 x Philadelphia 76ers 109"
-    ],
-    "contexto_tabela": [
-     "Charlotte Hornets: 14º no Eastern Conf. (9-18, 27/82 jogos) - brigando pelo play-in (2.5 jogo(s) do 10º)",
-     "Philadelphia 76ers: 2º no Eastern Conf. (19-9, 28/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Charlotte Hornets (em casa, 16 jogos): marca Q1 26.8 Q2 28.1 Q3 27.6 Q4 23.9 | sofre Q1 28.9 Q2 27.2 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+2.0 de saldo), pior Q4 (-4.8) | 1º tempo 54.9 x 2º tempo 51.4 pts (liga: 56.3 x 55.9)",
-     "Philadelphia 76ers (fora, 12 jogos): marca Q1 27.8 Q2 31.3 Q3 25.3 Q4 25.8 | sofre Q1 30.0 Q2 26.8 Q3 28.8 Q4 27.4 | melhor quarto Q2 (+4.5 de saldo), pior Q3 (-3.4) | 1º tempo 59.1 x 2º tempo 51.1 pts (liga: 56.3 x 55.9)"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "888sport",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "odds_api",
-   "mercado": "spreads",
-   "selecao": "Sacramento Kings +12.5",
-   "odd": 1.91,
-   "odd_justa": 1.86,
-   "prob": 0.5377,
-   "ev": 0.027,
-   "stake": 74.15,
-   "stake_pct": 0.0074,
-   "unidades": 0.74,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Orlando Magic -12.5": 2.1,
-     "Sacramento Kings +12.5": 1.813
-    },
-    "prob_justa": {
-     "Orlando Magic -12.5": 0.4623,
-     "Sacramento Kings +12.5": 0.5377
-    },
-    "melhores": {
-     "Orlando Magic -12.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     },
-     "Sacramento Kings +12.5": {
-      "odd": 1.81,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "busca": "dirigida",
-   "analise": {
-    "p_mercado": 0.5377,
-    "p_modelo": null,
-    "p_final": 0.5377,
-    "ev_ajustado": 0.027,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
-     ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.538,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.86,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344437+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "fonte": "ESPN (basketball/nba)"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "San Antonio Spurs x Milwaukee Bucks",
-   "inicio": "2026-12-22T01:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754454",
-   "sport_key": "basketball_nba",
-   "casa_time": "San Antonio Spurs",
-   "fora_time": "Milwaukee Bucks",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 110.5",
-   "odd": 1.8,
-   "odd_justa": 1.756,
-   "prob": 0.5694,
-   "ev": 0.0249,
-   "stake": 77.79,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 110.5": 2.14,
-     "Under 110.5": 1.752
-    },
-    "prob_justa": {
-     "Over 110.5": 0.4306,
-     "Under 110.5": 0.5694
-    },
-    "melhores": {
-     "Over 110.5": {
-      "odd": 1.94,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 110.5": {
-      "odd": 1.8,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 107.0,
-     "prob_over_perfil": 0.3894
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5517,
-    "p_modelo": null,
-    "p_final": 0.5517,
-    "ev_ajustado": -0.0069,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "San Antonio Spurs: 2026-12-14 W 111-106 OT casa vs LA Clippers; 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans",
-     "Milwaukee Bucks: 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns; 2026-12-21 L 116-101 casa vs Golden State Warriors"
-    ],
-    "tabela": [
-     "Milwaukee: ?º, ? pts em ? jogos, saldo ?",
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "San Antonio Spurs: Devin Vassell - Out (Hip)",
-     "San Antonio Spurs: Victor Wembanyama - Out (Rest)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)",
-     "Milwaukee Bucks: Caris LeVert - Out (Knee)",
-     "Milwaukee Bucks: Kyle Kuzma - Out (Groin)",
-     "Milwaukee Bucks: Jaime Jaquez Jr. - Out (Ankle)",
-     "Milwaukee Bucks: Tyler Herro - Out (Back)",
-     "Milwaukee Bucks: Myles Turner - Out (Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "San Antonio Spurs: 1º no Western Conf. (24-6, 30/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
-     "Milwaukee Bucks: 15º no Eastern Conf. (5-25, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.0 pts/100 posses | defesa 105.2 sofridos/100 | saldo +9.8/100 | eFG 53.2% | TS 57.4% | 3PT 33.8% | perdas 12.1% das posses | reb. ofensivos 12.3 | lances livres tentados 25.3/jogo",
-     "Milwaukee Bucks: ritmo ~100.9 posses/jogo | ataque 108.8 pts/100 posses | defesa 119.4 sofridos/100 | saldo -10.6/100 | eFG 52.8% | TS 55.9% | 3PT 35.8% | perdas 15.1% das posses | reb. ofensivos 12.5 | lances livres tentados 21.0/jogo",
-     "PACE do jogo: ~101.0 posses projetadas (San Antonio Spurs 101.0 x Milwaukee Bucks 100.9; ritmo médio) -> projeção San Antonio Spurs 118 x 108 Milwaukee Bucks = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "San Antonio Spurs: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Milwaukee Bucks: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "San Antonio Spurs (mandante): 24-6 | em casa 11-4 | fora 13-2 | últimos 10 8-2 | sequência W1 | 116.2 feitos x 106.3 sofridos | posição para playoffs 1",
-     "Milwaukee Bucks (visitante): 5-25 | em casa 4-12 | fora 1-13 | últimos 10 3-7 | sequência L7 | 109.8 feitos x 120.5 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 94.4% x visitante 5.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIL leads series 1-0 (2 jogos previstos)",
-     "2026-12-01: Milwaukee Bucks 132 x San Antonio Spurs 125"
-    ],
-    "basq_quartos": [
-     "San Antonio Spurs (em casa, 15 jogos): marca Q1 27.7 Q2 28.9 Q3 29.6 Q4 27.0 | sofre Q1 26.1 Q2 27.1 Q3 25.3 Q4 25.7 | melhor quarto Q3 (+4.3 de saldo), pior Q4 (+1.3) | 1º tempo 56.7 x 2º tempo 56.6 pts (liga: 56.3 x 55.9)",
-     "Milwaukee Bucks (fora, 14 jogos): marca Q1 23.1 Q2 25.4 Q3 31.8 Q4 28.2 | sofre Q1 28.1 Q2 30.2 Q3 33.4 Q4 30.2 | melhor quarto Q3 (-1.6 de saldo), pior Q1 (-5.0) | 1º tempo 48.4 x 2º tempo 60.0 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Bucks vs. Spurs Injury Report: 10 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[média] [21/12 | Sports Illustrated] Is Victor Wembanyama Playing Tonight? (Injury Update, Betting Impact for Spurs vs. Bucks)",
-     "[alta] [21/12 | Reuters] Spurs separate in third quarter to continue Pelicans’ skid",
-     "[alta] [21/12 | NBA.com] Milwaukee Bucks vs San Antonio Spurs Dec 21, 2026 Game Summary",
-     "[alta] [20/12 | Sky Sports] Milwaukee Bucks fined $15m and general manager suspended for NBA salary cap rules breach over Gary Trent Jr deal",
-     "[média] [21/12 | Yahoo Sports] Spurs vs. Bucks GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[alta] [21/12 | Reuters] Stephen Curry's fourth-quarter surge carries Warriors past Bucks",
-     "[alta] [21/12 | The New York Times] The Bounce: The Bucks’ future looks bleak after NBA punishment - The Athletic",
-     "[alta] [20/12 | BBC] Bucks fined $15m for Trent Jr salary cap breach"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "San Antonio Spurs jogando em back-to-back e sem Wembanyama, Fox, Vassell e Johnson [Yahoo Sports]",
-      "Milwaukee Bucks também em back-to-back e desfigurado com 5 desfalques importantes, incluindo Herro e Turner [Yahoo Sports]",
-      "Ambos os times chegam cansados após jogos ontem, o que impacta a eficiência ofensiva inicial [ESPN]"
-     ],
-     "analise": "O jogo apresenta forte desgaste físico com ambas as equipes em back-to-back e extensas listas de desfalques importantes. Com os Spurs poupando seu principal astro Victor Wembanyama e outros titulares, e os Bucks também desfalcados, a tendência é de um ritmo inicial mais cadenciado e menor eficiência ofensiva no primeiro tempo.",
-     "prob_final": 0.552,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.81,
-     "resumo": "Marginal: Under 110.5 no 1T com leve valor pelo cansaço e desfalques",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T22:53:28.217863+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Orlando Magic x Sacramento Kings",
-   "inicio": "2026-12-22T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754478",
-   "sport_key": "basketball_nba",
-   "casa_time": "Orlando Magic",
-   "fora_time": "Sacramento Kings",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Under 55.5",
-   "odd": 1.96,
-   "odd_justa": 1.914,
-   "prob": 0.5223,
-   "ev": 0.0238,
-   "stake": 61.99,
-   "stake_pct": 0.0062,
-   "unidades": 0.62,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 55.5": 1.87,
-     "Under 55.5": 1.952
-    },
-    "prob_justa": {
-     "Over 55.5": 0.4777,
-     "Under 55.5": 0.5223
-    },
-    "melhores": {
-     "Over 55.5": {
-      "odd": 1.79,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 55.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 53.2,
-     "prob_over_perfil": 0.3993
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4888,
-    "p_modelo": null,
-    "p_final": 0.4888,
-    "ev_ajustado": -0.042,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-13 W 118-100 fora vs Philadelphia 76ers; 2026-12-15 W 133-101 casa vs Philadelphia 76ers; 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks",
-     "Sacramento Kings: 2026-12-11 W 109-106 casa vs Minnesota Timberwolves; 2026-12-14 L 122-110 casa vs New Orleans Pelicans; 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Orlando Magic: Jonathan Isaac - Out (Knee)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Orlando Magic: 7º no Eastern Conf. (14-13, 27/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
-     "Sacramento Kings: 15º no Western Conf. (4-23, 27/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.6 posses/jogo | ataque 111.0 pts/100 posses | defesa 111.3 sofridos/100 | saldo -0.3/100 | eFG 53.8% | TS 57.3% | 3PT 36.3% | perdas 15.5% das posses | reb. ofensivos 12.1 | lances livres tentados 21.7/jogo",
-     "Sacramento Kings: ritmo ~100.9 posses/jogo | ataque 105.9 pts/100 posses | defesa 117.1 sofridos/100 | saldo -11.2/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.5 | lances livres tentados 21.8/jogo",
-     "PACE do jogo: ~99.3 posses projetadas (Orlando Magic 97.6 x Sacramento Kings 100.9; ritmo médio) -> projeção Orlando Magic 113 x 108 Sacramento Kings = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Sacramento Kings: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 14-13 | em casa 2-8 | fora 12-5 | últimos 10 7-3 | sequência L1 | 108.4 feitos x 108.7 sofridos | posição para playoffs 7",
-     "Sacramento Kings (visitante): 4-23 | em casa 2-13 | fora 2-10 | últimos 10 2-8 | sequência L1 | 106.8 feitos x 118.1 sofridos | posição para playoffs 15"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 78.3% x visitante 21.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: ORL leads series 1-0 (2 jogos previstos)",
-     "2026-11-11: Sacramento Kings 100 x Orlando Magic 107"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 10 jogos): marca Q1 27.2 Q2 26.7 Q3 25.4 Q4 27.1 | sofre Q1 25.2 Q2 31.0 Q3 27.5 Q4 28.2 | melhor quarto Q1 (+2.0 de saldo), pior Q2 (-4.3) | 1º tempo 53.9 x 2º tempo 52.5 pts (liga: 56.3 x 55.9)",
-     "Sacramento Kings (fora, 12 jogos): marca Q1 24.8 Q2 28.6 Q3 26.8 Q4 27.2 | sofre Q1 30.5 Q2 32.0 Q3 30.2 Q4 26.3 | melhor quarto Q4 (+0.8 de saldo), pior Q1 (-5.7) | 1º tempo 53.4 x 2º tempo 53.9 pts (liga: 56.3 x 55.9)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Sports Illustrated] Bitadze, Wagner & Murray's status for Magic-Kings: Injuries, Odds, How to Watch & Starters",
-     "[média] [21/12 | Sports Illustrated] NBA Power Rankings Roundup: Magic Staying Afloat Amidst Banchero, Wagner Injuries",
-     "[média] [21/12 | Sports Illustrated] Kings vs. Magic Injury Report: Keegan Murray Among 3 Starters Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Kings vs. Magic Injury Report: 8 Players Ruled Out",
-     "[média] [21/12 | Yahoo] Orlando Magic lose center Goga Bitadze with season-ending injury",
-     "[alta] [21/12 | NBA.com] Kings Pregame: Sean Sweeney",
-     "[alta] [21/12 | NBA.com] Sacramento Kings vs Miami Heat Dec 20, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [21/12 | ESPN] Heat 119-107 Kings (Dec 20, 2026) Game Recap",
-     "[alta] [21/12 | ESPN] Sacramento Kings vs. Miami Heat: Game Highlights",
-     "[alta] [21/12 | The New York Times] Miami Heat vs Sacramento Kings Box Score - December 20, 2026 - The Athletic"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Orlando Magic tem cinco titulares indisponíveis (Banchero, Wagner, Bitadze, Isaac, Penda) – ESPN",
-      "Sacramento Kings tem duas peças chave fora (Keegan Murray, Ben Simmons) – ESPN",
-      "Ritmo projetado do jogo ~99.3 posses, projeção de 221 pontos totais – ESPN"
-     ],
-     "analise": "O Magic joga em casa, mas tem histórico fraco em casa (2-8) e está desfalcado de seus principais jogadores. O Kings vem de um back‑to‑back e também está sem duas estrelas, mas tem ritmo mais rápido que o Magic. A projeção de ritmo alto indica um jogo com muitos pontos, favorecendo o mercado de totais. O spread de +12.5 para o Kings parece subvalorizado dado o desequilíbrio de elenco.",
-     "prob_final": 0.489,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.05",
-     "odd_minima": 2.05,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-21T22:52:58.344486+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "San Antonio Spurs x Milwaukee Bucks",
-   "inicio": "2026-12-22T01:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754454",
-   "sport_key": "basketball_nba",
-   "casa_time": "San Antonio Spurs",
-   "fora_time": "Milwaukee Bucks",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 109.5",
-   "odd": 1.91,
-   "odd_justa": 1.868,
-   "prob": 0.5353,
-   "ev": 0.0225,
-   "stake": 61.78,
-   "stake_pct": 0.0062,
-   "unidades": 0.62,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 109.5": 2.0,
-     "Under 109.5": 1.877
-    },
-    "prob_justa": {
-     "Over 109.5": 0.4647,
-     "Under 109.5": 0.5353
-    },
-    "melhores": {
-     "Over 109.5": {
-      "odd": 1.83,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 109.5": {
+     "Los Angeles Lakers Under 121.5": {
       "odd": 1.91,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 107.0,
-     "prob_over_perfil": 0.4204
+     "pontos_esperados": 120.2,
+     "prob_over_perfil": 0.4537
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5164,
+    "p_mercado": 0.5318,
     "p_modelo": null,
-    "p_final": 0.5164,
-    "ev_ajustado": -0.0137,
+    "p_final": 0.5318,
+    "ev_ajustado": 0.0157,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "San Antonio Spurs: 2026-12-14 W 111-106 OT casa vs LA Clippers; 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans",
-     "Milwaukee Bucks: 2026-12-12 L 136-103 fora vs Memphis Grizzlies; 2026-12-15 L 119-104 fora vs Dallas Mavericks; 2026-12-17 L 122-111 fora vs Houston Rockets; 2026-12-19 L 119-113 casa vs Phoenix Suns; 2026-12-21 L 116-101 casa vs Golden State Warriors"
+     "Los Angeles Lakers: 2026-12-11 L 120-119 casa vs Utah Jazz; 2026-12-15 W 111-103 casa vs New Orleans Pelicans; 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets",
+     "Indiana Pacers: 2026-12-11 L 106-105 fora vs Washington Wizards; 2026-12-13 W 122-108 casa vs Detroit Pistons; 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers"
     ],
     "tabela": [
-     "Milwaukee: ?º, ? pts em ? jogos, saldo ?",
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?"
+     "Indiana: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "San Antonio Spurs: Devin Vassell - Out (Hip)",
-     "San Antonio Spurs: Victor Wembanyama - Out (Rest)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)",
-     "Milwaukee Bucks: Caris LeVert - Out (Knee)",
-     "Milwaukee Bucks: Kyle Kuzma - Out (Groin)",
-     "Milwaukee Bucks: Jaime Jaquez Jr. - Out (Ankle)",
-     "Milwaukee Bucks: Tyler Herro - Out (Back)",
-     "Milwaukee Bucks: Myles Turner - Out (Knee)"
+     "Los Angeles Lakers: Adou Thiero - Out (Face)",
+     "Indiana Pacers: T.J. McConnell - Out (Hamstring)",
+     "Indiana Pacers: Braden Smith - Out (Illness)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
     ],
     "escalacoes": [],
     "contexto_tabela": [
-     "San Antonio Spurs: 1º no Western Conf. (24-6, 30/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
-     "Milwaukee Bucks: 15º no Eastern Conf. (5-25, 30/82 jogos)"
+     "Los Angeles Lakers: 2º no Western Conf. (22-6, 28/82 jogos)",
+     "Indiana Pacers: 11º no Eastern Conf. (12-16, 28/82 jogos) - brigando pelo play-in (0 jogo(s) do 10º)"
     ],
     "basq_eficiencia": [
-     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.0 pts/100 posses | defesa 105.2 sofridos/100 | saldo +9.8/100 | eFG 53.2% | TS 57.4% | 3PT 33.8% | perdas 12.1% das posses | reb. ofensivos 12.3 | lances livres tentados 25.3/jogo",
-     "Milwaukee Bucks: ritmo ~100.9 posses/jogo | ataque 108.8 pts/100 posses | defesa 119.4 sofridos/100 | saldo -10.6/100 | eFG 52.8% | TS 55.9% | 3PT 35.8% | perdas 15.1% das posses | reb. ofensivos 12.5 | lances livres tentados 21.0/jogo",
-     "PACE do jogo: ~101.0 posses projetadas (San Antonio Spurs 101.0 x Milwaukee Bucks 100.9; ritmo médio) -> projeção San Antonio Spurs 118 x 108 Milwaukee Bucks = 226 pts (ataque de um x defesa do outro, por posse)"
+     "Los Angeles Lakers: ritmo ~100.8 posses/jogo | ataque 116.7 pts/100 posses | defesa 111.0 sofridos/100 | saldo +5.8/100 | eFG 56.4% | TS 60.5% | 3PT 36.2% | perdas 15.2% das posses | reb. ofensivos 11.7 | lances livres tentados 28.5/jogo",
+     "Indiana Pacers: ritmo ~100.8 posses/jogo | ataque 113.1 pts/100 posses | defesa 113.0 sofridos/100 | saldo +0.2/100 | eFG 54.6% | TS 58.1% | 3PT 35.1% | perdas 13.0% das posses | reb. ofensivos 10.4 | lances livres tentados 23.5/jogo",
+     "PACE do jogo: ~100.8 posses projetadas (Los Angeles Lakers 100.8 x Indiana Pacers 100.8; ritmo médio) -> projeção Los Angeles Lakers 116 x 113 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "San Antonio Spurs: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Milwaukee Bucks: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+     "Los Angeles Lakers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "San Antonio Spurs (mandante): 24-6 | em casa 11-4 | fora 13-2 | últimos 10 8-2 | sequência W1 | 116.2 feitos x 106.3 sofridos | posição para playoffs 1",
-     "Milwaukee Bucks (visitante): 5-25 | em casa 4-12 | fora 1-13 | últimos 10 3-7 | sequência L7 | 109.8 feitos x 120.5 sofridos | posição para playoffs 15"
+     "Los Angeles Lakers (mandante): 22-6 | em casa 9-3 | fora 13-3 | últimos 10 7-3 | sequência W4 | 117.7 feitos x 111.9 sofridos | posição para playoffs 2",
+     "Indiana Pacers (visitante): 12-16 | em casa 6-7 | fora 6-8 | últimos 10 6-4 | sequência W1 | 114.1 feitos x 113.9 sofridos | posição para playoffs 11"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 94.4% x visitante 5.6% de vitória"
+     "Modelo BPI da ESPN: mandante 79.1% x visitante 20.9% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: MIL leads series 1-0 (2 jogos previstos)",
-     "2026-12-01: Milwaukee Bucks 132 x San Antonio Spurs 125"
+     "Série da temporada: Series starts 12/21 (2 jogos previstos)"
     ],
     "basq_quartos": [
-     "San Antonio Spurs (em casa, 15 jogos): marca Q1 27.7 Q2 28.9 Q3 29.6 Q4 27.0 | sofre Q1 26.1 Q2 27.1 Q3 25.3 Q4 25.7 | melhor quarto Q3 (+4.3 de saldo), pior Q4 (+1.3) | 1º tempo 56.7 x 2º tempo 56.6 pts (liga: 56.3 x 55.9)",
-     "Milwaukee Bucks (fora, 14 jogos): marca Q1 23.1 Q2 25.4 Q3 31.8 Q4 28.2 | sofre Q1 28.1 Q2 30.2 Q3 33.4 Q4 30.2 | melhor quarto Q3 (-1.6 de saldo), pior Q1 (-5.0) | 1º tempo 48.4 x 2º tempo 60.0 pts (liga: 56.3 x 55.9)"
+     "Los Angeles Lakers (em casa, 12 jogos): marca Q1 31.8 Q2 29.9 Q3 30.6 Q4 26.7 | sofre Q1 29.5 Q2 30.1 Q3 24.7 Q4 29.0 | melhor quarto Q3 (+5.9 de saldo), pior Q4 (-2.3) | 1º tempo 61.7 x 2º tempo 57.2 pts (liga: 56.3 x 55.8)",
+     "Indiana Pacers (fora, 14 jogos): marca Q1 31.4 Q2 28.1 Q3 29.6 Q4 29.4 | sofre Q1 28.7 Q2 29.9 Q3 31.4 Q4 27.8 | melhor quarto Q1 (+2.7 de saldo), pior Q2 (-1.8) | 1º tempo 59.5 x 2º tempo 59.0 pts (liga: 56.3 x 55.8)"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [21/12 | Yahoo Sports] Bucks vs. Spurs Injury Report: 10 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[média] [21/12 | Sports Illustrated] Is Victor Wembanyama Playing Tonight? (Injury Update, Betting Impact for Spurs vs. Bucks)",
-     "[alta] [21/12 | Reuters] Spurs separate in third quarter to continue Pelicans’ skid",
-     "[alta] [21/12 | NBA.com] Milwaukee Bucks vs San Antonio Spurs Dec 21, 2026 Game Summary",
-     "[alta] [20/12 | Sky Sports] Milwaukee Bucks fined $15m and general manager suspended for NBA salary cap rules breach over Gary Trent Jr deal",
-     "[média] [21/12 | Yahoo Sports] Spurs vs. Bucks GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[alta] [21/12 | Reuters] Stephen Curry's fourth-quarter surge carries Warriors past Bucks",
-     "[alta] [21/12 | The New York Times] The Bounce: The Bucks’ future looks bleak after NBA punishment - The Athletic",
-     "[alta] [20/12 | BBC] Bucks fined $15m for Trent Jr salary cap breach"
+     "[média] [22/12 | Sports Illustrated] Pacers look to pull off L.A. sweep by slowing down Luka Doncic, Lakers: Preview, Starters, Injuries, How to Watch",
+     "[média] [21/12 | Yahoo Sports] Los Angeles Lakers Announce Injury Report vs. Indiana Pacers (Dec. 21)",
+     "[média] [21/12 | Yahoo Sports] Lakers Get Major Luka Doncic Injury News Ahead of Pacers Game",
+     "[alta] [21/12 | ESPN] Lakers might mount legal challenge amid RSN's possible closure",
+     "[alta] [20/12 | Reuters] Luka Doncic-less Lakers win 4th straight game after battle vs. Nuggets",
+     "[média] [21/12 | Yahoo Sports] Pacers get bad news on injury report for Braden Smith, T.J. McConnell vs. Lakers",
+     "[média] [21/12 | Yahoo Sports] Indiana Pacers Vs Los Angeles Lakers: Luka Returns, LeBron Looms And Los Angeles Smells Blood",
+     "[média] [21/12 | Sports Illustrated] Pacers open L.A. games vs. Clippers, who have news on Ingram, Jackson: Preview, Starters, Injuries, How to Watch",
+     "[alta] [21/12 | Reuters] Ivica Zubac, back in L.A., helps guide Pacers to win over Clippers",
+     "[alta] [22/12 | NBA.com] Darius Garland 18 Pts, 13 Ast vs. Indiana Pacers (12.20.26)"
     ],
     "parecer": {
      "fatos_chave": [
-      "San Antonio Spurs jogando em back-to-back e sem Wembanyama, Fox, Vassell e Johnson [Yahoo Sports]",
-      "Milwaukee Bucks também em back-to-back e desfigurado com 5 desfalques importantes, incluindo Herro e Turner [Yahoo Sports]",
-      "Ambos os times chegam cansados após jogos ontem, o que impacta a eficiência ofensiva inicial [ESPN]"
+      "Lesões de jogadores chave dos Pacers (Haliburton, McConnell, Braden Smith, Quenton Jackson, Ben Sheppard) – ESPN",
+      "Lakers têm forte desempenho ofensivo em casa (últimos 5 jogos >120 pts) – ESPN",
+      "Ritmo projetado ~100.8 posses/jogo gera projeção de 229 pts total – ESPN"
      ],
-     "analise": "O jogo apresenta forte desgaste físico com ambas as equipes em back-to-back e extensas listas de desfalques importantes. Com os Spurs poupando seu principal astro Victor Wembanyama e outros titulares, e os Bucks também desfalcados, a tendência é de um ritmo inicial mais cadenciado e menor eficiência ofensiva no primeiro tempo.",
-     "prob_final": 0.516,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.94,
-     "resumo": "Sem valor: EV negativo na linha de 109.5 pontos no primeiro tempo",
-     "fato_contra": "EV ajustado negativo de -1.4% na linha de 109.5 da Pinnacle [Pinnacle/Unibet]",
+     "analise": "Los Angeles Lakers chegam em casa com ataque eficiente e ritmo alto, enquanto Indiana Pacers entram sem vários armadores titulares, reduzindo seu potencial ofensivo. O ritmo equilibrado de ~100.8 posses indica um jogo rápido, mas a ausência de Haliburton e McConnell tende a limitar a produção de pontos dos Pacers. O histórico recente dos Lakers mostra partidas acima de 120 pontos, porém a queda de produção dos Pacers favorece linhas de Under. O valor positivo de EV nas linhas de Under justifica a aposta.",
+     "prob_final": 0.532,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.91,
+     "resumo": "Sem valor (53.2%)",
+     "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-21T22:53:28.217878+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T03:03:19.894352+00:00",
     "com_escalacao": false
    }
   }
@@ -1666,10 +684,10 @@
  "cota_usada": "160",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-21T22:52:43.230930+00:00",
+  "rodou": "2026-12-22T03:02:55.674269+00:00",
   "revisao": true,
-  "analisadas": 12,
+  "analisadas": 5,
   "confirmadas": 1,
-  "descartadas": 11
+  "descartadas": 4
  }
 }
