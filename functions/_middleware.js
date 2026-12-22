@@ -131,6 +131,7 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
 .senha{position:relative}.senha input{padding-right:84px}
 .olho{position:absolute;right:4px;top:4px;bottom:4px;width:auto;margin:0;padding:0 10px;background:none;color:#1f4f9e;font-size:.8rem}
 .erro{color:#ffb4a8;font-size:.88rem;min-height:1.2em;margin-top:10px;text-align:center}
+.copyright-notice{margin:18px 0 0;font-size:.75rem;color:rgba(255,255,255,.6)}.copyright-notice a{color:inherit}
 </style></head><body><main class="card">
 <h1>📡 Radar do Rafa</h1><p class="sub">Acesso restrito. Entre com o usuário e a senha que você recebeu.</p>
 <form id="f" autocomplete="on">
@@ -138,7 +139,8 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
 <label for="p">Senha</label><div class="senha"><input type="password" id="p" name="password" autocomplete="current-password" required><button type="button" id="olho" class="olho" aria-pressed="false">Mostrar</button></div>
 <label class="lembrar"><input type="checkbox" id="lem" checked> Manter conectado neste aparelho</label>
 <p class="nota">Desmarcado, a sessão termina após 30 minutos sem uso.</p>
-<button id="b" type="submit">Entrar</button><div class="erro" id="e" role="alert"></div></form></main>
+<button id="b" type="submit">Entrar</button><div class="erro" id="e" role="alert"></div></form>
+<p class="copyright-notice">&copy; 2026 radar do rafa. Todos os direitos reservados. &middot; Aviso criado com <a href="https://copyright.com.br/" title="Copyright.com.br" target="_blank" rel="noopener">Copyright.com.br</a></p></main>
 <script>
 (()=>{const q=i=>document.getElementById(i),te=new TextEncoder(),b=q("b"),e=q("e"),p=q("p");
 q("olho").onclick=()=>{const v=p.type==="password";p.type=v?"text":"password";q("olho").textContent=v?"Esconder":"Mostrar";q("olho").setAttribute("aria-pressed",v)};
