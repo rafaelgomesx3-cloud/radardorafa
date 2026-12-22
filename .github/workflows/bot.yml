@@ -97,6 +97,14 @@ jobs:
           npx --yes wrangler@4 pages project create radardorafa --production-branch main || true   # só cria na 1ª vez
           npx --yes wrangler@4 pages deploy web --project-name radardorafa --branch main --commit-dirty=true --commit-message "site"
 
+      - name: Conferir o site na Cloudflare
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
+        run: python conferir_site.py ${{ (github.event.schedule == '0 11 * * *' || github.event.schedule == '0 20 * * *') && '--avisar' || '' }}
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
