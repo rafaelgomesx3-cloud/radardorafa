@@ -984,6 +984,14 @@ def resultado_espn(p):
         diff = valor - float(linha)
         diff = diff if lado_txt == "Over" else -diff
         return placar, ("ganhou" if diff > 0 else "perdeu" if diff < 0 else "anulada")
+    if merc == "escanteios_1t":
+        import canto_limite
+        valor = canto_limite.cantos_do_jogo(s)["1T"]
+        if valor is None:
+            return None
+        lado_txt, linha = sel.rsplit(" ", 1)
+        diff = valor - float(linha)
+        return placar + f" | escanteios 1t: {valor:g}", _res_linha(diff if lado_txt == "Over" else -diff)
     base = merc.replace("_time", "")
     if merc == "totals":
         valor = gc + gf

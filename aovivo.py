@@ -1122,6 +1122,49 @@ def pausa(cfg):
     return normal
 
 
+def despachar(cfg, al, avisados):
+    """Envia os alertas ao vivo e anota na planilha, respeitando lado oposto, limite de linhas e tetos de exposição.
+    Devolve as linhas que saíram."""
+    if not al:
+        return []
+    plan, pre, enviadas = _ler(PLAN_AV, []), bot.ler_planilha(), []
+    for linha, linhas in al:
+        # coerência (pedido do usuário, 22/12): não alerta o lado OPOSTO de uma aposta ainda aberta no mesmo jogo
+        # (pré-jogo ou ao vivo; ex.: 76ers -4.5 no Q1 e Hornets -3.5 no Q3). Vai para quase entradas, para medir no dia 30.
+        contra = bot.contra_aberta(linha, pre + plan)
+        if contra:
+            print(f"contra aposta aberta ({contra['selecao']}), sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            try:
+                aovivo_nba.quase(avisados, f"contra|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
+                                 "contra aposta aberta")
+            except Exception as ex:
+                print(f"quase entrada: {ex}", flush=True)
+            continue
+        # regra do projeto: a mesma aposta em no máximo N linhas (padrão 2 no basquete)
+        n_max = bot.limite_linhas(cfg, linha)
+        if n_max is not None and sum(bot.posicao(p) == bot.posicao(linha) for p in plan) >= n_max:
+            print(f"limite de {n_max} linhas, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            continue
+        # equilíbrio de capital: pré-jogo + ao vivo do mesmo jogo somados não passam do teto por jogo
+        livre, qual = bot.livre_aovivo(cfg, linha, pre, plan)
+        if livre < cfg.get("unidade", 100) * 0.2:
+            print(f"teto {qual} atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            continue
+        if linha["stake"] > livre:
+            linha["stake_kelly"], linha["stake"] = linha["stake"], livre
+            linha["stake_pct"] = round(livre / cfg["banca"], 4)
+            linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {livre / cfg['banca'] * 100:.1f}% da banca = R$ {livre:.0f} (teto de exposição)", t), b)
+                      if "R$" in t and t.startswith("EV") else (t, b) for t, b in linhas]
+        if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
+            bot.enviar(cfg, linhas, push=4)
+        plan.append(linha)
+        enviadas.append(linha)
+        print(" | ".join(t for t, _ in linhas if t), flush=True)
+    salvar_av(plan)
+    AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
+    return enviadas
+
+
 def main(minutos):
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = bot.carregar_config()
@@ -1206,53 +1249,21 @@ def main(minutos):
                         AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
                 except Exception as ex:
                     print(f"tênis ao vivo: {ex}", flush=True)
-            if al:
-                plan = _ler(PLAN_AV, [])
-            pre = bot.ler_planilha() if al else []
-            for linha, linhas in al:
-                # coerência (pedido do usuário, 22/12): não alerta o lado OPOSTO de uma aposta ainda aberta no mesmo jogo
-                # (pré-jogo ou ao vivo; ex.: 76ers -4.5 no Q1 e Hornets -3.5 no Q3). Vai para quase entradas, para medir no dia 30.
-                contra = bot.contra_aberta(linha, pre + plan)
-                if contra:
-                    print(f"contra aposta aberta ({contra['selecao']}), sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
-                    try:
-                        aovivo_nba.quase(avisados, f"contra|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
-                                         "contra aposta aberta")
-                    except Exception as ex:
-                        print(f"quase entrada: {ex}", flush=True)
-                    continue
-                # regra do projeto: a mesma aposta em no máximo N linhas (padrão 2 no basquete)
-                n_max = bot.limite_linhas(cfg, linha)
-                if n_max is not None and sum(bot.posicao(p) == bot.posicao(linha) for p in plan) >= n_max:
-                    print(f"limite de {n_max} linhas, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
-                    continue
-                # equilíbrio de capital: pré-jogo + ao vivo do mesmo jogo somados não passam do teto por jogo
-                livre, qual = bot.livre_aovivo(cfg, linha, pre, plan)
-                if livre < cfg.get("unidade", 100) * 0.2:
-                    print(f"teto {qual} atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
-                    continue
-                if linha["stake"] > livre:
-                    linha["stake_kelly"], linha["stake"] = linha["stake"], livre
-                    linha["stake_pct"] = round(livre / cfg["banca"], 4)
-                    linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {livre / cfg['banca'] * 100:.1f}% da banca = R$ {livre:.0f} (teto de exposição)", t), b)
-                              if "R$" in t and t.startswith("EV") else (t, b) for t, b in linhas]
-                if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
-                    bot.enviar(cfg, linhas, push=4)
-                plan.append(linha)
-                print(" | ".join(t for t, _ in linhas if t), flush=True)
-            if al:
-                salvar_av(plan)
-                AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
+            despachar(cfg, al, avisados)
         except Exception as e:
             print(f"erro: {e}", flush=True)
         try:
             push_resultados(cfg)
         except Exception as e:  # não marca como enviado: tenta de novo na próxima volta
             print(f"push resultados: {e}", flush=True)
-        try:  # por último, para não atrasar alerta nenhum
+        try:  # depois dos outros alertas, para não atrasar nenhum
             fotos_cantos.gravar(cfg, _K_VOLTA, kambi_totais_ao_vivo, momento)
         except Exception as ex:
             print(f"foto dos cantos: {ex}", flush=True)
+        try:
+            canto_limite.marcar(despachar(cfg, canto_limite.alertas(cfg, _msg), avisados))
+        except Exception as ex:
+            print(f"canto limite (alerta): {ex}", flush=True)
         espera = pausa(cfg)
         if espera != ritmo_ant:
             print(f"{datetime.now(timezone.utc):%H:%M} ritmo: {espera} s ({coletor.RITMO['jogos']} jogo(s) em andamento"

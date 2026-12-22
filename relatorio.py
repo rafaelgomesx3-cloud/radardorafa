@@ -9,7 +9,7 @@ import bot
 import clv as clv_calc
 
 NOME_COTA = {"btts": "Ambas Marcam", "basquete": "Basquete", "futebol": "Futebol", "escanteios": "Escanteios"}
-GRUPO = {"gols_time": "Gols do time", "h2h_1t": "1x2 do 1º tempo", "gols_1t": "Gols 1º tempo", "spreads_1t": "Handicap 1º tempo", "h2h": "1x2", "totals": "Gols", "spreads": "Handicap", "escanteios": "Escanteios", "escanteios_time": "Escanteios",
+GRUPO = {"escanteios_1t": "Escanteios 1º tempo", "gols_time": "Gols do time", "h2h_1t": "1x2 do 1º tempo", "gols_1t": "Gols 1º tempo", "spreads_1t": "Handicap 1º tempo", "h2h": "1x2", "totals": "Gols", "spreads": "Handicap", "escanteios": "Escanteios", "escanteios_time": "Escanteios",
          "chutes_gol": "Chutes ao gol", "chutes_gol_time": "Chutes ao gol", "finalizacoes": "Finalizações",
          "finalizacoes_time": "Finalizações"}
 

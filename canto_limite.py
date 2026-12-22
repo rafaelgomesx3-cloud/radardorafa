@@ -1,4 +1,5 @@
-"""Canto limite (Over meio canto acima do atual, no fim de cada tempo): TESTE SILENCIOSO, sem Telegram, fora do lucro e do site.
+"""Canto limite (Over meio canto acima do atual, no fim de cada tempo). Desde 22/12/2026 alerta no Telegram (config canto_limite_alerta),
+pelas mesmas regras dos outros alertas ao vivo (aovivo.despachar). Esta planilha guarda tudo, inclusive o que os tetos barraram.
 
 Ideia vinda de um texto sobre o CornerPro, refeita com dados: a chance sai de 1.261 jogos de 15 ligas (ESPN, set a dez/2026, minuto
 de cada canto) e a aposta só é anotada se a odd da Unibet pagar mais que ela. A regra original (casa empatando ou perdendo e
@@ -31,6 +32,7 @@ ACR_PESOS = {"1T": {"parado": .70, "paradas": .20, "subs": .24, "var": 1.76, "go
 ACR_MEDIA = {"1T": 2.49, "FT": 4.73}
 EFEITO = {"1T": .135, "FT": .12}
 TAXA_ACR = {"1T": .1175, "FT": .1325}  # chance por minuto anunciado: 1 - exp(-taxa x minutos)
+FILA = []      # entradas desta volta, à espera do envio
 NARRACAO = {}  # evento -> {"lances": [(tipo, minuto, minuto de acréscimo)], "placa": {"1T": (minutos, relógio em que foi vista)}}
 PERIODO = {"FIRST_HALF": "1T", "SECOND_HALF": "FT"}
 SPORT = {l[0]: l[3] for l in coletor.LIGAS}
@@ -163,14 +165,52 @@ def rodar(cfg, fotos, momento):
         return 0
     plan, n = ler(), 0
     for v, K in fotos:
-        a = avaliar(cfg, v, K, momento(v["id"]), plan)
+        mom = momento(v["id"])
+        a = avaliar(cfg, v, K, mom, plan)
         if a:
             plan.append(a)
+            FILA.append((a, mom))
             n += 1
-            print(f"canto limite (teste, sem alerta): {a['jogo']} {a['minuto']}' {a['selecao']} {a['tempo']} @ {a['odd']} EV {a['ev']:.1%} | acréscimo {a['acrescimo']} {a['acrescimo_tipo'] or ''}", flush=True)
+            print(f"canto limite: {a['jogo']} {a['minuto']}' {a['selecao']} {a['tempo']} @ {a['odd']} EV {a['ev']:.1%} | acréscimo {a['acrescimo']} {a['acrescimo_tipo'] or ''}", flush=True)
     if n:
         _salvar(plan)
     return n
+
+
+def alertas(cfg, msg):
+    """[(linha da planilha ao vivo, mensagem)] das entradas desta volta. Stake: 1/4 de Kelly até canto_limite_aposta_maxima_pct
+    (metade do teto dos outros ao vivo: a chance vem de modelo próprio, sem o preço da Pinnacle para confirmar)."""
+    itens, out = FILA[:], []
+    FILA.clear()
+    if not cfg.get("canto_limite_alerta", False):
+        return out
+    cfg = dict(cfg, aovivo_ev_minimo=cfg.get("canto_limite_ev_minimo", 0.05),
+               aovivo_aposta_maxima_pct=cfg.get("canto_limite_aposta_maxima_pct", 0.01))
+    for a, _ in itens:
+        frac = min(a["ev"] / (a["odd"] - 1) * cfg["fracao_kelly"], cfg["aovivo_aposta_maxima_pct"])
+        gc, gf = a["placar_alerta"].split(" x ")
+        acr = "" if a["acrescimo"] is None else f"; acréscimo {a['acrescimo_tipo']} {a['acrescimo']:g} min"
+        txt = f"{a['linha'] - 0.5:g} cantos até agora; {a['motivo']}{acr}; chance {a['prob']:.0%}"
+        sel = f"{a['selecao']} cantos " + ("no 1º tempo" if a["tempo"] == "1T" else "no jogo")
+        linha = {k: a[k] for k in ("detectada", "inicio", "esporte", "liga", "sport_key", "evento_id", "jogo", "casa_time", "fora_time",
+                                   "selecao", "odd", "odd_justa", "ev", "minuto", "placar_alerta")}
+        linha.update(tipo="Canto limite", mercado="escanteios_1t" if a["tempo"] == "1T" else "escanteios", casa="Unibet (Kambi)",
+                     stake=round(cfg["banca"] * frac, 2), stake_pct=round(frac, 4), idade_justa=None, momento=txt, placar="",
+                     resultado="pendente", lucro=0.0, lucro_unidade=0.0)
+        out.append((linha, msg(cfg, "🚩 Canto limite", a["liga"], a["casa_time"], gc, gf, a["fora_time"], a["minuto"], sel, a["odd"],
+                               a["prob"], a["ev"], txt)))
+    return out
+
+
+def marcar(enviadas):
+    """Anota quais entradas viraram alerta de verdade."""
+    ids = {(p["evento_id"], p["detectada"]) for p in enviadas}
+    if ids:
+        plan = ler()
+        for p in plan:
+            if (p["evento_id"], p["detectada"]) in ids:
+                p["alertada"] = True
+        _salvar(plan)
 
 
 def cantos_do_jogo(s):
@@ -214,7 +254,7 @@ def liquidar(agora=None):
 
 def resumo():
     plan = ler()
-    out = [("", False), ("CANTO LIMITE (teste silencioso, 1 un fixa, não apostado):", True)]
+    out = [("", False), ("CANTO LIMITE (todas as entradas, 1 un fixa; as alertadas também contam no ao vivo):", True)]
     if not plan:
         return out + [("  nenhum ainda", False)]
     def txt(ps):
@@ -225,6 +265,7 @@ def resumo():
         return (f"{v}V {len(f) - v}D | {lu:+.2f} un | ROI {lu / len(f) * 100:+.1f}% | acerto {v / len(f):.0%} x previsto "
                 f"{sum(p['prob'] for p in f) / len(f):.0%} | {len(ps) - len(f)} sem resultado")
     out.append(("  Tudo: " + txt(plan), False))
+    out.append(("  Alertadas: " + txt([p for p in plan if p.get("alertada")]), False))
     for campo, nomes in (("tempo", {"1T": "1º tempo", "FT": "Fim do jogo"}), ("motivo", {})):
         for k in sorted({p[campo] for p in plan}):
             out.append((f"  {nomes.get(k, k)}: " + txt([p for p in plan if p[campo] == k]), False))
