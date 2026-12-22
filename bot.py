@@ -642,6 +642,11 @@ def aplicar_disponibilidade(plan):
                 p[f"odd_{k}min"] = odd
                 p[f"disp_{k}min"] = bool(odd and odd >= p["odd"] - 0.005)
                 p[f"min_conf_{k}"] = d[k].get("min")
+        if "firme" in d:  # teste silencioso do basquete pré-jogo: odd até 2,00 e valor de pé 15+ min depois
+            ev = d["firme"].get("ev")
+            p["ev_15min"] = ev
+            p["valor_durou"] = bool(ev is not None and ev >= 0.02)
+            p["teste_firme"] = bool(p["valor_durou"] and p["odd"] <= 2.0)
     return plan
 
 

@@ -1097,6 +1097,36 @@ def capturar_fechamento(janela_min=15):
     return len(novos)
 
 
+def marcar_firmes(disp, agora):
+    """Teste silencioso (pedido do usuário, 22/12/2026), basquete pré-jogo: 15 a 40 min depois do registro, o valor ainda existe
+    com a odd da Unibet de agora e um preço da Pinnacle gerado DEPOIS do registro? Anota em disp[chave]["firme"]; não muda
+    aposta, valor nem aviso. Tenta a cada ~3 min até o preço da Pinnacle renovar."""
+    alvo = []
+    for p in _planilha_pre():
+        if (p.get("resultado") != "pendente" or p.get("esporte") != "Basquete" or not p.get("registrada") or "kambi" not in p.get("casa", "").lower()
+                or p["mercado"] not in coletor.MERCADOS_FECH or datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) <= agora):
+            continue
+        idade = (agora - datetime.fromisoformat(p["registrada"].replace("Z", "+00:00"))).total_seconds()
+        d = disp.get(bot.chave_fech(p), {})
+        if 15 * 60 <= idade < 40 * 60 and int(idade / 60) % 3 == 0 and not (d.get("registrada") == p["registrada"] and "firme" in d):
+            alvo.append((p, idade))
+    if not alvo:
+        return 0
+    just, odds, n = coletor.fechamento([p for p, _ in alvo]), coletor.conferir_kambi([p for p, _ in alvo]), 0
+    pin_de = {sk: pid for _, pid, _, sk, _ in coletor.LIGAS_BASQ}
+    for p, idade in alvo:
+        ch, pin = bot.chave_fech(p), coletor.IDADE.get(f"{coletor.PIN}/leagues/{pin_de.get(p.get('sport_key'))}/markets/straight")
+        if ch not in just or ch not in odds or pin is None or pin >= idade:
+            continue  # sem os dois preços, ou o da Pinnacle ainda é o de antes do registro
+        if disp.get(ch, {}).get("registrada") != p["registrada"]:
+            disp[ch] = {"odd_alerta": p["odd"], "registrada": p["registrada"]}
+        odd = odds[ch]
+        disp[ch]["firme"] = {"odd": odd, "odd_justa": just[ch]["odd_justa"], "ev": round(just[ch]["prob"] * odd - 1, 4) if odd else None,
+                             "min": round(idade / 60), "idade_pin": round(pin), "estimado": "linha_ref" in just[ch]}
+        n += 1
+    return n
+
+
 def conferir_disponibilidade():
     """5 e 15 min depois do alerta pré-jogo, reconsulta a odd na Kambi (Unibet) e anota se ainda estava lá.
     A conferência sai quando a aposta já aparece na planilha do GitHub (o bot grava 1 a 4 min após detectar), por isso
@@ -1117,7 +1147,7 @@ def conferir_disponibilidade():
             alvo["5"].append((p, idade))
         elif "15" not in d and 15 <= idade < 40:
             alvo["15"].append((p, idade))
-    n = 0
+    n = marcar_firmes(disp, agora)
     for k, ps in alvo.items():
         if not ps:
             continue

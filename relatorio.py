@@ -171,6 +171,12 @@ def main():
     # consultas dirigidas na The Odds API (desde 21/12/2026, no lugar da busca paga de 1x2)
     dirig = [p for p in plan if p.get("busca") == "dirigida"]
     linhas += [("", False), (f"Consultas dirigidas em outras casas ({len(dirig)}):", True), ("  " + clv(dirig) + " | " + resumo(dirig, un), False)]
+    # teste silencioso (22/12/2026): odd até 2,00 e valor de pé 15+ min depois, no basquete pré-jogo
+    med = [p for p in plan if "teste_firme" in p]
+    linhas += [("", False), (f"Basquete, teste do valor que dura ({len(med)} medidas):", True)]
+    for rot, q in (("odd até 2,00 e valor durou", [p for p in med if p["teste_firme"]]), ("as outras", [p for p in med if not p["teste_firme"]]),
+                   ("valor durou, qualquer odd", [p for p in med if p["valor_durou"]]), ("valor sumiu", [p for p in med if not p["valor_durou"]])):
+        linhas.append((f"  {rot} ({len(q)}): " + clv(q) + " | " + resumo(q, un), False))
     pose = [p for p in plan if p.get("busca") == "pos_escalacao"]
     linhas += [("", False), (f"NBA pós-escalação ({len(pose)}):", True), ("  " + clv(pose) + " | " + resumo(pose, un), False)]
     uso = _ler("btts_odds_api.json") or {}
