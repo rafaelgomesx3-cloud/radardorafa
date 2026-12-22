@@ -136,7 +136,7 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
 <form id="f" autocomplete="on">
 <label for="u">Usuário</label><input type="text" id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="p">Senha</label><div class="senha"><input type="password" id="p" name="password" autocomplete="current-password" required><button type="button" id="olho" class="olho" aria-pressed="false">Mostrar</button></div>
-<label class="lembrar"><input type="checkbox" id="lem" checked> Manter conectado neste aparelho (30 dias)</label>
+<label class="lembrar"><input type="checkbox" id="lem" checked> Manter conectado neste aparelho</label>
 <p class="nota">Desmarcado, a sessão termina após 30 minutos sem uso.</p>
 <button id="b" type="submit">Entrar</button><div class="erro" id="e" role="alert"></div></form></main>
 <script>
