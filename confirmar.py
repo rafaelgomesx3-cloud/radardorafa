@@ -16,6 +16,13 @@ MERC = {("Futebol", "totals"): "alternate_totals", ("Futebol", "gols_1t"): "alte
         ("Basquete", "spreads"): "alternate_spreads"}
 # Pontos do time saiu em 22/12/2026 (pedido do usuário): em 21/12 a Pinnacle da The Odds API não trouxe a linha em quase
 # todas as consultas desse mercado (crédito gasto sem resposta). Sem confirmação, a aposta com preço velho fica nas barradas.
+# Com a chave paga ele volta (pedido do usuário): sobra crédito para tentar.
+MERC_PAGO = {**MERC, ("Basquete", "pontos_time"): "alternate_team_totals"}
+
+
+def merc_de(p):
+    """Mercado da The Odds API para confirmar a aposta p, ou None se o mercado não é confirmado no plano atual."""
+    return (MERC_PAGO if _COTA["pago"] else MERC).get((p["esporte"], p["mercado"]))
 # vantagem falsa que cada minuto de atraso cria no Over do futebol (medido em 21/12/2026 com jogos ao vivo)
 FALSO_MIN = {"totals": 0.016, "escanteios": 0.016, "gols_1t": 0.036}
 _EVENTOS = {}  # sport_key -> (hora, lista de jogos); essa lista não gasta crédito
@@ -93,7 +100,7 @@ def vale_gastar(cfg, p):
 def chance_justa(p, d, agora):
     """(chance justa, idade em segundos) da aposta p na resposta da The Odds API, ou None."""
     sel, m = p["selecao"], p["mercado"]
-    alvo = MERC[(p["esporte"], m)]
+    alvo = merc_de(p)
     mk = next((k for b in d.get("bookmakers", []) if b.get("key") == "pinnacle" for k in b.get("markets", []) if k.get("key") == alvo), None)
     if not mk:
         return None
@@ -161,7 +168,7 @@ def tentar(cfg, cands, plan, pre=()):
         jogo, fut = p["evento_id"], p["esporte"] == "Futebol"
         if uso["usadas"] >= teto or (fut and uso["futebol"] >= teto_fut) or uso["jogos"].get(jogo, 0) >= teto_jogo:
             continue
-        if (p["esporte"], p["mercado"]) not in MERC or not vale_gastar(cfg, p) or repetida(p, plan):
+        if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan):
             continue
         if not fut and sum(x["evento_id"] == jogo for x in plan + [o[0] for o in out]) >= 2:
             continue  # teto de entradas por jogo do basquete
@@ -175,7 +182,7 @@ def tentar(cfg, cands, plan, pre=()):
                 p["confirmacao"] = "jogo fora da The Odds API"
                 continue
             d, resta, _ = bot._get(f"/sports/{sk}/events/{ev['id']}/odds", {"apiKey": cfg["api_key"], "bookmakers": "pinnacle",
-                                   "markets": MERC[(p["esporte"], p["mercado"])], "oddsFormat": "decimal"})
+                                   "markets": merc_de(p), "oddsFormat": "decimal"})
         except Exception as e:  # nunca imprime a URL: ela leva a chave
             cod = getattr(e, "code", "")
             print(f"confirmação ao vivo: {type(e).__name__} {cod}", flush=True)
