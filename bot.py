@@ -1164,7 +1164,7 @@ def limite_creditos(cfg, cota, usadas, hoje_br, usada_mes=None):
 
 
 def usa_cota(cfg, sem_odds, args, agora=None):
-    """As buscas (08:00 e 17:00) e as revisões de 2 em 2 h podem gastar a cota da The Odds API; push e "só publicar" não.
+    """As buscas (06:00 e 12:00) e as revisões de 2 em 2 h podem gastar a cota da The Odds API; push e "só publicar" não.
     De madrugada não gasta: o limite do dia é o mesmo, e com o dia andando há mais jogos e mercados abertos."""
     if not sem_odds:
         return True
@@ -1184,17 +1184,17 @@ def atualizar_cota(cfg, r):
 
 def dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda=None):
     """Escolhe os melhores jogos de Ambas Marcam do dia (maior chance de "Sim" na Pinnacle, até btts_jogos_dia) e divide
-    pelas buscas das 08:00 e 17:00: cada jogo é consultado na busca do horário dele, então o horário com os melhores
-    jogos leva mais. Devolve (jogos agora, jogos que ficam para as 17:00, teto de créditos até esta busca, corte)."""
+    pelas buscas das 06:00 e 12:00: cada jogo é consultado na busca do horário dele, então o horário com os melhores
+    jogos leva mais. Devolve (jogos agora, jogos que ficam para as 12:00, teto de créditos até esta busca, corte)."""
     ini = lambda m: datetime.fromisoformat(m["base"]["inicio"].replace("Z", "+00:00"))
     br = agora.astimezone(TZ_BR)
     vagas = max(0, int(cfg.get("btts_jogos_dia", 5)) - uso.get("btts", 0))
     cand = [m for m in metodo_btts if m["base"]["jogo"] not in uso["jogos"] and ini(m) > agora
             and ini(m).astimezone(TZ_BR).date() == br.date()]
     melhores = sorted(cand, key=lambda m: -m["p_sim"])[:vagas]
-    if br.hour >= 13:
+    if br.hour >= 11:  # já é a 2ª busca do dia (12:00) ou depois dela
         return melhores, [], limite, None
-    h, mi = map(int, cfg.get("btts_corte_noite", "18:30").split(":"))  # folga: o GitHub atrasa a busca das 17:00 até ~1h
+    h, mi = map(int, cfg.get("btts_corte_noite", "13:30").split(":"))  # folga: o GitHub atrasa a busca das 12:00 até ~1h
     corte = br.replace(hour=h, minute=mi, second=0, microsecond=0)
     cedo, noite = [m for m in melhores if ini(m) <= corte], [m for m in melhores if ini(m) > corte]
     # guarda para a noite até metade do que sobra do Ambas Marcam, conforme os jogos que existem à noite;
@@ -1243,7 +1243,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
     btts_agora, btts_noite, teto, corte = dividir_btts(cfg, metodo_btts, uso, agora, limite, agenda)
     excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])] + ["pinnacle"]  # Pinnacle é a referência, não a casa
     from analista import casar
-    print(f"Ambas Marcam: {len(btts_agora)} jogo(s) nesta busca, {len(btts_noite)} para as 17:00 ({len(metodo_btts)} no método)")
+    print(f"Ambas Marcam: {len(btts_agora)} jogo(s) nesta busca, {len(btts_noite)} para as 12:00 ({len(metodo_btts)} no método)")
     filas = {g: {} for g in GRUPOS_COTA}
     for m in btts_agora:
         filas["btts"][m["base"]["jogo"]] = {"base": m["base"], "prio": m["p_sim"], "itens": [
@@ -1266,7 +1266,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
         b = g["base"]
         ini = datetime.fromisoformat(b["inicio"].replace("Z", "+00:00"))
         if jogo in uso["jogos"] or ini <= agora or ini.astimezone(TZ_BR).date() != hoje_br or (corte and ini > corte):
-            return  # de manhã, o que começa depois do corte fica para a busca das 17:00
+            return  # de manhã, o que começa depois do corte fica para a busca das 12:00
         import coletor
         if b["sport_key"] in coletor.SEM_ODDS_API:
             return  # copa que a The Odds API não tem
@@ -1397,7 +1397,7 @@ if __name__ == "__main__":
     cfg = carregar_config()
     usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
     if "--busca-extra" in sys.argv and CACHE.exists() and cfg.get("busca_paga_1x2", False):
-        # 2ª busca do dia (17:00): só se a cota do mês sobrar; guarda ~12 consultas por dia restante do mês
+        # 2ª busca do dia (12:00): só se a cota do mês sobrar; guarda ~12 consultas por dia restante do mês
         import calendar
         hoje = datetime.now(timezone.utc)
         dias_rest = calendar.monthrange(hoje.year, hoje.month)[1] - hoje.day + 1

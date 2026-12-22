@@ -1100,7 +1100,7 @@ def republicar(sh, motivo):
     """Republica o site (modo leve: sem odds pagas e sem IA; liquida o pré-jogo pela ESPN), no máximo a cada 10 min."""
     global _ULT_PUB
     if time.monotonic() - _ULT_PUB > 10 * 60:
-        # o GitHub guarda só 1 rodada na fila: pedir outra cancelaria a que espera, que pode ser a busca pré-jogo das 8h ou das 17h
+        # o GitHub guarda só 1 rodada na fila: pedir outra cancelaria a que espera, que pode ser a busca pré-jogo das 6h ou das 12h
         f = sh("gh", "run", "list", "--workflow", "bot.yml", "-L", "10", "--json", "status", "-q", ".[].status")
         if f.returncode == 0 and any(x in ("pending", "queued", "waiting", "requested") for x in f.stdout.split()):
             print(f"republicar site ({motivo}): já há rodada na fila", flush=True)
