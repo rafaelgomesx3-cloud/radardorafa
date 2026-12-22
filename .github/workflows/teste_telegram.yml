@@ -1,0 +1,24 @@
+name: Teste do Telegram
+
+on:
+  workflow_dispatch:  # botão "Run workflow": manda uma mensagem de teste para o TELEGRAM_CHAT_ID
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Mandar mensagem de teste
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python -c "
+          import bot
+          cfg = bot.carregar_config()
+          bot.enviar_telegram(cfg, '✅ Radar do Rafa: teste do grupo. Os alertas ao vivo vão chegar aqui.')
+          print('mensagem enviada')
+          "
