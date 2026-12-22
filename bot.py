@@ -1043,12 +1043,12 @@ FATO_FALSO = re.compile(r"\bfora de casa\b|\b(casa|mandante)\s*(/|e|ou|x)\s*fora
 FATO_DUVIDA = re.compile(r"\bduvida|\bquestionavel|\bpode (ficar|ser|desfalcar)|\bpossivel")
 
 
-# regra do usuário (22/12/2026): até 3 jogadores fora não dispensa a aposta; só time reserva, 4+ desfalques ou os 3 dos principais, e se a odd não compensar
+# regra do usuário (22/12/2026): 1 jogador fora nunca dispensa a aposta; só time reserva, 4+ desfalques ou 2+ líderes de estatísticas do time, e se a odd não compensar
 FATO_OUTRO = re.compile(r"\b(adiad|cancelad|jogo suspenso|partida suspensa|demitid|chuva forte|vento forte|temporal|neve\b|gramado)")
 FATO_RESERVA = re.compile(r"\btime (de |todo )?(reserva|misto|alternativo)|\bescalacao (reserva|mista|alternativa)|\b(com|de|so|so com) (os |varios )?reservas\b|"
                           r"\bpoupa\w*( \w+){0,2} titulares\b|\btitulares( \w+){0,2} poupados\b")
 DESFALQUES_MIN = 4
-PRINCIPAIS_MIN = 3
+PRINCIPAIS_MIN = 2
 FORA_ESPN = re.compile(r"out|susp|injured reserve", re.I)  # situação na lista de lesões da ESPN
 
 
@@ -1064,7 +1064,7 @@ def odd_compensa(p):
 
 def desfalque_basta(p):
     """O fato contra a aposta é maior que poucos jogadores fora, e a odd não compensa? Vale time reserva/misto, DESFALQUES_MIN desfalques
-    importantes (ou PRINCIPAIS_MIN dos principais jogadores) confirmados no mesmo time (lista conferida em analista.conferir_desfalques) ou fato que não é de elenco."""
+    importantes (ou PRINCIPAIS_MIN líderes de estatísticas) confirmados no mesmo time (lista conferida em analista.conferir_desfalques) ou fato que não é de elenco."""
     t = unicodedata.normalize("NFKD", str(p.get("fato_contra") or "")).encode("ascii", "ignore").decode().lower()
     t = " ".join(t.split())
     if FATO_OUTRO.search(t):

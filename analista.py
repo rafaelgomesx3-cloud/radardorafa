@@ -263,15 +263,18 @@ _tab_nba = {}
 
 
 def principais_nba(liga, tid, nome, ano):
-    """"Time: Jogador (28.0 pts), ..." com os 5 maiores pontuadores da temporada, ou None."""
+    """"Time: Jogador (28.0 pontos), ..." com os líderes da temporada: 2 maiores pontuadores, 1º em assistências e 1º em rebotes."""
     try:
         d = json.loads(_get(f"https://sports.core.api.espn.com/v2/sports/basketball/leagues/{liga.split('/')[1]}/seasons/{ano}/types/2/teams/{tid}/leaders?limit=6"))
         el = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/teams/{tid}/roster"))
         ids = {str(x.get("id")): x.get("displayName") for x in el.get("athletes", [])}
-        ls = next(c["leaders"] for c in d["categories"] if c.get("name") == "pointsPerGame")
-        js = [(ids.get(re.search(r"/athletes/(\d+)", l["athlete"]["$ref"]).group(1)), l.get("displayValue")) for l in ls[:5]]
-        js = [f"{n} ({v} pts)" for n, v in js if n]
-        return f"{nome}: " + ", ".join(js) if js else None
+        cat, js = {c.get("name"): c["leaders"] for c in d["categories"]}, {}
+        for campo, rot, n in (("pointsPerGame", "pontos", 2), ("assistsPerGame", "assistências", 1), ("reboundsPerGame", "rebotes", 1)):
+            for l in cat[campo][:n]:
+                jog = ids.get(re.search(r"/athletes/(\d+)", l["athlete"]["$ref"]).group(1))
+                if jog:
+                    js.setdefault(jog, []).append(f"{l.get('displayValue')} {rot}")
+        return f"{nome}: " + ", ".join(f"{j} ({'; '.join(v)})" for j, v in js.items()) if js else None
     except Exception:
         return None
 
@@ -464,10 +467,10 @@ Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto c
 Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). O MÉTODO VEM PRIMEIRO: a aposta só chegou
 até você porque o preço justo mostrou valor. O padrão é APOSTAR. Use "NAO APOSTAR" somente com um FATO CONCRETO dos dados abaixo,
 de confiança alta ou média, que derrube o valor daquela linha, e escreva-o em "fato_contra" com a fonte.
-DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois; nem três, se não forem os principais do time): aprove, cite no resumo e baixe a
+DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois ou três, se não forem líderes de estatísticas do time): aprove, cite no resumo e baixe a
 confiança se for o caso. Só derruba a aposta por elenco quando o time vai com RESERVAS/MISTO (titulares poupados, confirmado)
-ou está CHEIO DE DESFALQUES: 4 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, ou 3 que
-sejam TODOS dos principais do time (os melhores: maiores pontuadores, craque, artilheiro, goleiro titular decisivo), e isso
+ou está CHEIO DE DESFALQUES: 4 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, ou 2 ou
+mais dos PRINCIPAIS do time (líderes de estatísticas: pontos, assistências, rebotes; no futebol, gols e assistências), e isso
 vai contra a linha (time enfraquecido pode até ajudar um Under dele ou o adversário). Nesse caso cite os nomes no fato.
 PESO DO ELENCO: antes de decidir por desfalques, pese juntos:
 1) quem está fora: principal pontuador/armador, goleiro, artilheiro ou vários do mesmo setor pesam muito; peça de rotação pesa
@@ -481,7 +484,7 @@ Sem dado para algum item, diga "sem dado"; não suponha. Resuma em "peso_elenco"
 PESO DA ODD: antes de reprovar por elenco, baixe a prob_final pelo efeito dos desfalques e refaça prob_final x odd - 1. Se a
 odd ainda paga o risco (EV de 2% ou mais), aprove; só reprove se nem a odd compensa. Diga isso no resumo.
 Em "desfalques" liste só titulares e jogadores importantes da rotação CONFIRMADOS fora (Out, suspenso, poupado); não liste
-dúvida, Day-To-Day, reserva pouco usado nem quem está fora há meses. "principal" é true só para os melhores do time. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
+dúvida, Day-To-Day, reserva pouco usado nem quem está fora há meses. "principal" é true só para os líderes de estatísticas do time. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
 Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: nesses casos aprove e baixe a confiança.
 EV, EV ajustado, probabilidade e preço justo NÃO são fatos: o método já fez essa conta, nunca os use em "fato_contra".
 CONFIANÇA de cada linha: é o quanto você confia no MÉTODO que achou o valor e nos dados, não a chance de a aposta ganhar.
@@ -716,7 +719,7 @@ def conferir_desfalques(lista, lesoes=(), basquete=False):
 
 
 def desfalques_principais(lista, desfalques, principais=()):
-    """Dos desfalques já conferidos, quais são dos principais do time: na NBA, os 5 maiores pontuadores (ESPN); sem essa lista
+    """Dos desfalques já conferidos, quais são dos principais do time: na NBA, os líderes de estatísticas (ESPN); sem essa lista
     para o time (futebol, EuroLeague), vale a indicação da IA."""
     top = {_norm(l.partition(": ")[0]): {_norm(re.sub(r" \([^)]*\)$", "", x)) for x in l.partition(": ")[2].split(", ")} for l in principais or []}
     ia = {_norm(str(d.get("jogador"))) for d in lista if isinstance(d, dict) and d.get("principal") is True} if isinstance(lista, list) else set()
@@ -759,7 +762,7 @@ def montar_prompt(linhas_jogo, dados):
         for titulo, chave in (("[alta] Eficiência da temporada (ESPN; posses estimadas pela fórmula FGA-ORB+TOV+0,44xFTA)", "basq_eficiencia"),
                               ("[alta] Pontos por quarto na temporada, no mando de hoje (placares ESPN / API oficial da EuroLeague)", "basq_quartos"),
                               ("[alta] EuroLeague (API oficial): campanha em casa x fora, últimos 5 e árbitros", "basq_euroleague"),
-                              ("[alta] Principais jogadores: 5 maiores pontuadores da temporada (ESPN)", "basq_principais"),
+                              ("[alta] Principais jogadores: líderes de estatísticas da temporada (ESPN)", "basq_principais"),
                               ("[alta] Descanso e sequência de jogos (calendário ESPN)", "basq_descanso"),
                               ("[alta] Campanha, casa x fora e momento (ESPN)", "basq_contexto"),
                               ("[média] Projeção de modelo", "basq_bpi"), ("[alta] Confronto direto na temporada (ESPN)", "basq_h2h")):
