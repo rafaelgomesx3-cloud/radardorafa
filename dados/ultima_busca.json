@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-22T11:35:35.850375+00:00",
  "demo": false,
- "eventos_analisados": 11,
+ "eventos_analisados": 22,
  "esportes": [],
  "apostas": [
   {
@@ -21,22 +21,22 @@
    "mercado": "totals",
    "selecao": "Over 219.5",
    "odd": 1.83,
-   "odd_justa": 1.736,
-   "prob": 0.5759,
-   "ev": 0.0539,
-   "stake": 162.21,
-   "stake_pct": 0.0162,
-   "unidades": 1.62,
+   "odd_justa": 1.741,
+   "prob": 0.5745,
+   "ev": 0.0513,
+   "stake": 154.41,
+   "stake_pct": 0.0154,
+   "unidades": 1.54,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 219.5": 1.787,
+     "Over 219.5": 1.8,
      "Under 219.5": 2.09
     },
     "prob_justa": {
-     "Over 219.5": 0.5406,
-     "Under 219.5": 0.4594
+     "Over 219.5": 0.5385,
+     "Under 219.5": 0.4615
     },
     "melhores": {
      "Over 219.5": {
@@ -57,12 +57,28 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5406,
+    "p_mercado": 0.5385,
     "p_modelo": null,
-    "p_final": 0.5406,
-    "ev_ajustado": -0.0108,
+    "p_final": 0.5385,
+    "ev_ajustado": -0.0145,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total 224 pts baseada em ritmo e eficiência (ESPN)",
+      "Scottie Barnes e Kawhi Leonard fora (lesões) – ESPN",
+      "Wizards precisam de vitória para play‑in; Raptors buscam vaga direta – ESPN"
+     ],
+     "analise": "O total projetado de 224 pontos indica que o Over 219.5/218.5 seria plausível, porém as ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo de ambos os times. O mercado oferece odds de 1.83/1.75, com probabilidade implícita ligeiramente abaixo do preço justo, resultando em EV negativo. Considerando as lesões de peso, o risco de um jogo abaixo do esperado supera o pequeno valor percebido. Portanto, não há aposta com valor.",
+     "prob_final": 0.55,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.85,
+     "resumo": "Sem valor para Over 219.5 devido a ausências de principais pontuadores",
+     "fato_contra": "Scottie Barnes (principal pontuador) está fora (Knee) – fonte ESPN",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T11:36:36.295702+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
      "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
@@ -83,9 +99,19 @@
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Sengun leads surging Rockets vs. Raptors team missing multiple standouts: Preview, Starters, Injuries, How to Watch"
     ],
     "basq_eficiencia": [
      "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
@@ -108,41 +134,14 @@
      "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
      "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
     ],
+    "contexto_tabela": [
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
     "basq_quartos": [
      "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
      "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
-     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
-     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
-     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
-     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
-     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
-     "[média] [20/12 | Sports Illustrated] Sengun leads surging Rockets vs. Raptors team missing multiple standouts: Preview, Starters, Injuries, How to Watch"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Projeção de total 224 pts baseada em ritmo e eficiência (ESPN)",
-      "Scottie Barnes e Kawhi Leonard fora (lesões) – ESPN",
-      "Wizards precisam de vitória para play‑in; Raptors buscam vaga direta – ESPN"
-     ],
-     "analise": "O total projetado de 224 pontos indica que o Over 219.5/218.5 seria plausível, porém as ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo de ambos os times. O mercado oferece odds de 1.83/1.75, com probabilidade implícita ligeiramente abaixo do preço justo, resultando em EV negativo. Considerando as lesões de peso, o risco de um jogo abaixo do esperado supera o pequeno valor percebido. Portanto, não há aposta com valor.",
-     "prob_final": 0.55,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.85,
-     "resumo": "Sem valor para Over 219.5 devido a ausências de principais pontuadores",
-     "fato_contra": "Scottie Barnes (principal pontuador) está fora (Knee) – fonte ESPN",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T11:36:36.295702+00:00",
-    "com_escalacao": false
+    ]
    }
   },
   {
@@ -162,22 +161,22 @@
    "mercado": "totals",
    "selecao": "Over 218.5",
    "odd": 1.75,
-   "odd_justa": 1.672,
-   "prob": 0.5983,
-   "ev": 0.047,
-   "stake": 156.53,
-   "stake_pct": 0.0157,
-   "unidades": 1.57,
+   "odd_justa": 1.677,
+   "prob": 0.5964,
+   "ev": 0.0437,
+   "stake": 145.51,
+   "stake_pct": 0.0146,
+   "unidades": 1.46,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 218.5": 1.714,
+     "Over 218.5": 1.73,
      "Under 218.5": 2.19
     },
     "prob_justa": {
-     "Over 218.5": 0.5634,
-     "Under 218.5": 0.4366
+     "Over 218.5": 0.5607,
+     "Under 218.5": 0.4393
     },
     "melhores": {
      "Over 218.5": {
@@ -198,12 +197,28 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5634,
+    "p_mercado": 0.5607,
     "p_modelo": null,
-    "p_final": 0.5634,
-    "ev_ajustado": -0.014,
+    "p_final": 0.5607,
+    "ev_ajustado": -0.0188,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total 224 pts baseada em ritmo e eficiência (ESPN)",
+      "Scottie Barnes e Kawhi Leonard fora (lesões) – ESPN",
+      "Wizards precisam de vitória para play‑in; Raptors buscam vaga direta – ESPN"
+     ],
+     "analise": "O total projetado de 224 pontos indica que o Over 219.5/218.5 seria plausível, porém as ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo de ambos os times. O mercado oferece odds de 1.83/1.75, com probabilidade implícita ligeiramente abaixo do preço justo, resultando em EV negativo. Considerando as lesões de peso, o risco de um jogo abaixo do esperado supera o pequeno valor percebido. Portanto, não há aposta com valor.",
+     "prob_final": 0.56,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.8,
+     "resumo": "Sem valor para Over 218.5 devido a ausências de principais pontuadores",
+     "fato_contra": "Scottie Barnes (principal pontuador) está fora (Knee) – fonte ESPN",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-22T11:36:36.295717+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
      "Washington Wizards: 2026-12-13 L 96-90 casa vs Charlotte Hornets; 2026-12-15 L 134-103 fora vs Boston Celtics; 2026-12-17 L 119-114 fora vs Boston Celtics; 2026-12-19 W 108-105 casa vs New York Knicks; 2026-12-20 L 105-102 fora vs Brooklyn Nets",
      "Toronto Raptors: 2026-12-13 L 116-110 fora vs Oklahoma City Thunder; 2026-12-15 L 110-99 fora vs Charlotte Hornets; 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets"
@@ -224,9 +239,19 @@
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
+     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
+     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
+     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
+     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
+     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
+     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
+     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
+     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
+     "[média] [20/12 | Sports Illustrated] Sengun leads surging Rockets vs. Raptors team missing multiple standouts: Preview, Starters, Injuries, How to Watch"
     ],
     "basq_eficiencia": [
      "Washington Wizards: ritmo ~99.7 posses/jogo | ataque 109.1 pts/100 posses | defesa 115.5 sofridos/100 | saldo -6.4/100 | eFG 52.0% | TS 56.3% | 3PT 34.5% | perdas 13.5% das posses | reb. ofensivos 10.4 | lances livres tentados 24.8/jogo",
@@ -249,150 +274,14 @@
      "2026-10-23: Washington Wizards 102 x Toronto Raptors 112",
      "2026-11-19: Toronto Raptors 99 x Washington Wizards 103"
     ],
+    "contexto_tabela": [
+     "Washington Wizards: 14º no Eastern Conf. (10-19, 29/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "Toronto Raptors: 9º no Eastern Conf. (12-16, 28/82 jogos) - brigando por vaga direta (3 jogo(s) do 6º); defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
     "basq_quartos": [
      "Washington Wizards (em casa, 13 jogos): marca Q1 28.8 Q2 26.3 Q3 28.5 Q4 25.3 | sofre Q1 29.2 Q2 30.3 Q3 28.4 Q4 25.9 | melhor quarto Q3 (+0.2 de saldo), pior Q2 (-4.0) | 1º tempo 55.2 x 2º tempo 53.8 pts (liga: 56.3 x 55.8)",
      "Toronto Raptors (fora, 13 jogos): marca Q1 27.6 Q2 27.5 Q3 27.1 Q4 30.5 | sofre Q1 28.2 Q2 29.1 Q3 31.6 Q4 27.5 | melhor quarto Q4 (+3.1 de saldo), pior Q3 (-4.5) | 1º tempo 55.1 x 2º tempo 57.6 pts (liga: 56.3 x 55.8)"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] Scottie Barnes Highlights Latest Toronto Raptors Injury Report vs. Wizards",
-     "[média] [22/12 | Yahoo Sports] Injury Report: Toronto Raptors vs. Washington Wizards",
-     "[média] [21/12 | Yahoo Sports] Rate Adam Caporn’s performance as Wizards head coach so far",
-     "[média] [20/12 | Yahoo Sports] Nets vs. Wizards game preview: How to watch, injuries, lineups",
-     "[média] [20/12 | Yahoo Sports] Wizards’ Anthony Davis Remains on Injury Report Ahead of Nets Game",
-     "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
-     "[média] [21/12 | Yahoo Sports] Is there any chance Kawhi Leonard returns to Toronto this season?",
-     "[média] [20/12 | Yahoo Sports] Raptors Received Best-Case 3-Word Result For Scottie Barnes’ Injury",
-     "[média] [20/12 | Yahoo Sports] Rockets vs. Raptors Injury Report",
-     "[média] [20/12 | Sports Illustrated] Sengun leads surging Rockets vs. Raptors team missing multiple standouts: Preview, Starters, Injuries, How to Watch"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Projeção de total 224 pts baseada em ritmo e eficiência (ESPN)",
-      "Scottie Barnes e Kawhi Leonard fora (lesões) – ESPN",
-      "Wizards precisam de vitória para play‑in; Raptors buscam vaga direta – ESPN"
-     ],
-     "analise": "O total projetado de 224 pontos indica que o Over 219.5/218.5 seria plausível, porém as ausências de Scottie Barnes e Kawhi Leonard reduzem o potencial ofensivo de ambos os times. O mercado oferece odds de 1.83/1.75, com probabilidade implícita ligeiramente abaixo do preço justo, resultando em EV negativo. Considerando as lesões de peso, o risco de um jogo abaixo do esperado supera o pequeno valor percebido. Portanto, não há aposta com valor.",
-     "prob_final": 0.56,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.8,
-     "resumo": "Sem valor para Over 218.5 devido a ausências de principais pontuadores",
-     "fato_contra": "Scottie Barnes (principal pontuador) está fora (Knee) – fonte ESPN",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T11:36:36.295717+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Primeira Liga",
-   "jogo": "S.C. Braga x Académico Viseu",
-   "inicio": "2026-12-22T18:45:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028239210",
-   "sport_key": "soccer_portugal_primeira_liga",
-   "casa_time": "S.C. Braga",
-   "fora_time": "Académico Viseu",
-   "origem": "coletor",
-   "mercado": "gols_time",
-   "selecao": "Académico Viseu Over 0.5",
-   "odd": 1.67,
-   "odd_justa": 1.636,
-   "prob": 0.6114,
-   "ev": 0.021,
-   "stake": 78.35,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Académico Viseu Over 0.5": 1.585,
-     "Académico Viseu Under 0.5": 2.45
-    },
-    "fator_ev": 1.0,
-    "prob_justa": {
-     "Académico Viseu Over 0.5": 0.6114,
-     "Académico Viseu Under 0.5": 0.3886
-    },
-    "melhores": {
-     "Académico Viseu Over 0.5": {
-      "odd": 1.67,
-      "casa": "Unibet (Kambi)"
-     },
-     "Académico Viseu Under 0.5": {
-      "odd": 2.08,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.6114,
-    "p_modelo": null,
-    "p_final": 0.6114,
-    "ev_ajustado": 0.021,
-    "selo": "confirmada",
-    "fonte": "ESPN (soccer/por.1)",
-    "ultimos_5": [
-     "Braga: 2026-11-30 D 1-1 fora vs Casa Pia; 2026-12-05 W 3-2 casa vs Arouca; 2026-12-10 L 1-0 fora vs SK Brann; 2026-12-14 L 3-2 fora vs Benfica; 2026-12-17 W 4-2 casa vs Egnatia",
-     "Académico de Viseu: 2026-11-01 W 2-1 casa vs Rio Ave; 2026-11-08 L 1-0 fora vs C.D. Nacional; 2026-11-28 L 2-1 casa vs Alverca; 2026-12-06 L 3-1 fora vs FC Famalicao; 2026-12-11 D 1-1 casa vs Arouca"
-    ],
-    "tabela": [
-     "Braga: 7º, 21 pts em 14 jogos, saldo +2",
-     "Académico de Viseu: 8º, 21 pts em 14 jogos, saldo -1"
-    ],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Braga: 7º com 21 pts (rodada 14/34) - meio de tabela",
-     "Académico de Viseu: 8º com 21 pts (rodada 14/34) - meio de tabela"
-    ],
-    "mando": [
-     "Braga em casa (6 jogos): 1.67 gols feitos e 1.17 sofridos por jogo (no geral 1.36 x 1.21) | saiu atrás 2x: buscou 0 (virou 0) | gol depois dos 70' em 100% dos jogos (marcou em 67%) | 40% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Académico de Viseu fora de casa (7 jogos): 1.43 gols feitos e 1.29 sofridos por jogo (no geral 1.29 x 1.36) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 57% dos jogos (marcou em 29%) | 10% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "xg": [
-     "Sp Braga (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.60 pró e 1.31 contra",
-     "Academico Viseu (últimos 6 jogos): 1.17 gols pró e 1.50 contra por jogo; xG 1.38 pró e 1.69 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | A Bola] Bruno Pinheiro revela lesão e aponta: «SC Braga é um dos grandes do futebol português»",
-     "[média] [21/12 | A Bola] SC Braga preparado para o Académico de Viseu: «Temos armas para ferir o adversário»",
-     "[média] [20/12 | A Bola] Baliza do SC Braga volta a precisar de um cadeado seguro",
-     "[média] [19/12 | A Bola] Horta projeta sucesso para o SC Braga: «Podemos ser felizes e conquistar um troféu»",
-     "[média] [19/12 | Record] Jogos em Direto - FC Porto vs SC Braga - Jornal Record",
-     "[média] [21/12 | Record] Robinho espreita marca redonda no Académico Viseu",
-     "[média] [19/12 | Record] João Guilherme já tem na mira o registo goleador da época de estreia no Académico Viseu",
-     "[baixa] [19/12 | Transfermarkt] Sporting Braga – Académico de Viseu prediction 22.12.2026 – Betting"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Braga tem média de 1.67 gols feitos por jogo em casa (ESPN)",
-      "Académico Viseu tem média de 1.43 gols feitos por jogo fora (ESPN)",
-      "Probabilidade de mercado (Shin) para Over 0.5 do Académico Viseu: 61.1% (alta)"
-     ],
-     "analise": "Ambos os clubes estão na metade da tabela e não têm objetivos críticos que alterem o ritmo de jogo. O Braga costuma marcar muito em casa, enquanto o Académico Viseu tem boa produção ofensiva como visitante. Não há lesões ou ausências relevantes que reduzam a capacidade de ataque do Académico. O mercado já indica alta probabilidade de o Viseu marcar, tornando a odd de 1.67 atrativa.",
-     "prob_final": 0.611,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.585,
-     "resumo": "Over 0.5 do Académico Viseu tem EV+; odds 1.67 acima do preço justo.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-22T11:36:16.509731+00:00",
-    "com_escalacao": false
+    ]
    }
   }
  ],
@@ -400,10 +289,10 @@
  "cota_usada": "176",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-22T11:35:35.885800+00:00",
-  "revisao": false,
-  "analisadas": 3,
-  "confirmadas": 1,
+  "rodou": "2026-12-22T13:16:30.429666+00:00",
+  "revisao": true,
+  "analisadas": 2,
+  "confirmadas": 0,
   "descartadas": 2
  }
 }
