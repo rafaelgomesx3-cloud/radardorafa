@@ -168,6 +168,12 @@ def _json(url, timeout=25):
     except urllib.error.HTTPError as e:
         if e.code not in RECUSAS:
             c["falhas"] += 1
+            if e.code != 404:  # 404 = liga sem jogos
+                try:
+                    corpo = " ".join(e.read(160).decode("utf-8", "replace").split())
+                except Exception:
+                    corpo = ""
+                print(f"FALHA {f}: HTTP {e.code} em {url.split('?')[0].replace(PIN, '').replace(KAMBI, '')} | servidor {(e.headers or {}).get('X-Amz-Cf-Pop')} | {corpo}", flush=True)
             raise
         c["recusas"] += 1
         c["ultima"] = f"{datetime.now(TZ_BR):%d/%m %H:%M} HTTP {e.code}"
@@ -291,7 +297,15 @@ def pinnacle(liga_id):
 
 # ---------------------------------------------------------------- Kambi
 def kambi_eventos(caminho):
-    d = _json(f"{KAMBI}/listView/{caminho}.json?lang=en_GB&market=GB&useCombined=true")
+    q = "lang=en_GB&market=GB&useCombined=true"
+    try:
+        d = _json(f"{KAMBI}/listView/{caminho}.json?{q}")
+    except urllib.error.HTTPError as e:
+        if e.code != 410:
+            raise
+        # a Kambi às vezes responde 410 (visto só no servidor do GitHub, 22/12/2026) mesmo com jogos: tenta o caminho completo
+        partes = (caminho.split("/") + ["all"] * 3)[:4]
+        d = _json(f"{KAMBI}/listView/{'/'.join(partes)}/matches.json?{q}")
     # sem homeName/awayName = aposta de campeão da liga, não é jogo; _ofertas = odds da listagem (nomes.py confere o par)
     return [{**e["event"], "_ofertas": e.get("betOffers", [])} for e in d.get("events", [])
             if e["event"].get("state") == "NOT_STARTED" and e["event"].get("homeName") and e["event"].get("awayName")]
