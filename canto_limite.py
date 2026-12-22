@@ -23,6 +23,14 @@ BASE = {"1T": {31: .826, 32: .807, 33: .793, 34: .769, 35: .744, 36: .708, 37: .
                42: .446, 43: .392, 44: .317, 45: 0.239},
         "FT": {79: .826, 80: .809, 81: .791, 82: .767, 83: .733, 84: .703, 85: .674, 86: .645, 87: .619, 88: .562, 89: .512, 90: 0.453}}
 BONUS = 0.05
+# Importância do jogo e estilo (ideias do usuário, 22/12/2026), medidos em ~1.260 jogos ALÉM do minuto e do acréscimo: só o mandante
+# forte (60%+ nas odds pré-jogo) que não está vencendo no 1º tempo se destacou: +9,2 pts (±5,8). Como foram 16 fatores testados e o
+# ganho em jogos separados não se confirmou, entra só com +3. Título, rebaixamento, topo x fundo, favorito perdendo, cruzamentos e
+# times ofensivos ficaram dentro da margem de erro: vão na mensagem e na planilha ("contexto"), sem mexer na chance.
+BONUS_FORTE = 0.03
+FORTE = 0.60
+FAV = {}       # odds pré-jogo da Pinnacle guardadas pelo monitor (aovivo.main)
+PERFIL = [None]  # aovivo.perfil_times
 # acréscimo previsto = constante do minuto + paradas do tempo (minutos parados pelo relógio da narração, em segundos) + liga.
 # Fora da amostra: erro médio 0,8 a 1,0 min; "5 ou mais" no fim acerta 82% (acontece em 49%), "3 ou mais" no 1º tempo, 85% (42%).
 MIN_FIM = {"1T": 45, "FT": 90}
@@ -128,6 +136,53 @@ def na_janela(v):
     return t if v["min"] + 1 in BASE[t] else None
 
 
+def favorito(v):
+    """("c"|"f", chance pré-jogo aproximada) do favorito, ou None sem as odds de antes do jogo."""
+    from analista import casar
+    casa, fora = v["jogo"].split(" x ", 1)
+    o = next((x for x in FAV.values() if casar(casa, [x["casa"]], 0.6) and casar(fora, [x["fora"]], 0.6)), None)
+    if not o:
+        return None
+    lado, odd = min(("c", o["odd_casa"]), ("f", o["odd_fora"]), key=lambda t: t[1])
+    return lado, round(0.975 / odd, 3)  # 0,975 = desconto médio da margem da Pinnacle
+
+
+def contexto_jogo(v, tempo):
+    """Selos curtos da importância do jogo e do estilo dos times (só informação)."""
+    import contexto
+    out, (gc, gf) = [], v["placar"]
+    casa, fora = v["jogo"].split(" x ", 1)
+    if v.get("fav") and v["fav"][1] >= .5:
+        lado, p = v["fav"]
+        dif = (gc - gf) * (1 if lado == "c" else -1)
+        if lado == "c" and p >= FORTE:
+            out.append("mandante forte")
+        if dif < 0:
+            out.append("favorito perdendo")
+    sk = SPORT.get(v["liga"], "")
+    txt = " | ".join(x["txt"] for x in (contexto.necessidade(sk, t) for t in (casa, fora)) if x and x["precisa"])
+    if "título" in txt or "líder, só" in txt:
+        out.append("disputa de título")
+    if "rebaixamento" in txt:
+        out.append("briga contra o rebaixamento")
+    import analista
+    for g in contexto._tabela(analista.ESPN.get(sk, "")):
+        nomes = [e["time"] for e in g]
+        a, b = contexto.achar(casa, nomes), contexto.achar(fora, nomes)
+        if a and b and a != b:
+            r = sorted(e["rank"] for e in g if e["time"] in (a, b))
+            if r[0] <= len(g) * .25 and r[1] > len(g) * .75:
+                out.append("topo x fundo da tabela")
+            break
+    if v.get("cruz") and None not in v["cruz"] and v["min"] >= 30 and sum(v["cruz"]) / v["min"] * 95 >= 39:
+        out.append("muitos cruzamentos")  # ritmo de hoje no terço de cima das ligas
+    if PERFIL[0]:
+        p = PERFIL[0](v["liga"], casa, fora)
+        if p and p.get("cenario"):
+            out.append("times ofensivos")
+    return out
+
+
 def chance(v, tempo, mom):
     """(probabilidade de mais 1 canto, motivo). `mom`: últimos 10 minutos (aovivo.momento)."""
     acr, (gc, gf) = acrescimo(v, tempo), v["placar"]
@@ -141,6 +196,8 @@ def chance(v, tempo, mom):
         a, b = ("c", "f") if gc < gf else ("f", "c")
         if pr[a] > pr[b]:
             return p + BONUS, "quem perde por 1 pressiona"
+    if tempo == "1T" and v.get("fav") and v["fav"][0] == "c" and v["fav"][1] >= FORTE and gc <= gf:
+        return p + BONUS_FORTE, "mandante forte sem vencer"
     return p, "tempo que falta"
 
 
@@ -185,8 +242,16 @@ def rodar(cfg, fotos, momento):
     plan, n = ler(), 0
     for v, K in fotos:
         mom = momento(v["id"])
+        try:
+            v = dict(v, fav=favorito(v))
+        except Exception as ex:
+            print(f"canto limite, favorito: {ex}", flush=True)
         a = avaliar(cfg, v, K, mom, plan)
         if a:
+            try:
+                a["contexto"] = contexto_jogo(v, a["tempo"])
+            except Exception as ex:  # contexto nunca segura o alerta
+                print(f"canto limite, contexto: {ex}", flush=True)
             plan.append(a)
             FILA.append((a, mom))
             n += 1
@@ -212,7 +277,7 @@ def alertas(cfg, msg):
         gc, gf = a["placar_alerta"].split(" x ")
         acr = f"⏱️ acréscimo {a['acrescimo_tipo']}: {a['acrescimo']:.0f} min"
         extra = "; quem perde por 1 pressiona" if a["motivo"].startswith("quem") else ""
-        txt = f"{acr}; {a['linha'] - 0.5:g} cantos até agora{extra}; chance {a['prob']:.0%}"
+        txt = f"{acr}; {a['linha'] - 0.5:g} cantos até agora{extra}; chance {a['prob']:.0%}" + (f"; {', '.join(a['contexto'])}" if a.get("contexto") else "")
         sel = f"{a['selecao']} cantos " + ("no 1º tempo" if a["tempo"] == "1T" else "no jogo")
         linha = {k: a[k] for k in ("detectada", "inicio", "esporte", "liga", "sport_key", "evento_id", "jogo", "casa_time", "fora_time",
                                    "selecao", "odd", "odd_justa", "ev", "minuto", "placar_alerta")}
@@ -292,4 +357,6 @@ def resumo():
     for campo, nomes in (("tempo", {"1T": "1º tempo", "FT": "Fim do jogo"}), ("motivo", {})):
         for k in sorted({p[campo] for p in plan}):
             out.append((f"  {nomes.get(k, k)}: " + txt([p for p in plan if p[campo] == k]), False))
+    for k in sorted({c for p in plan for c in p.get("contexto") or []}):
+        out.append((f"  Contexto, {k}: " + txt([p for p in plan if k in (p.get("contexto") or [])]), False))
     return out

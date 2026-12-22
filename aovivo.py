@@ -1169,6 +1169,7 @@ def main(minutos):
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = bot.carregar_config()
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
+    canto_limite.FAV, canto_limite.PERFIL[0] = fav, perfil_times
     por_jogo_nba = {}
     fim = time.monotonic() + minutos * 60
     ult_fav = ult_liq = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
