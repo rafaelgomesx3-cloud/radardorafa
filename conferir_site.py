@@ -62,8 +62,7 @@ def avisar(ruins):
     if not topico:
         return
     d = {"topic": topico, "title": "Radar do Rafa: problema no site novo", "priority": 3,
-         "message": "O site na Cloudflare não atualizou (" + "; ".join(ruins)[:300] + "). Os alertas continuam normais. "
-                    "Enquanto isso use https://rafaelgomesx3-cloud.github.io/radardorafa/"}
+         "message": "O site na Cloudflare não atualizou (" + "; ".join(ruins)[:300] + "). Os alertas continuam normais."}
     req = urllib.request.Request("https://ntfy.sh/", json.dumps(d).encode("utf-8"), {"Content-Type": "application/json"})
     try:
         urllib.request.urlopen(req, timeout=10).read()

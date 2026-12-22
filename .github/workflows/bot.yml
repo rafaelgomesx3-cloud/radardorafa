@@ -21,8 +21,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
   models: read      # IA grátis do GitHub (1ª opção; Gemini é a reserva)
 
 concurrency:
@@ -32,9 +30,6 @@ concurrency:
 jobs:
   rodar:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -85,7 +80,7 @@ jobs:
           for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json dados/favoritos.json dados/btts_odds_api.json dados/planilha_tenis.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/ia_historico.jsonl dados/ia_resultados.json dados/saude_bot.json dados/uso_ia.json dados/relatorios/*.txt; do [ -f "$f" ] && git add -f "$f"; done; true
           git diff --cached --quiet || (git commit -m "Atualiza planilha automática [skip ci]" && git pull --rebase -X theirs && git push)
 
-      # migração (22/12/2026): publica também na Cloudflare Pages; o GitHub Pages segue no ar até o novo endereço ser conferido
+      # site: só Cloudflare Pages, com login (o GitHub Pages, aberto, foi desligado em 22/12/2026 a pedido do usuário)
       - name: Publicar na Cloudflare Pages
         continue-on-error: true
         timeout-minutes: 5
@@ -117,17 +112,3 @@ jobs:
           NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
           USUARIOS_SITE: ${{ secrets.USUARIOS_SITE }}
         run: python conferir_site.py ${{ (github.event.schedule == '0 9 * * *' || github.event.schedule == '0 15 * * *') && '--avisar' || '' }}
-
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
-      - id: deploy
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
-      - name: Esperar e tentar publicar de novo (falha temporária do Pages)
-        if: steps.deploy.outcome == 'failure'
-        run: sleep 60
-      - id: deploy2
-        if: steps.deploy.outcome == 'failure'
-        uses: actions/deploy-pages@v4
