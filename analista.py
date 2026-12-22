@@ -452,6 +452,15 @@ DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (n
 confiança se for o caso. Só derruba a aposta por elenco quando o time vai com RESERVAS/MISTO (titulares poupados, confirmado)
 ou está CHEIO DE DESFALQUES: 4 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, e isso
 vai contra a linha (time enfraquecido pode até ajudar um Under dele ou o adversário). Nesse caso cite os nomes no fato.
+PESO DO ELENCO: antes de decidir por desfalques, pese juntos:
+1) quem está fora: principal pontuador/armador, goleiro, artilheiro ou vários do mesmo setor pesam muito; peça de rotação pesa
+   pouco. Veja também se o time já vem jogando (e como) sem eles.
+2) diferença técnica (Elo, eficiência por posse, tabela, projeção): time bem superior aguenta mais desfalques; em jogo parelho,
+   ou no time mais fraco, eles pesam mais.
+3) importância do jogo (necessidade na tabela, mata-mata, clássico): em jogo decisivo os titulares disponíveis jogam mais e há
+   menos rodízio; em jogo sem objetivo cresce a chance de poupar e render menos.
+A Pinnacle já considera a força dos times e a tabela: não desconte isso de novo, use só para medir o efeito dos desfalques.
+Sem dado para algum item, diga "sem dado"; não suponha. Resuma em "peso_elenco": "leve" quando o conjunto muda pouco o jogo.
 PESO DA ODD: antes de reprovar por elenco, baixe a prob_final pelo efeito dos desfalques e refaça prob_final x odd - 1. Se a
 odd ainda paga o risco (EV de 2% ou mais), aprove; só reprove se nem a odd compensa. Diga isso no resumo.
 Em "desfalques" liste só titulares e jogadores importantes da rotação CONFIRMADOS fora (Out, suspenso, poupado); não liste
@@ -470,6 +479,8 @@ Responda APENAS com JSON válido, em português do Brasil:
 {"fatos_chave":["até 3 fatos do jogo que pesaram, com fonte"],
  "analise":"2 a 4 frases objetivas sobre o jogo",
  "desfalques":[{"time":"nome do time","jogador":"nome"}],
+ "peso_elenco":{"desfalques":"nenhum|leve|medio|pesado","diferenca_tecnica":"pequena|media|grande|sem dado","superior":"nome do time ou vazio",
+                "importancia":"baixa|media|alta|sem dado"},
  "linhas":[{"id":1,
             "prob_final":0.00,
             "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
@@ -691,6 +702,9 @@ def separar_pareceres(resposta, n, apostas=(), lesoes=()):
     """Resposta da IA para o jogo -> {id da linha: parecer no formato de sempre}. Linha sem veredito fica de fora."""
     geral = {c: resposta.get(c) for c in ("fatos_chave", "analise")}
     geral["desfalques"] = conferir_desfalques(resposta.get("desfalques"), lesoes, bool(apostas) and apostas[0].get("esporte") == "Basquete")
+    peso = resposta.get("peso_elenco")
+    geral["peso_elenco"] = {k: unicodedata.normalize("NFKD", str(v or "")).encode("ascii", "ignore").decode().lower().strip()[:40]
+                            for k, v in peso.items() if k in ("desfalques", "diferenca_tecnica", "superior", "importancia")} if isinstance(peso, dict) else {}
     out = {}
     for l in resposta.get("linhas") or []:
         try:

@@ -1068,8 +1068,8 @@ def desfalque_basta(p):
     t = " ".join(t.split())
     if FATO_OUTRO.search(t):
         return True
-    if odd_compensa(p):
-        return False
+    if odd_compensa(p) or (p.get("peso_elenco") or {}).get("desfalques") in ("nenhum", "leve"):
+        return False  # a odd paga o risco, ou quem falta pesa pouco pela diferença técnica e pela importância do jogo
     return bool(FATO_RESERVA.search(t)) or max((len(v) for v in (p.get("desfalques") or {}).values()), default=0) >= DESFALQUES_MIN
 
 
