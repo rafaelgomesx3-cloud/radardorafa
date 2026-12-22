@@ -3,6 +3,7 @@ import json
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import bot
 import clv as clv_calc
@@ -270,6 +271,10 @@ def main():
     print("\n".join(t for t, _ in linhas))
     if "--enviar" in sys.argv:
         bot.enviar(cfg, linhas)
+    if "--guardar" in sys.argv:  # fica no repositório para a análise do dia 30 (não vai ao Telegram)
+        pasta = Path("dados/relatorios")
+        pasta.mkdir(parents=True, exist_ok=True)
+        (pasta / f"{hoje}.txt").write_text("\n".join(t for t, _ in linhas) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
