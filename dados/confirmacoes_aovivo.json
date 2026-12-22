@@ -1,9 +1,10 @@
 {
  "dia": "2026-12-21",
- "usadas": 1,
+ "usadas": 3,
  "futebol": 1,
  "jogos": {
-  "k1029562260": 1
+  "k1029562260": 1,
+  "k1028754476": 2
  },
  "log": [
   {
@@ -18,6 +19,32 @@
    "ev_novo": 0.0899,
    "idade_nova": 33,
    "alertou": true
+  },
+  {
+   "hora": "2026-12-22T00:24:33",
+   "esporte": "Basquete",
+   "jogo": "Cleveland Cavaliers x New York Knicks",
+   "mercado": "totals",
+   "selecao": "Over 221.5",
+   "odd": 1.97,
+   "ev_velho": 0.0822,
+   "idade_velha": 429,
+   "ev_novo": -0.0678,
+   "idade_nova": 14,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T00:24:34",
+   "esporte": "Basquete",
+   "jogo": "Cleveland Cavaliers x New York Knicks",
+   "mercado": "totals",
+   "selecao": "Over 223.5",
+   "odd": 2.16,
+   "ev_velho": 0.08,
+   "idade_velha": 429,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
   }
  ]
 }
