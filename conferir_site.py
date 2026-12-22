@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -11,12 +12,34 @@ SITE = "https://radardorafa.pages.dev/"
 ARQS = ("index.html", "apostas.json", "criterios.json", "planilha.json", "planilha_aovivo.json")
 
 
+def _robo():
+    """Passe do robô para ler o site por trás do login (ver functions/_middleware.js)."""
+    try:
+        import usuarios_site
+        return {"X-Robo": usuarios_site.cabecalho_robo(json.loads(os.environ["USUARIOS_SITE"])["segredo"])}
+    except (KeyError, ValueError):
+        return {}
+
+
+def aberto(site=SITE):
+    """Arquivos que saem SEM login (não pode haver nenhum)."""
+    out = []
+    for a in ("", "planilha.json", "planilha.csv", "criterios.json", "bandeiras/de.svg"):
+        try:
+            urllib.request.urlopen(urllib.request.Request(site + a, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).close()
+            out.append(f"{a or 'página'} aberto sem login")
+        except urllib.error.HTTPError as e:
+            if e.code != 401:
+                out.append(f"{a or 'página'}: HTTP {e.code}")
+    return out
+
+
 def diferencas(site=SITE, pasta="web"):
     ruins = []
     for a in ARQS:
         url = site + ("" if a == "index.html" else a)
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", **_robo()}), timeout=20) as r:
                 if r.read() != (Path(pasta) / a).read_bytes():
                     ruins.append(f"{a} desatualizado")
         except Exception as e:
@@ -41,9 +64,9 @@ def avisar(ruins):
 
 if __name__ == "__main__":
     for tentativa in range(4):  # a troca de versão pode levar alguns segundos
-        ruins = diferencas()
+        ruins = diferencas() + aberto()
         if not ruins:
-            print("SITE OK: no ar e igual ao publicado")
+            print("SITE OK: no ar, igual ao publicado e fechado para quem não tem login")
             sys.exit(0)
         if tentativa < 3:
             time.sleep(10)

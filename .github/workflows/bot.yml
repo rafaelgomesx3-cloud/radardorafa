@@ -17,7 +17,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["web/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "historico_ia.py", "clv.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "tenis.py", "config.json", ".github/workflows/bot.yml"]
+    paths: ["web/**", "functions/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "historico_ia.py", "clv.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "tenis.py", "config.json", ".github/workflows/bot.yml"]
 
 permissions:
   contents: write
@@ -92,10 +92,12 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          USUARIOS_SITE: ${{ secrets.USUARIOS_SITE }}   # login do site (usuarios_site.py)
         run: |
+          python usuarios_site.py --gerar-modulo
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare ainda não configurada"; exit 0; fi
           npx --yes wrangler@4 pages project create radardorafa --production-branch main || true   # só cria na 1ª vez
-          npx --yes wrangler@4 pages deploy web --project-name radardorafa --branch main --commit-dirty=true --commit-message "site"
+          npx --yes wrangler@4 pages deploy web --project-name radardorafa --branch main --commit-dirty=true --commit-message "site" && python limpar_publicacoes.py
 
       - name: Conferir o site na Cloudflare
         if: always()
@@ -103,6 +105,7 @@ jobs:
         timeout-minutes: 3
         env:
           NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
+          USUARIOS_SITE: ${{ secrets.USUARIOS_SITE }}
         run: python conferir_site.py ${{ (github.event.schedule == '0 11 * * *' || github.event.schedule == '0 20 * * *') && '--avisar' || '' }}
 
       - uses: actions/configure-pages@v5

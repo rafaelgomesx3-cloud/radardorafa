@@ -59,7 +59,7 @@
     <button data-esp="Basquete" data-modo="pre">🏀 Pré-jogo</button><button data-esp="Basquete" data-modo="aovivo">🏀 Ao vivo</button>
     <button data-esp="Tênis" data-modo="pre">🎾 Pré-jogo</button><button data-esp="Tênis" data-modo="aovivo">🎾 Ao vivo</button>
     <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button></nav>
-  <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bCel" aria-pressed="false">📱 Modo celular</button><button class="b" id="bAtualizar">Atualizar</button></div>
+  <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bCel" aria-pressed="false">📱 Modo celular</button><button class="b" id="bAtualizar">Atualizar</button><button class="b hid" id="bSair">Sair</button></div>
 </header>
 <main>
   <div class="tiles" id="pTiles"></div>
@@ -108,6 +108,7 @@ async function carregar() {
     const arq = (esporte === "Tênis" ? "planilha_tenis" : "planilha") + (modo === "pre" ? "" : "_aovivo");
     let r = LOCAL && modo === "pre" && esporte !== "Tênis" ? await fetch("/api/planilha", {cache: "no-store"}).catch(() => null) : null;
     if (!r || !r.ok) r = await fetch(arq + ".json", {cache: "no-store"});
+    if (r.status === 401) return location.reload();  // a sessão acabou: volta para a tela de login
     todas = r.ok ? await r.json() : [];
     if (modo === "pre") $("#bOutros").classList.toggle("hid", !todas.some(p => !["Futebol", "Basquete"].includes(espDe(p))));
     planilha = todas.filter(doEsporte);
@@ -236,6 +237,17 @@ new MutationObserver(() => {  // nome da coluna em cada célula, usado nos cart�
   const cab = [...document.querySelectorAll("#ph th")].map(t => t.textContent);
   document.querySelectorAll("#pb tr").forEach(tr => [...tr.cells].forEach((td, i) => { if (!td.hasAttribute("colspan")) td.dataset.l = cab[i] || ""; }));
 }).observe($("#pb"), {childList: true});
+// login (functions/_middleware.js): botão Sair e, sem "manter conectado", saída após 30 min sem uso
+const sessaoCurta = /(?:^|; )radar_curta=([01])/.exec(document.cookie);
+if (sessaoCurta) {
+  $("#bSair").classList.remove("hid"); $("#bSair").onclick = () => { location.href = "/sair"; };
+  if (sessaoCurta[1] === "1") {
+    let uso = Date.now(); const LIM = 30 * 60 * 1000;
+    ["pointerdown", "pointermove", "keydown", "wheel", "scroll", "touchstart"].forEach(t => addEventListener(t, () => { if (Date.now() - uso < LIM) uso = Date.now(); }, {passive: true, capture: true}));
+    const vigia = () => { if (Date.now() - uso >= LIM) { try { sessionStorage.setItem("radar.inativo", "1"); } catch (e) {} location.href = "/sair"; } };
+    setInterval(vigia, 30000); document.addEventListener("visibilitychange", () => { if (!document.hidden) vigia(); });
+  }
+}
 $("#bAtualizar").onclick = () => { carregar(); geral(); };
 { const [e, m] = location.hash.slice(1).split("-");
   const b = [...document.querySelectorAll("nav button")].find(x => x.dataset.esp.toLowerCase() === e && x.dataset.modo === m)
