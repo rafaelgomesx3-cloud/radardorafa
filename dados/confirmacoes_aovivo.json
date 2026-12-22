@@ -1,6 +1,6 @@
 {
  "dia": "2026-12-21",
- "usadas": 20,
+ "usadas": 24,
  "futebol": 1,
  "jogos": {
   "k1029562260": 1,
@@ -10,7 +10,8 @@
   "k1028754479": 4,
   "k1028754450": 2,
   "k1028754452": 1,
-  "k1028754455": 2
+  "k1028754455": 2,
+  "k1028754424": 4
  },
  "log": [
   {
@@ -271,6 +272,58 @@
    "idade_velha": 461,
    "ev_novo": null,
    "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T03:58:13",
+   "esporte": "Basquete",
+   "jogo": "LA Clippers x Denver Nuggets",
+   "mercado": "totals",
+   "selecao": "Under 228.5",
+   "odd": 2.0,
+   "ev_velho": 0.0199,
+   "idade_velha": 578,
+   "ev_novo": -0.0224,
+   "idade_nova": 5,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T03:58:13",
+   "esporte": "Basquete",
+   "jogo": "LA Clippers x Denver Nuggets",
+   "mercado": "totals",
+   "selecao": "Under 227.5",
+   "odd": 2.1,
+   "ev_velho": 0.0176,
+   "idade_velha": 578,
+   "ev_novo": -0.0268,
+   "idade_nova": 5,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T03:58:13",
+   "esporte": "Basquete",
+   "jogo": "LA Clippers x Denver Nuggets",
+   "mercado": "totals",
+   "selecao": "Under 230.5",
+   "odd": 1.82,
+   "ev_velho": 0.0172,
+   "idade_velha": 578,
+   "ev_novo": -0.0183,
+   "idade_nova": 6,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T03:58:13",
+   "esporte": "Basquete",
+   "jogo": "LA Clippers x Denver Nuggets",
+   "mercado": "totals",
+   "selecao": "Under 229.5",
+   "odd": 1.9,
+   "ev_velho": 0.0144,
+   "idade_velha": 578,
+   "ev_novo": -0.0206,
+   "idade_nova": 6,
    "alertou": false
   }
  ]
