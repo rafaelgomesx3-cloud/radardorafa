@@ -583,7 +583,7 @@ def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info, liga="nb
 def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
     """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py."""
     from analista import casar
-    import nomes
+    import nomes as nomes_
     inicio_t = time.monotonic()
     agora = datetime.now(timezone.utc)
     fim_dia = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59).astimezone(timezone.utc)
@@ -618,7 +618,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300):
             erros.append(f"pinnacle {nome}: {e}")
             pin = {}
         try:
-            nomes.aprender(nome, semana, list(pin.values()))
+            nomes_.aprender(nome, semana, list(pin.values()))
         except Exception as e:
             erros.append(f"nomes {nome}: {e}")
         for ke in kev:
