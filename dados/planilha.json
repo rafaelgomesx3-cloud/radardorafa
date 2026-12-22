@@ -2094,6 +2094,12 @@
   "ev_min_metodos": 0.022,
   "stake_kelly": 70.9,
   "stake_pct": 0.0071,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.89,
+  "disp_5min": true,
+  "min_conf_5": 6,
+  "odd_15min": 1.81,
+  "disp_15min": false,
+  "min_conf_15": 15
  }
 ]
