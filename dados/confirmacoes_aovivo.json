@@ -1,13 +1,14 @@
 {
  "dia": "2026-12-21",
- "usadas": 15,
+ "usadas": 17,
  "futebol": 1,
  "jogos": {
   "k1029562260": 1,
   "k1028754476": 4,
   "k1028754478": 3,
   "k1028754449": 3,
-  "k1028754479": 4
+  "k1028754479": 4,
+  "k1028754450": 2
  },
  "log": [
   {
@@ -201,6 +202,32 @@
    "odd": 2.1,
    "ev_velho": 0.0837,
    "idade_velha": 140,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T01:24:44",
+   "esporte": "Basquete",
+   "jogo": "Minnesota Timberwolves x Phoenix Suns",
+   "mercado": "pontos_time",
+   "selecao": "Minnesota Timberwolves Under 108.5",
+   "odd": 2.15,
+   "ev_velho": 0.1095,
+   "idade_velha": 419,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-22T01:24:44",
+   "esporte": "Basquete",
+   "jogo": "Minnesota Timberwolves x Phoenix Suns",
+   "mercado": "pontos_time",
+   "selecao": "Minnesota Timberwolves Under 109.5",
+   "odd": 1.98,
+   "ev_velho": 0.0962,
+   "idade_velha": 419,
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
