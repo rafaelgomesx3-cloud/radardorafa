@@ -27,7 +27,7 @@ Bot que busca odds na The Odds API e mostra apostas com valor esperado positivo 
 - Mostra acertos, lucro, ROI e lucro em unidades. Arquivos: `dados/planilha.json` e `dados/planilha.csv` (abre no Excel/Google Planilhas; também tem botão de download na aba).
 - Placares só ficam disponíveis por 3 dias; depois disso a aposta vira "sem placar".
 
-## Site público (GitHub Pages)
+## Site público (Cloudflare Pages: https://radardorafa.pages.dev/)
 - O GitHub Actions (`.github/workflows/bot.yml`) roda o bot todo dia às 08:00 (Brasília), manda os alertas no WhatsApp e publica o site, sem o PC ligado. Para rodar na hora: aba **Actions** > **Bot de value bets** > **Run workflow**.
 - As chaves ficam em **Settings > Secrets and variables > Actions**: `ODDS_API_KEY`, `WHATSAPP_NUMERO`, `WHATSAPP_APIKEY`. Sem a chave de odds, o site mostra dados de demonstração.
 - No site público, os critérios são só leitura (para mudar, edite `config.json` no GitHub) e o histórico fica salvo no navegador de cada aparelho.

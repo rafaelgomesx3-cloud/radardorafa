@@ -902,7 +902,7 @@ def enviar_ntfy(cfg, linhas, prioridade=3):
     if len(corpo.encode("utf-8")) > 3800:  # acima de 4096 bytes o ntfy transforma a mensagem em anexo
         corpo = corpo.encode("utf-8")[:3750].decode("utf-8", "ignore").rsplit("\n", 1)[0] + "\n(continua no Telegram)"
     dados = {"topic": cfg["ntfy_topico"].strip(), "title": textos[0][:200], "message": corpo, "priority": prioridade,
-             "click": cfg.get("site", "https://rafaelgomesx3-cloud.github.io/radardorafa/")}
+             "click": cfg.get("site", "https://radardorafa.pages.dev/")}
     req = urllib.request.Request("https://ntfy.sh/", json.dumps(dados).encode("utf-8"), {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=10) as r:
         r.read()
