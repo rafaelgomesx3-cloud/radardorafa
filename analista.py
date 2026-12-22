@@ -68,7 +68,8 @@ ALIAS = {"manchester united": "man united", "manchester city": "man city", "nott
          "wolverhampton wanderers": "wolves", "paris saint germain": "paris sg", "inter milan": "inter",
          "ac milan": "milan", "atletico madrid": "ath madrid", "athletic bilbao": "ath bilbao",
          "borussia monchengladbach": "m'gladbach", "eintracht frankfurt": "ein frankfurt", "sporting lisbon": "sp lisbon",
-         "sheffield wednesday": "sheffield weds", "queens park rangers": "qpr", "west bromwich albion": "west brom"}
+         "sheffield wednesday": "sheffield weds", "queens park rangers": "qpr", "west bromwich albion": "west brom",
+         "saski baskonia": "baskonia"}  # Pinnacle: "Baskonia Vitoria Gasteiz"
 
 
 def _get(url, timeout=25, headers=None):
