@@ -2,6 +2,11 @@ name: Teste do Telegram
 
 on:
   workflow_dispatch:  # botão "Run workflow": manda uma mensagem de teste para o TELEGRAM_CHAT_ID
+    inputs:
+      jogo:
+        description: "Nome de um time: manda ao grupo o green/red do jogo (vazio = mensagem de teste)"
+        required: false
+        default: ""
 
 jobs:
   teste:
@@ -15,7 +20,9 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          JOGO: ${{ inputs.jogo }}
         run: |
+          if [ -n "$JOGO" ]; then pip install --quiet penaltyblog; python reenviar_resultado.py; exit $?; fi
           python -c "
           import bot, json, urllib.request
           cfg = bot.carregar_config()
