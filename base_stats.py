@@ -7,6 +7,7 @@ dados/stats/ (arquivos JSON públicos no repositório, 1 jogo por linha):
   nba/desfalques.jsonl           1 linha por dia com a lista de desfalques (não dá para reconstruir depois)
   futebol/jogos/<liga>_<ano>.json  cada jogo: gols e minutos, chutes, escanteios, faltas, posse, cartões
   futebol/times.json             resumo por liga e time, em casa e fora
+  site_nba.json, site_futebol.json  versão curta para a página de stats do site, com os jogos do dia
 
 Só informa a IA e o histórico: não muda critério de aposta. linhas_ia() usa apenas jogos ANTERIORES ao da aposta."""
 import json
@@ -69,7 +70,20 @@ def meses(ini, fim):
 def _meses_a_buscar(ini, feitos, hoje):
     """Mês fechado há mais de 5 dias e já lido não é buscado de novo."""
     recente = f"{hoje - timedelta(days=5):%Y%m}"
-    return [m for m in meses(ini, f"{hoje:%Y%m}") if m not in feitos or m >= recente]
+    return [m for m in meses(ini, f"{hoje + timedelta(hours=100):%Y%m}") if m not in feitos or m >= recente]
+
+
+def anotar_agenda(rel, liga, evs, hoje):
+    """Jogos ainda não encerrados das próximas 30 h (NBA) ou 100 h (futebol, que passa dias sem jogo), para a página de stats."""
+    for e in evs:
+        try:
+            ini = datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
+            if e["status"]["type"].get("state") == "post" or not hoje - timedelta(hours=3) <= ini <= hoje + timedelta(hours=30 if liga == "nba" else 100):
+                continue
+            t = {c["homeAway"]: c["team"]["displayName"] for c in e["competitions"][0]["competitors"]}
+            rel["_agenda"].setdefault(liga, {})[e["id"]] = [e["date"], t["home"], t["away"]]
+        except (KeyError, ValueError):
+            continue
 
 
 # ---------------------------------------------------------------- NBA
@@ -122,6 +136,7 @@ def atualizar_nba(hoje, rel):
         except Exception as e:
             rel["falhas"].append(f"NBA {m}: {type(e).__name__}")
             continue
+        anotar_agenda(rel, "nba", d.get("events", []), hoje)
         novos = {e["id"]: e for e in d.get("events", []) if (e.get("season") or {}).get("type") in (2, 3, 5) and e["status"]["type"].get("completed")}
         evs.update(novos)
         rel["_lidos"].append(("nba " + temporada(hoje), m, set(novos)))
@@ -270,6 +285,7 @@ def atualizar_fut(hoje, rel):
                 rel["falhas"].append(f"{l} {m}: {erro}")
                 continue
             rel["_lidos"].append((l, m, set()))
+            anotar_agenda(rel, l, evs, hoje)
             for e in evs:
                 if not e["status"]["type"].get("completed") or e["status"]["type"].get("name") in ("STATUS_ABANDONED", "STATUS_CANCELED", "STATUS_POSTPONED", "STATUS_FORFEIT"):
                     continue
@@ -333,6 +349,29 @@ def times_fut(todos):
     return out
 
 
+# ---------------------------------------------------------------- página de stats do site
+def gravar_site(rel, nba=None, fut=None):
+    """Arquivos curtos lidos por web/stats.html (pelo functions/_middleware.js, atrás do login)."""
+    import bot
+    import coletor
+    ag = lambda l: sorted(rel["_agenda"].get(l, {}).values())
+    if nba:
+        _gravar(PASTA / "site_nba.json", {"atualizado": rel["atualizado"], "jogos": ag("nba"), "times": nba})
+    if fut:
+        nomes = {(analista.ESPN.get(x[3]) or "/").split("/")[1]: (x[0], x[3]) for x in coletor.LIGAS}
+        ligas = {}
+        for l, ts in fut.items():
+            if l not in nomes:
+                continue
+            copa = nomes[l][0].startswith(("Copa", "Taça", "FA Cup"))  # copa: poucos jogos por time, entra só com os jogos do dia
+            jogam = {n for j in ag(l) for n in j[1:]}
+            tab = {n: {k: v for k, v in t.items() if k != "id"} for n, t in ts.items() if n in jogam or (not copa and t["geral"] and t["geral"]["jogos"] >= 3)}
+            if tab and (ag(l) or not copa):
+                ligas[l] = {"nome": nomes[l][0], "pais": bot.PAIS_LIGA.get(nomes[l][1]), "jogos": ag(l), "times": tab}
+        ordem = [l for l in nomes if l in ligas]
+        _gravar(PASTA / "site_futebol.json", {"atualizado": rel["atualizado"], "ligas": {l: ligas[l] for l in ordem}})
+
+
 # ---------------------------------------------------------------- leitura (IA e estudos)
 def _id(nome, js):
     import contexto
@@ -371,8 +410,8 @@ def linhas_ia(a):
 def main():
     hoje = datetime.now(timezone.utc)
     ant = _ler(PASTA / "indice.json", {})
-    rel = {"atualizado": hoje.isoformat(timespec="seconds"), "meses": ant.get("meses", {}), "falhas": [], "recusados": [], "_lidos": []}
-    for nome, f in (("NBA", lambda: times_nba(atualizar_nba(hoje, rel), hoje, rel)), ("futebol", lambda: times_fut(atualizar_fut(hoje, rel)))):
+    rel = {"atualizado": hoje.isoformat(timespec="seconds"), "meses": ant.get("meses", {}), "falhas": [], "recusados": [], "_lidos": [], "_agenda": {}}
+    for nome, f in (("NBA", lambda: gravar_site(rel, nba=times_nba(atualizar_nba(hoje, rel), hoje, rel))), ("futebol", lambda: gravar_site(rel, fut=times_fut(atualizar_fut(hoje, rel))))):
         try:
             f()
         except Exception as e:  # um esporte com problema não derruba o outro
@@ -381,6 +420,7 @@ def main():
     for k, m, ids in rel.pop("_lidos"):  # mês encerrado só é dado como lido se nenhum jogo da NBA ficou para trás
         if m < recente and ids <= tem and m not in rel["meses"][k]:
             rel["meses"][k].append(m)
+    rel.pop("_agenda")
     rel["recusados"], n = rel["recusados"][:60], len(rel["recusados"])
     _gravar(PASTA / "indice.json", rel)
     print(f"base de stats: NBA {rel.get('nba')} | futebol { {k: v for k, v in (rel.get('futebol') or {}).items() if k != 'ligas'} } | recusados {n} | falhas {len(rel['falhas'])}", flush=True)

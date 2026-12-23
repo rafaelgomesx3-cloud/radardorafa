@@ -79,13 +79,17 @@ async function entrar(request, env, waitUntil) {
 
 // As planilhas mudam dezenas de vezes por dia, e o plano grátis fala em 500 publicações por mês. Por isso elas vêm do repositório na
 // hora do acesso (cópia de até 2 min na Cloudflare); se o GitHub falhar, vale a cópia que foi junto na última publicação.
-const PLANILHAS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"].map(n => `/${n}.json`);
+// rota do site -> arquivo em dados/ no repositório (as de stats são da página stats.html, gravadas por base_stats.py)
+const ARQUIVOS = {"/stats_nba.json": "/stats/site_nba.json", "/stats_futebol.json": "/stats/site_futebol.json"};
+for (const n of ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"]) ARQUIVOS[`/${n}.json`] = `/${n}.json`;
+const PLANILHAS = Object.keys(ARQUIVOS);
 async function planilha(rota) {
   try {
-    const r = await fetch("https://raw.githubusercontent.com/rafaelgomesx3-cloud/radardorafa/main/dados" + rota,
+    const r = await fetch("https://raw.githubusercontent.com/rafaelgomesx3-cloud/radardorafa/main/dados" + ARQUIVOS[rota],
       { cf: { cacheTtlByStatus: { "200-299": 120, "400-599": 0 }, cacheEverything: true }, signal: AbortSignal.timeout(5000) });
     const t = r.ok ? (await r.text()).trim() : "";
-    return t.startsWith("[") && t.endsWith("]") ? t : null;
+    const [a, z] = rota.startsWith("/stats_") ? "{}" : "[]";
+    return t.startsWith(a) && t.endsWith(z) ? t : null;
   } catch (e) { return null; }
 }
 
