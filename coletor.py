@@ -66,15 +66,17 @@ SEM_ODDS_API = {"soccer_portugal_taca", "soccer_netherlands_knvb_beker", "soccer
 _COM_JOGO = {}  # caminho na Kambi -> (hora, inícios dos jogos)
 
 
-def jogo_perto(kpath, horas=48):
-    """A Unibet tem jogo desta liga nas próximas `horas`? (lista guardada por 3 h)"""
+def jogo_perto(kpath, horas=48, na_duvida=False):
+    """A Unibet tem jogo desta liga nas próximas `horas`? (lista guardada por 3 h). na_duvida: resposta se a Unibet falhar."""
     t = time.monotonic()
     if kpath not in _COM_JOGO or t - _COM_JOGO[kpath][0] > VAZIA_SEG:
         try:
             ini = [e["start"] for e in kambi_eventos(kpath) if e.get("homeName") and e.get("awayName")]
         except EmDescanso:
-            return False
-        except Exception:
+            return na_duvida
+        except Exception as e:
+            if na_duvida and getattr(e, "code", None) != 404:  # 404 = sem jogos; o resto é falha e não prova nada
+                return True
             ini = []
         _COM_JOGO[kpath] = (t, ini)
     agora = datetime.now(timezone.utc)
@@ -631,6 +633,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
                 AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
+        _COM_JOGO[kpath] = (time.monotonic(), [e["start"] for e in kev if e.get("homeName") and e.get("awayName")])  # poupa a consulta dos favoritos
         semana = kev  # todos os jogos abertos: os nomes são aprendidos dias antes do jogo
         kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (agora + timedelta(minutes=ate_min) if ate_min else fim_dia if so_hoje else agora + timedelta(days=7))]
         if not kev:

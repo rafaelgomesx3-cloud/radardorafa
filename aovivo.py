@@ -53,7 +53,8 @@ def atualizar_favoritos(fav):
     """Guarda a odd pré-jogo da Pinnacle de cada jogo das 20 ligas (antes de começar)."""
     agora = datetime.now(timezone.utc)
     for nome, pin_id, kpath, sk, _ in coletor.LIGAS:
-        if sk in coletor.SO_COM_JOGO and not coletor.jogo_perto(kpath):
+        # só liga com jogo em 48 h; se a Unibet falhar, as ligas principais são consultadas assim mesmo (nenhum favorito se perde)
+        if not coletor.jogo_perto(kpath, na_duvida=sk not in coletor.SO_COM_JOGO):
             continue
         if coletor.liga_vazia(pin_id):
             continue  # liga parada: volta a ser consultada em 3 h
