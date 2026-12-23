@@ -100,12 +100,17 @@ def risco_bloqueio():
     for f in sorted(dias):
         for dia, d in sorted(dias[f].items()):
             tot = d["ok"] + d["recusas"]
-            taxa = d["recusas"] / tot * 100 if tot else 0
-            nivel = "baixo" if not d["recusas"] else "atenção" if taxa < 1 else "ALTO"
-            l.append((f"  {f} {dia[8:]}/{dia[5:7]}: {nivel} | {d['ok']} aceitas, {d['recusas']} recusadas ({taxa:.1f}%), {d['falhas']} outras falhas"
+            # "sem cópia" (401 da Pinnacle quando a Cloudflare não tem cópia guardada) não é bloqueio: não entra no nível de risco
+            sem_copia = sum(n for q, n in d["quais"].items() if "(sem cópia no cache)" in q)
+            bloqueio = sum(d["quais"].values()) - sem_copia
+            sem_detalhe = max(d["recusas"] - sem_copia - bloqueio, 0)  # antes de o robô anotar o motivo
+            taxa = bloqueio / tot * 100 if tot else 0
+            nivel = "ALTO" if taxa >= 1 else "atenção" if bloqueio or sem_detalhe else "baixo"
+            l.append((f"  {f} {dia[8:]}/{dia[5:7]}: {nivel} | {d['ok']} aceitas | bloqueio: {bloqueio} ({taxa:.1f}%) | sem cópia: {sem_copia}"
+                      + (f" | recusas sem motivo anotado: {sem_detalhe}" if sem_detalhe else "") + f" | {d['falhas']} outras falhas"
                       + (f", {d['poupadas']} poupadas no descanso" if d["poupadas"] else "")
                       + (f" | última recusa {', '.join(d['ultimas'])}" if d["ultimas"] else ""), False))
-            for q, n in sorted(d["quais"].items(), key=lambda t: -t[1])[:8]:
+            for q, n in sorted(d["quais"].items(), key=lambda t: ("(sem cópia no cache)" in t[0], -t[1]))[:8]:
                 l.append((f"    {n}x {q}", False))
     return l
 
