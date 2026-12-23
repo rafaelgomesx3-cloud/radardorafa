@@ -422,6 +422,19 @@
     "p_modelo": 0.3004,
     "series": 23,
     "melhor_de": 5
+   },
+   {
+    "hora": "2026-12-23T07:55Z",
+    "uni": [
+     1.62,
+     2.25
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.3377,
+    "series": 23,
+    "melhor_de": 3
    }
   ],
   "valor": [
@@ -432,6 +445,14 @@
     "p": 0.5247,
     "ev": 0.06,
     "hora": "2026-12-22T21:43Z"
+   },
+   {
+    "metodo": "modelo",
+    "lado": 1,
+    "odd": 2.25,
+    "p": 0.6623,
+    "ev": 0.4901,
+    "hora": "2026-12-23T07:55Z"
    }
   ],
   "resultado": null
@@ -454,7 +475,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:45Z"
+    "ate": "2026-12-23T07:55Z"
    }
   ],
   "valor": [],
@@ -499,9 +520,31 @@
     "series": 11,
     "melhor_de": 3,
     "ate": "2026-12-23T07:45Z"
+   },
+   {
+    "hora": "2026-12-23T07:55Z",
+    "uni": [
+     2.55,
+     1.47
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.47,
+    "series": 11,
+    "melhor_de": 3
    }
   ],
-  "valor": [],
+  "valor": [
+   {
+    "metodo": "modelo",
+    "lado": 0,
+    "odd": 2.55,
+    "p": 0.47,
+    "ev": 0.1985,
+    "hora": "2026-12-23T07:55Z"
+   }
+  ],
   "resultado": null
  },
  "1030290792": {
@@ -526,6 +569,19 @@
     "series": 3,
     "melhor_de": 3,
     "ate": "2026-12-23T07:45Z"
+   },
+   {
+    "hora": "2026-12-23T07:55Z",
+    "uni": [
+     1.15,
+     5.0
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.5463,
+    "series": 3,
+    "melhor_de": 3
    }
   ],
   "valor": [],
@@ -549,7 +605,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:45Z"
+    "ate": "2026-12-23T07:55Z"
    }
   ],
   "valor": [],
@@ -573,7 +629,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:45Z"
+    "ate": "2026-12-23T07:55Z"
    }
   ],
   "valor": [],
@@ -597,7 +653,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:45Z"
+    "ate": "2026-12-23T07:55Z"
    }
   ],
   "valor": [],
@@ -621,7 +677,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:45Z"
+    "ate": "2026-12-23T07:55Z"
    }
   ],
   "valor": [],
@@ -629,7 +685,7 @@
  },
  "1030316685": {
   "liga": "MySkill LG UltraGear",
-  "inicio": "2026-12-23T07:50:00Z",
+  "inicio": "2026-12-23T08:10:00Z",
   "casa": "alienn academy",
   "fora": "Elimai",
   "fotos": [
@@ -657,7 +713,8 @@
     "p_pin": null,
     "p_modelo": null,
     "series": 0,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-23T07:55Z"
    }
   ],
   "valor": [],
@@ -665,7 +722,7 @@
  },
  "1030316684": {
   "liga": "MySkill LG UltraGear",
-  "inicio": "2026-12-23T07:50:00Z",
+  "inicio": "2026-12-23T08:10:00Z",
   "casa": "LUNTIKI",
   "fora": "DNK",
   "fotos": [
@@ -681,7 +738,7 @@
     "p_modelo": 0.5785,
     "series": 7,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:45Z"
+    "ate": "2026-12-23T07:55Z"
    }
   ],
   "valor": [],
