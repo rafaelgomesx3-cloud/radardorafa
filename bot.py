@@ -308,7 +308,8 @@ def sem_duplicatas(plan, chave=lambda p: (p.get("evento_id"), p["mercado"], p["s
 
 
 def cheio_basquete(cfg, p, plan):
-    """Regra do usuário (22/12/2026): no máximo 2 apostas por jogo de basquete (basquete_max_jogo), pré-jogo e ao vivo somados,
+    """Regra do usuário (22/12/2026): no máximo 2 apostas por jogo de basquete (basquete_max_jogo),
+    pré-jogo e ao vivo contados separados desde 23/12/2026 (quem chama passa só a planilha do seu lado),
     contando cada linha, no mesmo mercado ou em mercados diferentes."""
     if p.get("esporte") != "Basquete":
         return False
