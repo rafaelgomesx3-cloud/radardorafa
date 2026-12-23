@@ -1,649 +1,9 @@
 {
  "atualizado": "2026-12-22T15:45:13.513507+00:00",
  "demo": false,
- "eventos_analisados": 56,
+ "eventos_analisados": 78,
  "esportes": [],
  "apostas": [
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754302",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 124.5",
-   "odd": 2.18,
-   "odd_justa": 2.115,
-   "prob": 0.4728,
-   "ev": 0.0306,
-   "stake": 64.83,
-   "stake_pct": 0.0065,
-   "unidades": 0.65,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 124.5": 2.08,
-     "Miami Heat Under 124.5": 1.781
-    },
-    "prob_justa": {
-     "Miami Heat Over 124.5": 0.4728,
-     "Miami Heat Under 124.5": 0.5272
-    },
-    "melhores": {
-     "Miami Heat Over 124.5": {
-      "odd": 2.18,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 124.5": {
-      "odd": 1.63,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.6,
-     "prob_over_perfil": 0.5033
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4596,
-    "p_modelo": null,
-    "p_final": 0.4596,
-    "ev_ajustado": 0.002,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Miami Heat: 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls",
-     "Chicago Bulls: 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks; 2026-12-22 L 128-122 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Hip)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 2º no Eastern Conf. (20-9, 29/82 jogos)",
-     "Chicago Bulls: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 111.8 sofridos/100 | saldo +2.8/100 | eFG 55.5% | TS 59.0% | 3PT 35.4% | perdas 13.6% das posses | reb. ofensivos 11.1 | lances livres tentados 28.8/jogo",
-     "Chicago Bulls: ritmo ~103.0 posses/jogo | ataque 111.6 pts/100 posses | defesa 115.8 sofridos/100 | saldo -4.2/100 | eFG 54.1% | TS 57.9% | 3PT 35.2% | perdas 14.9% das posses | reb. ofensivos 11.6 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.3 posses projetadas (Miami Heat 103.7 x Chicago Bulls 103.0; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 20-9 | em casa 13-3 | fora 7-6 | últimos 10 8-2 | sequência W3 | 118.8 feitos x 115.9 sofridos | posição para playoffs 2",
-     "Chicago Bulls (visitante): 12-17 | em casa 6-9 | fora 6-8 | últimos 10 5-5 | sequência L2 | 114.9 feitos x 119.2 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.7 rebotes), Bam Adebayo (20.1 pontos), Davion Mitchell (8.9 assistências)",
-     "Chicago Bulls: Norman Powell (21.7 pontos), Matas Buzelis (15.8 pontos), Josh Giddey (8.9 assistências), Jalen Smith (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.1% x visitante 23.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 2-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125",
-     "2026-12-22: Miami Heat 128 x Chicago Bulls 122"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 16 jogos): marca Q1 32.3 Q2 28.6 Q3 31.9 Q4 30.0 | sofre Q1 26.9 Q2 28.1 Q3 28.6 Q4 30.9 | melhor quarto Q1 (+5.4 de saldo), pior Q4 (-0.9) | 1º tempo 60.9 x 2º tempo 61.9 pts (liga: 56.3 x 55.8)",
-     "Chicago Bulls (fora, 14 jogos): marca Q1 24.6 Q2 28.6 Q3 28.6 Q4 30.1 | sofre Q1 30.6 Q2 30.3 Q3 29.9 Q4 29.8 | melhor quarto Q4 (+0.4 de saldo), pior Q1 (-6.0) | 1º tempo 53.2 x 2º tempo 58.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Miami Heat, últimos 10: 8V, ritmo 103.9 (temporada 103.8), ataque 113.4 (114.0), defesa 107.2 (111.2) por 100 posses, eFG 55.7% (sofre 52.3%), total médio 229.2 pts",
-     "Chicago Bulls, últimos 10: 5V, ritmo 102.1 (temporada 103.5), ataque 110.6 (110.2), defesa 111.9 (114.3) por 100 posses, eFG 55.3% (sofre 54.1%), total médio 227.3 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] Bulls’ Caleb Wilson injury upgrade for Heat rematch teases return right around corner",
-     "[média] [21/12 | Sports Illustrated] Chicago Bulls vs. Miami Heat – Stats to Know, Starting Lineups, Injury Report, More",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Miami Heat-Chicago Bulls Injury Report: Latest On Andrew Wiggins",
-     "[alta] [22/12 | Reuters] Heat recover from Bulls' rally, extend home win streak to 13",
-     "[média] [22/12 | Sports Illustrated] Bulls Injury Report: Caleb Wilson Finally Upgraded, Jalen Smith's Status, More",
-     "[média] [21/12 | Yahoo Sports] Giant-Killing Bulls Look To Take Down Heat: Injury Report, X-Factors And Prediction",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[alta] [22/12 | NBA.com] Chicago Bulls vs Indiana Pacers Jan 4, 2027 Game Summary",
-     "[alta] [22/12 | NBA.com] Klay Thompson hits career 3-pointer No. 3,000 in win vs. Bulls"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Heat tem eficiência superior (114.6 pts/100 posses ataque, 111.8 defesa) e forte mando de casa (13-3) – ESPN",
-      "Bulls têm dois ausentes confirmados: Caleb Wilson (Out) e Jalen Smith (Out) – ESPN",
-      "Confronto direto recente: Heat venceu Bulls por 5‑6 pontos nas duas últimas partidas – ESPN"
-     ],
-     "analise": "Heat apresenta vantagem técnica e de mando, enquanto Bulls jogam sem dois reservas, reforçando a expectativa de vitória e pontuação acima da média do Heat. O total projetado para o Heat fica em torno de 119 pontos, tornando over acima de 125.5 improvável. As odds de spread são favoráveis ao Heat com EV positivo.",
-     "desfalques": {
-      "Chicago Bulls": [
-       "Caleb Wilson",
-       "Jalen Smith"
-      ]
-     },
-     "desfalques_principais": {
-      "Chicago Bulls": [
-       "Jalen Smith"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "miami heat",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.18,
-     "prob_final": 0.46,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.22",
-     "odd_minima": 2.22,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T07:25:28.343890+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754302",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 123.5",
-   "odd": 2.02,
-   "odd_justa": 1.962,
-   "prob": 0.5097,
-   "ev": 0.0296,
-   "stake": 72.51,
-   "stake_pct": 0.0073,
-   "unidades": 0.73,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 123.5": 1.935,
-     "Miami Heat Under 123.5": 1.917
-    },
-    "prob_justa": {
-     "Miami Heat Over 123.5": 0.5097,
-     "Miami Heat Under 123.5": 0.4903
-    },
-    "melhores": {
-     "Miami Heat Over 123.5": {
-      "odd": 2.02,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 123.5": {
-      "odd": 1.73,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.6,
-     "prob_over_perfil": 0.538
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4976,
-    "p_modelo": null,
-    "p_final": 0.4976,
-    "ev_ajustado": 0.0051,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Miami Heat: 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls",
-     "Chicago Bulls: 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks; 2026-12-22 L 128-122 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Hip)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 2º no Eastern Conf. (20-9, 29/82 jogos)",
-     "Chicago Bulls: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 111.8 sofridos/100 | saldo +2.8/100 | eFG 55.5% | TS 59.0% | 3PT 35.4% | perdas 13.6% das posses | reb. ofensivos 11.1 | lances livres tentados 28.8/jogo",
-     "Chicago Bulls: ritmo ~103.0 posses/jogo | ataque 111.6 pts/100 posses | defesa 115.8 sofridos/100 | saldo -4.2/100 | eFG 54.1% | TS 57.9% | 3PT 35.2% | perdas 14.9% das posses | reb. ofensivos 11.6 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.3 posses projetadas (Miami Heat 103.7 x Chicago Bulls 103.0; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 20-9 | em casa 13-3 | fora 7-6 | últimos 10 8-2 | sequência W3 | 118.8 feitos x 115.9 sofridos | posição para playoffs 2",
-     "Chicago Bulls (visitante): 12-17 | em casa 6-9 | fora 6-8 | últimos 10 5-5 | sequência L2 | 114.9 feitos x 119.2 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.7 rebotes), Bam Adebayo (20.1 pontos), Davion Mitchell (8.9 assistências)",
-     "Chicago Bulls: Norman Powell (21.7 pontos), Matas Buzelis (15.8 pontos), Josh Giddey (8.9 assistências), Jalen Smith (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.1% x visitante 23.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 2-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125",
-     "2026-12-22: Miami Heat 128 x Chicago Bulls 122"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 16 jogos): marca Q1 32.3 Q2 28.6 Q3 31.9 Q4 30.0 | sofre Q1 26.9 Q2 28.1 Q3 28.6 Q4 30.9 | melhor quarto Q1 (+5.4 de saldo), pior Q4 (-0.9) | 1º tempo 60.9 x 2º tempo 61.9 pts (liga: 56.3 x 55.8)",
-     "Chicago Bulls (fora, 14 jogos): marca Q1 24.6 Q2 28.6 Q3 28.6 Q4 30.1 | sofre Q1 30.6 Q2 30.3 Q3 29.9 Q4 29.8 | melhor quarto Q4 (+0.4 de saldo), pior Q1 (-6.0) | 1º tempo 53.2 x 2º tempo 58.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Miami Heat, últimos 10: 8V, ritmo 103.9 (temporada 103.8), ataque 113.4 (114.0), defesa 107.2 (111.2) por 100 posses, eFG 55.7% (sofre 52.3%), total médio 229.2 pts",
-     "Chicago Bulls, últimos 10: 5V, ritmo 102.1 (temporada 103.5), ataque 110.6 (110.2), defesa 111.9 (114.3) por 100 posses, eFG 55.3% (sofre 54.1%), total médio 227.3 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] Bulls’ Caleb Wilson injury upgrade for Heat rematch teases return right around corner",
-     "[média] [21/12 | Sports Illustrated] Chicago Bulls vs. Miami Heat – Stats to Know, Starting Lineups, Injury Report, More",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Miami Heat-Chicago Bulls Injury Report: Latest On Andrew Wiggins",
-     "[alta] [22/12 | Reuters] Heat recover from Bulls' rally, extend home win streak to 13",
-     "[média] [22/12 | Sports Illustrated] Bulls Injury Report: Caleb Wilson Finally Upgraded, Jalen Smith's Status, More",
-     "[média] [21/12 | Yahoo Sports] Giant-Killing Bulls Look To Take Down Heat: Injury Report, X-Factors And Prediction",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[alta] [22/12 | NBA.com] Chicago Bulls vs Indiana Pacers Jan 4, 2027 Game Summary",
-     "[alta] [22/12 | NBA.com] Klay Thompson hits career 3-pointer No. 3,000 in win vs. Bulls"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Heat tem eficiência superior (114.6 pts/100 posses ataque, 111.8 defesa) e forte mando de casa (13-3) – ESPN",
-      "Bulls têm dois ausentes confirmados: Caleb Wilson (Out) e Jalen Smith (Out) – ESPN",
-      "Confronto direto recente: Heat venceu Bulls por 5‑6 pontos nas duas últimas partidas – ESPN"
-     ],
-     "analise": "Heat apresenta vantagem técnica e de mando, enquanto Bulls jogam sem dois reservas, reforçando a expectativa de vitória e pontuação acima da média do Heat. O total projetado para o Heat fica em torno de 119 pontos, tornando over acima de 125.5 improvável. As odds de spread são favoráveis ao Heat com EV positivo.",
-     "desfalques": {
-      "Chicago Bulls": [
-       "Caleb Wilson",
-       "Jalen Smith"
-      ]
-     },
-     "desfalques_principais": {
-      "Chicago Bulls": [
-       "Jalen Smith"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "miami heat",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.02,
-     "prob_final": 0.498,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.05",
-     "odd_minima": 2.05,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T07:25:28.343875+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754302",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "Miami Heat -7.5",
-   "odd": 1.85,
-   "odd_justa": 1.799,
-   "prob": 0.556,
-   "ev": 0.0285,
-   "stake": 83.87,
-   "stake_pct": 0.0084,
-   "unidades": 0.84,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat -7.5": 1.746,
-     "Chicago Bulls +7.5": 2.17
-    },
-    "prob_justa": {
-     "Miami Heat -7.5": 0.556,
-     "Chicago Bulls +7.5": 0.444
-    },
-    "melhores": {
-     "Miami Heat -7.5": {
-      "odd": 1.85,
-      "casa": "Unibet (Kambi)"
-     },
-     "Chicago Bulls +7.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.556,
-    "p_modelo": null,
-    "p_final": 0.556,
-    "ev_ajustado": 0.0285,
-    "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Miami Heat: 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls",
-     "Chicago Bulls: 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks; 2026-12-22 L 128-122 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Hip)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 2º no Eastern Conf. (20-9, 29/82 jogos)",
-     "Chicago Bulls: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 111.8 sofridos/100 | saldo +2.8/100 | eFG 55.5% | TS 59.0% | 3PT 35.4% | perdas 13.6% das posses | reb. ofensivos 11.1 | lances livres tentados 28.8/jogo",
-     "Chicago Bulls: ritmo ~103.0 posses/jogo | ataque 111.6 pts/100 posses | defesa 115.8 sofridos/100 | saldo -4.2/100 | eFG 54.1% | TS 57.9% | 3PT 35.2% | perdas 14.9% das posses | reb. ofensivos 11.6 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.3 posses projetadas (Miami Heat 103.7 x Chicago Bulls 103.0; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 20-9 | em casa 13-3 | fora 7-6 | últimos 10 8-2 | sequência W3 | 118.8 feitos x 115.9 sofridos | posição para playoffs 2",
-     "Chicago Bulls (visitante): 12-17 | em casa 6-9 | fora 6-8 | últimos 10 5-5 | sequência L2 | 114.9 feitos x 119.2 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.7 rebotes), Bam Adebayo (20.1 pontos), Davion Mitchell (8.9 assistências)",
-     "Chicago Bulls: Norman Powell (21.7 pontos), Matas Buzelis (15.8 pontos), Josh Giddey (8.9 assistências), Jalen Smith (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.1% x visitante 23.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 2-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125",
-     "2026-12-22: Miami Heat 128 x Chicago Bulls 122"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 16 jogos): marca Q1 32.3 Q2 28.6 Q3 31.9 Q4 30.0 | sofre Q1 26.9 Q2 28.1 Q3 28.6 Q4 30.9 | melhor quarto Q1 (+5.4 de saldo), pior Q4 (-0.9) | 1º tempo 60.9 x 2º tempo 61.9 pts (liga: 56.3 x 55.8)",
-     "Chicago Bulls (fora, 14 jogos): marca Q1 24.6 Q2 28.6 Q3 28.6 Q4 30.1 | sofre Q1 30.6 Q2 30.3 Q3 29.9 Q4 29.8 | melhor quarto Q4 (+0.4 de saldo), pior Q1 (-6.0) | 1º tempo 53.2 x 2º tempo 58.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Miami Heat, últimos 10: 8V, ritmo 103.9 (temporada 103.8), ataque 113.4 (114.0), defesa 107.2 (111.2) por 100 posses, eFG 55.7% (sofre 52.3%), total médio 229.2 pts",
-     "Chicago Bulls, últimos 10: 5V, ritmo 102.1 (temporada 103.5), ataque 110.6 (110.2), defesa 111.9 (114.3) por 100 posses, eFG 55.3% (sofre 54.1%), total médio 227.3 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] Bulls’ Caleb Wilson injury upgrade for Heat rematch teases return right around corner",
-     "[média] [21/12 | Sports Illustrated] Chicago Bulls vs. Miami Heat – Stats to Know, Starting Lineups, Injury Report, More",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Miami Heat-Chicago Bulls Injury Report: Latest On Andrew Wiggins",
-     "[alta] [22/12 | Reuters] Heat recover from Bulls' rally, extend home win streak to 13",
-     "[média] [22/12 | Sports Illustrated] Bulls Injury Report: Caleb Wilson Finally Upgraded, Jalen Smith's Status, More",
-     "[média] [21/12 | Yahoo Sports] Giant-Killing Bulls Look To Take Down Heat: Injury Report, X-Factors And Prediction",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[alta] [22/12 | NBA.com] Chicago Bulls vs Indiana Pacers Jan 4, 2027 Game Summary",
-     "[alta] [22/12 | NBA.com] Klay Thompson hits career 3-pointer No. 3,000 in win vs. Bulls"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Heat tem eficiência superior (114.6 pts/100 posses ataque, 111.8 defesa) e forte mando de casa (13-3) – ESPN",
-      "Bulls têm dois ausentes confirmados: Caleb Wilson (Out) e Jalen Smith (Out) – ESPN",
-      "Confronto direto recente: Heat venceu Bulls por 5‑6 pontos nas duas últimas partidas – ESPN"
-     ],
-     "analise": "Heat apresenta vantagem técnica e de mando, enquanto Bulls jogam sem dois reservas, reforçando a expectativa de vitória e pontuação acima da média do Heat. O total projetado para o Heat fica em torno de 119 pontos, tornando over acima de 125.5 improvável. As odds de spread são favoráveis ao Heat com EV positivo.",
-     "desfalques": {
-      "Chicago Bulls": [
-       "Caleb Wilson",
-       "Jalen Smith"
-      ]
-     },
-     "desfalques_principais": {
-      "Chicago Bulls": [
-       "Jalen Smith"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "miami heat",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.85,
-     "prob_final": 0.556,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.85,
-     "resumo": "Marginal",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T07:25:28.343835+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754302",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 125.5",
-   "odd": 2.35,
-   "odd_justa": 2.286,
-   "prob": 0.4374,
-   "ev": 0.0279,
-   "stake": 51.65,
-   "stake_pct": 0.0052,
-   "unidades": 0.52,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 125.5": 2.24,
-     "Miami Heat Under 125.5": 1.671
-    },
-    "prob_justa": {
-     "Miami Heat Over 125.5": 0.4374,
-     "Miami Heat Under 125.5": 0.5626
-    },
-    "melhores": {
-     "Miami Heat Over 125.5": {
-      "odd": 2.35,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 125.5": {
-      "odd": 1.54,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.6,
-     "prob_over_perfil": 0.4687
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.424,
-    "p_modelo": null,
-    "p_final": 0.424,
-    "ev_ajustado": -0.0036,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Miami Heat: 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls",
-     "Chicago Bulls: 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks; 2026-12-22 L 128-122 fora vs Miami Heat"
-    ],
-    "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Hip)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 2º no Eastern Conf. (20-9, 29/82 jogos)",
-     "Chicago Bulls: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 111.8 sofridos/100 | saldo +2.8/100 | eFG 55.5% | TS 59.0% | 3PT 35.4% | perdas 13.6% das posses | reb. ofensivos 11.1 | lances livres tentados 28.8/jogo",
-     "Chicago Bulls: ritmo ~103.0 posses/jogo | ataque 111.6 pts/100 posses | defesa 115.8 sofridos/100 | saldo -4.2/100 | eFG 54.1% | TS 57.9% | 3PT 35.2% | perdas 14.9% das posses | reb. ofensivos 11.6 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.3 posses projetadas (Miami Heat 103.7 x Chicago Bulls 103.0; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 20-9 | em casa 13-3 | fora 7-6 | últimos 10 8-2 | sequência W3 | 118.8 feitos x 115.9 sofridos | posição para playoffs 2",
-     "Chicago Bulls (visitante): 12-17 | em casa 6-9 | fora 6-8 | últimos 10 5-5 | sequência L2 | 114.9 feitos x 119.2 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.7 rebotes), Bam Adebayo (20.1 pontos), Davion Mitchell (8.9 assistências)",
-     "Chicago Bulls: Norman Powell (21.7 pontos), Matas Buzelis (15.8 pontos), Josh Giddey (8.9 assistências), Jalen Smith (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.1% x visitante 23.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 2-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125",
-     "2026-12-22: Miami Heat 128 x Chicago Bulls 122"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 16 jogos): marca Q1 32.3 Q2 28.6 Q3 31.9 Q4 30.0 | sofre Q1 26.9 Q2 28.1 Q3 28.6 Q4 30.9 | melhor quarto Q1 (+5.4 de saldo), pior Q4 (-0.9) | 1º tempo 60.9 x 2º tempo 61.9 pts (liga: 56.3 x 55.8)",
-     "Chicago Bulls (fora, 14 jogos): marca Q1 24.6 Q2 28.6 Q3 28.6 Q4 30.1 | sofre Q1 30.6 Q2 30.3 Q3 29.9 Q4 29.8 | melhor quarto Q4 (+0.4 de saldo), pior Q1 (-6.0) | 1º tempo 53.2 x 2º tempo 58.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Miami Heat, últimos 10: 8V, ritmo 103.9 (temporada 103.8), ataque 113.4 (114.0), defesa 107.2 (111.2) por 100 posses, eFG 55.7% (sofre 52.3%), total médio 229.2 pts",
-     "Chicago Bulls, últimos 10: 5V, ritmo 102.1 (temporada 103.5), ataque 110.6 (110.2), defesa 111.9 (114.3) por 100 posses, eFG 55.3% (sofre 54.1%), total médio 227.3 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [22/12 | Yahoo Sports] Bulls’ Caleb Wilson injury upgrade for Heat rematch teases return right around corner",
-     "[média] [21/12 | Sports Illustrated] Chicago Bulls vs. Miami Heat – Stats to Know, Starting Lineups, Injury Report, More",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Miami Heat-Chicago Bulls Injury Report: Latest On Andrew Wiggins",
-     "[alta] [22/12 | Reuters] Heat recover from Bulls' rally, extend home win streak to 13",
-     "[média] [22/12 | Sports Illustrated] Bulls Injury Report: Caleb Wilson Finally Upgraded, Jalen Smith's Status, More",
-     "[média] [21/12 | Yahoo Sports] Giant-Killing Bulls Look To Take Down Heat: Injury Report, X-Factors And Prediction",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[alta] [22/12 | NBA.com] Chicago Bulls vs Indiana Pacers Jan 4, 2027 Game Summary",
-     "[alta] [22/12 | NBA.com] Klay Thompson hits career 3-pointer No. 3,000 in win vs. Bulls"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Heat tem eficiência superior (114.6 pts/100 posses ataque, 111.8 defesa) e forte mando de casa (13-3) – ESPN",
-      "Bulls têm dois ausentes confirmados: Caleb Wilson (Out) e Jalen Smith (Out) – ESPN",
-      "Confronto direto recente: Heat venceu Bulls por 5‑6 pontos nas duas últimas partidas – ESPN"
-     ],
-     "analise": "Heat apresenta vantagem técnica e de mando, enquanto Bulls jogam sem dois reservas, reforçando a expectativa de vitória e pontuação acima da média do Heat. O total projetado para o Heat fica em torno de 119 pontos, tornando over acima de 125.5 improvável. As odds de spread são favoráveis ao Heat com EV positivo.",
-     "desfalques": {
-      "Chicago Bulls": [
-       "Caleb Wilson",
-       "Jalen Smith"
-      ]
-     },
-     "desfalques_principais": {
-      "Chicago Bulls": [
-       "Jalen Smith"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "miami heat",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.35,
-     "prob_final": 0.424,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.35,
-     "resumo": "Sem valor",
-     "fato_contra": "Heat projeta 119 pts (eficiência) < 125.5 – ESPN",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T07:25:28.343897+00:00",
-    "com_escalacao": false
-   }
-  },
   {
    "esporte": "Basquete",
    "liga": "NBA",
@@ -702,73 +62,6 @@
     "p_final": 0.5457,
     "ev_ajustado": -0.0287,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
-     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
-    ],
-    "tabela": [
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
-     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
-     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
-     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
-     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
@@ -802,7 +95,73 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-23T07:28:05.947749+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
+     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
+    ],
+    "tabela": [
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
+    ],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
+    ],
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
+     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
+     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
+     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
+     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
+    ]
    }
   },
   {
@@ -863,73 +222,6 @@
     "p_final": 0.5691,
     "ev_ajustado": -0.0269,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
-     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
-    ],
-    "tabela": [
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
-     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
-     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
-     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
-     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
@@ -963,168 +255,73 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-23T07:28:05.947731+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754302",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 122.5",
-   "odd": 1.88,
-   "odd_justa": 1.833,
-   "prob": 0.5454,
-   "ev": 0.0254,
-   "stake": 72.07,
-   "stake_pct": 0.0072,
-   "unidades": 0.72,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 122.5": 1.8,
-     "Miami Heat Under 122.5": 2.05
-    },
-    "prob_justa": {
-     "Miami Heat Over 122.5": 0.5454,
-     "Miami Heat Under 122.5": 0.4546
-    },
-    "melhores": {
-     "Miami Heat Over 122.5": {
-      "odd": 1.88,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 122.5": {
-      "odd": 1.86,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.6,
-     "prob_over_perfil": 0.5723
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5339,
-    "p_modelo": null,
-    "p_final": 0.5339,
-    "ev_ajustado": 0.0037,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
-     "Miami Heat: 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls",
-     "Chicago Bulls: 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks; 2026-12-22 L 128-122 fora vs Miami Heat"
+     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
+     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
     ],
     "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Hip)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)"
+     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 2º no Eastern Conf. (20-9, 29/82 jogos)",
-     "Chicago Bulls: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 111.8 sofridos/100 | saldo +2.8/100 | eFG 55.5% | TS 59.0% | 3PT 35.4% | perdas 13.6% das posses | reb. ofensivos 11.1 | lances livres tentados 28.8/jogo",
-     "Chicago Bulls: ritmo ~103.0 posses/jogo | ataque 111.6 pts/100 posses | defesa 115.8 sofridos/100 | saldo -4.2/100 | eFG 54.1% | TS 57.9% | 3PT 35.2% | perdas 14.9% das posses | reb. ofensivos 11.6 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.3 posses projetadas (Miami Heat 103.7 x Chicago Bulls 103.0; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 20-9 | em casa 13-3 | fora 7-6 | últimos 10 8-2 | sequência W3 | 118.8 feitos x 115.9 sofridos | posição para playoffs 2",
-     "Chicago Bulls (visitante): 12-17 | em casa 6-9 | fora 6-8 | últimos 10 5-5 | sequência L2 | 114.9 feitos x 119.2 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.7 rebotes), Bam Adebayo (20.1 pontos), Davion Mitchell (8.9 assistências)",
-     "Chicago Bulls: Norman Powell (21.7 pontos), Matas Buzelis (15.8 pontos), Josh Giddey (8.9 assistências), Jalen Smith (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.1% x visitante 23.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 2-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125",
-     "2026-12-22: Miami Heat 128 x Chicago Bulls 122"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 16 jogos): marca Q1 32.3 Q2 28.6 Q3 31.9 Q4 30.0 | sofre Q1 26.9 Q2 28.1 Q3 28.6 Q4 30.9 | melhor quarto Q1 (+5.4 de saldo), pior Q4 (-0.9) | 1º tempo 60.9 x 2º tempo 61.9 pts (liga: 56.3 x 55.8)",
-     "Chicago Bulls (fora, 14 jogos): marca Q1 24.6 Q2 28.6 Q3 28.6 Q4 30.1 | sofre Q1 30.6 Q2 30.3 Q3 29.9 Q4 29.8 | melhor quarto Q4 (+0.4 de saldo), pior Q1 (-6.0) | 1º tempo 53.2 x 2º tempo 58.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Miami Heat, últimos 10: 8V, ritmo 103.9 (temporada 103.8), ataque 113.4 (114.0), defesa 107.2 (111.2) por 100 posses, eFG 55.7% (sofre 52.3%), total médio 229.2 pts",
-     "Chicago Bulls, últimos 10: 5V, ritmo 102.1 (temporada 103.5), ataque 110.6 (110.2), defesa 111.9 (114.3) por 100 posses, eFG 55.3% (sofre 54.1%), total médio 227.3 pts"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [22/12 | Yahoo Sports] Bulls’ Caleb Wilson injury upgrade for Heat rematch teases return right around corner",
-     "[média] [21/12 | Sports Illustrated] Chicago Bulls vs. Miami Heat – Stats to Know, Starting Lineups, Injury Report, More",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Miami Heat-Chicago Bulls Injury Report: Latest On Andrew Wiggins",
-     "[alta] [22/12 | Reuters] Heat recover from Bulls' rally, extend home win streak to 13",
-     "[média] [22/12 | Sports Illustrated] Bulls Injury Report: Caleb Wilson Finally Upgraded, Jalen Smith's Status, More",
-     "[média] [21/12 | Yahoo Sports] Giant-Killing Bulls Look To Take Down Heat: Injury Report, X-Factors And Prediction",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[alta] [22/12 | NBA.com] Chicago Bulls vs Indiana Pacers Jan 4, 2027 Game Summary",
-     "[alta] [22/12 | NBA.com] Klay Thompson hits career 3-pointer No. 3,000 in win vs. Bulls"
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Heat tem eficiência superior (114.6 pts/100 posses ataque, 111.8 defesa) e forte mando de casa (13-3) – ESPN",
-      "Bulls têm dois ausentes confirmados: Caleb Wilson (Out) e Jalen Smith (Out) – ESPN",
-      "Confronto direto recente: Heat venceu Bulls por 5‑6 pontos nas duas últimas partidas – ESPN"
-     ],
-     "analise": "Heat apresenta vantagem técnica e de mando, enquanto Bulls jogam sem dois reservas, reforçando a expectativa de vitória e pontuação acima da média do Heat. O total projetado para o Heat fica em torno de 119 pontos, tornando over acima de 125.5 improvável. As odds de spread são favoráveis ao Heat com EV positivo.",
-     "desfalques": {
-      "Chicago Bulls": [
-       "Caleb Wilson",
-       "Jalen Smith"
-      ]
-     },
-     "desfalques_principais": {
-      "Chicago Bulls": [
-       "Jalen Smith"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "miami heat",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.88,
-     "prob_final": 0.534,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.91",
-     "odd_minima": 1.91,
-     "resumo": "Sem valor",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T07:25:28.343883+00:00",
-    "com_escalacao": false
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
+     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
+     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
+     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
+     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
+    ]
    }
   },
   {
@@ -1185,73 +382,6 @@
     "p_final": 0.522,
     "ev_ajustado": -0.0344,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
-     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
-    ],
-    "tabela": [
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
-     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
-     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
-     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
-     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
@@ -1285,168 +415,73 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-23T07:28:05.947756+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754302",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Over 121.5",
-   "odd": 1.76,
-   "odd_justa": 1.719,
-   "prob": 0.5819,
-   "ev": 0.0241,
-   "stake": 79.4,
-   "stake_pct": 0.0079,
-   "unidades": 0.79,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 121.5": 1.685,
-     "Miami Heat Under 121.5": 2.22
-    },
-    "prob_justa": {
-     "Miami Heat Over 121.5": 0.5819,
-     "Miami Heat Under 121.5": 0.4181
-    },
-    "melhores": {
-     "Miami Heat Over 121.5": {
-      "odd": 1.76,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 121.5": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 124.6,
-     "prob_over_perfil": 0.6061
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5715,
-    "p_modelo": null,
-    "p_final": 0.5715,
-    "ev_ajustado": 0.0059,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
-     "Miami Heat: 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls",
-     "Chicago Bulls: 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks; 2026-12-22 L 128-122 fora vs Miami Heat"
+     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
+     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
     ],
     "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Hip)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)"
+     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 2º no Eastern Conf. (20-9, 29/82 jogos)",
-     "Chicago Bulls: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 111.8 sofridos/100 | saldo +2.8/100 | eFG 55.5% | TS 59.0% | 3PT 35.4% | perdas 13.6% das posses | reb. ofensivos 11.1 | lances livres tentados 28.8/jogo",
-     "Chicago Bulls: ritmo ~103.0 posses/jogo | ataque 111.6 pts/100 posses | defesa 115.8 sofridos/100 | saldo -4.2/100 | eFG 54.1% | TS 57.9% | 3PT 35.2% | perdas 14.9% das posses | reb. ofensivos 11.6 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.3 posses projetadas (Miami Heat 103.7 x Chicago Bulls 103.0; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 20-9 | em casa 13-3 | fora 7-6 | últimos 10 8-2 | sequência W3 | 118.8 feitos x 115.9 sofridos | posição para playoffs 2",
-     "Chicago Bulls (visitante): 12-17 | em casa 6-9 | fora 6-8 | últimos 10 5-5 | sequência L2 | 114.9 feitos x 119.2 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.7 rebotes), Bam Adebayo (20.1 pontos), Davion Mitchell (8.9 assistências)",
-     "Chicago Bulls: Norman Powell (21.7 pontos), Matas Buzelis (15.8 pontos), Josh Giddey (8.9 assistências), Jalen Smith (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.1% x visitante 23.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 2-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125",
-     "2026-12-22: Miami Heat 128 x Chicago Bulls 122"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 16 jogos): marca Q1 32.3 Q2 28.6 Q3 31.9 Q4 30.0 | sofre Q1 26.9 Q2 28.1 Q3 28.6 Q4 30.9 | melhor quarto Q1 (+5.4 de saldo), pior Q4 (-0.9) | 1º tempo 60.9 x 2º tempo 61.9 pts (liga: 56.3 x 55.8)",
-     "Chicago Bulls (fora, 14 jogos): marca Q1 24.6 Q2 28.6 Q3 28.6 Q4 30.1 | sofre Q1 30.6 Q2 30.3 Q3 29.9 Q4 29.8 | melhor quarto Q4 (+0.4 de saldo), pior Q1 (-6.0) | 1º tempo 53.2 x 2º tempo 58.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Miami Heat, últimos 10: 8V, ritmo 103.9 (temporada 103.8), ataque 113.4 (114.0), defesa 107.2 (111.2) por 100 posses, eFG 55.7% (sofre 52.3%), total médio 229.2 pts",
-     "Chicago Bulls, últimos 10: 5V, ritmo 102.1 (temporada 103.5), ataque 110.6 (110.2), defesa 111.9 (114.3) por 100 posses, eFG 55.3% (sofre 54.1%), total médio 227.3 pts"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [22/12 | Yahoo Sports] Bulls’ Caleb Wilson injury upgrade for Heat rematch teases return right around corner",
-     "[média] [21/12 | Sports Illustrated] Chicago Bulls vs. Miami Heat – Stats to Know, Starting Lineups, Injury Report, More",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Miami Heat-Chicago Bulls Injury Report: Latest On Andrew Wiggins",
-     "[alta] [22/12 | Reuters] Heat recover from Bulls' rally, extend home win streak to 13",
-     "[média] [22/12 | Sports Illustrated] Bulls Injury Report: Caleb Wilson Finally Upgraded, Jalen Smith's Status, More",
-     "[média] [21/12 | Yahoo Sports] Giant-Killing Bulls Look To Take Down Heat: Injury Report, X-Factors And Prediction",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[alta] [22/12 | NBA.com] Chicago Bulls vs Indiana Pacers Jan 4, 2027 Game Summary",
-     "[alta] [22/12 | NBA.com] Klay Thompson hits career 3-pointer No. 3,000 in win vs. Bulls"
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Heat tem eficiência superior (114.6 pts/100 posses ataque, 111.8 defesa) e forte mando de casa (13-3) – ESPN",
-      "Bulls têm dois ausentes confirmados: Caleb Wilson (Out) e Jalen Smith (Out) – ESPN",
-      "Confronto direto recente: Heat venceu Bulls por 5‑6 pontos nas duas últimas partidas – ESPN"
-     ],
-     "analise": "Heat apresenta vantagem técnica e de mando, enquanto Bulls jogam sem dois reservas, reforçando a expectativa de vitória e pontuação acima da média do Heat. O total projetado para o Heat fica em torno de 119 pontos, tornando over acima de 125.5 improvável. As odds de spread são favoráveis ao Heat com EV positivo.",
-     "desfalques": {
-      "Chicago Bulls": [
-       "Caleb Wilson",
-       "Jalen Smith"
-      ]
-     },
-     "desfalques_principais": {
-      "Chicago Bulls": [
-       "Jalen Smith"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "miami heat",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.76,
-     "prob_final": 0.571,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.00",
-     "odd_minima": 2.0,
-     "resumo": "Marginal",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T07:25:28.343867+00:00",
-    "com_escalacao": false
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
+     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
+     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
+     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
+     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
+    ]
    }
   },
   {
@@ -1507,73 +542,6 @@
     "p_final": 0.4976,
     "ev_ajustado": -0.0397,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
-     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
-    ],
-    "tabela": [
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
-     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
-     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
-     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
-     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
@@ -1607,7 +575,73 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-23T07:28:05.947761+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
+     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
+    ],
+    "tabela": [
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
+    ],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
+    ],
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
+     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
+     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
+     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
+     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
+    ]
    }
   },
   {
@@ -1668,73 +702,6 @@
     "p_final": 0.4735,
     "ev_ajustado": -0.0435,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
-     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
-    ],
-    "tabela": [
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
-     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
-     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
-     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
-     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
@@ -1768,164 +735,73 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-23T07:28:05.947766+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Miami Heat x Chicago Bulls",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754302",
-   "sport_key": "basketball_nba",
-   "casa_time": "Miami Heat",
-   "fora_time": "Chicago Bulls",
-   "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "Miami Heat -6.5",
-   "odd": 1.73,
-   "odd_justa": 1.694,
-   "prob": 0.5903,
-   "ev": 0.0212,
-   "stake": 72.53,
-   "stake_pct": 0.0073,
-   "unidades": 0.73,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat -6.5": 1.645,
-     "Chicago Bulls +6.5": 2.34
-    },
-    "prob_justa": {
-     "Miami Heat -6.5": 0.5903,
-     "Chicago Bulls +6.5": 0.4097
-    },
-    "melhores": {
-     "Miami Heat -6.5": {
-      "odd": 1.73,
-      "casa": "Unibet (Kambi)"
-     },
-     "Chicago Bulls +6.5": {
-      "odd": 2.1,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5903,
-    "p_modelo": null,
-    "p_final": 0.5903,
-    "ev_ajustado": 0.0212,
-    "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
-     "Miami Heat: 2026-12-15 W 125-120 fora vs Chicago Bulls; 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls",
-     "Chicago Bulls: 2026-12-15 L 125-120 casa vs Miami Heat; 2026-12-17 W 131-96 casa vs Utah Jazz; 2026-12-19 W 111-107 fora vs San Antonio Spurs; 2026-12-20 L 128-107 fora vs Dallas Mavericks; 2026-12-22 L 128-122 fora vs Miami Heat"
+     "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
+     "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
     ],
     "tabela": [
-     "Chicago: ?º, ? pts em ? jogos, saldo ?",
-     "Miami: ?º, ? pts em ? jogos, saldo ?"
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Chicago Bulls: Noa Essengue - Day-To-Day (Hip)",
-     "Chicago Bulls: Caleb Wilson - Out (Hand)",
-     "Chicago Bulls: Jalen Smith - Out (Calf)"
+     "Brooklyn Nets: Day'Ron Sharpe - Day-To-Day (Hip)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Miami Heat: 2º no Eastern Conf. (20-9, 29/82 jogos)",
-     "Chicago Bulls: 10º no Eastern Conf. (12-17, 29/82 jogos) - defendendo o play-in (0 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Miami Heat: ritmo ~103.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 111.8 sofridos/100 | saldo +2.8/100 | eFG 55.5% | TS 59.0% | 3PT 35.4% | perdas 13.6% das posses | reb. ofensivos 11.1 | lances livres tentados 28.8/jogo",
-     "Chicago Bulls: ritmo ~103.0 posses/jogo | ataque 111.6 pts/100 posses | defesa 115.8 sofridos/100 | saldo -4.2/100 | eFG 54.1% | TS 57.9% | 3PT 35.2% | perdas 14.9% das posses | reb. ofensivos 11.6 | lances livres tentados 24.0/jogo",
-     "PACE do jogo: ~103.3 posses projetadas (Miami Heat 103.7 x Chicago Bulls 103.0; jogo rápido) -> projeção Miami Heat 119 x 115 Chicago Bulls = 234 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Miami Heat: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Chicago Bulls: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Miami Heat (mandante): 20-9 | em casa 13-3 | fora 7-6 | últimos 10 8-2 | sequência W3 | 118.8 feitos x 115.9 sofridos | posição para playoffs 2",
-     "Chicago Bulls (visitante): 12-17 | em casa 6-9 | fora 6-8 | últimos 10 5-5 | sequência L2 | 114.9 feitos x 119.2 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.7 rebotes), Bam Adebayo (20.1 pontos), Davion Mitchell (8.9 assistências)",
-     "Chicago Bulls: Norman Powell (21.7 pontos), Matas Buzelis (15.8 pontos), Josh Giddey (8.9 assistências), Jalen Smith (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.1% x visitante 23.9% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MIA leads series 2-0 (3 jogos previstos)",
-     "2026-12-15: Chicago Bulls 120 x Miami Heat 125",
-     "2026-12-22: Miami Heat 128 x Chicago Bulls 122"
-    ],
-    "basq_quartos": [
-     "Miami Heat (em casa, 16 jogos): marca Q1 32.3 Q2 28.6 Q3 31.9 Q4 30.0 | sofre Q1 26.9 Q2 28.1 Q3 28.6 Q4 30.9 | melhor quarto Q1 (+5.4 de saldo), pior Q4 (-0.9) | 1º tempo 60.9 x 2º tempo 61.9 pts (liga: 56.3 x 55.8)",
-     "Chicago Bulls (fora, 14 jogos): marca Q1 24.6 Q2 28.6 Q3 28.6 Q4 30.1 | sofre Q1 30.6 Q2 30.3 Q3 29.9 Q4 29.8 | melhor quarto Q4 (+0.4 de saldo), pior Q1 (-6.0) | 1º tempo 53.2 x 2º tempo 58.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Miami Heat, últimos 10: 8V, ritmo 103.9 (temporada 103.8), ataque 113.4 (114.0), defesa 107.2 (111.2) por 100 posses, eFG 55.7% (sofre 52.3%), total médio 229.2 pts",
-     "Chicago Bulls, últimos 10: 5V, ritmo 102.1 (temporada 103.5), ataque 110.6 (110.2), defesa 111.9 (114.3) por 100 posses, eFG 55.3% (sofre 54.1%), total médio 227.3 pts"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [22/12 | Yahoo Sports] Bulls’ Caleb Wilson injury upgrade for Heat rematch teases return right around corner",
-     "[média] [21/12 | Sports Illustrated] Chicago Bulls vs. Miami Heat – Stats to Know, Starting Lineups, Injury Report, More",
-     "[média] [21/12 | Yahoo Sports] Bulls vs. Heat Injury Report: 2 Players Ruled Out",
-     "[média] [21/12 | Yahoo Sports] Miami Heat-Chicago Bulls Injury Report: Latest On Andrew Wiggins",
-     "[alta] [22/12 | Reuters] Heat recover from Bulls' rally, extend home win streak to 13",
-     "[média] [22/12 | Sports Illustrated] Bulls Injury Report: Caleb Wilson Finally Upgraded, Jalen Smith's Status, More",
-     "[média] [21/12 | Yahoo Sports] Giant-Killing Bulls Look To Take Down Heat: Injury Report, X-Factors And Prediction",
-     "[média] [19/12 | Sports Illustrated] Bulls vs. Mavericks (7:00 PM CT): Stats to Know, Starting Lineups, Long Injury Report",
-     "[alta] [22/12 | NBA.com] Chicago Bulls vs Indiana Pacers Jan 4, 2027 Game Summary",
-     "[alta] [22/12 | NBA.com] Klay Thompson hits career 3-pointer No. 3,000 in win vs. Bulls"
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Heat tem eficiência superior (114.6 pts/100 posses ataque, 111.8 defesa) e forte mando de casa (13-3) – ESPN",
-      "Bulls têm dois ausentes confirmados: Caleb Wilson (Out) e Jalen Smith (Out) – ESPN",
-      "Confronto direto recente: Heat venceu Bulls por 5‑6 pontos nas duas últimas partidas – ESPN"
-     ],
-     "analise": "Heat apresenta vantagem técnica e de mando, enquanto Bulls jogam sem dois reservas, reforçando a expectativa de vitória e pontuação acima da média do Heat. O total projetado para o Heat fica em torno de 119 pontos, tornando over acima de 125.5 improvável. As odds de spread são favoráveis ao Heat com EV positivo.",
-     "desfalques": {
-      "Chicago Bulls": [
-       "Caleb Wilson",
-       "Jalen Smith"
-      ]
-     },
-     "desfalques_principais": {
-      "Chicago Bulls": [
-       "Jalen Smith"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "miami heat",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.73,
-     "prob_final": 0.59,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.73,
-     "resumo": "Marginal",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T07:25:28.343857+00:00",
-    "com_escalacao": false
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
+     "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "San Antonio Spurs: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
+     "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
+     "San Antonio Spurs (fora, 16 jogos): marca Q1 28.5 Q2 30.8 Q3 29.2 Q4 26.8 | sofre Q1 30.6 Q2 24.4 Q3 25.0 Q4 26.5 | melhor quarto Q2 (+6.4 de saldo), pior Q1 (-2.1) | 1º tempo 59.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
+     "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
+    ]
    }
   }
  ],
@@ -1933,10 +809,10 @@
  "cota_usada": "176",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-23T07:24:59.894710+00:00",
+  "rodou": "2026-12-23T09:02:32.020490+00:00",
   "revisao": true,
-  "analisadas": 12,
-  "confirmadas": 2,
-  "descartadas": 10
+  "analisadas": 5,
+  "confirmadas": 0,
+  "descartadas": 5
  }
 }
