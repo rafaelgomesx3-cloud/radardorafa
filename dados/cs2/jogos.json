@@ -474,18 +474,18 @@
   ],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T11:22Z",
+   "hora": "2026-12-23T11:32Z",
    "odds": [
-    1.09,
-    6.75
+    1.07,
+    7.5
    ],
    "dados": {
     "eventId": 1030298707,
     "score": {
-     "home": "1",
+     "home": "2",
      "away": "0",
      "who": "HOME",
-     "version": 1798021062604
+     "version": 1798025123263
     },
     "liveStatistics": []
    }
@@ -509,7 +509,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T11:22Z"
+    "ate": "2026-12-23T11:32Z"
    }
   ],
   "valor": [],
@@ -583,7 +583,7 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3,
-    "ate": "2026-12-23T11:22Z"
+    "ate": "2026-12-23T11:32Z"
    }
   ],
   "valor": [
@@ -650,6 +650,22 @@
     "series": 3,
     "melhor_de": 3,
     "ate": "2026-12-23T11:22Z"
+   },
+   {
+    "hora": "2026-12-23T11:32Z",
+    "uni": [
+     1.15,
+     5.0
+    ],
+    "pin": [
+     1.112,
+     5.42
+    ],
+    "idade_pin": 32.0,
+    "p_pin": 0.8574,
+    "p_modelo": 0.5463,
+    "series": 3,
+    "melhor_de": 3
    }
   ],
   "valor": [],
@@ -725,7 +741,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T11:22Z"
+    "ate": "2026-12-23T11:32Z"
    }
   ],
   "valor": [],
@@ -749,7 +765,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T11:22Z"
+    "ate": "2026-12-23T11:32Z"
    }
   ],
   "valor": [],
@@ -773,7 +789,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T11:22Z"
+    "ate": "2026-12-23T11:32Z"
    }
   ],
   "valor": [],
@@ -988,18 +1004,18 @@
   "valor": [],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T11:22Z",
+   "hora": "2026-12-23T11:32Z",
    "odds": [
-    1.58,
-    2.28
+    2.88,
+    1.38
    ],
    "dados": {
     "eventId": 1030318926,
     "score": {
      "home": "0",
-     "away": "0",
-     "who": "UNKNOWN",
-     "version": 1798022840534
+     "away": "1",
+     "who": "AWAY",
+     "version": 1798025405754
     },
     "liveStatistics": []
    }
