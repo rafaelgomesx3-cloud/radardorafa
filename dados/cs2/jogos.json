@@ -518,7 +518,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T18:05Z"
+    "ate": "2026-12-23T18:42Z"
    }
   ],
   "valor": [],
@@ -707,7 +707,8 @@
     "p_pin": 0.2787,
     "p_modelo": 0.47,
     "series": 11,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-23T18:42Z"
    }
   ],
   "valor": [
@@ -824,7 +825,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T18:05Z"
+    "ate": "2026-12-23T18:42Z"
    }
   ],
   "valor": [],
@@ -1335,5 +1336,51 @@
     "liveStatistics": []
    }
   }
+ },
+ "1030322817": {
+  "liga": "MySkill LG UltraGear",
+  "inicio": "2026-12-24T09:00:00Z",
+  "casa": "Elimai",
+  "fora": "WW Team",
+  "fotos": [
+   {
+    "hora": "2026-12-23T18:42Z",
+    "uni": [
+     5.1,
+     1.12
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
+ },
+ "1030322818": {
+  "liga": "MySkill LG UltraGear",
+  "inicio": "2026-12-24T12:00:00Z",
+  "casa": "LUNTIKI",
+  "fora": "Young27",
+  "fotos": [
+   {
+    "hora": "2026-12-23T18:42Z",
+    "uni": [
+     1.11,
+     5.3
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.5304,
+    "series": 3,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
  }
 }
