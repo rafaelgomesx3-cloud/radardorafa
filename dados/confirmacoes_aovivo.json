@@ -1,13 +1,14 @@
 {
  "dia": "2026-12-22",
- "usadas": 14,
+ "usadas": 18,
  "futebol": 2,
  "jogos": {
   "k1028562695": 2,
   "k1028562683": 4,
   "k1028562684": 2,
   "k1028239157": 2,
-  "k1028754425": 4
+  "k1028754425": 4,
+  "k1028754426": 4
  },
  "log": [
   {
@@ -503,6 +504,58 @@
    "ev_novo": 0.1114,
    "idade_nova": 13,
    "alertou": true
+  },
+  {
+   "hora": "2026-12-23T01:35:08",
+   "esporte": "Basquete",
+   "jogo": "Oklahoma City Thunder x Detroit Pistons",
+   "mercado": "totals",
+   "selecao": "Over 229.5",
+   "odd": 2.38,
+   "ev_velho": 0.0826,
+   "idade_velha": 551,
+   "ev_novo": 0.0425,
+   "idade_nova": 10,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T01:35:09",
+   "esporte": "Basquete",
+   "jogo": "Oklahoma City Thunder x Detroit Pistons",
+   "mercado": "totals",
+   "selecao": "Over 228.5",
+   "odd": 2.25,
+   "ev_velho": 0.0779,
+   "idade_velha": 551,
+   "ev_novo": 0.0365,
+   "idade_nova": 10,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T01:35:09",
+   "esporte": "Basquete",
+   "jogo": "Oklahoma City Thunder x Detroit Pistons",
+   "mercado": "totals",
+   "selecao": "Over 226.5",
+   "odd": 2.02,
+   "ev_velho": 0.074,
+   "idade_velha": 551,
+   "ev_novo": 0.04,
+   "idade_nova": 10,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T01:35:09",
+   "esporte": "Basquete",
+   "jogo": "Oklahoma City Thunder x Detroit Pistons",
+   "mercado": "totals",
+   "selecao": "Over 225.5",
+   "odd": 1.92,
+   "ev_velho": 0.0731,
+   "idade_velha": 551,
+   "ev_novo": 0.0378,
+   "idade_nova": 10,
+   "alertou": false
   }
  ]
 }
