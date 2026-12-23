@@ -1,9 +1,173 @@
 {
- "atualizado": "2026-12-23T09:47:34.715407+00:00",
+ "atualizado": "2026-12-23T15:45:49.658100+00:00",
  "demo": false,
- "eventos_analisados": 83,
+ "eventos_analisados": 19,
  "esportes": [],
  "apostas": [
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Boston Celtics x Portland Trail Blazers",
+   "inicio": "2026-12-24T00:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754408",
+   "sport_key": "basketball_nba",
+   "casa_time": "Boston Celtics",
+   "fora_time": "Portland Trail Blazers",
+   "origem": "coletor",
+   "mercado": "pontos_q1_time",
+   "selecao": "Portland Trail Blazers Under 26.5",
+   "odd": 1.92,
+   "odd_justa": 1.794,
+   "prob": 0.5574,
+   "ev": 0.0703,
+   "stake": 190.98,
+   "stake_pct": 0.0191,
+   "unidades": 1.91,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Portland Trail Blazers Over 26.5": 2.0,
+     "Portland Trail Blazers Under 26.5": 1.84
+    },
+    "prob_justa": {
+     "Portland Trail Blazers Over 26.5": 0.4426,
+     "Portland Trail Blazers Under 26.5": 0.5574
+    },
+    "melhores": {
+     "Portland Trail Blazers Over 26.5": {
+      "odd": 1.8,
+      "casa": "Unibet (Kambi)"
+     },
+     "Portland Trail Blazers Under 26.5": {
+      "odd": 1.92,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 24.2,
+     "prob_over_perfil": 0.3593
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.5217,
+    "p_modelo": null,
+    "p_final": 0.5217,
+    "ev_ajustado": 0.0017,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Boston Celtics: 2026-12-13 W 115-105 fora vs Brooklyn Nets; 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons",
+     "Portland Trail Blazers: 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets"
+    ],
+    "tabela": [
+     "Portland: ?º, ? pts em ? jogos, saldo ?",
+     "Boston: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Boston Celtics: Neemias Queta - Day-To-Day (Knee)",
+     "Portland Trail Blazers: Robert Williams III - Day-To-Day (Knee)",
+     "Portland Trail Blazers: Ja Morant - Day-To-Day (Nose)",
+     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
+     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
+     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
+     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Jrue Holiday, Deni Avdija, Donovan Clingan"
+    ],
+    "contexto_tabela": [
+     "Boston Celtics: 1º no Eastern Conf. (21-8, 29/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
+     "Portland Trail Blazers: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)"
+    ],
+    "basq_eficiencia": [
+     "Boston Celtics: ritmo ~99.0 posses/jogo | ataque 114.9 pts/100 posses | defesa 105.5 sofridos/100 | saldo +9.4/100 | eFG 55.2% | TS 58.2% | 3PT 37.9% | perdas 14.2% das posses | reb. ofensivos 12.8 | lances livres tentados 21.7/jogo",
+     "Portland Trail Blazers: ritmo ~101.9 posses/jogo | ataque 111.1 pts/100 posses | defesa 108.4 sofridos/100 | saldo +2.6/100 | eFG 53.0% | TS 56.8% | 3PT 34.4% | perdas 15.3% das posses | reb. ofensivos 13.3 | lances livres tentados 26.2/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Boston Celtics 99.0 x Portland Trail Blazers 101.9; ritmo médio) -> projeção Boston Celtics 112 x 109 Portland Trail Blazers = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Boston Celtics: último jogo há 3.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Portland Trail Blazers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Boston Celtics (mandante): 21-8 | em casa 11-2 | fora 10-6 | últimos 10 9-1 | sequência W9 | 113.8 feitos x 104.5 sofridos | posição para playoffs 1",
+     "Portland Trail Blazers (visitante): 17-12 | em casa 7-6 | fora 10-6 | últimos 10 4-6 | sequência L1 | 113.2 feitos x 110.5 sofridos | posição para playoffs 7"
+    ],
+    "basq_principais": [
+     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.9 assistências), Paul George (18.9 pontos), Neemias Queta (7.3 rebotes)",
+     "Portland Trail Blazers: Deni Avdija (23.3 pontos; 6.3 assistências), Damian Lillard (20.9 pontos), Donovan Clingan (10.9 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 76.8% x visitante 23.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "Boston Celtics (em casa, 14 jogos): marca Q1 30.9 Q2 29.8 Q3 29.3 Q4 26.3 | sofre Q1 22.9 Q2 26.3 Q3 27.4 Q4 28.5 | melhor quarto Q1 (+8.0 de saldo), pior Q4 (-2.2) | 1º tempo 60.7 x 2º tempo 55.6 pts (liga: 56.3 x 55.8)",
+     "Portland Trail Blazers (fora, 16 jogos): marca Q1 27.2 Q2 30.7 Q3 28.8 Q4 27.0 | sofre Q1 28.5 Q2 30.6 Q3 26.9 Q4 25.2 | melhor quarto Q3 (+1.9 de saldo), pior Q1 (-1.3) | 1º tempo 57.9 x 2º tempo 55.8 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Boston Celtics, últimos 10: 10V, ritmo 99.9 (temporada 99.0), ataque 118.3 (113.9), defesa 105.1 (104.5) por 100 posses, eFG 57.8% (sofre 51.5%), total médio 223.2 pts",
+     "Portland Trail Blazers, últimos 10: 4V, ritmo 101.4 (temporada 101.9), ataque 103.9 (110.7), defesa 109.7 (108.1) por 100 posses, eFG 49.7% (sofre 51.3%), total médio 218.7 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [23/12 | Yahoo Sports] Celtics Receive Significant Injury Updates Before Trail Blazers Game",
+     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
+     "[média] [22/12 | Yahoo Sports] Boston Celtics Injury Report: Team Issues Update on Neemias Queta",
+     "[alta] [23/12 | Maine Celtics] Celtics capture Winter Showcase title",
+     "[alta] [23/12 | NBA.com] Celtics sweep NBA, G League in-season tournaments",
+     "[média] [23/12 | Yahoo Sports] Celtics get good injury news ahead of Blazers game",
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 95, Brooklyn Nets 112 | Dec. 21, 2026"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Boston Celtics permitem apenas 22.9 pontos no 1º quarto (ESPN)",
+      "Portland Trail Blazers marcam em média 27.2 pontos no 1º quarto em casa (ESPN)",
+      "Total esperado de pontos no 1º quarto entre as duas equipes é ~58 (30.9+27.2) (ESPN)"
+     ],
+     "analise": "Boston tem defesa forte no 1º quarto e joga em casa, enquanto Portland tem ligeiro déficit ofensivo fora. O total de pontos esperado supera a maioria das linhas de Under, mas o Under 26.5 para Portland parece provável. As odds de Under 56.5 também apresentam valor positivo.",
+     "desfalques": {
+      "Portland Trail Blazers": [
+       "Damian Lillard"
+      ]
+     },
+     "desfalques_principais": {
+      "Portland Trail Blazers": [
+       "Damian Lillard"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "boston celtics",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.92,
+     "prob_final": 0.65,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.57,
+     "resumo": "Forte: Under 26.5 para Portland provável",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T15:48:11.394296+00:00",
+    "com_escalacao": false
+   }
+  },
   {
    "esporte": "Basquete",
    "liga": "NBA",
@@ -74,7 +238,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -124,10 +288,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -136,19 +300,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -160,18 +326,18 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.16,
      "prob_final": 0.452,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.21,
-     "resumo": "Sem valor: Linha esticada para o Q1.",
-     "fato_contra": "Probabilidade de mercado de 45.2% indica EV negativo para a odd 2.16 [alta, Pinnacle].",
-     "confianca": "alta"
+     "veredito": "APOSTAR SE A ODD FOR >= 2.22",
+     "odd_minima": 2.22,
+     "resumo": "Sem valor (45.2%). Over 56.5 no Q1 necessita de odd 2.22 para compensar o risco.",
+     "fato_contra": "",
+     "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487506+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944524+00:00",
     "com_escalacao": false
    }
   },
@@ -245,7 +411,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -295,10 +461,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -307,19 +473,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -331,18 +499,18 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.96,
      "prob_final": 0.5,
-     "veredito": "NAO APOSTAR",
+     "veredito": "APOSTAR SE A ODD FOR >= 2.00",
      "odd_minima": 2.0,
-     "resumo": "Sem valor: EV negativo para o Over 55.5 no Q1.",
-     "fato_contra": "Probabilidade de mercado em 50.0% não oferece margem de segurança para a odd de 1.96 [alta, Pinnacle].",
-     "confianca": "alta"
+     "resumo": "Sem valor (50.0%). Over 55.5 no Q1 exige odd justa de 2.00 para entrada.",
+     "fato_contra": "",
+     "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487500+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944519+00:00",
     "com_escalacao": false
    }
   },
@@ -416,7 +584,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -466,10 +634,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -478,19 +646,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -502,18 +672,18 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.8,
      "prob_final": 0.548,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.78,
-     "resumo": "Marginal: Over 54.5 no Q1 com preço justo na Unibet.",
+     "veredito": "APOSTAR SE A ODD FOR >= 1.83",
+     "odd_minima": 1.83,
+     "resumo": "Sem valor (54.8%). Over 54.5 no Q1 exige cotação minima de 1.83.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487489+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944510+00:00",
     "com_escalacao": false
    }
   },
@@ -590,7 +760,7 @@
      "Memphis Grizzlies: Cedric Coward - Day-To-Day (Neck)",
      "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
      "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
      "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
      "Toronto Raptors: Scottie Barnes - Out (Knee)",
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
@@ -647,43 +817,42 @@
      "[média] [22/12 | Yahoo] Injury Report: Toronto Raptors vs. Washington Wizards",
      "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
      "[alta] [23/12 | The New York Times] Kyshawn George, Will Riley show they could help Team Canada in win over Raptors - The Athletic",
-     "[alta] [23/12 | ESPN] Toronto Raptors vs. Detroit Pistons: Game Highlights"
+     "[alta] [23/12 | NBA.com] Washington Wizards Best Plays vs. Toronto Raptors"
     ],
     "parecer": {
      "fatos_chave": [
-      "Toronto Raptors joga em back-to-back e tem desfalques pesados como Scottie Barnes e Jakob Poeltl fora",
-      "Memphis Grizzlies joga em casa, onde marca média de 27.6 pontos no Q1",
-      "Toronto Raptors sofre média de 28.2 pontos no Q1 jogando fora de casa"
+      "Raptors com dois titulares principais fora (Scottie Barnes e Kawhi Leonard) - ESPN",
+      "Raptors em back-to-back (1 dia de descanso) - ESPN",
+      "Memphis tem vantagem de mando e eficiência superior (eFG 54.7% vs 51.7%) - ESPN"
      ],
-     "analise": "O Memphis Grizzlies recebe o Toronto Raptors em situação favorável, enfrentando um adversário desgastado em back-to-back e severamente desalmado sem estrelas como Scottie Barnes. O ritmo projetado do jogo aponta para cerca de 100 posses, o que sustenta linhas de pontuação moderadas para o primeiro quarto e primeiro tempo, impulsionadas pela defesa frágil dos Raptors fora de casa.",
+     "analise": "Os Grizzlies chegam em casa com melhor eficiência e ritmo, enquanto os Raptors jogam sem Barnes e Leonard e ainda em back-to-back, reduzindo a probabilidade de muitos pontos no primeiro quarto.",
      "desfalques": {
       "Toronto Raptors": [
        "Scottie Barnes",
-       "Jakob Poeltl"
+       "Kawhi Leonard"
       ]
      },
      "desfalques_principais": {
       "Toronto Raptors": [
-       "Scottie Barnes",
-       "Jakob Poeltl"
+       "Scottie Barnes"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
+      "diferenca_tecnica": "media",
       "superior": "memphis grizzlies",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.45,
      "prob_final": 0.39,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.56,
-     "resumo": "Sem valor: Probabilidade real muito abaixo do implicado pela odd de 2.45.",
-     "fato_contra": "Linha muito esticada para o Q1 considerando a média combinada dos times.",
-     "confianca": "alta"
+     "odd_minima": 2.45,
+     "resumo": "Sem valor",
+     "fato_contra": "Ausência de Barnes e Leonard nos Raptors reduz drasticamente probabilidade de Over 55.5 - ESPN",
+     "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:07:19.427203+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T15:49:38.045489+00:00",
     "com_escalacao": false
    }
   },
@@ -809,25 +978,23 @@
      "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
      "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
      "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
+     "[alta] [23/12 | NBA.com] The Best Christmas Day Performances in 76ers History",
      "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
+     "[alta] [21/12 | ESPN Brasil] Raptors 108-106 Rockets (20 de dez, 2026) Placar final",
+     "[alta] [20/12 | ESPN Brasil] Rockets x Raptors (20 de dez, 2026) Ao vivo"
     ],
     "parecer": {
      "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
+      "Joel Embiid e LeBron James (principais) fora (ESPN)",
+      "Jabari Smith Jr. fora (ESPN)",
+      "Rockets venceram 76ers 131-93 em 29/11 (ESPN)"
      ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
+     "analise": "Os 76ers chegam sem Embiid e LeBron, dois dos principais pontuadores, enquanto os Rockets perdem Jabari Smith Jr., mas mantêm Durant e Sengun. O ritmo esperado (~99 posses) indica jogo de alta pontuação, porém as ausências reduzem a eficiência ofensiva dos 76ers. Historicamente, os Rockets dominam o confronto direto. O spread +7.5 para os 76ers parece sobrevalorizado diante das desfalques.",
      "desfalques": {
       "Philadelphia 76ers": [
        "LeBron James",
-       "Joel Embiid"
+       "Joel Embiid",
+       "Ariel Hukporti"
       ],
       "Houston Rockets": [
        "Jabari Smith Jr."
@@ -840,8 +1007,8 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
       "superior": "houston rockets",
       "importancia": "alta"
      },
@@ -849,12 +1016,12 @@
      "prob_final": 0.509,
      "veredito": "NAO APOSTAR",
      "odd_minima": 1.91,
-     "resumo": "Sem valor",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
+     "resumo": "Ausência de Embiid/LeBron diminui probabilidade de Over 54.5",
+     "fato_contra": "Joel Embiid e LeBron James, principais pontuadores, fora (ESPN)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331049+00:00",
+    "analisado_em": "2026-12-23T15:46:13.110012+00:00",
     "com_escalacao": false
    }
   },
@@ -928,7 +1095,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -978,10 +1145,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -990,19 +1157,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -1014,18 +1183,18 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.66,
      "prob_final": 0.597,
-     "veredito": "APOSTAR SE A ODD SE MANTIVER",
+     "veredito": "APOSTAR SE A ODD FOR >= 1.68",
      "odd_minima": 1.68,
-     "resumo": "Marginal: Over 53.5 no Q1 com alta probabilidade mas odd ligeiramente espremida.",
+     "resumo": "Marginal (59.7%). Over 53.5 no Q1 necessita de odd 1.68 para cobrir o risco.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487482+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944505+00:00",
     "com_escalacao": false
    }
   },
@@ -1099,7 +1268,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -1149,10 +1318,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -1161,19 +1330,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -1185,18 +1356,18 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.85,
      "prob_final": 0.545,
      "veredito": "APOSTAR",
-     "odd_minima": 1.83,
-     "resumo": "Marginal: Over 109.5 no 1T com bom valor frente à odd de 1.85.",
+     "odd_minima": 1.84,
+     "resumo": "Sem valor (54.5%). Over 109.5 no 1T apresenta valor justo com EV positivo de +0.8%.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487458+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944485+00:00",
     "com_escalacao": false
    }
   },
@@ -1273,7 +1444,7 @@
      "Memphis Grizzlies: Cedric Coward - Day-To-Day (Neck)",
      "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
      "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
      "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
      "Toronto Raptors: Scottie Barnes - Out (Knee)",
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
@@ -1330,43 +1501,42 @@
      "[média] [22/12 | Yahoo] Injury Report: Toronto Raptors vs. Washington Wizards",
      "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
      "[alta] [23/12 | The New York Times] Kyshawn George, Will Riley show they could help Team Canada in win over Raptors - The Athletic",
-     "[alta] [23/12 | ESPN] Toronto Raptors vs. Detroit Pistons: Game Highlights"
+     "[alta] [23/12 | NBA.com] Washington Wizards Best Plays vs. Toronto Raptors"
     ],
     "parecer": {
      "fatos_chave": [
-      "Toronto Raptors joga em back-to-back e tem desfalques pesados como Scottie Barnes e Jakob Poeltl fora",
-      "Memphis Grizzlies joga em casa, onde marca média de 27.6 pontos no Q1",
-      "Toronto Raptors sofre média de 28.2 pontos no Q1 jogando fora de casa"
+      "Raptors com dois titulares principais fora (Scottie Barnes e Kawhi Leonard) - ESPN",
+      "Raptors em back-to-back (1 dia de descanso) - ESPN",
+      "Memphis tem vantagem de mando e eficiência superior (eFG 54.7% vs 51.7%) - ESPN"
      ],
-     "analise": "O Memphis Grizzlies recebe o Toronto Raptors em situação favorável, enfrentando um adversário desgastado em back-to-back e severamente desalmado sem estrelas como Scottie Barnes. O ritmo projetado do jogo aponta para cerca de 100 posses, o que sustenta linhas de pontuação moderadas para o primeiro quarto e primeiro tempo, impulsionadas pela defesa frágil dos Raptors fora de casa.",
+     "analise": "Os Grizzlies chegam em casa com melhor eficiência e ritmo, enquanto os Raptors jogam sem Barnes e Leonard e ainda em back-to-back, reduzindo a probabilidade de muitos pontos no primeiro quarto.",
      "desfalques": {
       "Toronto Raptors": [
        "Scottie Barnes",
-       "Jakob Poeltl"
+       "Kawhi Leonard"
       ]
      },
      "desfalques_principais": {
       "Toronto Raptors": [
-       "Scottie Barnes",
-       "Jakob Poeltl"
+       "Scottie Barnes"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
+      "diferenca_tecnica": "media",
       "superior": "memphis grizzlies",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.91,
      "prob_final": 0.522,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.84,
-     "resumo": "Marginal: Grizzlies com média sólida no 1T em casa contra Raptors exaustos.",
-     "fato_contra": "",
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.91,
+     "resumo": "Sem valor",
+     "fato_contra": "Raptors sem Barnes e Leonard, dois titulares principais, diminuem a chance de Over 54.5 no 1º tempo - ESPN",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:07:19.427168+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T15:49:38.045460+00:00",
     "com_escalacao": false
    }
   },
@@ -1443,7 +1613,7 @@
      "Memphis Grizzlies: Cedric Coward - Day-To-Day (Neck)",
      "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
      "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
      "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
      "Toronto Raptors: Scottie Barnes - Out (Knee)",
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
@@ -1500,43 +1670,42 @@
      "[média] [22/12 | Yahoo] Injury Report: Toronto Raptors vs. Washington Wizards",
      "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
      "[alta] [23/12 | The New York Times] Kyshawn George, Will Riley show they could help Team Canada in win over Raptors - The Athletic",
-     "[alta] [23/12 | ESPN] Toronto Raptors vs. Detroit Pistons: Game Highlights"
+     "[alta] [23/12 | NBA.com] Washington Wizards Best Plays vs. Toronto Raptors"
     ],
     "parecer": {
      "fatos_chave": [
-      "Toronto Raptors joga em back-to-back e tem desfalques pesados como Scottie Barnes e Jakob Poeltl fora",
-      "Memphis Grizzlies joga em casa, onde marca média de 27.6 pontos no Q1",
-      "Toronto Raptors sofre média de 28.2 pontos no Q1 jogando fora de casa"
+      "Raptors com dois titulares principais fora (Scottie Barnes e Kawhi Leonard) - ESPN",
+      "Raptors em back-to-back (1 dia de descanso) - ESPN",
+      "Memphis tem vantagem de mando e eficiência superior (eFG 54.7% vs 51.7%) - ESPN"
      ],
-     "analise": "O Memphis Grizzlies recebe o Toronto Raptors em situação favorável, enfrentando um adversário desgastado em back-to-back e severamente desalmado sem estrelas como Scottie Barnes. O ritmo projetado do jogo aponta para cerca de 100 posses, o que sustenta linhas de pontuação moderadas para o primeiro quarto e primeiro tempo, impulsionadas pela defesa frágil dos Raptors fora de casa.",
+     "analise": "Os Grizzlies chegam em casa com melhor eficiência e ritmo, enquanto os Raptors jogam sem Barnes e Leonard e ainda em back-to-back, reduzindo a probabilidade de muitos pontos no primeiro quarto.",
      "desfalques": {
       "Toronto Raptors": [
        "Scottie Barnes",
-       "Jakob Poeltl"
+       "Kawhi Leonard"
       ]
      },
      "desfalques_principais": {
       "Toronto Raptors": [
-       "Scottie Barnes",
-       "Jakob Poeltl"
+       "Scottie Barnes"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
+      "diferenca_tecnica": "media",
       "superior": "memphis grizzlies",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.2,
      "prob_final": 0.436,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.29,
-     "resumo": "Sem valor: EV ajustado de -4.0% para o Over 54.5 no Q1.",
-     "fato_contra": "Probabilidade ajustada insuficiente para superar o preço da linha de 54.5 no Q1.",
+     "odd_minima": 2.2,
+     "resumo": "Sem valor",
+     "fato_contra": "Desfalques de Barnes e Leonard nos Raptors diminuem chance de Over 54.5 no 1º tempo - ESPN",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:07:19.427198+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T15:49:38.045485+00:00",
     "com_escalacao": false
    }
   },
@@ -1610,7 +1779,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -1660,10 +1829,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -1672,19 +1841,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -1696,18 +1867,18 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.97,
      "prob_final": 0.507,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.95,
-     "resumo": "Sem valor direto estatístico forte, mas EV ajustado dentro do limite com odd 1.97.",
+     "veredito": "APOSTAR SE A ODD FOR >= 1.98",
+     "odd_minima": 1.98,
+     "resumo": "Sem valor (50.7%). Over 110.5 no 1T exige odd minima de 1.98 para EV positivo.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487475+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944500+00:00",
     "com_escalacao": false
    }
   },
@@ -1784,7 +1955,7 @@
      "Memphis Grizzlies: Cedric Coward - Day-To-Day (Neck)",
      "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
      "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
      "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
      "Toronto Raptors: Scottie Barnes - Out (Knee)",
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
@@ -1841,214 +2012,206 @@
      "[média] [22/12 | Yahoo] Injury Report: Toronto Raptors vs. Washington Wizards",
      "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
      "[alta] [23/12 | The New York Times] Kyshawn George, Will Riley show they could help Team Canada in win over Raptors - The Athletic",
-     "[alta] [23/12 | ESPN] Toronto Raptors vs. Detroit Pistons: Game Highlights"
+     "[alta] [23/12 | NBA.com] Washington Wizards Best Plays vs. Toronto Raptors"
     ],
     "parecer": {
      "fatos_chave": [
-      "Toronto Raptors joga em back-to-back e tem desfalques pesados como Scottie Barnes e Jakob Poeltl fora",
-      "Memphis Grizzlies joga em casa, onde marca média de 27.6 pontos no Q1",
-      "Toronto Raptors sofre média de 28.2 pontos no Q1 jogando fora de casa"
+      "Raptors com dois titulares principais fora (Scottie Barnes e Kawhi Leonard) - ESPN",
+      "Raptors em back-to-back (1 dia de descanso) - ESPN",
+      "Memphis tem vantagem de mando e eficiência superior (eFG 54.7% vs 51.7%) - ESPN"
      ],
-     "analise": "O Memphis Grizzlies recebe o Toronto Raptors em situação favorável, enfrentando um adversário desgastado em back-to-back e severamente desalmado sem estrelas como Scottie Barnes. O ritmo projetado do jogo aponta para cerca de 100 posses, o que sustenta linhas de pontuação moderadas para o primeiro quarto e primeiro tempo, impulsionadas pela defesa frágil dos Raptors fora de casa.",
+     "analise": "Os Grizzlies chegam em casa com melhor eficiência e ritmo, enquanto os Raptors jogam sem Barnes e Leonard e ainda em back-to-back, reduzindo a probabilidade de muitos pontos no primeiro quarto.",
      "desfalques": {
       "Toronto Raptors": [
        "Scottie Barnes",
-       "Jakob Poeltl"
+       "Kawhi Leonard"
       ]
      },
      "desfalques_principais": {
       "Toronto Raptors": [
-       "Scottie Barnes",
-       "Jakob Poeltl"
+       "Scottie Barnes"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
+      "diferenca_tecnica": "media",
       "superior": "memphis grizzlies",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.0,
      "prob_final": 0.483,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.07,
-     "resumo": "Sem valor: EV ajustado negativo de -3.4% na linha de 53.5 para o Q1.",
-     "fato_contra": "Probabilidade ajustada abaixo do preço justo oferecido pela Pinnacle, gerando EV negativo.",
+     "odd_minima": 2.0,
+     "resumo": "Sem valor",
+     "fato_contra": "Raptors com dois titulares principais fora (Barnes, Leonard) tornam Over 53.5 improvável - ESPN",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:07:19.427192+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T15:49:38.045480+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Philadelphia 76ers x Houston Rockets",
+   "jogo": "Boston Celtics x Portland Trail Blazers",
    "inicio": "2026-12-24T00:30:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754285",
+   "evento_id": "k1028754408",
    "sport_key": "basketball_nba",
-   "casa_time": "Philadelphia 76ers",
-   "fora_time": "Houston Rockets",
+   "casa_time": "Boston Celtics",
+   "fora_time": "Portland Trail Blazers",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Philadelphia 76ers Over 109.5",
-   "odd": 1.97,
-   "odd_justa": 1.907,
-   "prob": 0.5243,
+   "mercado": "pontos_q1",
+   "selecao": "Under 54.5",
+   "odd": 2.23,
+   "odd_justa": 2.159,
+   "prob": 0.4632,
    "ev": 0.0329,
-   "stake": 84.9,
-   "stake_pct": 0.0085,
-   "unidades": 0.85,
+   "stake": 66.85,
+   "stake_pct": 0.0067,
+   "unidades": 0.67,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Philadelphia 76ers Over 109.5": 1.962,
-     "Philadelphia 76ers Under 109.5": 1.893
+     "Over 54.5": 1.725,
+     "Under 54.5": 2.13
     },
     "prob_justa": {
-     "Philadelphia 76ers Over 109.5": 0.5243,
-     "Philadelphia 76ers Under 109.5": 0.4757
+     "Over 54.5": 0.5368,
+     "Under 54.5": 0.4632
     },
     "melhores": {
-     "Philadelphia 76ers Over 109.5": {
-      "odd": 1.97,
+     "Over 54.5": {
+      "odd": 1.61,
       "casa": "Unibet (Kambi)"
      },
-     "Philadelphia 76ers Under 109.5": {
-      "odd": 1.78,
+     "Under 54.5": {
+      "odd": 2.23,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 112.5,
-     "prob_over_perfil": 0.6028
+     "pontos_esperados": 54.4,
+     "prob_over_perfil": 0.4941
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4907,
+    "p_mercado": 0.4449,
     "p_modelo": null,
-    "p_final": 0.4907,
-    "ev_ajustado": -0.0333,
+    "p_final": 0.4449,
+    "ev_ajustado": -0.0079,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Philadelphia 76ers: 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets",
-     "Houston Rockets: 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors"
+     "Boston Celtics: 2026-12-13 W 115-105 fora vs Brooklyn Nets; 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons",
+     "Portland Trail Blazers: 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets"
     ],
     "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
+     "Portland: ?º, ? pts em ? jogos, saldo ?",
+     "Boston: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Philadelphia 76ers: LeBron James - Out (Back)",
-     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)",
-     "Houston Rockets: Marcus Smart - Day-To-Day (Back)",
-     "Houston Rockets: Tari Eason - Day-To-Day (Toe)",
-     "Houston Rockets: Jabari Smith Jr. - Out (Ankle)"
+     "Boston Celtics: Neemias Queta - Day-To-Day (Knee)",
+     "Portland Trail Blazers: Robert Williams III - Day-To-Day (Knee)",
+     "Portland Trail Blazers: Ja Morant - Day-To-Day (Nose)",
+     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
+     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
+     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
     ],
     "escalacoes": [
-     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, Dean Wade, Adem Bona",
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Tari Eason, Alperen Sengun"
+     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
+     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Jrue Holiday, Deni Avdija, Donovan Clingan"
     ],
     "contexto_tabela": [
-     "Philadelphia 76ers: 3º no Eastern Conf. (19-10, 29/82 jogos)",
-     "Houston Rockets: 3º no Western Conf. (21-8, 29/82 jogos)"
+     "Boston Celtics: 1º no Eastern Conf. (21-8, 29/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
+     "Portland Trail Blazers: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)"
     ],
     "basq_eficiencia": [
-     "Philadelphia 76ers: ritmo ~98.8 posses/jogo | ataque 112.0 pts/100 posses | defesa 113.4 sofridos/100 | saldo -1.3/100 | eFG 52.5% | TS 56.9% | 3PT 33.9% | perdas 11.4% das posses | reb. ofensivos 9.8 | lances livres tentados 25.0/jogo",
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.4 pts/100 posses | defesa 110.7 sofridos/100 | saldo +8.7/100 | eFG 56.3% | TS 60.1% | 3PT 37.0% | perdas 13.8% das posses | reb. ofensivos 13.0 | lances livres tentados 25.5/jogo",
-     "PACE do jogo: ~98.8 posses projetadas (Philadelphia 76ers 98.8 x Houston Rockets 98.8; ritmo médio) -> projeção Philadelphia 76ers 110 x 115 Houston Rockets = 225 pts (ataque de um x defesa do outro, por posse)"
+     "Boston Celtics: ritmo ~99.0 posses/jogo | ataque 114.9 pts/100 posses | defesa 105.5 sofridos/100 | saldo +9.4/100 | eFG 55.2% | TS 58.2% | 3PT 37.9% | perdas 14.2% das posses | reb. ofensivos 12.8 | lances livres tentados 21.7/jogo",
+     "Portland Trail Blazers: ritmo ~101.9 posses/jogo | ataque 111.1 pts/100 posses | defesa 108.4 sofridos/100 | saldo +2.6/100 | eFG 53.0% | TS 56.8% | 3PT 34.4% | perdas 15.3% das posses | reb. ofensivos 13.3 | lances livres tentados 26.2/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Boston Celtics 99.0 x Portland Trail Blazers 101.9; ritmo médio) -> projeção Boston Celtics 112 x 109 Portland Trail Blazers = 221 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Philadelphia 76ers: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Houston Rockets: último jogo há 3.2 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "Boston Celtics: último jogo há 3.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Portland Trail Blazers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Philadelphia 76ers (mandante): 19-10 | em casa 11-5 | fora 8-5 | últimos 10 4-6 | sequência L1 | 110.7 feitos x 112.0 sofridos | posição para playoffs 3",
-     "Houston Rockets (visitante): 21-8 | em casa 14-2 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.0 feitos x 109.4 sofridos | posição para playoffs 3"
+     "Boston Celtics (mandante): 21-8 | em casa 11-2 | fora 10-6 | últimos 10 9-1 | sequência W9 | 113.8 feitos x 104.5 sofridos | posição para playoffs 1",
+     "Portland Trail Blazers (visitante): 17-12 | em casa 7-6 | fora 10-6 | últimos 10 4-6 | sequência L1 | 113.2 feitos x 110.5 sofridos | posição para playoffs 7"
     ],
     "basq_principais": [
-     "Philadelphia 76ers: Tyrese Maxey (24.3 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)",
-     "Houston Rockets: Alperen Sengun (22.3 pontos; 7.4 assistências; 8.8 rebotes), Kevin Durant (21.4 pontos)"
+     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.9 assistências), Paul George (18.9 pontos), Neemias Queta (7.3 rebotes)",
+     "Portland Trail Blazers: Deni Avdija (23.3 pontos; 6.3 assistências), Damian Lillard (20.9 pontos), Donovan Clingan (10.9 rebotes)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 31.3% x visitante 68.7% de vitória"
+     "Modelo BPI da ESPN: mandante 76.8% x visitante 23.2% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
-     "2026-11-29: Houston Rockets 131 x Philadelphia 76ers 93"
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
     ],
     "basq_quartos": [
-     "Philadelphia 76ers (em casa, 16 jogos): marca Q1 27.4 Q2 29.2 Q3 30.4 Q4 25.1 | sofre Q1 29.7 Q2 29.2 Q3 27.2 Q4 25.4 | melhor quarto Q3 (+3.2 de saldo), pior Q1 (-2.2) | 1º tempo 56.6 x 2º tempo 55.4 pts (liga: 56.3 x 55.8)",
-     "Houston Rockets (fora, 13 jogos): marca Q1 29.8 Q2 29.1 Q3 32.7 Q4 27.5 | sofre Q1 27.4 Q2 23.9 Q3 31.5 Q4 29.9 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.4) | 1º tempo 58.8 x 2º tempo 60.2 pts (liga: 56.3 x 55.8)"
+     "Boston Celtics (em casa, 14 jogos): marca Q1 30.9 Q2 29.8 Q3 29.3 Q4 26.3 | sofre Q1 22.9 Q2 26.3 Q3 27.4 Q4 28.5 | melhor quarto Q1 (+8.0 de saldo), pior Q4 (-2.2) | 1º tempo 60.7 x 2º tempo 55.6 pts (liga: 56.3 x 55.8)",
+     "Portland Trail Blazers (fora, 16 jogos): marca Q1 27.2 Q2 30.7 Q3 28.8 Q4 27.0 | sofre Q1 28.5 Q2 30.6 Q3 26.9 Q4 25.2 | melhor quarto Q3 (+1.9 de saldo), pior Q1 (-1.3) | 1º tempo 57.9 x 2º tempo 55.8 pts (liga: 56.3 x 55.8)"
     ],
     "base_stats": [
-     "Philadelphia 76ers, últimos 10: 4V, ritmo 97.2 (temporada 99.8), ataque 105.5 (110.9), defesa 113.3 (112.2) por 100 posses, eFG 50.3% (sofre 55.7%), total médio 212.6 pts",
-     "Houston Rockets, últimos 10: 7V, ritmo 100.4 (temporada 100.0), ataque 117.6 (118.0), defesa 108.1 (109.4) por 100 posses, eFG 57.0% (sofre 51.8%), total médio 226.7 pts"
+     "Boston Celtics, últimos 10: 10V, ritmo 99.9 (temporada 99.0), ataque 118.3 (113.9), defesa 105.1 (104.5) por 100 posses, eFG 57.8% (sofre 51.5%), total médio 223.2 pts",
+     "Portland Trail Blazers, últimos 10: 4V, ritmo 101.4 (temporada 101.9), ataque 103.9 (110.7), defesa 109.7 (108.1) por 100 posses, eFG 49.7% (sofre 51.3%), total médio 218.7 pts"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
-     "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
-     "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
-     "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
+     "[média] [23/12 | Yahoo Sports] Celtics Receive Significant Injury Updates Before Trail Blazers Game",
+     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
+     "[média] [22/12 | Yahoo Sports] Boston Celtics Injury Report: Team Issues Update on Neemias Queta",
+     "[alta] [23/12 | Maine Celtics] Celtics capture Winter Showcase title",
+     "[alta] [23/12 | NBA.com] Celtics sweep NBA, G League in-season tournaments",
+     "[média] [23/12 | Yahoo Sports] Celtics get good injury news ahead of Blazers game",
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 95, Brooklyn Nets 112 | Dec. 21, 2026"
     ],
     "parecer": {
      "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
+      "Boston Celtics permitem apenas 22.9 pontos no 1º quarto (ESPN)",
+      "Portland Trail Blazers marcam em média 27.2 pontos no 1º quarto em casa (ESPN)",
+      "Total esperado de pontos no 1º quarto entre as duas equipes é ~58 (30.9+27.2) (ESPN)"
      ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
+     "analise": "Boston tem defesa forte no 1º quarto e joga em casa, enquanto Portland tem ligeiro déficit ofensivo fora. O total de pontos esperado supera a maioria das linhas de Under, mas o Under 26.5 para Portland parece provável. As odds de Under 56.5 também apresentam valor positivo.",
      "desfalques": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
-      ],
-      "Houston Rockets": [
-       "Jabari Smith Jr."
+      "Portland Trail Blazers": [
+       "Damian Lillard"
       ]
      },
      "desfalques_principais": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
+      "Portland Trail Blazers": [
+       "Damian Lillard"
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
-      "superior": "houston rockets",
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "boston celtics",
       "importancia": "alta"
      },
-     "odd_analisada": 1.97,
-     "prob_final": 0.491,
+     "odd_analisada": 2.23,
+     "prob_final": 0.45,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.97,
-     "resumo": "Sem valor",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
+     "odd_minima": 2.27,
+     "resumo": "Marginal: Under 54.5 sem valor",
+     "fato_contra": "Total de pontos esperado ~58 supera 54.5, Under pouco provável (ESPN)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331076+00:00",
+    "analisado_em": "2026-12-23T15:48:11.394341+00:00",
     "com_escalacao": false
    }
   },
@@ -2125,7 +2288,7 @@
      "Memphis Grizzlies: Cedric Coward - Day-To-Day (Neck)",
      "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
      "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Jakob Poeltl - Day-To-Day (Oblique)",
      "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
      "Toronto Raptors: Scottie Barnes - Out (Knee)",
      "Toronto Raptors: Kawhi Leonard - Out (Knee)"
@@ -2182,214 +2345,206 @@
      "[média] [22/12 | Yahoo] Injury Report: Toronto Raptors vs. Washington Wizards",
      "[média] [21/12 | Sports Illustrated] Kawhi Leonard, Scottie Barnes Injuries Hurt Raptors in Power Rankings—But There's Hope",
      "[alta] [23/12 | The New York Times] Kyshawn George, Will Riley show they could help Team Canada in win over Raptors - The Athletic",
-     "[alta] [23/12 | ESPN] Toronto Raptors vs. Detroit Pistons: Game Highlights"
+     "[alta] [23/12 | NBA.com] Washington Wizards Best Plays vs. Toronto Raptors"
     ],
     "parecer": {
      "fatos_chave": [
-      "Toronto Raptors joga em back-to-back e tem desfalques pesados como Scottie Barnes e Jakob Poeltl fora",
-      "Memphis Grizzlies joga em casa, onde marca média de 27.6 pontos no Q1",
-      "Toronto Raptors sofre média de 28.2 pontos no Q1 jogando fora de casa"
+      "Raptors com dois titulares principais fora (Scottie Barnes e Kawhi Leonard) - ESPN",
+      "Raptors em back-to-back (1 dia de descanso) - ESPN",
+      "Memphis tem vantagem de mando e eficiência superior (eFG 54.7% vs 51.7%) - ESPN"
      ],
-     "analise": "O Memphis Grizzlies recebe o Toronto Raptors em situação favorável, enfrentando um adversário desgastado em back-to-back e severamente desalmado sem estrelas como Scottie Barnes. O ritmo projetado do jogo aponta para cerca de 100 posses, o que sustenta linhas de pontuação moderadas para o primeiro quarto e primeiro tempo, impulsionadas pela defesa frágil dos Raptors fora de casa.",
+     "analise": "Os Grizzlies chegam em casa com melhor eficiência e ritmo, enquanto os Raptors jogam sem Barnes e Leonard e ainda em back-to-back, reduzindo a probabilidade de muitos pontos no primeiro quarto.",
      "desfalques": {
       "Toronto Raptors": [
        "Scottie Barnes",
-       "Jakob Poeltl"
+       "Kawhi Leonard"
       ]
      },
      "desfalques_principais": {
       "Toronto Raptors": [
-       "Scottie Barnes",
-       "Jakob Poeltl"
+       "Scottie Barnes"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
+      "diferenca_tecnica": "media",
       "superior": "memphis grizzlies",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.83,
      "prob_final": 0.531,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.8,
-     "resumo": "Marginal: Ritmo de 100 posses favorece o Over no Q1.",
-     "fato_contra": "",
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.83,
+     "resumo": "Sem valor",
+     "fato_contra": "Raptors sem Barnes e Leonard, dois titulares principais, reduzem a probabilidade de Over 52.5 no 1º tempo - ESPN",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:07:19.427185+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T15:49:38.045475+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Philadelphia 76ers x Houston Rockets",
+   "jogo": "Boston Celtics x Portland Trail Blazers",
    "inicio": "2026-12-24T00:30:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754285",
+   "evento_id": "k1028754408",
    "sport_key": "basketball_nba",
-   "casa_time": "Philadelphia 76ers",
-   "fora_time": "Houston Rockets",
+   "casa_time": "Boston Celtics",
+   "fora_time": "Portland Trail Blazers",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Philadelphia 76ers Over 111.5",
-   "odd": 2.28,
-   "odd_justa": 2.211,
-   "prob": 0.4523,
-   "ev": 0.0312,
-   "stake": 60.85,
-   "stake_pct": 0.0061,
-   "unidades": 0.61,
+   "mercado": "pontos_q1",
+   "selecao": "Under 55.5",
+   "odd": 2.02,
+   "odd_justa": 1.96,
+   "prob": 0.5102,
+   "ev": 0.0306,
+   "stake": 75.11,
+   "stake_pct": 0.0075,
+   "unidades": 0.75,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Philadelphia 76ers Over 111.5": 2.28,
-     "Philadelphia 76ers Under 111.5": 1.654
+     "Over 55.5": 1.885,
+     "Under 55.5": 1.935
     },
     "prob_justa": {
-     "Philadelphia 76ers Over 111.5": 0.4523,
-     "Philadelphia 76ers Under 111.5": 0.5477
+     "Over 55.5": 0.4898,
+     "Under 55.5": 0.5102
     },
     "melhores": {
-     "Philadelphia 76ers Over 111.5": {
-      "odd": 2.28,
+     "Over 55.5": {
+      "odd": 1.73,
       "casa": "Unibet (Kambi)"
      },
-     "Philadelphia 76ers Under 111.5": {
-      "odd": 1.58,
+     "Under 55.5": {
+      "odd": 2.02,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 112.5,
-     "prob_over_perfil": 0.5345
+     "pontos_esperados": 54.4,
+     "prob_over_perfil": 0.4499
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.417,
+    "p_mercado": 0.4931,
     "p_modelo": null,
-    "p_final": 0.417,
-    "ev_ajustado": -0.0492,
+    "p_final": 0.4931,
+    "ev_ajustado": -0.0038,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Philadelphia 76ers: 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets",
-     "Houston Rockets: 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors"
+     "Boston Celtics: 2026-12-13 W 115-105 fora vs Brooklyn Nets; 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons",
+     "Portland Trail Blazers: 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets"
     ],
     "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
+     "Portland: ?º, ? pts em ? jogos, saldo ?",
+     "Boston: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Philadelphia 76ers: LeBron James - Out (Back)",
-     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)",
-     "Houston Rockets: Marcus Smart - Day-To-Day (Back)",
-     "Houston Rockets: Tari Eason - Day-To-Day (Toe)",
-     "Houston Rockets: Jabari Smith Jr. - Out (Ankle)"
+     "Boston Celtics: Neemias Queta - Day-To-Day (Knee)",
+     "Portland Trail Blazers: Robert Williams III - Day-To-Day (Knee)",
+     "Portland Trail Blazers: Ja Morant - Day-To-Day (Nose)",
+     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
+     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
+     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
     ],
     "escalacoes": [
-     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, Dean Wade, Adem Bona",
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Tari Eason, Alperen Sengun"
+     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
+     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Jrue Holiday, Deni Avdija, Donovan Clingan"
     ],
     "contexto_tabela": [
-     "Philadelphia 76ers: 3º no Eastern Conf. (19-10, 29/82 jogos)",
-     "Houston Rockets: 3º no Western Conf. (21-8, 29/82 jogos)"
+     "Boston Celtics: 1º no Eastern Conf. (21-8, 29/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
+     "Portland Trail Blazers: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)"
     ],
     "basq_eficiencia": [
-     "Philadelphia 76ers: ritmo ~98.8 posses/jogo | ataque 112.0 pts/100 posses | defesa 113.4 sofridos/100 | saldo -1.3/100 | eFG 52.5% | TS 56.9% | 3PT 33.9% | perdas 11.4% das posses | reb. ofensivos 9.8 | lances livres tentados 25.0/jogo",
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.4 pts/100 posses | defesa 110.7 sofridos/100 | saldo +8.7/100 | eFG 56.3% | TS 60.1% | 3PT 37.0% | perdas 13.8% das posses | reb. ofensivos 13.0 | lances livres tentados 25.5/jogo",
-     "PACE do jogo: ~98.8 posses projetadas (Philadelphia 76ers 98.8 x Houston Rockets 98.8; ritmo médio) -> projeção Philadelphia 76ers 110 x 115 Houston Rockets = 225 pts (ataque de um x defesa do outro, por posse)"
+     "Boston Celtics: ritmo ~99.0 posses/jogo | ataque 114.9 pts/100 posses | defesa 105.5 sofridos/100 | saldo +9.4/100 | eFG 55.2% | TS 58.2% | 3PT 37.9% | perdas 14.2% das posses | reb. ofensivos 12.8 | lances livres tentados 21.7/jogo",
+     "Portland Trail Blazers: ritmo ~101.9 posses/jogo | ataque 111.1 pts/100 posses | defesa 108.4 sofridos/100 | saldo +2.6/100 | eFG 53.0% | TS 56.8% | 3PT 34.4% | perdas 15.3% das posses | reb. ofensivos 13.3 | lances livres tentados 26.2/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (Boston Celtics 99.0 x Portland Trail Blazers 101.9; ritmo médio) -> projeção Boston Celtics 112 x 109 Portland Trail Blazers = 221 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Philadelphia 76ers: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Houston Rockets: último jogo há 3.2 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "Boston Celtics: último jogo há 3.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Portland Trail Blazers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Philadelphia 76ers (mandante): 19-10 | em casa 11-5 | fora 8-5 | últimos 10 4-6 | sequência L1 | 110.7 feitos x 112.0 sofridos | posição para playoffs 3",
-     "Houston Rockets (visitante): 21-8 | em casa 14-2 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.0 feitos x 109.4 sofridos | posição para playoffs 3"
+     "Boston Celtics (mandante): 21-8 | em casa 11-2 | fora 10-6 | últimos 10 9-1 | sequência W9 | 113.8 feitos x 104.5 sofridos | posição para playoffs 1",
+     "Portland Trail Blazers (visitante): 17-12 | em casa 7-6 | fora 10-6 | últimos 10 4-6 | sequência L1 | 113.2 feitos x 110.5 sofridos | posição para playoffs 7"
     ],
     "basq_principais": [
-     "Philadelphia 76ers: Tyrese Maxey (24.3 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)",
-     "Houston Rockets: Alperen Sengun (22.3 pontos; 7.4 assistências; 8.8 rebotes), Kevin Durant (21.4 pontos)"
+     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.9 assistências), Paul George (18.9 pontos), Neemias Queta (7.3 rebotes)",
+     "Portland Trail Blazers: Deni Avdija (23.3 pontos; 6.3 assistências), Damian Lillard (20.9 pontos), Donovan Clingan (10.9 rebotes)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 31.3% x visitante 68.7% de vitória"
+     "Modelo BPI da ESPN: mandante 76.8% x visitante 23.2% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
-     "2026-11-29: Houston Rockets 131 x Philadelphia 76ers 93"
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
     ],
     "basq_quartos": [
-     "Philadelphia 76ers (em casa, 16 jogos): marca Q1 27.4 Q2 29.2 Q3 30.4 Q4 25.1 | sofre Q1 29.7 Q2 29.2 Q3 27.2 Q4 25.4 | melhor quarto Q3 (+3.2 de saldo), pior Q1 (-2.2) | 1º tempo 56.6 x 2º tempo 55.4 pts (liga: 56.3 x 55.8)",
-     "Houston Rockets (fora, 13 jogos): marca Q1 29.8 Q2 29.1 Q3 32.7 Q4 27.5 | sofre Q1 27.4 Q2 23.9 Q3 31.5 Q4 29.9 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.4) | 1º tempo 58.8 x 2º tempo 60.2 pts (liga: 56.3 x 55.8)"
+     "Boston Celtics (em casa, 14 jogos): marca Q1 30.9 Q2 29.8 Q3 29.3 Q4 26.3 | sofre Q1 22.9 Q2 26.3 Q3 27.4 Q4 28.5 | melhor quarto Q1 (+8.0 de saldo), pior Q4 (-2.2) | 1º tempo 60.7 x 2º tempo 55.6 pts (liga: 56.3 x 55.8)",
+     "Portland Trail Blazers (fora, 16 jogos): marca Q1 27.2 Q2 30.7 Q3 28.8 Q4 27.0 | sofre Q1 28.5 Q2 30.6 Q3 26.9 Q4 25.2 | melhor quarto Q3 (+1.9 de saldo), pior Q1 (-1.3) | 1º tempo 57.9 x 2º tempo 55.8 pts (liga: 56.3 x 55.8)"
     ],
     "base_stats": [
-     "Philadelphia 76ers, últimos 10: 4V, ritmo 97.2 (temporada 99.8), ataque 105.5 (110.9), defesa 113.3 (112.2) por 100 posses, eFG 50.3% (sofre 55.7%), total médio 212.6 pts",
-     "Houston Rockets, últimos 10: 7V, ritmo 100.4 (temporada 100.0), ataque 117.6 (118.0), defesa 108.1 (109.4) por 100 posses, eFG 57.0% (sofre 51.8%), total médio 226.7 pts"
+     "Boston Celtics, últimos 10: 10V, ritmo 99.9 (temporada 99.0), ataque 118.3 (113.9), defesa 105.1 (104.5) por 100 posses, eFG 57.8% (sofre 51.5%), total médio 223.2 pts",
+     "Portland Trail Blazers, últimos 10: 4V, ritmo 101.4 (temporada 101.9), ataque 103.9 (110.7), defesa 109.7 (108.1) por 100 posses, eFG 49.7% (sofre 51.3%), total médio 218.7 pts"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
-     "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
-     "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
-     "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
+     "[média] [23/12 | Yahoo Sports] Celtics Receive Significant Injury Updates Before Trail Blazers Game",
+     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
+     "[média] [22/12 | Yahoo Sports] Boston Celtics Injury Report: Team Issues Update on Neemias Queta",
+     "[alta] [23/12 | Maine Celtics] Celtics capture Winter Showcase title",
+     "[alta] [23/12 | NBA.com] Celtics sweep NBA, G League in-season tournaments",
+     "[média] [23/12 | Yahoo Sports] Celtics get good injury news ahead of Blazers game",
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 95, Brooklyn Nets 112 | Dec. 21, 2026"
     ],
     "parecer": {
      "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
+      "Boston Celtics permitem apenas 22.9 pontos no 1º quarto (ESPN)",
+      "Portland Trail Blazers marcam em média 27.2 pontos no 1º quarto em casa (ESPN)",
+      "Total esperado de pontos no 1º quarto entre as duas equipes é ~58 (30.9+27.2) (ESPN)"
      ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
+     "analise": "Boston tem defesa forte no 1º quarto e joga em casa, enquanto Portland tem ligeiro déficit ofensivo fora. O total de pontos esperado supera a maioria das linhas de Under, mas o Under 26.5 para Portland parece provável. As odds de Under 56.5 também apresentam valor positivo.",
      "desfalques": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
-      ],
-      "Houston Rockets": [
-       "Jabari Smith Jr."
+      "Portland Trail Blazers": [
+       "Damian Lillard"
       ]
      },
      "desfalques_principais": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
+      "Portland Trail Blazers": [
+       "Damian Lillard"
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
-      "superior": "houston rockets",
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "boston celtics",
       "importancia": "alta"
      },
-     "odd_analisada": 2.28,
-     "prob_final": 0.417,
+     "odd_analisada": 2.02,
+     "prob_final": 0.48,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.28,
-     "resumo": "Sem valor",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
+     "odd_minima": 2.13,
+     "resumo": "Marginal: Under 55.5 sem valor",
+     "fato_contra": "Total de pontos esperado ~58 supera 55.5, tornando Under improvável (ESPN)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331088+00:00",
+    "analisado_em": "2026-12-23T15:48:11.394335+00:00",
     "com_escalacao": false
    }
   },
@@ -2463,7 +2618,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -2513,10 +2668,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -2525,19 +2680,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -2549,189 +2706,18 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.1,
      "prob_final": 0.469,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.13,
-     "resumo": "Sem valor: EV negativo para o Over 111.5 no 1T.",
-     "fato_contra": "Probabilidade ajustada de mercado abaixo do preço implícito na odd oferecida pela Unibet [alta, Pinnacle].",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487495+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Philadelphia 76ers x Houston Rockets",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754285",
-   "sport_key": "basketball_nba",
-   "casa_time": "Philadelphia 76ers",
-   "fora_time": "Houston Rockets",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Philadelphia 76ers Over 108.5",
-   "odd": 1.84,
-   "odd_justa": 1.788,
-   "prob": 0.5592,
-   "ev": 0.0289,
-   "stake": 85.99,
-   "stake_pct": 0.0086,
-   "unidades": 0.86,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Philadelphia 76ers Over 108.5": 1.826,
-     "Philadelphia 76ers Under 108.5": 2.02
-    },
-    "prob_justa": {
-     "Philadelphia 76ers Over 108.5": 0.5592,
-     "Philadelphia 76ers Under 108.5": 0.4408
-    },
-    "melhores": {
-     "Philadelphia 76ers Over 108.5": {
-      "odd": 1.84,
-      "casa": "Unibet (Kambi)"
-     },
-     "Philadelphia 76ers Under 108.5": {
-      "odd": 1.9,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 112.5,
-     "prob_over_perfil": 0.6359
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5263,
-    "p_modelo": null,
-    "p_final": 0.5263,
-    "ev_ajustado": -0.0316,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Philadelphia 76ers: 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets",
-     "Houston Rockets: 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Philadelphia 76ers: LeBron James - Out (Back)",
-     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)",
-     "Houston Rockets: Marcus Smart - Day-To-Day (Back)",
-     "Houston Rockets: Tari Eason - Day-To-Day (Toe)",
-     "Houston Rockets: Jabari Smith Jr. - Out (Ankle)"
-    ],
-    "escalacoes": [
-     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, Dean Wade, Adem Bona",
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Tari Eason, Alperen Sengun"
-    ],
-    "contexto_tabela": [
-     "Philadelphia 76ers: 3º no Eastern Conf. (19-10, 29/82 jogos)",
-     "Houston Rockets: 3º no Western Conf. (21-8, 29/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Philadelphia 76ers: ritmo ~98.8 posses/jogo | ataque 112.0 pts/100 posses | defesa 113.4 sofridos/100 | saldo -1.3/100 | eFG 52.5% | TS 56.9% | 3PT 33.9% | perdas 11.4% das posses | reb. ofensivos 9.8 | lances livres tentados 25.0/jogo",
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.4 pts/100 posses | defesa 110.7 sofridos/100 | saldo +8.7/100 | eFG 56.3% | TS 60.1% | 3PT 37.0% | perdas 13.8% das posses | reb. ofensivos 13.0 | lances livres tentados 25.5/jogo",
-     "PACE do jogo: ~98.8 posses projetadas (Philadelphia 76ers 98.8 x Houston Rockets 98.8; ritmo médio) -> projeção Philadelphia 76ers 110 x 115 Houston Rockets = 225 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Philadelphia 76ers: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Houston Rockets: último jogo há 3.2 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Philadelphia 76ers (mandante): 19-10 | em casa 11-5 | fora 8-5 | últimos 10 4-6 | sequência L1 | 110.7 feitos x 112.0 sofridos | posição para playoffs 3",
-     "Houston Rockets (visitante): 21-8 | em casa 14-2 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.0 feitos x 109.4 sofridos | posição para playoffs 3"
-    ],
-    "basq_principais": [
-     "Philadelphia 76ers: Tyrese Maxey (24.3 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)",
-     "Houston Rockets: Alperen Sengun (22.3 pontos; 7.4 assistências; 8.8 rebotes), Kevin Durant (21.4 pontos)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 31.3% x visitante 68.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
-     "2026-11-29: Houston Rockets 131 x Philadelphia 76ers 93"
-    ],
-    "basq_quartos": [
-     "Philadelphia 76ers (em casa, 16 jogos): marca Q1 27.4 Q2 29.2 Q3 30.4 Q4 25.1 | sofre Q1 29.7 Q2 29.2 Q3 27.2 Q4 25.4 | melhor quarto Q3 (+3.2 de saldo), pior Q1 (-2.2) | 1º tempo 56.6 x 2º tempo 55.4 pts (liga: 56.3 x 55.8)",
-     "Houston Rockets (fora, 13 jogos): marca Q1 29.8 Q2 29.1 Q3 32.7 Q4 27.5 | sofre Q1 27.4 Q2 23.9 Q3 31.5 Q4 29.9 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.4) | 1º tempo 58.8 x 2º tempo 60.2 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Philadelphia 76ers, últimos 10: 4V, ritmo 97.2 (temporada 99.8), ataque 105.5 (110.9), defesa 113.3 (112.2) por 100 posses, eFG 50.3% (sofre 55.7%), total médio 212.6 pts",
-     "Houston Rockets, últimos 10: 7V, ritmo 100.4 (temporada 100.0), ataque 117.6 (118.0), defesa 108.1 (109.4) por 100 posses, eFG 57.0% (sofre 51.8%), total médio 226.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
-     "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
-     "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
-     "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
-     ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
-     "desfalques": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
-      ],
-      "Houston Rockets": [
-       "Jabari Smith Jr."
-      ]
-     },
-     "desfalques_principais": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
-      "superior": "houston rockets",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.84,
-     "prob_final": 0.526,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.84,
-     "resumo": "Sem valor",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
+     "veredito": "APOSTAR SE A ODD FOR >= 2.14",
+     "odd_minima": 2.14,
+     "resumo": "Sem valor (46.9%). Over 111.5 no 1T requer odd de 2.14 para ter valor.",
+     "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331070+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944515+00:00",
     "com_escalacao": false
    }
   },
@@ -2857,25 +2843,23 @@
      "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
      "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
      "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
+     "[alta] [23/12 | NBA.com] The Best Christmas Day Performances in 76ers History",
      "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
+     "[alta] [21/12 | ESPN Brasil] Raptors 108-106 Rockets (20 de dez, 2026) Placar final",
+     "[alta] [20/12 | ESPN Brasil] Rockets x Raptors (20 de dez, 2026) Ao vivo"
     ],
     "parecer": {
      "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
+      "Joel Embiid e LeBron James (principais) fora (ESPN)",
+      "Jabari Smith Jr. fora (ESPN)",
+      "Rockets venceram 76ers 131-93 em 29/11 (ESPN)"
      ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
+     "analise": "Os 76ers chegam sem Embiid e LeBron, dois dos principais pontuadores, enquanto os Rockets perdem Jabari Smith Jr., mas mantêm Durant e Sengun. O ritmo esperado (~99 posses) indica jogo de alta pontuação, porém as ausências reduzem a eficiência ofensiva dos 76ers. Historicamente, os Rockets dominam o confronto direto. O spread +7.5 para os 76ers parece sobrevalorizado diante das desfalques.",
      "desfalques": {
       "Philadelphia 76ers": [
        "LeBron James",
-       "Joel Embiid"
+       "Joel Embiid",
+       "Ariel Hukporti"
       ],
       "Houston Rockets": [
        "Jabari Smith Jr."
@@ -2888,8 +2872,8 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
       "superior": "houston rockets",
       "importancia": "alta"
      },
@@ -2897,133 +2881,13 @@
      "prob_final": 0.557,
      "veredito": "NAO APOSTAR",
      "odd_minima": 1.74,
-     "resumo": "Marginal",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
+     "resumo": "Desfalques dos 76ers tornam Over 53.5 improvável",
+     "fato_contra": "Joel Embiid e LeBron James, principais pontuadores, fora (ESPN)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331057+00:00",
+    "analisado_em": "2026-12-23T15:46:13.110019+00:00",
     "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "New York Knicks x Utah Jazz",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754283",
-   "sport_key": "basketball_nba",
-   "casa_time": "New York Knicks",
-   "fora_time": "Utah Jazz",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 221.5",
-   "odd": 2.17,
-   "odd_justa": 2.112,
-   "prob": 0.4735,
-   "ev": 0.0275,
-   "stake": 58.68,
-   "stake_pct": 0.0059,
-   "unidades": 0.59,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 221.5": 1.73,
-     "Under 221.5": 2.15
-    },
-    "prob_justa": {
-     "Over 221.5": 0.5565,
-     "Under 221.5": 0.4435
-    },
-    "melhores": {
-     "Over 221.5": {
-      "odd": 1.7,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 221.5": {
-      "odd": 2.17,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 219.6,
-     "prob_over_perfil": 0.4566
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4435,
-    "p_modelo": null,
-    "p_final": 0.4435,
-    "ev_ajustado": -0.0375,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "New York Knicks x Utah Jazz",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754283",
-   "sport_key": "basketball_nba",
-   "casa_time": "New York Knicks",
-   "fora_time": "Utah Jazz",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 224.5",
-   "odd": 1.89,
-   "odd_justa": 1.841,
-   "prob": 0.5433,
-   "ev": 0.0268,
-   "stake": 75.3,
-   "stake_pct": 0.0075,
-   "unidades": 0.75,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 224.5": 1.971,
-     "Under 224.5": 1.87
-    },
-    "prob_justa": {
-     "Over 224.5": 0.4863,
-     "Under 224.5": 0.5137
-    },
-    "melhores": {
-     "Over 224.5": {
-      "odd": 1.92,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 224.5": {
-      "odd": 1.89,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 219.6,
-     "prob_over_perfil": 0.3877
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.5137,
-    "p_modelo": null,
-    "p_final": 0.5137,
-    "ev_ajustado": -0.0291,
-    "selo": "descartada"
    }
   },
   {
@@ -3041,48 +2905,48 @@
    "fora_time": "Portland Trail Blazers",
    "origem": "coletor",
    "mercado": "pontos_q1",
-   "selecao": "Under 54.5",
-   "odd": 2.23,
-   "odd_justa": 2.172,
-   "prob": 0.4603,
-   "ev": 0.0266,
-   "stake": 54.02,
-   "stake_pct": 0.0054,
-   "unidades": 0.54,
+   "selecao": "Under 56.5",
+   "odd": 1.85,
+   "odd_justa": 1.801,
+   "prob": 0.5554,
+   "ev": 0.0274,
+   "stake": 80.7,
+   "stake_pct": 0.0081,
+   "unidades": 0.81,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 54.5": 1.714,
-     "Under 54.5": 2.15
+     "Over 56.5": 2.06,
+     "Under 56.5": 1.775
     },
     "prob_justa": {
-     "Over 54.5": 0.5397,
-     "Under 54.5": 0.4603
+     "Over 56.5": 0.4446,
+     "Under 56.5": 0.5554
     },
     "melhores": {
-     "Over 54.5": {
-      "odd": 1.61,
+     "Over 56.5": {
+      "odd": 1.89,
       "casa": "Unibet (Kambi)"
      },
-     "Under 54.5": {
-      "odd": 2.23,
+     "Under 56.5": {
+      "odd": 1.85,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
      "pontos_esperados": 54.4,
-     "prob_over_perfil": 0.4941
+     "prob_over_perfil": 0.4064
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4408,
+    "p_mercado": 0.539,
     "p_modelo": null,
-    "p_final": 0.4408,
-    "ev_ajustado": -0.0169,
+    "p_final": 0.539,
+    "ev_ajustado": -0.0029,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -3156,16 +3020,14 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Média de pontos no Q1: Celtics 30.9 + Blazers 27.2 = 58.1 (acima de todas as linhas) [alta]",
-      "Damian Lillard (principal pontuador) está fora para Portland [alta]",
-      "Celtics têm ritmo mais baixo (99.0) mas ataque superior (114.9) e defesa forte (105.5) [alta]"
+      "Boston Celtics permitem apenas 22.9 pontos no 1º quarto (ESPN)",
+      "Portland Trail Blazers marcam em média 27.2 pontos no 1º quarto em casa (ESPN)",
+      "Total esperado de pontos no 1º quarto entre as duas equipes é ~58 (30.9+27.2) (ESPN)"
      ],
-     "analise": "O Q1 costuma ser mais produtivo que as linhas analisadas, com média combinada de 58.1 pontos. Mesmo com a ausência de Lillard, o Celtics tem ataque potente e vantagem de mando. O preço da Unibet está desfavorável (EV negativo).",
+     "analise": "Boston tem defesa forte no 1º quarto e joga em casa, enquanto Portland tem ligeiro déficit ofensivo fora. O total de pontos esperado supera a maioria das linhas de Under, mas o Under 26.5 para Portland parece provável. As odds de Under 56.5 também apresentam valor positivo.",
      "desfalques": {
       "Portland Trail Blazers": [
-       "Damian Lillard",
-       "Vit Krejci",
-       "Shaedon Sharpe"
+       "Damian Lillard"
       ]
      },
      "desfalques_principais": {
@@ -3177,18 +3039,18 @@
       "desfalques": "leve",
       "diferenca_tecnica": "grande",
       "superior": "boston celtics",
-      "importancia": "media"
+      "importancia": "alta"
      },
-     "odd_analisada": 2.23,
-     "prob_final": 0.441,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.23,
-     "resumo": "Under 54.5 sem valor: Q1 média 58.1 > linha",
-     "fato_contra": "Média de pontos no Q1 (58.1) supera a linha Under 54.5, indicando over mais provável [alta]",
+     "odd_analisada": 1.85,
+     "prob_final": 0.6,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.7,
+     "resumo": "Forte: Under 56.5 no 1º quarto provável",
+     "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:07:38.247843+00:00",
+    "analisado_em": "2026-12-23T15:48:11.394325+00:00",
     "com_escalacao": false
    }
   },
@@ -3209,22 +3071,22 @@
    "mercado": "pontos_q1_time",
    "selecao": "Washington Wizards Over 26.5",
    "odd": 1.94,
-   "odd_justa": 1.89,
-   "prob": 0.5291,
-   "ev": 0.0265,
-   "stake": 70.57,
-   "stake_pct": 0.0071,
-   "unidades": 0.71,
+   "odd_justa": 1.892,
+   "prob": 0.5284,
+   "ev": 0.0252,
+   "stake": 66.91,
+   "stake_pct": 0.0067,
+   "unidades": 0.67,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Washington Wizards Over 26.5": 1.855,
+     "Washington Wizards Over 26.5": 1.862,
      "Washington Wizards Under 26.5": 1.98
     },
     "prob_justa": {
-     "Washington Wizards Over 26.5": 0.5291,
-     "Washington Wizards Under 26.5": 0.4709
+     "Washington Wizards Over 26.5": 0.5284,
+     "Washington Wizards Under 26.5": 0.4716
     },
     "melhores": {
      "Washington Wizards Over 26.5": {
@@ -3245,10 +3107,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.517,
+    "p_mercado": 0.516,
     "p_modelo": null,
-    "p_final": 0.517,
-    "ev_ajustado": 0.003,
+    "p_final": 0.516,
+    "ev_ajustado": 0.001,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -3310,24 +3172,24 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[média] [22/12 | Yahoo Sports] Raptors vs. Wizards Injury Report: Four Out For Third Matchup",
+     "[alta] [23/12 | NBA.com] John Ukomadu | Forward | Washington Wizards",
      "[alta] [23/12 | NBA.com] Washington Wizards Best Plays vs. Toronto Raptors",
      "[alta] [23/12 | ESPN Brasil] NBA: Trae Young ultrapassa os 13 mil pontos na carreira em vitória dos Wizards sobre os Raptors",
-     "[alta] [23/12 | ESPN] Washington Wizards 2026-27 NBA Regular Season Stats",
      "[alta] [23/12 | NBA.com] Highlights: Washington Wizards win vs. Toronto Raptors",
-     "[alta] [23/12 | NBA.com] The Washington Wizards held off Toronto's second-chance threats late.",
-     "[alta] [23/12 | ESPN] Cleveland Cavaliers 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] Atlanta Hawks vs Cleveland Cavaliers Mar 6, 2027 Game Summary",
      "[alta] [22/12 | The New York Times] Cleveland Cavaliers vs New York Knicks Box Score - December 21, 2026 - The Athletic",
      "[alta] [22/12 | NBA.com] Cleveland Cavaliers vs. New York Knicks - 3rd Quarter Highlights",
-     "[alta] [22/12 | NBA.com] New York Knicks vs Cleveland Cavaliers Dec 21, 2026 Game Summary"
+     "[alta] [22/12 | NBA.com] New York Knicks vs Cleveland Cavaliers Dec 21, 2026 Game Summary",
+     "[alta] [22/12 | ESPN Brasil] Cavaliers 107-100 Knicks (21 de dez, 2026) Placar final"
     ],
     "parecer": {
      "fatos_chave": [
-      "Washington Wizards marcam em média 28.9 pontos no 1º quarto em casa (ESPN)",
-      "Cleveland Cavaliers marcam em média 27.5 pontos no 1º quarto como visitante (ESPN)",
-      "Desfalques leves: Washington Wizards sem Tristan Vukcevic, Justin Champagnie e Jamir Watkins (ESPN); Cleveland Cavaliers sem Nae'Qwan Tomlin (ESPN)"
+      "Washington Wizards em casa media 28.9 pontos no Q1 (ESPN) [alta]",
+      "Wizards jogam em back-to-back apos atuacao de ontem contra o Raptors (ESPN) [alta]",
+      "Cleveland Cavaliers cede em media 26.3 pontos no Q1 jogando fora de casa (ESPN) [alta]"
      ],
-     "analise": "Os Wizards têm média de Q1 acima da linha de 26.5 e enfrentam um Cavaliers que também pontua bem, indicando tendência ao over. Os desfalques são de jogadores de rotação, não afetam significativamente a produção ofensiva. O ritmo projetado (~100 posses) sustenta pontuações típicas de Q1. O EV da aposta está abaixo do critério de 2%, exigindo odds maiores.",
+     "analise": "O Washington Wizards recebe o Cleveland Cavaliers com ambas as equipes motivadas na briga por vaga de play-in/playoffs no Leste. Apesar de vir de um jogo em noites consecutivas (back-to-back), o ataque dos Wizards costuma iniciar em bom ritmo em casa, mantendo media de 28.9 pontos no 1º quarto. Com os principais pontuadores titulares confirmados dos dois lados, a linha de Over 26.5 no Q1 do mandante mantem um pequeno valor matematico frente a odd oferecida.",
      "desfalques": {
       "Washington Wizards": [
        "Tristan Vukcevic",
@@ -3343,18 +3205,18 @@
       "desfalques": "leve",
       "diferenca_tecnica": "media",
       "superior": "cleveland cavaliers",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.94,
-     "prob_final": 0.517,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.97",
-     "odd_minima": 1.97,
-     "resumo": "Sem valor",
+     "prob_final": 0.516,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.94,
+     "resumo": "Aposta Sem valor (51.6% de probabilidade), porem com EV+ marginal na odd 1.94 no mercado de Q1 do mandante.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:06:54.766146+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:49:18.793448+00:00",
     "com_escalacao": false
    }
   },
@@ -3375,22 +3237,22 @@
    "mercado": "pontos_time",
    "selecao": "Philadelphia 76ers Over 110.5",
    "odd": 2.1,
-   "odd_justa": 2.048,
-   "prob": 0.4883,
-   "ev": 0.0253,
-   "stake": 57.57,
-   "stake_pct": 0.0058,
-   "unidades": 0.58,
+   "odd_justa": 2.051,
+   "prob": 0.4875,
+   "ev": 0.0237,
+   "stake": 53.81,
+   "stake_pct": 0.0054,
+   "unidades": 0.54,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Philadelphia 76ers Over 110.5": 2.1,
+     "Philadelphia 76ers Over 110.5": 2.11,
      "Philadelphia 76ers Under 110.5": 1.758
     },
     "prob_justa": {
-     "Philadelphia 76ers Over 110.5": 0.4883,
-     "Philadelphia 76ers Under 110.5": 0.5117
+     "Philadelphia 76ers Over 110.5": 0.4875,
+     "Philadelphia 76ers Under 110.5": 0.5125
     },
     "melhores": {
      "Philadelphia 76ers Over 110.5": {
@@ -3398,7 +3260,7 @@
       "casa": "Unibet (Kambi)"
      },
      "Philadelphia 76ers Under 110.5": {
-      "odd": 1.67,
+      "odd": 1.68,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -3411,10 +3273,10 @@
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4537,
+    "p_mercado": 0.4526,
     "p_modelo": null,
-    "p_final": 0.4537,
-    "ev_ajustado": -0.0473,
+    "p_final": 0.4526,
+    "ev_ajustado": -0.0496,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -3480,25 +3342,23 @@
      "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
      "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
      "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
+     "[alta] [23/12 | NBA.com] The Best Christmas Day Performances in 76ers History",
      "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
+     "[alta] [21/12 | ESPN Brasil] Raptors 108-106 Rockets (20 de dez, 2026) Placar final",
+     "[alta] [20/12 | ESPN Brasil] Rockets x Raptors (20 de dez, 2026) Ao vivo"
     ],
     "parecer": {
      "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
+      "Joel Embiid e LeBron James (principais) fora (ESPN)",
+      "Jabari Smith Jr. fora (ESPN)",
+      "Rockets venceram 76ers 131-93 em 29/11 (ESPN)"
      ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
+     "analise": "Os 76ers chegam sem Embiid e LeBron, dois dos principais pontuadores, enquanto os Rockets perdem Jabari Smith Jr., mas mantêm Durant e Sengun. O ritmo esperado (~99 posses) indica jogo de alta pontuação, porém as ausências reduzem a eficiência ofensiva dos 76ers. Historicamente, os Rockets dominam o confronto direto. O spread +7.5 para os 76ers parece sobrevalorizado diante das desfalques.",
      "desfalques": {
       "Philadelphia 76ers": [
        "LeBron James",
-       "Joel Embiid"
+       "Joel Embiid",
+       "Ariel Hukporti"
       ],
       "Houston Rockets": [
        "Jabari Smith Jr."
@@ -3511,248 +3371,22 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
       "superior": "houston rockets",
       "importancia": "alta"
      },
      "odd_analisada": 2.1,
-     "prob_final": 0.454,
+     "prob_final": 0.453,
      "veredito": "NAO APOSTAR",
      "odd_minima": 2.1,
-     "resumo": "Sem valor",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
+     "resumo": "Ausência de líderes dos 76ers inviabiliza Over 110.5",
+     "fato_contra": "Joel Embiid e LeBron James, principais pontuadores, fora (ESPN)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331082+00:00",
+    "analisado_em": "2026-12-23T15:46:13.110028+00:00",
     "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Portland Trail Blazers",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754408",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Portland Trail Blazers",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Under 55.5",
-   "odd": 2.02,
-   "odd_justa": 1.972,
-   "prob": 0.5072,
-   "ev": 0.0245,
-   "stake": 59.93,
-   "stake_pct": 0.006,
-   "unidades": 0.6,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 55.5": 1.87,
-     "Under 55.5": 1.952
-    },
-    "prob_justa": {
-     "Over 55.5": 0.4928,
-     "Under 55.5": 0.5072
-    },
-    "melhores": {
-     "Over 55.5": {
-      "odd": 1.73,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 55.5": {
-      "odd": 2.02,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 54.4,
-     "prob_over_perfil": 0.4499
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4888,
-    "p_modelo": null,
-    "p_final": 0.4888,
-    "ev_ajustado": -0.0127,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-13 W 115-105 fora vs Brooklyn Nets; 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons",
-     "Portland Trail Blazers: 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets"
-    ],
-    "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Neemias Queta - Day-To-Day (Knee)",
-     "Portland Trail Blazers: Robert Williams III - Day-To-Day (Knee)",
-     "Portland Trail Blazers: Ja Morant - Day-To-Day (Nose)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Jrue Holiday, Deni Avdija, Donovan Clingan"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (21-8, 29/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
-     "Portland Trail Blazers: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.0 posses/jogo | ataque 114.9 pts/100 posses | defesa 105.5 sofridos/100 | saldo +9.4/100 | eFG 55.2% | TS 58.2% | 3PT 37.9% | perdas 14.2% das posses | reb. ofensivos 12.8 | lances livres tentados 21.7/jogo",
-     "Portland Trail Blazers: ritmo ~101.9 posses/jogo | ataque 111.1 pts/100 posses | defesa 108.4 sofridos/100 | saldo +2.6/100 | eFG 53.0% | TS 56.8% | 3PT 34.4% | perdas 15.3% das posses | reb. ofensivos 13.3 | lances livres tentados 26.2/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (Boston Celtics 99.0 x Portland Trail Blazers 101.9; ritmo médio) -> projeção Boston Celtics 112 x 109 Portland Trail Blazers = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 3.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 21-8 | em casa 11-2 | fora 10-6 | últimos 10 9-1 | sequência W9 | 113.8 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Portland Trail Blazers (visitante): 17-12 | em casa 7-6 | fora 10-6 | últimos 10 4-6 | sequência L1 | 113.2 feitos x 110.5 sofridos | posição para playoffs 7"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.9 assistências), Paul George (18.9 pontos), Neemias Queta (7.3 rebotes)",
-     "Portland Trail Blazers: Deni Avdija (23.3 pontos; 6.3 assistências), Damian Lillard (20.9 pontos), Donovan Clingan (10.9 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.8% x visitante 23.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 14 jogos): marca Q1 30.9 Q2 29.8 Q3 29.3 Q4 26.3 | sofre Q1 22.9 Q2 26.3 Q3 27.4 Q4 28.5 | melhor quarto Q1 (+8.0 de saldo), pior Q4 (-2.2) | 1º tempo 60.7 x 2º tempo 55.6 pts (liga: 56.3 x 55.8)",
-     "Portland Trail Blazers (fora, 16 jogos): marca Q1 27.2 Q2 30.7 Q3 28.8 Q4 27.0 | sofre Q1 28.5 Q2 30.6 Q3 26.9 Q4 25.2 | melhor quarto Q3 (+1.9 de saldo), pior Q1 (-1.3) | 1º tempo 57.9 x 2º tempo 55.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.9 (temporada 99.0), ataque 118.3 (113.9), defesa 105.1 (104.5) por 100 posses, eFG 57.8% (sofre 51.5%), total médio 223.2 pts",
-     "Portland Trail Blazers, últimos 10: 4V, ritmo 101.4 (temporada 101.9), ataque 103.9 (110.7), defesa 109.7 (108.1) por 100 posses, eFG 49.7% (sofre 51.3%), total médio 218.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Yahoo Sports] Celtics Receive Significant Injury Updates Before Trail Blazers Game",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[média] [22/12 | Yahoo Sports] Boston Celtics Injury Report: Team Issues Update on Neemias Queta",
-     "[alta] [23/12 | Maine Celtics] Celtics capture Winter Showcase title",
-     "[alta] [23/12 | NBA.com] Celtics sweep NBA, G League in-season tournaments",
-     "[média] [23/12 | Yahoo Sports] Celtics get good injury news ahead of Blazers game",
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [22/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 95, Brooklyn Nets 112 | Dec. 21, 2026"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Média de pontos no Q1: Celtics 30.9 + Blazers 27.2 = 58.1 (acima de todas as linhas) [alta]",
-      "Damian Lillard (principal pontuador) está fora para Portland [alta]",
-      "Celtics têm ritmo mais baixo (99.0) mas ataque superior (114.9) e defesa forte (105.5) [alta]"
-     ],
-     "analise": "O Q1 costuma ser mais produtivo que as linhas analisadas, com média combinada de 58.1 pontos. Mesmo com a ausência de Lillard, o Celtics tem ataque potente e vantagem de mando. O preço da Unibet está desfavorável (EV negativo).",
-     "desfalques": {
-      "Portland Trail Blazers": [
-       "Damian Lillard",
-       "Vit Krejci",
-       "Shaedon Sharpe"
-      ]
-     },
-     "desfalques_principais": {
-      "Portland Trail Blazers": [
-       "Damian Lillard"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "boston celtics",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.02,
-     "prob_final": 0.489,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.02,
-     "resumo": "Under 55.5 sem valor: Q1 média 58.1 > linha",
-     "fato_contra": "Média de pontos no Q1 (58.1) supera a linha Under 55.5, indicando over mais provável [alta]",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:07:38.247818+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "New York Knicks x Utah Jazz",
-   "inicio": "2026-12-24T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754283",
-   "sport_key": "basketball_nba",
-   "casa_time": "New York Knicks",
-   "fora_time": "Utah Jazz",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 223.5",
-   "odd": 1.97,
-   "odd_justa": 1.925,
-   "prob": 0.5196,
-   "ev": 0.0235,
-   "stake": 60.68,
-   "stake_pct": 0.0061,
-   "unidades": 0.61,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 223.5": 1.893,
-     "Under 223.5": 1.971
-    },
-    "prob_justa": {
-     "Over 223.5": 0.5105,
-     "Under 223.5": 0.4895
-    },
-    "melhores": {
-     "Over 223.5": {
-      "odd": 1.85,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 223.5": {
-      "odd": 1.97,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 219.6,
-     "prob_over_perfil": 0.4104
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "analise": {
-    "p_mercado": 0.4895,
-    "p_modelo": null,
-    "p_final": 0.4895,
-    "ev_ajustado": -0.0356,
-    "selo": "descartada"
    }
   },
   {
@@ -3770,48 +3404,48 @@
    "fora_time": "Houston Rockets",
    "origem": "coletor",
    "mercado": "pontos_time",
-   "selecao": "Philadelphia 76ers Over 107.5",
-   "odd": 1.72,
-   "odd_justa": 1.682,
-   "prob": 0.5947,
-   "ev": 0.0228,
-   "stake": 79.21,
-   "stake_pct": 0.0079,
-   "unidades": 0.79,
+   "selecao": "Philadelphia 76ers Over 108.5",
+   "odd": 1.83,
+   "odd_justa": 1.788,
+   "prob": 0.5592,
+   "ev": 0.0233,
+   "stake": 70.19,
+   "stake_pct": 0.007,
+   "unidades": 0.7,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Philadelphia 76ers Over 107.5": 1.709,
-     "Philadelphia 76ers Under 107.5": 2.18
+     "Philadelphia 76ers Over 108.5": 1.826,
+     "Philadelphia 76ers Under 108.5": 2.02
     },
     "prob_justa": {
-     "Philadelphia 76ers Over 107.5": 0.5947,
-     "Philadelphia 76ers Under 107.5": 0.4053
+     "Philadelphia 76ers Over 108.5": 0.5592,
+     "Philadelphia 76ers Under 108.5": 0.4408
     },
     "melhores": {
-     "Philadelphia 76ers Over 107.5": {
-      "odd": 1.72,
+     "Philadelphia 76ers Over 108.5": {
+      "odd": 1.83,
       "casa": "Unibet (Kambi)"
      },
-     "Philadelphia 76ers Under 107.5": {
-      "odd": 2.02,
+     "Philadelphia 76ers Under 108.5": {
+      "odd": 1.91,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
      "pontos_esperados": 112.5,
-     "prob_over_perfil": 0.668
+     "prob_over_perfil": 0.6359
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5632,
+    "p_mercado": 0.5263,
     "p_modelo": null,
-    "p_final": 0.5632,
-    "ev_ajustado": -0.0313,
+    "p_final": 0.5263,
+    "ev_ajustado": -0.0369,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -3877,25 +3511,23 @@
      "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
      "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
      "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
+     "[alta] [23/12 | NBA.com] The Best Christmas Day Performances in 76ers History",
      "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
+     "[alta] [21/12 | ESPN Brasil] Raptors 108-106 Rockets (20 de dez, 2026) Placar final",
+     "[alta] [20/12 | ESPN Brasil] Rockets x Raptors (20 de dez, 2026) Ao vivo"
     ],
     "parecer": {
      "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
+      "Joel Embiid e LeBron James (principais) fora (ESPN)",
+      "Jabari Smith Jr. fora (ESPN)",
+      "Rockets venceram 76ers 131-93 em 29/11 (ESPN)"
      ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
+     "analise": "Os 76ers chegam sem Embiid e LeBron, dois dos principais pontuadores, enquanto os Rockets perdem Jabari Smith Jr., mas mantêm Durant e Sengun. O ritmo esperado (~99 posses) indica jogo de alta pontuação, porém as ausências reduzem a eficiência ofensiva dos 76ers. Historicamente, os Rockets dominam o confronto direto. O spread +7.5 para os 76ers parece sobrevalorizado diante das desfalques.",
      "desfalques": {
       "Philadelphia 76ers": [
        "LeBron James",
-       "Joel Embiid"
+       "Joel Embiid",
+       "Ariel Hukporti"
       ],
       "Houston Rockets": [
        "Jabari Smith Jr."
@@ -3908,21 +3540,21 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
       "superior": "houston rockets",
       "importancia": "alta"
      },
-     "odd_analisada": 1.72,
-     "prob_final": 0.563,
+     "odd_analisada": 1.83,
+     "prob_final": 0.526,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.72,
-     "resumo": "Marginal",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
+     "odd_minima": 1.83,
+     "resumo": "Com Embiid e LeBron fora, Over 108.5 dos 76ers tem baixo valor",
+     "fato_contra": "Joel Embiid e LeBron James, principais pontuadores, fora (ESPN)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331064+00:00",
+    "analisado_em": "2026-12-23T15:46:13.110023+00:00",
     "com_escalacao": false
    }
   },
@@ -3941,215 +3573,330 @@
    "fora_time": "Utah Jazz",
    "origem": "coletor",
    "mercado": "totals",
-   "selecao": "Under 222.5",
-   "odd": 2.06,
-   "odd_justa": 2.015,
-   "prob": 0.4963,
-   "ev": 0.0223,
-   "stake": 52.61,
-   "stake_pct": 0.0053,
-   "unidades": 0.53,
+   "selecao": "Under 224.5",
+   "odd": 1.89,
+   "odd_justa": 1.849,
+   "prob": 0.5409,
+   "ev": 0.0222,
+   "stake": 62.42,
+   "stake_pct": 0.0062,
+   "unidades": 0.62,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 222.5": 1.8,
-     "Under 222.5": 2.05
+     "Over 224.5": 1.952,
+     "Under 224.5": 1.877
     },
     "prob_justa": {
-     "Over 222.5": 0.5339,
-     "Under 222.5": 0.4661
+     "Over 224.5": 0.4898,
+     "Under 224.5": 0.5102
     },
     "melhores": {
-     "Over 222.5": {
-      "odd": 1.77,
+     "Over 224.5": {
+      "odd": 1.92,
       "casa": "Unibet (Kambi)"
      },
-     "Under 222.5": {
-      "odd": 2.06,
+     "Under 224.5": {
+      "odd": 1.89,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
      "pontos_esperados": 219.6,
-     "prob_over_perfil": 0.4334
+     "prob_over_perfil": 0.3877
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.4661,
+    "p_mercado": 0.5102,
     "p_modelo": null,
-    "p_final": 0.4661,
-    "ev_ajustado": -0.0398,
-    "selo": "descartada"
+    "p_final": 0.5102,
+    "ev_ajustado": -0.0357,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "New York Knicks: 2026-12-13 L 104-98 fora vs Miami Heat; 2026-12-15 W 113-107 fora vs Houston Rockets; 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers",
+     "Utah Jazz: 2026-12-13 L 137-123 casa vs Denver Nuggets; 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers"
+    ],
+    "tabela": [
+     "Utah: ?º, ? pts em ? jogos, saldo ?",
+     "New York: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Jalen Brunson - Day-To-Day (Wrist)",
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "New York Knicks: Jordan Clarkson - Out (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)"
+    ],
+    "escalacoes": [
+     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić"
+    ],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-14, 29/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Utah Jazz: 13º no Western Conf. (7-23, 30/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.6 pts/100 posses | defesa 109.2 sofridos/100 | saldo +2.5/100 | eFG 53.1% | TS 56.5% | 3PT 36.4% | perdas 13.0% das posses | reb. ofensivos 11.6 | lances livres tentados 20.3/jogo",
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.3 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.5/100 | eFG 53.9% | TS 57.4% | 3PT 35.4% | perdas 16.3% das posses | reb. ofensivos 11.0 | lances livres tentados 24.7/jogo",
+     "PACE do jogo: ~100.0 posses projetadas (New York Knicks 97.6 x Utah Jazz 102.3; ritmo médio) -> projeção New York Knicks 113 x 109 Utah Jazz = 222 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Utah Jazz: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-14 | em casa 7-6 | fora 8-8 | últimos 10 3-7 | sequência L2 | 109.0 feitos x 106.6 sofridos | posição para playoffs 7",
+     "Utah Jazz (visitante): 7-23 | em casa 3-12 | fora 4-11 | últimos 10 4-6 | sequência L5 | 110.8 feitos x 117.4 sofridos | posição para playoffs 13"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.4 pontos; 6.0 assistências), Karl-Anthony Towns (21.3 pontos; 13.4 rebotes)",
+     "Utah Jazz: Keyonte George (20.4 pontos; 6.7 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 70.6% x visitante 29.4% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 13 jogos): marca Q1 27.2 Q2 29.4 Q3 26.2 Q4 27.2 | sofre Q1 27.5 Q2 24.9 Q3 27.5 Q4 25.2 | melhor quarto Q2 (+4.5 de saldo), pior Q3 (-1.3) | 1º tempo 56.6 x 2º tempo 53.5 pts (liga: 56.3 x 55.8)",
+     "Utah Jazz (fora, 15 jogos): marca Q1 26.5 Q2 25.6 Q3 27.7 Q4 29.5 | sofre Q1 28.8 Q2 30.8 Q3 29.4 Q4 27.8 | melhor quarto Q4 (+1.7 de saldo), pior Q2 (-5.2) | 1º tempo 52.1 x 2º tempo 57.3 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.7 (temporada 98.2), ataque 109.9 (110.6), defesa 114.1 (108.1) por 100 posses, eFG 53.4% (sofre 54.2%), total médio 221.0 pts",
+     "Utah Jazz, últimos 10: 4V, ritmo 104.8 (temporada 102.4), ataque 111.6 (107.5), defesa 115.6 (113.9) por 100 posses, eFG 56.8% (sofre 56.4%), total médio 238.0 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [23/12 | Yahoo Sports] Knicks Get New Jalen Brunson Injury Update Ahead of Christmas Day",
+     "[alta] [23/12 | The New York Times] OG Anunoby and the Knicks are ‘going through a stretch.’ Can they turn things around?",
+     "[alta] [22/12 | The New York Times] Why the Knicks should consider shaking up their core sooner than recent NBA champs - The Athletic",
+     "[alta] [22/12 | The New York Times] Cleveland Cavaliers vs New York Knicks Box Score - December 21, 2026 - The Athletic",
+     "[alta] [22/12 | ESPN] New York Knicks 2026-27 NBA Regular Season Stats",
+     "[alta] [23/12 | ESPN] Utah Jazz Injury Status",
+     "[média] [20/12 | Yahoo Sports] Cavs score, injury news, starting lineup, live updates vs. Utah Jazz",
+     "[média] [20/12 | Sports Illustrated] Jazz Injury Report vs. Cavaliers: Utah Rules Out 2 Players Ahead of Tipoff",
+     "[alta] [23/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
+     "[alta] [22/12 | NBA.com] Utah Jazz vs Phoenix Suns Jan 22, 2027 Game Summary"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de ritmo de ~100 posses com placar estimado em 113 x 109 (222 pontos totais) (ESPN [alta])",
+      "Knicks buscam vaga direta nos playoffs da Confederação Leste (15-14), enquanto o Jazz ocupa a 13ª posição do Oeste (7-23) (ESPN [alta])",
+      "Darryn Peterson, segundo maior pontuador do Utah Jazz (15.6 pontos/jogo), está confirmado fora por lesão (ESPN [alta])"
+     ],
+     "analise": "O New York Knicks dita um ritmo mais cadenciado (97.6 posses/jogo) e necessita da vitória para se firmar na zona de playoffs do Leste. O Utah Jazz vem de uma sequência negativa de 5 derrotas e estará sem seu segundo principal cestinha, Darryn Peterson. A projeção combinada de ataque e defesa por 100 posses indica um total em torno de 222 pontos, favorecendo pontuações mais baixas do que as linhas abertas.",
+     "desfalques": {
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green"
+      ],
+      "New York Knicks": [
+       "Miles McBride",
+       "Landry Shamet",
+       "Jordan Clarkson"
+      ]
+     },
+     "desfalques_principais": {
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "new york knicks",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.89,
+     "prob_final": 0.51,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.89,
+     "resumo": "Sem valor (51.0%) | Ritmo projetado em 100 posses sustenta a entrada no Under 224.5 com margem sobre os 222 pts projetados.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:50:54.648666+00:00",
+    "com_escalacao": false
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Philadelphia 76ers x Houston Rockets",
+   "jogo": "New York Knicks x Utah Jazz",
    "inicio": "2026-12-24T00:30:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754285",
+   "evento_id": "k1028754283",
    "sport_key": "basketball_nba",
-   "casa_time": "Philadelphia 76ers",
-   "fora_time": "Houston Rockets",
+   "casa_time": "New York Knicks",
+   "fora_time": "Utah Jazz",
    "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "Philadelphia 76ers +7.5",
-   "odd": 1.78,
-   "odd_justa": 1.742,
-   "prob": 0.574,
-   "ev": 0.0218,
-   "stake": 69.77,
-   "stake_pct": 0.007,
-   "unidades": 0.7,
+   "mercado": "totals",
+   "selecao": "Under 225.5",
+   "odd": 1.81,
+   "odd_justa": 1.773,
+   "prob": 0.5641,
+   "ev": 0.021,
+   "stake": 64.91,
+   "stake_pct": 0.0065,
+   "unidades": 0.65,
    "mercado_info": {
-    "referencia": "Pinnacle",
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Philadelphia 76ers +7.5": 1.699,
-     "Houston Rockets -7.5": 2.27
+     "Over 225.5": 2.05,
+     "Under 225.5": 1.8
     },
     "prob_justa": {
-     "Philadelphia 76ers +7.5": 0.574,
-     "Houston Rockets -7.5": 0.426
+     "Over 225.5": 0.4661,
+     "Under 225.5": 0.5339
     },
     "melhores": {
-     "Philadelphia 76ers +7.5": {
-      "odd": 1.78,
+     "Over 225.5": {
+      "odd": 2.0,
       "casa": "Unibet (Kambi)"
      },
-     "Houston Rockets -7.5": {
-      "odd": 2.04,
+     "Under 225.5": {
+      "odd": 1.81,
       "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 219.6,
+     "prob_over_perfil": 0.3654
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.574,
+    "p_mercado": 0.5339,
     "p_modelo": null,
-    "p_final": 0.574,
-    "ev_ajustado": 0.0218,
-    "selo": "confirmada",
+    "p_final": 0.5339,
+    "ev_ajustado": -0.0337,
+    "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Philadelphia 76ers: 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets",
-     "Houston Rockets: 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors"
+     "New York Knicks: 2026-12-13 L 104-98 fora vs Miami Heat; 2026-12-15 W 113-107 fora vs Houston Rockets; 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers",
+     "Utah Jazz: 2026-12-13 L 137-123 casa vs Denver Nuggets; 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers"
     ],
     "tabela": [
-     "Houston: ?º, ? pts em ? jogos, saldo ?",
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
+     "Utah: ?º, ? pts em ? jogos, saldo ?",
+     "New York: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Philadelphia 76ers: LeBron James - Out (Back)",
-     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)",
-     "Houston Rockets: Marcus Smart - Day-To-Day (Back)",
-     "Houston Rockets: Tari Eason - Day-To-Day (Toe)",
-     "Houston Rockets: Jabari Smith Jr. - Out (Ankle)"
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Jalen Brunson - Day-To-Day (Wrist)",
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "New York Knicks: Jordan Clarkson - Out (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)"
     ],
     "escalacoes": [
-     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, Dean Wade, Adem Bona",
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Tari Eason, Alperen Sengun"
+     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić"
     ],
     "contexto_tabela": [
-     "Philadelphia 76ers: 3º no Eastern Conf. (19-10, 29/82 jogos)",
-     "Houston Rockets: 3º no Western Conf. (21-8, 29/82 jogos)"
+     "New York Knicks: 7º no Eastern Conf. (15-14, 29/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "Utah Jazz: 13º no Western Conf. (7-23, 30/82 jogos)"
     ],
     "basq_eficiencia": [
-     "Philadelphia 76ers: ritmo ~98.8 posses/jogo | ataque 112.0 pts/100 posses | defesa 113.4 sofridos/100 | saldo -1.3/100 | eFG 52.5% | TS 56.9% | 3PT 33.9% | perdas 11.4% das posses | reb. ofensivos 9.8 | lances livres tentados 25.0/jogo",
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.4 pts/100 posses | defesa 110.7 sofridos/100 | saldo +8.7/100 | eFG 56.3% | TS 60.1% | 3PT 37.0% | perdas 13.8% das posses | reb. ofensivos 13.0 | lances livres tentados 25.5/jogo",
-     "PACE do jogo: ~98.8 posses projetadas (Philadelphia 76ers 98.8 x Houston Rockets 98.8; ritmo médio) -> projeção Philadelphia 76ers 110 x 115 Houston Rockets = 225 pts (ataque de um x defesa do outro, por posse)"
+     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.6 pts/100 posses | defesa 109.2 sofridos/100 | saldo +2.5/100 | eFG 53.1% | TS 56.5% | 3PT 36.4% | perdas 13.0% das posses | reb. ofensivos 11.6 | lances livres tentados 20.3/jogo",
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.3 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.5/100 | eFG 53.9% | TS 57.4% | 3PT 35.4% | perdas 16.3% das posses | reb. ofensivos 11.0 | lances livres tentados 24.7/jogo",
+     "PACE do jogo: ~100.0 posses projetadas (New York Knicks 97.6 x Utah Jazz 102.3; ritmo médio) -> projeção New York Knicks 113 x 109 Utah Jazz = 222 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Philadelphia 76ers: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Houston Rockets: último jogo há 3.2 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "New York Knicks: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Utah Jazz: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Philadelphia 76ers (mandante): 19-10 | em casa 11-5 | fora 8-5 | últimos 10 4-6 | sequência L1 | 110.7 feitos x 112.0 sofridos | posição para playoffs 3",
-     "Houston Rockets (visitante): 21-8 | em casa 14-2 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.0 feitos x 109.4 sofridos | posição para playoffs 3"
+     "New York Knicks (mandante): 15-14 | em casa 7-6 | fora 8-8 | últimos 10 3-7 | sequência L2 | 109.0 feitos x 106.6 sofridos | posição para playoffs 7",
+     "Utah Jazz (visitante): 7-23 | em casa 3-12 | fora 4-11 | últimos 10 4-6 | sequência L5 | 110.8 feitos x 117.4 sofridos | posição para playoffs 13"
     ],
     "basq_principais": [
-     "Philadelphia 76ers: Tyrese Maxey (24.3 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)",
-     "Houston Rockets: Alperen Sengun (22.3 pontos; 7.4 assistências; 8.8 rebotes), Kevin Durant (21.4 pontos)"
+     "New York Knicks: Jalen Brunson (25.4 pontos; 6.0 assistências), Karl-Anthony Towns (21.3 pontos; 13.4 rebotes)",
+     "Utah Jazz: Keyonte George (20.4 pontos; 6.7 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 31.3% x visitante 68.7% de vitória"
+     "Modelo BPI da ESPN: mandante 70.6% x visitante 29.4% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
-     "2026-11-29: Houston Rockets 131 x Philadelphia 76ers 93"
+     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
     ],
     "basq_quartos": [
-     "Philadelphia 76ers (em casa, 16 jogos): marca Q1 27.4 Q2 29.2 Q3 30.4 Q4 25.1 | sofre Q1 29.7 Q2 29.2 Q3 27.2 Q4 25.4 | melhor quarto Q3 (+3.2 de saldo), pior Q1 (-2.2) | 1º tempo 56.6 x 2º tempo 55.4 pts (liga: 56.3 x 55.8)",
-     "Houston Rockets (fora, 13 jogos): marca Q1 29.8 Q2 29.1 Q3 32.7 Q4 27.5 | sofre Q1 27.4 Q2 23.9 Q3 31.5 Q4 29.9 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.4) | 1º tempo 58.8 x 2º tempo 60.2 pts (liga: 56.3 x 55.8)"
+     "New York Knicks (em casa, 13 jogos): marca Q1 27.2 Q2 29.4 Q3 26.2 Q4 27.2 | sofre Q1 27.5 Q2 24.9 Q3 27.5 Q4 25.2 | melhor quarto Q2 (+4.5 de saldo), pior Q3 (-1.3) | 1º tempo 56.6 x 2º tempo 53.5 pts (liga: 56.3 x 55.8)",
+     "Utah Jazz (fora, 15 jogos): marca Q1 26.5 Q2 25.6 Q3 27.7 Q4 29.5 | sofre Q1 28.8 Q2 30.8 Q3 29.4 Q4 27.8 | melhor quarto Q4 (+1.7 de saldo), pior Q2 (-5.2) | 1º tempo 52.1 x 2º tempo 57.3 pts (liga: 56.3 x 55.8)"
     ],
     "base_stats": [
-     "Philadelphia 76ers, últimos 10: 4V, ritmo 97.2 (temporada 99.8), ataque 105.5 (110.9), defesa 113.3 (112.2) por 100 posses, eFG 50.3% (sofre 55.7%), total médio 212.6 pts",
-     "Houston Rockets, últimos 10: 7V, ritmo 100.4 (temporada 100.0), ataque 117.6 (118.0), defesa 108.1 (109.4) por 100 posses, eFG 57.0% (sofre 51.8%), total médio 226.7 pts"
+     "New York Knicks, últimos 10: 3V, ritmo 98.7 (temporada 98.2), ataque 109.9 (110.6), defesa 114.1 (108.1) por 100 posses, eFG 53.4% (sofre 54.2%), total médio 221.0 pts",
+     "Utah Jazz, últimos 10: 4V, ritmo 104.8 (temporada 102.4), ataque 111.6 (107.5), defesa 115.6 (113.9) por 100 posses, eFG 56.8% (sofre 56.4%), total médio 238.0 pts"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
-     "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
-     "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
-     "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
-     "[alta] [22/12 | ESPN] 76ers, already without Joel Embiid, rule LeBron James out Wednesday vs. Rockets",
-     "[média] [23/12 | Yahoo] LeBron James to miss game vs. Rockets with back injury amid 76ers' losing skid, struggles",
-     "[média] [22/12 | Yahoo Sports] Rockets Avoid Major Injury Scare With Jabari Smith Jr.",
-     "[alta] [23/12 | ESPN] Houston Rockets 2026-27 NBA Regular Season Stats",
-     "[alta] [22/12 | NBA.com] Rockets Invest in the Next Generation of Hoopers!",
-     "[alta] [22/12 | NBA.com] Houston"
+     "[média] [23/12 | Yahoo Sports] Knicks Get New Jalen Brunson Injury Update Ahead of Christmas Day",
+     "[alta] [23/12 | The New York Times] OG Anunoby and the Knicks are ‘going through a stretch.’ Can they turn things around?",
+     "[alta] [22/12 | The New York Times] Why the Knicks should consider shaking up their core sooner than recent NBA champs - The Athletic",
+     "[alta] [22/12 | The New York Times] Cleveland Cavaliers vs New York Knicks Box Score - December 21, 2026 - The Athletic",
+     "[alta] [22/12 | ESPN] New York Knicks 2026-27 NBA Regular Season Stats",
+     "[alta] [23/12 | ESPN] Utah Jazz Injury Status",
+     "[média] [20/12 | Yahoo Sports] Cavs score, injury news, starting lineup, live updates vs. Utah Jazz",
+     "[média] [20/12 | Sports Illustrated] Jazz Injury Report vs. Cavaliers: Utah Rules Out 2 Players Ahead of Tipoff",
+     "[alta] [23/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
+     "[alta] [22/12 | NBA.com] Utah Jazz vs Phoenix Suns Jan 22, 2027 Game Summary"
     ],
     "parecer": {
      "fatos_chave": [
-      "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-      "Rockets têm vantagem ofensiva e defensiva (eFG 56.3% vs 52.5%, TS 60.1% vs 56.9%) – fonte ESPN",
-      "Confronto direto: Rockets venceram 131‑93 em 29/11 – fonte ESPN"
+      "Projeção de ritmo de ~100 posses com placar estimado em 113 x 109 (222 pontos totais) (ESPN [alta])",
+      "Knicks buscam vaga direta nos playoffs da Confederação Leste (15-14), enquanto o Jazz ocupa a 13ª posição do Oeste (7-23) (ESPN [alta])",
+      "Darryn Peterson, segundo maior pontuador do Utah Jazz (15.6 pontos/jogo), está confirmado fora por lesão (ESPN [alta])"
      ],
-     "analise": "Os 76ers chegam sem LeBron e Embiid, dois pilares ofensivos e defensivos, enquanto os Rockets mantêm boa forma e superioridade de eficiência. O ritmo de jogo é equilibrado (~98.8 posses), mas a diferença técnica favorece Houston. O histórico recente mostra Rockets mais consistentes e vantagem no último duelo direto. Esses fatores reduzem a probabilidade de cobertura do spread e de totais altos dos 76ers.",
+     "analise": "O New York Knicks dita um ritmo mais cadenciado (97.6 posses/jogo) e necessita da vitória para se firmar na zona de playoffs do Leste. O Utah Jazz vem de uma sequência negativa de 5 derrotas e estará sem seu segundo principal cestinha, Darryn Peterson. A projeção combinada de ataque e defesa por 100 posses indica um total em torno de 222 pontos, favorecendo pontuações mais baixas do que as linhas abertas.",
      "desfalques": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green"
       ],
-      "Houston Rockets": [
-       "Jabari Smith Jr."
+      "New York Knicks": [
+       "Miles McBride",
+       "Landry Shamet",
+       "Jordan Clarkson"
       ]
      },
      "desfalques_principais": {
-      "Philadelphia 76ers": [
-       "LeBron James",
-       "Joel Embiid"
+      "Utah Jazz": [
+       "Darryn Peterson"
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
-      "superior": "houston rockets",
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "new york knicks",
       "importancia": "alta"
      },
-     "odd_analisada": 1.78,
-     "prob_final": 0.574,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.78,
-     "resumo": "Marginal",
-     "fato_contra": "LeBron James e Joel Embiid (principais) fora, enfraquecendo os 76ers – fonte ESPN",
-     "confianca": "alta"
+     "odd_analisada": 1.81,
+     "prob_final": 0.534,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.81,
+     "resumo": "Sem valor (53.4%) | Projeção de 222 pontos totais favorece a linha de Under 225.5 em jogo cadenciado pelos Knicks.",
+     "fato_contra": "",
+     "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:05:57.331031+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:50:54.648640+00:00",
     "com_escalacao": false
    }
   },
@@ -4223,7 +3970,7 @@
     "lesoes": [
      "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
      "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Day-To-Day (Back)",
      "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
      "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)",
      "Oklahoma City Thunder: Jalen Williams - Out (Leg)",
@@ -4273,10 +4020,10 @@
     "elo": [],
     "noticias": [
      "[alta] [21/12 | ESPN] New Orleans Pelicans Injury Status",
+     "[alta] [23/12 | ESPN] Detroit Pistons vs. New Orleans Pelicans: Game Highlights",
      "[alta] [22/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
      "[alta] [22/12 | NBA.com] New Orleans Pelicans vs. Memphis Grizzlies - 2nd Half Highlights",
      "[alta] [22/12 | NBA.com] Jamahl Mosley | Pelicans vs. Grizzlies Postgame Interview 12/21/26",
-     "[alta] [22/12 | NBA.com] The Memphis Grizzlies held off a late Pelicans surge",
      "[média] [23/12 | Yahoo Sports] What channel is Thunder vs Pelicans on TV tonight? Time, NBA schedule, injury report",
      "[média] [23/12 | Yahoo Sports] Karlo Matkovic Takes First Step Towards Return Injury On First Report vs. Thunder",
      "[média] [23/12 | Sports Illustrated] OKC Thunder Unveil Starting Lineup vs. Pistons",
@@ -4285,19 +4032,21 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Oklahoma City Thunder joga em back-to-back e tem múltiplos desfalques importantes, incluindo Jalen Williams e Ajay Mitchell [alta, ESPN]",
-      "New Orleans Pelicans tem média combinada de 1º tempo de 55.4 (casa) + 56.8 (fora do adversário) = 112.2 pontos projetados para o primeiro tempo [alta, ESPN]",
-      "O ritmo projetado do jogo é rápido (~101.7 posses) com projeção total de 228 pontos [alta, ESPN]"
+      "Pace projetado de 101.7 posses e projeção total de 228 pontos entre as equipes [alta]",
+      "OKC joga em back-to-back e possui 4 desfalques confirmados (Ajay Mitchell, Alex Caruso, Jalen Williams, Thomas Sorber) [alta]",
+      "Pelicans sofrem 114.8 pontos por 100 posses na temporada e cedem média de 56.9 pontos no 1º tempo em casa [alta]"
      ],
-     "analise": "O jogo apresenta um ritmo rápido projetado e defesas vulneráveis, impulsionando linhas de primeiro tempo. O Thunder vem em back-to-back e com desfalques consideráveis na rotação, mas o volume ofensivo esperado e os números históricos de primeiro tempo sustentam o valor em algumas linhas de Over no 1T.",
+     "analise": "O confronto apresenta ritmo acelerado com projeção de 101.7 posses, o que favorece o volume de pontuação nos quartos iniciais. O Pelicans possui uma defesa permissiva (114.8 sofridos/100 posses), enquanto o Thunder mantêm ataque eficiente (113.7/100 posses). O desgaste do Thunder por conta do back-to-back e desfalques na rotação recomenda atenção nas linhas mais esticadas de pontos no primeiro tempo.",
      "desfalques": {
-      "Oklahoma City Thunder": [
-       "Jalen Williams",
-       "Ajay Mitchell",
-       "Alex Caruso"
-      ],
       "New Orleans Pelicans": [
+       "Karlo Matkovic",
        "Bennedict Mathurin"
+      ],
+      "Oklahoma City Thunder": [
+       "Alex Caruso",
+       "Ajay Mitchell",
+       "Jalen Williams",
+       "Thomas Sorber"
       ]
      },
      "desfalques_principais": {
@@ -4309,184 +4058,183 @@
       "desfalques": "medio",
       "diferenca_tecnica": "media",
       "superior": "oklahoma city thunder",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.25,
      "prob_final": 0.431,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.32,
-     "resumo": "Sem valor: Linha de 112.5 pontos no 1T sem suporte de EV.",
-     "fato_contra": "Probabilidade de mercado de 43.1% resulta em EV ajustado de -3.0% [alta, Pinnacle].",
-     "confianca": "alta"
+     "veredito": "APOSTAR SE A ODD FOR >= 2.33",
+     "odd_minima": 2.33,
+     "resumo": "Sem valor (43.1%). Over 112.5 no 1T requer cotação minima de 2.33.",
+     "fato_contra": "",
+     "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-23T15:06:36.487511+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-23T15:47:49.944528+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Boston Celtics x Portland Trail Blazers",
+   "jogo": "Philadelphia 76ers x Houston Rockets",
    "inicio": "2026-12-24T00:30:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754408",
+   "evento_id": "k1028754285",
    "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Portland Trail Blazers",
+   "casa_time": "Philadelphia 76ers",
+   "fora_time": "Houston Rockets",
    "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Under 56.5",
-   "odd": 1.85,
-   "odd_justa": 1.813,
-   "prob": 0.5516,
+   "mercado": "spreads",
+   "selecao": "Philadelphia 76ers +7.5",
+   "odd": 1.77,
+   "odd_justa": 1.734,
+   "prob": 0.5766,
    "ev": 0.0205,
-   "stake": 60.28,
-   "stake_pct": 0.006,
-   "unidades": 0.6,
+   "stake": 66.59,
+   "stake_pct": 0.0067,
+   "unidades": 0.67,
    "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 56.5": 2.04,
-     "Under 56.5": 1.794
+     "Philadelphia 76ers +7.5": 1.69,
+     "Houston Rockets -7.5": 2.28
     },
     "prob_justa": {
-     "Over 56.5": 0.4484,
-     "Under 56.5": 0.5516
+     "Philadelphia 76ers +7.5": 0.5766,
+     "Houston Rockets -7.5": 0.4234
     },
     "melhores": {
-     "Over 56.5": {
-      "odd": 1.89,
+     "Philadelphia 76ers +7.5": {
+      "odd": 1.77,
       "casa": "Unibet (Kambi)"
      },
-     "Under 56.5": {
-      "odd": 1.85,
+     "Houston Rockets -7.5": {
+      "odd": 2.06,
       "casa": "Unibet (Kambi)"
      }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 54.4,
-     "prob_over_perfil": 0.4064
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "analise": {
-    "p_mercado": 0.5336,
+    "p_mercado": 0.5766,
     "p_modelo": null,
-    "p_final": 0.5336,
-    "ev_ajustado": -0.0128,
-    "selo": "descartada",
+    "p_final": 0.5766,
+    "ev_ajustado": 0.0205,
+    "selo": "confirmada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Boston Celtics: 2026-12-13 W 115-105 fora vs Brooklyn Nets; 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons",
-     "Portland Trail Blazers: 2026-12-13 L 121-114 casa vs Atlanta Hawks; 2026-12-16 L 120-111 casa vs Denver Nuggets; 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets"
+     "Philadelphia 76ers: 2026-12-11 L 110-93 casa vs Detroit Pistons; 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets",
+     "Houston Rockets: 2026-12-13 L 115-107 fora vs Chicago Bulls; 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors"
     ],
     "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
+     "Houston: ?º, ? pts em ? jogos, saldo ?",
+     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Boston Celtics: Neemias Queta - Day-To-Day (Knee)",
-     "Portland Trail Blazers: Robert Williams III - Day-To-Day (Knee)",
-     "Portland Trail Blazers: Ja Morant - Day-To-Day (Nose)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
+     "Philadelphia 76ers: LeBron James - Out (Back)",
+     "Philadelphia 76ers: Rayan Rupert - Day-To-Day (Personal)",
+     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
+     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)",
+     "Houston Rockets: Marcus Smart - Day-To-Day (Back)",
+     "Houston Rockets: Tari Eason - Day-To-Day (Toe)",
+     "Houston Rockets: Jabari Smith Jr. - Out (Ankle)"
     ],
     "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Jrue Holiday, Deni Avdija, Donovan Clingan"
+     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, Dean Wade, Adem Bona",
+     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Tari Eason, Alperen Sengun"
     ],
     "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (21-8, 29/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)",
-     "Portland Trail Blazers: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)"
+     "Philadelphia 76ers: 3º no Eastern Conf. (19-10, 29/82 jogos)",
+     "Houston Rockets: 3º no Western Conf. (21-8, 29/82 jogos)"
     ],
     "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.0 posses/jogo | ataque 114.9 pts/100 posses | defesa 105.5 sofridos/100 | saldo +9.4/100 | eFG 55.2% | TS 58.2% | 3PT 37.9% | perdas 14.2% das posses | reb. ofensivos 12.8 | lances livres tentados 21.7/jogo",
-     "Portland Trail Blazers: ritmo ~101.9 posses/jogo | ataque 111.1 pts/100 posses | defesa 108.4 sofridos/100 | saldo +2.6/100 | eFG 53.0% | TS 56.8% | 3PT 34.4% | perdas 15.3% das posses | reb. ofensivos 13.3 | lances livres tentados 26.2/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (Boston Celtics 99.0 x Portland Trail Blazers 101.9; ritmo médio) -> projeção Boston Celtics 112 x 109 Portland Trail Blazers = 221 pts (ataque de um x defesa do outro, por posse)"
+     "Philadelphia 76ers: ritmo ~98.8 posses/jogo | ataque 112.0 pts/100 posses | defesa 113.4 sofridos/100 | saldo -1.3/100 | eFG 52.5% | TS 56.9% | 3PT 33.9% | perdas 11.4% das posses | reb. ofensivos 9.8 | lances livres tentados 25.0/jogo",
+     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.4 pts/100 posses | defesa 110.7 sofridos/100 | saldo +8.7/100 | eFG 56.3% | TS 60.1% | 3PT 37.0% | perdas 13.8% das posses | reb. ofensivos 13.0 | lances livres tentados 25.5/jogo",
+     "PACE do jogo: ~98.8 posses projetadas (Philadelphia 76ers 98.8 x Houston Rockets 98.8; ritmo médio) -> projeção Philadelphia 76ers 110 x 115 Houston Rockets = 225 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Boston Celtics: último jogo há 3.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "Philadelphia 76ers: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Houston Rockets: último jogo há 3.2 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Boston Celtics (mandante): 21-8 | em casa 11-2 | fora 10-6 | últimos 10 9-1 | sequência W9 | 113.8 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Portland Trail Blazers (visitante): 17-12 | em casa 7-6 | fora 10-6 | últimos 10 4-6 | sequência L1 | 113.2 feitos x 110.5 sofridos | posição para playoffs 7"
+     "Philadelphia 76ers (mandante): 19-10 | em casa 11-5 | fora 8-5 | últimos 10 4-6 | sequência L1 | 110.7 feitos x 112.0 sofridos | posição para playoffs 3",
+     "Houston Rockets (visitante): 21-8 | em casa 14-2 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.0 feitos x 109.4 sofridos | posição para playoffs 3"
     ],
     "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.9 assistências), Paul George (18.9 pontos), Neemias Queta (7.3 rebotes)",
-     "Portland Trail Blazers: Deni Avdija (23.3 pontos; 6.3 assistências), Damian Lillard (20.9 pontos), Donovan Clingan (10.9 rebotes)"
+     "Philadelphia 76ers: Tyrese Maxey (24.3 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)",
+     "Houston Rockets: Alperen Sengun (22.3 pontos; 7.4 assistências; 8.8 rebotes), Kevin Durant (21.4 pontos)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 76.8% x visitante 23.2% de vitória"
+     "Modelo BPI da ESPN: mandante 31.3% x visitante 68.7% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: Series starts 12/23 (2 jogos previstos)"
+     "Série da temporada: HOU leads series 1-0 (2 jogos previstos)",
+     "2026-11-29: Houston Rockets 131 x Philadelphia 76ers 93"
     ],
     "basq_quartos": [
-     "Boston Celtics (em casa, 14 jogos): marca Q1 30.9 Q2 29.8 Q3 29.3 Q4 26.3 | sofre Q1 22.9 Q2 26.3 Q3 27.4 Q4 28.5 | melhor quarto Q1 (+8.0 de saldo), pior Q4 (-2.2) | 1º tempo 60.7 x 2º tempo 55.6 pts (liga: 56.3 x 55.8)",
-     "Portland Trail Blazers (fora, 16 jogos): marca Q1 27.2 Q2 30.7 Q3 28.8 Q4 27.0 | sofre Q1 28.5 Q2 30.6 Q3 26.9 Q4 25.2 | melhor quarto Q3 (+1.9 de saldo), pior Q1 (-1.3) | 1º tempo 57.9 x 2º tempo 55.8 pts (liga: 56.3 x 55.8)"
+     "Philadelphia 76ers (em casa, 16 jogos): marca Q1 27.4 Q2 29.2 Q3 30.4 Q4 25.1 | sofre Q1 29.7 Q2 29.2 Q3 27.2 Q4 25.4 | melhor quarto Q3 (+3.2 de saldo), pior Q1 (-2.2) | 1º tempo 56.6 x 2º tempo 55.4 pts (liga: 56.3 x 55.8)",
+     "Houston Rockets (fora, 13 jogos): marca Q1 29.8 Q2 29.1 Q3 32.7 Q4 27.5 | sofre Q1 27.4 Q2 23.9 Q3 31.5 Q4 29.9 | melhor quarto Q2 (+5.2 de saldo), pior Q4 (-2.4) | 1º tempo 58.8 x 2º tempo 60.2 pts (liga: 56.3 x 55.8)"
     ],
     "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.9 (temporada 99.0), ataque 118.3 (113.9), defesa 105.1 (104.5) por 100 posses, eFG 57.8% (sofre 51.5%), total médio 223.2 pts",
-     "Portland Trail Blazers, últimos 10: 4V, ritmo 101.4 (temporada 101.9), ataque 103.9 (110.7), defesa 109.7 (108.1) por 100 posses, eFG 49.7% (sofre 51.3%), total médio 218.7 pts"
+     "Philadelphia 76ers, últimos 10: 4V, ritmo 97.2 (temporada 99.8), ataque 105.5 (110.9), defesa 113.3 (112.2) por 100 posses, eFG 50.3% (sofre 55.7%), total médio 212.6 pts",
+     "Houston Rockets, últimos 10: 7V, ritmo 100.4 (temporada 100.0), ataque 117.6 (118.0), defesa 108.1 (109.4) por 100 posses, eFG 57.0% (sofre 51.8%), total médio 226.7 pts"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [23/12 | Yahoo Sports] Celtics Receive Significant Injury Updates Before Trail Blazers Game",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[média] [22/12 | Yahoo Sports] Boston Celtics Injury Report: Team Issues Update on Neemias Queta",
-     "[alta] [23/12 | Maine Celtics] Celtics capture Winter Showcase title",
-     "[alta] [23/12 | NBA.com] Celtics sweep NBA, G League in-season tournaments",
-     "[média] [23/12 | Yahoo Sports] Celtics get good injury news ahead of Blazers game",
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [22/12 | NBA.com] Micah Nori Postgame Interview | Portland Trail Blazers 95, Brooklyn Nets 112 | Dec. 21, 2026"
+     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
+     "[média] [23/12 | Yahoo Sports] 76ers vs. Rockets Injury Report: LeBron James' Status Revealed",
+     "[média] [23/12 | Yahoo Sports] LeBron James Headlines Latest Philadelphia 76ers Injury Report vs. Houston Rockets",
+     "[alta] [23/12 | NBA.com] The Best Christmas Day Performances in 76ers History",
+     "[alta] [23/12 | NBA.com] 76ers vs. Rockets Holiday Game Preview 12/23",
+     "[alta] [21/12 | ESPN Brasil] Raptors 108-106 Rockets (20 de dez, 2026) Placar final",
+     "[alta] [20/12 | ESPN Brasil] Rockets x Raptors (20 de dez, 2026) Ao vivo"
     ],
     "parecer": {
      "fatos_chave": [
-      "Média de pontos no Q1: Celtics 30.9 + Blazers 27.2 = 58.1 (acima de todas as linhas) [alta]",
-      "Damian Lillard (principal pontuador) está fora para Portland [alta]",
-      "Celtics têm ritmo mais baixo (99.0) mas ataque superior (114.9) e defesa forte (105.5) [alta]"
+      "Joel Embiid e LeBron James (principais) fora (ESPN)",
+      "Jabari Smith Jr. fora (ESPN)",
+      "Rockets venceram 76ers 131-93 em 29/11 (ESPN)"
      ],
-     "analise": "O Q1 costuma ser mais produtivo que as linhas analisadas, com média combinada de 58.1 pontos. Mesmo com a ausência de Lillard, o Celtics tem ataque potente e vantagem de mando. O preço da Unibet está desfavorável (EV negativo).",
+     "analise": "Os 76ers chegam sem Embiid e LeBron, dois dos principais pontuadores, enquanto os Rockets perdem Jabari Smith Jr., mas mantêm Durant e Sengun. O ritmo esperado (~99 posses) indica jogo de alta pontuação, porém as ausências reduzem a eficiência ofensiva dos 76ers. Historicamente, os Rockets dominam o confronto direto. O spread +7.5 para os 76ers parece sobrevalorizado diante das desfalques.",
      "desfalques": {
-      "Portland Trail Blazers": [
-       "Damian Lillard",
-       "Vit Krejci",
-       "Shaedon Sharpe"
+      "Philadelphia 76ers": [
+       "LeBron James",
+       "Joel Embiid",
+       "Ariel Hukporti"
+      ],
+      "Houston Rockets": [
+       "Jabari Smith Jr."
       ]
      },
      "desfalques_principais": {
-      "Portland Trail Blazers": [
-       "Damian Lillard"
+      "Philadelphia 76ers": [
+       "LeBron James",
+       "Joel Embiid"
       ]
      },
      "peso_elenco": {
-      "desfalques": "leve",
+      "desfalques": "medio",
       "diferenca_tecnica": "grande",
-      "superior": "boston celtics",
-      "importancia": "media"
+      "superior": "houston rockets",
+      "importancia": "alta"
      },
-     "odd_analisada": 1.85,
-     "prob_final": 0.534,
+     "odd_analisada": 1.77,
+     "prob_final": 0.577,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.85,
-     "resumo": "Under 56.5 sem valor: Q1 média 58.1 > linha",
-     "fato_contra": "Média de pontos no Q1 (58.1) supera a linha Under 56.5, indicando over mais provável [alta]",
-     "confianca": "media"
+     "odd_minima": 1.77,
+     "resumo": "Desfalques críticos dos 76ers reduzem chance de cobrir +7.5",
+     "fato_contra": "Joel Embiid e LeBron James, principais pontuadores, fora (ESPN)",
+     "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-23T15:07:38.247836+00:00",
+    "analisado_em": "2026-12-23T15:46:13.109996+00:00",
     "com_escalacao": false
    }
   }
@@ -4495,10 +4243,10 @@
  "cota_usada": "197",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-23T15:05:26.880197+00:00",
-  "revisao": true,
+  "rodou": "2026-12-23T15:45:49.667572+00:00",
+  "revisao": false,
   "analisadas": 25,
   "confirmadas": 1,
-  "descartadas": 28
+  "descartadas": 24
  }
 }

@@ -33,25 +33,26 @@
  },
  "2026-12-23": {
   "groq": {
-   "ok": 11,
-   "erro": 3,
+   "ok": 14,
+   "erro": 6,
    "modelos": {
-    "Groq (openai/gpt-oss-120b)": 11
+    "Groq (openai/gpt-oss-120b)": 14
    },
    "ultimo_erro": "HTTP Error 429: Too Many Requests"
   },
   "gpt": {
    "ok": 0,
-   "erro": 2,
+   "erro": 3,
    "modelos": {},
    "ultimo_erro": "Expecting value: line 1 column 1 (char 0)"
   },
   "gemini": {
-   "ok": 3,
+   "ok": 6,
    "erro": 0,
    "modelos": {
     "Gemini (gemini-3.6-flash)": 1,
-    "Gemini (gemini-3.5-flash-lite)": 2
+    "Gemini (gemini-3.5-flash-lite)": 2,
+    "Gemini (gemini-3.5-flash)": 3
    }
   }
  }
