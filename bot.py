@@ -75,10 +75,6 @@ def publicar(res, cfg, pasta):
     (pasta / "planilha.json").write_text(json.dumps(ler_planilha(), ensure_ascii=False), encoding="utf-8")
     if PLANILHA_CSV.exists():
         (pasta / "planilha.csv").write_bytes(PLANILHA_CSV.read_bytes())
-    for nome in ("nba", "futebol"):  # página de stats (base_stats.py): cópia de reserva, se o GitHub falhar na hora do acesso
-        src = RAIZ / "dados" / "stats" / f"site_{nome}.json"
-        if src.exists():
-            (pasta / f"stats_{nome}.json").write_bytes(src.read_bytes())
     for nome in ("planilha_aovivo.json", "planilha_aovivo.csv", "planilha_tenis.json", "planilha_tenis_aovivo.json"):  # ao vivo (aovivo.py) e tênis (tenis.py)
         src = RAIZ / "dados" / nome
         (pasta / nome).write_bytes(src.read_bytes() if src.exists() else (b"[]" if nome.endswith(".json") else b""))

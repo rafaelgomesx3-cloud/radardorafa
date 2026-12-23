@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 SITE = "https://radardorafa.pages.dev/"
-ARQS = ("index.html", "stats.html", "versao.txt")
+ARQS = ("index.html", "versao.txt")
 PLANILHAS = ("planilha.json", "planilha_aovivo.json")  # vêm do GitHub na hora do acesso (functions/_middleware.js)
 
 
@@ -25,7 +25,7 @@ def _robo():
 def aberto(site=SITE):
     """Arquivos que saem SEM login (não pode haver nenhum)."""
     out = []
-    for a in ("", "planilha.json", "planilha.csv", "criterios.json", "versao.txt", "stats", "stats_nba.json", "stats_futebol.json"):
+    for a in ("", "planilha.json", "planilha.csv", "criterios.json", "versao.txt"):
         try:
             urllib.request.urlopen(urllib.request.Request(site + a, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).close()
             out.append(f"{a or 'página'} aberto sem login")
@@ -38,18 +38,11 @@ def aberto(site=SITE):
 def diferencas(site=SITE, pasta="web"):
     ruins = []
     for a in ARQS:
-        url = site + {"index.html": "", "stats.html": "stats"}.get(a, a)
+        url = site + ("" if a == "index.html" else a)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", **_robo()}), timeout=20) as r:
                 if r.read() != (Path(pasta) / a).read_bytes():
                     ruins.append(f"{a} desatualizado")
-        except Exception as e:
-            ruins.append(f"{a}: {type(e).__name__} {getattr(e, 'code', '')}".strip())
-    for a in ("stats_nba.json", "stats_futebol.json"):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(site + a, headers={"User-Agent": "Mozilla/5.0", **_robo()}), timeout=20) as r:
-                if not isinstance(json.loads(r.read()), dict):
-                    ruins.append(f"{a} inválido")
         except Exception as e:
             ruins.append(f"{a}: {type(e).__name__} {getattr(e, 'code', '')}".strip())
     for a in PLANILHAS:
