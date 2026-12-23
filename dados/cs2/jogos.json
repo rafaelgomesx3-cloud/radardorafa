@@ -515,7 +515,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:41Z"
+    "ate": "2026-12-23T14:51Z"
    }
   ],
   "valor": [],
@@ -589,7 +589,7 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:41Z"
+    "ate": "2026-12-23T14:51Z"
    }
   ],
   "valor": [
@@ -690,6 +690,22 @@
     "series": 3,
     "melhor_de": 3,
     "ate": "2026-12-23T14:41Z"
+   },
+   {
+    "hora": "2026-12-23T14:51Z",
+    "uni": [
+     1.15,
+     5.0
+    ],
+    "pin": [
+     1.145,
+     4.77
+    ],
+    "idade_pin": 230.0,
+    "p_pin": 0.8319,
+    "p_modelo": 0.5463,
+    "series": 3,
+    "melhor_de": 3
    }
   ],
   "valor": [],
@@ -823,7 +839,24 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T14:51Z",
+   "odds": [
+    1.56,
+    2.38
+   ],
+   "dados": {
+    "eventId": 1030311507,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798028104602
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030308189": {
   "liga": "United21",
@@ -843,7 +876,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:41Z"
+    "ate": "2026-12-23T14:51Z"
    }
   ],
   "valor": [],
@@ -1164,18 +1197,18 @@
   "valor": [],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T14:41Z",
+   "hora": "2026-12-23T14:51Z",
    "odds": [
-    1.08,
-    7.0
+    1.04,
+    10.0
    ],
    "dados": {
     "eventId": 1030320513,
     "score": {
-     "home": "0",
+     "home": "1",
      "away": "0",
-     "who": "UNKNOWN",
-     "version": 1798034404880
+     "who": "HOME",
+     "version": 1798037006038
     },
     "liveStatistics": []
    }
