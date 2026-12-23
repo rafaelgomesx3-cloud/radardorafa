@@ -474,7 +474,7 @@
   ],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T12:25Z",
+   "hora": "2026-12-23T12:35Z",
    "odds": [
     1.03,
     10.5
@@ -509,7 +509,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T12:25Z"
+    "ate": "2026-12-23T12:35Z"
    }
   ],
   "valor": [],
@@ -583,7 +583,7 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3,
-    "ate": "2026-12-23T12:25Z"
+    "ate": "2026-12-23T12:35Z"
    }
   ],
   "valor": [
@@ -666,7 +666,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T12:25Z"
+    "ate": "2026-12-23T12:35Z"
    }
   ],
   "valor": [],
@@ -759,11 +759,28 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T12:35Z",
+   "odds": [
+    2.8,
+    1.41
+   ],
+   "dados": {
+    "eventId": 1030308198,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798028916080
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030311507": {
   "liga": "Streamers Battle",
-  "inicio": "2026-12-23T12:30:00Z",
+  "inicio": "2026-12-23T12:40:00Z",
   "casa": "VladR",
   "fora": "Team Shadowkek",
   "fotos": [
@@ -803,7 +820,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T12:25Z"
+    "ate": "2026-12-23T12:35Z"
    }
   ],
   "valor": [],
@@ -1018,18 +1035,18 @@
   "valor": [],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T12:25Z",
+   "hora": "2026-12-23T12:35Z",
    "odds": [
-    2.15,
-    1.67
+    1.68,
+    2.14
    ],
    "dados": {
     "eventId": 1030318926,
     "score": {
-     "home": "0",
+     "home": "1",
      "away": "1",
-     "who": "AWAY",
-     "version": 1798025405754
+     "who": "HOME",
+     "version": 1798028987588
     },
     "liveStatistics": []
    }
@@ -1082,6 +1099,23 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T12:35Z",
+   "odds": [
+    2.28,
+    1.6
+   ],
+   "dados": {
+    "eventId": 1030319806,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798029212536
+    },
+    "liveStatistics": []
+   }
+  }
  }
 }
