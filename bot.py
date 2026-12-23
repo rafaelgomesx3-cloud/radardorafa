@@ -744,21 +744,38 @@ def dia_br(p):
     return (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - timedelta(hours=3)).date().isoformat()
 
 
+def apostado_dia(apostas, dia):
+    """Tudo o que foi apostado em jogos do dia, com ou sem resultado (a anulada devolve o dinheiro e não conta)."""
+    return sum(x["stake"] for x in apostas if x.get("resultado") != "anulada" and dia_br(x) == dia)
+
+
 def livre_aovivo(cfg, p, pre, vivo):
     """(R$ livres para a aposta ao vivo p, teto que limita): por jogo e por dia somando o pré-jogo, e dentro da parte do
-    teto diário reservada ao vivo (exposicao_aovivo_dia). Só contam as pendentes."""
+    teto diário reservada ao vivo (exposicao_aovivo_dia). Só contam as pendentes, menos no teto do total apostado no dia
+    (apostado_max_dia, pedido do usuário em 22/12/2026), que soma também as que já terminaram."""
     b, ch, dia = cfg["banca"], chave_jogo(p), dia_br(p)
+    total = apostado_dia([*pre, *vivo], dia)
     pre, vivo = ([x for x in l if x.get("resultado") == "pendente"] for l in (pre, vivo))
     soma = lambda l, f, v: sum(x["stake"] for x in l if f(x) == v)
     opcoes = [(b * cfg.get("exposicao_max_jogo", 0.05) - soma(pre + vivo, chave_jogo, ch), "do jogo"),
               (b * cfg.get("exposicao_max_dia", 0.30) - soma(pre + vivo, dia_br, dia), "do dia")]
     if cfg.get("exposicao_aovivo_dia"):
         opcoes.append((b * cfg["exposicao_aovivo_dia"] - soma(vivo, dia_br, dia), "do ao vivo"))
+    if cfg.get("apostado_max_dia"):
+        opcoes.append((b * cfg["apostado_max_dia"] - total, "do total apostado no dia"))
     livre, qual = min(opcoes)
     return round(livre, 2), qual
 
 
-def equilibrar_exposicao(plan, cfg, agora=None):
+def teto_total_pre(cfg, vivo, dia):
+    """R$ que o pré-jogo pode somar no dia, contando as apostas que já terminaram: o teto total menos o que o ao vivo já
+    apostou ou, no mínimo, menos a parte reservada a ele. None = sem teto."""
+    if not cfg.get("apostado_max_dia"):
+        return None
+    return cfg["banca"] * cfg["apostado_max_dia"] - max(cfg["banca"] * cfg.get("exposicao_aovivo_dia", 0), apostado_dia(vivo, dia))
+
+
+def equilibrar_exposicao(plan, cfg, agora=None, vivo=()):
     """Equilíbrio de capital: no máximo exposicao_max_jogo da banca por jogo (linhas do mesmo jogo são correlacionadas)
     e exposicao_max_dia por dia. Quando passa, o stake é dividido proporcional ao Kelly de cada linha (que já pesa o EV).
     Só mexe em apostas pendentes de jogos que ainda não começaram; o original fica em stake_kelly."""
@@ -772,7 +789,7 @@ def equilibrar_exposicao(plan, cfg, agora=None):
     fut = [p for p in pend if ini(p) > agora]
     for p in fut:
         p.setdefault("stake_kelly", p["stake"])
-        p["stake"] = p["stake_kelly"]
+        p["stake"] = min(p["stake_kelly"], p.get("stake_teto", p["stake_kelly"]))
     jogos = defaultdict(list)
     for p in fut:
         jogos[chave_jogo(p)].append(p)
@@ -791,6 +808,20 @@ def equilibrar_exposicao(plan, cfg, agora=None):
         f = max(0.0, min(1.0, (cap_d - fixo) / tot)) if tot else 1.0
         for p in ps:
             p["stake"] = round(p["stake"] * f, 2)
+        cap_t = teto_total_pre(cfg, vivo, d)
+        if cap_t is None:
+            continue
+        # total apostado no dia: quem já estava na planilha (o usuário pode ter apostado) tem a vez; a nova fica com o que sobrar
+        livre = cap_t - apostado_dia([p for p in plan if p not in fut], d)
+        nova = lambda p: p.get("registrada") == agora.isoformat()
+        for grupo in ([p for p in ps if not nova(p)], [p for p in ps if nova(p)]):
+            tot = sum(p["stake"] for p in grupo)
+            f = max(0.0, min(1.0, livre / tot)) if tot else 1.0
+            for p in grupo:
+                p["stake"] = round(p["stake"] * f, 2)
+                if f < 1 and nova(p):
+                    p["stake_teto"] = p["stake"]  # não volta a crescer nas próximas rodadas
+            livre -= sum(p["stake"] for p in grupo)
     for p in fut:
         p["stake_pct"] = round(p["stake"] / banca, 4)
     return plan
@@ -877,7 +908,24 @@ def registrar_planilha(res):
     if cortadas:  # linha cortada pelo limite também não vai para o Telegram
         res["apostas"] = [a for a in res["apostas"] if (a.get("evento_id"), a["mercado"], a["selecao"]) not in cortadas]
         novas = sum(1 for p in plan if p.get("registrada") == agora.isoformat())
-    plan = equilibrar_exposicao(plan, cfg)
+    try:
+        vivo = json.loads((RAIZ / "dados" / "planilha_aovivo.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        vivo = []
+    plan = equilibrar_exposicao(plan, cfg, agora, vivo)
+    while True:  # total do dia cheio: a aposta nova que ficaria com menos de 0,2 un não entra 
+        cheio = lambda p: (t := teto_total_pre(cfg, vivo, dia_br(p))) is not None and apostado_dia(plan, dia_br(p)) >= t - 1
+        minimas = [p for p in plan if p.get("registrada") == agora.isoformat() and p["stake"] < cfg.get("unidade", 100) * 0.2 <= p.get("stake_kelly", 0) and cheio(p)]
+        if not minimas:
+            break
+        sai = min(minimas, key=lambda p: p["ev"])
+        print(f"teto do total apostado no dia, fora da planilha: {sai['jogo']} {sai['selecao']}", flush=True)
+        for p in plan:
+            if p.get("registrada") == agora.isoformat():
+                p.pop("stake_teto", None)  # refaz a conta das novas sem a que saiu
+        plan = equilibrar_exposicao([p for p in plan if p is not sai], cfg, agora, vivo)
+        res["apostas"] = [a for a in res["apostas"] if (a.get("evento_id"), a["mercado"], a["selecao"]) != (sai["evento_id"], sai["mercado"], sai["selecao"])]
+        novas -= 1
     st = {(p["evento_id"], p["mercado"], p["selecao"]): p["stake"] for p in plan}
     for a in res["apostas"]:  # o alerta do Telegram sai com o stake já equilibrado
         k = (a.get("evento_id"), a["mercado"], a["selecao"])
