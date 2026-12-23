@@ -1,6 +1,6 @@
 {
  "dia": "2026-12-22",
- "usadas": 18,
+ "usadas": 22,
  "futebol": 2,
  "jogos": {
   "k1028562695": 2,
@@ -8,7 +8,8 @@
   "k1028562684": 2,
   "k1028239157": 2,
   "k1028754425": 4,
-  "k1028754426": 4
+  "k1028754426": 4,
+  "k1028754428": 4
  },
  "log": [
   {
@@ -555,6 +556,58 @@
    "idade_velha": 551,
    "ev_novo": 0.0378,
    "idade_nova": 10,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T04:03:41",
+   "esporte": "Basquete",
+   "jogo": "Golden State Warriors x Dallas Mavericks",
+   "mercado": "totals",
+   "selecao": "Over 229.5",
+   "odd": 2.15,
+   "ev_velho": 0.0602,
+   "idade_velha": 412,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T04:03:41",
+   "esporte": "Basquete",
+   "jogo": "Golden State Warriors x Dallas Mavericks",
+   "mercado": "totals",
+   "selecao": "Over 230.5",
+   "odd": 2.25,
+   "ev_velho": 0.0535,
+   "idade_velha": 412,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T04:03:41",
+   "esporte": "Basquete",
+   "jogo": "Golden State Warriors x Dallas Mavericks",
+   "mercado": "totals",
+   "selecao": "Over 227.5",
+   "odd": 1.94,
+   "ev_velho": 0.052,
+   "idade_velha": 412,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T04:03:41",
+   "esporte": "Basquete",
+   "jogo": "Golden State Warriors x Dallas Mavericks",
+   "mercado": "totals",
+   "selecao": "Over 226.5",
+   "odd": 1.85,
+   "ev_velho": 0.0487,
+   "idade_velha": 412,
+   "ev_novo": null,
+   "idade_nova": null,
    "alertou": false
   }
  ]
