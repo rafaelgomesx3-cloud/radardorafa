@@ -1,6 +1,7 @@
 """Base de estatísticas própria (pedido do usuário, 22/12/2026): NBA e futebol, 1 vez por dia (stats.yml), fonte ESPN, sem créditos.
 
-dados/stats/ (arquivos JSON públicos no repositório, 1 jogo por linha):
+Os dados ficam no repositório PRIVADO radar-stats, pasta dados/ (1 jogo por linha); aqui só o código. STATS_PASTA diz onde está a
+cópia: no GitHub, o bot.yml baixa com uma chave só de leitura; no PC, é a pasta radar-stats ao lado desta.
   indice.json                    quando atualizou, quantos jogos, o que falhou ou foi recusado na conferência
   nba/jogos_2026-27.json         cada jogo: quartos, arremessos, rebotes, perdas, posses
   nba/times.json                 resumo por time: ritmo, eficiência, últimos 10, descanso, líderes, desfalques de hoje
@@ -10,6 +11,7 @@ dados/stats/ (arquivos JSON públicos no repositório, 1 jogo por linha):
 
 Só informa a IA e o histórico: não muda critério de aposta. linhas_ia() usa apenas jogos ANTERIORES ao da aposta."""
 import json
+import os
 import re
 import sys
 import time
@@ -19,7 +21,7 @@ from pathlib import Path
 
 import analista
 
-PASTA = Path(__file__).resolve().parent / "dados" / "stats"
+PASTA = Path(os.environ.get("STATS_PASTA") or Path(__file__).resolve().parent.parent / "radar-stats" / "dados")
 API = "https://site.api.espn.com/apis/site/v2/sports/"
 INICIO_FUT = "202606"  # primeiro mês guardado do futebol
 _MEM = {}

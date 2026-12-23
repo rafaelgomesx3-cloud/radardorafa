@@ -39,6 +39,15 @@ jobs:
         with:
           ref: main   # a versão de AGORA: sem isto, a rodada que esperou na fila começa com código e planilha de quando foi pedida
 
+      - name: Base de estatísticas (repositório privado, chave só de leitura)
+        uses: actions/checkout@v4
+        continue-on-error: true   # sem a base, a IA trabalha com o que já buscava antes
+        with:
+          repository: rafaelgomesx3-cloud/radar-stats
+          ssh-key: ${{ secrets.STATS_CHAVE }}
+          path: .stats
+          persist-credentials: false
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -64,8 +73,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          STATS_PASTA: ${{ github.workspace }}/.stats/dados
         run: |
           mkdir -p dados
+          python -c "import base_stats as b; print('base de stats lida:', len(b._ler(next(iter(sorted(b.PASTA.glob('nba/jogos_*.json'), reverse=True)), b.PASTA / 'x'), [])), 'jogos da NBA e', sum(map(len, b.jogos_fut().values())), 'de futebol')" || true
           if [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds --so-publicar"
           elif [ "${{ inputs.escalacao }}" = "true" ]; then FLAGS="--sem-odds --so-publicar --escalacao"
           elif [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
