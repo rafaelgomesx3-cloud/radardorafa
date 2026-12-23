@@ -332,7 +332,9 @@ def mesmo_tipo_basquete(p, plan):
 def escolher_basquete(cfg, cands, plan, ev=lambda p: p.get("ev") or 0, pode=lambda p, aceitas: True):
     """Regra do usuário (22/12/2026) para as vagas de cada jogo de basquete. cands = apostas novas aprovadas; plan = as que
     já saíram. 1ª vaga: maior EV. Seguinte: o outro tipo; repete o tipo só sem outra opção ou com EV basquete_mesmo_tipo_ev
-    acima dela, e nunca se o tipo já tinha aposta antes (o valor já foi usado). Devolve as escolhidas, por EV."""
+    acima dela, e nunca se o tipo já tinha aposta antes (o valor já foi usado). Devolve as escolhidas, por EV.
+    Desde 23/12/2026 (basquete_um_por_tipo): no máximo 1 de pontos + 1 de resultado, nunca repete o tipo. É teto, não meta:
+    só entra o que já passou no método; vaga sem candidata aprovada fica vazia."""
     n, folga = int(cfg.get("basquete_max_jogo", 2)), cfg.get("basquete_mesmo_tipo_ev", 0.02)
     jogos, out = {}, []
     for p in sorted(cands, key=lambda p: -ev(p)):
@@ -347,6 +349,10 @@ def escolher_basquete(cfg, cands, plan, ev=lambda p: p.get("ev") or 0, pode=lamb
             tem = {tipo_basquete(x) for x in aceitas}
             outro = next((p for p in livres if tipo_basquete(p) not in tem), None)
             mesmo = next((p for p in livres if tipo_basquete(p) in tem), None)
+            if cfg.get("basquete_um_por_tipo", True):
+                mesmo = None
+                if outro is None:
+                    break
             aceitas.append(mesmo if outro is None or (mesmo and ev(mesmo) - ev(outro) >= folga - 1e-9) else outro)
         out += aceitas
     return sorted(out, key=lambda p: -ev(p))
