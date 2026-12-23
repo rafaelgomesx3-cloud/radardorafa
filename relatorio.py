@@ -180,6 +180,9 @@ def main():
     pose = [p for p in plan if p.get("busca") == "pos_escalacao"]
     linhas += [("", False), (f"NBA pós-escalação ({len(pose)}):", True), ("  " + clv(pose) + " | " + resumo(pose, un), False)]
     uso = _ler("btts_odds_api.json") or {}
+    cob = [p for p in plan if p.get("cobertura")]
+    linhas += [("", False), (f"Preço pago quando a Pinnacle recusou ({len(cob)}; {uso.get('pre_gasto', 0)} créditos do pré-jogo no mês):", True),
+               ("  " + clv(cob) + " | " + resumo(cob, un), False)]
     linhas += [(t, False) for t in ranking_creditos(dirig, uso.get("medicao", {}), un)]
     # modelo de chutes/escanteios: antes x depois do ajuste de 20/12/2026 (backtest)
     dep = [p for p in plan if p.get("versao_modelo")]

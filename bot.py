@@ -909,6 +909,7 @@ def registrar_planilha(res):
                      **({"ev_pinnacle": a["ev_pinnacle"]} if a.get("ev_pinnacle") is not None else {}),
                      **({"ev_min_metodos": a["ev_min_metodos"]} if a.get("ev_min_metodos") is not None else {}),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
+                     **({"cobertura": True} if a.get("cobertura") else {}),
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
         novas += 1
     cfg = carregar_config()
@@ -1389,8 +1390,13 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
 def creditos_vivo(cfg, cota, usadas, hoje_br):
     """Plano grátis: créditos do ao vivo hoje = cota que resta / dias até renovar (dia 1º), menos a parte do pré-jogo."""
     import calendar
+    import cobertura
     dias = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
-    return max(0, min(int(cfg.get("odds_api_vivo_dia_max", 40)), (cota + usadas) // dias - int(cfg.get("odds_api_pre_dia", 3))))
+    maximo = int(cfg.get("odds_api_vivo_dia_max", 40))
+    verba_pre = cobertura.resta_verba(cfg, cobertura.ler_uso(BTTS_USO, hoje_br), hoje_br)
+    if verba_pre is not None:  # mês com verba própria do pré-jogo: todo o resto da cota é do ao vivo
+        return max(0, min(maximo, (cota + usadas - verba_pre) // dias))
+    return max(0, min(maximo, (cota + usadas) // dias - int(cfg.get("odds_api_pre_dia", 3))))
 
 
 def renovacao(cfg, hoje_br, pago):
@@ -1413,6 +1419,10 @@ def limite_creditos(cfg, cota, usadas, hoje_br, usada_mes=None):
     pago = plano_pago(cfg, cota, usada_mes, usadas, hoje_br)
     if pago:
         return pago["pre"]
+    import cobertura
+    parte = cobertura.parte_do_dia(cfg, cobertura.ler_uso(BTTS_USO, hoje_br), hoje_br)
+    if parte is not None:  # guarda o bastante para cobrir uma liga se a Pinnacle recusar; o que sobrar passa aos outros dias
+        return max(0, min(parte - cobertura.RESERVA, cota + usadas if cota is not None else parte))
     maximo = int(cfg.get("odds_api_creditos_dia_max", 28))
     if cfg.get("odds_api_prioridade_vivo", True):
         maximo = int(cfg.get("odds_api_pre_dia", 3))
@@ -1484,11 +1494,10 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
         return "nada a consultar"
     agora = datetime.now(timezone.utc)
     hoje_br = datetime.now(TZ_BR).date()
-    velho = json.loads(BTTS_USO.read_text(encoding="utf-8")) if BTTS_USO.exists() else {}
-    uso = velho if velho.get("dia") == hoje_br.isoformat() else {"dia": hoje_br.isoformat(), "usadas": 0, "jogos": []}
+    import cobertura
+    uso = cobertura.ler_uso(BTTS_USO, hoje_br)
     # medição por esporte|mercado: [consultas, consultas em que alguma casa tinha preço]; recomeça a cada mês
-    med = velho.get("medicao", {}) if velho.get("dia", "")[:7] == uso["dia"][:7] else {}
-    uso["medicao"] = med
+    med = uso.setdefault("medicao", {})
     try:
         cota = int(float(r.get("cota_restante")))
     except (TypeError, ValueError):
@@ -1564,7 +1573,7 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
             r["cota_restante"] = rest
         except (TypeError, ValueError):
             pass
-        uso["usadas"] += custo
+        cobertura.gastar(uso, custo)
         uso["jogos"].append(jogo)
         uso["btts"] = uso.get("btts", 0) + ("btts" in mercs)
         est["consultas"] += 1
@@ -1701,12 +1710,22 @@ if __name__ == "__main__":
     if cfg.get("coletor_gratis") and not r["demo"] and not so_publicar:  # nossa API grátis: Pinnacle + Kambi, 20 ligas, sem cota
         try:
             import coletor
-            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True))
+            import cobertura
+            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True),
+                                                      cobrir=cobertura.criar(cfg, r) if "--analisar" in sys.argv else None)
             antigas = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") for a in r["apostas"] if a.get("origem") == "coletor"}
             for a in extra:  # guarda a análise já feita do mesmo palpite
                 if antigas.get((a["jogo"], a["mercado"], a["selecao"])):
                     a["analise"] = antigas[(a["jogo"], a["mercado"], a["selecao"])]
-            r["apostas"] = [a for a in r["apostas"] if a.get("origem") != "coletor"] + extra
+            # liga que a Pinnacle recusou: as apostas já publicadas dela continuam na lista, com a odd e o horário originais
+            na_plan = {(p["evento_id"], p["mercado"], p["selecao"]) for p in ler_planilha()} if coletor.SEM_REFERENCIA else set()
+            novas_ = {(a["evento_id"], a["mercado"], a["selecao"]) for a in extra}
+            guardadas = [a for a in r["apostas"] if a.get("origem") == "coletor" and a.get("liga") in coletor.SEM_REFERENCIA
+                         and (k := (a.get("evento_id"), a["mercado"], a["selecao"])) in na_plan and k not in novas_
+                         and datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > datetime.now(timezone.utc)]
+            if guardadas:
+                print(f"Pinnacle recusou {', '.join(sorted(coletor.SEM_REFERENCIA))}: {len(guardadas)} aposta(s) publicada(s) mantida(s) na lista")
+            r["apostas"] = [a for a in r["apostas"] if a.get("origem") != "coletor"] + extra + guardadas
             r["apostas"].sort(key=lambda a: a["ev"], reverse=True)
             r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
             r["erros"] = r.get("erros", []) + errs

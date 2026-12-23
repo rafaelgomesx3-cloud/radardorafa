@@ -10,6 +10,7 @@ import csv
 import io
 import json
 import math
+import re
 import time
 import urllib.error
 import urllib.request
@@ -84,6 +85,7 @@ LIGAS_BASQ = [
     ("EuroLeague", 382, "basketball/euroleague", "basketball_euroleague", None),
 ]
 PERFIL_BASQ = {"NBA": "nba", "EuroLeague": "euroleague"}
+SEM_REFERENCIA = set()  # ligas em que a Pinnacle recusou a última coleta e nada cobriu
 METODO_BTTS = []  # jogos que passaram no método Ambas Marcam (com ou sem valor na Kambi): o bot busca odds melhores
 AGENDA = []  # início de todos os jogos vistos na última coleta (reserva de créditos da noite)
 AGENDA_COMPLETA = False  # False se alguma liga falhou: aí a reserva da noite fica no padrão
@@ -185,6 +187,10 @@ def _json(url, timeout=25):
         qual = f"{url.split('?')[0].replace(PIN, '').replace(KAMBI, '')} ({motivo})"
         c.setdefault("quais", {})[qual] = c.get("quais", {}).get(qual, 0) + 1
         print(f"RECUSA {f}: HTTP {e.code} em {qual}", flush=True)
+        if e.code == 403:  # guarda a mensagem para descobrir a causa (sem o endereço IP da máquina)
+            texto = re.sub(r"\b\d{1,3}(\.\d{1,3}){3}\b", "[ip]", " ".join(re.sub(r"<[^>]*>", " ", corpo).split()))[:200]
+            c["msg403"] = f"{c['ultima']} | {(e.headers or {}).get('CF-RAY', '').rpartition('-')[2]} | {texto}"
+            print(f"  mensagem do 403: {c['msg403']}", flush=True)
         est["seguidas"] += 1
         n = est["seguidas"] - (0 if e.code == 429 else 1)
         if n > 0:
@@ -223,7 +229,7 @@ def guardar_saude(arq):
                 for q, n in v.items():
                     d.setdefault(k, {})[q] = d.get(k, {}).get(q, 0) + n
             else:
-                d[k] = v if k == "ultima" else d.get(k, 0) + v
+                d[k] = v if k in ("ultima", "msg403") else d.get(k, 0) + v
     arq.parent.mkdir(exist_ok=True)
     arq.write_text(json.dumps(tudo, ensure_ascii=False, indent=1), encoding="utf-8")
     _SAUDE.clear()
@@ -594,9 +600,9 @@ def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info, liga="nb
     return 0.7 * p_pin_over + 0.3 * p_mod
 
 
-def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None):
+def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None, cobrir=None):
     """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py. so_ligas: só essas; ate_min: só jogos que
-    começam em até N minutos (usado depois da escalação da NBA)."""
+    começam em até N minutos (usado depois da escalação da NBA); cobrir: chamada quando a Pinnacle recusa a liga (cobertura.py)."""
     from analista import casar
     import nomes as nomes_
     inicio_t = time.monotonic()
@@ -604,6 +610,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     fim_dia = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59).astimezone(timezone.utc)
     apostas, eventos, erros = [], 0, []
     METODO_BTTS.clear()
+    SEM_REFERENCIA.clear()
     QUASE_VALOR.clear()
     ESCANTEIOS_PIN.clear()
     AGENDA.clear()
@@ -634,10 +641,21 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
         except Exception as e:
             erros.append(f"pinnacle {nome}: {e}")
             pin = {}
+            coberto = None
+            if cobrir and (isinstance(e, EmDescanso) or getattr(e, "code", None) in RECUSAS):
+                try:
+                    coberto = cobrir(nome, sport_key, esporte, [k["start"] for k in kev])
+                except Exception as e2:
+                    erros.append(f"cobertura {nome}: {type(e2).__name__}")
+            if not coberto:
+                SEM_REFERENCIA.add(nome)
+        else:
+            coberto = None
         try:
-            nomes_.aprender(nome, semana, list(pin.values()))
+            nomes_.aprender(nome, semana, list(pin.values()))  # só com os nomes da própria Pinnacle
         except Exception as e:
             erros.append(f"nomes {nome}: {e}")
+        pin = coberto or pin
         for ke in kev:
             ini = datetime.fromisoformat(ke["start"].replace("Z", "+00:00"))
             pj = None
@@ -659,7 +677,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             casa, fora = ke["homeName"], ke["awayName"]
             base = {"esporte": esporte, "liga": nome, "jogo": f"{casa} x {fora}", "inicio": ini.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "casa": casa_nome, "referencia": "Pinnacle", "n_casas": 2, "e_melhor_odd": True,
-                    "evento_id": f"k{ke['id']}", "sport_key": sport_key, "casa_time": casa, "fora_time": fora, "origem": "coletor"}
+                    "evento_id": f"k{ke['id']}", "sport_key": sport_key, "casa_time": casa, "fora_time": fora, "origem": "coletor", **({"cobertura": True} if coberto else {})}
             cand = []  # (mercado, selecao, odd_kambi, prob_justa, info, por_modelo)
             # 1x2 e gols: referência Pinnacle
             if pj and pj["h2h"] and of["h2h"]:
