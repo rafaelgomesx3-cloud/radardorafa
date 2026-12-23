@@ -450,7 +450,8 @@
     "p_pin": 0.5937,
     "p_modelo": 0.3004,
     "series": 23,
-    "melhor_de": 5
+    "melhor_de": 5,
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [
@@ -491,7 +492,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:06Z"
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [],
@@ -564,7 +565,8 @@
     "p_pin": 0.3439,
     "p_modelo": 0.47,
     "series": 11,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [
@@ -629,7 +631,8 @@
     "p_pin": 0.8587,
     "p_modelo": 0.5463,
     "series": 3,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [],
@@ -653,7 +656,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:06Z"
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [],
@@ -677,7 +680,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:06Z"
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [],
@@ -701,7 +704,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:06Z"
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [],
@@ -725,7 +728,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:06Z"
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [],
@@ -762,7 +765,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:06Z"
+    "ate": "2026-12-23T08:16Z"
    }
   ],
   "valor": [],
@@ -787,6 +790,65 @@
     "series": 7,
     "melhor_de": 3,
     "ate": "2026-12-23T08:06Z"
+   },
+   {
+    "hora": "2026-12-23T08:16Z",
+    "uni": [
+     1.16,
+     4.4
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.5785,
+    "series": 7,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
+ },
+ "1030317039": {
+  "liga": "MySkill LG UltraGear",
+  "inicio": "2026-12-23T09:00:00Z",
+  "casa": "DEPO",
+  "fora": "Young27",
+  "fotos": [
+   {
+    "hora": "2026-12-23T08:16Z",
+    "uni": [
+     1.33,
+     2.95
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.4301,
+    "series": 3,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
+ },
+ "1030317040": {
+  "liga": "MySkill LG UltraGear",
+  "inicio": "2026-12-23T09:00:00Z",
+  "casa": "Chaos Enforcers",
+  "fora": "WW Team",
+  "fotos": [
+   {
+    "hora": "2026-12-23T08:16Z",
+    "uni": [
+     2.45,
+     1.48
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
    }
   ],
   "valor": [],
