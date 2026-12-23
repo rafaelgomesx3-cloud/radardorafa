@@ -829,6 +829,8 @@ def montar_prompt(linhas_jogo, dados):
     perfil = list(dict.fromkeys(c for x, _ in linhas_jogo for c in (x.get("mercado_info") or {}).get("contexto") or []))
     if perfil:  # mercados de chutes/escanteios: perfil dos times (estilo de jogo e momento)
         linhas.append("[alta] Perfil de chutes/escanteios (football-data.co.uk):" + "".join(f"\n- {x}" for x in perfil))
+    if info.get("base_stats"):
+        linhas.append("[alta] Base própria, forma recente (feito x sofrido por jogo; ESPN conferida):" + "".join(f"\n- {x}" for x in info["base_stats"]))
     for titulo, chave in (("[alta] Necessidade no campeonato (tabela ESPN: título, vaga, rebaixamento/eliminação, sem objetivo)", "contexto_tabela"),
                           ("[alta] Mando de campo: em casa x fora, gols depois dos 75' e público (ESPN)", "mando"),
                           ("[alta] Árbitro (football-data; faltas/cartões por jogo = jogo picado ou corrido)", "arbitro"),
@@ -907,7 +909,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
     # mantém o parecer anterior de quem não for reanalisado agora
     for k, info in resumo.items():
         for c in ("parecer", "ia", "analisado_em", "com_escalacao", "ultimos_5", "tabela", "lesoes", "escalacoes", "xg", "elo", "noticias",
-                  "basq_eficiencia", "basq_principais", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague"):
+                  "basq_eficiencia", "basq_principais", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague", "base_stats"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
     fila = fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao)
@@ -960,6 +962,12 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
                 aplicar_lista_nba(info, a, lista_nba(a["inicio"]))
             except Exception as e:  # sem a lista oficial, vale a lista de lesões da ESPN
                 print(f"    lista oficial da NBA: {e}")
+        try:
+            import base_stats
+            info["base_stats"] = base_stats.linhas_ia(a)
+        except Exception as e:
+            info["base_stats"] = []
+            print(f"    base de stats: {type(e).__name__} {e}")
         info["xg"] = xg_recente(a, info.get("pares"))
         info["elo"] = elo(a)
         try:

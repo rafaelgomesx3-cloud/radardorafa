@@ -850,6 +850,31 @@ def anotar_pareceres(apostas):
     return n
 
 
+def aposta_incoerente(a, agora=None):
+    """Conferência antes de gravar: motivo se falta dado ou se ele não faz sentido; None se está tudo certo. Não é critério de valor."""
+    agora = agora or datetime.now(timezone.utc)
+    vazios = [k for k in ("evento_id", "esporte", "jogo", "casa_time", "fora_time", "inicio", "mercado", "selecao", "casa") if not str(a.get(k) or "").strip()]
+    if vazios:
+        return "sem " + ", ".join(vazios)
+    num = lambda k: isinstance(a.get(k), (int, float)) and not isinstance(a.get(k), bool) and a[k] == a[k]
+    ruins = [k for k in ("odd", "odd_justa", "prob", "ev", "stake") if not num(k)]
+    if ruins:
+        return "número inválido em " + ", ".join(ruins)
+    if a["casa_time"].strip().lower() == a["fora_time"].strip().lower():
+        return "os dois times são iguais"
+    if not 1 < a["odd"] <= 100 or a["odd_justa"] <= 1 or not 0 < a["prob"] < 1 or abs(a["ev"]) > 1 or a["stake"] < 0:
+        return f"valor fora do possível (odd {a['odd']}, justa {a['odd_justa']}, prob {a['prob']}, EV {a['ev']}, R$ {a['stake']})"
+    try:
+        ini = datetime.fromisoformat(a["inicio"].replace("Z", "+00:00"))
+        if ini <= agora:
+            return "jogo já começou"
+        if ini > agora + timedelta(days=60):
+            return "data do jogo distante demais"
+    except (ValueError, TypeError):
+        return "horário inválido"
+    return None
+
+
 def registrar_planilha(res):
     """Anota cada value bet nova (uma linha por jogo + mercado + seleção, com a melhor odd encontrada)."""
     if res.get("demo"):
@@ -873,6 +898,10 @@ def registrar_planilha(res):
     for a in sorted(resolver_conflitos(res["apostas"], plan), key=lambda x: (-x["odd"], -x["ev"])):
         chave = (a.get("evento_id"), a["mercado"], a["selecao"])
         if not a.get("evento_id") or chave in vistos or (chave_jogo(a), a["mercado"], a["selecao"]) in vistos_jogo:
+            continue
+        motivo = aposta_incoerente(a, agora)
+        if motivo:
+            print(f"ERRO conferência, aposta fora da planilha: {a.get('jogo')} {a.get('selecao')}: {motivo}", flush=True)
             continue
         vistos_jogo.add((chave_jogo(a), a["mercado"], a["selecao"]))
         if any(x in a["casa"].lower() for x in excluidas):

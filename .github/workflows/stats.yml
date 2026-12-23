@@ -1,0 +1,34 @@
+name: Base de stats
+
+on:
+  schedule:
+    - cron: "20 8 * * *"   # 05:20 (Brasília): depois do último jogo da NBA e antes da busca das 6h
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Atualizar NBA e futebol (ESPN, sem créditos)
+        run: python base_stats.py
+      - name: Guardar
+        if: always()   # rodada incompleta também guarda o que conferiu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          [ -d dados/stats ] && git add -f dados/stats; true
+          bash guardar.sh "Base de stats do dia [skip ci]"
