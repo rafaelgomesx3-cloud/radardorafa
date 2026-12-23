@@ -390,6 +390,22 @@
     "p_modelo": 0.3004,
     "series": 23,
     "melhor_de": 5
+   },
+   {
+    "hora": "2026-12-23T07:35Z",
+    "uni": [
+     1.62,
+     2.25
+    ],
+    "pin": [
+     1.625,
+     2.3
+    ],
+    "idade_pin": 301.0,
+    "p_pin": 0.5903,
+    "p_modelo": 0.3004,
+    "series": 23,
+    "melhor_de": 5
    }
   ],
   "valor": [
@@ -422,7 +438,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:25Z"
+    "ate": "2026-12-23T07:35Z"
    }
   ],
   "valor": [],
@@ -466,7 +482,7 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:25Z"
+    "ate": "2026-12-23T07:35Z"
    }
   ],
   "valor": [],
@@ -493,7 +509,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:25Z"
+    "ate": "2026-12-23T07:35Z"
    }
   ],
   "valor": [],
@@ -517,7 +533,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:25Z"
+    "ate": "2026-12-23T07:35Z"
    }
   ],
   "valor": [],
@@ -541,7 +557,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:25Z"
+    "ate": "2026-12-23T07:35Z"
    }
   ],
   "valor": [],
@@ -565,7 +581,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:25Z"
+    "ate": "2026-12-23T07:35Z"
    }
   ],
   "valor": [],
@@ -589,7 +605,53 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T07:25Z"
+    "ate": "2026-12-23T07:35Z"
+   }
+  ],
+  "valor": [],
+  "resultado": null
+ },
+ "1030316685": {
+  "liga": "MySkill LG UltraGear",
+  "inicio": "2026-12-23T07:50:00Z",
+  "casa": "alienn academy",
+  "fora": "Elimai",
+  "fotos": [
+   {
+    "hora": "2026-12-23T07:35Z",
+    "uni": [
+     1.3,
+     3.1
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
+ },
+ "1030316684": {
+  "liga": "MySkill LG UltraGear",
+  "inicio": "2026-12-23T07:50:00Z",
+  "casa": "LUNTIKI",
+  "fora": "DNK",
+  "fotos": [
+   {
+    "hora": "2026-12-23T07:35Z",
+    "uni": [
+     1.14,
+     4.7
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.5785,
+    "series": 7,
+    "melhor_de": 3
    }
   ],
   "valor": [],
