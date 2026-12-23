@@ -515,7 +515,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T15:42Z"
+    "ate": "2026-12-23T15:53Z"
    }
   ],
   "valor": [],
@@ -639,6 +639,22 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3
+   },
+   {
+    "hora": "2026-12-23T15:53Z",
+    "uni": [
+     2.55,
+     1.47
+    ],
+    "pin": [
+     2.81,
+     1.402
+    ],
+    "idade_pin": 304.0,
+    "p_pin": 0.3213,
+    "p_modelo": 0.47,
+    "series": 11,
+    "melhor_de": 3
    }
   ],
   "valor": [
@@ -755,7 +771,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T15:42Z"
+    "ate": "2026-12-23T15:53Z"
    }
   ],
   "valor": [],
@@ -1247,10 +1263,10 @@
   "valor": [],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T15:42Z",
+   "hora": "2026-12-23T15:53Z",
    "odds": [
-    1.41,
-    2.8
+    1.73,
+    2.06
    ],
    "dados": {
     "eventId": 1030320513,
