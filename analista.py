@@ -522,9 +522,20 @@ Contexto do campeonato pesa: time que precisa vencer (título, vaga, fuga do reb
 aos dois favorece jogo travado (Under). Cruze isso com a odd antes de decidir.
 Mercados de chutes, finalizações e escanteios: avalie estilo de jogo (quanto cada time finaliza e cede), mando e momento
 (últimos 5 x temporada); jogo decisivo, time poupando titulares ou com goleador fora mudam o volume de chutes.
-Perfil do apostador: NÃO conservador (meio Kelly, odds de 1,50 a 3,50). O MÉTODO VEM PRIMEIRO: a aposta só chegou
-até você porque o preço justo mostrou valor. O padrão é APOSTAR. Use "NAO APOSTAR" somente com um FATO CONCRETO dos dados abaixo,
-de confiança alta ou média, que derrube o valor daquela linha, e escreva-o em "fato_contra" com a fonte.
+Perfil do apostador: MODERADO (1/4 de Kelly, odds de 1,50 a 3,50). O MÉTODO VEM PRIMEIRO. Decida cada linha nesta ordem:
+1) Defina a prob_final: parta da "combinada" da linha e só mude por fato do jogo. Se um fato pesa, ele TEM que mudar a prob_final;
+   se você não mudou a prob_final, o fato não pesou e não pode reprovar a linha.
+2) Calcule EV = prob_final x odd - 1.
+3) EV de 2% ou mais: APOSTAR, mesmo com desfalque; cite a ressalva no resumo e baixe a confiança se for o caso.
+4) EV abaixo de 2% porque um FATO CONCRETO de confiança alta ou média (time reserva/misto, desfalques em número suficiente pela
+   regra abaixo, adiamento, clima, troca de técnico) baixou a prob_final: NAO APOSTAR, com o fato e a fonte em "fato_contra".
+5) EV abaixo de 2% já pela "combinada", sem fato novo: linha SEM VALOR. Use "NAO APOSTAR" ou "APOSTAR SE A ODD FOR >= X", deixe
+   "fato_contra" VAZIO e escreva "sem valor nesta odd" no resumo. Não procure desfalque nem outra desculpa: a falta de valor já basta.
+Exemplos:
+- Over do time a 1.96, combinada 53,5% (EV +4,9%), só o craque do time fora -> APOSTAR, confiança media, fato_contra "".
+- Over do jogo a 1.71, combinada 56,9% (EV -2,7%), dois jogadores fora -> NAO APOSTAR, fato_contra "", resumo "sem valor nesta odd".
+- Over do time a 2.00, combinada 52%, 4 titulares do time fora, prob_final baixada para 47% (EV -6%) -> NAO APOSTAR, fato_contra
+  com os 4 nomes e a fonte.
 DESFALQUES: UM jogador fora, mesmo craque, NUNCA é motivo para "NAO APOSTAR" (nem dois ou três, se não forem líderes de estatísticas do time): aprove, cite no resumo e baixe a
 confiança se for o caso. Só derruba a aposta por elenco quando o time vai com RESERVAS/MISTO (titulares poupados, confirmado)
 ou está CHEIO DE DESFALQUES: 4 ou mais titulares ou jogadores importantes da rotação do MESMO time confirmados fora, ou 2 ou
@@ -543,7 +554,7 @@ PESO DA ODD: antes de reprovar por elenco, baixe a prob_final pelo efeito dos de
 odd ainda paga o risco (EV de 2% ou mais), aprove; só reprove se nem a odd compensa. Diga isso no resumo.
 Em "desfalques" liste só titulares e jogadores importantes da rotação CONFIRMADOS fora (Out, suspenso, poupado); não liste
 dúvida, Day-To-Day, reserva pouco usado nem quem está fora há meses. "principal" é true só para os líderes de estatísticas do time. Lesão antiga e fase ruim já estão no preço da Pinnacle: não servem.
-Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: nesses casos aprove e baixe a confiança.
+Dúvida, dado faltando, "mercado eficiente" ou opinião geral também não servem: com EV de 2% ou mais, aprove e baixe a confiança.
 EV, EV ajustado, probabilidade e preço justo NÃO são fatos: o método já fez essa conta, nunca os use em "fato_contra".
 CONFIANÇA de cada linha: é o quanto você confia no MÉTODO que achou o valor e nos dados, não a chance de a aposta ganhar.
 Parta da "Força do método" informada na linha e ajuste:
@@ -563,7 +574,7 @@ Responda APENAS com JSON válido, em português do Brasil:
             "prob_final":0.00,
             "veredito":"APOSTAR|APOSTAR SE A ODD FOR >= X|NAO APOSTAR",
             "odd_minima":0.00,
-            "fato_contra":"fato concreto e fonte, só se NAO APOSTAR; senão vazio",
+            "fato_contra":"fato concreto e fonte, só se ele derrubou uma linha com valor; sem valor na odd = vazio",
             "confianca":"alta|media|baixa",
             "resumo":"1 frase para notificação no celular"}]}"""
 
@@ -709,7 +720,8 @@ INSTRUCOES_BASQ = """Análise de BASQUETE (estilo analista quantitativo). Use ef
 - Quarto e tempo mais fortes de cada time (em casa/fora): pesam nos totais de 1º tempo, de quarto e por time.
 - Pace: posses projetadas do jogo = média do ritmo dos dois; jogo rápido infla totais, lento derruba.
 - Cansaço: BACK-TO-BACK e muitos jogos em poucos dias pesam (menos eficiência, rotação curta), sobretudo fora de casa.
-- Desfalques: titular fora ou "Questionable"/"Day-To-Day" muda handicap e total; avalie o impacto.
+- Desfalques: siga a regra de DESFALQUES acima. Um titular fora já está na linha da Pinnacle; "Questionable"/"Day-To-Day" é dúvida,
+  só baixa a confiança.
 - Casa x fora, últimos 10 e sequência; regressão à média quando a fase recente destoa muito da temporada.
 - Use a projeção do modelo BPI da ESPN como 2ª opinião no vencedor (confiança média).
 - Necessidade na tabela: briga por playoffs/play-in aumenta a intensidade; time fora da briga no fim da temporada
