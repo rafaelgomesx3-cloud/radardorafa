@@ -451,7 +451,7 @@
     "p_modelo": 0.3004,
     "series": 23,
     "melhor_de": 5,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [
@@ -492,7 +492,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [],
@@ -566,7 +566,7 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [
@@ -632,7 +632,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [],
@@ -656,7 +656,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [],
@@ -680,7 +680,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [],
@@ -704,7 +704,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [],
@@ -712,7 +712,7 @@
  },
  "1030308189": {
   "liga": "United21",
-  "inicio": "2026-12-24T11:30:00Z",
+  "inicio": "2026-12-23T14:10:00Z",
   "casa": "Passion Academy",
   "fora": "Esport Academy Copenhagen",
   "fotos": [
@@ -728,7 +728,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T08:47Z"
+    "ate": "2026-12-23T08:57Z"
    }
   ],
   "valor": [],
@@ -823,7 +823,7 @@
   "valor": [],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T08:47Z",
+   "hora": "2026-12-23T08:57Z",
    "odds": [
     1.08,
     7.0
@@ -862,7 +862,24 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T08:57Z",
+   "odds": [
+    1.74,
+    2.04
+   ],
+   "dados": {
+    "eventId": 1030317039,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798015740207
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030317040": {
   "liga": "MySkill LG UltraGear",
@@ -886,6 +903,20 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T08:57Z",
+   "odds": null,
+   "dados": {
+    "eventId": 1030317040,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798015940864
+    },
+    "liveStatistics": []
+   }
+  }
  }
 }
