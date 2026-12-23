@@ -104,7 +104,10 @@
    }
   ],
   "valor": [],
-  "resultado": null,
+  "resultado": {
+   "lado": 0,
+   "fonte": "provavel"
+  },
   "vivo": {
    "hora": "2026-12-23T06:54Z",
    "odds": [
@@ -145,7 +148,10 @@
    }
   ],
   "valor": [],
-  "resultado": null,
+  "resultado": {
+   "lado": 1,
+   "fonte": "provavel"
+  },
   "vivo": {
    "hora": "2026-12-23T07:04Z",
    "odds": [
@@ -509,7 +515,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:21Z"
+    "ate": "2026-12-23T14:31Z"
    }
   ],
   "valor": [],
@@ -583,7 +589,7 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:21Z"
+    "ate": "2026-12-23T14:31Z"
    }
   ],
   "valor": [
@@ -683,7 +689,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:21Z"
+    "ate": "2026-12-23T14:31Z"
    }
   ],
   "valor": [],
@@ -813,7 +819,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:21Z"
+    "ate": "2026-12-23T14:31Z"
    }
   ],
   "valor": [],
@@ -837,7 +843,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T14:21Z"
+    "ate": "2026-12-23T14:31Z"
    }
   ],
   "valor": [],
@@ -1158,10 +1164,10 @@
   "valor": [],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T14:21Z",
+   "hora": "2026-12-23T14:31Z",
    "odds": [
-    1.18,
-    4.5
+    1.08,
+    7.0
    ],
    "dados": {
     "eventId": 1030320513,
