@@ -365,12 +365,12 @@ def dividir_basquete(cfg, novas):
                 p["stake_pct"] = round(p["stake"] / cfg["banca"], 4)
 
 
-def anotar_cortadas(ps):
-    """Basquete pré-jogo cortado pelas vagas do jogo: só anota (sem resultado), para comparar com a regra antiga."""
+def anotar_cortadas(ps, motivo="vagas do jogo"):
+    """Basquete pré-jogo cortado pelas vagas do jogo ou do dia: só anota (sem resultado), para comparar com a regra antiga."""
     try:
         d = json.loads(PRE_CORTADAS.read_text(encoding="utf-8")) if PRE_CORTADAS.exists() else []
         vistas = {chave_fech(p) for p in d}
-        novas = [dict(p) for p in ps if chave_fech(p) not in vistas]
+        novas = [dict(p, cortada_por=motivo) for p in ps if chave_fech(p) not in vistas]
         if novas:
             PRE_CORTADAS.write_text(json.dumps(d + novas, ensure_ascii=False, indent=1), encoding="utf-8")
     except Exception as e:
@@ -475,21 +475,6 @@ def confirmadas_basquete(apostas, cfg):
     return out
 
 
-_NBA_DIA = {}
-
-
-def reserva_nba(cfg, dia):
-    """Vagas do dia guardadas para depois da escalação da NBA (0 em dia sem NBA; se a ESPN falhar, guarda)."""
-    n = int(cfg.get("nba_pos_escalacao_vagas", 2)) if cfg.get("nba_pos_escalacao", True) else 0
-    if n and dia not in _NBA_DIA:
-        try:
-            import analista
-            _NBA_DIA[dia] = bool(analista.jogos_nba(datetime.fromisoformat(dia)))
-        except Exception:
-            _NBA_DIA[dia] = True
-    return n if n and _NBA_DIA[dia] else 0
-
-
 def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.utc)):
     """Indicações da NBA depois da escalação (pedido do usuário, 22/12/2026): com a lista oficial dos dois times publicada e o
     preço da Pinnacle RENOVADO (a cópia dela pode ter até 15 min e ser anterior à escalação), procura valor na Unibet com as
@@ -570,14 +555,16 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
         if not livre(p):
             ocupa(p)
     teto_dia, pos_esc = int(cfg.get("basquete_max_dia", 5)), lambda p: p.get("busca") == "pos_escalacao"
-    antes = {}  # dia -> apostas que não são pós-escalação (as reservadas ficam para depois da escalação da NBA)
+    # pós-escalação da NBA: vagas EXTRAS além das normais (usuário, 22/12/2026: nada fica reservado, para não perder oportunidade)
+    extras = int(cfg.get("nba_pos_escalacao_vagas", 2)) if cfg.get("nba_pos_escalacao", True) else 0
+    antes = {}  # dia -> apostas que não são pós-escalação
     for p in basq:
         if not livre(p) and not pos_esc(p):
             antes[dia_br(p)] = antes.get(dia_br(p), 0) + 1
 
     def tem_vaga(p):
         d = dia_br(p)
-        return dia.get(d, 0) < teto_dia and (pos_esc(p) or antes.get(d, 0) < teto_dia - reserva_nba(cfg, d))
+        return dia.get(d, 0) < teto_dia + extras if pos_esc(p) else antes.get(d, 0) < teto_dia
     disputa = [p for p in basq if livre(p)]
     # apostas anteriores à regra não têm ev_pinnacle: saem, e voltam na coleta se ainda valerem
     boas = [p for p in disputa if p.get("ev_pinnacle") is not None and p["ev_pinnacle"] >= cfg["ev_minimo"] and posicao(p) not in pos]
@@ -594,6 +581,7 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     dividir_basquete(cfg, ficam)
     cortar = [p for p in disputa if not any(p is x for x in ficam)]
     anotar_cortadas([p for p in boas if not any(p is x for x in escolhidas)])
+    anotar_cortadas([p for p in escolhidas if not any(p is x for x in ficam)], "vagas do dia")
     if cortar:
         print(f"Basquete: {len(cortar)} aposta(s) fora das mais fortes do dia")
     ids = {id(p) for p in cortar}
