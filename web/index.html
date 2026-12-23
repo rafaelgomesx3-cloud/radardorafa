@@ -34,27 +34,10 @@
   dialog { border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--tx); width:min(860px,94vw); padding:16px }
   dialog::backdrop { background:#0008 } dialog textarea { width:100%; height:48vh; font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px }
   footer { padding:6px 20px 22px; text-align:center; font-size:12px; color:var(--mut) } footer p { margin:0 } footer a { color:inherit }
-  /* aba Jogos */
-  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px } .chips button { border:1px solid var(--bd); background:var(--card); color:var(--tx); font:inherit; padding:6px 12px; border-radius:16px; cursor:pointer }
-  .chips button[aria-pressed=true] { background:var(--ac); border-color:var(--ac); color:#fff } .chips .sep { width:1px; background:var(--bd); margin:0 4px }
-  #vJogos h2 { font-size:14px; margin:18px 0 8px } .jgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:10px; align-items:start }
-  .jogo { background:var(--card); border:1px solid var(--bd); border-radius:10px; overflow:hidden } .jogo.meu { border-color:var(--ac) }
-  .jtopo { display:block; width:100%; text-align:left; background:none; border:0; color:inherit; font:inherit; padding:10px 12px; cursor:pointer } .jtopo:focus-visible, .chips button:focus-visible { outline:2px solid var(--ac); outline-offset:-2px }
-  .jhora { display:flex; gap:6px; font-size:12px; margin-bottom:6px } .jseta { margin-left:auto; color:var(--mut) } .pulso { color:var(--bad) } .pulso::before { content:"● " }
-  .jtime { display:flex; align-items:center; gap:8px; padding:3px 0 } .jtime img, .jsem { width:22px; height:22px; object-fit:contain; flex:none } .jsem { border-radius:50%; background:var(--bd) }
-  .jtime span { flex:1; min-width:0; overflow-wrap:anywhere } .jtime b { font-size:17px; font-variant-numeric:tabular-nums }
-  .jbets { list-style:none; margin:0; padding:0 12px 8px } .jbets li { display:flex; justify-content:space-between; gap:10px; padding:6px 0 6px 8px; border-top:1px solid var(--bd); border-left:3px solid var(--bd); margin-top:4px }
-  .jbets li.ok { border-left-color:var(--ok) } .jbets li.bad { border-left-color:var(--bad) } .jbets small { display:block; color:var(--mut) } .jsit { text-align:right; font-size:12px; max-width:48% } .ok .jsit { color:var(--ok) } .bad .jsit { color:var(--bad) }
-  .jdet { border-top:1px solid var(--bd); padding:10px 12px; font-size:13px } .jtw { overflow-x:auto } .cel .jper, .jper { display:table; border:0; font-size:12px; margin-bottom:8px } .cel .jper thead { display:table-header-group } .cel .jper tbody { display:table-row-group }
-  .cel .jper tr { display:table-row } .cel .jper td, .jper td, .jper th { display:table-cell; padding:4px 6px; text-align:center; cursor:auto } .cel .jper td:first-child, .jper td:first-child { text-align:left; white-space:normal }
-  .jgols { list-style:none; margin:0 0 8px; padding:0 } .jgols .f { text-align:right } .jest { display:grid; grid-template-columns:1fr auto 1fr; gap:2px 8px; margin-bottom:7px } .jest span:nth-child(3) { text-align:right }
-  .jest > i { grid-column:1/-1; height:4px; border-radius:2px; background:var(--bd); overflow:hidden } .jest i i { display:block; height:100%; background:var(--ac) } .jlink { color:var(--ac) }
-  @media (prefers-reduced-motion:no-preference) { .mudou { animation:mudou 2.5s } @keyframes mudou { from { background:var(--warn) } } }
   /* modo celular: botão no cabeçalho; cada aposta vira um cartão */
   .cel header { position:static; padding:12px; gap:8px } .cel h1 { margin:0 } .cel .geral { order:1; width:100% }
   .cel .acoes { flex-wrap:wrap; justify-content:flex-end } .cel #status { display:none }
   .cel nav { order:2; width:100%; display:grid; grid-template-rows:auto auto; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px } .cel nav button { padding:10px 4px }
-  .cel nav #bJogos { grid-row:span 2 } .cel .chips button { min-height:40px } .cel .jgrid { grid-template-columns:minmax(0,1fr) }
   .cel main { padding:12px; max-width:520px } .cel button.b { min-height:40px }
   .cel .tiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px } .cel .tile { padding:8px 12px } .cel .tile b { font-size:17px }
   .cel .filtros { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) } .cel .filtros select { width:100%; min-height:42px; font-size:16px }
@@ -76,21 +59,12 @@
   <nav><button data-esp="Futebol" data-modo="pre" class="on">⚽ Pré-jogo</button><button data-esp="Futebol" data-modo="aovivo">⚽ Ao vivo</button>
     <button data-esp="Basquete" data-modo="pre">🏀 Pré-jogo</button><button data-esp="Basquete" data-modo="aovivo">🏀 Ao vivo</button>
     <button data-esp="Tênis" data-modo="pre">🎾 Pré-jogo</button><button data-esp="Tênis" data-modo="aovivo">🎾 Ao vivo</button>
-    <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button>
-    <button data-esp="Jogos" data-modo="hoje" id="bJogos">📺 Jogos</button></nav>
+    <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button></nav>
   <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bCel" aria-pressed="false">📱 Modo celular</button><button class="b" id="bAtualizar">Atualizar</button><button class="b hid" id="bSair">Sair</button></div>
 </header>
 <main>
   <div class="aviso hid" id="posEsc"></div>
-  <div id="vJogos" class="hid">
-    <div class="tiles" id="jTiles"></div>
-    <div class="chips"><button data-dia="-1">Ontem</button><button data-dia="0" aria-pressed="true">Hoje</button><button data-dia="1">Amanhã</button><span class="sep"></span>
-      <button data-f="todos" aria-pressed="true">Todos</button><button data-f="vivo">Ao vivo</button><button data-f="meus">Com aposta</button><button data-f="fim">Encerrados</button><span class="sep"></span>
-      <button data-e="" aria-pressed="true">Todos os esportes</button><button data-e="Futebol">⚽ Futebol</button><button data-e="Basquete">🏀 Basquete</button></div>
-    <p class="mut" id="jAviso" role="status"></p><div id="jLista"></div>
-    <p class="mut">Toque no jogo para ver períodos, gols e estatísticas. O placar se atualiza a cada 30 segundos com a aba aberta e pode atrasar em relação à TV; vale o resultado da planilha. Fontes: ESPN e EuroLeague.</p>
-  </div>
-  <div id="vPlan"><div class="tiles" id="pTiles"></div>
+  <div class="tiles" id="pTiles"></div>
   <div class="filtros">
     <button class="b" id="pCsv">Baixar esta planilha (Excel / Google Planilhas)</button>
     <select id="pDia" title="Dia do jogo (pré-jogo) ou do alerta (ao vivo), no horário de Brasília. Abre sempre em Hoje; escolha outro dia para ver os anteriores."><option value="hoje">Hoje</option></select>
@@ -101,7 +75,7 @@
     <select id="pIa"><option value="">Qualquer veredito da IA</option><option value="APOSTAR">IA: apostar</option><option value="NAO">IA: não apostar</option><option value="-">Sem parecer da IA</option></select>
   </div>
   <div class="tw"><table><thead id="ph"></thead><tbody id="pb"></tbody></table></div>
-  <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. A página abre com os jogos de hoje; para ver dias anteriores, use o filtro de dias. O total no topo soma todos os dias. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p></div>
+  <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. A página abre com os jogos de hoje; para ver dias anteriores, use o filtro de dias. O total no topo soma todos os dias. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
 </main>
 <footer><p class="copyright-notice">&copy; 2026 radar do rafa. Todos os direitos reservados.</p></footer>
 <script>
@@ -124,8 +98,8 @@ const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 let planilha = [], todas = [], modo = "pre", esporte = "Futebol";
 const espDe = p => p.esporte || "Futebol";
 const doEsporte = p => esporte === "Outros" ? !["Futebol", "Basquete", "Tênis"].includes(espDe(p)) : espDe(p) === esporte;
-const mercNome = (m, esp = esporte) => esp === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m)
-  : esp === "Tênis" ? ({h2h: "Vencedor", totals: "Total de games", spreads: "Handicap de games"}[m] || m) : (MERC[m] || m);
+const mercNome = m => esporte === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m)
+  : esporte === "Tênis" ? ({h2h: "Vencedor", totals: "Total de games", spreads: "Handicap de games"}[m] || m) : (MERC[m] || m);
 const minNome = p => /^\d+$/.test(String(p.minuto)) ? p.minuto + "'" : p.minuto;
 const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n title='Odd anotada contra a odd justa da Pinnacle no fechamento (~10 min antes do jogo). Positivo = bateu o mercado.'>CLV</th><th class=n>Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>",
   aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Entrada</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>"};
@@ -138,9 +112,6 @@ function lerArq(nome) {
   return _lidas[nome].p.then(r => r.clone());
 }
 async function carregar() {
-  const j = esporte === "Jogos";
-  $("#vJogos").classList.toggle("hid", !j); $("#vPlan").classList.toggle("hid", j);
-  if (j) return Jogos.abrir();
   $("#status").textContent = "carregando...";
   try {
     const arq = (esporte === "Tênis" ? "planilha_tenis" : "planilha") + (modo === "pre" ? "" : "_aovivo");
@@ -240,9 +211,6 @@ function render() {
     <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
     : `<tr><td colspan="13" class="mut">${fd === "hoje" ? "Nenhum jogo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nada anotado com esses filtros."}</td></tr>`;
 }
-</script>
-<script src="jogos.js?v=1"></script>
-<script>
 ["#pDia", "#pLinhas", "#pFiltro", "#pMercado", "#pIa", "#pTipo"].forEach(s => $(s).oninput = render);
 function escolher(b) {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
