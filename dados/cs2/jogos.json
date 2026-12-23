@@ -49,7 +49,24 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T06:54Z",
+   "odds": [
+    1.47,
+    2.6
+   ],
+   "dados": {
+    "eventId": 1030290756,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798008604305
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030290757": {
   "liga": "MySkill LG UltraGear",
@@ -87,7 +104,24 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T06:54Z",
+   "odds": [
+    1.03,
+    10.5
+   ],
+   "dados": {
+    "eventId": 1030290757,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798007452525
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030290758": {
   "liga": "MySkill LG UltraGear",
@@ -111,7 +145,24 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T06:54Z",
+   "odds": [
+    6.5,
+    1.09
+   ],
+   "dados": {
+    "eventId": 1030290758,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798007507512
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030290759": {
   "liga": "MySkill LG UltraGear",
@@ -135,11 +186,28 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-23T06:54Z",
+   "odds": [
+    1.18,
+    4.4
+   ],
+   "dados": {
+    "eventId": 1030290759,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798007466697
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030298707": {
   "liga": "European Pro League",
-  "inicio": "2026-12-23T09:15:00Z",
+  "inicio": "2026-12-23T09:10:00Z",
   "casa": "Fire Flux Esports",
   "fora": "Natus Vincere Junior",
   "fotos": [
@@ -273,6 +341,22 @@
     "p_modelo": 0.3004,
     "series": 23,
     "melhor_de": 5
+   },
+   {
+    "hora": "2026-12-23T06:54Z",
+    "uni": [
+     1.76,
+     2.02
+    ],
+    "pin": [
+     1.714,
+     2.15
+    ],
+    "idade_pin": 545.0,
+    "p_pin": 0.5592,
+    "p_modelo": 0.3004,
+    "series": 23,
+    "melhor_de": 5
    }
   ],
   "valor": [
@@ -305,7 +389,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T06:23Z"
+    "ate": "2026-12-23T06:54Z"
    }
   ],
   "valor": [],
@@ -348,7 +432,8 @@
     "p_pin": 0.3439,
     "p_modelo": 0.47,
     "series": 11,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-23T06:54Z"
    }
   ],
   "valor": [],
@@ -375,7 +460,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T06:23Z"
+    "ate": "2026-12-23T06:54Z"
    }
   ],
   "valor": [],
@@ -383,7 +468,7 @@
  },
  "1030308197": {
   "liga": "United21",
-  "inicio": "2026-12-23T09:15:00Z",
+  "inicio": "2026-12-23T09:10:00Z",
   "casa": "The Chosen Few",
   "fora": "Fortress Esport",
   "fotos": [
@@ -399,7 +484,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T06:23Z"
+    "ate": "2026-12-23T06:54Z"
    }
   ],
   "valor": [],
@@ -407,7 +492,7 @@
  },
  "1030308198": {
   "liga": "United21",
-  "inicio": "2026-12-23T11:30:00Z",
+  "inicio": "2026-12-23T11:40:00Z",
   "casa": "VOIT",
   "fora": "Invicta",
   "fotos": [
@@ -423,7 +508,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T06:23Z"
+    "ate": "2026-12-23T06:54Z"
    }
   ],
   "valor": [],
@@ -431,7 +516,7 @@
  },
  "1030311507": {
   "liga": "Streamers Battle",
-  "inicio": "2026-12-23T12:00:00Z",
+  "inicio": "2026-12-23T12:10:00Z",
   "casa": "VladR",
   "fora": "Team Shadowkek",
   "fotos": [
@@ -447,7 +532,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T06:23Z"
+    "ate": "2026-12-23T06:54Z"
    }
   ],
   "valor": [],
@@ -471,7 +556,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T06:23Z"
+    "ate": "2026-12-23T06:54Z"
    }
   ],
   "valor": [],
