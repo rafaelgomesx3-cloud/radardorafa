@@ -1,12 +1,13 @@
 {
  "dia": "2026-12-22",
- "usadas": 10,
+ "usadas": 14,
  "futebol": 2,
  "jogos": {
   "k1028562695": 2,
   "k1028562683": 4,
   "k1028562684": 2,
-  "k1028239157": 2
+  "k1028239157": 2,
+  "k1028754425": 4
  },
  "log": [
   {
@@ -450,6 +451,58 @@
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-23T00:48:18",
+   "esporte": "Basquete",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "mercado": "spreads",
+   "selecao": "Washington Wizards -3.5",
+   "odd": 2.2,
+   "ev_velho": 0.1196,
+   "idade_velha": 453,
+   "ev_novo": 0.1738,
+   "idade_nova": 12,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T00:48:18",
+   "esporte": "Basquete",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "mercado": "spreads",
+   "selecao": "Washington Wizards -2.5",
+   "odd": 2.05,
+   "ev_velho": 0.1064,
+   "idade_velha": 453,
+   "ev_novo": 0.1585,
+   "idade_nova": 12,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T00:48:18",
+   "esporte": "Basquete",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "mercado": "spreads",
+   "selecao": "Washington Wizards -1.5",
+   "odd": 1.91,
+   "ev_velho": 0.0989,
+   "idade_velha": 453,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-23T00:48:18",
+   "esporte": "Basquete",
+   "jogo": "Washington Wizards x Toronto Raptors",
+   "mercado": "h2h",
+   "selecao": "Washington Wizards",
+   "odd": 1.81,
+   "ev_velho": 0.0677,
+   "idade_velha": 453,
+   "ev_novo": 0.1114,
+   "idade_nova": 13,
+   "alertou": true
   }
  ]
 }
