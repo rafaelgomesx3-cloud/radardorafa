@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-22T15:45:13.513507+00:00",
+ "atualizado": "2026-12-23T09:47:34.715407+00:00",
  "demo": false,
- "eventos_analisados": 78,
+ "eventos_analisados": 22,
  "esportes": [],
  "apostas": [
   {
@@ -62,40 +62,7 @@
     "p_final": 0.5457,
     "ev_ajustado": -0.0287,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
-      "[alta] Victor Wembanyama (31.9 pts e 12.5 reb por jogo) está confirmado e lidera o San Antonio Spurs (25-6).",
-      "[alta] Brooklyn Nets possui defesa frágil sofrendo 114.8 pontos por 100 posses na temporada."
-     ],
-     "analise": "O confronto coloca frente a frente a forte eficiência ofensiva do San Antonio Spurs (115.1/100 posses) e a frágil defesa do Brooklyn Nets (114.8 sofridos/100 posses). Com ritmo de jogo projetado em 100.5 posses e a presença do cestinha Wembanyama, a tendência é de pontuação alta. Os desfalques de De'Aaron Fox e Keldon Johnson reduzem a profundidade dos Spurs, mas não alteram o teto ofensivo principal. A projeção matemática de 224 pontos totais favorece as linhas de Over em relação às cotações oferecidas.",
-     "desfalques": {
-      "San Antonio Spurs": [
-       "De'Aaron Fox",
-       "Keldon Johnson"
-      ],
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "san antonio spurs",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.78,
-     "prob_final": 0.58,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.76,
-     "resumo": "Proposta Marginal (prob 58%): ritmo de 100.5 posses dá EV positivo na linha de 214.5.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-23T07:28:05.947749+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
      "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
@@ -113,28 +80,14 @@
      "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_eficiencia": [
      "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
      "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
      "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
     ],
     "basq_descanso": [
      "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
@@ -144,15 +97,15 @@
      "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
      "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
     ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
     "basq_bpi": [
      "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
     ],
     "basq_h2h": [
      "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_quartos": [
      "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
@@ -161,7 +114,157 @@
     "base_stats": [
      "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
      "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ]
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[alta] [22/12 | NBA.com] Portland Trail Blazers vs Brooklyn Nets Dec 21, 2026 Game - Scores, Stats & Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights",
+     "[alta] [22/12 | The New York Times] Milwaukee Bucks vs San Antonio Spurs Box Score - December 21, 2026 - The Athletic"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total de 224 pontos baseada em eficiência por posse (ESPN)",
+      "Spurs com dois titulares principais fora: De'Aaron Fox e Keldon Johnson (Lesões, ESPN)",
+      "Diferença técnica grande: Spurs superior em ataque/defesa e em boa forma (ESPN)"
+     ],
+     "analise": "A projeção de 224 pontos indica que o Over está abaixo do total esperado, porém as lesões de Fox e Johnson nos Spurs reduzem significativamente o potencial ofensivo, enfraquecendo o Over. Os Nets têm defesa fraca, mas a ausência de dois principais dos Spurs pesa mais. Considerando o risco e o EV negativo, recomenda‑se não apostar nos mercados de total.",
+     "desfalques": {
+      "San Antonio Spurs": [
+       "De'Aaron Fox",
+       "Keldon Johnson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "grande",
+      "superior": "san antonio spurs",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.78,
+     "prob_final": 0.546,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.87,
+     "resumo": "Over 214.5 - NAO APOSTAR: ausência de Fox e Johnson compromete o Over",
+     "fato_contra": "Spurs sem De'Aaron Fox e Keldon Johnson reduzem total esperado (Lesões, ESPN)",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T09:48:15.937081+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "EuroLeague",
+   "jogo": "BC Dubai x Panathinaikos",
+   "inicio": "2026-12-23T16:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028562685",
+   "sport_key": "basketball_euroleague",
+   "casa_time": "BC Dubai",
+   "fora_time": "Panathinaikos",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Panathinaikos -1.5",
+   "odd": 2.33,
+   "odd_justa": 2.27,
+   "prob": 0.4406,
+   "ev": 0.0266,
+   "stake": 50.06,
+   "stake_pct": 0.005,
+   "unidades": 0.5,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "BC Dubai +1.5": 1.719,
+     "Panathinaikos -1.5": 2.16
+    },
+    "prob_justa": {
+     "BC Dubai +1.5": 0.5594,
+     "Panathinaikos -1.5": 0.4406
+    },
+    "melhores": {
+     "BC Dubai +1.5": {
+      "odd": 1.6,
+      "casa": "Unibet (Kambi)"
+     },
+     "Panathinaikos -1.5": {
+      "odd": 2.33,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "analise": {
+    "p_mercado": 0.4406,
+    "p_modelo": null,
+    "p_final": 0.4406,
+    "ev_ajustado": 0.0266,
+    "selo": "confirmada",
+    "contexto_tabela": [
+     "Dubai Basketball: 5º na EuroLeague (12-6, 18/38 jogos) - defendendo vaga direta nos playoffs (2 jogo(s) sobre o 7º)",
+     "Panathinaikos AKTOR Athens: 3º na EuroLeague (13-5, 18/38 jogos)"
+    ],
+    "basq_quartos": [
+     "Dubai Basketball (em casa, 8 jogos): marca Q1 20.8 Q2 22.4 Q3 23.0 Q4 18.1 | sofre Q1 19.8 Q2 20.8 Q3 20.0 Q4 22.5 | melhor quarto Q3 (+3.0 de saldo), pior Q4 (-4.4) | 1º tempo 43.1 x 2º tempo 41.1 pts (liga: 43.4 x 43.1)",
+     "Panathinaikos AKTOR Athens (fora, 8 jogos): marca Q1 21.1 Q2 20.5 Q3 17.5 Q4 23.6 | sofre Q1 18.1 Q2 20.6 Q3 16.8 Q4 22.0 | melhor quarto Q1 (+3.0 de saldo), pior Q2 (-0.1) | 1º tempo 41.6 x 2º tempo 41.1 pts (liga: 43.4 x 43.1)"
+    ],
+    "basq_euroleague": [
+     "Dubai Basketball: 5-3 em casa | últimos 5: DVVDV",
+     "Panathinaikos AKTOR Athens: 6-2 fora | últimos 5: VVVDV",
+     "Árbitros: PEREZ, EMILIO, LATISEVS, OLEGS, CELIK, HUSEYIN"
+    ],
+    "base_stats": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [22/12 | ESPN] Panathinaikos 3-1 Iraklis (20 Dec, 2026) Team Stats",
+     "[alta] [20/12 | BBC] Panathinaikos vs Iraklis 1908: Greek Super League stats & head-to-head",
+     "[alta] [20/12 | ESPN] Asteras Trip vs. Panathinaikos (10 Jan, 2027) Live Score",
+     "[alta] [20/12 | ESPN] Iraklis 1-2 Panathinaikos (8 Nov, 2026) Player Stats",
+     "[média] [19/12 | Diario AS] Line up Nordsjaelland vs Panathinaikos, Conference League 2026/2027"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Panathinaikos tem recorde fora de casa de 6-2 (EuroLeague API oficial) [alta]",
+      "Dubai Basketball tem pior desempenho no 4º quarto em casa (18.1 pontos marcados, 22.5 sofridos) enquanto Panathinaikos marca 23.6 e sofre 22.0 no 4º quarto (ESPN) [alta]",
+      "Probabilidade de mercado (Shin) para Panathinaikos -1.5 é 44.1% com EV ajustado +2.7% (dados fornecidos) [alta]"
+     ],
+     "analise": "Panathinaikos demonstra maior eficiência fora, com melhor recorde e desempenho no último quarto, enquanto Dubai tem fraqueza no 4º período em casa. O ajuste de probabilidade eleva a chance de cobertura acima da odd implícita (42,9%). Não há desfalques relevantes que reduzam o valor da aposta.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "panathinaikos",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.33,
+     "prob_final": 0.48,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.33,
+     "resumo": "Aposta recomendada: Panathinaikos -1.5 (odd 2.33) com EV positivo",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T09:47:55.477955+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -222,40 +325,7 @@
     "p_final": 0.5691,
     "ev_ajustado": -0.0269,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
-      "[alta] Victor Wembanyama (31.9 pts e 12.5 reb por jogo) está confirmado e lidera o San Antonio Spurs (25-6).",
-      "[alta] Brooklyn Nets possui defesa frágil sofrendo 114.8 pontos por 100 posses na temporada."
-     ],
-     "analise": "O confronto coloca frente a frente a forte eficiência ofensiva do San Antonio Spurs (115.1/100 posses) e a frágil defesa do Brooklyn Nets (114.8 sofridos/100 posses). Com ritmo de jogo projetado em 100.5 posses e a presença do cestinha Wembanyama, a tendência é de pontuação alta. Os desfalques de De'Aaron Fox e Keldon Johnson reduzem a profundidade dos Spurs, mas não alteram o teto ofensivo principal. A projeção matemática de 224 pontos totais favorece as linhas de Over em relação às cotações oferecidas.",
-     "desfalques": {
-      "San Antonio Spurs": [
-       "De'Aaron Fox",
-       "Keldon Johnson"
-      ],
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "san antonio spurs",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.71,
-     "prob_final": 0.6,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.7,
-     "resumo": "Proposta Boa (prob 60%): valor presente com projeção de 224 pts superando a linha de 213.5.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-23T07:28:05.947731+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
      "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
@@ -273,28 +343,14 @@
      "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_eficiencia": [
      "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
      "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
      "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
     ],
     "basq_descanso": [
      "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
@@ -304,15 +360,15 @@
      "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
      "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
     ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
     "basq_bpi": [
      "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
     ],
     "basq_h2h": [
      "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_quartos": [
      "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
@@ -321,7 +377,52 @@
     "base_stats": [
      "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
      "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ]
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[alta] [22/12 | NBA.com] Portland Trail Blazers vs Brooklyn Nets Dec 21, 2026 Game - Scores, Stats & Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights",
+     "[alta] [22/12 | The New York Times] Milwaukee Bucks vs San Antonio Spurs Box Score - December 21, 2026 - The Athletic"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total de 224 pontos baseada em eficiência por posse (ESPN)",
+      "Spurs com dois titulares principais fora: De'Aaron Fox e Keldon Johnson (Lesões, ESPN)",
+      "Diferença técnica grande: Spurs superior em ataque/defesa e em boa forma (ESPN)"
+     ],
+     "analise": "A projeção de 224 pontos indica que o Over está abaixo do total esperado, porém as lesões de Fox e Johnson nos Spurs reduzem significativamente o potencial ofensivo, enfraquecendo o Over. Os Nets têm defesa fraca, mas a ausência de dois principais dos Spurs pesa mais. Considerando o risco e o EV negativo, recomenda‑se não apostar nos mercados de total.",
+     "desfalques": {
+      "San Antonio Spurs": [
+       "De'Aaron Fox",
+       "Keldon Johnson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "grande",
+      "superior": "san antonio spurs",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.71,
+     "prob_final": 0.569,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.79,
+     "resumo": "Over 213.5 - NAO APOSTAR: lesões chave nos Spurs diminuem chance de total acima",
+     "fato_contra": "Spurs sem De'Aaron Fox e Keldon Johnson reduzem total esperado (Lesões, ESPN)",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T09:48:15.937066+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -382,40 +483,7 @@
     "p_final": 0.522,
     "ev_ajustado": -0.0344,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
-      "[alta] Victor Wembanyama (31.9 pts e 12.5 reb por jogo) está confirmado e lidera o San Antonio Spurs (25-6).",
-      "[alta] Brooklyn Nets possui defesa frágil sofrendo 114.8 pontos por 100 posses na temporada."
-     ],
-     "analise": "O confronto coloca frente a frente a forte eficiência ofensiva do San Antonio Spurs (115.1/100 posses) e a frágil defesa do Brooklyn Nets (114.8 sofridos/100 posses). Com ritmo de jogo projetado em 100.5 posses e a presença do cestinha Wembanyama, a tendência é de pontuação alta. Os desfalques de De'Aaron Fox e Keldon Johnson reduzem a profundidade dos Spurs, mas não alteram o teto ofensivo principal. A projeção matemática de 224 pontos totais favorece as linhas de Over em relação às cotações oferecidas.",
-     "desfalques": {
-      "San Antonio Spurs": [
-       "De'Aaron Fox",
-       "Keldon Johnson"
-      ],
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "san antonio spurs",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.85,
-     "prob_final": 0.55,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.86",
-     "odd_minima": 1.86,
-     "resumo": "Proposta Marginal (prob 55%): valor justo no Over 215.5 exige odd a partir de 1.86.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-23T07:28:05.947756+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
      "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
@@ -433,28 +501,14 @@
      "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_eficiencia": [
      "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
      "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
      "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
     ],
     "basq_descanso": [
      "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
@@ -464,15 +518,15 @@
      "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
      "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
     ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
     "basq_bpi": [
      "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
     ],
     "basq_h2h": [
      "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_quartos": [
      "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
@@ -481,7 +535,52 @@
     "base_stats": [
      "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
      "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ]
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[alta] [22/12 | NBA.com] Portland Trail Blazers vs Brooklyn Nets Dec 21, 2026 Game - Scores, Stats & Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights",
+     "[alta] [22/12 | The New York Times] Milwaukee Bucks vs San Antonio Spurs Box Score - December 21, 2026 - The Athletic"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total de 224 pontos baseada em eficiência por posse (ESPN)",
+      "Spurs com dois titulares principais fora: De'Aaron Fox e Keldon Johnson (Lesões, ESPN)",
+      "Diferença técnica grande: Spurs superior em ataque/defesa e em boa forma (ESPN)"
+     ],
+     "analise": "A projeção de 224 pontos indica que o Over está abaixo do total esperado, porém as lesões de Fox e Johnson nos Spurs reduzem significativamente o potencial ofensivo, enfraquecendo o Over. Os Nets têm defesa fraca, mas a ausência de dois principais dos Spurs pesa mais. Considerando o risco e o EV negativo, recomenda‑se não apostar nos mercados de total.",
+     "desfalques": {
+      "San Antonio Spurs": [
+       "De'Aaron Fox",
+       "Keldon Johnson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "grande",
+      "superior": "san antonio spurs",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.85,
+     "prob_final": 0.522,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.95,
+     "resumo": "Over 215.5 - NAO APOSTAR: lesões críticas nos Spurs diminuem o total",
+     "fato_contra": "Spurs sem De'Aaron Fox e Keldon Johnson reduzem total esperado (Lesões, ESPN)",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T09:48:15.937087+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -542,40 +641,7 @@
     "p_final": 0.4976,
     "ev_ajustado": -0.0397,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
-      "[alta] Victor Wembanyama (31.9 pts e 12.5 reb por jogo) está confirmado e lidera o San Antonio Spurs (25-6).",
-      "[alta] Brooklyn Nets possui defesa frágil sofrendo 114.8 pontos por 100 posses na temporada."
-     ],
-     "analise": "O confronto coloca frente a frente a forte eficiência ofensiva do San Antonio Spurs (115.1/100 posses) e a frágil defesa do Brooklyn Nets (114.8 sofridos/100 posses). Com ritmo de jogo projetado em 100.5 posses e a presença do cestinha Wembanyama, a tendência é de pontuação alta. Os desfalques de De'Aaron Fox e Keldon Johnson reduzem a profundidade dos Spurs, mas não alteram o teto ofensivo principal. A projeção matemática de 224 pontos totais favorece as linhas de Over em relação às cotações oferecidas.",
-     "desfalques": {
-      "San Antonio Spurs": [
-       "De'Aaron Fox",
-       "Keldon Johnson"
-      ],
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "san antonio spurs",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.93,
-     "prob_final": 0.53,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.93,
-     "resumo": "Proposta Sem valor (prob 53%): linha de 216.5 atinge odd mínima de valor para entrada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-23T07:28:05.947761+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
      "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
@@ -593,28 +659,14 @@
      "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_eficiencia": [
      "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
      "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
      "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
     ],
     "basq_descanso": [
      "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
@@ -624,15 +676,15 @@
      "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
      "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
     ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
     "basq_bpi": [
      "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
     ],
     "basq_h2h": [
      "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_quartos": [
      "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
@@ -641,7 +693,52 @@
     "base_stats": [
      "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
      "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ]
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[alta] [22/12 | NBA.com] Portland Trail Blazers vs Brooklyn Nets Dec 21, 2026 Game - Scores, Stats & Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights",
+     "[alta] [22/12 | The New York Times] Milwaukee Bucks vs San Antonio Spurs Box Score - December 21, 2026 - The Athletic"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total de 224 pontos baseada em eficiência por posse (ESPN)",
+      "Spurs com dois titulares principais fora: De'Aaron Fox e Keldon Johnson (Lesões, ESPN)",
+      "Diferença técnica grande: Spurs superior em ataque/defesa e em boa forma (ESPN)"
+     ],
+     "analise": "A projeção de 224 pontos indica que o Over está abaixo do total esperado, porém as lesões de Fox e Johnson nos Spurs reduzem significativamente o potencial ofensivo, enfraquecendo o Over. Os Nets têm defesa fraca, mas a ausência de dois principais dos Spurs pesa mais. Considerando o risco e o EV negativo, recomenda‑se não apostar nos mercados de total.",
+     "desfalques": {
+      "San Antonio Spurs": [
+       "De'Aaron Fox",
+       "Keldon Johnson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "grande",
+      "superior": "san antonio spurs",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.93,
+     "prob_final": 0.498,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.05,
+     "resumo": "Over 216.5 - NAO APOSTAR: falta de Fox e Johnson reduz expectativa de pontos",
+     "fato_contra": "Spurs sem De'Aaron Fox e Keldon Johnson reduzem total esperado (Lesões, ESPN)",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T09:48:15.937090+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -702,40 +799,7 @@
     "p_final": 0.4735,
     "ev_ajustado": -0.0435,
     "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "[alta] Projeção de eficiência cruzada (ESPN) indica total de 224 pontos no jogo com ritmo de 100.5 posses.",
-      "[alta] Victor Wembanyama (31.9 pts e 12.5 reb por jogo) está confirmado e lidera o San Antonio Spurs (25-6).",
-      "[alta] Brooklyn Nets possui defesa frágil sofrendo 114.8 pontos por 100 posses na temporada."
-     ],
-     "analise": "O confronto coloca frente a frente a forte eficiência ofensiva do San Antonio Spurs (115.1/100 posses) e a frágil defesa do Brooklyn Nets (114.8 sofridos/100 posses). Com ritmo de jogo projetado em 100.5 posses e a presença do cestinha Wembanyama, a tendência é de pontuação alta. Os desfalques de De'Aaron Fox e Keldon Johnson reduzem a profundidade dos Spurs, mas não alteram o teto ofensivo principal. A projeção matemática de 224 pontos totais favorece as linhas de Over em relação às cotações oferecidas.",
-     "desfalques": {
-      "San Antonio Spurs": [
-       "De'Aaron Fox",
-       "Keldon Johnson"
-      ],
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "san antonio spurs",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.02,
-     "prob_final": 0.5,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.04",
-     "odd_minima": 2.04,
-     "resumo": "Proposta Sem valor (prob 50%): cotação de 2.02 fica ligeiramente abaixo da odd mínima de 2.04.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-23T07:28:05.947766+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Brooklyn Nets: 2026-12-15 W 108-106 fora vs Detroit Pistons; 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers",
      "San Antonio Spurs: 2026-12-16 W 117-113 fora vs Cleveland Cavaliers; 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks"
@@ -753,28 +817,14 @@
      "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
     ],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
-     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
-     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
-     "[alta] [23/12 | ESPN] Brooklyn Nets 2026-27 Regular Season NBA Schedule",
-     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
-     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs Name Nate Ryan As Spurs Tv Host & Reporter",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
-     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
-     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights"
+    "contexto_tabela": [
+     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
+     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_eficiencia": [
      "Brooklyn Nets: ritmo ~100.0 posses/jogo | ataque 110.5 pts/100 posses | defesa 114.8 sofridos/100 | saldo -4.4/100 | eFG 54.2% | TS 58.3% | 3PT 37.4% | perdas 16.4% das posses | reb. ofensivos 11.1 | lances livres tentados 25.1/jogo",
      "San Antonio Spurs: ritmo ~101.0 posses/jogo | ataque 115.1 pts/100 posses | defesa 105.1 sofridos/100 | saldo +10.0/100 | eFG 53.4% | TS 57.5% | 3PT 34.0% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.1/jogo",
      "PACE do jogo: ~100.5 posses projetadas (Brooklyn Nets 100.0 x San Antonio Spurs 101.0; ritmo médio) -> projeção Brooklyn Nets 108 x 116 San Antonio Spurs = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
     ],
     "basq_descanso": [
      "Brooklyn Nets: último jogo há 2.0 dia(s) | 4 jogo(s) nos últimos 7 dias",
@@ -784,15 +834,15 @@
      "Brooklyn Nets (mandante): 11-18 | em casa 4-10 | fora 7-8 | últimos 10 6-4 | sequência W2 | 110.5 feitos x 114.9 sofridos | posição para playoffs 12",
      "San Antonio Spurs (visitante): 25-6 | em casa 12-4 | fora 13-2 | últimos 10 8-2 | sequência W2 | 116.3 feitos x 106.2 sofridos | posição para playoffs 1"
     ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.2 pontos; 4.3 assistências), Day'Ron Sharpe (8.0 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.5 rebotes), Dylan Harper (19.3 pontos), Stephon Castle (6.9 assistências)"
+    ],
     "basq_bpi": [
      "Modelo BPI da ESPN: mandante 14.8% x visitante 85.2% de vitória"
     ],
     "basq_h2h": [
      "Série da temporada: Series starts 12/23 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "San Antonio Spurs: 1º no Western Conf. (25-6, 31/82 jogos) - briga pelo 1º lugar da conferência (1 jogo(s) à frente)"
     ],
     "basq_quartos": [
      "Brooklyn Nets (em casa, 14 jogos): marca Q1 26.1 Q2 29.3 Q3 25.7 Q4 26.5 | sofre Q1 28.1 Q2 29.4 Q3 30.7 Q4 25.9 | melhor quarto Q4 (+0.6 de saldo), pior Q3 (-5.0) | 1º tempo 55.4 x 2º tempo 52.2 pts (liga: 56.3 x 55.8)",
@@ -801,18 +851,63 @@
     "base_stats": [
      "Brooklyn Nets, últimos 10: 6V, ritmo 98.2 (temporada 100.0), ataque 111.3 (109.7), defesa 107.8 (114.0) por 100 posses, eFG 54.4% (sofre 52.3%), total médio 217.4 pts",
      "San Antonio Spurs, últimos 10: 8V, ritmo 99.5 (temporada 100.4), ataque 110.5 (114.0), defesa 103.3 (104.7) por 100 posses, eFG 52.1% (sofre 49.5%), total médio 214.8 pts"
-    ]
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [21/12 | Yahoo Sports] Nets vs. Trail Blazers game preview: How to watch, injuries, lineups",
+     "[média] [21/12 | Yahoo Sports] Portland Trail Blazers Release Injury Report vs. Brooklyn Nets (Dec. 21)",
+     "[alta] [22/12 | Reuters] Tyler Bilodeau's career game sends Nets to blowout of Blazers",
+     "[alta] [22/12 | NBA.com] Brooklyn Nets vs. Portland Trail Blazers - 1st Half Highlights",
+     "[alta] [22/12 | NBA.com] Portland Trail Blazers vs Brooklyn Nets Dec 21, 2026 Game - Scores, Stats & Highlights",
+     "[média] [21/12 | Yahoo Sports] Spurs Make Major Victor Wembanyama Announcement After Injury Scare",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs to Host Activations Across Europe in Celebration of NBA Paris & Manchester Games 2027",
+     "[alta] [22/12 | NBA.com] Photos: Spurs vs. Milwaukee Bucks | 12/21/26",
+     "[alta] [22/12 | NBA.com] San Antonio Spurs vs. Milwaukee Bucks - 4th Quarter Highlights",
+     "[alta] [22/12 | The New York Times] Milwaukee Bucks vs San Antonio Spurs Box Score - December 21, 2026 - The Athletic"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total de 224 pontos baseada em eficiência por posse (ESPN)",
+      "Spurs com dois titulares principais fora: De'Aaron Fox e Keldon Johnson (Lesões, ESPN)",
+      "Diferença técnica grande: Spurs superior em ataque/defesa e em boa forma (ESPN)"
+     ],
+     "analise": "A projeção de 224 pontos indica que o Over está abaixo do total esperado, porém as lesões de Fox e Johnson nos Spurs reduzem significativamente o potencial ofensivo, enfraquecendo o Over. Os Nets têm defesa fraca, mas a ausência de dois principais dos Spurs pesa mais. Considerando o risco e o EV negativo, recomenda‑se não apostar nos mercados de total.",
+     "desfalques": {
+      "San Antonio Spurs": [
+       "De'Aaron Fox",
+       "Keldon Johnson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "grande",
+      "superior": "san antonio spurs",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.02,
+     "prob_final": 0.473,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.16,
+     "resumo": "Over 217.5 - NAO APOSTAR: lesões de titulares nos Spurs comprometem o Over",
+     "fato_contra": "Spurs sem De'Aaron Fox e Keldon Johnson reduzem total esperado (Lesões, ESPN)",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-23T09:48:15.937116+00:00",
+    "com_escalacao": false
    }
   }
  ],
- "cota_restante": "324",
- "cota_usada": "176",
+ "cota_restante": "303",
+ "cota_usada": "197",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-23T09:02:32.020490+00:00",
-  "revisao": true,
-  "analisadas": 5,
-  "confirmadas": 0,
+  "rodou": "2026-12-23T09:47:34.800086+00:00",
+  "revisao": false,
+  "analisadas": 6,
+  "confirmadas": 1,
   "descartadas": 5
  }
 }
