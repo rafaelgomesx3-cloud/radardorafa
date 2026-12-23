@@ -509,7 +509,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T13:40Z"
+    "ate": "2026-12-23T13:50Z"
    }
   ],
   "valor": [],
@@ -583,7 +583,7 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3,
-    "ate": "2026-12-23T13:40Z"
+    "ate": "2026-12-23T13:50Z"
    }
   ],
   "valor": [
@@ -666,7 +666,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-23T13:40Z"
+    "ate": "2026-12-23T13:50Z"
    }
   ],
   "valor": [],
@@ -796,7 +796,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T13:40Z"
+    "ate": "2026-12-23T13:50Z"
    }
   ],
   "valor": [],
@@ -804,7 +804,7 @@
  },
  "1030308189": {
   "liga": "United21",
-  "inicio": "2026-12-23T14:10:00Z",
+  "inicio": "2026-12-23T15:00:00Z",
   "casa": "Passion Academy",
   "fora": "Esport Academy Copenhagen",
   "fotos": [
@@ -820,7 +820,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-23T13:40Z"
+    "ate": "2026-12-23T13:50Z"
    }
   ],
   "valor": [],
@@ -1101,10 +1101,10 @@
   "valor": [],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-23T13:40Z",
+   "hora": "2026-12-23T13:50Z",
    "odds": [
-    3.35,
-    1.3
+    5.25,
+    1.14
    ],
    "dados": {
     "eventId": 1030319806,
@@ -1117,5 +1117,28 @@
     "liveStatistics": []
    }
   }
+ },
+ "1030320513": {
+  "liga": "MySkill LG UltraGear",
+  "inicio": "2026-12-23T14:00:00Z",
+  "casa": "Young27",
+  "fora": "Elimai",
+  "fotos": [
+   {
+    "hora": "2026-12-23T13:50Z",
+    "uni": [
+     1.23,
+     3.55
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
  }
 }
