@@ -1279,7 +1279,7 @@ def despachar(cfg, al, avisados):
     # basquete tem só 2 vagas por jogo no ao vivo: bot.escolher_basquete decide quais. Pré-jogo e ao vivo contam SEPARADOS
     # (usuário, 23/12/2026): aposta de pontos no pré-jogo não impede outra no ao vivo. (futebol e canto limite seguem na ordem em que vieram)
     basq = sorted((x for x in al if x[0].get("esporte") == "Basquete"), key=lambda x: -x[0]["ev"])
-    vagas = bot.escolher_basquete(cfg, [x[0] for x in basq], plan, pode=lambda p, ac: not bot.contra_aberta(p, pre + plan + ac))
+    vagas = bot.escolher_basquete(cfg, [x[0] for x in basq], plan, pode=lambda p, ac: not bot.contra_aberta(p, pre + plan + ac) and bot.contra_pontos_pre(cfg, p, pre)[1])
     bot.dividir_basquete(cfg, vagas)
     na_vaga = {id(p) for p in vagas}
     al = [x for x in al if x[0].get("esporte") != "Basquete"] + [x for x in basq if id(x[0]) in na_vaga] + [x for x in basq if id(x[0]) not in na_vaga]
@@ -1292,6 +1292,15 @@ def despachar(cfg, al, avisados):
             try:
                 aovivo_nba.quase(avisados, f"contra|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
                                  "contra aposta aberta")
+            except Exception as ex:
+                print(f"quase entrada: {ex}", flush=True)
+            continue
+        contra, forte = bot.contra_pontos_pre(cfg, linha, pre)
+        if contra and not forte:
+            print(f"pontos contra o pré-jogo ({contra['selecao']}), folga de {linha['folga']}, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            try:
+                aovivo_nba.quase(avisados, f"contrapre|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
+                                 "pontos contra o pré-jogo, folga pequena")
             except Exception as ex:
                 print(f"quase entrada: {ex}", flush=True)
             continue
@@ -1322,6 +1331,10 @@ def despachar(cfg, al, avisados):
             linha["stake_pct"] = round(livre / cfg["banca"], 4)
             linhas = [(re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {livre / cfg['banca'] * 100:.1f}% da banca = R$ {livre:.0f} (teto de exposição)", t), b)
                       if "R$" in t and t.startswith("EV") else (t, b) for t, b in linhas]
+        if contra:  # contrária ao pré-jogo com a projeção bem a favor: sai com aviso e fica marcada para medir
+            linha["contra_pre"] = f"{contra['mercado']} {contra['selecao']}"
+            if linhas:
+                linhas = list(linhas) + [(bot.aviso_contra_pre(linha, contra), False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
             bot.enviar(cfg, linhas, push=4)
         plan.append(linha)

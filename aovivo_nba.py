@@ -403,6 +403,8 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                           "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": q_txt,
                           "placar_alerta": f"{pc} x {pf}", "idade_justa": None if idade_p is None else round(idade_p), "placar_pin": "igual" if placar_ok else "atrasado", "momento": leitura, "placar": "", "resultado": "pendente",
                           "lucro": 0.0, "lucro_unidade": 0.0}
+            if folga is not None:  # bot.contra_pontos_pre: folga da projeção e quanto do jogo já foi (em quartos)
+                linha_plan.update(folga=round(folga, 1), quartos=round(dec / QM, 2))
             if not filtro and not parado and evp < ev_rol:
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"
             if filtro:

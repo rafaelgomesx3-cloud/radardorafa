@@ -734,6 +734,34 @@ def contra_aberta(a, abertas):
     return None
 
 
+def contra_pontos_pre(cfg, a, pre):
+    """Basquete AO VIVO (usuário, 23/12/2026): aposta de pontos no sentido contrário (mais x menos) de uma de pontos do PRÉ-JOGO
+    ainda aberta no mesmo jogo, seja do jogo, do time ou do tempo. Devolve (aposta do pré, forte): forte = a projeção ao vivo tem
+    folga de aovivo_contra_pre_folga pontos (o jogo mudou), então alerta com aviso; senão só anota. (None, True) = não é contrária.
+    Aposta de 1º quarto ou 1º tempo deixa de contar quando o período acaba."""
+    if a.get("esporte") != "Basquete" or tipo_basquete(a) != "pontos" or a.get("folga") is None:
+        return None, True
+    fim = lambda m: 1 if m.startswith("pontos_q1") else 2 if m.startswith("pontos_1t") else 9  # em quartos jogados
+    for p in pre:
+        try:
+            if (p.get("resultado") == "pendente" and p.get("esporte") == "Basquete" and tipo_basquete(p) == "pontos" and chave_jogo(p) == chave_jogo(a)
+                    and direcao(p) != direcao(a) and (a.get("quartos") or 0) < fim(p["mercado"])):
+                return p, a["folga"] >= cfg.get("aovivo_contra_pre_folga", 5)
+        except Exception:
+            continue
+    return None, True
+
+
+def aviso_contra_pre(a, p):
+    """Linha do alerta: "⚠️ Contra o pré-jogo (Pontos 1º tempo: mais de 114.5): o jogo mudou, projeção Miami Heat 104"."""
+    pt = lambda s: s.replace("Over", "mais de").replace("Under", "menos de")
+    linha = float(a["selecao"].split()[-1])
+    proj = linha + a["folga"] * (1 if direcao(a) == "mais" else -1)
+    quem = a["selecao"].rsplit(" ", 2)[0] if a["mercado"].endswith("_time") else "do jogo"
+    nome = "Total do jogo" if p["mercado"] == "totals" else MERCADOS_PT.get(p["mercado"], p["mercado"])
+    return f"⚠️ Contra o pré-jogo ({nome}: {pt(p['selecao'])}): o jogo mudou, projeção {quem} {proj:.0f}"
+
+
 def dia_br(p):
     """Dia do jogo no horário de Brasília (jogo da NBA às 00:00 UTC conta no dia anterior)."""
     return (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - timedelta(hours=3)).date().isoformat()
