@@ -2152,7 +2152,11 @@
   "min_conf_15": 15,
   "ev_15min": 0.0286,
   "valor_durou": true,
-  "teste_firme": true
+  "teste_firme": true,
+  "odd_fech": 1.825,
+  "clv": 0.0137,
+  "fech_min_antes": 10,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028562685",
@@ -2304,7 +2308,11 @@
   "min_conf_15": 15,
   "ev_15min": -0.023,
   "valor_durou": false,
-  "teste_firme": false
+  "teste_firme": false,
+  "odd_fech": 1.882,
+  "clv": 0.0414,
+  "fech_min_antes": 10,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028754293",
