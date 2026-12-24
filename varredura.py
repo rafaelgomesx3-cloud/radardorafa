@@ -92,7 +92,7 @@ def selecoes(casa, fora, of, basquete):
             yield from ((m, f"{time_}{s} {l:g}", o) for l, x in linhas.items() if ok(l) and len(x) == 2 for s, o in x.items())
 
 
-def varrer(cfg, plan, agora=None, sorte=random.random):
+def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
     """Devolve o texto do log. plan: planilha pré-jogo, para saber o que o radar já tinha."""
     from analista import casar
     agora = agora or datetime.now(timezone.utc)
@@ -102,7 +102,7 @@ def varrer(cfg, plan, agora=None, sorte=random.random):
         return f"não é a vez de gastar; restam {resta} no mês"
     gastas = sum(_nomes(d, e, agora) for e in (10, 11))
     _gravar(d)
-    fim = agora + timedelta(hours=JANELA_H)
+    fim = agora + timedelta(hours=janela)
     prox = {}  # campeonato -> início do próximo jogo
     for n in d["nomes"].values():
         if agora < _ini(n[2]) <= fim:
@@ -224,7 +224,7 @@ def main():
         print("Varredura: desligada")
         return
     plan = bot.ler_planilha()
-    print(f"Varredura (OddsPapi): {varrer(cfg, plan)}", flush=True)
+    print(f"Varredura (OddsPapi): {varrer(cfg, plan, janela=24 if '--manual' in sys.argv else JANELA_H)}", flush=True)
     print(f"Varredura: {liquidar(plan)} anotação(ões) atualizada(s)", flush=True)
 
 
