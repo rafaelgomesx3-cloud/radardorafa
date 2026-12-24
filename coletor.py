@@ -87,6 +87,7 @@ LIGAS_BASQ = [
     ("EuroLeague", 382, "basketball/euroleague", "basketball_euroleague", None),
 ]
 PERFIL_BASQ = {"NBA": "nba", "EuroLeague": "euroleague"}
+PIN_ID = {}  # evento_id -> id do jogo na Pinnacle, da última coleta (oddspapi.py reconfere o preço)
 SEM_REFERENCIA = set()  # ligas em que a Pinnacle recusou a última coleta e nada cobriu
 METODO_BTTS = []  # jogos que passaram no método Ambas Marcam (com ou sem valor na Kambi): o bot busca odds melhores
 AGENDA = []  # início de todos os jogos vistos na última coleta (reserva de créditos da noite)
@@ -627,6 +628,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     apostas, eventos, erros = [], 0, []
     METODO_BTTS.clear()
     SEM_REFERENCIA.clear()
+    PIN_ID.clear()
     QUASE_VALOR.clear()
     ESCANTEIOS_PIN.clear()
     AGENDA.clear()
@@ -676,13 +678,14 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
         for ke in kev:
             ini = datetime.fromisoformat(ke["start"].replace("Z", "+00:00"))
             pj = None
-            for j in pin.values():
+            for pid_, j in pin.items():
                 try:
                     pi = datetime.fromisoformat(j["inicio"].replace("Z", "+00:00"))
                 except Exception:
                     continue
                 if abs((pi - ini).total_seconds()) <= 3 * 3600 and casar(ke["homeName"], [j["casa"]], 0.6) and casar(ke["awayName"], [j["fora"]], 0.6):
                     pj = j
+                    PIN_ID[f"k{ke['id']}"] = pid_
                     break
             try:
                 of = kambi_ofertas(ke)

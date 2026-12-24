@@ -240,6 +240,8 @@ def main():
             import sincronia
             linhas += sincronia.resumo(barradas.ler(barradas.ARQ.with_name("planilha_quase.json")), barradas.ler(barradas.ARQ.with_name("planilha_aovivo.json")))
             linhas += canto_limite.resumo()
+            import oddspapi
+            linhas += oddspapi.resumo(bot.ler_planilha())
     except Exception as e:
         print(f"histórico da IA: {e}")
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco

@@ -1814,6 +1814,13 @@ if __name__ == "__main__":
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
         print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
+        if "--analisar" in sys.argv:  # preço de agora da Pinnacle nas apostas novas: só anota, não muda aposta nem alerta
+            try:
+                import coletor
+                import oddspapi
+                print(f"Preço reconferido (OddsPapi): {oddspapi.conferir(cfg, ler_planilha(), coletor.PIN_ID)}", flush=True)
+            except Exception as e:
+                print(f"ERRO preço reconferido: {type(e).__name__} {e}", flush=True)
     if not r["demo"]:
         try:
             import historico_ia
