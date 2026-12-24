@@ -74,16 +74,20 @@
  },
  "2026-12-24": {
   "Unibet (Kambi)": {
-   "ok": 1072,
+   "ok": 1150,
    "recusas": 0,
    "falhas": 1,
    "poupadas": 0
   },
   "Pinnacle": {
-   "ok": 466,
-   "recusas": 0,
+   "ok": 504,
+   "recusas": 1,
    "falhas": 0,
-   "poupadas": 0
+   "poupadas": 0,
+   "ultima": "24/12 01:58 HTTP 401",
+   "quais": {
+    "/sports/4/matchups/live (sem cópia no cache)": 1
+   }
   }
  }
 }
