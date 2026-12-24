@@ -1472,6 +1472,7 @@ def main(minutos):
                     al, segura = sincronia.reconferir(cfg, al)
                     if segura:
                         sincronia.liberar(avisados, n_avisados, segura)
+                        sincronia.anotar_seguradas(avisados, segura, quase)
                 except Exception as ex:
                     print(f"reconferência Unibet: {type(ex).__name__} {ex}", flush=True)
             despachar(cfg, al, avisados)

@@ -237,6 +237,8 @@ def main():
             import barradas
             import canto_limite
             linhas += barradas.resumo()
+            import sincronia
+            linhas += sincronia.resumo(barradas.ler(barradas.ARQ.with_name("planilha_quase.json")), barradas.ler(barradas.ARQ.with_name("planilha_aovivo.json")))
             linhas += canto_limite.resumo()
     except Exception as e:
         print(f"histórico da IA: {e}")

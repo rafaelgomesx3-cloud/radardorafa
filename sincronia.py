@@ -200,15 +200,52 @@ def reconferir(cfg, al, minimo_seg=5):
         if ok:
             sai.append(tuple(dict(x, reconferida=True) if i == 0 else x for i, x in enumerate(_refazer(cfg, p, msg, odd, ev, dif))))
         else:
-            segura.append((p, msg))
+            motivo = ("odd suspensa" if odd is None else "preços a mais de 60 s" if dif > limite and minimo <= ev <= maximo
+                      else "odd subiu demais" if ev > maximo else "odd perdeu o valor")
+            # a odd anotada é a que dava para pegar na releitura (suspensa: fica a antiga, só como referência)
+            nova = {} if odd is None else {"odd": round(odd, 3), "ev": round(ev, 4)}
+            segura.append((dict(p, **nova, odd_antes=p["odd"], dif_casas=round(dif), releitura=motivo), msg))
     if mudou:
         sai = [(p, [x for x in msg if not x[0].startswith("➕")] if grupo(p) in mudou else msg) for p, msg in sai]
         # linha extra (sem mensagem) só entra na planilha se a principal do mesmo grupo saiu
         com_msg = {grupo(p) for p, msg in sai if msg}
         perdeu = {grupo(p) for p, msg in segura if msg}
-        segura += [(p, m) for p, m in sai if not m and grupo(p) in perdeu - com_msg]
+        segura += [(dict(p, releitura="extra da principal segurada"), m) for p, m in sai if not m and grupo(p) in perdeu - com_msg]
         sai = [(p, m) for p, m in sai if m or grupo(p) not in perdeu - com_msg]
     return sai, segura
+
+
+FILTRO = "releitura: "
+
+
+def anotar_seguradas(avisados, segura, quase):
+    """Guarda as seguradas em silêncio na planilha de quase entradas (com resultado, sem alerta, fora do lucro), uma vez por placar."""
+    for p, _ in segura:
+        quase(avisados, f"releitura|{p['evento_id']}|{p['mercado']}|{p['selecao']}|{p.get('placar_alerta')}", p, FILTRO + p["releitura"])
+
+
+def resumo(quase, plan):
+    """Linhas do relatório: quanto as seguradas teriam rendido. As que saíram numa olhada seguinte não são perda e contam à parte."""
+    ps = [p for p in quase if str(p.get("filtro", "")).startswith(FILTRO)]
+    out = [("", False), ("SEGURADAS NA RELEITURA DA UNIBET (não apostadas):", True)]
+    if not ps:
+        return out + [("  nenhuma ainda", False)]
+    chave = lambda p: (p["evento_id"], p["mercado"], p["selecao"])
+    saiu = {}
+    for x in plan:
+        saiu[chave(x)] = max(saiu.get(chave(x), ""), x.get("detectada") or "")
+    depois = [p for p in ps if saiu.get(chave(p), "") > p["detectada"]]
+    vistas, fora = set(), []
+    for p in ps:  # a mesma aposta segurada em dois placares conta uma vez
+        if p not in depois and chave(p) not in vistas:
+            vistas.add(chave(p))
+            fora.append(p)
+    for m in sorted({p["filtro"] for p in fora}):
+        g = [p for p in fora if p["filtro"] == m]
+        fim = [p for p in g if p["resultado"] not in ("pendente", "sem placar")]
+        v, d = sum(p["lucro_unidade"] > 0 for p in fim), sum(p["lucro_unidade"] < 0 for p in fim)
+        out.append((f"  {m[len(FILTRO):]}: {v}V {d}D, {sum(p['lucro_unidade'] for p in fim):+.2f} un se tivessem sido apostadas; {len(g) - len(fim)} sem resultado", False))
+    return out + [(f"  saíram numa olhada seguinte (não são perda): {len(depois)}", False)]
 
 
 def liberar(avisados, antes, segura):
