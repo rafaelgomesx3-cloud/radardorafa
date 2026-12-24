@@ -3,6 +3,7 @@ name: Monitor ao vivo
 on:
   schedule:
     - cron: "0 0,6,12,18 * * *"   # 4 turnos de ~6h = 24h por dia
+    - cron: "30 7 25 12 *"        # 25/12 às 04:30 (Brasília): religa depois da pausa, se o turno das 3h não vier
   workflow_dispatch:
 
 permissions:
@@ -14,7 +15,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pausa:   # pausa programada (config "pausa"): em pausa, nada roda e o site segue no ar
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    outputs:
+      ligado: ${{ steps.p.outputs.ligado }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: p
+        run: python3 pausa.py 15 110 >> "$GITHUB_OUTPUT"
+
   monitorar:
+    needs: pausa
+    if: ${{ !cancelled() && (needs.pausa.outputs.ligado != 'false') }}   # checagem falhou = segue ligado
     runs-on: ubuntu-latest
     timeout-minutes: 358
     steps:

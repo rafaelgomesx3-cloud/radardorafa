@@ -32,7 +32,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pausa:   # pausa programada (config "pausa"): em pausa, nada roda e o site segue no ar
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    outputs:
+      ligado: ${{ steps.p.outputs.ligado }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: p
+        run: python3 pausa.py 0 0 >> "$GITHUB_OUTPUT"
+
   rodar:
+    needs: pausa
+    if: ${{ !cancelled() && (needs.pausa.outputs.ligado != 'false' || github.event_name == 'push') }}   # checagem falhou = segue ligado
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

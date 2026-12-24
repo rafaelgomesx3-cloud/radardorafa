@@ -28,6 +28,7 @@ import contexto
 import cs2
 import fotos_cantos
 import linha_baixa
+import pausa as pausa_robos
 import futebol_perfil
 from analista import casar
 
@@ -1347,6 +1348,10 @@ def despachar(cfg, al, avisados):
 
 def main(minutos):
     sys.stdout.reconfigure(encoding="utf-8")
+    if pausa_robos.resta(15):
+        return print("robôs em pausa programada: turno não começa", flush=True)
+    ate = pausa_robos.ate_inicio()
+    minutos = min(minutos, ate / 60) if ate else minutos  # turno que pega o começo da pausa termina nela
     cfg = bot.carregar_config()
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     canto_limite.FAV, canto_limite.PERFIL[0] = fav, perfil_times

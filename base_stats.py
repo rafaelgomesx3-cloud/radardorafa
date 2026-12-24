@@ -393,4 +393,7 @@ def main():
 
 
 if __name__ == "__main__":
+    import pausa
+    if pausa.resta():
+        sys.exit(print("robôs em pausa programada: base de stats não atualizada"))
     main()
