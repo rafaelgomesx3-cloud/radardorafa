@@ -1,4 +1,4 @@
-"""Teste do OddsPapi (plano grátis: 250 consultas/mês). Uma casa = 1 consulta; várias separadas por vírgula = 1 por casa + 1 da Pinnacle. /account não é cobrada.
+"""Teste do OddsPapi (plano grátis: 250 consultas/mês). Uma casa = 1 consulta; várias separadas por vírgula = 1 por casa + 1 da Pinnacle + 1 dos nomes de mercado. /account não é cobrada.
 Só imprime um resumo; as odds não são gravadas nem publicadas. Uso: python teste_oddspapi.py [casa] [ids de campeonato]"""
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
@@ -49,8 +49,8 @@ def shin(odds):
     return f(z)
 
 
-def precos(jogos):
-    """(jogo, mercado) -> {resultado: odd}, só do que está aberto para aposta."""
+def precos(jogos, horas=None):
+    """(jogo, mercado) -> {resultado: odd}, só do que está aberto para aposta. horas: guarda a última mudança de cada preço."""
     r = {}
     for j in jogos or []:
         for b in (j.get("bookmakerOdds") or {}).values():
@@ -64,13 +64,17 @@ def precos(jogos):
                     p = (o.get("players") or {}).get("0") or {}
                     if p.get("active") and (p.get("price") or 0) > 1:
                         d[oid] = p["price"]
+                        if horas is not None:
+                            horas[(j.get("fixtureId"), mid, oid)] = quando(p.get("changedAt"))
                 r[(j.get("fixtureId"), mid)] = d
     return r
 
 
 def comparar(casas, ids):
     """1 consulta por casa + 1 da Pinnacle: margem e apostas com valor (odds 1,50 a 3,50) de cada casa. Só resumo."""
-    ref = precos(ler("odds-by-tournaments", tournamentIds=ids, bookmaker="pinnacle"))
+    nomes = {str(m.get("marketId")): f"{m.get('marketName')} {m.get('handicap') or ''}".strip() for m in ler("markets", language="en") or []}
+    h_pin = {}
+    ref = precos(ler("odds-by-tournaments", tournamentIds=ids, bookmaker="pinnacle"), h_pin)
     justas = {}
     for k, d in ref.items():
         soma = sum(1 / x for x in d.values())
@@ -80,16 +84,20 @@ def comparar(casas, ids):
     achados = {}
     for casa in casas:
         time.sleep(1)
-        d = precos(ler("odds-by-tournaments", tournamentIds=ids, bookmaker=casa))
+        h = {}
+        d = precos(ler("odds-by-tournaments", tournamentIds=ids, bookmaker=casa), h)
         soma = [(sum(1 / x for x in v.values()) - 1) * 100 for (f, m), v in d.items() if m == "101" and len(v) == 3]
         comuns = [(k, o, x, x * justas[k][o] - 1) for k, v in d.items() if k in justas and set(v) == set(justas[k])
                   for o, x in v.items() if 1.5 <= x <= 3.5]
         bons = [c for c in comuns if 0.02 <= c[3] <= 0.15]
+        # parado = a Pinnacle mudou o preço depois da última mudança da casa: o valor pode ser só atraso
+        parado = sum(bool(h.get((*c[0], c[1])) and h_pin.get((*c[0], c[1])) and h[(*c[0], c[1])] < h_pin[(*c[0], c[1])]) for c in bons)
         achados[casa] = {(c[0], c[1]): c[2] for c in bons}
         evs = sorted(c[3] for c in comuns)
         print(f"{casa}: {len({k[0] for k in d})} jogos | margem 1x2 {round(sorted(soma)[len(soma) // 2], 1) if soma else None}% | "
               f"{len(comuns)} odds comparáveis | EV mediano {round(evs[len(evs) // 2] * 100, 1) if evs else None}% | EV 2-15%: {len(bons)} em {len({c[0][0] for c in bons})} jogos | "
-              f"EV > 15% (suspeito): {sum(e > .15 for e in evs)} | mercados: {Counter(c[0][1] for c in bons).most_common(5)}")
+              f"preço parado: {parado} | "
+              f"EV > 15% (suspeito): {sum(e > .15 for e in evs)} | mercados: {Counter(nomes.get(c[0][1], c[0][1]) for c in bons).most_common(6)}")
     uni = achados.get("unibet") or {}
     for casa, a in achados.items():
         if casa != "unibet":
