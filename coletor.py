@@ -131,17 +131,26 @@ def _fonte(url):
     return "Pinnacle" if url.startswith(PIN) else "Unibet (Kambi)" if url.startswith(KAMBI) else "outras"
 
 
+VALIDADE = {}  # url -> por quantos segundos a cópia vale (max-age)
+QUANDO = {}  # url da Unibet -> relógio monotônico da última resposta (sincronia.py mede a diferença entre as casas)
+LIDAS = {}  # url da Unibet -> resposta já lida nesta volta do monitor ao vivo (vazio nos outros robôs)
 IDADE = {}  # url -> segundos desde que a fonte gerou a resposta (None = não informou)
 
 
 def _idade(h):
     """Idade da resposta em segundos. A Pinnacle entrega cópias guardadas por até 15 min: preço velho cria EV falso."""
-    from email.utils import parsedate_to_datetime
+    # só o Age vale. Sem ele a idade é DESCONHECIDA: visto em 24/12/2026, a 1ª resposta veio sem Age e com Last-Modified de "agora",
+    # e 11 s depois a mesma cópia se declarou com 756 s
     try:
-        lm = (parsedate_to_datetime(h["Date"]) - parsedate_to_datetime(h["Last-Modified"])).total_seconds()
-        return max(lm, float(h.get("Age") or 0), 0.0)
+        return max(0.0, float(h["Age"]))
     except (TypeError, ValueError, KeyError):
         return None
+
+
+def _validade(h):
+    """Por quantos segundos a cópia vale (max-age), ou None."""
+    m = re.search(r"max-age=(\d+)", h.get("Cache-Control") or "")
+    return int(m.group(1)) if m else None
 
 
 _FRESCO = {}  # esporte -> última situação avisada no log
@@ -158,6 +167,8 @@ def preco_fresco(cfg, idade, esporte):
 
 
 def _json(url, timeout=25):
+    if url in LIDAS:
+        return LIDAS[url]
     f = _fonte(url)
     est = _FONTE.setdefault(f, {"seguidas": 0, "ate": 0.0})
     c = _SAUDE.setdefault(f, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
@@ -169,6 +180,9 @@ def _json(url, timeout=25):
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
             d = json.load(r)
             IDADE[url.split("?")[0]] = _idade(r.headers)
+            VALIDADE[url.split("?")[0]] = _validade(r.headers)
+            if f != "Pinnacle":
+                QUANDO[url] = time.monotonic()
     except urllib.error.HTTPError as e:
         if e.code not in RECUSAS:
             c["falhas"] += 1

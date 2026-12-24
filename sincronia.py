@@ -1,0 +1,218 @@
+"""Leitura casada das duas casas no monitor ao vivo (pedido do usuário, 24/12/2026: "as duas têm que estar sincronizadas").
+
+A Pinnacle entrega a MESMA cópia por ~15 min (Cache-Control max-age=905, idade no cabeçalho Age); a Unibet responde na hora.
+Então: (1) a cópia da Pinnacle fica guardada até vencer, sem perguntar de novo; (2) o monitor acorda logo depois da renovação e
+lê a Unibet no mesmo momento, os jogos em paralelo; (3) a idade usada na trava é a DIFERENÇA real entre os dois preços comparados;
+(4) antes de o alerta sair a odd da Unibet é relida. Sem Age ou max-age na resposta nada é guardado: volta o ritmo antigo."""
+import json
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import coletor
+
+VIVO = {"Futebol": f"{coletor.PIN}/sports/29/markets/live/straight", "Basquete": f"{coletor.PIN}/sports/4/markets/live/straight"}
+FOLGA = 2          # segundos depois do vencimento para a cópia nova já estar no ar (medido em 24/12: 0 a 2 s)
+_PIN = {}          # url -> {"d", "gerado", "vence"} em relógio monotônico
+_ESPN = {}         # url -> (relógio, texto)
+_VAZIA = {}        # lista da Unibet -> {"visto": última vez com jogo, "lida": última consulta que voltou vazia}
+USADAS = set()     # urls de preço ao vivo da Pinnacle usadas na volta atual (decide para qual renovação acordar)
+
+
+# ---------------------------------------------------------------- Pinnacle
+def pin(url):
+    """Consulta ao vivo da Pinnacle, reaproveitando a cópia enquanto ela vale. coletor.IDADE[url] fica com a idade de AGORA."""
+    USADAS.add(url)
+    c, agora = _PIN.get(url), time.monotonic()
+    if c and agora < c["vence"]:
+        coletor.IDADE[url] = agora - c["gerado"]
+        return c["d"]
+    _PIN.pop(url, None)
+    d = coletor._json(url)
+    if coletor.IDADE.get(url) is None:  # a 1ª resposta pode vir sem Age (idade desconhecida); a seguinte traz a idade certa
+        time.sleep(1)
+        d = coletor._json(url)
+    idade, vale = coletor.IDADE.get(url), coletor.VALIDADE.get(url)
+    if idade is not None and vale and idade < vale:
+        gerado = time.monotonic() - idade
+        _PIN[url] = {"d": d, "gerado": gerado, "vence": gerado + vale + FOLGA}
+    return d
+
+
+def gerado(url):
+    c = _PIN.get(url)
+    return c and c["gerado"]
+
+
+def idade(url):
+    """Idade da cópia guardada, ou None se não houver cópia válida."""
+    g = gerado(url)
+    return None if g is None else time.monotonic() - g
+
+
+def recente(cfg, esporte):
+    i = idade(VIVO[esporte])
+    return i is not None and i <= cfg.get("aovivo_idade_max_seg", 60)
+
+
+# ---------------------------------------------------------------- Unibet
+def url_jogo(evento_id):
+    return f"{coletor.KAMBI}/betoffer/event/{str(evento_id).lstrip('k')}.json?lang=en_GB&market=GB"
+
+
+def lida(url):
+    """Relógio monotônico em que a Unibet respondeu essa consulta (None = ainda não lida)."""
+    return coletor.QUANDO.get(url)
+
+
+def diferenca(esporte, *urls):
+    """Segundos entre o preço da Pinnacle e o da Unibet (a consulta mais distante entre as dadas). None = não dá para saber."""
+    g, ts = gerado(VIVO[esporte]), [t for t in map(lida, urls) if t is not None]
+    return None if g is None or not ts else max(abs(t - g) for t in ts)
+
+
+def adiantar(urls, maximo=6):
+    """Lê várias consultas da Unibet ao mesmo tempo e guarda para esta volta (coletor.LIDAS). Falha fica para a leitura normal."""
+    urls = [u for u in dict.fromkeys(urls) if u not in coletor.LIDAS]
+    if not urls:
+        return 0
+
+    def ler(u):
+        try:
+            coletor.LIDAS[u] = coletor._json(u)
+            return 1
+        except Exception:
+            return 0
+    with ThreadPoolExecutor(min(maximo, len(urls))) as ex:
+        return sum(ex.map(ler, urls))
+
+
+def lista_vazia(url):
+    """Lista da NBA/EuroLeague sem jogo: repete a consulta só a cada 5 min. Não perde entrada: as regras exigem 6 min jogados.
+    Se teve jogo há menos de 20 min, consulta sempre (a lista pode ter vindo vazia por engano no meio do jogo)."""
+    v, agora = _VAZIA.get(url), time.monotonic()
+    return bool(v and agora - v["lida"] < 300 and agora - v["visto"] > 1200)
+
+
+def anotar_lista(url, tem_jogo):
+    agora = time.monotonic()
+    v = _VAZIA.setdefault(url, {"visto": -1e9, "lida": -1e9})
+    v["visto" if tem_jogo else "lida"] = agora
+
+
+def nova_volta():
+    coletor.LIDAS.clear()
+    USADAS.clear()
+
+
+# ---------------------------------------------------------------- ESPN (estatísticas do jogo)
+def espn(url, pegar, vale=25):
+    """As olhadas rápidas (a cada 15 s) reaproveitam a estatística lida há até 25 s."""
+    c, agora = _ESPN.get(url), time.monotonic()
+    if c and agora - c[0] < vale:
+        return c[1]
+    t = pegar(url)
+    _ESPN[url] = (agora, t)
+    if len(_ESPN) > 200:
+        for k in [k for k, v in _ESPN.items() if agora - v[0] > 600]:
+            _ESPN.pop(k)
+    return t
+
+
+# ---------------------------------------------------------------- ritmo
+def espera(cfg, normal, dur):
+    """(segundos até a próxima volta, volta com pressa?). `normal` = ritmo de sempre; `dur` = quanto dura uma volta comum.
+    Pressa = preço recém-renovado: a volta vai direto para a comparação, sem as tarefas periódicas."""
+    agora, limite, passo = time.monotonic(), cfg.get("aovivo_idade_max_seg", 60), cfg.get("sincronia_passo_seg", 15)
+    vivas = [_PIN[u] for u in USADAS if u in VIVO.values() and u in _PIN]
+    if any(agora - c["gerado"] + passo <= limite - 5 for c in vivas):
+        return min(normal, passo), True
+    proximas = [c["vence"] - agora for c in vivas]
+    if proximas:
+        p = min(proximas)
+        if p <= normal + min(dur, 60):  # uma volta comum atravessaria a renovação: espera por ela
+            return max(1.0, p), True
+    return normal, False
+
+
+# ---------------------------------------------------------------- última conferência antes do alerta
+def _odd_agora(p):
+    """Odd atual da Unibet para a aposta p; None = suspensa ou fora do ar. Levanta exceção se a consulta falhar."""
+    u = url_jogo(p["evento_id"])
+    if u not in coletor.LIDAS:
+        coletor.LIDAS[u] = coletor._json(u)
+    of = coletor.kambi_ofertas({"id": str(p["evento_id"]).lstrip("k"), "homeName": p["casa_time"], "awayName": p["fora_time"]})
+    return coletor.odd_kambi(p, of)
+
+
+def _refazer(cfg, p, msg, odd, ev, dif):
+    """Aposta e mensagem com a odd nova da Unibet."""
+    if p["esporte"] == "Futebol":
+        teto = cfg.get("linha_baixa_aposta_maxima_pct", 0.01) if "linha_principal" in p else cfg.get("aovivo_aposta_maxima_pct", 0.02)
+        frac = min(ev / (odd - 1) * cfg["fracao_kelly"], teto)
+        stake, txt = cfg["banca"] * frac, f"{frac * 100:.1f}% da banca = R$ {cfg['banca'] * frac:.0f}"
+    else:
+        un = 0.5 if ev < 0.06 else 1.0 if ev < 0.10 else 1.5
+        stake = un * cfg.get("unidade", 100)
+        frac, txt = stake / cfg["banca"], f"{un:g} un = R$ {stake:.0f}"
+    novo = dict(p, odd=round(odd, 3), ev=round(ev, 4), stake=round(stake, 2), stake_pct=round(frac, 4), odd_antes=p["odd"], idade_justa=round(dif))
+    linhas = [(f"EV {ev * 100:.1f}% · {txt}", b) if t.startswith("EV ") else
+              (re.sub(r"@ [\d.]+", f"@ {odd:.2f}", t, count=1), b) if t.startswith("➡️") else (t, b) for t, b in msg]
+    return novo, linhas
+
+
+def reconferir(cfg, al, minimo_seg=5):
+    """Relê a Unibet logo antes do envio. Mesma odd: sai como estava. Odd mudou: refaz a conta, e só sai se ainda tiver valor
+    com os preços a até aovivo_idade_max_seg um do outro. Odd suspensa: segura. Devolve (alertas, segurados)."""
+    limite, sai, segura, t_antes = cfg.get("aovivo_idade_max_seg", 60), [], [], {}
+    for p, _ in al:
+        u, eid = url_jogo(p["evento_id"]), str(p["evento_id"])
+        if p.get("idade_justa") is None or not eid.lstrip("k").isdigit() or eid in t_antes or lida(u) is None:
+            continue
+        if time.monotonic() - lida(u) >= minimo_seg:
+            t_antes[eid] = lida(u)
+            coletor.LIDAS.pop(u, None)
+    adiantar([url_jogo(e) for e in t_antes])
+    mudou = set()  # (jogo, mercado, lado) com linha extra segurada ou alterada: a lista "também" da mensagem ficaria errada
+    grupo = lambda p: (p["evento_id"], p["mercado"], p["selecao"].rsplit(" ", 1)[0])
+    for p, msg in al:
+        eid = str(p["evento_id"])
+        if eid not in t_antes:
+            sai.append((p, msg))
+            continue
+        try:
+            odd = _odd_agora(p)
+        except Exception:
+            sai.append((p, msg))  # a releitura falhou: vale a comparação já feita
+            continue
+        dif = p["idade_justa"] + max(0.0, lida(url_jogo(eid)) - t_antes[eid])
+        if odd is not None and abs(odd - p["odd"]) < 0.0051:
+            sai.append((dict(p, reconferida=True), msg))
+            continue
+        ev = None if odd is None else odd / p["odd_justa"] - 1
+        parado = any(x in str(p["minuto"]) for x in ("intervalo", "fim do", "técnico"))
+        minimo = min(p["ev"], cfg.get("aovivo_ev_minimo", 0.03) if p["esporte"] == "Futebol" or parado else cfg.get("nba_ev_rolando", 0.06))
+        maximo = max(p["ev"], cfg.get("ev_maximo", 0.15))
+        ok = ev is not None and dif <= limite and minimo <= ev <= maximo and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
+        mudou.add(grupo(p))
+        print(f"reconferência Unibet: {p['jogo']} {p['selecao']} @ {p['odd']} -> " + ("suspensa" if odd is None else f"{odd:.2f} (EV {ev * 100:.1f}%, {dif:.0f} s entre as casas)")
+              + (" | segue" if ok else " | segurada"), flush=True)
+        if ok:
+            sai.append(tuple(dict(x, reconferida=True) if i == 0 else x for i, x in enumerate(_refazer(cfg, p, msg, odd, ev, dif))))
+        else:
+            segura.append((p, msg))
+    if mudou:
+        sai = [(p, [x for x in msg if not x[0].startswith("➕")] if grupo(p) in mudou else msg) for p, msg in sai]
+        # linha extra (sem mensagem) só entra na planilha se a principal do mesmo grupo saiu
+        com_msg = {grupo(p) for p, msg in sai if msg}
+        perdeu = {grupo(p) for p, msg in segura if msg}
+        segura += [(p, m) for p, m in sai if not m and grupo(p) in perdeu - com_msg]
+        sai = [(p, m) for p, m in sai if m or grupo(p) not in perdeu - com_msg]
+    return sai, segura
+
+
+def liberar(avisados, antes, segura):
+    """Alerta segurado não conta como avisado: a próxima olhada pode dar outra chance. `antes` = tamanho da lista antes da volta."""
+    ids = {str(p["evento_id"]).lstrip("k") for p, _ in segura}
+    novos = [c for c in avisados[antes:] if c.startswith("q|") or not any(i in str(c).split("|") for i in ids)]
+    avisados[antes:] = novos

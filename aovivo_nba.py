@@ -17,6 +17,7 @@ import bot
 import coletor
 import contexto
 import nba_perfil
+import sincronia
 
 LIGA_PIN = 487
 KAMBI_NBA = f"{coletor.KAMBI}/listView/basketball/nba/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true"
@@ -56,7 +57,7 @@ def pinnacle_nba(liga_pin=None):
     """{(casa, fora): {"h2h": {home, away}, "spreads": {pontos_mandante: {home, away}}, "totals": {linha: {over, under}}}}"""
     reg = {}
     url_j = f"{coletor.PIN}/sports/4/matchups/live"
-    jogos = coletor._json(url_j)
+    jogos = sincronia.pin(url_j)
     IDADE_PIN["placar"] = coletor.IDADE.get(url_j)
     for m in jogos:
         if m.get("type") != "matchup" or m.get("units") != "Regular" or (m.get("league") or {}).get("id") != (liga_pin or LIGA_PIN):
@@ -70,7 +71,7 @@ def pinnacle_nba(liga_pin=None):
     if not reg:
         return out
     url = f"{coletor.PIN}/sports/4/markets/live/straight"
-    mercados = coletor._json(url)
+    mercados = sincronia.pin(url)
     IDADE_PIN["s"] = coletor.IDADE.get(url)
     for mk in mercados:
         mid = mk.get("matchupId")
@@ -107,7 +108,7 @@ def _espn(e):
         ESPN_ID[e["id"]] = eid
     if not eid:
         return None
-    s = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={eid}"))
+    s = json.loads(sincronia.espn(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={eid}", analista._get))
     comp = s.get("header", {}).get("competitions", [{}])[0]
     id_casa = next((c["team"]["id"] for c in comp.get("competitors", []) if c.get("homeAway") == "home"), None)
     jogadas = []
@@ -151,8 +152,11 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     if liga == "nba":
         pin_id, kambi_url = LIGA_PIN, KAMBI_NBA  # permite trocar nos testes
     TOT = 4 * QM
+    if sincronia.lista_vazia(kambi_url):
+        return []
     try:
         evs = coletor._json(kambi_url).get("events", [])
+        sincronia.anotar_lista(kambi_url, bool(evs))
     except Exception:
         coletor.RITMO["falha"] = True
         return []
@@ -167,6 +171,9 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     alertas, ev_min, ev_max = [], cfg.get("aovivo_ev_minimo", 0.03), cfg.get("ev_maximo", 0.15)
     reais, sombra = (avisados, por_jogo, alertas), (barradas.AVISADOS, barradas.POR_JOGO, [])
     acompanhado, ofertas = False, {}
+    limite = cfg.get("aovivo_idade_max_seg", 60)
+    if pin and (IDADE_PIN.get("s") if IDADE_PIN.get("s") is not None else 1e9) <= limite:  # preço recém-renovado: lê todos os jogos da Unibet agora
+        sincronia.adiantar([sincronia.url_jogo(x["event"]["id"]) for x in evs if ((x.get("liveData") or {}).get("matchClock") or {}).get("minute", 0) >= 6])
     for x, reto in ((x, r) for x in evs for r in (True, False)):
         if reto:
             acompanhado = False
@@ -212,8 +219,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if q == 4 and abs(pc - pf) >= 20:
             continue  # garbage time
         # cópia velha da Pinnacle = EV falso: segue as mesmas regras, mas só anota em silêncio (barradas.py)
-        avisados, por_jogo, alertas = reais if coletor.preco_fresco(cfg, idade_p, "basquete, de perto" if reto else "basquete") else sombra
-        if por_jogo.get(e["id"], 0) >= 2:
+        if (reais if idade_p is not None and idade_p <= limite else sombra)[1].get(e["id"], 0) >= 2:
             continue  # teto de entradas por jogo
         try:
             if e["id"] not in ofertas:  # uma consulta por jogo, mesmo com as duas passadas
@@ -221,6 +227,11 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             of = ofertas[e["id"]]
         except Exception:
             coletor.RITMO["falha"] = True
+            continue
+        if not reto:  # a idade que vale é a diferença entre os dois preços comparados: Pinnacle x a leitura deste jogo na Unibet
+            idade_p = sincronia.diferenca("Basquete", sincronia.url_jogo(e["id"]))
+        avisados, por_jogo, alertas = reais if coletor.preco_fresco(cfg, idade_p, "basquete, de perto" if reto else "basquete") else sombra
+        if por_jogo.get(e["id"], 0) >= 2:
             continue
         P = perto if reto else dict(pin[chave_pin], totals={}) if acompanhado else pin[chave_pin]
         tot_pin = min(P["totals"], key=lambda l: abs(P["totals"][l]["over"] - P["totals"][l]["under"]), default=None)

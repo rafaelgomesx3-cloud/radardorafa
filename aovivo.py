@@ -29,6 +29,7 @@ import cs2
 import fotos_cantos
 import linha_baixa
 import pausa as pausa_robos
+import sincronia
 import futebol_perfil
 from analista import casar
 
@@ -84,7 +85,7 @@ def atualizar_favoritos(fav):
 
 def pinnacle_ao_vivo():
     """{(casa, fora): {"h2h": {...}, "gols": {linha: {over, under}}, "escanteios": {...}, "cantos": (c, f)}} ao vivo na Pinnacle."""
-    ms = coletor._json(f"{coletor.PIN}/sports/29/matchups/live")
+    ms = sincronia.pin(f"{coletor.PIN}/sports/29/matchups/live")
     reg, cantos_de, placar_de = {}, {}, {}
     for m in ms:
         if m.get("type") != "matchup":
@@ -102,7 +103,7 @@ def pinnacle_ao_vivo():
     out = {}
     novo = lambda: {"h2h": {}, "gols": {}, "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": idade}
     url = f"{coletor.PIN}/sports/29/markets/live/straight"
-    mercados = coletor._json(url)
+    mercados = sincronia.pin(url)
     idade = coletor.IDADE.get(url)
     for mk in mercados:
         if mk.get("status") != "open":
@@ -178,7 +179,7 @@ def _espn_stats(e, liga_nome):
     liga, eid = ESPN_ID[k]
     if not eid:
         return None
-    d = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+    d = json.loads(sincronia.espn(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}", analista._get))
     try:
         canto_limite.narracao(ev["id"], d.get("commentary"))
     except Exception as ex:
@@ -521,6 +522,20 @@ def _stake(cfg, evp, odd):
     return f"{frac * 100:.1f}% da banca = R$ {cfg['banca'] * frac:.0f}"
 
 
+def _minuto_totais(cfg, minuto):
+    return cfg.get("aovivo_totais", True) and cfg.get("aovivo_totais_minuto_min", 10) <= minuto <= cfg.get("aovivo_totais_minuto_max", 80)
+
+
+def _adiantar_futebol(cfg, d):
+    ids = []
+    for e in d.get("events", []):
+        caminho = "/".join(p.get("termKey", "") for p in e.get("event", {}).get("path", []))
+        minuto = ((e.get("liveData") or {}).get("matchClock") or {}).get("minute")
+        if minuto is not None and _minuto_totais(cfg, minuto) and any(caminho == c or caminho.endswith("/" + c.split("/", 1)[1]) for c in CAMINHOS):
+            ids.append(e["event"]["id"])
+    sincronia.adiantar([sincronia.url_jogo(i) for i in ids])
+
+
 def checar(cfg, fav, avisados):
     _K_VOLTA.clear()
     d = coletor._json(KAMBI_LIVE)
@@ -565,6 +580,8 @@ def checar(cfg, fav, avisados):
             if pin is None:
                 try:
                     pin = pinnacle_ao_vivo()
+                    if pin and sincronia.recente(cfg, "Futebol"):
+                        _adiantar_futebol(cfg, d)  # preço recém-renovado: lê os jogos da Unibet agora, todos juntos
                 except Exception as ex:
                     print(f"pinnacle ao vivo: {ex}", flush=True)
                     coletor.RITMO["falha"] = True
@@ -585,8 +602,17 @@ def checar(cfg, fav, avisados):
                 P = dict(P, gols={})  # os gols já foram vistos com o preço atual; aqui ficam os outros mercados
         # trava: a Pinnacle entrega cópias de até 15 min; com preço velho o Over parece ter valor sem ter
         # (segue as mesmas regras, mas a aposta só é anotada em silêncio, em barradas.py)
-        avisados, alertas = reais if coletor.preco_fresco(cfg, P.get("idade"), "futebol, de perto" if reto else "futebol") else sombra
-        e["_idade"] = None if P.get("idade") is None else round(P["idade"])
+        # a idade que vale é a diferença entre os dois preços comparados: Pinnacle x as leituras deste jogo na Unibet (lista = 1x2; jogo = gols e cantos)
+        idade_p = P.get("idade")
+        if not reto:
+            if idade_p is not None and idade_p <= cfg.get("aovivo_idade_max_seg", 60) and _minuto_totais(cfg, minuto):
+                try:
+                    kambi_totais_ao_vivo(ev["id"])  # fica guardada para esta volta (_K_VOLTA)
+                except Exception:
+                    pass  # a leitura normal, abaixo, trata a falha
+            idade_p = sincronia.diferenca("Futebol", KAMBI_LIVE, *([sincronia.url_jogo(ev["id"])] if ev["id"] in _K_VOLTA else []))
+        avisados, alertas = reais if coletor.preco_fresco(cfg, idade_p, "futebol, de perto" if reto else "futebol") else sombra
+        e["_idade"] = None if idade_p is None else round(idade_p)
         sk = SPORT.get(liga, "")
         nec_c, nec_f = contexto.necessidade(sk, casa), contexto.necessidade(sk, fora)
         ctx_txt = [x["txt"] for x in (nec_c, nec_f) if x]
@@ -1358,10 +1384,11 @@ def main(minutos):
     por_jogo_nba = {}
     fim = time.monotonic() + minutos * 60
     ult_fav = ult_liq = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
-    ritmo_ant = None
+    ritmo_ant, pressa, dur, ult_tenis = None, False, 30.0, -1e9  # pressa: a Pinnacle acabou de renovar, a volta vai direto comparar (sincronia.py)
     while time.monotonic() < fim:
         coletor.RITMO.update(jogos=0, falha=False)
-        if time.monotonic() - ult_liq > 15 * 60:
+        sincronia.nova_volta()
+        if not pressa and time.monotonic() - ult_liq > 15 * 60:
             try:
                 n = liquidar_av()
                 try:
@@ -1380,30 +1407,32 @@ def main(minutos):
             except Exception as e:
                 print(f"liquidar ao vivo: {e}", flush=True)
             ult_liq = time.monotonic()
-        if time.monotonic() - ult_fav > 15 * 60:
+        if not pressa and time.monotonic() - ult_fav > 15 * 60:
             atualizar_favoritos(fav)
             ult_fav = time.monotonic()
             print(f"{datetime.now(timezone.utc):%H:%M} favoritos conhecidos: {len(fav)}", flush=True)
         try:
-            revisar_escalacao(cfg, avisados)
+            if not pressa:
+                revisar_escalacao(cfg, avisados)
         except Exception as e:
             print(f"revisão da escalação: {e}", flush=True)
-        if time.monotonic() - ult_fech > 5 * 60:
+        if not pressa and time.monotonic() - ult_fech > 5 * 60:
             try:
                 capturar_fechamento()
             except Exception as e:
                 print(f"fechamento (CLV): {e}", flush=True)
             ult_fech = time.monotonic()
-        if time.monotonic() - ult_disp > 60:
+        if not pressa and time.monotonic() - ult_disp > 60:
             try:
                 conferir_disponibilidade()
             except Exception as e:
                 print(f"disponibilidade Unibet: {e}", flush=True)
             ult_disp = time.monotonic()
-        if time.monotonic() - ult_git > 10 * 60:
+        if not pressa and time.monotonic() - ult_git > 10 * 60:
             salvar_saude()
             guardar_no_github()
             ult_git = time.monotonic()
+        t_volta, n_avisados = time.monotonic(), len(avisados)
         try:
             barradas.CANDS.clear()
             al = checar(cfg, fav, avisados)
@@ -1438,13 +1467,21 @@ def main(minutos):
                     print("barradas pela trava do preço velho: anotadas em silêncio", flush=True)
             except Exception as ex:
                 print(f"barradas: {ex}", flush=True)
-            if cfg.get("tenis_ativo", True):
+            if al:  # relê a Unibet antes de enviar (e antes do tênis, que não usa a Pinnacle)
+                try:
+                    al, segura = sincronia.reconferir(cfg, al)
+                    if segura:
+                        sincronia.liberar(avisados, n_avisados, segura)
+                except Exception as ex:
+                    print(f"reconferência Unibet: {type(ex).__name__} {ex}", flush=True)
+            despachar(cfg, al, avisados)
+            if cfg.get("tenis_ativo", True) and time.monotonic() - ult_tenis > 25:  # ritmo de sempre, mesmo nas olhadas rápidas
+                ult_tenis = time.monotonic()
                 try:
                     if tenis.rodar_aovivo(cfg, avisados):
                         AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
                 except Exception as ex:
                     print(f"tênis ao vivo: {ex}", flush=True)
-            despachar(cfg, al, avisados)
         except Exception as e:
             print(f"erro: {e}", flush=True)
         try:
@@ -1464,11 +1501,17 @@ def main(minutos):
         except Exception as ex:
             print(f"canto limite (alerta): {ex}", flush=True)
         cs2.em_paralelo(cfg)  # modo oculto: só anota
+        coletor.LIDAS.clear()
+        if not pressa:
+            dur = time.monotonic() - t_volta
         espera = pausa(cfg)
         if espera != ritmo_ant:
             print(f"{datetime.now(timezone.utc):%H:%M} ritmo: {espera} s ({coletor.RITMO['jogos']} jogo(s) em andamento"
                   + (", fonte de odds falhou" if coletor.RITMO["falha"] else "") + ")", flush=True)
             ritmo_ant = espera
+        pressa = False
+        if cfg.get("sincronia", True) and coletor.RITMO["jogos"] and not coletor.RITMO["falha"]:
+            espera, pressa = sincronia.espera(cfg, espera, dur)
         time.sleep(espera)
     salvar_saude()  # o fim do turno também entra no commit do workflow
 
