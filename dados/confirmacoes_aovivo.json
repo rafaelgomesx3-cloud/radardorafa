@@ -1,11 +1,13 @@
 {
  "dia": "2026-12-23",
- "usadas": 9,
+ "usadas": 17,
  "futebol": 0,
  "jogos": {
   "k1029298349": 2,
   "k1028562667": 3,
-  "k1028754430": 4
+  "k1028754430": 4,
+  "k1028754283": 4,
+  "k1028754408": 4
  },
  "log": [
   {
@@ -722,6 +724,110 @@
    "ev_novo": 0.1088,
    "idade_nova": 4,
    "alertou": true
+  },
+  {
+   "hora": "2026-12-24T01:05:56",
+   "esporte": "Basquete",
+   "jogo": "New York Knicks x Utah Jazz",
+   "mercado": "h2h",
+   "selecao": "Utah Jazz",
+   "odd": 2.5,
+   "ev_velho": 0.0437,
+   "idade_velha": 115,
+   "ev_novo": -0.4409,
+   "idade_nova": 13,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:06:28",
+   "esporte": "Basquete",
+   "jogo": "New York Knicks x Utah Jazz",
+   "mercado": "spreads",
+   "selecao": "Utah Jazz +2.5",
+   "odd": 2.23,
+   "ev_velho": 0.0841,
+   "idade_velha": 147,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:06:29",
+   "esporte": "Basquete",
+   "jogo": "New York Knicks x Utah Jazz",
+   "mercado": "totals",
+   "selecao": "Under 223.5",
+   "odd": 2.23,
+   "ev_velho": 0.0819,
+   "idade_velha": 147,
+   "ev_novo": 0.0001,
+   "idade_nova": 4,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:06:29",
+   "esporte": "Basquete",
+   "jogo": "New York Knicks x Utah Jazz",
+   "mercado": "spreads",
+   "selecao": "Utah Jazz +5.5",
+   "odd": 1.8,
+   "ev_velho": 0.0755,
+   "idade_velha": 147,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:08:05",
+   "esporte": "Basquete",
+   "jogo": "Boston Celtics x Portland Trail Blazers",
+   "mercado": "totals",
+   "selecao": "Over 221.5",
+   "odd": 2.08,
+   "ev_velho": 0.1039,
+   "idade_velha": 243,
+   "ev_novo": 0.0428,
+   "idade_nova": 13,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:08:05",
+   "esporte": "Basquete",
+   "jogo": "Boston Celtics x Portland Trail Blazers",
+   "mercado": "totals",
+   "selecao": "Over 220.5",
+   "odd": 1.97,
+   "ev_velho": 0.0996,
+   "idade_velha": 243,
+   "ev_novo": 0.0464,
+   "idade_nova": 13,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:08:05",
+   "esporte": "Basquete",
+   "jogo": "Boston Celtics x Portland Trail Blazers",
+   "mercado": "totals",
+   "selecao": "Over 224.5",
+   "odd": 2.45,
+   "ev_velho": 0.0992,
+   "idade_velha": 243,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:08:05",
+   "esporte": "Basquete",
+   "jogo": "Boston Celtics x Portland Trail Blazers",
+   "mercado": "totals",
+   "selecao": "Over 222.5",
+   "odd": 2.18,
+   "ev_velho": 0.0949,
+   "idade_velha": 243,
+   "ev_novo": 0.0367,
+   "idade_nova": 13,
+   "alertou": false
   }
  ]
 }
