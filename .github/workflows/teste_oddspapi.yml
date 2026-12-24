@@ -1,10 +1,10 @@
 name: Teste do OddsPapi
 
 on:
-  workflow_dispatch:   # só no botão: gasta no máximo 1 das 250 consultas grátis do mês
+  workflow_dispatch:   # só no botão: gasta 1 consulta por casa (250 grátis por mês); várias casas = +1 da Pinnacle
     inputs:
       casa:
-        description: "Casa (vazio = a primeira liberada entre Stake, Cloudbet, Betano, KTO)"
+        description: "Casa, ou várias com vírgula para comparar (vazio = a primeira liberada entre Stake, Cloudbet, Betano, KTO)"
         required: false
         default: ""
       campeonatos:

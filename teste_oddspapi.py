@@ -1,4 +1,4 @@
-"""Teste do OddsPapi (plano grátis: 250 consultas/mês). Gasta no máximo 1 consulta: /account não é cobrada.
+"""Teste do OddsPapi (plano grátis: 250 consultas/mês). Uma casa = 1 consulta; várias separadas por vírgula = 1 por casa + 1 da Pinnacle. /account não é cobrada.
 Só imprime um resumo; as odds não são gravadas nem publicadas. Uso: python teste_oddspapi.py [casa] [ids de campeonato]"""
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter
@@ -37,7 +37,71 @@ def quando(t):
         return None
 
 
+def shin(odds):
+    """Probabilidades sem margem (Shin), sem biblioteca externa."""
+    inv = {k: 1 / x for k, x in odds.items()}
+    b = sum(inv.values())
+    f = lambda z: {k: ((z * z + 4 * (1 - z) * i * i / b) ** .5 - z) / (2 * (1 - z)) for k, i in inv.items()}
+    lo, hi = 0.0, 0.4
+    for _ in range(50):
+        z = (lo + hi) / 2
+        lo, hi = (z, hi) if sum(f(z).values()) > 1 else (lo, z)
+    return f(z)
+
+
+def precos(jogos):
+    """(jogo, mercado) -> {resultado: odd}, só do que está aberto para aposta."""
+    r = {}
+    for j in jogos or []:
+        for b in (j.get("bookmakerOdds") or {}).values():
+            if b.get("suspended") or b.get("bookmakerIsActive") is False:
+                continue
+            for mid, m in (b.get("markets") or {}).items():
+                if m.get("marketActive") is False:
+                    continue
+                d = {}
+                for oid, o in (m.get("outcomes") or {}).items():
+                    p = (o.get("players") or {}).get("0") or {}
+                    if p.get("active") and (p.get("price") or 0) > 1:
+                        d[oid] = p["price"]
+                r[(j.get("fixtureId"), mid)] = d
+    return r
+
+
+def comparar(casas, ids):
+    """1 consulta por casa + 1 da Pinnacle: margem e apostas com valor (odds 1,50 a 3,50) de cada casa. Só resumo."""
+    ref = precos(ler("odds-by-tournaments", tournamentIds=ids, bookmaker="pinnacle"))
+    justas = {}
+    for k, d in ref.items():
+        soma = sum(1 / x for x in d.values())
+        if len(d) in (2, 3) and 1 < soma < 1.12:   # mercado completo; dupla chance e afins (soma ~2) ficam de fora
+            justas[k] = shin(d)
+    print(f"PINNACLE: {len({k[0] for k in ref})} jogos, {len(justas)} mercados completos")
+    achados = {}
+    for casa in casas:
+        time.sleep(1)
+        d = precos(ler("odds-by-tournaments", tournamentIds=ids, bookmaker=casa))
+        soma = [(sum(1 / x for x in v.values()) - 1) * 100 for (f, m), v in d.items() if m == "101" and len(v) == 3]
+        comuns = [(k, o, x, x * justas[k][o] - 1) for k, v in d.items() if k in justas and set(v) == set(justas[k])
+                  for o, x in v.items() if 1.5 <= x <= 3.5]
+        bons = [c for c in comuns if 0.02 <= c[3] <= 0.15]
+        achados[casa] = {(c[0], c[1]): c[2] for c in bons}
+        evs = sorted(c[3] for c in comuns)
+        print(f"{casa}: {len({k[0] for k in d})} jogos | margem 1x2 {round(sorted(soma)[len(soma) // 2], 1) if soma else None}% | "
+              f"{len(comuns)} odds comparáveis | EV mediano {round(evs[len(evs) // 2] * 100, 1) if evs else None}% | EV 2-15%: {len(bons)} em {len({c[0][0] for c in bons})} jogos | "
+              f"EV > 15% (suspeito): {sum(e > .15 for e in evs)} | mercados: {Counter(c[0][1] for c in bons).most_common(5)}")
+    uni = achados.get("unibet") or {}
+    for casa, a in achados.items():
+        if casa != "unibet":
+            print(f"SÓ NA {casa} (Unibet sem valor na mesma linha): {len([k for k in a if k not in uni])} de {len(a)}")
+    s = conta() or {}
+    print(f"CONTA DEPOIS: usadas {s.get('request_count')} de {s.get('request_limit')}")
+    return 0
+
+
 def main():
+    if len(sys.argv) > 1 and "," in sys.argv[1]:   # várias casas = comparação com a Pinnacle
+        return comparar(sys.argv[1].split(","), (sys.argv[2] if len(sys.argv) > 2 else "") or "17,8,23,35,34")
     s = conta()
     if not s:
         return 1
