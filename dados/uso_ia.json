@@ -57,5 +57,14 @@
    },
    "ultimo_erro": "Gemini falhou: HTTP Error 503: Service Unavailable"
   }
+ },
+ "2026-12-24": {
+  "groq": {
+   "ok": 1,
+   "erro": 0,
+   "modelos": {
+    "Groq (openai/gpt-oss-120b)": 1
+   }
+  }
  }
 }
