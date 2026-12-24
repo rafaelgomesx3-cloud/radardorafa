@@ -135,18 +135,34 @@ async function carregar() {
   render();
 }
 const ARQS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"];
+// aviso pós-escalação: cada aposta fica 5 min na tela, contados de quando apareceu neste aparelho, e some (ou antes, se o jogo começar); segue na tabela
+const POS_MS = 5 * 60 * 1000;
+let posVistos = {}, posTimer, posLista = [];
+try { posVistos = JSON.parse(localStorage.getItem("posVistos")) || {}; } catch (e) {}
+function avisoPos(pr) {
+  clearTimeout(posTimer); posLista = pr;
+  const agora = Date.now(), chave = p => [p.evento_id, p.mercado, p.selecao, p.busca === "pos_escalacao" ? "pos" : "ia"].join("|");
+  const abre = pr.filter(p => p.resultado === "pendente" && new Date(p.inicio) > agora && (p.busca === "pos_escalacao" || p.ia_barrou)
+    && !(agora - posVistos[chave(p)] >= POS_MS));
+  if (!document.hidden && abre.length) {  // aba escondida não gasta os 5 minutos
+    abre.forEach(p => { posVistos[chave(p)] = posVistos[chave(p)] || agora; });
+    for (const k in posVistos) if (agora - posVistos[k] > 3 * 864e5) delete posVistos[k];
+    try { localStorage.setItem("posVistos", JSON.stringify(posVistos)); } catch (e) {}
+    posTimer = setTimeout(() => avisoPos(pr), Math.max(500, Math.min(...abre.map(p => Math.min(posVistos[chave(p)] + POS_MS, +new Date(p.inicio)))) - agora + 100));
+  }
+  const it = p => `<br><b>${esc(p.jogo)}</b> (${hora(p.inicio)}): ${esc(p.selecao)} @ ${p.odd.toFixed(2)} · ${brl(p.stake)}`;
+  const novas = abre.filter(p => p.busca === "pos_escalacao"), barr = abre.filter(p => p.ia_barrou && !novas.includes(p));
+  $("#posEsc").classList.toggle("hid", !abre.length);
+  $("#posEsc").innerHTML = (novas.length ? "📋 Pós-escalação da NBA: confira se a odd ainda está na Unibet" + novas.map(p => it(p) + (p.ia_barrou ? ` · ⚠️ IA contra: ${esc(p.ia_fato)}` : "")).join("") : "")
+    + (barr.length ? (novas.length ? "<br><br>" : "") + "⚠️ A IA ficou contra estas apostas já anotadas" + barr.map(p => it(p) + ` · ${esc(p.ia_fato)}`).join("") : "");
+}
 async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no cabeçalho
   const ls = (await Promise.all(ARQS.map(a => lerArq(a).then(r => r.ok ? r.json() : []).catch(() => [])))).flat();
   const pr = ls, fech = pr.filter(p => FIM.includes(p.resultado));
   const g = fech.filter(p => VIT.includes(p.resultado)).length, pe = fech.filter(p => DER.includes(p.resultado)).length;
   const st = fech.reduce((s, p) => s + p.stake, 0), lu = fech.reduce((s, p) => s + p.lucro, 0);
   const cor = lu > 0 ? "ok" : lu < 0 ? "bad" : "";
-  // aviso pós-escalação: só até o jogo começar
-  const abre = pr.filter(p => p.resultado === "pendente" && new Date(p.inicio) > Date.now()), it = p => `<br><b>${esc(p.jogo)}</b> (${hora(p.inicio)}): ${esc(p.selecao)} @ ${p.odd.toFixed(2)} · ${brl(p.stake)}`;
-  const novas = abre.filter(p => p.busca === "pos_escalacao"), barr = abre.filter(p => p.ia_barrou && !novas.includes(p));
-  $("#posEsc").classList.toggle("hid", !novas.length && !barr.length);
-  $("#posEsc").innerHTML = (novas.length ? "📋 Pós-escalação da NBA: confira se a odd ainda está na Unibet" + novas.map(p => it(p) + (p.ia_barrou ? ` · ⚠️ IA contra: ${esc(p.ia_fato)}` : "")).join("") : "")
-    + (barr.length ? (novas.length ? "<br><br>" : "") + "⚠️ A IA ficou contra estas apostas já anotadas" + barr.map(p => it(p) + ` · ${esc(p.ia_fato)}`).join("") : "");
+  avisoPos(pr);
   $("#geral").title = `Todas as planilhas somadas (futebol, basquete e tênis, pré-jogo e ao vivo), todas as linhas. ${ls.filter(p => p.extra).length} delas são linhas extras (mesma aposta em outra linha do jogo).`;
   $("#geral").innerHTML = `Total: <b>${pr.length}</b> apostas · ${pr.filter(p => p.resultado === "pendente").length} pendentes · ${g}V ${pe}D`
     + ` · <b class="${cor}">${brl(lu)}</b> (<b class="${cor}">${(lu / UNID).toFixed(2).replace(".", ",")} un</b>) · ROI ${st ? pct(lu / st) : "—"}`;
@@ -282,7 +298,7 @@ async function novaVersao() {
   } catch (e) {}
 }
 const tudo = () => { ultima = Date.now(); carregar(); geral(); novaVersao(); };
-document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ultima > 60 * 1000) tudo(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - ultima > 60 * 1000) tudo(); else avisoPos(posLista); });
 window.addEventListener("pageshow", e => { if (e.persisted) tudo(); });
 tudo(); setInterval(() => { if (!document.hidden) tudo(); }, 5 * 60 * 1000);  // aba escondida não gasta acesso; ao voltar, atualiza
 </script>
