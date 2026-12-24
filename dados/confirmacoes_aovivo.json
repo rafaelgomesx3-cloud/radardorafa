@@ -1,11 +1,11 @@
 {
  "dia": "2026-12-23",
- "usadas": 8,
+ "usadas": 9,
  "futebol": 0,
  "jogos": {
   "k1029298349": 2,
   "k1028562667": 3,
-  "k1028754430": 3
+  "k1028754430": 4
  },
  "log": [
   {
@@ -709,6 +709,19 @@
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-24T00:28:37",
+   "esporte": "Basquete",
+   "jogo": "Atlanta Hawks x Detroit Pistons",
+   "mercado": "spreads",
+   "selecao": "Atlanta Hawks -7.5",
+   "odd": 2.23,
+   "ev_velho": 0.0631,
+   "idade_velha": 589,
+   "ev_novo": 0.1088,
+   "idade_nova": 4,
+   "alertou": true
   }
  ]
 }
