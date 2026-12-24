@@ -1,0 +1,35 @@
+name: Varredura do pré-jogo
+
+on:
+  schedule:
+    - cron: "7,37 11-23 * * *"   # 08:07 às 20:37 (Brasília), a cada 30 min; igual a HORAS_UTC em varredura.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: varredura
+  cancel-in-progress: false
+
+jobs:
+  varrer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Comparar Pinnacle de agora x Unibet (só anota)
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: python varredura.py ${{ github.event_name == 'workflow_dispatch' && '--manual' || '' }}
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          [ -f dados/varredura.json ] && git add -f dados/varredura.json
+          bash guardar.sh "Varredura do pré-jogo [skip ci]"

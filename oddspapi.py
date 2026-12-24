@@ -70,8 +70,8 @@ def livres(cfg, usadas_hoje, agora):
     return max(0, min(resta, min((resta + usadas_hoje) // dias, int(cfg.get("oddspapi_dia_max", 30))) - usadas_hoje))
 
 
-def converter(jogos):
-    """Resposta de odds-by-tournaments no formato de coletor.pinnacle: {id do jogo na Pinnacle: mercados}."""
+def converter(jogos, por_fixture=False):
+    """Resposta de odds-by-tournaments no formato de coletor.pinnacle: {id do jogo na Pinnacle (ou no OddsPapi): mercados}."""
     mapa, out = json.loads(MERCADOS.read_text(encoding="utf-8")), {}
     for j in jogos:
         b = next(iter((j.get("bookmakerOdds") or {}).values()), None)
@@ -95,7 +95,7 @@ def converter(jogos):
                 g[campo].setdefault((chave[0], chave[1]), {})[float(linha)] = d
             else:
                 g[campo][float(linha) + 0.0] = d
-        out[str(b.get("bookmakerFixtureId"))] = g
+        out[j.get("fixtureId") if por_fixture else str(b.get("bookmakerFixtureId"))] = g
     return out
 
 

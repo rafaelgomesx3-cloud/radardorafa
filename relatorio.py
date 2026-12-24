@@ -242,6 +242,8 @@ def main():
             linhas += canto_limite.resumo()
             import oddspapi
             linhas += oddspapi.resumo(bot.ler_planilha())
+            import varredura
+            linhas += varredura.resumo()
     except Exception as e:
         print(f"histórico da IA: {e}")
     # basquete pré-jogo: volume e se as linhas extras (mesma aposta em outra linha) somam lucro ou só risco
