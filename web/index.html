@@ -14,7 +14,7 @@
   .acoes { margin-left:auto; display:flex; gap:8px; align-items:center }
   button.b { border:1px solid var(--bd); background:var(--card); color:var(--tx); padding:7px 12px; border-radius:6px; font:inherit; cursor:pointer }
   button.p { background:var(--ac); border-color:var(--ac); color:#fff } button:disabled { opacity:.5; cursor:wait }
-  main { padding:18px 20px; max-width:1300px; margin:auto } .mut { color:var(--mut) } .ok { color:var(--ok) } .bad { color:var(--bad) }
+  main { padding:18px 20px; max-width:1500px; margin:auto } .mut { color:var(--mut) } .ok { color:var(--ok) } .bad { color:var(--bad) }
   .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px }
   .tile { background:var(--card); border:1px solid var(--bd); border-radius:8px; padding:10px 14px } .tile b { display:block; font-size:20px; font-variant-numeric:tabular-nums }
   .filtros { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px } select,input { background:var(--card); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:6px 8px; font:inherit }
@@ -25,6 +25,8 @@
   img.esc { height:20px; object-fit:contain; border-radius:0; vertical-align:-5px; box-shadow:none }
   td.jg { white-space:normal; min-width:190px; max-width:260px } td.ap { white-space:normal; min-width:200px; max-width:270px }
   td.ap small { white-space:nowrap } td.ap small, td.en small { display:block; color:var(--mut); font-size:12px } td.en { white-space:normal; min-width:90px; font-size:12px; color:var(--mut) }
+  td.ia, td.cs { white-space:normal } td.ia { min-width:90px; max-width:150px; font-size:12px } td.cs { max-width:110px }  /* sem isto, Resultado e Lucro saem da tela */
+  @media (max-width:1400px) { body:not(.cel) :is(th,td) { padding:8px 6px } body:not(.cel) td.jg { min-width:160px } body:not(.cel) td.ap { min-width:170px } }
   .pill { white-space:nowrap; display:inline-block; padding:1px 7px; border-radius:10px; font-size:12px; background:var(--bg); border:1px solid var(--bd) }
   .aviso { padding:10px 14px; border-radius:8px; border:1px solid var(--warn); color:var(--warn); margin-bottom:12px }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px } .grid label { display:flex; flex-direction:column; gap:4px; font-weight:600 }
@@ -212,7 +214,7 @@ function render() {
     // mesmo molde do pré-jogo: tipo do alerta como selo no jogo, leitura do momento ao passar o mouse
     $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${ligaTd(p)}</td>
       <td class="jg" title="${esc((p.momento || "").replace(/^Momento /, ""))}">${esc(p.jogo)}${p.tipo && p.tipo.toLowerCase() !== mercNome(p.mercado).toLowerCase() ? ` <span class="pill">${esc(p.tipo)}</span>` : ""}</td>
-      <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
+      <td class="ap">${sel(p)}</td><td class="cs">${esc(p.casa)}</td>
       <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
       <td class="en">${esc(minNome(p))}<small>${esc(p.placar_alerta)}</small></td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>${res(p)}</tr>`).join("")
       : `<tr><td colspan="12" class="mut">${fd === "hoje" ? "Nenhuma entrada ao vivo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nenhuma entrada ao vivo com esses filtros."}</td></tr>`;
@@ -220,9 +222,9 @@ function render() {
   }
   $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.inicio)}</td><td class="mut">${ligaTd(p)}</td>
     <td class="jg">${esc(p.jogo)}${p.desajustada ? ' <span class="pill">⚡ desajustada</span>' : ""}${p.busca === "pos_escalacao" ? ' <span class="pill" title="Indicada depois que saiu a escalação oficial da NBA">📋 pós-escalação</span>' : ""}</td>
-    <td class="ap">${sel(p)}</td><td>${esc(p.casa)}</td>
+    <td class="ap">${sel(p)}</td><td class="cs">${esc(p.casa)}</td>
     <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td>${clvTd(p)}<td class="n">${brl(p.stake)}</td>
-    <td class="mut" title="${esc(p.modelo ? `Elo ${p.modelo.elo.join(" x ")} · saque ${p.modelo.saque.map(x => Math.round(x * 100)).join("/")}% · ${p.modelo.estilo.join(" x ")} · forma ${p.modelo.forma5.join(" / ")} · H2H ${p.modelo.h2h.geral}` : "")}">${esc(p.faixa ? p.faixa + " " + pct(p.prob, 0) : p.veredito_ia || "—")}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>
+    <td class="mut ia" title="${esc(p.modelo ? `Elo ${p.modelo.elo.join(" x ")} · saque ${p.modelo.saque.map(x => Math.round(x * 100)).join("/")}% · ${p.modelo.estilo.join(" x ")} · forma ${p.modelo.forma5.join(" / ")} · H2H ${p.modelo.h2h.geral}` : "")}">${esc(p.faixa ? p.faixa + " " + pct(p.prob, 0) : p.veredito_ia || "—")}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>
     <td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td>
     <td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td></tr>`).join("")
     : `<tr><td colspan="13" class="mut">${fd === "hoje" ? "Nenhum jogo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nada anotado com esses filtros."}</td></tr>`;
