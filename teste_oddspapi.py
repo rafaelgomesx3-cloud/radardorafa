@@ -107,7 +107,43 @@ def comparar(casas, ids):
     return 0
 
 
+TIPOS = {10: {("1x2", "fulltime"), ("1x2", "p1"), ("totals", "fulltime"), ("totals", "p1"), ("spreads", "fulltime"), ("spreads", "p1"),
+              ("teamtotals-team1", "fulltime"), ("teamtotals-team2", "fulltime"), ("totals-corners", "fulltime"), ("totals-corners", "p1"),
+              ("bothteamsscore", "fulltime")},
+         11: {(t, "result") for t in ("moneyline", "totals", "spreads", "teamtotals-team1", "teamtotals-team2")}
+             | {(t, p) for t in ("totals", "teamtotals-team1", "teamtotals-team2") for p in ("p1+p2", "p1", "p2", "p3", "p4")}}
+
+
+def catalogo():
+    """5 consultas: ids de mercado e de campeonato e o formato da resposta. Nenhuma odd é impressa."""
+    ms = [m for m in ler("markets", language="en") or [] if not m.get("playerProp")
+          and ((m.get("marketType"), m.get("period")) in TIPOS.get(m.get("sportId"), ()) or m.get("marketId") == 104)]
+    linhas = [json.dumps([m["marketId"], m["sportId"], m["marketType"], m["period"], m.get("handicap"),
+                          [[o["outcomeId"], o["outcomeName"]] for o in m.get("outcomes") or []]], separators=(",", ":"), ensure_ascii=False) for m in ms]
+    print("MERCADOS_N", len(linhas))
+    for i in range(0, len(linhas), 60):
+        print("MK [" + ",".join(linhas[i:i + 60]) + "]")
+    for sp in (10, 11):
+        time.sleep(1)
+        ts = [t for t in ler("tournaments", sportId=sp, language="en") or [] if sp == 11 or (t.get("futureFixtures") or t.get("upcomingFixtures"))]
+        for i in range(0, len(ts), 80):
+            print("TN " + json.dumps([[t["tournamentId"], sp, t.get("categoryName"), t.get("tournamentName"), t.get("futureFixtures")] for t in ts[i:i + 80]], ensure_ascii=False))
+    for ids in ("17", "132"):
+        time.sleep(1)
+        js = ler("odds-by-tournaments", tournamentIds=ids, bookmaker="pinnacle") or []
+        for j in js[:1]:
+            b = next(iter((j.get("bookmakerOdds") or {}).values()), {})
+            print(f"JOGO {ids}: {len(js)} jogos, campos {[k for k in j if k != 'bookmakerOdds']}")
+            print("RÓTULOS " + json.dumps({k: [p.get("bookmakerOutcomeId") for o in m["outcomes"].values() for p in o["players"].values()][:3]
+                                           for k, m in b.get("markets", {}).items()}, separators=(",", ":")))
+    s = conta() or {}
+    print(f"CONTA DEPOIS: usadas {s.get('request_count')} de {s.get('request_limit')}")
+    return 0
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "catalogo":
+        return catalogo()
     if len(sys.argv) > 1 and "," in sys.argv[1]:   # várias casas = comparação com a Pinnacle
         return comparar(sys.argv[1].split(","), (sys.argv[2] if len(sys.argv) > 2 else "") or "17,8,23,35,34")
     s = conta()
