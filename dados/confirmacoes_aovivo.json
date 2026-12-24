@@ -1,13 +1,14 @@
 {
  "dia": "2026-12-23",
- "usadas": 17,
+ "usadas": 18,
  "futebol": 0,
  "jogos": {
   "k1029298349": 2,
   "k1028562667": 3,
   "k1028754430": 4,
   "k1028754283": 4,
-  "k1028754408": 4
+  "k1028754408": 4,
+  "k1028754293": 1
  },
  "log": [
   {
@@ -827,6 +828,19 @@
    "idade_velha": 243,
    "ev_novo": 0.0367,
    "idade_nova": 13,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T01:27:45",
+   "esporte": "Basquete",
+   "jogo": "New Orleans Pelicans x Oklahoma City Thunder",
+   "mercado": "h2h",
+   "selecao": "Oklahoma City Thunder",
+   "odd": 1.66,
+   "ev_velho": 0.0808,
+   "idade_velha": 518,
+   "ev_novo": 0.0516,
+   "idade_nova": 9,
    "alertou": false
   }
  ]
