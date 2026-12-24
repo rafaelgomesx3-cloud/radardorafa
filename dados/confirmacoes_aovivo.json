@@ -1,6 +1,6 @@
 {
  "dia": "2026-12-23",
- "usadas": 22,
+ "usadas": 23,
  "futebol": 0,
  "jogos": {
   "k1029298349": 2,
@@ -9,7 +9,8 @@
   "k1028754283": 4,
   "k1028754408": 4,
   "k1028754293": 1,
-  "k1028754273": 4
+  "k1028754273": 4,
+  "k1028754277": 1
  },
  "log": [
   {
@@ -894,6 +895,19 @@
    "idade_velha": 461,
    "ev_novo": null,
    "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-24T03:55:22",
+   "esporte": "Basquete",
+   "jogo": "LA Clippers x Golden State Warriors",
+   "mercado": "h2h",
+   "selecao": "Golden State Warriors",
+   "odd": 1.55,
+   "ev_velho": 0.0861,
+   "idade_velha": 324,
+   "ev_novo": 0.0422,
+   "idade_nova": 330,
    "alertou": false
   }
  ]
