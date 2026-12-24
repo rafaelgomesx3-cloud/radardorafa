@@ -1,0 +1,232 @@
+"""Varredura do pré-jogo com a cota do OddsPapi (pedido do usuário em 24/12/2026: "gasta tudo; se sobrar em um dia, gasta no seguinte").
+
+A cada 30 min (varredura.yml) compara o preço de AGORA da Pinnacle (OddsPapi) com o da Unibet nos jogos das próximas horas e anota
+as odds com valor, dizendo se já estavam na planilha: mede o que o radar deixa passar entre uma busca e outra. SÓ ANOTA
+(dados/varredura.json): sem alerta, fora da planilha e do lucro. Não consulta a Pinnacle direto.
+A cota que resta é dividida pelas varreduras que faltam até zerar (dia 1º, 00:00 UTC): o que uma não usa passa às seguintes."""
+import json
+import math
+import random
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import coletor
+import oddspapi
+
+ARQ = Path(__file__).resolve().parent / "dados" / "varredura.json"  # {"nomes": {...}, "nomes_ate": {...}, "odds": [...]}
+HORAS_UTC = range(11, 24)  # 08:00 às 20:59 de Brasília, 2 por hora; igual ao cron do varredura.yml
+JANELA_H = 14              # jogos que começam em até 14 h
+FOLGA = 0.7                # o GitHub pula horários do cron: gasta um pouco adiantado para não sobrar no fim do mês
+RESERVA_DIA = 3            # por dia que falta, para reconferir as apostas novas (oddspapi.conferir)
+_ini = oddspapi._ini
+z = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _gravar(d):
+    ARQ.parent.mkdir(exist_ok=True)
+    ARQ.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def ler():
+    try:
+        return json.loads(ARQ.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"nomes": {}, "nomes_ate": {}, "odds": []}
+
+
+def cota():
+    s = next((x for x in (oddspapi._get("account") or {}).get("subscriptions") or [] if x.get("is_active")), {})  # não é cobrada
+    return max(0, int(s.get("request_limit") or 0) - int(s.get("request_count") or 0))
+
+
+def faltam(agora):
+    """(varreduras até a cota zerar, contando esta; dias que faltam depois de hoje)."""
+    a = agora.astimezone(timezone.utc)
+    fim = (a.replace(day=28) + timedelta(days=4)).replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    dias = (fim.date() - a.date()).days - 1
+    hoje = sum(1 for h in HORAS_UTC for m in (0, 30) if (h, m) > (a.hour, a.minute))
+    return 1 + hoje + dias * len(HORAS_UTC) * 2, dias
+
+
+def parte(resta, agora, sorte=random.random):
+    """Consultas desta varredura. Menos de uma por vez (mês com pouca cota): sorteia, e no fim do mês a conta fecha."""
+    n, dias = faltam(agora)
+    x = max(0, resta - RESERVA_DIA * dias) / max(1, n * FOLGA)
+    return min(resta, math.floor(x) + (sorte() < x % 1))
+
+
+def _nomes(d, esporte, agora):
+    """Nomes dos times por jogo (as odds vêm sem nome): 1 consulta por esporte a cada ~20 h. Devolve quantas gastou."""
+    k = str(esporte)
+    if d["nomes_ate"].get(k, "") >= z(agora + timedelta(hours=JANELA_H)):
+        return 0
+    r = oddspapi._get("fixtures", sportId=esporte, statusId=0, hasOdds="true", **{"from": z(agora), "to": z(agora + timedelta(hours=36))})
+    time.sleep(0.6)
+    if isinstance(r, list):
+        ids = set(oddspapi.IDS.values())
+        d["nomes"] = {f: n for f, n in d["nomes"].items() if _ini(n[2]) > agora}
+        d["nomes"].update({j["fixtureId"]: [j["participant1Name"], j["participant2Name"], j["startTime"], j["tournamentId"]] for j in r
+                           if j.get("tournamentId") in ids and j.get("participant1Name") and j.get("participant2Name")})
+        d["nomes_ate"][k] = z(agora + timedelta(hours=36))
+    return 1
+
+
+def selecoes(casa, fora, of, basquete):
+    """(mercado, seleção, odd) da Unibet, com os mesmos nomes da planilha. Futebol: só linhas terminadas em ,5 (sem devolução)."""
+    ok = lambda l: basquete or l % 1 == 0.5
+    for m in ("h2h",) if basquete else ("h2h", "h2h_1t"):
+        yield from ((m, s, o) for s, o in of[m].items())
+    for m in ("totals",) if basquete else ("totals", "escanteios"):
+        yield from ((m, f"{s} {l:g}", o) for l, x in of[m].items() if ok(l) and len(x) == 2 for s, o in x.items())
+    for m in ("spreads",) if basquete else ("spreads", "spreads_1t"):
+        yield from ((m, f"{casa if s == 'home' else fora} {(l if s == 'home' else -l) + 0.0:+g}", o) for l, x in of[m].items() if ok(l) and len(x) == 2
+                    for s, o in x.items() if basquete or (l if s == "home" else -l) != -0.5)  # -0,5 = vencer, já está no 1x2
+    per = {0: "pontos_time", 1: "pontos_1t", 3: "pontos_q1", 4: "pontos_q2", 5: "pontos_q3", 6: "pontos_q4"} if basquete else {0: "gols_time", 1: "gols_1t"}
+    for (p, lado), linhas in of["parciais"].items():
+        m = per.get(p)
+        m = m + "_time" if m and basquete and lado and p else m
+        if m in coletor.MERCADOS_FECH:
+            time_ = {"home": casa + " ", "away": fora + " "}.get(lado, "")
+            yield from ((m, f"{time_}{s} {l:g}", o) for l, x in linhas.items() if ok(l) and len(x) == 2 for s, o in x.items())
+
+
+def varrer(cfg, plan, agora=None, sorte=random.random):
+    """Devolve o texto do log. plan: planilha pré-jogo, para saber o que o radar já tinha."""
+    from analista import casar
+    agora = agora or datetime.now(timezone.utc)
+    d, resta = ler(), cota()
+    pode = parte(resta, agora, sorte)
+    if not pode:
+        return f"não é a vez de gastar; restam {resta} no mês"
+    gastas = sum(_nomes(d, e, agora) for e in (10, 11))
+    _gravar(d)
+    fim = agora + timedelta(hours=JANELA_H)
+    prox = {}  # campeonato -> início do próximo jogo
+    for n in d["nomes"].values():
+        if agora < _ini(n[2]) <= fim:
+            prox[n[3]] = min(prox.get(n[3], n[2]), n[2])
+    chave_de = {i: k for k, i in oddspapi.IDS.items()}
+    ligas = sorted(prox, key=prox.get)
+    por_chave = {(o["evento_id"], o["mercado"], o["selecao"]): o for o in d["odds"]}
+    ja = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
+    config = {l[3]: l for l in coletor.LIGAS + coletor.LIGAS_BASQ}
+    lidos = novas = vistas = 0
+    for i in range(0, len(ligas), 5):
+        if pode <= 0:
+            break
+        pode, gastas = pode - 1, gastas + 1
+        # Unibet primeiro e Pinnacle logo depois: a diferença entre as duas leituras fica em segundos
+        uni = []
+        for tid in ligas[i:i + 5]:
+            nome, _, kpath, sk, _ = config[chave_de[tid]]
+            try:
+                evs = [e for e in coletor.kambi_eventos(kpath) if agora < _ini(e["start"]) <= fim]
+            except Exception as e:
+                print(f"Unibet {nome}: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
+                continue
+            for e in evs:
+                try:
+                    uni.append((tid, nome, sk, e, coletor.kambi_ofertas(e)))
+                    time.sleep(0.1)
+                except Exception:
+                    continue
+        r = oddspapi._get("odds-by-tournaments", tournamentIds=",".join(map(str, ligas[i:i + 5])), bookmaker="pinnacle")
+        time.sleep(0.6)
+        if not isinstance(r, list):
+            break
+        pin = oddspapi.converter(r, por_fixture=True)
+        for tid, nome, sk, e, of in uni:
+            casa, fora = e["homeName"], e["awayName"]
+            f = next((f for f, n in d["nomes"].items() if n[3] == tid and f in pin and abs((_ini(n[2]) - _ini(e["start"])).total_seconds()) <= 3 * 3600
+                      and casar(casa, [n[0]], 0.6) and casar(fora, [n[1]], 0.6)), None)
+            if not f:
+                continue
+            lidos += 1
+            base = {"evento_id": f"k{e['id']}", "sport_key": sk, "esporte": "Basquete" if tid in (132, 138) else "Futebol", "liga": nome,
+                    "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora, "inicio": z(_ini(e["start"]))}
+            for merc, sel, odd in selecoes(casa, fora, of, base["esporte"] == "Basquete"):
+                k = (base["evento_id"], merc, sel)
+                try:
+                    pr = coletor.prob_fechamento({**base, "mercado": merc, "selecao": sel}, pin[f])
+                except Exception:
+                    pr = None
+                if not pr:
+                    continue
+                ev, o = pr * odd - 1, por_chave.get(k)
+                if o:  # já anotada: guarda como o valor andou até o jogo
+                    o.update(vezes=o["vezes"] + 1, ultima=agora.isoformat(timespec="seconds"), odd_ultima=odd, ev_ultima=round(ev, 4), clv=round(o["odd"] * pr - 1, 4))
+                    vistas += 1
+                elif cfg["odd_minima"] <= odd <= cfg["odd_maxima"] and cfg["ev_minimo"] <= ev <= cfg.get("ev_maximo", 0.15):
+                    por_chave[k] = {**base, "mercado": merc, "selecao": sel, "casa": "Unibet (Kambi)", "odd": odd, "odd_justa": round(1 / pr, 3), "ev": round(ev, 4),
+                                    "stake": cfg.get("unidade", 100), "detectada": agora.isoformat(timespec="seconds"), "na_planilha": k in ja, "vezes": 1,
+                                    "placar": "", "resultado": "pendente", "lucro": 0, "lucro_unidade": 0}
+                    d["odds"].append(por_chave[k])
+                    novas += 1
+        _gravar(d)
+    return f"{gastas} consulta(s), {lidos} jogo(s) de {len(ligas)} liga(s), {novas} odd(s) nova(s) com valor, {vistas} revista(s); restavam {resta} no mês, faltam {faltam(agora)[0] - 1} varreduras"
+
+
+def liquidar(plan, agora=None):
+    """Resultado pela ESPN (grátis) e se a aposta entrou na planilha depois."""
+    import analista
+    import bot
+    d, agora, feitas = ler(), agora or datetime.now(timezone.utc), 0
+    ja = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
+    for o in d["odds"]:
+        if not o["na_planilha"] and not o.get("entrou_depois") and (o["evento_id"], o["mercado"], o["selecao"]) in ja:
+            o["entrou_depois"] = True
+            feitas += 1
+        if o["resultado"] != "pendente" or agora < _ini(o["inicio"]) + timedelta(hours=2):
+            continue
+        try:
+            r = analista.resultado_espn(o)
+        except Exception:
+            r = None
+        if r:
+            o["placar"], o["resultado"] = r
+            o["lucro_unidade"] = bot.lucro_un(o["odd"], r[1])
+            o["lucro"] = round(o["stake"] * o["lucro_unidade"], 2)
+        elif agora > _ini(o["inicio"]) + timedelta(days=3):
+            o["resultado"] = "sem placar"
+        else:
+            continue
+        feitas += 1
+    if feitas:
+        _gravar(d)
+    return feitas
+
+
+def resumo():
+    """Linhas do relatório local. Várias odds do mesmo jogo ganham e perdem juntas: olhar também o número de jogos."""
+    import relatorio
+    odds = ler()["odds"]
+    out = [("", False), (f"VARREDURA DO PRÉ-JOGO com o preço de agora da Pinnacle ({len(odds)} odds com valor; não apostadas, 1 unidade cada):", True)]
+    fora = [o for o in odds if not o["na_planilha"] and not o.get("entrou_depois")]
+    for rot, q in (("o radar já tinha", [o for o in odds if o["na_planilha"]]), ("o radar pegou depois", [o for o in odds if o.get("entrou_depois")]),
+                   ("o radar NÃO pegou", fora), ("  futebol", [o for o in fora if o["esporte"] == "Futebol"]), ("  basquete", [o for o in fora if o["esporte"] == "Basquete"]),
+                   ("  vistas 2 vezes ou mais", [o for o in fora if o["vezes"] > 1])):
+        out.append((f"  {rot} ({len(q)} em {len({o['evento_id'] for o in q})} jogo(s)): {relatorio.resumo(q, 100)} | {relatorio.clv(q)}", False))
+    return out
+
+
+def main():
+    import os
+
+    import bot
+    cfg, agora = bot.carregar_config(), datetime.now(timezone.utc)
+    p = cfg.get("pausa") or {}
+    if "--manual" not in sys.argv and p and _ini(p["inicio"]) <= agora < _ini(p["fim"]):
+        print("Varredura: pausa programada")
+        return
+    if not cfg.get("oddspapi_varredura") or not os.environ.get("ODDSPAPI_KEY", "").strip():
+        print("Varredura: desligada")
+        return
+    plan = bot.ler_planilha()
+    print(f"Varredura (OddsPapi): {varrer(cfg, plan)}", flush=True)
+    print(f"Varredura: {liquidar(plan)} anotação(ões) atualizada(s)", flush=True)
+
+
+if __name__ == "__main__":
+    main()
