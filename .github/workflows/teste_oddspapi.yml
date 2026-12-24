@@ -1,0 +1,29 @@
+name: Teste do OddsPapi
+
+on:
+  workflow_dispatch:   # só no botão: gasta no máximo 1 das 250 consultas grátis do mês
+    inputs:
+      casa:
+        description: "Casa (vazio = a primeira liberada entre Stake, Cloudbet, Betano, KTO)"
+        required: false
+        default: ""
+      campeonatos:
+        description: "Até 5 ids separados por vírgula (vazio = 5 ligas principais)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consulta de teste (só resumo, nada é gravado)
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          CASA: ${{ inputs.casa }}
+          CAMPEONATOS: ${{ inputs.campeonatos }}
+        run: python3 teste_oddspapi.py "$CASA" "$CAMPEONATOS"
