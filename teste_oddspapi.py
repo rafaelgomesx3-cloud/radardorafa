@@ -141,7 +141,63 @@ def catalogo():
     return 0
 
 
+def justas(jogos, troca=False):
+    """(jogo, mercado) -> {resultado: prob. justa}. troca = exchange: meio entre a melhor compra e a melhor venda, só com folga curta."""
+    r, vistos = {}, Counter()
+    for j in jogos or []:
+        for b in (j.get("bookmakerOdds") or {}).values():
+            for mid, m in (b.get("markets") or {}).items():
+                d = {}
+                for oid, o in (m.get("outcomes") or {}).items():
+                    p = (o.get("players") or {}).get("0") or {}
+                    if not troca:
+                        if p.get("active") and (p.get("price") or 0) > 1:
+                            d[oid] = 1 / p["price"]
+                        continue
+                    x = p.get("exchangeMeta") or {}
+                    c, v = (x.get("availableToBack") or [{}])[0].get("price"), (x.get("availableToLay") or [{}])[0].get("price")
+                    if c and v and c > 1 and 1 / c - 1 / v <= 0.03:
+                        d[oid] = (1 / c + 1 / v) / 2
+                vistos[mid] += 1
+                if len(d) >= 2 and len(d) == len(m.get("outcomes") or {}) and 0.95 < sum(d.values()) < 1.15:
+                    r[(j["fixtureId"], mid)] = shin({k: 1 / x for k, x in d.items()}) if not troca else {k: x / sum(d.values()) for k, x in d.items()}
+    return r, vistos
+
+
+def opiniao(ids="17,8,132"):
+    """3 consultas: quanto a Betfair Exchange e a Marathonbet cobrem e o quanto discordam da Pinnacle (pontos de probabilidade)."""
+    mapa = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oddspapi_mercados.json"), encoding="utf-8"))
+    rot = lambda mid: f"{mapa[mid][0]}{mapa[mid][1] or ''}"
+    bruto = {}
+    for casa in ("pinnacle", "betfair-ex", "marathonbet"):
+        bruto[casa] = ler("odds-by-tournaments", tournamentIds=ids, bookmaker=casa) or []
+        time.sleep(1)
+    tid = {j["fixtureId"]: j["tournamentId"] for js in bruto.values() for j in js}
+    pin, _ = justas(bruto["pinnacle"])
+    pin = {k: v for k, v in pin.items() if k[1] in mapa}
+    print(f"PINNACLE: {dict(Counter(tid[f] for f in {k[0] for k in pin}))} jogos, {len(pin)} linhas")
+    for casa in ("betfair-ex", "marathonbet"):
+        js, _ = justas(bruto[casa], casa == "betfair-ex")
+        print(f"{casa}: {dict(Counter(j['tournamentId'] for j in bruto[casa]))} jogos na resposta")
+        g = {}
+        for k in pin:
+            esp = "NBA" if tid[k[0]] == 132 else "FUT"
+            x = g.setdefault((esp, rot(k[1])), [0, 0, []])
+            x[0] += 1
+            if k in js and set(js[k]) == set(pin[k]):
+                x[1] += 1
+                x[2] += [abs(js[k][o] - pin[k][o]) * 100 for o in pin[k]]
+        for (esp, r), (n, c, d) in sorted(g.items()):
+            if c:
+                print(f"COBRE {casa} {esp} {r}: {c} de {n} linhas ({100 * c / n:.0f}%), diferença mediana {sorted(d)[len(d) // 2]:.2f} e pior de cada 10 {sorted(d)[int(len(d) * .9)]:.2f} pontos")
+    s = conta() or {}
+    print(f"CONTA DEPOIS: usadas {s.get('request_count')} de {s.get('request_limit')}")
+    return 0
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "opiniao":
+        return opiniao()
     if len(sys.argv) > 1 and sys.argv[1] == "catalogo":
         return catalogo()
     if len(sys.argv) > 1 and "," in sys.argv[1]:   # várias casas = comparação com a Pinnacle
