@@ -195,7 +195,71 @@ def opiniao(ids="17,8,132"):
     return 0
 
 
+def velocidade():
+    """1 consulta: a Pinnacle do OddsPapi é mais nova que a cópia grátis do coletor? Compara linha a linha, sem imprimir odds."""
+    import coletor
+    mapa = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "oddspapi_mercados.json"), encoding="utf-8"))
+    ligas = {17: 1980, 8: 2196, 23: 2436, 34: 2036, 132: 487}
+    js = ler("odds-by-tournaments", tournamentIds=",".join(map(str, ligas)), bookmaker="pinnacle") or []
+    t_api = datetime.now(timezone.utc)
+    nosso, copia = {}, {}
+    for tid, pid in ligas.items():
+        try:
+            jogos = coletor.pinnacle(pid)
+        except Exception as e:
+            print(f"coletor {tid}: {type(e).__name__} {getattr(e, 'code', '')}")
+            continue
+        idade = next((v for u, v in coletor.IDADE.items() if f"/leagues/{pid}/markets" in u), None)
+        copia[tid] = datetime.now(timezone.utc).timestamp() - (idade or 0)
+        print(f"NOSSA CÓPIA liga {tid}: {len(jogos)} jogos, idade {idade} s")
+        nosso.update({str(k): (tid, v) for k, v in jogos.items()})
+    r, demora, novos, casados = Counter(), [], [], 0
+    for j in js:
+        b = next(iter((j.get("bookmakerOdds") or {}).values()), {})
+        if str(b.get("bookmakerFixtureId")) not in nosso:
+            r["jogo sem par"] += 1
+            continue
+        casados += 1
+        tid, g = nosso[str(b["bookmakerFixtureId"])]
+        for mid, m in (b.get("markets") or {}).items():
+            if mid not in mapa:
+                continue
+            campo, ch, linha, lados = mapa[mid]
+            nossa = g.get(campo) or {}
+            if campo == "parciais":
+                nossa = (nossa.get(tuple(ch)) or {}).get(linha) or {}
+            elif campo not in ("h2h", "h2h_1t", "btts"):
+                nossa = nossa.get(linha) or {}
+            for oid, o in (m.get("outcomes") or {}).items():
+                p = (o.get("players") or {}).get("0") or {}
+                n = nossa.get(lados.get(oid))
+                if not n or not p.get("price"):
+                    continue
+                mudou, na_casa = quando(p.get("changedAt")), quando(p.get("bookmakerChangedAt"))
+                if mudou and na_casa:
+                    demora.append((mudou - na_casa).total_seconds())
+                depois = bool(mudou and mudou.timestamp() > copia[tid])
+                igual = abs(p["price"] - n) < 0.006
+                r["igual" if igual else "diferente, OddsPapi mais novo" if depois else "diferente, OddsPapi mais velho"] += 1
+                if not igual and depois:
+                    novos.append(abs(1 / p["price"] - 1 / n) * 100)
+    ult = [quando(p.get("changedAt")) for j in js for b in (j.get("bookmakerOdds") or {}).values() for m in (b.get("markets") or {}).values()
+           for o in m["outcomes"].values() for p in o["players"].values()]
+    ult = sorted((t_api - u).total_seconds() for u in ult if u)
+    q = lambda v, x: round(sorted(v)[int((len(v) - 1) * x)], 1) if v else None
+    print(f"JOGOS casados pelo id da Pinnacle: {casados} de {len(js)}")
+    print(f"LINHAS: {dict(r)}")
+    print(f"DEMORA do OddsPapi para ver a mudança (s): mediana {q(demora, .5)}, 90% até {q(demora, .9)}, em {len(demora)} preços")
+    print(f"MUDANÇA mais nova que ele viu: há {q(ult, 0)} s; preços mudados nos últimos 15 min: {sum(x < 900 for x in ult)}")
+    print(f"DIFERENÇA quando ele é mais novo: mediana {q(novos, .5)} ponto(s) de probabilidade, 90% até {q(novos, .9)}")
+    s = conta() or {}
+    print(f"CONTA DEPOIS: usadas {s.get('request_count')} de {s.get('request_limit')}")
+    return 0
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "velocidade":
+        return velocidade()
     if len(sys.argv) > 1 and sys.argv[1] == "opiniao":
         return opiniao()
     if len(sys.argv) > 1 and sys.argv[1] == "catalogo":
