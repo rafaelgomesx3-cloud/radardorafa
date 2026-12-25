@@ -2122,10 +2122,42 @@
     "p_modelo": 0.4619,
     "series": 1,
     "melhor_de": 3,
-    "ate": "2026-12-25T19:05Z"
+    "ate": "2026-12-25T20:06Z"
    }
   ],
   "valor": [],
+  "resultado": null
+ },
+ "1030346973": {
+  "liga": "CyberClash",
+  "inicio": "2026-12-26T15:00:00Z",
+  "casa": "WW Team",
+  "fora": "Team Nemesis",
+  "fotos": [
+   {
+    "hora": "2026-12-25T20:06Z",
+    "uni": [
+     3.55,
+     1.26
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.454,
+    "series": 64,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [
+   {
+    "metodo": "modelo",
+    "lado": 0,
+    "odd": 3.55,
+    "p": 0.454,
+    "ev": 0.6117,
+    "hora": "2026-12-25T20:06Z"
+   }
+  ],
   "resultado": null
  }
 }
