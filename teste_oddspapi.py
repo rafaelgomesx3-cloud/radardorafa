@@ -257,7 +257,21 @@ def velocidade():
     return 0
 
 
+def agora():
+    """Busca real do pré-jogo com o preço de agora no lugar da cópia (1 a 2 consultas). Não registra aposta, não alerta, não imprime odds."""
+    import coletor
+    import oddspapi
+    cfg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"), encoding="utf-8"))
+    f = oddspapi.Fresco(cfg, completa=True)
+    ap, n, erros = coletor.buscar_gratis(cfg, so_hoje=False, so_ligas={"NBA", "Premier League", "La Liga"}, fresco=f)
+    print(f"AGORA: {n} jogos, {len(ap)} apostas, origem {dict(Counter(a.get('preco_pin') for a in ap))}, erros {erros[:3]}")
+    print(f"AGORA: {f.fechar()}")
+    return 0
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "agora":
+        return agora()
     if len(sys.argv) > 1 and sys.argv[1] == "velocidade":
         return velocidade()
     if len(sys.argv) > 1 and sys.argv[1] == "opiniao":

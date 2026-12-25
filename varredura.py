@@ -19,7 +19,7 @@ ARQ = Path(__file__).resolve().parent / "dados" / "varredura.json"  # {"nomes": 
 HORAS_UTC = range(11, 24)  # 08:00 às 20:59 de Brasília, 2 por hora; igual ao cron do varredura.yml
 JANELA_H = 14              # jogos que começam em até 14 h
 FOLGA = 0.7                # o GitHub pula horários do cron: gasta um pouco adiantado para não sobrar no fim do mês
-RESERVA_DIA = 3            # por dia que falta, para reconferir as apostas novas (oddspapi.conferir)
+RESERVA_DIA = 14           # por dia que falta, para o preço de agora nas buscas (oddspapi.Fresco): em mês de pouca cota ele vem primeiro
 _ini = oddspapi._ini
 z = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -112,7 +112,8 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
     por_chave = {(o["evento_id"], o["mercado"], o["selecao"]): o for o in d["odds"]}
     ja = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
     config = {l[3]: l for l in coletor.LIGAS + coletor.LIGAS_BASQ}
-    lidos = novas = vistas = 0
+    lidos = novas = vistas = comparadas = 0
+    coletor._shin({"Over": 1.9, "Under": 1.9})  # sem o penaltyblog para aqui, antes de gastar, em vez de anotar "0 com valor"
     for i in range(0, len(ligas), 5):
         if pode <= 0:
             break
@@ -154,6 +155,7 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
                     pr = None
                 if not pr:
                     continue
+                comparadas += 1
                 ev, o = pr * odd - 1, por_chave.get(k)
                 if o:  # já anotada: guarda como o valor andou até o jogo
                     o.update(vezes=o["vezes"] + 1, ultima=agora.isoformat(timespec="seconds"), odd_ultima=odd, ev_ultima=round(ev, 4), clv=round(o["odd"] * pr - 1, 4))
@@ -165,19 +167,15 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
                     d["odds"].append(por_chave[k])
                     novas += 1
         _gravar(d)
-    return f"{gastas} consulta(s), {lidos} jogo(s) de {len(ligas)} liga(s), {novas} odd(s) nova(s) com valor, {vistas} revista(s); restavam {resta} no mês, faltam {faltam(agora)[0] - 1} varreduras"
+    return f"{gastas} consulta(s), {lidos} jogo(s) de {len(ligas)} liga(s), {comparadas} odd(s) comparada(s), {novas} nova(s) com valor, {vistas} revista(s); restavam {resta} no mês, faltam {faltam(agora)[0] - 1} varreduras"
 
 
-def liquidar(plan, agora=None):
-    """Resultado pela ESPN (grátis) e se a aposta entrou na planilha depois."""
+def dar_resultado(odds, agora):
+    """Preenche pela ESPN (grátis) o resultado das odds anotadas. Devolve quantas."""
     import analista
     import bot
-    d, agora, feitas = ler(), agora or datetime.now(timezone.utc), 0
-    ja = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
-    for o in d["odds"]:
-        if not o["na_planilha"] and not o.get("entrou_depois") and (o["evento_id"], o["mercado"], o["selecao"]) in ja:
-            o["entrou_depois"] = True
-            feitas += 1
+    feitas = 0
+    for o in odds:
         if o["resultado"] != "pendente" or agora < _ini(o["inicio"]) + timedelta(hours=2):
             continue
         try:
@@ -193,6 +191,18 @@ def liquidar(plan, agora=None):
         else:
             continue
         feitas += 1
+    return feitas
+
+
+def liquidar(plan, agora=None):
+    """Resultado e se a aposta entrou na planilha depois."""
+    d, agora, feitas = ler(), agora or datetime.now(timezone.utc), 0
+    ja = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
+    for o in d["odds"]:
+        if not o["na_planilha"] and not o.get("entrou_depois") and (o["evento_id"], o["mercado"], o["selecao"]) in ja:
+            o["entrou_depois"] = True
+            feitas += 1
+    feitas += dar_resultado(d["odds"], agora)
     if feitas:
         _gravar(d)
     return feitas

@@ -945,6 +945,7 @@ def registrar_planilha(res):
                      **({"ev_min_metodos": a["ev_min_metodos"]} if a.get("ev_min_metodos") is not None else {}),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
                      **({"cobertura": True} if a.get("cobertura") else {}),
+                     **{k: a[k] for k in ("preco_pin", "ev_copia") if a.get(k) is not None},
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
         novas += 1
     cfg = carregar_config()
@@ -1746,7 +1747,14 @@ if __name__ == "__main__":
         try:
             import coletor
             import cobertura
-            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True),
+            fresco = None
+            if "--analisar" in sys.argv:  # preço de agora da Pinnacle no lugar da cópia de até 15 min
+                try:
+                    import oddspapi
+                    fresco = oddspapi.Fresco(cfg, completa=not sem_odds)
+                except Exception as e:
+                    print(f"ERRO preço de agora: {type(e).__name__} {e}", flush=True)
+            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True), fresco=fresco,
                                                       cobrir=cobertura.criar(cfg, r) if "--analisar" in sys.argv else None)
             antigas = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") for a in r["apostas"] if a.get("origem") == "coletor"}
             for a in extra:  # guarda a análise já feita do mesmo palpite
@@ -1765,6 +1773,11 @@ if __name__ == "__main__":
             r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
             r["erros"] = r.get("erros", []) + errs
             print(f"API grátis (Pinnacle + Kambi): {n_ev} jogos, {len(extra)} apostas")
+            if fresco:
+                try:
+                    print(f"Preço de agora da Pinnacle (OddsPapi): {fresco.fechar()}", flush=True)
+                except Exception as e:
+                    print(f"ERRO preço de agora: {type(e).__name__} {e}", flush=True)
             for e in errs:
                 print("ERRO", e)
             if usa_cota(cfg, sem_odds, sys.argv):
@@ -1819,6 +1832,7 @@ if __name__ == "__main__":
                 import coletor
                 import oddspapi
                 print(f"Preço reconferido (OddsPapi): {oddspapi.conferir(cfg, ler_planilha(), coletor.PIN_ID)}", flush=True)
+                print(f"Trocas de preço: {oddspapi.liquidar_trocas()} resultado(s)", flush=True)
             except Exception as e:
                 print(f"ERRO preço reconferido: {type(e).__name__} {e}", flush=True)
     if not r["demo"]:

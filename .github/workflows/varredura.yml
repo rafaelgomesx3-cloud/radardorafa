@@ -23,6 +23,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install --quiet penaltyblog   # tira a margem da Pinnacle (coletor._shin)
       - name: Comparar Pinnacle de agora x Unibet (só anota)
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}

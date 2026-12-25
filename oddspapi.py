@@ -1,8 +1,10 @@
-"""OddsPapi só no PRÉ-JOGO (pedido do usuário em 24/12/2026): reconfere o preço da própria Pinnacle nas apostas novas.
+"""OddsPapi só no PRÉ-JOGO (pedido do usuário em 24/12/2026): preço de AGORA da própria Pinnacle.
+
+Fresco: nas buscas (bot.py --analisar) troca o preço da cópia grátis pelo de agora. MUDA as apostas; sem cota ou com erro, vale a cópia.
+conferir: reconfere as apostas novas que ainda saíram com o preço da cópia.
 
 O coletor lê uma cópia grátis da Pinnacle que pode ter até 15 min; o OddsPapi vê a mudança em menos de 1 s (medido em 24/12/2026).
-Para cada aposta que acabou de entrar na planilha, anota se o valor continua com o preço de agora. SÓ ANOTA, em arquivo próprio:
-não corta aposta, não muda alerta nem planilha. Plano grátis: 250 consultas por mês (zera dia 1º, UTC), uma por até 5 ligas;
+conferir SÓ ANOTA, em arquivo próprio: não corta aposta, não muda alerta nem planilha. Plano grátis: 250 consultas por mês (zera dia 1º, UTC), uma por até 5 ligas;
 sem aposta nova não gasta. Sem chave, sem cota ou com erro, o radar segue igual."""
 import json
 import os
@@ -99,6 +101,111 @@ def converter(jogos, por_fixture=False):
     return out
 
 
+def _uso(d, agora):
+    dia = agora.astimezone(timezone.utc).date().isoformat()
+    if d["uso"].get("dia") != dia:
+        d["uso"] = {"dia": dia, "usadas": 0}
+    return d["uso"]
+
+
+class Fresco:
+    """Preço de agora da Pinnacle para coletor.buscar_gratis: 1 consulta por até 5 ligas com jogo na janela."""
+
+    def __init__(self, cfg, completa, agora=None):
+        self.cfg, self.agora = cfg, agora or datetime.now(timezone.utc)
+        self.ligas, self.trocas, self.cabem, self.feitas = {}, [], 0, 0
+        self.jogos = self.odds = self.mudaram = 0
+        self.ligado = bool(cfg.get("oddspapi_preco_agora") and os.environ.get("ODDSPAPI_KEY", "").strip())
+        if self.ligado:
+            d = ler()
+            uso = _uso(d, self.agora)
+            self.cabem = livres(cfg, uso["usadas"], self.agora)
+            if completa:
+                uso["busca"] = True
+                _gravar(d)
+            elif not uso.get("busca") and self.agora.astimezone(timezone.utc).hour < 12:
+                self.cabem -= int(cfg.get("oddspapi_reserva_busca", 6))  # guarda para a busca completa das 6h
+
+    def liga(self, sport_key, proximas):
+        """{id do jogo na Pinnacle: mercados} da liga, ou {} (vale a cópia)."""
+        if not self.ligado or sport_key not in IDS:
+            return {}
+        if sport_key in self.ligas:
+            return self.ligas[sport_key]
+        if self.cabem <= 0:
+            return {}
+        grupo = [sport_key]
+        for sk in proximas:
+            if sk in IDS and sk not in self.ligas and sk not in grupo:
+                grupo.append(sk)
+            if len(grupo) == 5:
+                break
+        d = ler()
+        _uso(d, self.agora)["usadas"] += 1
+        _gravar(d)  # antes da resposta: consulta com erro também pode ser cobrada
+        self.cabem, self.feitas = self.cabem - 1, self.feitas + 1
+        r = _get("odds-by-tournaments", tournamentIds=",".join(str(IDS[k]) for k in grupo), bookmaker="pinnacle")
+        time.sleep(0.6)
+        if not isinstance(r, list):
+            self.cabem = 0  # com erro não insiste nesta rodada
+            return {}
+        for sk in grupo:
+            try:
+                self.ligas[sk] = converter([j for j in r if j.get("tournamentId") == IDS[sk]])
+            except Exception as e:
+                print(f"OddsPapi {sk}: {type(e).__name__}", flush=True)
+                self.ligas[sk] = {}
+        return self.ligas[sport_key]
+
+    def comparar(self, base, copia, novo, of):
+        """Anota as odds que só têm valor em um dos dois preços."""
+        try:
+            import coletor
+            from varredura import selecoes
+            c, self.jogos = self.cfg, self.jogos + 1
+            vale = lambda ev: c["ev_minimo"] <= ev <= c.get("ev_maximo", 0.15)
+            for merc, sel, odd in selecoes(base["casa_time"], base["fora_time"], of, base["esporte"] == "Basquete"):
+                p = {**base, "mercado": merc, "selecao": sel}
+                if coletor.preco_de(merc, novo) != "agora":
+                    continue
+                a, b = coletor.prob_fechamento(p, copia), coletor.prob_fechamento(p, novo)
+                if not a and not b:
+                    continue
+                self.odds += 1
+                if a and b and abs(a - b) < 0.0005:
+                    continue
+                self.mudaram += 1
+                antes, depois = bool(a) and vale(a * odd - 1), bool(b) and vale(b * odd - 1)
+                if antes != depois and c["odd_minima"] <= odd <= c["odd_maxima"]:
+                    self.trocas.append({**{k: p[k] for k in ("evento_id", "sport_key", "esporte", "liga", "jogo", "casa_time", "fora_time", "inicio", "mercado", "selecao")},
+                                        "odd": odd, "tipo": "sumiu" if antes else "apareceu", "ev_copia": round(a * odd - 1, 4) if a else None,
+                                        "ev_agora": round(b * odd - 1, 4) if b else None, "stake": c.get("unidade", 100), "em": self.agora.isoformat(timespec="seconds"),
+                                        "placar": "", "resultado": "pendente", "lucro": 0, "lucro_unidade": 0})
+        except Exception as e:
+            print(f"OddsPapi comparar: {type(e).__name__} {e}", flush=True)
+
+    def fechar(self):
+        """Guarda as trocas e devolve o texto do log."""
+        if not self.ligado:
+            return "desligado"
+        d = ler()
+        tem = {chave(t) for t in d.setdefault("trocas", [])}
+        d["trocas"] += [t for t in self.trocas if chave(t) not in tem]
+        _gravar(d)
+        n = sum(t["tipo"] == "sumiu" for t in self.trocas)
+        return (f"{self.feitas} consulta(s), {self.jogos} jogo(s) com o preço de agora; {self.mudaram} de {self.odds} odds com preço justo diferente da cópia; "
+                f"valor falso evitado {n}, valor novo {len(self.trocas) - n}; hoje {d['uso'].get('usadas', 0)}")
+
+
+def liquidar_trocas(agora=None):
+    import varredura
+    d = ler()
+    n = varredura.dar_resultado(d.get("trocas") or [], agora or datetime.now(timezone.utc))
+    if n:
+        _gravar(d)
+    return n
+
+
 def chave(p):
     return f"{p['evento_id']}|{p['mercado']}|{p['selecao']}"
 
@@ -111,13 +218,11 @@ def conferir(cfg, plan, pin_id, agora=None):
         return "desligada"
     d = ler()
     novas = [p for p in plan if p["resultado"] == "pendente" and p.get("sport_key") in IDS and p["mercado"] in coletor.MERCADOS_FECH
-             and not p.get("versao_modelo") and p["evento_id"] in pin_id and chave(p) not in d["apostas"] and _ini(p["inicio"]) > agora
+             and not p.get("versao_modelo") and p.get("preco_pin") != "agora" and p["evento_id"] in pin_id and chave(p) not in d["apostas"] and _ini(p["inicio"]) > agora
              and agora - _ini(p.get("registrada") or p["detectada"]) <= timedelta(minutes=15)]
     if not novas:
-        return "nenhuma aposta nova, nada gasto"
-    dia = agora.astimezone(timezone.utc).date().isoformat()
-    if d["uso"].get("dia") != dia:
-        d["uso"] = {"dia": dia, "usadas": 0}
+        return "nenhuma aposta nova com o preço da cópia, nada gasto"
+    _uso(d, agora)
     ligas = sorted({p["sport_key"] for p in novas}, key=lambda k: min(p["inicio"] for p in novas if p["sport_key"] == k))
     grupos, cabem, feitas, durou, sumiu = [ligas[i:i + 5] for i in range(0, len(ligas), 5)], livres(cfg, d["uso"]["usadas"], agora), 0, 0, 0
     for g in grupos[:cabem]:
@@ -150,5 +255,12 @@ def resumo(plan):
     out = [("", False), (f"PREÇO DA PINNACLE RECONFERIDO na hora da aposta ({len(com)} no pré-jogo; só anotação):", True)]
     for rot, v in (("valor continuava", True), ("valor tinha sumido", False), ("linha fora do ar", None)):
         q = [p for p, c in com if c["durou"] is v]
+        out.append((f"  {rot} ({len(q)} em {len({p['evento_id'] for p in q})} jogo(s)): {relatorio.resumo(q, 100)} | {relatorio.clv(q)}", False))
+    out += [("", False), ("PREÇO JUSTO DO PRÉ-JOGO, por origem (o preço de agora entrou em 24/12/2026 à noite):", True)]
+    trocas = d.get("trocas") or []
+    for rot, q in (("apostas com o preço de agora", [p for p in plan if p.get("preco_pin") == "agora"]),
+                   ("apostas com a cópia (até 15 min) ou de antes", [p for p in plan if p.get("preco_pin") != "agora"]),
+                   ("NÃO apostadas: valor só na cópia, evitadas", [t for t in trocas if t["tipo"] == "sumiu"]),
+                   ("valor só com o preço de agora", [t for t in trocas if t["tipo"] == "apareceu"])):
         out.append((f"  {rot} ({len(q)} em {len({p['evento_id'] for p in q})} jogo(s)): {relatorio.resumo(q, 100)} | {relatorio.clv(q)}", False))
     return out

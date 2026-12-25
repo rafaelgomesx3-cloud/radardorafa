@@ -617,9 +617,37 @@ def _mistura_nba(cfg, casa, fora, per, linha, lado_t, p_pin_over, info, liga="nb
     return 0.7 * p_pin_over + 0.3 * p_mod
 
 
-def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None, cobrir=None):
+def renovar(copia, novo):
+    """Jogo da cópia grátis com os preços de agora (oddspapi.converter). Mercado que não veio no novo fica com o da cópia; "_novo" diz quais vieram."""
+    j = {**copia, "_novo": set()}
+    for c, v in novo.items():
+        if not v:
+            continue
+        if c == "parciais":  # por período e lado
+            j[c] = {**copia[c], **v}
+            j["_novo"] |= set(v)
+        else:
+            j[c] = v
+            j["_novo"].add(c)
+    return j
+
+
+def preco_de(mercado, j):
+    """De quando é o preço da Pinnacle usado no mercado: "agora" (OddsPapi) ou "copia" (até 15 min); None = mercado sem Pinnacle."""
+    if mercado not in MERCADOS_FECH:
+        return None
+    novo = j.get("_novo") or ()
+    if mercado not in _PER_FECH:
+        return "agora" if mercado in novo else "copia"
+    per, com_time = _PER_FECH[mercado], mercado.endswith("_time") or mercado == "pontos_time"
+    chaves = [k for k in j["parciais"] if k[0] == per and bool(k[1]) == com_time]
+    return "agora" if chaves and all(k in novo for k in chaves) else "copia"
+
+
+def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None, cobrir=None, fresco=None):
     """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py. so_ligas: só essas; ate_min: só jogos que
-    começam em até N minutos (usado depois da escalação da NBA); cobrir: chamada quando a Pinnacle recusa a liga (cobertura.py)."""
+    começam em até N minutos (usado depois da escalação da NBA); cobrir: chamada quando a Pinnacle recusa a liga (cobertura.py);
+    fresco: oddspapi.Fresco, que troca o preço da cópia grátis da Pinnacle (até 15 min) pelo de agora."""
     from analista import casar
     import nomes as nomes_
     inicio_t = time.monotonic()
@@ -635,23 +663,37 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     global AGENDA_COMPLETA
     AGENDA_COMPLETA = True
     casa_nome = "Unibet (Kambi)"
-    for nome, pin_id, kpath, sport_key, fd in LIGAS + LIGAS_BASQ:
-        if so_ligas and nome not in so_ligas:
-            continue
+    limite = agora + timedelta(minutes=ate_min) if ate_min else fim_dia if so_hoje else agora + timedelta(days=7)
+    na_janela = lambda evs: [e for e in evs if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= limite]
+    ligas = [l for l in LIGAS + LIGAS_BASQ if not so_ligas or l[0] in so_ligas]
+    adiantadas = {}  # listas da Unibet lidas antes da vez para juntar até 5 ligas numa consulta do OddsPapi; não são pedidas de novo
+
+    def proximas(i):
+        """Ligas depois da i-ésima que têm jogo na janela."""
+        for _, _, k, sk, _ in ligas[i + 1:]:
+            if k not in adiantadas:
+                try:
+                    adiantadas[k] = kambi_eventos(k)
+                except Exception:
+                    continue  # na vez dela a consulta é refeita e o erro tratado
+            if na_janela(adiantadas[k]):
+                yield sk
+
+    for i_liga, (nome, pin_id, kpath, sport_key, fd) in enumerate(ligas):
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
         if time.monotonic() - inicio_t > limite_seg:
             erros.append("coletor: tempo esgotado")
             AGENDA_COMPLETA = False
             break
         try:
-            kev = kambi_eventos(kpath)
+            kev = adiantadas.pop(kpath) if kpath in adiantadas else kambi_eventos(kpath)
         except Exception as e:
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
                 AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
         _COM_JOGO[kpath] = (time.monotonic(), [e["start"] for e in kev if e.get("homeName") and e.get("awayName")])  # poupa a consulta dos favoritos
         semana = kev  # todos os jogos abertos: os nomes são aprendidos dias antes do jogo
-        kev = [e for e in kev if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= (agora + timedelta(minutes=ate_min) if ate_min else fim_dia if so_hoje else agora + timedelta(days=7))]
+        kev = na_janela(kev)
         if not kev:
             continue
         AGENDA.extend(e["start"] for e in kev)
@@ -675,6 +717,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
         except Exception as e:
             erros.append(f"nomes {nome}: {e}")
         pin = coberto or pin
+        novos = fresco.liga(sport_key, proximas(i_liga)) if fresco and pin and not coberto else {}
         for ke in kev:
             ini = datetime.fromisoformat(ke["start"].replace("Z", "+00:00"))
             pj = None
@@ -687,6 +730,9 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                     pj = j
                     PIN_ID[f"k{ke['id']}"] = pid_
                     break
+            copia, novo = pj, novos.get(str(PIN_ID.get(f"k{ke['id']}"))) if pj else None
+            if novo:
+                pj = renovar(copia, novo)
             try:
                 of = kambi_ofertas(ke)
                 time.sleep(0.15)
@@ -698,6 +744,9 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             base = {"esporte": esporte, "liga": nome, "jogo": f"{casa} x {fora}", "inicio": ini.strftime("%Y-%m-%dT%H:%M:%SZ"),
                     "casa": casa_nome, "referencia": "Pinnacle", "n_casas": 2, "e_melhor_odd": True,
                     "evento_id": f"k{ke['id']}", "sport_key": sport_key, "casa_time": casa, "fora_time": fora, "origem": "coletor", **({"cobertura": True} if coberto else {})}
+            if novo:
+                fresco.comparar(base, copia, pj, of)
+            marca = lambda m: {"preco_pin": preco_de(m, pj)} if pj and not coberto and preco_de(m, pj) else {}
             cand = []  # (mercado, selecao, odd_kambi, prob_justa, info, por_modelo)
             # 1x2 e gols: referência Pinnacle
             if pj and pj["h2h"] and of["h2h"]:
@@ -744,9 +793,9 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                         k = (of["escanteios"].get(linha) or {}).get(lado)
                         if k and cfg["odd_minima"] <= k <= cfg["odd_maxima"]:
                             melhor_k = max(melhor_k, p * k - 1)
-                        itens.append({"base": dict(base), "mercado": "escanteios", "selecao": f"{lado} {linha:g}", "p": p, "info": info})
+                        itens.append({"base": {**base, **marca("escanteios")}, "mercado": "escanteios", "selecao": f"{lado} {linha:g}", "p": p, "info": info})
                 if itens and melhor_k < cfg["ev_minimo"]:
-                    ESCANTEIOS_PIN.append({"base": dict(base), "itens": itens, "ev_kambi": melhor_k})
+                    ESCANTEIOS_PIN.append({"base": {**base, **marca("escanteios")}, "itens": itens, "ev_kambi": melhor_k})
             # AMBAS MARCAM (método): só "Sim", e só quando o cenário do método se confirma; preço justo = Pinnacle
             if esporte == "Futebol" and pj and len(pj.get("btts") or {}) == 2 and len(of.get("btts") or {}) == 2 and cfg.get("btts", True):
                 try:
@@ -764,7 +813,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                             "melhores": {k: {"odd": v, "casa": casa_nome} for k, v in of["btts"].items()}}
                     cand.append(("btts", "Sim", of["btts"]["Sim"], pj_["Sim"], info, False))
                     if pj_["Sim"] * of["btts"]["Sim"] - 1 < cfg["ev_minimo"]:  # Kambi já paga valor? então não gasta cota
-                        METODO_BTTS.append({"base": dict(base), "p_sim": pj_["Sim"], "info": info})
+                        METODO_BTTS.append({"base": {**base, **marca("btts")}, "p_sim": pj_["Sim"], "info": info})
             if esporte == "Futebol" and pj and cfg.get("futebol_mercados_novos", True):
                 try:
                     cand += candidatos_novos(casa, fora, pj, of, casa_nome)
@@ -845,7 +894,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                 ev = (p * odd - 1) * info.get("fator_ev", 1)
                 if (not por_modelo and mercado in ("h2h", "totals", "spreads", "pontos_time", "pontos_1t", "gols_time") and cfg.get("odds_api_quase_ev", -0.04) <= ev < cfg["ev_minimo"]
                         and cfg["odd_minima"] <= odd <= cfg["odd_maxima"]):
-                    QUASE_VALOR.append({"base": dict(base), "mercado": mercado, "selecao": sel, "p": p, "info": info, "ev_kambi": ev})
+                    QUASE_VALOR.append({"base": {**base, **marca(mercado)}, "mercado": mercado, "selecao": sel, "p": p, "info": info, "ev_kambi": ev})
                 na_faixa = cfg["odd_minima"] <= odd <= cfg["odd_maxima"]
                 minimo = cfg.get("chutes_ev_minimo", 0.08) if por_modelo else cfg["ev_minimo"]
                 desaj = (not por_modelo and ev >= cfg.get("desajuste_ev_minimo", 0.08)
@@ -865,6 +914,14 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                                 "unidades": round(cfg["banca"] * frac / cfg.get("unidade", cfg["banca"] / 100), 2),
                                 "referencia": info["referencia"], "mercado_info": info, "desajustada": desaj,
                                 "por_modelo": por_modelo, "versao_modelo": VERSAO_MODELO if por_modelo else ""})
+                if not por_modelo:
+                    apostas[-1].update(marca(mercado))
+                    if novo:  # quanto a cópia velha diria da mesma odd
+                        try:
+                            pc = prob_fechamento(apostas[-1], copia)
+                        except Exception:
+                            pc = None
+                        apostas[-1]["ev_copia"] = round(pc * odd - 1, 4) if pc else None
     return apostas, eventos, erros
 
 
