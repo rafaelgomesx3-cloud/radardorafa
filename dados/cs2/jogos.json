@@ -850,6 +850,22 @@
     "p_modelo": 0.47,
     "series": 11,
     "melhor_de": 3
+   },
+   {
+    "hora": "2026-12-25T12:07Z",
+    "uni": [
+     3.0,
+     1.37
+    ],
+    "pin": [
+     2.95,
+     1.365
+    ],
+    "idade_pin": 203.0,
+    "p_pin": 0.3032,
+    "p_modelo": 0.47,
+    "series": 11,
+    "melhor_de": 3
    }
   ],
   "valor": [
@@ -1058,7 +1074,8 @@
     "p_pin": 0.8259,
     "p_modelo": 0.5463,
     "series": 3,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-25T12:07Z"
    }
   ],
   "valor": [],
@@ -1762,6 +1779,19 @@
     "uni": [
      1.29,
      3.35
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.4619,
+    "series": 1,
+    "melhor_de": 3
+   },
+   {
+    "hora": "2026-12-25T12:07Z",
+    "uni": [
+     1.23,
+     3.85
     ],
     "pin": null,
     "idade_pin": null,
