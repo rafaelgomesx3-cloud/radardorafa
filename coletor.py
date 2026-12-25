@@ -686,10 +686,11 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     começam em até N minutos (usado depois da escalação da NBA); cobrir: chamada quando a Pinnacle recusa a liga (cobertura.py);
     fresco: oddspapi.Fresco, que troca o preço da cópia grátis da Pinnacle (até 15 min) pelo de agora."""
     from analista import casar
+    from bot import fim_do_dia
     import nomes as nomes_
     inicio_t = time.monotonic()
     agora = datetime.now(timezone.utc)
-    fim_dia = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59).astimezone(timezone.utc)
+    fim_dia = fim_do_dia(cfg, agora)
     apostas, eventos, erros = [], 0, []
     METODO_BTTS.clear()
     SEM_REFERENCIA.clear()

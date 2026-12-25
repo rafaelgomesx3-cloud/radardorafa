@@ -308,7 +308,8 @@ const somaDias = n => diaBR(new Date(Date.now() + n * 864e5).toISOString());
 function noDia(p, v) {
   if (!v) return true;
   const d = diaDe(p);
-  if (v === "hoje") return d === somaDias(0);
+  // no pré-jogo, o jogo de 0h a 2h da próxima madrugada também é de hoje (config dia_vai_ate_hora)
+  if (v === "hoje") return d === somaDias(0) || (modo === "pre" && d === somaDias(1) && diaBR(new Date(Date.parse(p.inicio) - 2 * 36e5).toISOString()) === somaDias(0));
   if (v === "ontem") return d === somaDias(-1);
   if (v === "amanha") return d === somaDias(1);
   if (v === "7d" || v === "30d") return d >= somaDias(v === "7d" ? -6 : -29) && d <= somaDias(0);

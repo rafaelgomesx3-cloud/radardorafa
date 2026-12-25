@@ -192,6 +192,14 @@ def analisar_evento(ev, cfg, grupo):
     return apostas
 
 
+def fim_do_dia(cfg, agora=None):
+    """Até quando um jogo ainda é "do dia" no pré-jogo: as 2h da madrugada seguinte (pedido do usuário, 25/12/2026: os jogos da
+    NBA da meia-noite ficavam sem análise). Tetos em R$ e vagas do basquete seguem pela data do jogo (dia_br)."""
+    br = (agora or datetime.now(timezone.utc)).astimezone(TZ_BR)
+    fim = br.replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=1, hours=cfg.get("dia_vai_ate_hora", 0))
+    return (fim - timedelta(seconds=1)).astimezone(timezone.utc)
+
+
 def buscar(cfg):
     if not cfg.get("api_key"):
         raise RuntimeError("Coloque sua chave da The Odds API em config.json (campo api_key).")
@@ -208,7 +216,7 @@ def buscar(cfg):
               "oddsFormat": "decimal", "dateFormat": "iso"}
     if cfg.get("somente_jogos_do_dia", True):  # só jogos que começam hoje (horário de Brasília)
         agora = datetime.now(timezone.utc)
-        fim = datetime.now(TZ_BR).replace(hour=23, minute=59, second=59, microsecond=0).astimezone(timezone.utc)
+        fim = fim_do_dia(cfg)
         params["commenceTimeFrom"] = agora.strftime("%Y-%m-%dT%H:%M:%SZ")
         params["commenceTimeTo"] = fim.strftime("%Y-%m-%dT%H:%M:%SZ")
     for k in chaves:
@@ -948,6 +956,7 @@ def registrar_planilha(res):
                      **({"busca": a["busca"]} if a.get("busca") else {}),
                      **({"odd_alta": a["odd_alta"]} if a.get("odd_alta") else {}),
                      **({"cobertura": True} if a.get("cobertura") else {}),
+                     **({"madrugada": True} if dia_br(a) > agora.astimezone(TZ_BR).date().isoformat() else {}),  # anotada na véspera
                      **{k: a[k] for k in ("preco_pin", "ev_copia") if a.get(k) is not None},
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
         novas += 1
@@ -1736,12 +1745,12 @@ if __name__ == "__main__":
     if sem_odds:  # revisão ao longo do dia: reaproveita as odds da manhã (não gasta cota)
         r = json.loads(CACHE.read_text(encoding="utf-8"))
         agora = datetime.now(timezone.utc)
-        hoje = datetime.now(TZ_BR).date()
+        fim = fim_do_dia(cfg)
         excl = [x.lower() for x in (cfg.get("casas_excluidas") or [])]
         r["apostas"] = [a for a in r["apostas"] if not any(x in a["casa"].lower() for x in excl)]
         r["apostas"] = [a for a in r["apostas"] if datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > agora
                         and (not cfg.get("somente_jogos_do_dia", True)
-                             or datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")).astimezone(TZ_BR).date() == hoje)]
+                             or datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) <= fim)]
         for a in r["apostas"]:
             (a.get("analise") or {}).pop("mudou_de", None)
     else:

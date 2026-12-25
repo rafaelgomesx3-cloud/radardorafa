@@ -187,6 +187,8 @@ def main():
         linhas.append((f"  {rot} ({len(q)}): " + clv(q) + " | " + resumo(q, un), False))
     pose = [p for p in plan if p.get("busca") == "pos_escalacao"]
     linhas += [("", False), (f"NBA pós-escalação ({len(pose)}):", True), ("  " + clv(pose) + " | " + resumo(pose, un), False)]
+    mad = [p for p in plan if p.get("madrugada")]  # desde 25/12/2026: jogo de 0h a 2h anotado na véspera
+    linhas += [("", False), (f"Jogos da madrugada anotados na véspera ({len(mad)}):", True), ("  " + clv(mad) + " | " + resumo(mad, un), False)]
     uso = _ler("btts_odds_api.json") or {}
     cob = [p for p in plan if p.get("cobertura")]
     linhas += [("", False), (f"Preço pago quando a Pinnacle recusou ({len(cob)}; {uso.get('pre_gasto', 0)} créditos do pré-jogo no mês):", True),
