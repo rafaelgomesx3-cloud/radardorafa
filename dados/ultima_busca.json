@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-25T15:40:01.182623+00:00",
  "demo": false,
- "eventos_analisados": 4,
+ "eventos_analisados": 8,
  "esportes": [],
  "apostas": [
   {
@@ -21,22 +21,22 @@
    "mercado": "pontos_q1",
    "selecao": "Over 56.5",
    "odd": 1.78,
-   "odd_justa": 1.658,
-   "prob": 0.6032,
-   "ev": 0.0737,
-   "stake": 236.29,
-   "stake_pct": 0.0236,
-   "unidades": 2.36,
+   "odd_justa": 1.663,
+   "prob": 0.6013,
+   "ev": 0.0702,
+   "stake": 225.11,
+   "stake_pct": 0.0225,
+   "unidades": 2.25,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 56.5": 1.684,
-     "Under 56.5": 2.19
+     "Over 56.5": 1.694,
+     "Under 56.5": 2.18
     },
     "prob_justa": {
-     "Over 56.5": 0.6032,
-     "Under 56.5": 0.3968
+     "Over 56.5": 0.6013,
+     "Under 56.5": 0.3987
     },
     "melhores": {
      "Over 56.5": {
@@ -57,81 +57,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.0118,
+   "ev_copia": 0.0071,
    "analise": {
-    "p_mercado": 0.5686,
+    "p_mercado": 0.5658,
     "p_modelo": null,
-    "p_final": 0.5686,
-    "ev_ajustado": 0.0121,
+    "p_final": 0.5658,
+    "ev_ajustado": 0.0071,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets",
-     "Philadelphia 76ers: 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets; 2026-12-24 L 124-97 casa vs Houston Rockets"
-    ],
-    "tabela": [
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Luka Doncic - Out (Quadriceps)",
-     "Philadelphia 76ers: Adem Bona - Day-To-Day (Hamstring)",
-     "Philadelphia 76ers: LeBron James - Day-To-Day (Back)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
-    ],
-    "escalacoes": [
-     "Los Angeles Lakers (titulares prováveis, NBA): Quentin Grimes, Matisse Thybulle, Austin Reaves, Jake LaRavia, Walker Kessler",
-     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, LeBron James, Adem Bona"
-    ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-7, 30/82 jogos)",
-     "Philadelphia 76ers: 3º no Eastern Conf. (19-11, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.4 pts/100 posses | defesa 111.7 sofridos/100 | saldo +4.7/100 | eFG 56.1% | TS 60.2% | 3PT 36.2% | perdas 15.1% das posses | reb. ofensivos 11.8 | lances livres tentados 28.2/jogo",
-     "Philadelphia 76ers: ritmo ~99.0 posses/jogo | ataque 111.5 pts/100 posses | defesa 113.6 sofridos/100 | saldo -2.1/100 | eFG 52.3% | TS 56.7% | 3PT 34.0% | perdas 11.5% das posses | reb. ofensivos 9.7 | lances livres tentados 24.9/jogo",
-     "PACE do jogo: ~99.8 posses projetadas (Los Angeles Lakers 100.6 x Philadelphia 76ers 99.0; ritmo médio) -> projeção Los Angeles Lakers 115 x 111 Philadelphia 76ers = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Philadelphia 76ers: último jogo há 1.9 dia(s) | 2 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-7 | em casa 10-4 | fora 13-3 | últimos 10 7-3 | sequência L1 | 117.1 feitos x 112.4 sofridos | posição para playoffs 2",
-     "Philadelphia 76ers (visitante): 19-11 | em casa 11-6 | fora 8-5 | últimos 10 3-7 | sequência L2 | 110.3 feitos x 112.4 sofridos | posição para playoffs 3"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.2 rebotes)",
-     "Philadelphia 76ers: Tyrese Maxey (24.0 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 51% x visitante 49% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/25 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 14 jogos): marca Q1 32.1 Q2 28.8 Q3 30.0 Q4 26.6 | sofre Q1 29.6 Q2 30.4 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+4.4 de saldo), pior Q4 (-1.9) | 1º tempo 60.9 x 2º tempo 56.6 pts (liga: 56.3 x 55.8)",
-     "Philadelphia 76ers (fora, 13 jogos): marca Q1 27.9 Q2 30.8 Q3 24.6 Q4 25.7 | sofre Q1 29.8 Q2 27.4 Q3 28.5 Q4 26.8 | melhor quarto Q2 (+3.5 de saldo), pior Q3 (-3.9) | 1º tempo 58.8 x 2º tempo 50.3 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 101.5 (temporada 101.4), ataque 114.9 (115.1), defesa 113.2 (110.4) por 100 posses, eFG 56.0% (sofre 55.7%), total médio 231.5 pts",
-     "Philadelphia 76ers, últimos 10: 3V, ritmo 97.0 (temporada 99.8), ataque 104.3 (110.5), defesa 117.4 (112.6) por 100 posses, eFG 49.3% (sofre 58.1%), total médio 214.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
-     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
-     "[alta] [24/12 | Reuters] Nuggets pull away from Lakers after Luka Doncic exits with quad injury",
-     "[alta] [24/12 | NBA.com] NBA on Christmas Day Spotlight: 76ers vs. Lakers, LeBron James returns to L.A.",
-     "[média] [25/12 | O GLOBO] Natal sem reencontro: Luka Doncic é desfalque dos Lakers e LeBron James é dúvida nos 76ers para duelo de hoje",
-     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
-     "[alta] [25/12 | NBA.com] Full Game Highlights: Houston Rockets @ Philadelphia 76ers",
-     "[alta] [24/12 | ESPN] Philadelphia 76ers 2026-27 NBA Regular Season Stats",
-     "[alta] [24/12 | ge] Philadelphia 76ers 97 x 124 Houston Rockets | melhores momentos | NBA 2026/2027",
-     "[alta] [24/12 | NBA.com] Philadelphia 76ers vs Sacramento Kings Dec 29, 2026 Game Summary"
-    ],
     "parecer": {
      "fatos_chave": [
       "Luka Doncic (quadríceps) é desfalque confirmado nos Lakers, enquanto Joel Embiid (tornozelo) está fora pelos 76ers [ESPN / AP News].",
@@ -171,7 +103,74 @@
     },
     "ia": "Gemini (gemini-3.5-flash)",
     "analisado_em": "2026-12-25T15:42:21.600982+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets",
+     "Philadelphia 76ers: 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets; 2026-12-24 L 124-97 casa vs Houston Rockets"
+    ],
+    "tabela": [
+     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Luka Doncic - Out (Quadriceps)",
+     "Philadelphia 76ers: Adem Bona - Day-To-Day (Hamstring)",
+     "Philadelphia 76ers: LeBron James - Day-To-Day (Back)",
+     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
+     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
+    ],
+    "escalacoes": [
+     "Los Angeles Lakers (titulares prováveis, NBA): Quentin Grimes, Matisse Thybulle, Austin Reaves, Jake LaRavia, Walker Kessler",
+     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, LeBron James, Adem Bona"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
+     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
+     "[alta] [24/12 | Reuters] Nuggets pull away from Lakers after Luka Doncic exits with quad injury",
+     "[alta] [24/12 | NBA.com] NBA on Christmas Day Spotlight: 76ers vs. Lakers, LeBron James returns to L.A.",
+     "[média] [25/12 | O GLOBO] Natal sem reencontro: Luka Doncic é desfalque dos Lakers e LeBron James é dúvida nos 76ers para duelo de hoje",
+     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
+     "[alta] [25/12 | NBA.com] Full Game Highlights: Houston Rockets @ Philadelphia 76ers",
+     "[alta] [24/12 | ESPN] Philadelphia 76ers 2026-27 NBA Regular Season Stats",
+     "[alta] [24/12 | ge] Philadelphia 76ers 97 x 124 Houston Rockets | melhores momentos | NBA 2026/2027",
+     "[alta] [24/12 | NBA.com] Philadelphia 76ers vs Sacramento Kings Dec 29, 2026 Game Summary"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.4 pts/100 posses | defesa 111.7 sofridos/100 | saldo +4.7/100 | eFG 56.1% | TS 60.2% | 3PT 36.2% | perdas 15.1% das posses | reb. ofensivos 11.8 | lances livres tentados 28.2/jogo",
+     "Philadelphia 76ers: ritmo ~99.0 posses/jogo | ataque 111.5 pts/100 posses | defesa 113.6 sofridos/100 | saldo -2.1/100 | eFG 52.3% | TS 56.7% | 3PT 34.0% | perdas 11.5% das posses | reb. ofensivos 9.7 | lances livres tentados 24.9/jogo",
+     "PACE do jogo: ~99.8 posses projetadas (Los Angeles Lakers 100.6 x Philadelphia 76ers 99.0; ritmo médio) -> projeção Los Angeles Lakers 115 x 111 Philadelphia 76ers = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.2 rebotes)",
+     "Philadelphia 76ers: Tyrese Maxey (24.0 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Philadelphia 76ers: último jogo há 1.9 dia(s) | 2 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 23-7 | em casa 10-4 | fora 13-3 | últimos 10 7-3 | sequência L1 | 117.1 feitos x 112.4 sofridos | posição para playoffs 2",
+     "Philadelphia 76ers (visitante): 19-11 | em casa 11-6 | fora 8-5 | últimos 10 3-7 | sequência L2 | 110.3 feitos x 112.4 sofridos | posição para playoffs 3"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 51% x visitante 49% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/25 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (23-7, 30/82 jogos)",
+     "Philadelphia 76ers: 3º no Eastern Conf. (19-11, 30/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 14 jogos): marca Q1 32.1 Q2 28.8 Q3 30.0 Q4 26.6 | sofre Q1 29.6 Q2 30.4 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+4.4 de saldo), pior Q4 (-1.9) | 1º tempo 60.9 x 2º tempo 56.6 pts (liga: 56.3 x 55.8)",
+     "Philadelphia 76ers (fora, 13 jogos): marca Q1 27.9 Q2 30.8 Q3 24.6 Q4 25.7 | sofre Q1 29.8 Q2 27.4 Q3 28.5 Q4 26.8 | melhor quarto Q2 (+3.5 de saldo), pior Q3 (-3.9) | 1º tempo 58.8 x 2º tempo 50.3 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 101.5 (temporada 101.4), ataque 114.9 (115.1), defesa 113.2 (110.4) por 100 posses, eFG 56.0% (sofre 55.7%), total médio 231.5 pts",
+     "Philadelphia 76ers, últimos 10: 3V, ritmo 97.0 (temporada 99.8), ataque 104.3 (110.5), defesa 117.4 (112.6) por 100 posses, eFG 49.3% (sofre 58.1%), total médio 214.9 pts"
+    ]
    }
   },
   {
@@ -191,22 +190,22 @@
    "mercado": "pontos_q1",
    "selecao": "Over 55.5",
    "odd": 1.64,
-   "odd_justa": 1.547,
-   "prob": 0.6465,
-   "ev": 0.0602,
-   "stake": 235.2,
-   "stake_pct": 0.0235,
-   "unidades": 2.35,
+   "odd_justa": 1.552,
+   "prob": 0.6443,
+   "ev": 0.0566,
+   "stake": 221.16,
+   "stake_pct": 0.0221,
+   "unidades": 2.21,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 55.5": 1.564,
-     "Under 55.5": 2.43
+     "Over 55.5": 1.571,
+     "Under 55.5": 2.41
     },
     "prob_justa": {
-     "Over 55.5": 0.6465,
-     "Under 55.5": 0.3535
+     "Over 55.5": 0.6443,
+     "Under 55.5": 0.3557
     },
     "melhores": {
      "Over 55.5": {
@@ -214,7 +213,7 @@
       "casa": "Unibet (Kambi)"
      },
      "Under 55.5": {
-      "odd": 2.16,
+      "odd": 2.17,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -227,81 +226,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.0065,
+   "ev_copia": 0.0017,
    "analise": {
-    "p_mercado": 0.6139,
+    "p_mercado": 0.6108,
     "p_modelo": null,
-    "p_final": 0.6139,
-    "ev_ajustado": 0.0068,
+    "p_final": 0.6108,
+    "ev_ajustado": 0.0017,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets",
-     "Philadelphia 76ers: 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets; 2026-12-24 L 124-97 casa vs Houston Rockets"
-    ],
-    "tabela": [
-     "Philadelphia: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Luka Doncic - Out (Quadriceps)",
-     "Philadelphia 76ers: Adem Bona - Day-To-Day (Hamstring)",
-     "Philadelphia 76ers: LeBron James - Day-To-Day (Back)",
-     "Philadelphia 76ers: Joel Embiid - Out (Ankle)",
-     "Philadelphia 76ers: Ariel Hukporti - Out (Achilles)"
-    ],
-    "escalacoes": [
-     "Los Angeles Lakers (titulares prováveis, NBA): Quentin Grimes, Matisse Thybulle, Austin Reaves, Jake LaRavia, Walker Kessler",
-     "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, LeBron James, Adem Bona"
-    ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-7, 30/82 jogos)",
-     "Philadelphia 76ers: 3º no Eastern Conf. (19-11, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.4 pts/100 posses | defesa 111.7 sofridos/100 | saldo +4.7/100 | eFG 56.1% | TS 60.2% | 3PT 36.2% | perdas 15.1% das posses | reb. ofensivos 11.8 | lances livres tentados 28.2/jogo",
-     "Philadelphia 76ers: ritmo ~99.0 posses/jogo | ataque 111.5 pts/100 posses | defesa 113.6 sofridos/100 | saldo -2.1/100 | eFG 52.3% | TS 56.7% | 3PT 34.0% | perdas 11.5% das posses | reb. ofensivos 9.7 | lances livres tentados 24.9/jogo",
-     "PACE do jogo: ~99.8 posses projetadas (Los Angeles Lakers 100.6 x Philadelphia 76ers 99.0; ritmo médio) -> projeção Los Angeles Lakers 115 x 111 Philadelphia 76ers = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Philadelphia 76ers: último jogo há 1.9 dia(s) | 2 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-7 | em casa 10-4 | fora 13-3 | últimos 10 7-3 | sequência L1 | 117.1 feitos x 112.4 sofridos | posição para playoffs 2",
-     "Philadelphia 76ers (visitante): 19-11 | em casa 11-6 | fora 8-5 | últimos 10 3-7 | sequência L2 | 110.3 feitos x 112.4 sofridos | posição para playoffs 3"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.2 rebotes)",
-     "Philadelphia 76ers: Tyrese Maxey (24.0 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 51% x visitante 49% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/25 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 14 jogos): marca Q1 32.1 Q2 28.8 Q3 30.0 Q4 26.6 | sofre Q1 29.6 Q2 30.4 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+4.4 de saldo), pior Q4 (-1.9) | 1º tempo 60.9 x 2º tempo 56.6 pts (liga: 56.3 x 55.8)",
-     "Philadelphia 76ers (fora, 13 jogos): marca Q1 27.9 Q2 30.8 Q3 24.6 Q4 25.7 | sofre Q1 29.8 Q2 27.4 Q3 28.5 Q4 26.8 | melhor quarto Q2 (+3.5 de saldo), pior Q3 (-3.9) | 1º tempo 58.8 x 2º tempo 50.3 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 101.5 (temporada 101.4), ataque 114.9 (115.1), defesa 113.2 (110.4) por 100 posses, eFG 56.0% (sofre 55.7%), total médio 231.5 pts",
-     "Philadelphia 76ers, últimos 10: 3V, ritmo 97.0 (temporada 99.8), ataque 104.3 (110.5), defesa 117.4 (112.6) por 100 posses, eFG 49.3% (sofre 58.1%), total médio 214.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
-     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
-     "[alta] [24/12 | Reuters] Nuggets pull away from Lakers after Luka Doncic exits with quad injury",
-     "[alta] [24/12 | NBA.com] NBA on Christmas Day Spotlight: 76ers vs. Lakers, LeBron James returns to L.A.",
-     "[média] [25/12 | O GLOBO] Natal sem reencontro: Luka Doncic é desfalque dos Lakers e LeBron James é dúvida nos 76ers para duelo de hoje",
-     "[alta] [21/12 | ESPN Brasil] Astro dos 76ers sofre lesão no tornozelo, vira desfalque e vai perder o jogo do Natal da NBA",
-     "[alta] [25/12 | NBA.com] Full Game Highlights: Houston Rockets @ Philadelphia 76ers",
-     "[alta] [24/12 | ESPN] Philadelphia 76ers 2026-27 NBA Regular Season Stats",
-     "[alta] [24/12 | ge] Philadelphia 76ers 97 x 124 Houston Rockets | melhores momentos | NBA 2026/2027",
-     "[alta] [24/12 | NBA.com] Philadelphia 76ers vs Sacramento Kings Dec 29, 2026 Game Summary"
-    ],
     "parecer": {
      "fatos_chave": [
       "Luka Doncic (quadríceps) é desfalque confirmado nos Lakers, enquanto Joel Embiid (tornozelo) está fora pelos 76ers [ESPN / AP News].",
@@ -341,765 +272,7 @@
     },
     "ia": "Gemini (gemini-3.5-flash)",
     "analisado_em": "2026-12-25T15:42:21.600997+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 227.5",
-   "odd": 1.98,
-   "odd_justa": 1.897,
-   "prob": 0.5272,
-   "ev": 0.0438,
-   "stake": 111.71,
-   "stake_pct": 0.0112,
-   "unidades": 1.12,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 227.5": 1.97,
-     "Under 227.5": 1.917
-    },
-    "prob_justa": {
-     "Over 227.5": 0.493,
-     "Under 227.5": 0.507
-    },
-    "melhores": {
-     "Over 227.5": {
-      "odd": 1.83,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 227.5": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.3,
-     "prob_over_perfil": 0.4258
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0041,
-   "analise": {
-    "p_mercado": 0.507,
-    "p_modelo": null,
-    "p_final": 0.507,
-    "ev_ajustado": 0.0039,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Celtics forte defesa em casa (104.5 pts/100 poss) – 12-2 em casa",
-      "Heat defesa fraca (112.5 pts/100 poss) e fadiga (4 jogos nos últimos 7 dias)",
-      "Projeção total ~226 pts baseada em eficiência e ritmo (101.6 posses)"
-     ],
-     "analise": "Boston Celtics chega em casa com defesa sólida e sequência de 10 vitórias, enquanto Miami Heat tem defesa vulnerável e está mais cansado. O ritmo do jogo é moderado, projetando cerca de 226 pontos totais, o que favorece o Under. O fator casa e a necessidade de manter a liderança da conferência reforçam a tendência de menos pontos.",
-     "desfalques": {
-      "Boston Celtics": [
-       "Amari Williams"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "boston celtics",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.98,
-     "prob_final": 0.527,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.98,
-     "resumo": "Marginal - Under 227.5 tem EV ~4.3% e vale a aposta",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-25T15:40:22.104456+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 226.5",
-   "odd": 2.07,
-   "odd_justa": 1.985,
-   "prob": 0.5038,
-   "ev": 0.0429,
-   "stake": 100.32,
-   "stake_pct": 0.01,
-   "unidades": 1.0,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 226.5": 1.877,
-     "Under 226.5": 2.0
-    },
-    "prob_justa": {
-     "Over 226.5": 0.5164,
-     "Under 226.5": 0.4836
-    },
-    "melhores": {
-     "Over 226.5": {
-      "odd": 1.76,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 226.5": {
-      "odd": 2.07,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.3,
-     "prob_over_perfil": 0.449
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0011,
-   "analise": {
-    "p_mercado": 0.4836,
-    "p_modelo": null,
-    "p_final": 0.4836,
-    "ev_ajustado": 0.0011,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 229.5",
-   "odd": 1.82,
-   "odd_justa": 1.747,
-   "prob": 0.5723,
-   "ev": 0.0416,
-   "stake": 126.9,
-   "stake_pct": 0.0127,
-   "unidades": 1.27,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 229.5": 2.15,
-     "Under 229.5": 1.757
-    },
-    "prob_justa": {
-     "Over 229.5": 0.448,
-     "Under 229.5": 0.552
-    },
-    "melhores": {
-     "Over 229.5": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 229.5": {
-      "odd": 1.82,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.3,
-     "prob_over_perfil": 0.3803
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0044,
-   "analise": {
-    "p_mercado": 0.552,
-    "p_modelo": null,
-    "p_final": 0.552,
-    "ev_ajustado": 0.0047,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Celtics forte defesa em casa (104.5 pts/100 poss) – 12-2 em casa",
-      "Heat defesa fraca (112.5 pts/100 poss) e fadiga (4 jogos nos últimos 7 dias)",
-      "Projeção total ~226 pts baseada em eficiência e ritmo (101.6 posses)"
-     ],
-     "analise": "Boston Celtics chega em casa com defesa sólida e sequência de 10 vitórias, enquanto Miami Heat tem defesa vulnerável e está mais cansado. O ritmo do jogo é moderado, projetando cerca de 226 pontos totais, o que favorece o Under. O fator casa e a necessidade de manter a liderança da conferência reforçam a tendência de menos pontos.",
-     "desfalques": {
-      "Boston Celtics": [
-       "Amari Williams"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "boston celtics",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.82,
-     "prob_final": 0.572,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.82,
-     "resumo": "Marginal - Under 229.5 parece valor com EV ~4.1%",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-25T15:40:22.104439+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 228.5",
-   "odd": 1.89,
-   "odd_justa": 1.82,
-   "prob": 0.5493,
-   "ev": 0.0383,
-   "stake": 107.47,
-   "stake_pct": 0.0107,
-   "unidades": 1.07,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 228.5": 2.05,
-     "Under 228.5": 1.833
-    },
-    "prob_justa": {
-     "Over 228.5": 0.4711,
-     "Under 228.5": 0.5289
-    },
-    "melhores": {
-     "Over 228.5": {
-      "odd": 1.91,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 228.5": {
-      "odd": 1.89,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.3,
-     "prob_over_perfil": 0.4029
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0004,
-   "analise": {
-    "p_mercado": 0.5289,
-    "p_modelo": null,
-    "p_final": 0.5289,
-    "ev_ajustado": -0.0004,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 225.5",
-   "odd": 2.16,
-   "odd_justa": 2.084,
-   "prob": 0.4798,
-   "ev": 0.0363,
-   "stake": 78.2,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 225.5": 1.793,
-     "Under 225.5": 2.1
-    },
-    "prob_justa": {
-     "Over 225.5": 0.5408,
-     "Under 225.5": 0.4592
-    },
-    "melhores": {
-     "Over 225.5": {
-      "odd": 1.7,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 225.5": {
-      "odd": 2.16,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.3,
-     "prob_over_perfil": 0.4723
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0077,
-   "analise": {
-    "p_mercado": 0.4592,
-    "p_modelo": null,
-    "p_final": 0.4592,
-    "ev_ajustado": -0.0081,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Philadelphia 76ers",
-   "inicio": "2026-12-25T22:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726113",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Philadelphia 76ers",
-   "origem": "coletor",
-   "mercado": "pontos_1t_time",
-   "selecao": "Los Angeles Lakers Over 57.5",
-   "odd": 1.95,
-   "odd_justa": 1.889,
-   "prob": 0.5294,
-   "ev": 0.0322,
-   "stake": 84.86,
-   "stake_pct": 0.0085,
-   "unidades": 0.85,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Los Angeles Lakers Over 57.5": 1.934,
-     "Los Angeles Lakers Under 57.5": 1.917
-    },
-    "prob_justa": {
-     "Los Angeles Lakers Over 57.5": 0.5294,
-     "Los Angeles Lakers Under 57.5": 0.4706
-    },
-    "melhores": {
-     "Los Angeles Lakers Over 57.5": {
-      "odd": 1.95,
-      "casa": "Unibet (Kambi)"
-     },
-     "Los Angeles Lakers Under 57.5": {
-      "odd": 1.78,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 59.9,
-     "prob_over_perfil": 0.6032
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0297,
-   "analise": {
-    "p_mercado": 0.4977,
-    "p_modelo": null,
-    "p_final": 0.4977,
-    "ev_ajustado": -0.0295,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
      "Los Angeles Lakers: 2026-12-17 W 121-118 fora vs Minnesota Timberwolves; 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets",
      "Philadelphia 76ers: 2026-12-13 L 118-100 casa vs Orlando Magic; 2026-12-15 L 133-101 fora vs Orlando Magic; 2026-12-18 W 111-108 casa vs Dallas Mavericks; 2026-12-22 L 107-96 fora vs Charlotte Hornets; 2026-12-24 L 124-97 casa vs Houston Rockets"
@@ -1118,41 +291,6 @@
      "Los Angeles Lakers (titulares prováveis, NBA): Quentin Grimes, Matisse Thybulle, Austin Reaves, Jake LaRavia, Walker Kessler",
      "Philadelphia 76ers (titulares prováveis, NBA): VJ Edgecombe, Jaylen Brown, Tyrese Maxey, LeBron James, Adem Bona"
     ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-7, 30/82 jogos)",
-     "Philadelphia 76ers: 3º no Eastern Conf. (19-11, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.4 pts/100 posses | defesa 111.7 sofridos/100 | saldo +4.7/100 | eFG 56.1% | TS 60.2% | 3PT 36.2% | perdas 15.1% das posses | reb. ofensivos 11.8 | lances livres tentados 28.2/jogo",
-     "Philadelphia 76ers: ritmo ~99.0 posses/jogo | ataque 111.5 pts/100 posses | defesa 113.6 sofridos/100 | saldo -2.1/100 | eFG 52.3% | TS 56.7% | 3PT 34.0% | perdas 11.5% das posses | reb. ofensivos 9.7 | lances livres tentados 24.9/jogo",
-     "PACE do jogo: ~99.8 posses projetadas (Los Angeles Lakers 100.6 x Philadelphia 76ers 99.0; ritmo médio) -> projeção Los Angeles Lakers 115 x 111 Philadelphia 76ers = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Philadelphia 76ers: último jogo há 1.9 dia(s) | 2 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-7 | em casa 10-4 | fora 13-3 | últimos 10 7-3 | sequência L1 | 117.1 feitos x 112.4 sofridos | posição para playoffs 2",
-     "Philadelphia 76ers (visitante): 19-11 | em casa 11-6 | fora 8-5 | últimos 10 3-7 | sequência L2 | 110.3 feitos x 112.4 sofridos | posição para playoffs 3"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.2 rebotes)",
-     "Philadelphia 76ers: Tyrese Maxey (24.0 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 51% x visitante 49% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/25 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 14 jogos): marca Q1 32.1 Q2 28.8 Q3 30.0 Q4 26.6 | sofre Q1 29.6 Q2 30.4 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+4.4 de saldo), pior Q4 (-1.9) | 1º tempo 60.9 x 2º tempo 56.6 pts (liga: 56.3 x 55.8)",
-     "Philadelphia 76ers (fora, 13 jogos): marca Q1 27.9 Q2 30.8 Q3 24.6 Q4 25.7 | sofre Q1 29.8 Q2 27.4 Q3 28.5 Q4 26.8 | melhor quarto Q2 (+3.5 de saldo), pior Q3 (-3.9) | 1º tempo 58.8 x 2º tempo 50.3 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 101.5 (temporada 101.4), ataque 114.9 (115.1), defesa 113.2 (110.4) por 100 posses, eFG 56.0% (sofre 55.7%), total médio 231.5 pts",
-     "Philadelphia 76ers, últimos 10: 3V, ritmo 97.0 (temporada 99.8), ataque 104.3 (110.5), defesa 117.4 (112.6) por 100 posses, eFG 49.3% (sofre 58.1%), total médio 214.9 pts"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
@@ -1167,172 +305,40 @@
      "[alta] [24/12 | ge] Philadelphia 76ers 97 x 124 Houston Rockets | melhores momentos | NBA 2026/2027",
      "[alta] [24/12 | NBA.com] Philadelphia 76ers vs Sacramento Kings Dec 29, 2026 Game Summary"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Luka Doncic (quadríceps) é desfalque confirmado nos Lakers, enquanto Joel Embiid (tornozelo) está fora pelos 76ers [ESPN / AP News].",
-      "Os Lakers jogam em casa com média forte no 1º quarto (32.1 pts marcados e 29.6 sofridos) [ESPN].",
-      "O ritmo projetado da partida é de ~99.8 posses, equilibrando o ataque rápido dos Lakers com a cadência menor dos 76ers [ESPN]."
-     ],
-     "analise": "Confronto natalino entre Lakers e 76ers marcado pelos desfalques das suas principais estrelas, Luka Doncic e Joel Embiid. Apesar de os Lakers apresentarem bom volume ofensivo inicial em Los Angeles, a ausência de Doncic reduz o teto de pontuação da equipe. Como as odds da Pinnacle já incorporam esses desfalques no preço de mercado, as linhas disponíveis na Unibet não oferecem margem de valor (EV >= 2%).",
-     "desfalques": {
-      "Los Angeles Lakers": [
-       "Luka Doncic"
-      ],
-      "Philadelphia 76ers": [
-       "Joel Embiid"
-      ]
-     },
-     "desfalques_principais": {
-      "Los Angeles Lakers": [
-       "Luka Doncic"
-      ],
-      "Philadelphia 76ers": [
-       "Joel Embiid"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "pequena",
-      "superior": "los angeles lakers",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.95,
-     "prob_final": 0.498,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.05,
-     "resumo": "Sem valor (<55%), sem valor nesta odd.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-25T15:42:21.601003+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Under 110.5",
-   "odd": 1.95,
-   "odd_justa": 1.895,
-   "prob": 0.5276,
-   "ev": 0.0288,
-   "stake": 75.9,
-   "stake_pct": 0.0076,
-   "unidades": 0.76,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 110.5": 1.909,
-     "Miami Heat Under 110.5": 1.943
-    },
-    "prob_justa": {
-     "Miami Heat Over 110.5": 0.4724,
-     "Miami Heat Under 110.5": 0.5276
-    },
-    "melhores": {
-     "Miami Heat Over 110.5": {
-      "odd": 1.79,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 110.5": {
-      "odd": 1.95,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 107.5,
-     "prob_over_perfil": 0.3973
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0384,
-   "analise": {
-    "p_mercado": 0.4954,
-    "p_modelo": null,
-    "p_final": 0.4954,
-    "ev_ajustado": -0.0339,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
     "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
+     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.4 pts/100 posses | defesa 111.7 sofridos/100 | saldo +4.7/100 | eFG 56.1% | TS 60.2% | 3PT 36.2% | perdas 15.1% das posses | reb. ofensivos 11.8 | lances livres tentados 28.2/jogo",
+     "Philadelphia 76ers: ritmo ~99.0 posses/jogo | ataque 111.5 pts/100 posses | defesa 113.6 sofridos/100 | saldo -2.1/100 | eFG 52.3% | TS 56.7% | 3PT 34.0% | perdas 11.5% das posses | reb. ofensivos 9.7 | lances livres tentados 24.9/jogo",
+     "PACE do jogo: ~99.8 posses projetadas (Los Angeles Lakers 100.6 x Philadelphia 76ers 99.0; ritmo médio) -> projeção Los Angeles Lakers 115 x 111 Philadelphia 76ers = 226 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.2 rebotes)",
+     "Philadelphia 76ers: Tyrese Maxey (24.0 pontos), Jaylen Brown (20.7 pontos), LeBron James (6.5 assistências), Joel Embiid (8.8 rebotes)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias",
+     "Philadelphia 76ers: último jogo há 1.9 dia(s) | 2 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 23-7 | em casa 10-4 | fora 13-3 | últimos 10 7-3 | sequência L1 | 117.1 feitos x 112.4 sofridos | posição para playoffs 2",
+     "Philadelphia 76ers (visitante): 19-11 | em casa 11-6 | fora 8-5 | últimos 10 3-7 | sequência L2 | 110.3 feitos x 112.4 sofridos | posição para playoffs 3"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
+     "Modelo BPI da ESPN: mandante 51% x visitante 49% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
+     "Série da temporada: Series starts 12/25 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (23-7, 30/82 jogos)",
+     "Philadelphia 76ers: 3º no Eastern Conf. (19-11, 30/82 jogos)"
     ],
     "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
+     "Los Angeles Lakers (em casa, 14 jogos): marca Q1 32.1 Q2 28.8 Q3 30.0 Q4 26.6 | sofre Q1 29.6 Q2 30.4 Q3 25.6 Q4 28.6 | melhor quarto Q3 (+4.4 de saldo), pior Q4 (-1.9) | 1º tempo 60.9 x 2º tempo 56.6 pts (liga: 56.3 x 55.8)",
+     "Philadelphia 76ers (fora, 13 jogos): marca Q1 27.9 Q2 30.8 Q3 24.6 Q4 25.7 | sofre Q1 29.8 Q2 27.4 Q3 28.5 Q4 26.8 | melhor quarto Q2 (+3.5 de saldo), pior Q3 (-3.9) | 1º tempo 58.8 x 2º tempo 50.3 pts (liga: 56.3 x 55.8)"
     ],
     "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 101.5 (temporada 101.4), ataque 114.9 (115.1), defesa 113.2 (110.4) por 100 posses, eFG 56.0% (sofre 55.7%), total médio 231.5 pts",
+     "Philadelphia 76ers, últimos 10: 3V, ritmo 97.0 (temporada 99.8), ataque 104.3 (110.5), defesa 117.4 (112.6) por 100 posses, eFG 49.3% (sofre 58.1%), total médio 214.9 pts"
     ]
    }
   },
@@ -1342,7 +348,7 @@
    "jogo": "Boston Celtics x Miami Heat",
    "inicio": "2026-12-25T19:30:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
    "evento_id": "k1028726110",
@@ -1350,433 +356,48 @@
    "casa_time": "Boston Celtics",
    "fora_time": "Miami Heat",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Under 112.5",
-   "odd": 1.72,
-   "odd_justa": 1.672,
-   "prob": 0.5979,
-   "ev": 0.0284,
-   "stake": 98.65,
-   "stake_pct": 0.0099,
-   "unidades": 0.99,
+   "mercado": "spreads",
+   "selecao": "Boston Celtics -4.5",
+   "odd": 1.75,
+   "odd_justa": 1.711,
+   "prob": 0.5846,
+   "ev": 0.0231,
+   "stake": 76.85,
+   "stake_pct": 0.0077,
+   "unidades": 0.77,
    "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Miami Heat Over 112.5": 2.2,
-     "Miami Heat Under 112.5": 1.694
+     "Boston Celtics -4.5": 1.666,
+     "Miami Heat +4.5": 2.32
     },
     "prob_justa": {
-     "Miami Heat Over 112.5": 0.4021,
-     "Miami Heat Under 112.5": 0.5979
+     "Boston Celtics -4.5": 0.5846,
+     "Miami Heat +4.5": 0.4154
     },
     "melhores": {
-     "Miami Heat Over 112.5": {
-      "odd": 2.02,
+     "Boston Celtics -4.5": {
+      "odd": 1.75,
       "casa": "Unibet (Kambi)"
      },
-     "Miami Heat Under 112.5": {
-      "odd": 1.72,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 107.5,
-     "prob_over_perfil": 0.332
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0247,
-   "analise": {
-    "p_mercado": 0.5679,
-    "p_modelo": null,
-    "p_final": 0.5679,
-    "ev_ajustado": -0.0232,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Under 108.5",
-   "odd": 2.25,
-   "odd_justa": 2.194,
-   "prob": 0.4558,
-   "ev": 0.0256,
-   "stake": 51.15,
-   "stake_pct": 0.0051,
-   "unidades": 0.51,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 108.5": 1.666,
-     "Miami Heat Under 108.5": 2.25
-    },
-    "prob_justa": {
-     "Miami Heat Over 108.5": 0.5442,
-     "Miami Heat Under 108.5": 0.4558
-    },
-    "melhores": {
-     "Miami Heat Over 108.5": {
-      "odd": 1.6,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 108.5": {
-      "odd": 2.25,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 107.5,
-     "prob_over_perfil": 0.4655
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0541,
-   "analise": {
-    "p_mercado": 0.4221,
-    "p_modelo": null,
-    "p_final": 0.4221,
-    "ev_ajustado": -0.0503,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Under 111.5",
-   "odd": 1.82,
-   "odd_justa": 1.776,
-   "prob": 0.563,
-   "ev": 0.0246,
-   "stake": 75.09,
-   "stake_pct": 0.0075,
-   "unidades": 0.75,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 111.5": 2.04,
-     "Miami Heat Under 111.5": 1.806
-    },
-    "prob_justa": {
-     "Miami Heat Over 111.5": 0.437,
-     "Miami Heat Under 111.5": 0.563
-    },
-    "melhores": {
-     "Miami Heat Over 111.5": {
-      "odd": 1.91,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 111.5": {
-      "odd": 1.82,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 107.5,
-     "prob_over_perfil": 0.3642
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0341,
-   "analise": {
-    "p_mercado": 0.5318,
-    "p_modelo": null,
-    "p_final": 0.5318,
-    "ev_ajustado": -0.0322,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
-     "Miami Heat: 2026-12-17 L 113-106 fora vs Memphis Grizzlies; 2026-12-19 W 117-106 casa vs LA Clippers; 2026-12-20 W 119-107 casa vs Sacramento Kings; 2026-12-22 W 128-122 casa vs Chicago Bulls; 2026-12-24 L 143-110 casa vs Chicago Bulls"
-    ],
-    "tabela": [
-     "Miami: ?º, ? pts em ? jogos, saldo ?",
-     "Boston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Boston Celtics: Amari Williams - Out (Teeth)"
-    ],
-    "escalacoes": [
-     "Boston Celtics (titulares prováveis, NBA): Jordan Walsh, Jayson Tatum, Derrick White, Paul George, Neemias Queta",
-     "Miami Heat (titulares prováveis, NBA): Klay Thompson, Pelle Larsson, Davion Mitchell, Giannis Antetokounmpo, Bam Adebayo"
-    ],
-    "contexto_tabela": [
-     "Boston Celtics: 1º no Eastern Conf. (22-8, 30/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)",
-     "Miami Heat: 2º no Eastern Conf. (20-10, 30/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Boston Celtics: ritmo ~99.5 posses/jogo | ataque 114.2 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.1/100 | eFG 54.6% | TS 57.7% | 3PT 37.5% | perdas 14.3% das posses | reb. ofensivos 13.2 | lances livres tentados 21.8/jogo",
-     "Miami Heat: ritmo ~103.8 posses/jogo | ataque 114.2 pts/100 posses | defesa 112.5 sofridos/100 | saldo +1.6/100 | eFG 55.4% | TS 58.9% | 3PT 35.5% | perdas 13.7% das posses | reb. ofensivos 11.0 | lances livres tentados 28.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Boston Celtics 99.5 x Miami Heat 103.8; jogo rápido) -> projeção Boston Celtics 115 x 111 Miami Heat = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Boston Celtics: último jogo há 1.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Miami Heat: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Boston Celtics (mandante): 22-8 | em casa 12-2 | fora 10-6 | últimos 10 10-0 | sequência W10 | 113.6 feitos x 104.5 sofridos | posição para playoffs 1",
-     "Miami Heat (visitante): 20-10 | em casa 13-4 | fora 7-6 | últimos 10 7-3 | sequência L1 | 118.5 feitos x 116.8 sofridos | posição para playoffs 2"
-    ],
-    "basq_principais": [
-     "Boston Celtics: Jayson Tatum (27.7 pontos; 6.8 assistências), Paul George (19.0 pontos), Neemias Queta (7.6 rebotes)",
-     "Miami Heat: Giannis Antetokounmpo (27.4 pontos; 12.6 rebotes), Bam Adebayo (19.5 pontos), Davion Mitchell (8.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 73.8% x visitante 26.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Boston Celtics (em casa, 15 jogos): marca Q1 30.8 Q2 28.5 Q3 29.2 Q4 26.0 | sofre Q1 23.5 Q2 25.9 Q3 26.6 Q4 28.2 | melhor quarto Q1 (+7.3 de saldo), pior Q4 (-2.2) | 1º tempo 59.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)",
-     "Miami Heat (fora, 13 jogos): marca Q1 32.0 Q2 30.2 Q3 24.6 Q4 26.2 | sofre Q1 28.6 Q2 31.8 Q3 28.3 Q4 28.2 | melhor quarto Q1 (+3.4 de saldo), pior Q3 (-3.7) | 1º tempo 62.2 x 2º tempo 50.8 pts (liga: 56.3 x 55.8)"
-    ],
-    "base_stats": [
-     "Boston Celtics, últimos 10: 10V, ritmo 99.7 (temporada 99.0), ataque 115.6 (113.3), defesa 104.6 (104.2) por 100 posses, eFG 55.1% (sofre 51.0%), total médio 221.7 pts",
-     "Miami Heat, últimos 10: 7V, ritmo 104.1 (temporada 103.9), ataque 113.7 (113.7), defesa 111.2 (112.0) por 100 posses, eFG 56.0% (sofre 53.9%), total médio 234.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
-     "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
-     "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
-     "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
-     "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
-     "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
-     "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
-     "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Boston Celtics x Miami Heat",
-   "inicio": "2026-12-25T19:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028726110",
-   "sport_key": "basketball_nba",
-   "casa_time": "Boston Celtics",
-   "fora_time": "Miami Heat",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Miami Heat Under 109.5",
-   "odd": 2.08,
-   "odd_justa": 2.034,
-   "prob": 0.4917,
-   "ev": 0.0228,
-   "stake": 52.84,
-   "stake_pct": 0.0053,
-   "unidades": 0.53,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Miami Heat Over 109.5": 1.775,
-     "Miami Heat Under 109.5": 2.08
-    },
-    "prob_justa": {
-     "Miami Heat Over 109.5": 0.5083,
-     "Miami Heat Under 109.5": 0.4917
-    },
-    "melhores": {
-     "Miami Heat Over 109.5": {
-      "odd": 1.68,
-      "casa": "Unibet (Kambi)"
-     },
-     "Miami Heat Under 109.5": {
+     "Miami Heat +4.5": {
       "odd": 2.08,
       "casa": "Unibet (Kambi)"
      }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 107.5,
-     "prob_over_perfil": 0.4311
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0503,
+   "ev_copia": 0.0227,
    "analise": {
-    "p_mercado": 0.4587,
+    "p_mercado": 0.5846,
     "p_modelo": null,
-    "p_final": 0.4587,
-    "ev_ajustado": -0.0459,
-    "selo": "descartada",
+    "p_final": 0.5846,
+    "ev_ajustado": 0.0231,
+    "selo": "confirmada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
      "Boston Celtics: 2026-12-15 W 134-103 casa vs Washington Wizards; 2026-12-17 W 119-114 casa vs Washington Wizards; 2026-12-19 W 144-129 casa vs Utah Jazz; 2026-12-21 W 118-115 casa vs Detroit Pistons; 2026-12-24 W 107-104 OT casa vs Portland Trail Blazers",
@@ -1831,17 +452,47 @@
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [23/12 | Sports Illustrated] Celtics Go for 10 Straight vs. Short-Handed Blazers: 3 Keys, Injury Report, Prediction",
+     "[média] [25/12 | Sports Illustrated] Celtics Put 10-Game Win Streak on the Line vs. Giannis, Heat on Christmas: 3 Keys, Injury Report, Prediction",
+     "[média] [25/12 | Sports Illustrated] Miami Heat-Boston Celtics Christmas Day Preview: Injuries, Odds, Starters & How to Watch",
+     "[média] [25/12 | Yahoo Sports] Boston Celtics vs. Miami Heat: Stream, lineups, injury reports, broadcast (12/25)",
      "[média] [23/12 | Yahoo Sports] Celtics Get Major Injury News Ahead of Jayson Tatum’s Historic Chase",
      "[alta] [25/12 | NBA.com] Miami Heat vs Boston Celtics Dec 25, 2026 Game Summary",
-     "[alta] [25/12 | The New York Times] How to watch Heat vs. Celtics: TV channel and streaming options for December 25",
-     "[alta] [24/12 | NBA.com] Portland Trail Blazers vs Boston Celtics Dec 23, 2026 Game Summary",
      "[alta] [24/12 | NBA.com] Highlights: Bulls 143 vs HEAT 110",
      "[alta] [24/12 | ESPN] Heat say dancer awake and alert after medical emergency during halftime performance",
      "[alta] [24/12 | ESPN Brasil] Bulls 143-110 Heat (23 de dez, 2026) - Resumo",
      "[alta] [24/12 | ESPN] Bulls 143-110 Heat (Dec 23, 2026) Game Recap",
      "[alta] [24/12 | ESPN Brasil] Bulls x Heat (23 de dez, 2026) Ao vivo"
-    ]
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Celtics tem vantagem de mando: 12-2 em casa e sequência de 10 vitórias (ESPN, alta)",
+      "Heat vem de 4 jogos nos últimos 7 dias e perdeu a última partida (ESPN, alta)",
+      "Defesa dos Celtics (105 pts/100 posses) é muito melhor que a do Heat (112.5) (ESPN, alta)"
+     ],
+     "analise": "Os Celtics chegam em casa com desempenho dominante e uma sequência de 10 vitórias, enquanto o Heat apresenta desgaste recente e piora defensiva. O ritmo do jogo é ligeiramente rápido, favorecendo o ataque dos Celtics que tem defesa superior. Esses fatores aumentam a probabilidade de cobertura do spread -4.5 pelos Celtics.",
+     "desfalques": {
+      "Boston Celtics": [
+       "Amari Williams"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "boston celtics",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.75,
+     "prob_final": 0.6,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.7,
+     "resumo": "Boa chance de cobertura - Celtics -4.5, EV +5%",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-25T16:55:40.505526+00:00",
+    "com_escalacao": false
    }
   }
  ],
@@ -1849,10 +500,10 @@
  "cota_usada": "219",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-25T15:40:01.597760+00:00",
-  "revisao": false,
-  "analisadas": 5,
-  "confirmadas": 0,
-  "descartadas": 13
+  "rodou": "2026-12-25T16:55:20.752155+00:00",
+  "revisao": true,
+  "analisadas": 3,
+  "confirmadas": 1,
+  "descartadas": 2
  }
 }
