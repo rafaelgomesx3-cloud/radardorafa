@@ -519,6 +519,19 @@
     "series": 0,
     "melhor_de": 3,
     "ate": "2026-12-24T05:30Z"
+   },
+   {
+    "hora": "2026-12-25T07:30Z",
+    "uni": [
+     2.12,
+     1.67
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
    }
   ],
   "valor": [],
@@ -726,6 +739,22 @@
     "series": 11,
     "melhor_de": 3,
     "ate": "2026-12-24T05:30Z"
+   },
+   {
+    "hora": "2026-12-25T07:30Z",
+    "uni": [
+     3.45,
+     1.28
+    ],
+    "pin": [
+     3.24,
+     1.306
+    ],
+    "idade_pin": 837.0,
+    "p_pin": 0.2715,
+    "p_modelo": 0.47,
+    "series": 11,
+    "melhor_de": 3
    }
   ],
   "valor": [
@@ -736,6 +765,14 @@
     "p": 0.47,
     "ev": 0.1985,
     "hora": "2026-12-23T07:55Z"
+   },
+   {
+    "metodo": "mistura",
+    "lado": 0,
+    "odd": 3.45,
+    "p": 0.331,
+    "ev": 0.142,
+    "hora": "2026-12-25T07:30Z"
    }
   ],
   "resultado": null
@@ -860,6 +897,22 @@
     "series": 3,
     "melhor_de": 3,
     "ate": "2026-12-24T05:30Z"
+   },
+   {
+    "hora": "2026-12-25T07:30Z",
+    "uni": [
+     1.16,
+     4.7
+    ],
+    "pin": [
+     1.153,
+     4.64
+    ],
+    "idade_pin": 837.0,
+    "p_pin": 0.8259,
+    "p_modelo": 0.5463,
+    "series": 3,
+    "melhor_de": 3
    }
   ],
   "valor": [],
@@ -1471,6 +1524,52 @@
     "series": 0,
     "melhor_de": 3,
     "ate": "2026-12-24T05:30Z"
+   }
+  ],
+  "valor": [],
+  "resultado": null
+ },
+ "1030336334": {
+  "liga": "United21",
+  "inicio": "2026-12-25T09:00:00Z",
+  "casa": "Passion Academy",
+  "fora": "Fortress Esport",
+  "fotos": [
+   {
+    "hora": "2026-12-25T07:30Z",
+    "uni": [
+     1.89,
+     1.87
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
+ },
+ "1030336335": {
+  "liga": "United21",
+  "inicio": "2026-12-25T11:30:00Z",
+  "casa": "Bad Beavers",
+  "fora": "Invicta",
+  "fotos": [
+   {
+    "hora": "2026-12-25T07:30Z",
+    "uni": [
+     1.5,
+     2.5
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
    }
   ],
   "valor": [],
