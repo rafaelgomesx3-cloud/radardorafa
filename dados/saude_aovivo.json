@@ -92,13 +92,17 @@
  },
  "2026-12-25": {
   "Unibet (Kambi)": {
-   "ok": 3338,
+   "ok": 3371,
    "recusas": 0,
-   "falhas": 6,
-   "poupadas": 0
+   "falhas": 7,
+   "poupadas": 0,
+   "tipos": {
+    "agenda futebol": 31,
+    "agenda basquete": 2
+   }
   },
   "Pinnacle": {
-   "ok": 548,
+   "ok": 558,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
