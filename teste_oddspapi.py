@@ -257,7 +257,7 @@ def velocidade():
     return 0
 
 
-def agora():
+def preco_agora():
     """Busca real do pré-jogo com o preço de agora no lugar da cópia (1 a 2 consultas). Não registra aposta, não alerta, não imprime odds."""
     import coletor
     import oddspapi
@@ -271,7 +271,7 @@ def agora():
 
 def main():
     if len(sys.argv) > 1 and sys.argv[1] == "agora":
-        return agora()
+        return preco_agora()
     if len(sys.argv) > 1 and sys.argv[1] == "velocidade":
         return velocidade()
     if len(sys.argv) > 1 and sys.argv[1] == "opiniao":

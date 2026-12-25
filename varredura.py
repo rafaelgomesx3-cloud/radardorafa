@@ -113,7 +113,6 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
     ja = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
     config = {l[3]: l for l in coletor.LIGAS + coletor.LIGAS_BASQ}
     lidos = novas = vistas = comparadas = 0
-    coletor._shin({"Over": 1.9, "Under": 1.9})  # sem o penaltyblog para aqui, antes de gastar, em vez de anotar "0 com valor"
     for i in range(0, len(ligas), 5):
         if pode <= 0:
             break
