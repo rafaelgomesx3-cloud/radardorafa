@@ -36,6 +36,21 @@
   dialog { border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--tx); width:min(860px,94vw); padding:16px }
   dialog::backdrop { background:#0008 } dialog textarea { width:100%; height:48vh; font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px }
   footer { padding:6px 20px 22px; text-align:center; font-size:12px; color:var(--mut) } footer p { margin:0 } footer a { color:inherit }
+  /* dashboard: lucro em unidades; positivo e negativo saem de lados opostos do zero, e o sinal vem escrito */
+  :root { --pos:#1f6feb; --neg:#c2362b } @media (prefers-color-scheme: dark) { :root { --pos:#4c8dff; --neg:#f0625a } }
+  #dash { background:var(--card); border:1px solid var(--bd); border-radius:8px; margin-bottom:14px } #dash > summary { padding:10px 14px; font-weight:600; cursor:pointer }
+  .dc { padding:0 14px 12px } .dc .tile, .dc .gr { background:var(--bg) } .dc .tile small { color:var(--mut) }
+  .grs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } .gr { border:1px solid var(--bd); border-radius:8px; padding:10px 14px; min-width:0 }
+  .gr h2 { font-size:13px; margin:0 0 8px } .gr h2 span { font-weight:400; color:var(--mut) } .gr svg { display:block; width:100%; overflow:visible } .gr svg text { fill:var(--mut); font-size:11px } .gr svg text.v { fill:var(--tx) }
+  .gr svg .alvo { fill:transparent; outline:none } .gr svg .alvo:is(:hover,:focus-visible) { fill:var(--mut); fill-opacity:.14 }
+  .bl { display:grid; grid-template-columns:minmax(0,215px) minmax(0,1fr); gap:10px; align-items:center; padding:3px 4px; border-radius:4px; outline:none } .bl:is(:hover,:focus-visible) { background:color-mix(in srgb, var(--mut) 14%, transparent) }
+  .bl .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } .bl .tr { position:relative; height:18px } .bl .tr i { position:absolute; top:2px; height:14px } .bl .tr em { position:absolute; top:-2px; bottom:-2px; width:1px; background:var(--mut) }
+  .bl .tr b { position:absolute; top:0; font-size:12px; line-height:18px; font-weight:400; white-space:nowrap; font-variant-numeric:tabular-nums }
+  #dDica { position:fixed; z-index:9; pointer-events:none; background:var(--card); border:1px solid var(--bd); border-radius:6px; padding:6px 10px; font-size:12px; box-shadow:0 2px 10px #0003; max-width:240px } #dDica b { display:block; font-size:14px }
+  .dn { margin-top:10px } .dn summary { cursor:pointer; color:var(--mut) } .dn .tw { margin-top:8px }
+  @media (max-width:900px) { .grs { grid-template-columns:minmax(0,1fr) } } .cel .grs { grid-template-columns:minmax(0,1fr) } .cel .bl { grid-template-columns:minmax(0,125px) minmax(0,1fr) } .cel .bl .nm { white-space:normal; font-size:13px; line-height:1.25 }
+  .cel #dTab table { display:table; background:var(--card); border:1px solid var(--bd) } .cel #dTab thead { display:table-header-group } .cel #dTab tbody { display:table-row-group } .cel #dTab tr { display:table-row }
+  .cel #dTab :is(th,td) { display:table-cell; padding:7px 6px; border-bottom:1px solid var(--bd); white-space:nowrap } .cel #dTab td.n { text-align:right }
   /* modo celular: botão no cabeçalho; cada aposta vira um cartão */
   .cel header { position:static; padding:12px; gap:8px } .cel h1 { margin:0 } .cel .geral { order:1; width:100% }
   .cel .acoes { flex-wrap:wrap; justify-content:flex-end } .cel #status { display:none }
@@ -66,6 +81,21 @@
 </header>
 <main>
   <div class="aviso hid" id="posEsc"></div>
+  <details id="dash"><summary>📊 Dashboard</summary><div class="dc">
+    <div class="filtros">
+      <select id="dPer" aria-label="Período do dashboard"><option value="">Todos os dias</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>
+      <select id="dPla" aria-label="Planilha do dashboard"><option value="">Todas as planilhas</option></select>
+    </div>
+    <div class="tiles" id="dTiles"></div>
+    <div class="grs">
+      <section class="gr"><h2>Lucro acumulado <span>(unidades)</span></h2><div id="gAcu"></div></section>
+      <section class="gr"><h2>Lucro por dia <span>(unidades)</span></h2><div id="gDia"></div></section>
+      <section class="gr"><h2>Lucro por planilha <span>(unidades; nº de apostas)</span></h2><div id="gPla"></div></section>
+      <section class="gr"><h2>Lucro por mercado <span>(unidades; nº de apostas)</span></h2><div id="gMer"></div></section>
+    </div>
+    <details class="dn"><summary>Ver os números em tabela</summary><div class="tw" id="dTab"></div></details>
+  </div></details>
+  <div id="dDica" class="hid" role="status"></div>
   <div class="tiles" id="pTiles"></div>
   <div class="filtros">
     <button class="b" id="pCsv">Baixar esta planilha (Excel / Google Planilhas)</button>
@@ -100,8 +130,8 @@ const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 let planilha = [], todas = [], modo = "pre", esporte = "Futebol";
 const espDe = p => p.esporte || "Futebol";
 const doEsporte = p => esporte === "Outros" ? !["Futebol", "Basquete", "Tênis"].includes(espDe(p)) : espDe(p) === esporte;
-const mercNome = m => esporte === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m)
-  : esporte === "Tênis" ? ({h2h: "Vencedor", totals: "Total de games", spreads: "Handicap de games"}[m] || m) : (MERC[m] || m);
+const mercNome = (m, esp = esporte) => esp === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m)
+  : esp === "Tênis" ? ({h2h: "Vencedor", totals: "Total de games", spreads: "Handicap de games"}[m] || m) : (MERC[m] || m);
 const minNome = p => /^\d+$/.test(String(p.minuto)) ? p.minuto + "'" : p.minuto;
 const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n title='Odd anotada contra a odd justa da Pinnacle no fechamento (~10 min antes do jogo). Positivo = bateu o mercado.'>CLV</th><th class=n>Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>",
   aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Entrada</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>"};
@@ -159,7 +189,9 @@ function avisoPos(pr) {
     + (barr.length ? (novas.length ? "<br><br>" : "") + "⚠️ A IA ficou contra estas apostas já anotadas" + barr.map(p => it(p) + ` · ${esc(p.ia_fato)}`).join("") : "");
 }
 async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no cabeçalho
-  const ls = (await Promise.all(ARQS.map(a => lerArq(a).then(r => r.ok ? r.json() : []).catch(() => [])))).flat();
+  const porArq = await Promise.all(ARQS.map(a => lerArq(a).then(r => r.ok ? r.json() : []).catch(() => [])));
+  const ls = porArq.flat();
+  dashDados = porArq.flatMap((l, i) => l.map(p => ({p, vivo: i % 2 === 1}))); dash();
   const pr = ls, fech = pr.filter(p => FIM.includes(p.resultado));
   const g = fech.filter(p => VIT.includes(p.resultado)).length, pe = fech.filter(p => DER.includes(p.resultado)).length;
   const st = fech.reduce((s, p) => s + p.stake, 0), lu = fech.reduce((s, p) => s + p.lucro, 0);
@@ -168,6 +200,104 @@ async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no
   $("#geral").title = `Todas as planilhas somadas (futebol, basquete e tênis, pré-jogo e ao vivo), todas as linhas. ${ls.filter(p => p.extra).length} delas são linhas extras (mesma aposta em outra linha do jogo).`;
   $("#geral").innerHTML = `Total: <b>${pr.length}</b> apostas · ${pr.filter(p => p.resultado === "pendente").length} pendentes · ${g}V ${pe}D`
     + ` · <b class="${cor}">${brl(lu)}</b> (<b class="${cor}">${(lu / UNID).toFixed(2).replace(".", ",")} un</b>) · ROI ${st ? pct(lu / st) : "—"}`;
+}
+// dashboard: soma as quatro planilhas; tem filtros próprios (os da tabela, que abre em Hoje, não mexem nele)
+let dashDados = [];
+const un = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2).replace(".", ","), ICO = {Futebol: "⚽", Basquete: "🏀", "Tênis": "🎾"};
+const plaDe = d => `${ICO[espDe(d.p)] || "🏅"} ${espDe(d.p)} ${d.vivo ? "ao vivo" : "pré-jogo"}`, dDia = d => diaBR(d.vivo ? d.p.detectada : d.p.inicio);
+const ddmm = d => d.slice(8) + "/" + d.slice(5, 7);
+function soma(ds) {  // só apostas encerradas entram em lucro, ROI e acertos
+  const f = ds.map(d => d.p).filter(p => FIM.includes(p.resultado)), st = f.reduce((s, p) => s + p.stake, 0), lu = f.reduce((s, p) => s + p.lucro, 0);
+  return {n: f.length, v: f.filter(p => VIT.includes(p.resultado)).length, d: f.filter(p => DER.includes(p.resultado)).length, lu, un: lu / UNID, roi: st ? lu / st : null};
+}
+const grupos = (ds, k) => { const m = new Map(); ds.forEach(d => m.set(k(d), [...(m.get(k(d)) || []), d])); return [...m].map(([nome, l]) => ({nome, ...soma(l)})).filter(g => g.n); };
+const linhasDica = g => [`${g.v}V ${g.d}D em ${g.n} aposta${g.n === 1 ? "" : "s"}`, `${brl(g.lu)} · ROI ${g.roi === null ? "—" : pct(g.roi)}`];
+function dica(el, forte, linhas) {
+  const c = $("#dDica"), some = () => c.classList.add("hid");
+  const abre = (x, y) => {
+    c.textContent = ""; const b = document.createElement("b"); b.textContent = forte; c.append(b);
+    linhas.forEach(l => { const e = document.createElement("div"); e.textContent = l; c.append(e); });
+    c.classList.remove("hid");
+    c.style.left = Math.max(6, Math.min(x + 14, innerWidth - c.offsetWidth - 6)) + "px"; c.style.top = (y + 16 + c.offsetHeight > innerHeight ? y - c.offsetHeight - 10 : y + 16) + "px";
+  };
+  el.tabIndex = 0; el.setAttribute("role", "img"); el.setAttribute("aria-label", [forte, ...linhas].join(", "));
+  el.onpointermove = el.onpointerdown = e => abre(e.clientX, e.clientY); el.onpointerleave = el.onblur = some;
+  el.onfocus = () => { if (el.matches(":focus-visible")) { const r = el.getBoundingClientRect(); abre(r.left + r.width / 2, r.top + r.height / 2); } };
+}
+function barras(alvo, gs) {  // barras deitadas, para os dois lados do zero
+  const max = Math.max(0, ...gs.map(g => g.un)), min = Math.min(0, ...gs.map(g => g.un)), faixa = max - min || 1;
+  const folga = 46, larg = Math.max(60, alvo.clientWidth - (document.body.classList.contains("cel") ? 125 : 215) - 18 - folga * 2), x = v => folga + (v - min) / faixa * larg;
+  alvo.textContent = "";
+  gs.forEach(g => {
+    const l = document.createElement("div"), n = document.createElement("span"), t = document.createElement("div"), i = document.createElement("i"), z = document.createElement("em"), v = document.createElement("b"), pos = g.un >= 0;
+    l.className = "bl"; n.className = "nm"; n.textContent = `${g.nome} (${g.n})`; t.className = "tr";
+    i.style.cssText = `left:${Math.min(x(0), x(g.un))}px;width:${Math.abs(x(g.un) - x(0))}px;background:var(--${pos ? "pos" : "neg"});border-radius:${pos ? "0 4px 4px 0" : "4px 0 0 4px"}`;
+    z.style.left = x(0) + "px"; v.textContent = un(g.un);
+    v.style.cssText = pos ? `left:${x(g.un) + 5}px` : `left:${x(g.un) - 5}px;transform:translateX(-100%)`;
+    t.append(i, z, v); l.append(n, t); dica(l, un(g.un) + " un", [g.nome, ...linhasDica(g)]); alvo.append(l);
+  });
+}
+function porDia(alvo, dias, acumulado) {  // linha (acumulado) ou colunas (cada dia), na mesma grade
+  const L = Math.max(240, alvo.clientWidth), A = 190, e = 40, dir = 44, topo = 16, base = 32, vals = dias.map(d => acumulado ? d.acu : d.un);
+  let min = Math.min(0, ...vals), max = Math.max(0, ...vals); if (max - min < 1) max = min + 1;
+  const bruto = (max - min) / 4, pot = 10 ** Math.floor(Math.log10(bruto)), passo = [1, 2, 5, 10].map(k => k * pot).find(k => k >= bruto);
+  min = Math.floor(min / passo) * passo; max = Math.ceil(max / passo) * passo;
+  const y = v => topo + (max - v) / (max - min) * (A - topo - base), faixa = (L - e - dir) / dias.length, x = i => e + faixa * (i + .5);
+  let s = "";
+  for (let k = 0; k <= Math.round((max - min) / passo); k++) {
+    const v = min + k * passo;
+    s += `<line x1="${e}" x2="${L - dir}" y1="${y(v)}" y2="${y(v)}" stroke="var(--${Math.abs(v) < 1e-9 ? "mut" : "bd"})"/><text x="${e - 6}" y="${y(v) + 4}" text-anchor="end">${(Math.abs(v) < 1e-9 ? 0 : v).toLocaleString("pt-BR").replace("-", "−")}</text>`;
+  }
+  const pula = Math.ceil(38 / faixa), ult = dias.length - 1;
+  dias.forEach((d, i) => { if ((ult - i) % pula === 0) s += `<text x="${x(i)}" y="${A - 5}" text-anchor="middle">${ddmm(d.dia)}</text>`; });
+  if (acumulado) {
+    const pts = dias.map((d, i) => `${x(i)},${y(d.acu)}`).join(" L");
+    s += `<path d="M${x(0)},${y(0)} L${pts} L${x(ult)},${y(0)} Z" fill="var(--pos)" fill-opacity=".1"/><path d="M${pts}" fill="none" stroke="var(--pos)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+      + `<circle cx="${x(ult)}" cy="${y(dias[ult].acu)}" r="4" fill="var(--pos)" stroke="var(--bg)" stroke-width="2"/><text class="v" x="${x(ult) + 8}" y="${y(dias[ult].acu) + 4}">${un(dias[ult].acu)}</text>`;
+  } else {
+    const w = Math.max(1, Math.min(24, faixa - 2));
+    dias.forEach((d, i) => {
+      if (!d.n) return;
+      const h = Math.abs(y(d.un) - y(0)), r = Math.min(4, h, w / 2), k = d.un >= 0 ? -1 : 1, a = x(i) - w / 2;
+      s += `<path d="M${a},${y(0)} v${k * (h - r)} q0,${k * r} ${r},${k * r} h${w - 2 * r} q${r},0 ${r},${-k * r} v${-k * (h - r)} Z" fill="var(--${d.un >= 0 ? "pos" : "neg"})"/>`;
+      if (faixa >= 44) s += `<text class="v" x="${x(i)}" y="${d.un >= 0 ? y(d.un) - 5 : y(d.un) + 13}" text-anchor="middle">${un(d.un)}</text>`;
+    });
+  }
+  dias.forEach((d, i) => { s += `<rect class="alvo" data-i="${i}" x="${e + faixa * i}" y="${topo - 10}" width="${faixa}" height="${A - topo - base + 10}"/>`; });
+  alvo.innerHTML = `<svg viewBox="0 0 ${L} ${A}" height="${A}">${s}</svg>`;  // só números e datas nossas
+  alvo.querySelectorAll(".alvo").forEach(r => { const d = dias[r.dataset.i];
+    dica(r, un(acumulado ? d.acu : d.un) + " un", [ddmm(d.dia) + (acumulado ? " · total até o dia" : ""), ...(acumulado ? [`no dia: ${un(d.un)} un`] : []), ...(d.n ? linhasDica(d) : ["nenhuma aposta encerrada"])]); });
+}
+function dash() {
+  const sp = $("#dPla"), at = sp.value, nomes = [...new Set(dashDados.map(plaDe))];
+  sp.innerHTML = '<option value="">Todas as planilhas</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join(""); sp.value = nomes.includes(at) ? at : "";
+  if (!$("#dash").open) return;
+  const per = +$("#dPer").value, ini = per ? somaDias(1 - per) : "", ds = dashDados.filter(d => (!sp.value || plaDe(d) === sp.value) && (!ini || dDia(d) >= ini));
+  const t = soma(ds), clv = ds.map(d => d.p.clv).filter(c => typeof c === "number"), cm = clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null;
+  const porD = new Map(grupos(ds, dDia).map(g => [g.nome, g])), chaves = [...porD.keys()].sort(), dias = [];
+  if (chaves.length) for (let d = new Date(chaves[0] + "T12:00:00Z"), acu = 0; ; d.setUTCDate(d.getUTCDate() + 1)) {  // dia sem aposta também aparece
+    const dia = d.toISOString().slice(0, 10), g = porD.get(dia) || {n: 0, v: 0, d: 0, lu: 0, un: 0, roi: null};
+    dias.push({...g, dia, acu: acu += g.un}); if (dia >= chaves[chaves.length - 1]) break;
+  }
+  const pior = dias.filter(d => d.n).sort((a, b) => a.un - b.un)[0];
+  $("#dTiles").innerHTML = [["Lucro", t.n ? un(t.un) + " un" : "—", t.n ? brl(t.lu) : ""], ["ROI", t.roi === null ? "—" : pct(t.roi), "lucro sobre o valor apostado"],
+    ["Acertos", t.v + t.d ? pct(t.v / (t.v + t.d), 0) : "—", `${t.v}V ${t.d}D`], ["CLV médio (pré-jogo)", cm === null ? "—" : (cm > 0 ? "+" : "") + pct(cm), clv.length ? `${clv.filter(c => c > 0).length} de ${clv.length} bateram o fechamento` : "sem medida"],
+    ["Pior dia", pior ? un(pior.un) + " un" : "—", pior ? ddmm(pior.dia) : ""], ["Pendentes", ds.filter(d => d.p.resultado === "pendente").length, "aguardando resultado"]]
+    .map(([l, v, s]) => `<div class="tile"><span class="mut">${l}</span><b>${esc(v)}</b><small>${esc(s)}</small></div>`).join("");
+  const ord = (a, b) => b.un - a.un, pla = grupos(ds, plaDe).sort(ord), mer = grupos(ds, d => `${ICO[espDe(d.p)] || "🏅"} ${mercNome(d.p.mercado, espDe(d.p))}`).sort(ord);
+  if (!dias.length) ["#gAcu", "#gDia", "#gPla", "#gMer"].forEach(g => { $(g).innerHTML = '<p class="mut">Nenhuma aposta encerrada neste período.</p>'; });
+  else { porDia($("#gAcu"), dias, true); porDia($("#gDia"), dias, false); barras($("#gPla"), pla); barras($("#gMer"), mer); }
+  const tab = (nome, gs) => `<tr><th colspan="5">${nome}</th></tr>` + gs.map(g => `<tr><td>${esc(g.nome)}</td><td class="n">${g.n}</td><td class="n">${g.v}V ${g.d}D</td><td class="n">${un(g.un)}</td><td class="n">${g.roi === null ? "—" : pct(g.roi)}</td></tr>`).join("");
+  $("#dTab").innerHTML = `<table><thead><tr><th></th><th class="n">Apostas</th><th class="n">V e D</th><th class="n">Lucro (un)</th><th class="n">ROI</th></tr></thead><tbody>`
+    + tab("Por dia", dias.filter(d => d.n).map(d => ({...d, nome: ddmm(d.dia)}))) + tab("Por planilha", pla) + tab("Por mercado", mer) + "</tbody></table>";
+}
+{ // abre sozinho no computador e fechado na tela estreita; a escolha fica guardada neste aparelho
+  let v = null; try { v = localStorage.getItem("dashAberto"); } catch (e) {}
+  $("#dash").open = v === null ? !matchMedia("(max-width: 700px)").matches : v === "1";
+  $("#dash > summary").onclick = () => { try { localStorage.setItem("dashAberto", $("#dash").open ? "0" : "1"); } catch (e) {} };
+  $("#dash").ontoggle = dash; $("#dPer").oninput = $("#dPla").oninput = dash;
+  let larg = 0; new ResizeObserver(() => { const w = $("#gAcu").clientWidth; if (w && w !== larg) { larg = w; dash(); } }).observe($("#gAcu"));
+  addEventListener("scroll", () => $("#dDica").classList.add("hid"), {passive: true});
 }
 // filtro de dias: data do jogo (pré-jogo) ou do alerta (ao vivo), no horário de Brasília
 const diaBR = s => s ? new Date(s).toLocaleDateString("en-CA", {timeZone: "America/Sao_Paulo"}) : "";
