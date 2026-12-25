@@ -888,10 +888,10 @@
   ],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-25T12:27Z",
+   "hora": "2026-12-25T12:37Z",
    "odds": [
-    3.4,
-    1.29
+    2.6,
+    1.47
    ],
    "dados": {
     "eventId": 1030290791,
@@ -1108,7 +1108,8 @@
     "p_pin": 0.8302,
     "p_modelo": 0.5463,
     "series": 3,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-25T12:37Z"
    }
   ],
   "valor": [],
@@ -1839,6 +1840,19 @@
     "uni": [
      1.19,
      4.25
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.4619,
+    "series": 1,
+    "melhor_de": 3
+   },
+   {
+    "hora": "2026-12-25T12:37Z",
+    "uni": [
+     1.17,
+     4.7
     ],
     "pin": null,
     "idade_pin": null,
