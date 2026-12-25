@@ -146,7 +146,10 @@ def _pegar(url):
         raise coletor.EmDescanso(f)
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=coletor.UA), timeout=15) as r:
-            return json.load(r), coletor._idade(r.headers)
+            d = json.load(r), coletor._idade(r.headers)
+            if f == "Unibet (Kambi)":
+                coletor.somar("tipos", "cs2 (oculto, fora do total)")
+            return d
     except urllib.error.HTTPError as e:
         if e.code in coletor.RECUSAS:
             DESCANSO[f] = time.monotonic() + 3 * 3600

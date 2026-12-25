@@ -171,7 +171,11 @@ def reconferir(cfg, al, minimo_seg=5):
         if time.monotonic() - lida(u) >= minimo_seg:
             t_antes[eid] = lida(u)
             coletor.LIDAS.pop(u, None)
-    adiantar([url_jogo(e) for e in t_antes])
+    coletor.RELENDO[0] = True
+    try:
+        adiantar([url_jogo(e) for e in t_antes])
+    finally:
+        coletor.RELENDO[0] = False
     mudou = set()  # (jogo, mercado, lado) com linha extra segurada ou alterada: a lista "também" da mensagem ficaria errada
     grupo = lambda p: (p["evento_id"], p["mercado"], p["selecao"].rsplit(" ", 1)[0])
     for p, msg in al:

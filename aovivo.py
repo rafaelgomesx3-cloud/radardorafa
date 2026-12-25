@@ -21,6 +21,7 @@ import barradas
 import canto_limite
 import confirmar
 import bot
+import agenda
 import aovivo_nba
 import tenis
 import coletor
@@ -542,9 +543,18 @@ def _adiantar_futebol(cfg, d):
     sincronia.adiantar([sincronia.url_jogo(i) for i in ids])
 
 
+def _liga_de(ev):
+    """Nome da liga acompanhada a que o jogo da Unibet pertence, ou None."""
+    caminho = "/".join(p.get("termKey", "") for p in ev.get("path", []))
+    return next((n for c, n in CAMINHOS.items() if caminho == c or caminho.endswith("/" + c.split("/", 1)[1])), None)
+
+
 def checar(cfg, fav, avisados):
     _K_VOLTA.clear()
+    if agenda.pular_futebol(cfg):  # nenhum jogo das ligas perto de começar: a lista é lida só de tempos em tempos
+        return []
     d = coletor._json(KAMBI_LIVE)
+    agenda.anotar("futebol", any(_liga_de(e.get("event", {})) for e in d.get("events", [])))
     fotos_cantos.comecar()
     pin = None
     alertas = []
@@ -555,8 +565,7 @@ def checar(cfg, fav, avisados):
         if reto:
             acompanhado = False
         ev, live = e.get("event", {}), e.get("liveData", {})
-        caminho = "/".join(p.get("termKey", "") for p in ev.get("path", []))
-        liga = next((n for c, n in CAMINHOS.items() if caminho == c or caminho.endswith("/" + c.split("/", 1)[1])), None)
+        liga = _liga_de(ev)
         if not liga:
             continue
         casa, fora = ev.get("homeName"), ev.get("awayName")
@@ -1392,6 +1401,7 @@ def despachar(cfg, al, avisados):
             bot.enviar(cfg, linhas, push=4)
         plan.append(linha)
         enviadas.append(linha)
+        coletor.somar("alertas", f"{linha.get('esporte', 'outro')}, " + ("confirmação paga" if linha.get("confirmada") else "preço novo" if linha.get("idade_justa") is not None else "sem Pinnacle"))
         print(" | ".join(t for t, _ in linhas if t), flush=True)
     salvar_av(plan)
     AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
@@ -1435,6 +1445,8 @@ def main(minutos):
             ult_liq = time.monotonic()
         if not pressa and time.monotonic() - ult_fav > 15 * 60:
             atualizar_favoritos(fav)
+            for x in coletor.LIGAS_BASQ:  # agenda da NBA e da EuroLeague (1 consulta a cada 3 h por liga)
+                coletor.jogo_perto(x[2])
             ult_fav = time.monotonic()
             print(f"{datetime.now(timezone.utc):%H:%M} favoritos conhecidos: {len(fav)}", flush=True)
         try:
@@ -1470,6 +1482,8 @@ def main(minutos):
                         if p.get("esporte") == "Basquete" and str(p.get("evento_id", ""))[1:].isdigit():
                             i = int(p["evento_id"][1:])
                             por_jogo_nba[i] = por_jogo_nba.get(i, 0) + 1
+                    coletor.CHEIOS.clear()
+                    coletor.CHEIOS.update(str(i) for i, n in por_jogo_nba.items() if n >= int(cfg.get("basquete_max_jogo", 2)))
                     al += aovivo_nba.checar(cfg, avisados, por_jogo_nba)
                     if cfg.get("aovivo_euroleague", True):
                         al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")

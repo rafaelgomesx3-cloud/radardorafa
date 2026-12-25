@@ -47,6 +47,8 @@ Bot que busca odds na The Odds API e mostra apostas com valor esperado positivo 
 
 Cota grátis: 500 requisições/mês. Cada liga por busca = 1 requisição × regiões × mercados (padrão: cerca de 15 por busca).
 
+- `agenda.py`: sem jogo perto, o monitor ao vivo lê a lista da Unibet a cada 30 min (5 min se a agenda estiver incompleta); 10 min antes do jogo volta ao ritmo normal. `config.json`: `agenda` (false desliga).
+
 ## Backtest (temporadas passadas)
 - `backtest/backtest.py` testa a regra do bot em ~21 mil jogos de 10 ligas europeias (2019/20 a 2024/25), com dados grátis do football-data.co.uk via biblioteca `sports-betting`.
 - Rodar: `.venv-sb\Scripts\python.exe backtest\backtest.py` (o `.venv-sb` usa Python 3.13, criado com `uv venv --python 3.13 .venv-sb` + `uv pip install sports-betting`).

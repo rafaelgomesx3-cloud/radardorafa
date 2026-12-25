@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 
 import analista
 import acompanhar
+import agenda
 import barradas
 import bot
 import coletor
@@ -190,11 +191,12 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     if liga == "nba":
         pin_id, kambi_url = LIGA_PIN, KAMBI_NBA  # permite trocar nos testes
     TOT = 4 * QM
-    if sincronia.lista_vazia(kambi_url):
+    if sincronia.lista_vazia(kambi_url) or agenda.pular_basquete(cfg, f"basketball/{liga}"):
         return []
     try:
         evs = coletor._json(kambi_url).get("events", [])
         sincronia.anotar_lista(kambi_url, bool(evs))
+        agenda.anotar(f"basketball/{liga}", bool(evs))
     except Exception:
         coletor.RITMO["falha"] = True
         return []

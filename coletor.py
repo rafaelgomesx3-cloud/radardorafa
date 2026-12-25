@@ -64,6 +64,7 @@ COPAS = {l[3] for l in LIGAS[21:]}
 SO_COM_JOGO = COPAS | {"soccer_germany_bundesliga2"}
 SEM_ODDS_API = {"soccer_portugal_taca", "soccer_netherlands_knvb_beker", "soccer_brazil_copa_do_brasil", "soccer_belgium_cup", "soccer_turkey_cup"}
 _COM_JOGO = {}  # caminho na Kambi -> (hora, inícios dos jogos)
+_LISTA_FALHOU = set()  # caminhos cuja última lista falhou (agenda.py não confia nelas)
 
 
 def jogo_perto(kpath, horas=48, na_duvida=False):
@@ -72,9 +73,12 @@ def jogo_perto(kpath, horas=48, na_duvida=False):
     if kpath not in _COM_JOGO or t - _COM_JOGO[kpath][0] > VAZIA_SEG:
         try:
             ini = [e["start"] for e in kambi_eventos(kpath) if e.get("homeName") and e.get("awayName")]
+            _LISTA_FALHOU.discard(kpath)
         except EmDescanso:
+            _LISTA_FALHOU.add(kpath)
             return na_duvida
         except Exception as e:
+            (_LISTA_FALHOU.discard if getattr(e, "code", None) == 404 else _LISTA_FALHOU.add)(kpath)
             if na_duvida and getattr(e, "code", None) != 404:  # 404 = sem jogos; o resto é falha e não prova nada
                 return True
             ini = []
@@ -167,6 +171,34 @@ def preco_fresco(cfg, idade, esporte):
     return ok
 
 
+_ESPORTE = {}      # id do jogo na Unibet -> esporte, aprendido das listas (só para a contagem por tipo)
+CHEIOS = set()     # ids dos jogos de basquete que já usaram as vagas do ao vivo: a leitura deles é contada à parte
+RELENDO = [False]  # releitura antes do alerta em curso (sincronia.reconferir)
+_NOMES = {"football": "futebol", "basketball": "basquete", "tennis": "tênis", "esports": "cs2"}
+
+
+def somar(campo, nome, f="Unibet (Kambi)"):
+    """Contagem por tipo de consulta ("tipos") e de alertas enviados ("alertas"), guardada junto com a saúde das fontes."""
+    d = _SAUDE.setdefault(f, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0}).setdefault(campo, {})
+    d[nome] = d.get(nome, 0) + 1
+
+
+def tipo_consulta(url, d=None):
+    """Que consulta à Unibet é esta: lista ao vivo, lista de tênis, agenda das ligas ou odds de um jogo."""
+    caminho = url[len(KAMBI):].split("?")[0]
+    if caminho.startswith("/listView/"):
+        esporte = _NOMES.get(caminho.split("/")[2].split(".")[0], "outro")
+        if len(_ESPORTE) > 5000:
+            _ESPORTE.clear()
+        for e in (d or {}).get("events", []):
+            _ESPORTE[str((e.get("event") or {}).get("id"))] = esporte
+        return "lista tênis" if caminho == "/listView/tennis.json" else f"lista ao vivo {esporte}" if "in-play" in caminho else f"agenda {esporte}"
+    if RELENDO[0]:
+        return "releitura antes do alerta"
+    i = caminho.rsplit("/", 1)[-1].split(".")[0]
+    return f"odds {_ESPORTE.get(i, 'outro')}" + (" (vagas cheias)" if i in CHEIOS else "")
+
+
 def _json(url, timeout=25):
     if url in LIDAS:
         return LIDAS[url]
@@ -224,6 +256,11 @@ def _json(url, timeout=25):
         raise
     est["seguidas"], est["ate"] = 0, 0.0
     c["ok"] += 1
+    if f == "Unibet (Kambi)":
+        try:
+            somar("tipos", tipo_consulta(url, d))
+        except Exception:
+            pass  # a contagem nunca atrapalha a leitura
     return d
 
 
@@ -241,9 +278,9 @@ def guardar_saude(arq):
     dia = tudo.setdefault(f"{datetime.now(TZ_BR):%Y-%m-%d}", {})
     for f, c in _SAUDE.items():
         d = dia.setdefault(f, {})
-        for k, v in c.items():
-            if k == "quais":
-                for q, n in v.items():
+        for k, v in list(c.items()):
+            if k in ("quais", "tipos", "alertas"):
+                for q, n in list(v.items()):
                     d.setdefault(k, {})[q] = d.get(k, {}).get(q, 0) + n
             else:
                 d[k] = v if k in ("ultima", "msg403") else d.get(k, 0) + v

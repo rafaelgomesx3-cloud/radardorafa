@@ -28,6 +28,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 
+import agenda
 import bot
 import coletor
 
@@ -483,6 +484,9 @@ def kambi_tenis(ao_vivo=False):
         print(f"tenis kambi: {e}", flush=True)
         coletor.RITMO["falha"] = True
         return []
+    if ao_vivo:
+        agenda.anotar_tenis([(e["event"].get("state"), e["event"]["start"]) for e in d.get("events", []) if " / " not in e["event"].get("name", "")
+                             and not fora_do_banco(" · ".join(p.get("englishName", "") for p in e["event"].get("path", [])[1:]))])
     out = []
     for e in d.get("events", []):
         ev = e["event"]
@@ -898,6 +902,8 @@ _BASE = None
 def checar_aovivo(cfg, avisados):
     """Alertas de tênis ao vivo (só vencedor da partida): chance pelo placar x odd ao vivo da Unibet.
     Prioridade entre sets (EV normal); com bola rolando só EV alto. Cenário clássico: favorito perdeu o 1º set."""
+    if agenda.pular_tenis(cfg):
+        return []
     pre = _ler(PRE, {})
     out = []
     ev_pausa, ev_rolando = cfg.get("tenis_ev_aovivo", 0.06), cfg.get("tenis_ev_rolando", 0.10)
@@ -982,6 +988,7 @@ def rodar_aovivo(cfg, avisados):
         except Exception as e:
             print(f"tenis telegram: {e}", flush=True)
         plan.append(linha)
+        coletor.somar("alertas", "Tênis, sem Pinnacle")
         print(" | ".join(t for t, _ in msg if t), flush=True)
     _salvar(PLAN_AV, plan)
     return len(al)
