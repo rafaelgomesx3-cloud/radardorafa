@@ -7,6 +7,10 @@ on:
         description: "Nome de um time: manda ao grupo o green/red do jogo (vazio = mensagem de teste)"
         required: false
         default: ""
+      mensagem:
+        description: "Texto livre para mandar ao grupo (vazio = mensagem de teste)"
+        required: false
+        default: ""
 
 jobs:
   teste:
@@ -21,13 +25,14 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           JOGO: ${{ inputs.jogo }}
+          MENSAGEM: ${{ inputs.mensagem }}
         run: |
           if [ -n "$JOGO" ]; then pip install --quiet penaltyblog; python reenviar_resultado.py; exit $?; fi
           python -c "
-          import bot, json, urllib.request
+          import bot, html, json, os, urllib.request
           cfg = bot.carregar_config()
           eu = json.load(urllib.request.urlopen(f'https://api.telegram.org/bot{cfg[\"telegram_token\"]}/getMe', timeout=20))['result']
           print('BOT: @' + eu['username'] + ' (' + eu['first_name'] + ')')
-          bot.enviar_telegram(cfg, '✅ Radar do Rafa: teste do grupo. Os alertas ao vivo vão chegar aqui.')
+          bot.enviar_telegram(cfg, html.escape(os.environ.get('MENSAGEM', '').strip()) or '✅ Radar do Rafa: teste do grupo. Os alertas ao vivo vão chegar aqui.')
           print('mensagem enviada')
           "
