@@ -1,8 +1,7 @@
 """Relatório diário do teste (Telegram): resultado das apostas desde o início do teste, por mercado e por filtro."""
 import json
-import re
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import bot
@@ -205,12 +204,12 @@ def main():
         sim = [p for p in conf if p[f"disp_{k}min"]]
         nao = [p for p in conf if not p[f"disp_{k}min"]]
         linhas += [(f"  {k} min depois: {len(sim)}/{len(conf)} ({len(sim) / len(conf) * 100:.0f}%) ainda disponíveis", False),
-                   (f"    disponíveis: " + clv(sim) + " | " + resumo(sim, un), False),
-                   (f"    já tinham caído: " + clv(nao) + " | " + resumo(nao, un), False)]
+                   ("    disponíveis: " + clv(sim) + " | " + resumo(sim, un), False),
+                   ("    já tinham caído: " + clv(nao) + " | " + resumo(nao, un), False)]
     for esp in ("Futebol", "Basquete"):
         if any(p.get("esporte") == esp and p.get("clv") is not None for p in plan):
             linhas.append((f"  {esp}: " + clv([p for p in plan if p.get("esporte") == esp]), False))
-            linhas.append((f"    por jogo: " + clv_por_jogo([p for p in plan if p.get("esporte") == esp]), False))
+            linhas.append(("    por jogo: " + clv_por_jogo([p for p in plan if p.get("esporte") == esp]), False))
     linhas += [
               ("", False), ("Por mercado:", True)]
     for gname in sorted({GRUPO.get(p["mercado"], p["mercado"]) for p in plan}):

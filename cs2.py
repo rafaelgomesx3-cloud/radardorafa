@@ -9,7 +9,6 @@ Dados: séries do predictor-cs2 (docs/data.json, CC BY-SA 4.0, de ektarr/Kaggle 
 import csv
 import io
 import json
-import math
 import re
 import sys
 import threading
@@ -200,7 +199,6 @@ def casar(P, a, b, inicio):
 
 
 def _odds(e):
-    ev = e["event"]
     for b in e.get("betOffers", []):
         if b["criterion"].get("englishLabel") == "Match Odds" and len(b["outcomes"]) == 2:
             o = {x.get("type"): x["odds"] / 1000 for x in b["outcomes"] if x.get("odds") and x.get("status", "OPEN") == "OPEN"}

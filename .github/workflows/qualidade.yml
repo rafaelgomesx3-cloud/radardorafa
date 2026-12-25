@@ -1,0 +1,32 @@
+name: Qualidade
+
+# Só confere: não usa segredos, não gasta cota, não grava nada. Os commits dos robôs ([skip ci]) não disparam.
+on:
+  push:
+    paths-ignore: ["dados/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualidade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # a mesma dos robôs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install --quiet penaltyblog ruff==0.17.8
+      - run: python checar.py

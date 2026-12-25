@@ -1,0 +1,7 @@
+# Só erros de verdade (nome que não existe, sintaxe, armadilhas comuns). Estilo não entra: o projeto usa linhas longas de propósito.
+target-version = "py312"
+[lint]
+select = ["E9", "F", "PLE", "B"]
+ignore = ["B007", "B023", "B905"]   # conferidos em 24/12/2026: só avisos inofensivos neste código
+[lint.per-file-ignores]
+"testes/*" = ["F811", "B"]

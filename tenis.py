@@ -27,7 +27,6 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
-from pathlib import Path
 
 import bot
 import coletor

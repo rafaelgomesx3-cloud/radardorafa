@@ -616,7 +616,6 @@ def checar(cfg, fav, avisados):
         e["_idade"] = None if idade_p is None else round(idade_p)
         sk = SPORT.get(liga, "")
         nec_c, nec_f = contexto.necessidade(sk, casa), contexto.necessidade(sk, fora)
-        ctx_txt = [x["txt"] for x in (nec_c, nec_f) if x]
         precisa = {"casa": bool(nec_c and nec_c["precisa"]), "fora": bool(nec_f and nec_f["precisa"])}
         # time que precisa do resultado e não está vencendo depois dos 60': vai para cima (Under perde sentido)
         pressao_tabela = minuto >= 60 and ((precisa["casa"] and gc <= gf) or (precisa["fora"] and gf <= gc))

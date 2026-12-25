@@ -118,7 +118,7 @@ def perfil_txt(nome, lado, liga="nba"):
     t, k = _time(nome, liga)
     if not t:
         return None
-    lg, liga = liga, _stats(liga)[1]
+    liga = _stats(liga)[1]
     g = t[lado]
     if len(g) < 4:
         g = t["casa"] + t["fora"]

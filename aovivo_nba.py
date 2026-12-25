@@ -248,7 +248,6 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             esp = None
         fn_nec = contexto.necessidade_nba if liga == "nba" else contexto.necessidade_euroleague
         nec = {"home": fn_nec(e["homeName"]), "away": fn_nec(e["awayName"])}
-        ctx_txt = [x["txt"] for x in nec.values() if x]
         cands = []  # (mercado, tipo, rotulo, odd, p_justa, p_kambi, lado)
         for linha, lados in P["totals"].items():
             k = of["totals"].get(linha)

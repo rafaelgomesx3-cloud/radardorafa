@@ -7,7 +7,6 @@ from datetime import datetime
 import uuid
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 
 import bot
 

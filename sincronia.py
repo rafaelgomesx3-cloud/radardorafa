@@ -4,7 +4,6 @@ A Pinnacle entrega a MESMA cópia por ~15 min (Cache-Control max-age=905, idade 
 Então: (1) a cópia da Pinnacle fica guardada até vencer, sem perguntar de novo; (2) o monitor acorda logo depois da renovação e
 lê a Unibet no mesmo momento, os jogos em paralelo; (3) a idade usada na trava é a DIFERENÇA real entre os dois preços comparados;
 (4) antes de o alerta sair a odd da Unibet é relida. Sem Age ou max-age na resposta nada é guardado: volta o ritmo antigo."""
-import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor

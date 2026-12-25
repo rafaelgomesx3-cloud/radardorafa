@@ -1,0 +1,3 @@
+#!/bin/sh
+# Só publica se a checagem passar. Ligar uma vez em cada cópia do projeto: git config core.hooksPath .githooks
+exec python checar.py

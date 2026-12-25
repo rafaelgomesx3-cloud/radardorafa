@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 
 import bot
 import confirmar
-import coletor
 import lote
 
 LIGAS = ["soccer_uefa_champs_league", "soccer_epl", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga",

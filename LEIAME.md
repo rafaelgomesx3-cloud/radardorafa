@@ -50,3 +50,10 @@ Cota grátis: 500 requisições/mês. Cada liga por busca = 1 requisição × re
 - `backtest/backtest.py` testa a regra do bot em ~21 mil jogos de 10 ligas europeias (2019/20 a 2024/25), com dados grátis do football-data.co.uk via biblioteca `sports-betting`.
 - Rodar: `.venv-sb\Scripts\python.exe backtest\backtest.py` (o `.venv-sb` usa Python 3.13, criado com `uv venv --python 3.13 .venv-sb` + `uv pip install sports-betting`).
 - Limitação: os dados históricos não têm a Pinnacle separada; o teste usa o modo "Consenso" (odd média sem margem) contra a odd máxima do mercado, que é otimista.
+
+## Qualidade
+- `python checar.py` antes de publicar (cerca de 30 s, sem internet e sem gastar cota): confere código, critérios, rotinas do GitHub, chaves expostas e roda os testes de `testes/`.
+- `git config core.hooksPath .githooks` (uma vez por computador): o `git push` só sai se a checagem passar.
+- No GitHub, a rotina "Qualidade" repete a checagem a cada mudança de código.
+- Regra: mudou uma conta ou um critério, muda ou cria o teste junto. Teste não usa internet, chave nem os arquivos de `dados/` (`testes/apoio.py` impede).
+- Uma mudança de cada vez durante o teste de 15 dias, para dar para saber o que mudou o resultado.
