@@ -38,9 +38,8 @@
   footer { padding:6px 20px 22px; text-align:center; font-size:12px; color:var(--mut) } footer p { margin:0 } footer a { color:inherit }
   /* dashboard: lucro em unidades; positivo e negativo saem de lados opostos do zero, e o sinal vem escrito */
   :root { --pos:#1f6feb; --neg:#c2362b } @media (prefers-color-scheme: dark) { :root { --pos:#4c8dff; --neg:#f0625a } }
-  #dash { background:var(--card); border:1px solid var(--bd); border-radius:8px; margin-bottom:14px } #dash > summary { padding:10px 14px; font-weight:600; cursor:pointer }
-  .dc { padding:0 14px 12px } .dc .tile, .dc .gr { background:var(--bg) } .dc .tile small { color:var(--mut) }
-  .grs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } .gr { border:1px solid var(--bd); border-radius:8px; padding:10px 14px; min-width:0 }
+  #dash .tile small { color:var(--mut) }
+  .grs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px } .gr { background:var(--card); border:1px solid var(--bd); border-radius:8px; padding:10px 14px; min-width:0 }
   .gr h2 { font-size:13px; margin:0 0 8px } .gr h2 span { font-weight:400; color:var(--mut) } .gr svg { display:block; width:100%; overflow:visible } .gr svg text { fill:var(--mut); font-size:11px } .gr svg text.v { fill:var(--tx) }
   .gr svg .alvo { fill:transparent; outline:none } .gr svg .alvo:is(:hover,:focus-visible) { fill:var(--mut); fill-opacity:.14 }
   .bl { display:grid; grid-template-columns:minmax(0,215px) minmax(0,1fr); gap:10px; align-items:center; padding:3px 4px; border-radius:4px; outline:none } .bl:is(:hover,:focus-visible) { background:color-mix(in srgb, var(--mut) 14%, transparent) }
@@ -49,6 +48,7 @@
   #dDica { position:fixed; z-index:9; pointer-events:none; background:var(--card); border:1px solid var(--bd); border-radius:6px; padding:6px 10px; font-size:12px; box-shadow:0 2px 10px #0003; max-width:240px } #dDica b { display:block; font-size:14px }
   .dn { margin-top:10px } .dn summary { cursor:pointer; color:var(--mut) } .dn .tw { margin-top:8px }
   @media (max-width:900px) { .grs { grid-template-columns:minmax(0,1fr) } } .cel .grs { grid-template-columns:minmax(0,1fr) } .cel .bl { grid-template-columns:minmax(0,125px) minmax(0,1fr) } .cel .bl .nm { white-space:normal; font-size:13px; line-height:1.25 }
+  .cel #bDash { grid-row:1 / 3 }
   .cel #dTab table { display:table; background:var(--card); border:1px solid var(--bd) } .cel #dTab thead { display:table-header-group } .cel #dTab tbody { display:table-row-group } .cel #dTab tr { display:table-row }
   .cel #dTab :is(th,td) { display:table-cell; padding:7px 6px; border-bottom:1px solid var(--bd); white-space:nowrap } .cel #dTab td.n { text-align:right }
   /* modo celular: botão no cabeçalho; cada aposta vira um cartão */
@@ -76,12 +76,12 @@
   <nav><button data-esp="Futebol" data-modo="pre" class="on">⚽ Pré-jogo</button><button data-esp="Futebol" data-modo="aovivo">⚽ Ao vivo</button>
     <button data-esp="Basquete" data-modo="pre">🏀 Pré-jogo</button><button data-esp="Basquete" data-modo="aovivo">🏀 Ao vivo</button>
     <button data-esp="Tênis" data-modo="pre">🎾 Pré-jogo</button><button data-esp="Tênis" data-modo="aovivo">🎾 Ao vivo</button>
-    <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button></nav>
+    <button data-esp="Outros" data-modo="pre" id="bOutros" class="hid">Outros esportes</button><button id="bDash">📊 Dashboard</button></nav>
   <div class="acoes"><span id="status" class="mut"></span><button class="b" id="bCel" aria-pressed="false">📱 Modo celular</button><button class="b" id="bAtualizar">Atualizar</button><button class="b hid" id="bSair">Sair</button></div>
 </header>
 <main>
   <div class="aviso hid" id="posEsc"></div>
-  <details id="dash"><summary>📊 Dashboard</summary><div class="dc">
+  <div id="dash" class="hid">
     <div class="filtros">
       <select id="dPer" aria-label="Período do dashboard"><option value="">Todos os dias</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>
       <select id="dPla" aria-label="Planilha do dashboard"><option value="">Todas as planilhas</option></select>
@@ -94,8 +94,9 @@
       <section class="gr"><h2>Lucro por mercado <span>(unidades; nº de apostas)</span></h2><div id="gMer"></div></section>
     </div>
     <details class="dn"><summary>Ver os números em tabela</summary><div class="tw" id="dTab"></div></details>
-  </div></details>
+  </div>
   <div id="dDica" class="hid" role="status"></div>
+  <div id="plan">
   <div class="tiles" id="pTiles"></div>
   <div class="filtros">
     <button class="b" id="pCsv">Baixar esta planilha (Excel / Google Planilhas)</button>
@@ -108,6 +109,7 @@
   </div>
   <div class="tw"><table><thead id="ph"></thead><tbody id="pb"></tbody></table></div>
   <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. A página abre com os jogos de hoje; para ver dias anteriores, use o filtro de dias. O total no topo soma todos os dias. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
+  </div>
 </main>
 <footer><p class="copyright-notice">&copy; 2026 radar do rafa. Todos os direitos reservados.</p></footer>
 <script>
@@ -253,7 +255,7 @@ function porDia(alvo, dias, acumulado) {  // linha (acumulado) ou colunas (cada 
   if (acumulado) {
     const pts = dias.map((d, i) => `${x(i)},${y(d.acu)}`).join(" L");
     s += `<path d="M${x(0)},${y(0)} L${pts} L${x(ult)},${y(0)} Z" fill="var(--pos)" fill-opacity=".1"/><path d="M${pts}" fill="none" stroke="var(--pos)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
-      + `<circle cx="${x(ult)}" cy="${y(dias[ult].acu)}" r="4" fill="var(--pos)" stroke="var(--bg)" stroke-width="2"/><text class="v" x="${x(ult) + 8}" y="${y(dias[ult].acu) + 4}">${un(dias[ult].acu)}</text>`;
+      + `<circle cx="${x(ult)}" cy="${y(dias[ult].acu)}" r="4" fill="var(--pos)" stroke="var(--card)" stroke-width="2"/><text class="v" x="${x(ult) + 8}" y="${y(dias[ult].acu) + 4}">${un(dias[ult].acu)}</text>`;
   } else {
     const w = Math.max(1, Math.min(24, faixa - 2));
     dias.forEach((d, i) => {
@@ -271,7 +273,7 @@ function porDia(alvo, dias, acumulado) {  // linha (acumulado) ou colunas (cada 
 function dash() {
   const sp = $("#dPla"), at = sp.value, nomes = [...new Set(dashDados.map(plaDe))];
   sp.innerHTML = '<option value="">Todas as planilhas</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join(""); sp.value = nomes.includes(at) ? at : "";
-  if (!$("#dash").open) return;
+  if ($("#dash").classList.contains("hid")) return;
   const per = +$("#dPer").value, ini = per ? somaDias(1 - per) : "", ds = dashDados.filter(d => (!sp.value || plaDe(d) === sp.value) && (!ini || dDia(d) >= ini));
   const t = soma(ds), clv = ds.map(d => d.p.clv).filter(c => typeof c === "number"), cm = clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null;
   const porD = new Map(grupos(ds, dDia).map(g => [g.nome, g])), chaves = [...porD.keys()].sort(), dias = [];
@@ -291,11 +293,11 @@ function dash() {
   $("#dTab").innerHTML = `<table><thead><tr><th></th><th class="n">Apostas</th><th class="n">V e D</th><th class="n">Lucro (un)</th><th class="n">ROI</th></tr></thead><tbody>`
     + tab("Por dia", dias.filter(d => d.n).map(d => ({...d, nome: ddmm(d.dia)}))) + tab("Por planilha", pla) + tab("Por mercado", mer) + "</tbody></table>";
 }
-{ // abre sozinho no computador e fechado na tela estreita; a escolha fica guardada neste aparelho
-  let v = null; try { v = localStorage.getItem("dashAberto"); } catch (e) {}
-  $("#dash").open = v === null ? !matchMedia("(max-width: 700px)").matches : v === "1";
-  $("#dash > summary").onclick = () => { try { localStorage.setItem("dashAberto", $("#dash").open ? "0" : "1"); } catch (e) {} };
-  $("#dash").ontoggle = dash; $("#dPer").oninput = $("#dPla").oninput = dash;
+function verDash(on) {  // aba Dashboard: troca a planilha pelos gráficos
+  $("#dash").classList.toggle("hid", !on); $("#plan").classList.toggle("hid", on); $("#dDica").classList.add("hid"); dash();
+}
+{
+  $("#dPer").oninput = $("#dPla").oninput = dash;
   let larg = 0; new ResizeObserver(() => { const w = $("#gAcu").clientWidth; if (w && w !== larg) { larg = w; dash(); } }).observe($("#gAcu"));
   addEventListener("scroll", () => $("#dDica").classList.add("hid"), {passive: true});
 }
@@ -362,6 +364,8 @@ function render() {
 ["#pDia", "#pLinhas", "#pFiltro", "#pMercado", "#pIa", "#pTipo"].forEach(s => $(s).oninput = render);
 function escolher(b) {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  verDash(b.id === "bDash");
+  if (b.id === "bDash") return history.replaceState(null, "", "#dashboard");
   modo = b.dataset.modo; esporte = b.dataset.esp; $("#pMercado").value = ""; $("#pTipo").value = "";
   history.replaceState(null, "", "#" + esporte.toLowerCase() + "-" + modo); carregar();
 }
@@ -413,9 +417,10 @@ if (sessaoCurta) {
 }
 $("#bAtualizar").onclick = () => { carregar(); geral(); };
 { const [e, m] = location.hash.slice(1).split("-");
-  const b = [...document.querySelectorAll("nav button")].find(x => x.dataset.esp.toLowerCase() === e && x.dataset.modo === m)
+  const b = [...document.querySelectorAll("nav button")].find(x => x.dataset.esp?.toLowerCase() === e && x.dataset.modo === m)
     || (location.hash === "#aovivo" && document.querySelector('nav button[data-modo="aovivo"]'));
-  if (b) { document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); modo = b.dataset.modo; esporte = b.dataset.esp; } }
+  if (e === "dashboard") escolher($("#bDash"));
+  else if (b) { document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); modo = b.dataset.modo; esporte = b.dataset.esp; } }
 // aba que fica aberta (comum no celular): se o site mudou, recarrega sozinha; ao voltar para a aba, atualiza as apostas
 let versao = null, ultima = Date.now();
 async function novaVersao() {
