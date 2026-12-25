@@ -36,6 +36,7 @@ Bot que busca odds na The Odds API e mostra apostas com valor esperado positivo 
 ## Como o bot decide
 - Probabilidade justa = odds da Pinnacle sem a margem (ou o consenso das casas quando a Pinnacle não cobre o jogo).
 - EV = prob. justa × odd − 1. Aparece só o que passa nos critérios (EV mínimo, faixa de odds, mínimo de casas).
+- Odd de 2,30 (`odd_teto`) para cima só entra com contexto a favor (`odd_alta.py`); sem contexto fica anotada em silêncio, com resultado, para medir.
 - Stake = Kelly fracionado (padrão 1/4) da banca, limitada a 3% por aposta.
 
 ## Arquivos

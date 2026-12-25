@@ -51,7 +51,7 @@ def dados(arqs):
     if erros:
         return erros
     c = json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
-    regras = {"EV mínimo e máximo": 0 < c["ev_minimo"] < c["ev_maximo"] <= 0.5, "faixa de odds": 1 < c["odd_minima"] < c["odd_maxima"],
+    regras = {"EV mínimo e máximo": 0 < c["ev_minimo"] < c["ev_maximo"] <= 0.5, "faixa de odds": 1 < c["odd_minima"] < c["odd_teto"] <= c["odd_maxima"],
               "banca e unidade": 0 < c["unidade"] <= c["banca"], "fração de Kelly": 0 < c["fracao_kelly"] <= 1, "aposta máxima": 0 < c["aposta_maxima_pct"] <= 0.1,
               "limites de exposição": 0 < c["exposicao_max_jogo"] <= c["exposicao_max_dia"] <= 1 and 0 <= c["exposicao_aovivo_dia"] <= c["exposicao_max_dia"],
               "chaves vazias (ficam nos segredos do GitHub)": not any(c.get(k) for k in ("api_key", "telegram_token", "telegram_chat_id", "whatsapp_apikey"))}

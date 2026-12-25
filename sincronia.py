@@ -151,7 +151,7 @@ def _refazer(cfg, p, msg, odd, ev, dif):
         frac = min(ev / (odd - 1) * cfg["fracao_kelly"], teto)
         stake, txt = cfg["banca"] * frac, f"{frac * 100:.1f}% da banca = R$ {cfg['banca'] * frac:.0f}"
     else:
-        un = 0.5 if ev < 0.06 else 1.0 if ev < 0.10 else 1.5
+        un = 0.5 if ev < 0.06 or p.get("tipo") == "Remontada" else 1.0 if ev < 0.10 else 1.5
         stake = un * cfg.get("unidade", 100)
         frac, txt = stake / cfg["banca"], f"{un:g} un = R$ {stake:.0f}"
     novo = dict(p, odd=round(odd, 3), ev=round(ev, 4), stake=round(stake, 2), stake_pct=round(frac, 4), odd_antes=p["odd"], idade_justa=round(dif))

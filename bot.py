@@ -527,11 +527,13 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
         return 0
     ids = {f"k{e['id']}" for e in prontos}
     extra = [dict(a, busca="pos_escalacao") for a in extra if a["evento_id"] in ids]
-    extra = resolver_conflitos(valor_em_todos_metodos(confirmadas_basquete(extra, cfg), cfg), ler_planilha())
+    extra = valor_em_todos_metodos(confirmadas_basquete(extra, cfg), cfg)
     res = {"atualizado": relogio().isoformat(), "apostas": extra, "erros": []}
     if extra:
         analista.INICIO = time.monotonic()  # o tempo de espera não conta no limite da análise
         analista.enriquecer(res, cfg, revisao=True, escalacao=True)
+        import odd_alta
+        extra = res["apostas"] = resolver_conflitos(odd_alta.filtrar_pre(res["apostas"], cfg, ler_planilha()), ler_planilha())
     n = registrar_planilha(res) if extra else 0
     print(f"pós-escalação: {len(prontos)} jogo(s), {len(extra)} com valor, {n} indicada(s) no site", flush=True)
     return n
@@ -944,6 +946,7 @@ def registrar_planilha(res):
                      **({"ev_pinnacle": a["ev_pinnacle"]} if a.get("ev_pinnacle") is not None else {}),
                      **({"ev_min_metodos": a["ev_min_metodos"]} if a.get("ev_min_metodos") is not None else {}),
                      **({"busca": a["busca"]} if a.get("busca") else {}),
+                     **({"odd_alta": a["odd_alta"]} if a.get("odd_alta") else {}),
                      **({"cobertura": True} if a.get("cobertura") else {}),
                      **{k: a[k] for k in ("preco_pin", "ev_copia") if a.get(k) is not None},
                      **({"versao_modelo": a["versao_modelo"]} if a.get("versao_modelo") else {})})
@@ -1829,15 +1832,21 @@ if __name__ == "__main__":
     if so_publicar:
         print(f"Planilha: {liquidar(cfg)} resultado(s) preenchido(s).")
         if not r["demo"]:  # o site não pode mostrar aposta que os filtros cortaram (o cache é de antes deles)
-            r["apostas"] = valor_em_todos_metodos(confirmadas_basquete(r["apostas"], cfg), cfg)
+            import odd_alta
+            r["apostas"] = odd_alta.filtrar_pre(valor_em_todos_metodos(confirmadas_basquete(r["apostas"], cfg), cfg), cfg, ler_planilha(), anotar=False)
             na_planilha = {(p["evento_id"], p["mercado"], p["selecao"]) for p in ler_planilha()}
             r["apostas"] = [a for a in r["apostas"] if a.get("esporte") != "Basquete" or (a.get("evento_id"), a["mercado"], a["selecao"]) in na_planilha]
     elif not r["demo"]:
-        r["apostas"] = valor_em_todos_metodos(confirmadas_basquete(r["apostas"], cfg), cfg)
+        import odd_alta
+        r["apostas"] = odd_alta.filtrar_pre(valor_em_todos_metodos(confirmadas_basquete(r["apostas"], cfg), cfg), cfg, ler_planilha())
         antes = len(r["apostas"])
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
         print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
+        try:
+            print(f"Odds altas fora: {odd_alta.liquidar()} resultado(s)")
+        except Exception as e:
+            print(f"ERRO odds altas: {type(e).__name__} {e}", flush=True)
         if "--analisar" in sys.argv:  # preço de agora da Pinnacle nas apostas novas: só anota, não muda aposta nem alerta
             try:
                 import coletor

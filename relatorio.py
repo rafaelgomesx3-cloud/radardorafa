@@ -239,6 +239,8 @@ def main():
             import sincronia
             linhas += sincronia.resumo(barradas.ler(barradas.ARQ.with_name("planilha_quase.json")), barradas.ler(barradas.ARQ.with_name("planilha_aovivo.json")))
             linhas += canto_limite.resumo()
+            import odd_alta
+            linhas += odd_alta.resumo(bot.ler_planilha(), *(barradas.ler(barradas.ARQ.with_name(f"planilha_{n}.json")) for n in ("aovivo", "quase")))
             import oddspapi
             linhas += oddspapi.resumo(bot.ler_planilha())
             import varredura

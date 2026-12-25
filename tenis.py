@@ -647,7 +647,7 @@ def buscar_pre(cfg, base=None, so_hoje=True):
             ev_ = p * odd - 1
             des = fonte != "Pinnacle"
             minimo = ev_des if des else ev_min
-            if not (omin <= odd <= omax) or ev_ < minimo or ev_ > cfg.get("tenis_ev_maximo", 0.20):
+            if not (omin <= odd <= omax) or odd >= cfg.get("odd_teto", 2.3) or ev_ < minimo or ev_ > cfg.get("tenis_ev_maximo", 0.20):
                 continue
             if des and not an["amostra_ok"]:
                 continue
@@ -943,6 +943,8 @@ def checar_aovivo(cfg, avisados):
             minimo = ev_pausa if e["entre_sets"] or tipo.startswith("Favorito") else ev_rolando
             if not (omin <= odd <= omax) or evp < minimo or evp > 0.25:
                 continue
+            if odd >= cfg.get("odd_teto", 2.3) and not tipo.startswith("Favorito"):
+                continue  # odd alta só no cenário do favorito que perdeu o 1º set (odd_alta.py)
             k = f"tenis:{ev['id']}:{e['sa'] + e['sb']}:{lado}"
             if k in avisados:
                 continue

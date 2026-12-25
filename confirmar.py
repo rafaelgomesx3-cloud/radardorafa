@@ -139,7 +139,7 @@ def _atualizar(cfg, p, msg, pj, idade):
         frac = min(ev / (p["odd"] - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
         stake, txt = cfg["banca"] * frac, f"{frac * 100:.1f}% da banca = R$ {cfg['banca'] * frac:.0f}"
     else:
-        un = 0.5 if ev < 0.06 else 1.0 if ev < 0.10 else 1.5
+        un = 0.5 if ev < 0.06 or p.get("tipo") == "Remontada" else 1.0 if ev < 0.10 else 1.5
         stake = un * cfg.get("unidade", 100)
         frac, txt = stake / cfg["banca"], f"{un:g} un = R$ {stake:.0f}"
     novo = dict(p, odd_justa=round(1 / pj, 3), ev=round(ev, 4), stake=round(stake, 2), stake_pct=round(frac, 4),

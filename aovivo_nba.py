@@ -17,6 +17,7 @@ import bot
 import coletor
 import contexto
 import nba_perfil
+import odd_alta
 import sincronia
 
 LIGA_PIN = 487
@@ -124,6 +125,10 @@ def _espn(e):
         if p.get("scoringPlay"):
             jogadas.append((decorrido, (p.get("team") or {}).get("id") == id_casa, int(p.get("scoreValue") or 0)))
     agora = max([j[0] for j in jogadas], default=0)
+    dif, pior = 0, {"home": 0, "away": 0}  # maior desvantagem de cada time até aqui
+    for _, casa_, v in sorted(jogadas, key=lambda j: j[0]):
+        dif += v if casa_ else -v
+        pior = {"home": min(pior["home"], dif), "away": min(pior["away"], -dif)}
     ult = [j for j in jogadas if j[0] >= agora - 180]
     pc, pf = sum(v for t, c, v in ult if c), sum(v for t, c, v in ult if not c)
     faltas = []
@@ -140,7 +145,31 @@ def _espn(e):
                     continue
                 if a.get("starter") and pf_ >= 4:
                     faltas.append(f"{a['athlete']['displayName']} ({t['team']['abbreviation']}) {pf_} faltas")
-    return {"ult3_casa": pc, "ult3_fora": pf, "faltas": faltas, "amostra_min": round(min(agora, 180) / 60, 1) if jogadas else 0}
+    return {"ult3_casa": pc, "ult3_fora": pf, "faltas": faltas, "pior": pior, "amostra_min": round(min(agora, 180) / 60, 1) if jogadas else 0}
+
+
+PLACARES = {}  # evento Kambi -> [(minutos jogados, vantagem do mandante)], visto por este monitor
+
+
+def remontada(cfg, eid, dec, dif, tot, esp):
+    """REMONTADA (ideia do usuário, 25/12/2026): time que perdia por 15+ e encostou (até 8 atrás) com uma corrida de 8+ pontos em 3
+    minutos, do intervalo até faltarem 4 min. Medido em 192 jogos da NBA (25/11 a 24/12/2026): com a corrida ele venceu 14 de 37 (38%);
+    só encostando, 19 de 66 (29%). A odd ainda precisa ter valor contra a Pinnacle. Devolve (lado, texto) ou None."""
+    if not cfg.get("remontada_ativa", True) or not dif or not tot / 2 <= dec <= tot - 4:
+        return None
+    lado, s = ("home", 1) if dif < 0 else ("away", -1)
+    h = PLACARES.get(eid, [])
+    pior = min([s * d for _, d in h] + [((esp or {}).get("pior") or {}).get(lado, 0)])
+    antes = next((d for t, d in reversed(h) if dec - 5 <= t <= dec - 3), None)
+    if esp and esp["amostra_min"] >= 3:
+        corrida = s * (esp["ult3_casa"] - esp["ult3_fora"])
+    elif antes is not None:
+        corrida = s * (dif - antes)
+    else:
+        return None
+    if abs(dif) > cfg.get("remontada_atras_max", 8) or pior > -cfg.get("remontada_pior", 15) or corrida < cfg.get("remontada_corrida", 8):
+        return None
+    return lado, f"perdia por {-pior:.0f}, agora por {abs(dif)}; fez {corrida:.0f} pontos a mais nos últimos 3 min"
 
 
 def _stake_un(evp):
@@ -188,6 +217,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue
         if dec > 0 and reto:
             coletor.RITMO["jogos"] += 1
+            PLACARES.setdefault(e["id"], []).append((dec, pc - pf))
         restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
         # PAUSA = relógio parado (fim de quarto, intervalo, tempo técnico): odd estável, dá tempo de entrar -> prioridade.
         # Bola rolando: odds mudam muito rápido, só passa valor grande (nba_ev_rolando)
@@ -311,6 +341,31 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 fortes.append(f"{nome} costuma fazer {v:.0f} no Q{i + 1}")
             except Exception:
                 pass
+        # ---- REMONTADA: vencedor, sem o filtro da projeção (ela sempre fica contra quem está atrás); stake mínimo
+        rem = remontada(cfg, e["id"], dec, pc - pf, TOT, esp)
+        n_rem = nec.get(rem[0]) if rem else None
+        chave_rem = f"nba|{e['id']}|remontada"
+        if rem and chave_rem not in avisados and not (n_rem and n_rem["sem_objetivo"]):
+            for merc, _, rot, odd, pj, pk, lado in cands:
+                evp = pj * odd - 1
+                if (merc != "h2h" or lado != rem[0] or not (ev_min if parado else ev_rol) <= evp <= ev_max or abs(pj - pk) > cfg.get("aovivo_divergencia_max", 0.10)
+                        or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
+                    continue
+                avisados.append(chave_rem)
+                por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
+                stake = 0.5 * cfg.get("unidade", 100)
+                alertas.append(({"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": NOME,
+                                 "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}",
+                                 "casa_time": e["homeName"], "fora_time": e["awayName"], "tipo": "Remontada", "mercado": merc, "selecao": rot,
+                                 "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / pj, 3), "ev": round(evp, 4),
+                                 "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": momento_txt.replace("⏸️ ", "").replace(" no quarto", ""),
+                                 "placar_alerta": f"{pc} x {pf}", "idade_justa": None if idade_p is None else round(idade_p), "placar_pin": "igual" if placar_ok else "atrasado",
+                                 "momento": rem[1], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0},
+                                [("", False), (f"🔴 🏀 Remontada · {bot.com_bandeira(NOME, SK)}", True),
+                                 (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
+                                 (f"➡️ {rot} vence @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
+                                 (f"EV {evp * 100:.1f}% · 0.5 un = R$ {stake:.0f}", False),
+                                 (f"📌 {rem[1]}", False)]))
         # ---- Q4 FORTE: fim do 3º / começo do 4º quarto, time perdendo por pouco (até 8) que no mando de hoje costuma
         #      vencer o 4º quarto -> aposta nele (handicap ou vencedor) se houver valor contra a Pinnacle
         q4_lado = None
@@ -368,7 +423,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 linha, (lado, lado_t) = float(rot.split()[-1]), lado
                 pt = proj_h if lado_t == "home" else proj_a
                 folga = (pt - linha) if lado == "Over" else (linha - pt)
-            filtro = None
+            filtro, folga_placar = None, None
             if folga is not None and folga < 0:
                 filtro = "projeção de ritmo contra a aposta"  # ritmo + perfil não sustentam a entrada
             if merc in ("spreads", "h2h") and lado in ("home", "away"):
@@ -378,6 +433,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                     hcp = float(rot.split()[-1]) if merc == "spreads" else 0.0
                 except ValueError:
                     hcp = 0.0
+                folga_placar = round(margem + hcp, 1)
                 if margem + hcp < 0:
                     filtro = f"projeção contra ({margem:+.0f} pts para o time)"
             # LINHA DESAJUSTADA: odd muito acima da Pinnacle (EV 8-25%) com a projeção a favor,
@@ -420,8 +476,12 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                           "lucro": 0.0, "lucro_unidade": 0.0}
             if folga is not None:  # bot.contra_pontos_pre: folga da projeção e quanto do jogo já foi (em quartos)
                 linha_plan.update(folga=round(folga, 1), quartos=round(dec / QM, 2))
+            elif folga_placar is not None:
+                linha_plan.update(folga_placar=folga_placar, quartos=round(dec / QM, 2))
             if not filtro and not parado and evp < ev_rol:
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"
+            if not filtro and odd_alta.barrada(cfg, linha_plan):
+                filtro = odd_alta.FILTRO
             if filtro:
                 quase(avisados, chave, linha_plan, filtro)
                 continue

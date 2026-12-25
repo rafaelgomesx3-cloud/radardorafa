@@ -28,6 +28,7 @@ import contexto
 import cs2
 import fotos_cantos
 import linha_baixa
+import odd_alta
 import pausa as pausa_robos
 import sincronia
 import futebol_perfil
@@ -428,6 +429,10 @@ def trocacao_ok(m):
 
 
 # ---------------------------------------------------------------- planilha ao vivo
+def _pressao(mom):
+    return {"chutes": _soma(mom, "chutes"), "gol": _soma(mom, "gol"), "cantos": _soma(mom, "cantos")} if mom else None
+
+
 def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, gf, mom):
     ev = e["event"]
     frac = min(evp / (odd - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
@@ -437,6 +442,7 @@ def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, 
             "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / justa_p, 3), "ev": round(evp, 4),
             "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4), "minuto": minuto,
             "placar_alerta": f"{gc} x {gf}", "idade_justa": e.get("_idade"), "momento": _txt_momento(mom, ev["homeName"], ev["awayName"]),
+            "pressao": _pressao(mom),
             "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0}
 
 
@@ -739,6 +745,9 @@ def checar(cfg, fav, avisados):
                             motivos.append("tabela (alguém precisa do resultado)")
                         if decidido:
                             motivos.append("placar decidido")
+                        if not motivos and odd_alta.barrada(cfg, {"esporte": "Futebol", "tipo": nome_m.capitalize(), "mercado": "totals" if campo == "gols" else "escanteios",
+                                                                  "selecao": f"{lado} {linha:g}", "odd": odd, "pressao": _pressao(mom)}):
+                            motivos.append(odd_alta.FILTRO)
                         estado = f"{gc}-{gf}" if campo == "gols" else f"{P['cantos']}"
                         chave_av = f"{ev.get('id')}|{campo}|{lado}|{estado}"
                         oposto = f"{ev.get('id')}|{campo}|{'Under' if lado == 'Over' else 'Over'}|{estado}"
@@ -867,6 +876,9 @@ def _linha_baixa(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, avisados):
         if mom and not (mom["verm_c"] or mom["verm_f"]):
             quase(avisados, f"{chave}|baixa", reg, "momento do jogo")
         return []
+    if odd_alta.barrada(cfg, reg):
+        quase(avisados, f"{chave}|baixa", reg, odd_alta.FILTRO)
+        return []
     avisados.append(chave)
     return [(reg, _msg(cfg, "🎯 Linha baixa de cantos", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} escanteios", odd, pj, evp,
                        f"Pinnacle trabalha com {principal:g}; {sum(P['cantos'])} cantos até agora; " + _motivo_mom(mom, "Over")))]
@@ -891,6 +903,13 @@ def _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados)
         if mom and not (mom["verm_c"] or mom["verm_f"]):
             quase(avisados, chave, reg, "momento do jogo")
         return []
+    if odd_alta.barrada(cfg, reg):  # a melhor linha tem odd alta sem contexto: anota e tenta a melhor abaixo do teto
+        quase(avisados, chave, reg, odd_alta.FILTRO)
+        melhor = _melhor_over({"gols": K["gols_1t"]}, {"gols": P["gols_1t"]}, gc, gf, dict(cfg, odd_maxima=cfg.get("odd_teto", 2.3) - 0.001), cfg.get("aovivo_ev_minimo", 0.03))
+        if not melhor:
+            return []
+        linha, odd, evp, pj = melhor
+        reg = _linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom)
     avisados.append(chave)
     return [(reg, _msg(cfg, "⏱️ Gols no 1º tempo", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols SÓ NO 1º TEMPO",
                        odd, pj, evp, _motivo_mom(mom, "Over")))]
@@ -1302,6 +1321,13 @@ def despachar(cfg, al, avisados):
     Devolve as linhas que saíram."""
     if not al:
         return []
+    al, altas = odd_alta.separar(cfg, al)
+    for linha, _ in altas:
+        print(f"{odd_alta.FILTRO}, sem alerta: {linha['jogo']} {linha['selecao']} @ {linha['odd']}", flush=True)
+        try:
+            aovivo_nba.quase(avisados, f"alta|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha, odd_alta.FILTRO)
+        except Exception as ex:
+            print(f"quase entrada: {ex}", flush=True)
     plan, pre, enviadas = _ler(PLAN_AV, []), bot.ler_planilha(), []
     # basquete tem só 2 vagas por jogo no ao vivo: bot.escolher_basquete decide quais. Pré-jogo e ao vivo contam SEPARADOS
     # (usuário, 23/12/2026): aposta de pontos no pré-jogo não impede outra no ao vivo. (futebol e canto limite seguem na ordem em que vieram)
