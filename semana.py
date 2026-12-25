@@ -29,6 +29,9 @@ def observar(usada, hoje):
     todo dia em que o contador de créditos usados zera."""
     d = ler()
     ant = d.get("usada_ant")
+    if not d.get("inicio_pago"):
+        d["inicio_pago"] = hoje.isoformat()  # 1º dia da chave paga: a assinatura vale um mês a partir dele
+        _salvar(d)
     if d.get("renova") is None or (ant is not None and usada < ant - 50):
         if d.get("renova") is not None:
             print(f"The Odds API renovou hoje: créditos usados {ant} -> {usada}", flush=True)
@@ -45,6 +48,20 @@ def media_uso(dias=7):
     u = ler().get("usado") or {}
     ult = [u[k] for k in sorted(u)[-dias:]]
     return sum(ult) / len(ult) if len(ult) >= 3 else None
+
+
+def dias_acesso(hoje):
+    """Dias até o próximo vencimento da assinatura (mesmo dia do mês em que ela começou), ou None sem chave paga."""
+    import calendar
+    ini = ler().get("inicio_pago")
+    if not ini:
+        return None
+    dia, a, m = date.fromisoformat(ini).day, hoje.year, hoje.month
+    while True:
+        v = date(a, m, min(dia, calendar.monthrange(a, m)[1]))
+        if v > hoje:
+            return (v - hoje).days
+        a, m = (a + 1, 1) if m == 12 else (a, m + 1)
 
 
 def renova_dia():

@@ -233,7 +233,12 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         avisados, por_jogo, alertas = reais if coletor.preco_fresco(cfg, idade_p, "basquete, de perto" if reto else "basquete") else sombra
         if por_jogo.get(e["id"], 0) >= 2:
             continue
-        P = perto if reto else dict(pin[chave_pin], totals={}) if acompanhado else pin[chave_pin]
+        if reto:
+            P = perto_ant = perto
+        elif acompanhado:
+            P = dict(pin[chave_pin], **{c: acompanhar.sem_repetir(pin[chave_pin][c], perto_ant[c]) for c in ("totals", "spreads")})
+        else:
+            P = pin[chave_pin]
         tot_pin = min(P["totals"], key=lambda l: abs(P["totals"][l]["over"] - P["totals"][l]["under"]), default=None)
         if e["id"] not in PRE_TOTAL and tot_pin:
             PRE_TOTAL[e["id"]] = tot_pin  # linha do 1º momento visto = expectativa de pontos

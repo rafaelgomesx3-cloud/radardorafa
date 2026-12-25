@@ -8,12 +8,14 @@ from datetime import datetime, timezone
 import bot
 import confirmar
 import coletor
+import lote
 
 LIGAS = ["soccer_uefa_champs_league", "soccer_epl", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga",
          "soccer_france_ligue_one", "soccer_brazil_campeonato", "soccer_conmebol_copa_libertadores", "soccer_uefa_europa_league",
          "basketball_nba"]
 CUSTO = {"Futebol": 60, "Basquete": 95}  # créditos estimados por jogo a cada 90 s
 JOGOS = {}  # evento_id -> {"estado", "mudou", "ult", "linhas", "gerado"}
+USADO = {}  # evento -> relógio da última vez que o preço de perto foi usado
 VAZIO = {}  # esporte -> consultas seguidas sem preço
 VAZIO_ATE = {}  # esporte -> pausa (monotonic) após 10 vazias seguidas: volta a tentar depois de 30 min
 
@@ -23,6 +25,9 @@ def _vaga(cfg, uso, eid, esporte):
     teto = confirmar.tetos(cfg, uso)[0]
     if not confirmar._COTA["pago"] or uso["usadas"] >= teto:
         return False
+    if cfg.get("lote_ativo", True):  # a consulta por liga vem primeiro; por jogo (linhas alternativas) só com o que sobrar dela
+        r = lote.ritmo(cfg, uso)
+        return bool(r and r["sobra"] >= 1)
     verba = max(0, teto - int(cfg.get("acompanhar_reserva", 100))) * (0.6 if esporte == "Futebol" else 0.4)
     ac = uso.setdefault("acomp", {})
     meus = {k: v["n"] for k, v in ac.items() if v["esporte"] == esporte}
@@ -47,6 +52,7 @@ def _consultar(cfg, uso, j, eid, esporte, p):
             confirmar._PAUSA["ate"] = time.monotonic() + 3600
         return
     uso["usadas"] += 1
+    uso.setdefault("acomp", {})
     if eid not in uso["acomp"]:
         uso["acomp"][eid] = {"esporte": esporte, "jogo": p["jogo"], "n": 0}
         print(f"acompanhando de perto: {p['jogo']}", flush=True)
@@ -99,13 +105,45 @@ def precos(cfg, esporte, sport_key, eid, casa, fora, inicio, estado=None, calmo=
     return (j["linhas"], idade) if idade <= cfg.get("aovivo_idade_max_seg", 60) else None  # fora da trava: vale o caminho normal
 
 
+def _juntar(r, l, eid):
+    """Linhas das duas consultas (por jogo e por liga; a mais nova vence na linha repetida) e a maior idade entre as usadas."""
+    fontes = sorted([x for x in (r, l and (l["totals"], l["idade"])) if x], key=lambda x: -x[1])
+    linhas = {}
+    for f in fontes:
+        linhas.update(f[0])
+    if fontes:
+        USADO[str(eid)] = time.monotonic()
+    return linhas, max((f[1] for f in fontes), default=None)
+
+
+def sem_repetir(copia, perto):
+    """Linhas da cópia grátis que o preço de agora não trouxe: seguem na passada normal (e podem ganhar a confirmação avulsa)."""
+    return {l: x for l, x in copia.items() if l not in perto}
+
+
+def marcar(alertas):
+    """Anota na aposta que o preço veio destas consultas, para a análise."""
+    for p, _ in alertas:
+        t = USADO.get(str(p.get("evento_id", "")).lstrip("k"))
+        if t is not None and time.monotonic() - t < 90 and p["mercado"] in ("totals", "spreads"):
+            p["preco_perto"] = True
+
+
 def futebol(cfg, sport_key, ev, gc, gf, calmo):
     """Preço no formato de aovivo.pinnacle_ao_vivo, só com gols do jogo inteiro."""
     r = precos(cfg, "Futebol", sport_key, ev["id"], ev["homeName"], ev["awayName"], ev["start"], f"{gc}-{gf}", calmo)
-    return r and {"h2h": {}, "gols": r[0], "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": r[1], "placar": (gc, gf)}
+    l = lote.jogo(cfg, "Futebol", sport_key, ev["homeName"], ev["awayName"], ev["start"])
+    mudou = JOGOS.get(str(ev["id"]), {}).get("mudou")
+    if l and mudou and l["gerado"] < mudou:
+        l = None  # preço de antes do gol
+    gols, idade = _juntar(r, l, ev["id"])
+    return {"h2h": {}, "gols": gols, "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": idade, "placar": (gc, gf)} if gols else None
 
 
 def basquete(cfg, sport_key, e):
     """Preço no formato de aovivo_nba.pinnacle_nba, só com o total de pontos."""
     r = precos(cfg, "Basquete", sport_key, e["id"], e["homeName"], e["awayName"], e["start"])
-    return r and {"h2h": {}, "spreads": {}, "totals": r[0], "times": {"home": {}, "away": {}}, "idade": r[1]}
+    l = lote.jogo(cfg, "Basquete", sport_key, e["homeName"], e["awayName"], e["start"])
+    totais, idade = _juntar(r, l, e["id"])
+    hand = l["spreads"] if l else {}
+    return {"h2h": {}, "spreads": hand, "totals": totais, "times": {"home": {}, "away": {}}, "idade": idade} if totais or hand else None

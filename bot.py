@@ -1391,7 +1391,7 @@ def _preco_api(d, it, casar, excl):
     return melhor
 
 
-def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
+def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br, agora=None):
     """The Odds API paga: {"pre": créditos do pré-jogo hoje, "vivo": créditos do ao vivo hoje}, ou None no plano grátis.
     O total do dia é o que resta dividido pelos dias até renovar, com um máximo: assim a cota dura o mês inteiro."""
     import calendar
@@ -1399,6 +1399,12 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
         return None
     import semana
     renova = int(cfg.get("odds_api_renova_dia", 0)) or semana.renova_dia() or 0
+    # os créditos zeram às 00:00 UTC (21h de Brasília do último dia do mês), no meio do nosso dia, que vira às 6h: dali em diante
+    # a cota já é a do mês novo e não pode ser tratada como a do último dia do mês velho
+    utc = (agora or datetime.now(timezone.utc)).date()
+    virou = renova == 1 and utc.day == 1 and hoje_br == utc - timedelta(days=1)
+    if virou:
+        hoje_br = utc
     if renova:
         ult = lambda a, m: min(renova, calendar.monthrange(a, m)[1])
         a, m = hoje_br.year, hoje_br.month
@@ -1407,8 +1413,11 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
         dias = max(1, (hoje_br.replace(year=a, month=m, day=ult(a, m)) - hoje_br).days)
     else:
         dias = 31  # dia da renovação ainda não confirmado: conta o mês cheio, para nunca faltar
+    acesso = semana.dias_acesso(hoje_br)
+    if acesso and not cfg.get("odds_api_vai_renovar", False):  # a assinatura acaba antes de os créditos zerarem: gasta até lá
+        dias = min(dias, acesso)
     # sobra de segunda a quinta guardada para outros dias (fim de semana) não entra na conta comum
-    base = (cota + usadas_hoje - semana.reservado(hoje_br)) // dias
+    base = (cota + (usada_mes if virou else usadas_hoje) - semana.reservado(hoje_br)) // dias
     # modo "gastar tudo": nos últimos dias antes de renovar, ou antes disso se no ritmo atual (média dos últimos dias,
     # com folga de 15%) vai sobrar crédito na renovação
     media = semana.media_uso()
@@ -1417,6 +1426,8 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br):
     if not fim:  # nos últimos dias antes de renovar não há teto: crédito não passa para o mês seguinte
         base = min(int(cfg.get("odds_api_pago_dia_max", 2000)), base)
     total = max(0, base + semana.bonus(hoje_br))
+    if virou:
+        total += max(0, usadas_hoje - usada_mes)  # o que saiu da cota velha nesta noite não conta na nova
     vivo = int(total * cfg.get("odds_api_pago_parte_vivo", 0.75))
     if cfg.get("odds_api_prioridade_vivo", True) and not fim:  # fim do ciclo: o pré-jogo volta a consultar tudo
         vivo = max(vivo, total - int(cfg.get("odds_api_pre_dia", 3)))

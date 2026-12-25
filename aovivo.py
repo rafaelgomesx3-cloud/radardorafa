@@ -574,6 +574,7 @@ def checar(cfg, fav, avisados):
             relogio = live.get("matchClock") or {}
             P = acompanhar.futebol(cfg, SPORT.get(liga, ""), ev, gc, gf, minuto >= 45 and relogio.get("running") is False) if 8 <= minuto <= 80 and abs(gc - gf) < 3 else None
             acompanhado = P is not None
+            perto_gols = P["gols"] if P else {}
             if not P:
                 continue
         else:
@@ -599,7 +600,7 @@ def checar(cfg, fav, avisados):
             except Exception as ex:
                 print(f"foto dos cantos: {ex}", flush=True)
             if acompanhado:
-                P = dict(P, gols={})  # os gols já foram vistos com o preço atual; aqui ficam os outros mercados
+                P = dict(P, gols=acompanhar.sem_repetir(P["gols"], perto_gols))  # essas linhas já foram vistas com o preço atual
         # trava: a Pinnacle entrega cópias de até 15 min; com preço velho o Over parece ter valor sem ter
         # (segue as mesmas regras, mas a aposta só é anotada em silêncio, em barradas.py)
         # a idade que vale é a diferença entre os dois preços comparados: Pinnacle x as leituras deste jogo na Unibet (lista = 1x2; jogo = gols e cantos)
@@ -1436,6 +1437,7 @@ def main(minutos):
         try:
             barradas.CANDS.clear()
             al = checar(cfg, fav, avisados)
+            acompanhar.marcar(al)
             if cfg.get("aovivo_nba", True):
                 try:
                     por_jogo_nba.clear()  # vagas usadas = o que está na planilha (vale entre turnos; alerta barrado não ocupa vaga)
@@ -1446,6 +1448,7 @@ def main(minutos):
                     al += aovivo_nba.checar(cfg, avisados, por_jogo_nba)
                     if cfg.get("aovivo_euroleague", True):
                         al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")
+                    acompanhar.marcar(al)
                 except Exception as ex:
                     print(f"nba ao vivo: {ex}", flush=True)
             try:  # preço velho: as melhores ganham uma segunda chance com o preço de agora (até N por dia)
