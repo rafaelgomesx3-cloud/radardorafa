@@ -545,6 +545,19 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3
+   },
+   {
+    "hora": "2026-12-25T07:51Z",
+    "uni": [
+     2.12,
+     1.67
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": null,
+    "series": 0,
+    "melhor_de": 3
    }
   ],
   "valor": [],
@@ -769,6 +782,22 @@
     "series": 11,
     "melhor_de": 3,
     "ate": "2026-12-25T07:41Z"
+   },
+   {
+    "hora": "2026-12-25T07:51Z",
+    "uni": [
+     2.8,
+     1.4
+    ],
+    "pin": [
+     2.82,
+     1.398
+    ],
+    "idade_pin": 257.0,
+    "p_pin": 0.3197,
+    "p_modelo": 0.47,
+    "series": 11,
+    "melhor_de": 3
    }
   ],
   "valor": [
@@ -927,7 +956,7 @@
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3,
-    "ate": "2026-12-25T07:41Z"
+    "ate": "2026-12-25T07:51Z"
    }
   ],
   "valor": [],
@@ -1562,7 +1591,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-25T07:41Z"
+    "ate": "2026-12-25T07:51Z"
    }
   ],
   "valor": [],
@@ -1586,7 +1615,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-25T07:41Z"
+    "ate": "2026-12-25T07:51Z"
    }
   ],
   "valor": [],
