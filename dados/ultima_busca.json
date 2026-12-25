@@ -1,109 +1,354 @@
 {
- "atualizado": "2026-12-23T15:45:49.658100+00:00",
+ "atualizado": "2026-12-25T09:44:26.013592+00:00",
  "demo": false,
- "eventos_analisados": 78,
+ "eventos_analisados": 4,
  "esportes": [],
  "apostas": [
   {
-   "esporte": "Futebol",
-   "liga": "Copa da Turquia",
-   "jogo": "Beşiktaş x Eskişehirspor",
-   "inicio": "2026-12-24T17:30:00Z",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New York Knicks x San Antonio Spurs",
+   "inicio": "2026-12-25T17:00:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1030108354",
-   "sport_key": "soccer_turkey_cup",
-   "casa_time": "Beşiktaş",
-   "fora_time": "Eskişehirspor",
+   "evento_id": "k1028726109",
+   "sport_key": "basketball_nba",
+   "casa_time": "New York Knicks",
+   "fora_time": "San Antonio Spurs",
    "origem": "coletor",
    "mercado": "totals",
-   "selecao": "Under 5.5",
-   "odd": 1.56,
-   "odd_justa": 1.509,
-   "prob": 0.6627,
-   "ev": 0.0338,
-   "stake": 151.08,
-   "stake_pct": 0.0151,
-   "unidades": 1.51,
+   "selecao": "Over 211.5",
+   "odd": 1.79,
+   "odd_justa": 1.753,
+   "prob": 0.5703,
+   "ev": 0.0209,
+   "stake": 66.17,
+   "stake_pct": 0.0066,
+   "unidades": 0.66,
    "mercado_info": {
-    "referencia": "Pinnacle",
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 5.5": 2.64,
-     "Under 5.5": 1.42
+     "Over 211.5": 1.757,
+     "Under 211.5": 2.13
     },
     "prob_justa": {
-     "Over 5.5": 0.3373,
-     "Under 5.5": 0.6627
+     "Over 211.5": 0.5498,
+     "Under 211.5": 0.4502
     },
     "melhores": {
-     "Over 5.5": {
-      "odd": 2.17,
+     "Over 211.5": {
+      "odd": 1.79,
       "casa": "Unibet (Kambi)"
      },
-     "Under 5.5": {
-      "odd": 1.56,
+     "Under 211.5": {
+      "odd": 2.02,
       "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 216.6,
+     "prob_over_perfil": 0.6182
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0287,
    "analise": {
-    "p_mercado": 0.6627,
+    "p_mercado": 0.5498,
     "p_modelo": null,
-    "p_final": 0.6627,
-    "ev_ajustado": 0.0338,
-    "selo": "confirmada",
-    "contexto_tabela": [],
-    "mando": [],
-    "arbitro": [],
-    "base_stats": [],
+    "p_final": 0.5498,
+    "ev_ajustado": -0.0158,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "New York Knicks: 2026-12-15 W 113-107 fora vs Houston Rockets; 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz",
+     "San Antonio Spurs: 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks; 2026-12-24 W 94-90 fora vs Brooklyn Nets"
+    ],
+    "tabela": [
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
+     "New York: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Jordan Clarkson - Out (Foot)",
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-15, 30/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "San Antonio Spurs: 1º no Western Conf. (26-6, 32/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)"
+    ],
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.7 posses/jogo | ataque 111.7 pts/100 posses | defesa 109.8 sofridos/100 | saldo +1.9/100 | eFG 53.2% | TS 56.6% | 3PT 36.2% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.3/jogo",
+     "San Antonio Spurs: ritmo ~100.7 posses/jogo | ataque 114.8 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.8/100 | eFG 53.2% | TS 57.4% | 3PT 33.9% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.6/jogo",
+     "PACE do jogo: ~99.2 posses projetadas (New York Knicks 97.7 x San Antonio Spurs 100.7; ritmo médio) -> projeção New York Knicks 107 x 111 San Antonio Spurs = 219 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 1.7 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "San Antonio Spurs: último jogo há 1.7 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-15 | em casa 7-7 | fora 8-8 | últimos 10 3-7 | sequência L3 | 109.2 feitos x 107.3 sofridos | posição para playoffs 7",
+     "San Antonio Spurs (visitante): 26-6 | em casa 12-4 | fora 14-2 | últimos 10 9-1 | sequência W3 | 115.6 feitos x 105.7 sofridos | posição para playoffs 1"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.5 pontos; 6.1 assistências), Karl-Anthony Towns (21.4 pontos; 13.5 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.6 pontos; 12.7 rebotes), Dylan Harper (19.4 pontos), Stephon Castle (6.9 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 39.8% x visitante 60.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/25 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 14 jogos): marca Q1 26.9 Q2 29.9 Q3 26.6 Q4 27.0 | sofre Q1 27.7 Q2 25.6 Q3 28.3 Q4 25.1 | melhor quarto Q2 (+4.2 de saldo), pior Q3 (-1.7) | 1º tempo 56.8 x 2º tempo 53.6 pts (liga: 56.3 x 55.8)",
+     "San Antonio Spurs (fora, 17 jogos): marca Q1 27.4 Q2 31.0 Q3 28.9 Q4 26.8 | sofre Q1 30.1 Q2 23.8 Q3 25.1 Q4 26.6 | melhor quarto Q2 (+7.2 de saldo), pior Q1 (-2.7) | 1º tempo 58.4 x 2º tempo 55.7 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.5 (temporada 98.3), ataque 110.6 (110.7), defesa 113.8 (108.8) por 100 posses, eFG 54.3% (sofre 54.1%), total médio 221.1 pts",
+     "San Antonio Spurs, últimos 10: 8V, ritmo 98.7 (temporada 100.2), ataque 108.7 (113.7), defesa 102.2 (104.4) por 100 posses, eFG 51.1% (sofre 48.9%), total médio 210.3 pts"
+    ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [23/12 | Yahoo Sports] Newcastle Facing Joe Willock Transfer Demand as Besiktas Interest Looms: Report",
-     "[alta] [20/12 | BBC] Beşiktaş vs Rizespor: Turkish Süper Lig stats & head-to-head"
+     "[alta] [24/12 | The New York Times] Victor Wembanyama, Spurs return to New York a revolutionized team",
+     "[média] [25/12 | Sports Illustrated] Josh Hart Might Be Beyond the Point of No Return With Knicks",
+     "[média] [24/12 | Yahoo Sports] Spurs vs. Knicks Injury Report: 6 Players Ruled Out",
+     "[alta] [25/12 | NBA.com] San Antonio Spurs vs New York Knicks Dec 25, 2026 Game Summary",
+     "[alta] [24/12 | Reuters] Led by Keyonte George, Jazz defeat Knicks to end 5-game skid",
+     "[alta] [24/12 | AP News] Spurs are soaring and Knicks are stumbling as the teams meet in an NBA Finals rematch on Christmas",
+     "[alta] [24/12 | ESPN] San Antonio Spurs 2026-27 NBA Regular Season Stats",
+     "[alta] [24/12 | ESPN Brasil] Spurs 94-90 Nets (23 de dez, 2026) - Resumo",
+     "[alta] [24/12 | NBA.com] The San Antonio Spurs seized control with a decisive second-quarter surge.",
+     "[alta] [24/12 | NBA.com] Brooklyn Nets vs. San Antonio Spurs - 2nd Quarter Highlights"
     ],
     "parecer": {
      "fatos_chave": [
-      "Probabilidade de mercado (Shin) 66.3%",
-      "Odd Unibet 1.56"
+      "Spurs com De'Aaron Fox e Keldon Johnson fora (lesões confirmadas) - ESPN",
+      "Knicks com quatro reservas (McBride, Shamet, Clarkson, Diawara) fora - ESPN",
+      "Spurs têm eficiência ofensiva superior (+9.8 pts/100 posses) e ritmo mais rápido que Knicks - ESPN"
      ],
-     "analise": "Probabilidade de Under 5.5 alta e odd atrativa, sem fatores adversos conhecidos.",
-     "desfalques": {},
+     "analise": "Spurs chegam como favoritos claros, mas perdem dois titulares importantes; Knicks têm quatro reservas fora, porém ainda mantêm boa produção ofensiva. As odds oferecidas estão abaixo da probabilidade implícita, resultando em EV negativo para ambos os Over.",
+     "desfalques": {
+      "New York Knicks": [
+       "Miles McBride",
+       "Landry Shamet",
+       "Jordan Clarkson",
+       "Mohamed Diawara"
+      ],
+      "San Antonio Spurs": [
+       "De'Aaron Fox",
+       "Keldon Johnson"
+      ]
+     },
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "sem dado"
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "san antonio spurs",
+      "importancia": "alta"
      },
-     "odd_analisada": 1.56,
-     "prob_final": 0.66,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 5.5 tem EV +3.4% (prob 66.3%) com odd 1.56 – aposta recomendada",
+     "odd_analisada": 1.79,
+     "prob_final": 0.54,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "sem valor nesta odd",
      "fato_contra": "",
-     "confianca": "alta"
+     "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-24T05:06:57.079290+00:00",
+    "analisado_em": "2026-12-25T09:44:41.089622+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New York Knicks x San Antonio Spurs",
+   "inicio": "2026-12-25T17:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028726109",
+   "sport_key": "basketball_nba",
+   "casa_time": "New York Knicks",
+   "fora_time": "San Antonio Spurs",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 212.5",
+   "odd": 1.87,
+   "odd_justa": 1.833,
+   "prob": 0.5456,
+   "ev": 0.0203,
+   "stake": 58.37,
+   "stake_pct": 0.0058,
+   "unidades": 0.58,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 212.5": 1.84,
+     "Under 212.5": 2.02
+    },
+    "prob_justa": {
+     "Over 212.5": 0.5242,
+     "Under 212.5": 0.4758
+    },
+    "melhores": {
+     "Over 212.5": {
+      "odd": 1.87,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 212.5": {
+      "odd": 1.94,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 216.6,
+     "prob_over_perfil": 0.5956
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0327,
+   "analise": {
+    "p_mercado": 0.5242,
+    "p_modelo": null,
+    "p_final": 0.5242,
+    "ev_ajustado": -0.0197,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "New York Knicks: 2026-12-15 W 113-107 fora vs Houston Rockets; 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz",
+     "San Antonio Spurs: 2026-12-17 W 106-93 fora vs Toronto Raptors; 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks; 2026-12-24 W 94-90 fora vs Brooklyn Nets"
+    ],
+    "tabela": [
+     "San Antonio: ?º, ? pts em ? jogos, saldo ?",
+     "New York: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Jordan Clarkson - Out (Foot)",
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
+     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
+     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
+     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-15, 30/82 jogos) - brigando por vaga direta (0.5 jogo(s) do 6º)",
+     "San Antonio Spurs: 1º no Western Conf. (26-6, 32/82 jogos) - briga pelo 1º lugar da conferência (2 jogo(s) à frente)"
+    ],
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.7 posses/jogo | ataque 111.7 pts/100 posses | defesa 109.8 sofridos/100 | saldo +1.9/100 | eFG 53.2% | TS 56.6% | 3PT 36.2% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.3/jogo",
+     "San Antonio Spurs: ritmo ~100.7 posses/jogo | ataque 114.8 pts/100 posses | defesa 105.0 sofridos/100 | saldo +9.8/100 | eFG 53.2% | TS 57.4% | 3PT 33.9% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.6/jogo",
+     "PACE do jogo: ~99.2 posses projetadas (New York Knicks 97.7 x San Antonio Spurs 100.7; ritmo médio) -> projeção New York Knicks 107 x 111 San Antonio Spurs = 219 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 1.7 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "San Antonio Spurs: último jogo há 1.7 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-15 | em casa 7-7 | fora 8-8 | últimos 10 3-7 | sequência L3 | 109.2 feitos x 107.3 sofridos | posição para playoffs 7",
+     "San Antonio Spurs (visitante): 26-6 | em casa 12-4 | fora 14-2 | últimos 10 9-1 | sequência W3 | 115.6 feitos x 105.7 sofridos | posição para playoffs 1"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.5 pontos; 6.1 assistências), Karl-Anthony Towns (21.4 pontos; 13.5 rebotes)",
+     "San Antonio Spurs: Victor Wembanyama (31.6 pontos; 12.7 rebotes), Dylan Harper (19.4 pontos), Stephon Castle (6.9 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 39.8% x visitante 60.2% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/25 (2 jogos previstos)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 14 jogos): marca Q1 26.9 Q2 29.9 Q3 26.6 Q4 27.0 | sofre Q1 27.7 Q2 25.6 Q3 28.3 Q4 25.1 | melhor quarto Q2 (+4.2 de saldo), pior Q3 (-1.7) | 1º tempo 56.8 x 2º tempo 53.6 pts (liga: 56.3 x 55.8)",
+     "San Antonio Spurs (fora, 17 jogos): marca Q1 27.4 Q2 31.0 Q3 28.9 Q4 26.8 | sofre Q1 30.1 Q2 23.8 Q3 25.1 Q4 26.6 | melhor quarto Q2 (+7.2 de saldo), pior Q1 (-2.7) | 1º tempo 58.4 x 2º tempo 55.7 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.5 (temporada 98.3), ataque 110.6 (110.7), defesa 113.8 (108.8) por 100 posses, eFG 54.3% (sofre 54.1%), total médio 221.1 pts",
+     "San Antonio Spurs, últimos 10: 8V, ritmo 98.7 (temporada 100.2), ataque 108.7 (113.7), defesa 102.2 (104.4) por 100 posses, eFG 51.1% (sofre 48.9%), total médio 210.3 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | The New York Times] Victor Wembanyama, Spurs return to New York a revolutionized team",
+     "[média] [25/12 | Sports Illustrated] Josh Hart Might Be Beyond the Point of No Return With Knicks",
+     "[média] [24/12 | Yahoo Sports] Spurs vs. Knicks Injury Report: 6 Players Ruled Out",
+     "[alta] [25/12 | NBA.com] San Antonio Spurs vs New York Knicks Dec 25, 2026 Game Summary",
+     "[alta] [24/12 | Reuters] Led by Keyonte George, Jazz defeat Knicks to end 5-game skid",
+     "[alta] [24/12 | AP News] Spurs are soaring and Knicks are stumbling as the teams meet in an NBA Finals rematch on Christmas",
+     "[alta] [24/12 | ESPN] San Antonio Spurs 2026-27 NBA Regular Season Stats",
+     "[alta] [24/12 | ESPN Brasil] Spurs 94-90 Nets (23 de dez, 2026) - Resumo",
+     "[alta] [24/12 | NBA.com] The San Antonio Spurs seized control with a decisive second-quarter surge.",
+     "[alta] [24/12 | NBA.com] Brooklyn Nets vs. San Antonio Spurs - 2nd Quarter Highlights"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Spurs com De'Aaron Fox e Keldon Johnson fora (lesões confirmadas) - ESPN",
+      "Knicks com quatro reservas (McBride, Shamet, Clarkson, Diawara) fora - ESPN",
+      "Spurs têm eficiência ofensiva superior (+9.8 pts/100 posses) e ritmo mais rápido que Knicks - ESPN"
+     ],
+     "analise": "Spurs chegam como favoritos claros, mas perdem dois titulares importantes; Knicks têm quatro reservas fora, porém ainda mantêm boa produção ofensiva. As odds oferecidas estão abaixo da probabilidade implícita, resultando em EV negativo para ambos os Over.",
+     "desfalques": {
+      "New York Knicks": [
+       "Miles McBride",
+       "Landry Shamet",
+       "Jordan Clarkson",
+       "Mohamed Diawara"
+      ],
+      "San Antonio Spurs": [
+       "De'Aaron Fox",
+       "Keldon Johnson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "san antonio spurs",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.87,
+     "prob_final": 0.515,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-25T09:44:41.089642+00:00",
     "com_escalacao": false
    }
   }
  ],
- "cota_restante": "295",
- "cota_usada": "205",
+ "cota_restante": "281",
+ "cota_usada": "219",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-24T05:06:29.824318+00:00",
-  "revisao": true,
-  "analisadas": 1,
-  "confirmadas": 1,
-  "descartadas": 0
+  "rodou": "2026-12-25T09:44:26.301677+00:00",
+  "revisao": false,
+  "analisadas": 2,
+  "confirmadas": 0,
+  "descartadas": 2
  }
 }
