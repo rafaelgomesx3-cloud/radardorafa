@@ -888,18 +888,18 @@
   ],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-25T14:39Z",
+   "hora": "2026-12-25T14:49Z",
    "odds": [
-    3.45,
-    1.28
+    4.4,
+    1.18
    ],
    "dados": {
     "eventId": 1030290791,
     "score": {
      "home": "0",
-     "away": "0",
-     "who": "UNKNOWN",
-     "version": 1798200609450
+     "away": "1",
+     "who": "AWAY",
+     "version": 1798209587410
     },
     "liveStatistics": []
    }
@@ -1222,6 +1222,22 @@
     ],
     "idade_pin": 293.0,
     "p_pin": 0.8182,
+    "p_modelo": 0.5463,
+    "series": 3,
+    "melhor_de": 3
+   },
+   {
+    "hora": "2026-12-25T14:49Z",
+    "uni": [
+     1.16,
+     4.7
+    ],
+    "pin": [
+     1.158,
+     4.57
+    ],
+    "idade_pin": 8.0,
+    "p_pin": 0.8224,
     "p_modelo": 0.5463,
     "series": 3,
     "melhor_de": 3
@@ -1988,7 +2004,7 @@
     "p_modelo": 0.4619,
     "series": 1,
     "melhor_de": 3,
-    "ate": "2026-12-25T14:39Z"
+    "ate": "2026-12-25T14:49Z"
    }
   ],
   "valor": [],
