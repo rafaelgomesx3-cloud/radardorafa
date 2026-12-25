@@ -154,7 +154,7 @@ PLACARES = {}  # evento Kambi -> [(minutos jogados, vantagem do mandante)], vist
 def remontada(cfg, eid, dec, dif, tot, esp):
     """REMONTADA (ideia do usuário, 25/12/2026): time que perdia por 15+ e encostou (até 8 atrás) com uma corrida de 8+ pontos em 3
     minutos, do intervalo até faltarem 4 min. Medido em 192 jogos da NBA (25/11 a 24/12/2026): com a corrida ele venceu 14 de 37 (38%);
-    só encostando, 19 de 66 (29%). A odd ainda precisa ter valor contra a Pinnacle. Devolve (lado, texto) ou None."""
+    só encostando, 19 de 66 (29%). O handicap 2,5 além da desvantagem cobriu 24 de 37 (65%): vem primeiro (opcoes_remontada). A odd ainda precisa ter valor contra a Pinnacle. Devolve (lado, texto) ou None."""
     if not cfg.get("remontada_ativa", True) or not dif or not tot / 2 <= dec <= tot - 4:
         return None
     lado, s = ("home", 1) if dif < 0 else ("away", -1)
@@ -170,6 +170,15 @@ def remontada(cfg, eid, dec, dif, tot, esp):
     if abs(dif) > cfg.get("remontada_atras_max", 8) or pior > -cfg.get("remontada_pior", 15) or corrida < cfg.get("remontada_corrida", 8):
         return None
     return lado, f"perdia por {-pior:.0f}, agora por {abs(dif)}; fez {corrida:.0f} pontos a mais nos últimos 3 min"
+
+
+def opcoes_remontada(cfg, cands, lado_rem, atras, ev_min, ev_max):
+    """A aposta da remontada, em lista de 0 ou 1: o handicap a favor de quem encostou, com linha a pelo menos remontada_linha_alem além da
+    desvantagem de agora (maior EV); sem handicap com valor, o vencedor."""
+    ok = [c for c in cands if c[0] in ("spreads", "h2h") and c[6] == lado_rem and ev_min <= c[4] * c[3] - 1 <= ev_max and abs(c[4] - c[5]) <= cfg.get("aovivo_divergencia_max", 0.10)
+          and cfg.get("aovivo_odd_minima", 1.5) <= c[3] <= cfg.get("odd_maxima", 3.5)]
+    hcp = [c for c in ok if c[0] == "spreads" and float(c[2].split()[-1]) >= atras + cfg.get("remontada_linha_alem", 2.5)]
+    return sorted(hcp or [c for c in ok if c[0] == "h2h"], key=lambda c: -c[4] * c[3])[:1]
 
 
 def _stake_un(evp):
@@ -341,16 +350,13 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 fortes.append(f"{nome} costuma fazer {v:.0f} no Q{i + 1}")
             except Exception:
                 pass
-        # ---- REMONTADA: vencedor, sem o filtro da projeção (ela sempre fica contra quem está atrás); stake mínimo
+        # ---- REMONTADA: handicap (ou vencedor), sem o filtro da projeção (ela sempre fica contra quem está atrás); stake mínimo
         rem = remontada(cfg, e["id"], dec, pc - pf, TOT, esp)
         n_rem = nec.get(rem[0]) if rem else None
         chave_rem = f"nba|{e['id']}|remontada"
         if rem and chave_rem not in avisados and not (n_rem and n_rem["sem_objetivo"]):
-            for merc, _, rot, odd, pj, pk, lado in cands:
+            for merc, _, rot, odd, pj, _, _ in opcoes_remontada(cfg, cands, rem[0], abs(pc - pf), ev_min if parado else ev_rol, ev_max):
                 evp = pj * odd - 1
-                if (merc != "h2h" or lado != rem[0] or not (ev_min if parado else ev_rol) <= evp <= ev_max or abs(pj - pk) > cfg.get("aovivo_divergencia_max", 0.10)
-                        or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
-                    continue
                 avisados.append(chave_rem)
                 por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
                 stake = 0.5 * cfg.get("unidade", 100)
@@ -363,7 +369,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                  "momento": rem[1], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0},
                                 [("", False), (f"🔴 🏀 Remontada · {bot.com_bandeira(NOME, SK)}", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
-                                 (f"➡️ {rot} vence @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
+                                 (f"➡️ {rot}{' vence' if merc == 'h2h' else ''} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                  (f"EV {evp * 100:.1f}% · 0.5 un = R$ {stake:.0f}", False),
                                  (f"📌 {rem[1]}", False)]))
         # ---- Q4 FORTE: fim do 3º / começo do 4º quarto, time perdendo por pouco (até 8) que no mando de hoje costuma

@@ -39,10 +39,20 @@ class Remontada(unittest.TestCase):
         with mock.patch.dict(n.ESPN_ID, {5: "99"}), mock.patch.object(sincronia, "espn", lambda *a: json.dumps(s)):
             self.assertEqual(n._espn({"id": 5})["pior"], {"home": -16, "away": 0})
 
-    def rodar(self, odd, e, avisados=None):
+    def test_handicap_primeiro(self):
+        H = lambda l, odd, pj=0.62: ("spreads", "Handicap", f"Boston Celtics {l:+g}", odd, pj, pj, "home")
+        V = ("h2h", "Vencedor", "Boston Celtics", 2.95, 0.36, 0.36, "home")
+        f = lambda *c: [x[2] for x in n.opcoes_remontada(CFG, list(c), "home", 5, 0.03, 0.15)]
+        self.assertEqual(f(V, H(7.5, 1.68), H(8.5, 1.72)), ["Boston Celtics +8.5"])  # maior EV entre os handicaps
+        self.assertEqual(f(V, H(6.5, 1.72)), ["Boston Celtics"])                     # linha perto demais do placar: vencedor
+        self.assertEqual(f(V, H(7.5, 1.60)), ["Boston Celtics"])                     # handicap sem valor
+        self.assertEqual(f(V, H(9.5, 1.45, 0.72)), ["Boston Celtics"])               # odd abaixo de 1,50
+        self.assertEqual(f((*H(7.5, 1.72)[:6], "away")), [])                         # lado contrário
+
+    def rodar(self, odd, e, avisados=None, hcp=None):
         ev = {"event": {"id": 7, "homeName": "Boston Celtics", "awayName": "Miami Heat", "start": ST}, "liveData": {"matchClock": {"minute": 34, "second": 0, "running": False, "periodId": "Q3"}, "score": {"home": "80", "away": "85"}}}
-        pin = {("Boston Celtics", "Miami Heat"): {"totals": {}, "spreads": {}, "h2h": {"home": 2.6, "away": 1.52}, "times": {"home": {}, "away": {}}}}
-        of = {"h2h": {"Boston Celtics": odd, "Miami Heat": 1.45}, "totals": {}, "spreads": {}, "parciais": {}}
+        pin = {("Boston Celtics", "Miami Heat"): {"totals": {}, "spreads": {7.5: {"home": 1.62, "away": 2.4}} if hcp else {}, "h2h": {"home": 2.6, "away": 1.52}, "times": {"home": {}, "away": {}}}}
+        of = {"h2h": {"Boston Celtics": odd, "Miami Heat": 1.45}, "totals": {}, "spreads": {7.5: {"home": hcp, "away": 2.1}} if hcp else {}, "parciais": {}}
         with mock.patch.object(coletor, "_json", lambda *a, **k: {"events": [ev]}), mock.patch.object(sincronia, "lista_vazia", lambda u: False), mock.patch.object(n, "pinnacle_nba", lambda *a: pin), \
                 mock.patch.dict(n.IDADE_PIN, {"s": 10, "placar": 10}), mock.patch.object(n, "_espn", lambda x: e), mock.patch.object(sincronia, "diferenca", lambda *a: 10), mock.patch.object(sincronia, "adiantar", lambda *a: None), \
                 mock.patch.object(coletor, "kambi_ofertas", lambda x: of), mock.patch.object(acompanhar, "basquete", lambda *a: None), mock.patch.object(n, "quase", lambda *a: None), \
@@ -55,6 +65,11 @@ class Remontada(unittest.TestCase):
         self.assertEqual([(p["selecao"], p["odd"], p["stake"]) for p, _ in al], [("Boston Celtics", 2.95, 0.5 * CFG["unidade"])])
         self.assertFalse(odd_alta.barrada(CFG, al[0][0]))
         self.assertFalse([x for x in self.rodar(2.95, esp(14, 3, pc=-18), av) if x[0]["tipo"] == "Remontada"])  # uma vez por jogo
+
+    def test_alerta_com_handicap(self):
+        al = [x for x in self.rodar(2.95, esp(14, 3, pc=-18), hcp=1.74) if x[0]["tipo"] == "Remontada"]
+        self.assertEqual([(p["mercado"], p["selecao"]) for p, _ in al], [("spreads", "Boston Celtics +7.5")])
+        self.assertIn("➡️ Boston Celtics +7.5 @ 1.74", al[0][1][3][0])
 
     def test_sem_valor_ou_sem_corrida_nao_alerta(self):
         self.assertFalse(self.rodar(2.6, esp(14, 3, pc=-18)))
