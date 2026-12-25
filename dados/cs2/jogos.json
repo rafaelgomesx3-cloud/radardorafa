@@ -886,7 +886,10 @@
     "hora": "2026-12-25T07:30Z"
    }
   ],
-  "resultado": null,
+  "resultado": {
+   "lado": 1,
+   "fonte": "provavel"
+  },
   "vivo": {
    "hora": "2026-12-25T15:41Z",
    "odds": [
@@ -2122,7 +2125,7 @@
     "p_modelo": 0.4619,
     "series": 1,
     "melhor_de": 3,
-    "ate": "2026-12-25T20:06Z"
+    "ate": "2026-12-25T21:06Z"
    }
   ],
   "valor": [],
@@ -2145,7 +2148,8 @@
     "p_pin": null,
     "p_modelo": 0.454,
     "series": 64,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-25T21:06Z"
    }
   ],
   "valor": [
