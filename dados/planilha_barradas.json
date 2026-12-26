@@ -5742,5 +5742,109 @@
    ]
   },
   "confirmacao": "EV 19.9% com preço de 14 s"
+ },
+ {
+  "detectada": "2026-12-26T15:21:21.535603+00:00",
+  "inicio": "2026-12-26T14:59:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142907",
+  "jogo": "Queens Park Rangers x Bristol City",
+  "casa_time": "Queens Park Rangers",
+  "fora_time": "Bristol City",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.67,
+  "odd_justa": 1.594,
+  "ev": 0.0477,
+  "stake": 177.81,
+  "stake_pct": 0.0178,
+  "minuto": 21,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 561,
+  "momento": "Momento (últimos 9 min): Queens Park Rangers: 2 chutes, 2 no gol, 1 escanteios | Bristol City: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 2.0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 9,
+   "posse": [
+    49.0,
+    51.0
+   ],
+   "gol": [
+    2.0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    1.0
+   ],
+   "posse_jogo": [
+    44.6,
+    55.4
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T15:21:22.800476+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142882",
+  "jogo": "Portsmouth x Watford",
+  "casa_time": "Portsmouth",
+  "fora_time": "Watford",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 2.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.85,
+  "odd_justa": 1.75,
+  "ev": 0.0573,
+  "stake": 168.51,
+  "stake_pct": 0.0169,
+  "minuto": 21,
+  "placar_alerta": "2 x 0",
+  "idade_justa": 562,
+  "momento": "Momento (últimos 9 min): Portsmouth: 0 chutes, 0 no gol | Watford: 4 chutes, 1 no gol",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 1.0,
+   "cantos": null
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 9,
+   "posse": [
+    50.9,
+    49.1
+   ],
+   "gol": [
+    0,
+    1.0
+   ],
+   "chutes": [
+    0,
+    4.0
+   ],
+   "posse_jogo": [
+    59.3,
+    40.7
+   ]
+  }
  }
 ]
