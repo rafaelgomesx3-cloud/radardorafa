@@ -30,6 +30,7 @@ import cs2
 import fotos_cantos
 import linha_baixa
 import odd_alta
+import relogio
 import pausa as pausa_robos
 import sincronia
 import futebol_perfil
@@ -1454,6 +1455,11 @@ def main(minutos):
                 revisar_escalacao(cfg, avisados)
         except Exception as e:
             print(f"revisão da escalação: {e}", flush=True)
+        try:  # buscas, revisões e varredura na hora certa (o cron do GitHub atrasa ~45 min)
+            if not pressa:
+                relogio.bater(cfg)
+        except Exception as e:
+            print(f"relógio: {type(e).__name__} {e}", flush=True)
         if not pressa and time.monotonic() - ult_fech > 5 * 60:
             try:
                 capturar_fechamento()
