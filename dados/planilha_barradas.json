@@ -5533,5 +5533,109 @@
   "aceita_nova": true,
   "regra_proj": "antiga",
   "confirmacao": "EV -14.9% com preço de 441 s"
+ },
+ {
+  "detectada": "2026-12-26T13:00:30.114801+00:00",
+  "inicio": "2026-12-26T12:32:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157148",
+  "jogo": "Club Brugge x Sporting de Charleroi",
+  "casa_time": "Club Brugge",
+  "fora_time": "Sporting de Charleroi",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.85,
+  "odd_justa": 1.781,
+  "ev": 0.0388,
+  "stake": 114.09,
+  "stake_pct": 0.0114,
+  "minuto": 28,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 258,
+  "momento": "Momento (últimos 10 min): Club Brugge: 1 chutes, 1 no gol, 0 escanteios | Sporting de Charleroi: 1 chutes, 1 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 2.0,
+   "gol": 2.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    52.2,
+    47.8
+   ],
+   "gol": [
+    1.0,
+    1.0
+   ],
+   "chutes": [
+    1.0,
+    1.0
+   ],
+   "posse_jogo": [
+    57.2,
+    42.8
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T13:08:17.560842+00:00",
+  "inicio": "2026-12-26T12:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142887",
+  "jogo": "Bolton x Burnley",
+  "casa_time": "Bolton",
+  "fora_time": "Burnley",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.62,
+  "odd_justa": 1.556,
+  "ev": 0.0408,
+  "stake": 164.68,
+  "stake_pct": 0.0165,
+  "minuto": 38,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 727,
+  "momento": "Momento (últimos 10 min): Bolton: 6 chutes, 2 no gol, 3 escanteios | Burnley: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 7.0,
+   "gol": 2.0,
+   "cantos": 3
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    56.1,
+    43.9
+   ],
+   "gol": [
+    2.0,
+    0
+   ],
+   "chutes": [
+    6.0,
+    1.0
+   ],
+   "posse_jogo": [
+    57.5,
+    42.5
+   ]
+  }
  }
 ]
