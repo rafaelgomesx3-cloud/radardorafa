@@ -1,993 +1,9 @@
 {
  "atualizado": "2026-12-26T15:01:54.904556+00:00",
  "demo": false,
- "eventos_analisados": 86,
+ "eventos_analisados": 96,
  "esportes": [],
  "apostas": [
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x New Orleans Pelicans",
-   "inicio": "2026-12-26T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754255",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "New Orleans Pelicans",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 113.5",
-   "odd": 2.28,
-   "odd_justa": 2.135,
-   "prob": 0.4683,
-   "ev": 0.0677,
-   "stake": 132.18,
-   "stake_pct": 0.0132,
-   "unidades": 1.32,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 113.5": 1.709,
-     "Under 113.5": 2.2
-    },
-    "prob_justa": {
-     "Over 113.5": 0.5317,
-     "Under 113.5": 0.4683
-    },
-    "melhores": {
-     "Over 113.5": {
-      "odd": 1.58,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 113.5": {
-      "odd": 2.28,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 112.0,
-     "prob_over_perfil": 0.4534
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0089,
-   "analise": {
-    "p_mercado": 0.4347,
-    "p_modelo": null,
-    "p_final": 0.4347,
-    "ev_ajustado": -0.0089,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
-      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
-      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
-     ],
-     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
-     "desfalques": {
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ],
-      "New Orleans Pelicans": [
-       "Karlo Matkovic",
-       "Bennedict Mathurin"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "brooklyn nets",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.28,
-     "prob_final": 0.433,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.36,
-     "resumo": "Sem valor nesta odd: probabilidade de 43.3% (Sem valor) exige odd mínima de 2.36 para EV+.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T16:42:15.630035+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x New Orleans Pelicans",
-   "inicio": "2026-12-26T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754255",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "New Orleans Pelicans",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 116.5",
-   "odd": 1.88,
-   "odd_justa": 1.763,
-   "prob": 0.5672,
-   "ev": 0.0664,
-   "stake": 188.52,
-   "stake_pct": 0.0189,
-   "unidades": 1.89,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 116.5": 2.07,
-     "Under 116.5": 1.8
-    },
-    "prob_justa": {
-     "Over 116.5": 0.4328,
-     "Under 116.5": 0.5672
-    },
-    "melhores": {
-     "Over 116.5": {
-      "odd": 1.86,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 116.5": {
-      "odd": 1.88,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 112.0,
-     "prob_over_perfil": 0.3605
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0081,
-   "analise": {
-    "p_mercado": 0.5362,
-    "p_modelo": null,
-    "p_final": 0.5362,
-    "ev_ajustado": 0.0081,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
-      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
-      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
-     ],
-     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
-     "desfalques": {
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ],
-      "New Orleans Pelicans": [
-       "Karlo Matkovic",
-       "Bennedict Mathurin"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "brooklyn nets",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.88,
-     "prob_final": 0.532,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.92,
-     "resumo": "Sem valor nesta odd: probabilidade de 53.2% (Sem valor) exige odd mínima de 1.92 para EV+.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T16:42:15.630024+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x New Orleans Pelicans",
-   "inicio": "2026-12-26T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754255",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "New Orleans Pelicans",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 117.5",
-   "odd": 1.77,
-   "odd_justa": 1.662,
-   "prob": 0.6017,
-   "ev": 0.065,
-   "stake": 210.9,
-   "stake_pct": 0.0211,
-   "unidades": 2.11,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 117.5": 2.24,
-     "Under 117.5": 1.689
-    },
-    "prob_justa": {
-     "Over 117.5": 0.3983,
-     "Under 117.5": 0.6017
-    },
-    "melhores": {
-     "Over 117.5": {
-      "odd": 1.97,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 117.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 112.0,
-     "prob_over_perfil": 0.331
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0136,
-   "analise": {
-    "p_mercado": 0.5728,
-    "p_modelo": null,
-    "p_final": 0.5728,
-    "ev_ajustado": 0.0139,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
-      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
-      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
-     ],
-     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
-     "desfalques": {
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ],
-      "New Orleans Pelicans": [
-       "Karlo Matkovic",
-       "Bennedict Mathurin"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "brooklyn nets",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.77,
-     "prob_final": 0.569,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.8,
-     "resumo": "Sem valor nesta odd: probabilidade de 56.9% (Marginal) exige odd mínima de 1.80 para EV+.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T16:42:15.629984+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x New Orleans Pelicans",
-   "inicio": "2026-12-26T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754255",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "New Orleans Pelicans",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 114.5",
-   "odd": 2.12,
-   "odd_justa": 2.002,
-   "prob": 0.4995,
-   "ev": 0.059,
-   "stake": 131.78,
-   "stake_pct": 0.0132,
-   "unidades": 1.32,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 114.5": 1.806,
-     "Under 114.5": 2.06
-    },
-    "prob_justa": {
-     "Over 114.5": 0.5005,
-     "Under 114.5": 0.4995
-    },
-    "melhores": {
-     "Over 114.5": {
-      "odd": 1.66,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 114.5": {
-      "odd": 2.12,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 112.0,
-     "prob_over_perfil": 0.4219
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0124,
-   "analise": {
-    "p_mercado": 0.4659,
-    "p_modelo": null,
-    "p_final": 0.4659,
-    "ev_ajustado": -0.0124,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
-      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
-      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
-     ],
-     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
-     "desfalques": {
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ],
-      "New Orleans Pelicans": [
-       "Karlo Matkovic",
-       "Bennedict Mathurin"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "brooklyn nets",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.12,
-     "prob_final": 0.462,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.21,
-     "resumo": "Sem valor nesta odd: probabilidade de 46.2% (Sem valor) exige odd mínima de 2.21 para EV+.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T16:42:15.630053+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x New Orleans Pelicans",
-   "inicio": "2026-12-26T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754255",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "New Orleans Pelicans",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 115.5",
-   "odd": 1.98,
-   "odd_justa": 1.883,
-   "prob": 0.5311,
-   "ev": 0.0515,
-   "stake": 131.39,
-   "stake_pct": 0.0131,
-   "unidades": 1.31,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 115.5": 1.925,
-     "Under 115.5": 1.943
-    },
-    "prob_justa": {
-     "Over 115.5": 0.4689,
-     "Under 115.5": 0.5311
-    },
-    "melhores": {
-     "Over 115.5": {
-      "odd": 1.76,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 115.5": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 112.0,
-     "prob_over_perfil": 0.3908
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0145,
-   "analise": {
-    "p_mercado": 0.4976,
-    "p_modelo": null,
-    "p_final": 0.4976,
-    "ev_ajustado": -0.0148,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
-      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
-      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
-     ],
-     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
-     "desfalques": {
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ],
-      "New Orleans Pelicans": [
-       "Karlo Matkovic",
-       "Bennedict Mathurin"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "brooklyn nets",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.98,
-     "prob_final": 0.495,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.07,
-     "resumo": "Sem valor nesta odd: probabilidade de 49.5% (Sem valor) exige odd mínima de 2.07 para EV+.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T16:42:15.630046+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Brooklyn Nets x New Orleans Pelicans",
-   "inicio": "2026-12-26T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754255",
-   "sport_key": "basketball_nba",
-   "casa_time": "Brooklyn Nets",
-   "fora_time": "New Orleans Pelicans",
-   "origem": "coletor",
-   "mercado": "pontos_1t_time",
-   "selecao": "New Orleans Pelicans Under 57.5",
-   "odd": 2.0,
-   "odd_justa": 1.914,
-   "prob": 0.5224,
-   "ev": 0.0448,
-   "stake": 112.12,
-   "stake_pct": 0.0112,
-   "unidades": 1.12,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "New Orleans Pelicans Over 57.5": 1.98,
-     "New Orleans Pelicans Under 57.5": 1.877
-    },
-    "prob_justa": {
-     "New Orleans Pelicans Over 57.5": 0.4776,
-     "New Orleans Pelicans Under 57.5": 0.5224
-    },
-    "melhores": {
-     "New Orleans Pelicans Over 57.5": {
-      "odd": 1.74,
-      "casa": "Unibet (Kambi)"
-     },
-     "New Orleans Pelicans Under 57.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 56.5,
-     "prob_over_perfil": 0.4576
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0277,
-   "analise": {
-    "p_mercado": 0.5139,
-    "p_modelo": null,
-    "p_final": 0.5139,
-    "ev_ajustado": 0.0277,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
-      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
-      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
-     ],
-     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
-     "desfalques": {
-      "Brooklyn Nets": [
-       "Nolan Traore"
-      ],
-      "New Orleans Pelicans": [
-       "Karlo Matkovic",
-       "Bennedict Mathurin"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "brooklyn nets",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.96,
-     "prob_final": 0.512,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.0,
-     "resumo": "Sem valor nesta odd: probabilidade de 51.2% (Sem valor) exige odd mínima de 2.00 para EV+.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T16:42:15.630009+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ]
-   }
-  },
   {
    "esporte": "Basquete",
    "liga": "NBA",
@@ -1157,8 +173,7 @@
     "base_stats": [
      "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
      "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
-    ],
-    "fonte": "ESPN (basketball/nba)"
+    ]
    }
   },
   {
@@ -1221,77 +236,6 @@
     "p_final": 0.5588,
     "ev_ajustado": -0.0277,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
-     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
-    ],
-    "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?",
-     "Utah: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
-     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
-     "Utah Jazz: Josh Green - Out (Ankle)",
-     "Utah Jazz: Darryn Peterson - Out (Groin)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
-     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
-    ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
-     "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
-     "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues",
-     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
-     "[alta] [26/12 | NBA.com] Indiana Pacers vs Utah Jazz Dec 26, 2026 Box Scores",
-     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
-     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
-     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
-     "[média] [26/12 | Yahoo] Pacers Trade Idea Swaps Ben Sheppard For DaRon Holmes II",
-     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
-    ],
     "parecer": {
      "fatos_chave": [
       "Ritmo projetado de 101.4 posses indica jogo rápido que eleva totais de pontos (ESPN)",
@@ -1331,7 +275,733 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-26T18:09:50.996192+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
+     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Utah: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
+     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
+     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
+     "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
+     "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues",
+     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
+     "[alta] [26/12 | NBA.com] Indiana Pacers vs Utah Jazz Dec 26, 2026 Box Scores",
+     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
+     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
+     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
+     "[média] [26/12 | Yahoo] Pacers Trade Idea Swaps Ben Sheppard For DaRon Holmes II",
+     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
+    ],
+    "basq_eficiencia": [
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
+     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Brooklyn Nets x New Orleans Pelicans",
+   "inicio": "2026-12-26T23:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754255",
+   "sport_key": "basketball_nba",
+   "casa_time": "Brooklyn Nets",
+   "fora_time": "New Orleans Pelicans",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 115.5",
+   "odd": 1.9,
+   "odd_justa": 1.849,
+   "prob": 0.541,
+   "ev": 0.0278,
+   "stake": 77.34,
+   "stake_pct": 0.0077,
+   "unidades": 0.77,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 115.5": 1.98,
+     "Under 115.5": 1.892
+    },
+    "prob_justa": {
+     "Over 115.5": 0.459,
+     "Under 115.5": 0.541
+    },
+    "melhores": {
+     "Over 115.5": {
+      "odd": 1.84,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 115.5": {
+      "odd": 1.9,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.0,
+     "prob_over_perfil": 0.3908
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0543,
+   "analise": {
+    "p_mercado": 0.5117,
+    "p_modelo": null,
+    "p_final": 0.5117,
+    "ev_ajustado": -0.0277,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
+      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
+      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
+     ],
+     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
+     "desfalques": {
+      "Brooklyn Nets": [
+       "Nolan Traore"
+      ],
+      "New Orleans Pelicans": [
+       "Karlo Matkovic",
+       "Bennedict Mathurin"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "brooklyn nets",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.98,
+     "prob_final": 0.495,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.07,
+     "resumo": "Sem valor nesta odd: probabilidade de 49.5% (Sem valor) exige odd mínima de 2.07 para EV+.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T16:42:15.630046+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
+     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
+    ],
+    "tabela": [
+     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
+     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
+     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
+     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
+     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
+     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
+     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
+     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
+     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
+     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
+     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
+     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
+     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
+     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
+     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
+     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
+     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Brooklyn Nets x New Orleans Pelicans",
+   "inicio": "2026-12-26T23:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754255",
+   "sport_key": "basketball_nba",
+   "casa_time": "Brooklyn Nets",
+   "fora_time": "New Orleans Pelicans",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 113.5",
+   "odd": 2.15,
+   "odd_justa": 2.094,
+   "prob": 0.4777,
+   "ev": 0.027,
+   "stake": 58.59,
+   "stake_pct": 0.0059,
+   "unidades": 0.59,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 113.5": 1.751,
+     "Under 113.5": 2.14
+    },
+    "prob_justa": {
+     "Over 113.5": 0.5223,
+     "Under 113.5": 0.4777
+    },
+    "melhores": {
+     "Over 113.5": {
+      "odd": 1.65,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 113.5": {
+      "odd": 2.15,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.0,
+     "prob_over_perfil": 0.4534
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0654,
+   "analise": {
+    "p_mercado": 0.4481,
+    "p_modelo": null,
+    "p_final": 0.4481,
+    "ev_ajustado": -0.0366,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
+      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
+      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
+     ],
+     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
+     "desfalques": {
+      "Brooklyn Nets": [
+       "Nolan Traore"
+      ],
+      "New Orleans Pelicans": [
+       "Karlo Matkovic",
+       "Bennedict Mathurin"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "brooklyn nets",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.28,
+     "prob_final": 0.433,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.36,
+     "resumo": "Sem valor nesta odd: probabilidade de 43.3% (Sem valor) exige odd mínima de 2.36 para EV+.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T16:42:15.630035+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
+     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
+    ],
+    "tabela": [
+     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
+     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
+     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
+     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
+     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
+     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
+     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
+     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
+     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
+     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
+     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
+     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
+     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
+     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
+     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
+     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
+     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Brooklyn Nets x New Orleans Pelicans",
+   "inicio": "2026-12-26T23:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754255",
+   "sport_key": "basketball_nba",
+   "casa_time": "Brooklyn Nets",
+   "fora_time": "New Orleans Pelicans",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 117.5",
+   "odd": 1.68,
+   "odd_justa": 1.639,
+   "prob": 0.6103,
+   "ev": 0.0252,
+   "stake": 92.78,
+   "stake_pct": 0.0093,
+   "unidades": 0.93,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 117.5": 2.3,
+     "Under 117.5": 1.653
+    },
+    "prob_justa": {
+     "Over 117.5": 0.3897,
+     "Under 117.5": 0.6103
+    },
+    "melhores": {
+     "Over 117.5": {
+      "odd": 2.08,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 117.5": {
+      "odd": 1.68,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.0,
+     "prob_over_perfil": 0.331
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.038,
+   "analise": {
+    "p_mercado": 0.5851,
+    "p_modelo": null,
+    "p_final": 0.5851,
+    "ev_ajustado": -0.0171,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
+      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
+      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
+     ],
+     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
+     "desfalques": {
+      "Brooklyn Nets": [
+       "Nolan Traore"
+      ],
+      "New Orleans Pelicans": [
+       "Karlo Matkovic",
+       "Bennedict Mathurin"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "brooklyn nets",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.77,
+     "prob_final": 0.569,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.8,
+     "resumo": "Sem valor nesta odd: probabilidade de 56.9% (Marginal) exige odd mínima de 1.80 para EV+.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T16:42:15.629984+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
+     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
+    ],
+    "tabela": [
+     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
+     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
+     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
+     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
+     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
+     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
+     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
+     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
+     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
+     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
+     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
+     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
+     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
+     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
+     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
+     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
+     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Brooklyn Nets x New Orleans Pelicans",
+   "inicio": "2026-12-26T23:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754255",
+   "sport_key": "basketball_nba",
+   "casa_time": "Brooklyn Nets",
+   "fora_time": "New Orleans Pelicans",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Under 116.5",
+   "odd": 1.78,
+   "odd_justa": 1.736,
+   "prob": 0.576,
+   "ev": 0.0252,
+   "stake": 80.79,
+   "stake_pct": 0.0081,
+   "unidades": 0.81,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 116.5": 2.12,
+     "Under 116.5": 1.757
+    },
+    "prob_justa": {
+     "Over 116.5": 0.424,
+     "Under 116.5": 0.576
+    },
+    "melhores": {
+     "Over 116.5": {
+      "odd": 1.95,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 116.5": {
+      "odd": 1.78,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 112.0,
+     "prob_over_perfil": 0.3605
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0455,
+   "analise": {
+    "p_mercado": 0.5487,
+    "p_modelo": null,
+    "p_final": 0.5487,
+    "ev_ajustado": -0.0233,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado alto de 101.6 posses/jogo com defesas frágeis em ambas as equipes (sofridos >114/100 posses) [alta, ESPN]",
+      "Pelicans registram 56.3 pontos marcados no 1º tempo fora de casa, com forte produção no Q1 (29.3 pts) [alta, ESPN]",
+      "Brooklyn Nets busca reação pela vaga no play-in contra Pelicans em sequência de 6 derrotas [alta, ESPN]"
+     ],
+     "analise": "O confronto projeta um ritmo acelerado (101.6 posses) entre duas defesas com eficiência ruim na temporada. Pelicans costuma começar forte no 1º tempo fora de casa (56.3 pontos marcados), enquanto o Nets cede 29.8 pontos apenas no segundo quarto em seus domínios. Sem desfalques entre os líderes estatísticos de pontuação e assistências de cada lado, o mercado precificou adequadamente os totais do 1º tempo, não gerando EV positivo de +2% em nenhuma das linhas ofertadas.",
+     "desfalques": {
+      "Brooklyn Nets": [
+       "Nolan Traore"
+      ],
+      "New Orleans Pelicans": [
+       "Karlo Matkovic",
+       "Bennedict Mathurin"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "brooklyn nets",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.88,
+     "prob_final": 0.532,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.92,
+     "resumo": "Sem valor nesta odd: probabilidade de 53.2% (Sem valor) exige odd mínima de 1.92 para EV+.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T16:42:15.630024+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
+     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
+    ],
+    "tabela": [
+     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
+     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
+     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
+     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
+     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
+     "[alta] [26/12 | ESPN] Pelicans vs. Nets (Dec 26, 2026) Odds and Spread",
+     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Thunder vs. Pelicans Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
+     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
+     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
+     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
+     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
+     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
+     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
+     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
+     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
+     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
+     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
+    ]
    }
   }
  ],
@@ -1339,10 +1009,10 @@
  "cota_usada": "241",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-26T18:09:19.077509+00:00",
+  "rodou": "2026-12-26T18:16:11.127510+00:00",
   "revisao": true,
-  "analisadas": 8,
-  "confirmadas": 1,
-  "descartadas": 7
+  "analisadas": 6,
+  "confirmadas": 0,
+  "descartadas": 6
  }
 }
