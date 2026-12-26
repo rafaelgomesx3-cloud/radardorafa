@@ -19,6 +19,7 @@ import coletor
 import contexto
 import nba_perfil
 import odd_alta
+import projecao as proj_sombra
 import economia
 import sincronia
 
@@ -347,6 +348,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             proj_a = pf + ritmo * restante * (pf / max(pc + pf, 1))
             base_perfil = "ritmo do jogo + linha pré-jogo"
         projecao = proj_h + proj_a
+        proj_nova = proj_sombra.nova(pc, pf, restante, TOT, rh, ra, esperado)  # modo sombra: só vai gravada na aposta
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:
@@ -489,6 +491,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 linha_plan.update(folga=round(folga, 1), quartos=round(dec / QM, 2))
             elif folga_placar is not None:
                 linha_plan.update(folga_placar=folga_placar, quartos=round(dec / QM, 2))
+            proj_sombra.anotar(cfg, linha_plan, lado if merc != "pontos_time" else (lado, lado_t), (proj_h, proj_a), proj_nova, parado or evp >= ev_rol)
             if not filtro and not parado and evp < ev_rol:
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"
             if not filtro and odd_alta.barrada(cfg, linha_plan):
