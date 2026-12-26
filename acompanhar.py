@@ -142,8 +142,11 @@ def _futebol_gratis(cfg, sport_key, ev, estado, quer):
     ac, teto = uso.get("acomp") or {}, confirmar.tetos(cfg, uso)[0]
     livre = min(teto - uso["usadas"] - lote.reserva(cfg, uso, datetime.now(timezone.utc)),
                 int(teto * cfg.get("futebol_pago_parte", 0.4)) - sum(v["n"] for v in ac.values()))
+    n = (ac.get(eid) or {}).get("n", 0)
+    if motivo == "intervalo" and n >= int(cfg.get("futebol_pago_intervalo", 2)):
+        livre = 0  # guarda créditos do jogo para o 2º tempo (pedido do usuário, 26/12/2026)
     if (livre >= 1 and sport_key not in coletor.SEM_ODDS_API and t >= confirmar._PAUSA["ate"] and t >= VAZIO_ATE.get("Futebol", 0)
-            and (ac.get(eid) or {}).get("n", 0) < int(cfg.get("futebol_pago_jogo", 4)) and (j["ult"] is None or t - j["ult"] >= cfg.get("futebol_pago_seg", 240))
+            and n < int(cfg.get("futebol_pago_jogo", 4)) and (j["ult"] is None or t - j["ult"] >= cfg.get("futebol_pago_seg", 240))
             and (j["mudou_t"] is None or t >= j["mudou_t"] + 15)):  # gol: dá 15 s para a Pinnacle reabrir
         j["ult"] = t
         _consultar(cfg, uso, j, eid, "Futebol", {"sport_key": sport_key, "casa_time": ev["homeName"], "fora_time": ev["awayName"], "inicio": ev["start"],

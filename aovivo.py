@@ -30,6 +30,7 @@ import contexto
 import cs2
 import economia
 import escanteio_time
+import prioridade
 import fotos_cantos
 import linha_baixa
 import odd_alta
@@ -1052,9 +1053,11 @@ def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
 
 
 def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
-    """Over de escanteios do time que perde por 1 ou 2 e é o mais forte (escanteio_time.py). Um alerta por jogo, com aposta de até 1%."""
+    """Over de escanteios do time que perde por 1 ou 2 e é o mais forte (escanteio_time.py). Um alerta em cada tempo e
+    nunca a mesma linha duas vezes, com aposta de até 1%: o do 1º tempo não impede outro no 2º (pedido do usuário, 26/12/2026)."""
     ev = e["event"]
-    chave = f"{ev['id']}|escanteios_time"
+    base = f"{ev['id']}|escanteios_time"
+    chave = base + ("|2t" if minuto >= 45 else "")
     if not cfg.get("escanteio_time", True) or not 1 <= abs(gc - gf) <= 2 or not 20 <= minuto <= 80 or chave in avisados:
         return []
     m_foto, st = (HIST.get(ev["id"]) or [(None, {})])[-1]
@@ -1069,13 +1072,16 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
     if not m:
         return []
     linha, odd, evp, p, motivo = m
+    repetida = f"{base}|{time_} {linha:g}"
+    if repetida in avisados:
+        return []
     cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.08), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
     reg = _linha(cfg, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
-    reg.update(cantos_alerta=int(batidos), forca=round(f, 2))
+    reg.update(cantos_alerta=int(batidos), forca=round(f, 2), chutes_atras=(mom or {}).get("chutes_c" if atras == "casa" else "chutes_f"))
     if motivo:
         quase(avisados, f"{chave}|{motivo}", reg, f"escanteios do time: {motivo}")
         return []
-    avisados.append(chave)
+    avisados += [chave, repetida]
     return [(reg, _msg(cfg, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
                        f"{time_} é o mais forte e está perdendo; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)"))]
 
@@ -1561,7 +1567,8 @@ def despachar(cfg, al, avisados):
     vagas = bot.escolher_basquete(cfg, [x[0] for x in basq], plan, pode=lambda p, ac: not bot.contra_aberta(p, pre + plan + ac) and bot.contra_pontos_pre(cfg, p, pre)[1])
     bot.dividir_basquete(cfg, vagas)
     na_vaga = {id(p) for p in vagas}
-    al = [x for x in al if x[0].get("esporte") != "Basquete"] + [x for x in basq if id(x[0]) in na_vaga] + [x for x in basq if id(x[0]) not in na_vaga]
+    fut = [x for x in al if x[0].get("esporte") == "Futebol"]
+    al = prioridade.ordenar(fut) + [x for x in al if x[0].get("esporte") not in ("Basquete", "Futebol")] + [x for x in basq if id(x[0]) in na_vaga] + [x for x in basq if id(x[0]) not in na_vaga]
     for linha, linhas in al:
         # coerência (pedido do usuário, 22/12): não alerta o lado OPOSTO de uma aposta ainda aberta no mesmo jogo
         # (pré-jogo ou ao vivo; ex.: 76ers -4.5 no Q1 e Hornets -3.5 no Q3). Vai para quase entradas, para medir no dia 30.
@@ -1607,6 +1614,11 @@ def despachar(cfg, al, avisados):
         livre, qual = bot.livre_aovivo(cfg, linha, pre, plan)
         if livre < cfg.get("unidade", 100) * 0.2:
             print(f"teto {qual} atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            if linha.get("esporte") == "Futebol":
+                try:  # antes sumia sem registro: agora dá para medir o que o teto custou
+                    aovivo_nba.quase(avisados, f"teto|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha, prioridade.FILTRO_TETO)
+                except Exception as ex:
+                    print(f"quase entrada: {ex}", flush=True)
             continue
         if linha.get("stake_inteiro"):
             un = linha["stake"] / cfg.get("unidade", 100)
@@ -1623,6 +1635,8 @@ def despachar(cfg, al, avisados):
                 linhas = list(linhas) + [(bot.aviso_contra_pre(linha, contra), False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
             bot.enviar(cfg, linhas, push=4)
+        if linha.get("esporte") == "Futebol":
+            prioridade.marcar(linha, plan)
         plan.append(linha)
         enviadas.append(linha)
         coletor.somar("alertas", f"{linha.get('esporte', 'outro')}, " + ("confirmação paga" if linha.get("confirmada") else "preço novo" if linha.get("idade_justa") is not None else "sem Pinnacle"))

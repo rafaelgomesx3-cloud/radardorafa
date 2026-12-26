@@ -44,6 +44,17 @@ class Escanteio(unittest.TestCase):
         self.assertLessEqual(a[0][0]["stake_pct"], 0.01)
         self.assertEqual(self.rodar(av=av), [])
 
+    def test_um_em_cada_tempo(self):
+        self.linhas, av = {6.5: {"Over": 1.83, "Under": 1.91}}, []
+        with mock.patch.object(aovivo, "HIST", {1: [(40, self.st)]}), mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
+            self.assertEqual(len(self.rodar(minuto=40, av=av)), 1)
+            self.assertEqual(self.rodar(minuto=41, av=av), [])
+        with mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
+            self.assertEqual(self.rodar(av=av), [])          # 2º tempo, a mesma linha: não repete
+        with mock.patch.object(et, "avaliar", lambda *a: (7.5, 1.83, 0.1, 0.6, None)):
+            self.assertEqual(len(self.rodar(av=av)), 1)      # 2º tempo, outra linha: sai
+            self.assertEqual(self.rodar(av=av), [])
+
     def test_quando_nao(self):
         self.linhas = {6.5: {"Over": 1.83, "Under": 1.91}}
         self.assertEqual([self.rodar(*x) for x in ((0, 0), (1, 0), (0, 3), (0, 1, 85), (0, 1, 15), (0, 1, 70))], [[]] * 6)   # 70': foto velha

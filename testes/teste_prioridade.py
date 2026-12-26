@@ -1,0 +1,71 @@
+"""Canto ou gol no mesmo jogo: os dois saem; a ordem só decide quem usa primeiro o dinheiro do teto."""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import apoio  # noqa: F401
+import aovivo
+import aovivo_nba
+import bot
+import prioridade as pr
+
+INI = "2027-01-05T14:00:00Z"
+CFG = {"banca": 10000, "unidade": 100, "exposicao_max_jogo": 0.04, "exposicao_max_jogo_1t": 0.03, "exposicao_max_jogo_2t": 0.07, "exposicao_max_dia": 0.3}
+
+
+def ap(mercado, ev, stake=100, sel="Over 2.5", **k):
+    return {"esporte": "Futebol", "sport_key": "soccer_epl", "liga": "Premier League", "evento_id": "k1", "jogo": "A x B", "casa_time": "A", "fora_time": "B", "inicio": INI,
+            "detectada": "2027-01-05T15:00:00+00:00", "tipo": mercado, "casa": "Unibet (Kambi)", "odd_justa": 1.8, "momento": "", "placar": "", "mercado": mercado, "selecao": sel, "odd": 1.9, "ev": ev, "stake": stake, "stake_pct": stake / 10000,
+            "minuto": 60, "placar_alerta": "0 x 1", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, **k}
+
+
+class Prioridade(unittest.TestCase):
+    def test_nota(self):
+        canto = lambda ev, **k: pr.nota(ap("escanteios_time", ev, **k))
+        self.assertLess(canto(0.10), pr.nota(ap("totals", 0.04)))      # EV alto da conta própria não passa na frente do gol conferido
+        self.assertGreater(canto(0.20), pr.nota(ap("totals", 0.04)))   # valor muito maior passa
+        self.assertGreater(canto(0.12, chutes_atras=4), pr.nota(ap("totals", 0.05)))  # quem perde pressiona: canto sobe
+        self.assertLess(canto(0.12, chutes_atras=3), pr.nota(ap("totals", 0.05)))
+        canto(0.1, chutes_atras=None)
+
+    def test_ordem_leva_extras_juntas(self):
+        a, b, c = ap("escanteios_time", 0.10), ap("totals", 0.05), ap("totals", 0.09, sel="Over 3.5")
+        self.assertEqual([x[0]["ev"] for x in pr.ordenar([(a, ["m"]), (b, ["m"]), (c, [])])], [0.05, 0.09, 0.10])
+        self.assertEqual(pr.ordenar([]), [])
+
+    def despacha(self, al):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        t, env = Path(t.name), []
+        for m, n, v in ((aovivo, "PLAN_AV", t / "av.json"), (aovivo, "PLAN_AV_CSV", t / "av.csv"), (aovivo, "AVISADOS", t / "avis.json"), (aovivo_nba, "PLAN_QUASE", t / "q.json"),
+                        (bot, "ler_planilha", lambda: []), (bot, "enviar", lambda cfg, l, push=None: env.append(l))):
+            self.addCleanup(setattr, m, n, getattr(m, n))
+            setattr(m, n, v)
+        saiu = aovivo.despachar(CFG, al, [])
+        return saiu, env, json.loads((t / "q.json").read_text(encoding="utf-8")) if (t / "q.json").exists() else []
+
+    def test_com_dinheiro_saem_os_dois(self):
+        m = [("x", True), ("EV 5.0% · R$ 100", False)]
+        saiu, env, q = self.despacha([(ap("escanteios_time", 0.10, sel="A Over 5.5"), m), (ap("totals", 0.05), m)])
+        self.assertEqual([p["mercado"] for p in saiu], ["totals", "escanteios_time"])
+        self.assertEqual((len(env), q), (2, []))
+        self.assertEqual([p.get("canto_e_gol") for p in saiu], [None, True])
+
+    def test_teto_fica_com_o_melhor_e_anota_o_outro(self):
+        m = [("x", True), ("EV 5.0% · R$ 390", False)]
+        saiu, _, q = self.despacha([(ap("escanteios_time", 0.10, 290, sel="A Over 5.5", minuto=30), m), (ap("totals", 0.05, 290, minuto=30), m)])
+        self.assertEqual([(p["mercado"], p["stake"]) for p in saiu], [("totals", 290)])
+        self.assertEqual([(p["mercado"], p["filtro"]) for p in q], [("escanteios_time", pr.FILTRO_TETO)])
+
+    def test_primeiro_tempo_nao_usa_a_cota_toda(self):
+        livre = lambda minuto, *ja, **k: bot.livre_aovivo(CFG, ap("totals", 0.05, minuto=minuto, **k), [], list(ja))
+        cheio = ap("totals", 0.05, 300, minuto=30)
+        self.assertEqual(livre(30, cheio), (0.0, "do jogo"))
+        self.assertEqual(livre(45, cheio), (400.0, "do jogo"))   # intervalo e 2º tempo: sobra mais do que o 1º pôde usar
+        self.assertEqual(livre(60, cheio, ap("escanteios_time", 0.1, 400)), (0.0, "do jogo"))
+        self.assertEqual(livre(60, cheio, esporte="Basquete"), (100.0, "do jogo"))   # só futebol
+
+
+if __name__ == "__main__":
+    unittest.main()

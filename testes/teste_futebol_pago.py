@@ -229,6 +229,11 @@ class Futebol(unittest.TestCase):
         self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
         self.assertEqual(sum(self.olhar(60)[1] for _ in range(8)), CFG.get("futebol_pago_jogo", 4))
 
+    def test_intervalo_guarda_credito_para_o_2o_tempo(self):
+        self.assertEqual(sum(self.intervalo()[1] for _ in range(6)), CFG["futebol_pago_intervalo"])
+        self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
+        self.assertEqual(sum(self.olhar(60)[1] for _ in range(6)), CFG.get("futebol_pago_jogo", 4) - CFG["futebol_pago_intervalo"])
+
     def test_confirmacao_no_intervalo(self):
         p = {"evento_id": "k1", "esporte": "Futebol", "tipo": "Intervalo", "mercado": "totals", "selecao": "Over 2.5", "sport_key": "soccer_epl", "ev": .05, "idade_justa": 300,
              "jogo": "Arsenal x Chelsea", "casa_time": "Arsenal", "fora_time": "Chelsea", "inicio": self.ini, "odd": 2.0, "stake": 50, "minuto": 45, "placar_alerta": "0 x 0"}

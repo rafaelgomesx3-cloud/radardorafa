@@ -804,7 +804,11 @@ def livre_aovivo(cfg, p, pre, vivo):
     total = apostado_dia([*pre, *vivo], dia)
     pre, vivo = ([x for x in l if x.get("resultado") == "pendente"] for l in (pre, vivo))
     soma = lambda l, f, v: sum(x["stake"] for x in l if f(x) == v)
-    opcoes = [(b * cfg.get("exposicao_max_jogo", 0.05) - soma(pre + vivo, chave_jogo, ch), "do jogo"),
+    por_jogo = cfg.get("exposicao_max_jogo", 0.05)
+    if p.get("esporte") == "Futebol" and isinstance(p.get("minuto"), (int, float)):
+        # o 1º tempo não usa a cota toda do jogo; do intervalo em diante o teto é maior (pedido do usuário, 26/12/2026)
+        por_jogo = cfg.get("exposicao_max_jogo_2t" if p["minuto"] >= 45 else "exposicao_max_jogo_1t", por_jogo)
+    opcoes = [(b * por_jogo - soma(pre + vivo, chave_jogo, ch), "do jogo"),
               (b * cfg.get("exposicao_max_dia", 0.30) - soma(pre + vivo, dia_br, dia), "do dia")]
     if cfg.get("exposicao_aovivo_dia"):
         opcoes.append((b * cfg["exposicao_aovivo_dia"] - soma(vivo, dia_br, dia), "do ao vivo"))
