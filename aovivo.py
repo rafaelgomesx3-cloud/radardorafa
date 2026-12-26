@@ -1190,13 +1190,15 @@ def chance_over15(minuto, gols, over25=None, gol_1t=None):
 
 def trava_over15(cfg, minuto, gols, over25, odd, gol_1t=None):
     """Por que o Over 1.5 ao vivo não pode alertar agora, ou None. Antes dos 40' nada muda; dos 40' ao intervalo espera; dos 46
-    aos 65' a odd precisa pagar também a nossa conta; depois, só com 1 gol, que é o over limite de sempre."""
+    aos 65' a odd precisa pagar também a nossa conta; depois, só com 1 gol, que é o over limite de sempre. Com 0 x 0, não sai mais a partir dos 40'."""
     if gols > 1 or minuto < cfg.get("over15_espera_de", 40):
         return None
     if minuto < cfg.get("over15_espera_ate", 46):
         return "Over 1.5 dos 40' ao intervalo: esperando"
     if minuto > cfg.get("over15_minuto_max", 65):
         return None if gols else "Over 1.5 com 0 x 0 depois dos 65'"
+    if not gols and not cfg.get("over15_zero_a_zero", False):  # bate em 31% (70% com 1 gol) e tiraria a vez do over limite (pedido do usuário, 26/12/2026)
+        return "Over 1.5 com 0 x 0 dos 46 aos 65': guarda a vez do over limite"
     return None if chance_over15(minuto, gols, over25, gol_1t) * odd - 1 >= cfg.get("over15_ev_proprio", 0.05) else "Over 1.5 dos 46 aos 65': a odd não paga a nossa conta"
 
 

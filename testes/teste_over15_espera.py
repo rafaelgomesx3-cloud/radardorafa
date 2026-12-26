@@ -14,10 +14,10 @@ P = {"gols": {1.5: {"over": 1.65, "under": 2.25}}, "h2h": {}}
 
 
 class Over15(unittest.TestCase):
-    def linhas(self, minuto, gc=1, gf=0, k=K, over25=0.55):
+    def linhas(self, minuto, gc=1, gf=0, k=K, over25=0.55, cfg=CFG):
         q = []
         with mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append((l["minuto"], m))):
-            return 1.5 in aovivo._sem_over15(CFG, E, LIGA, gc, gf, minuto, k, P, None, [], over25)["gols"], q
+            return 1.5 in aovivo._sem_over15(cfg, E, LIGA, gc, gf, minuto, k, P, None, [], over25)["gols"], q
 
     def test_equacao(self):
         c = aovivo.chance_over15
@@ -34,9 +34,16 @@ class Over15(unittest.TestCase):
     def test_preco(self):
         k = lambda o: {"gols": {1.5: {"Over": o, "Under": 2.0}}, "escanteios": {}}
         self.assertEqual([self.linhas(60, k=k(o))[0] for o in (1.50, 1.65)], [False, True])                # 1 gol: mínima perto de 1.54
-        self.assertEqual([self.linhas(56, 0, 0, k(o), 0.65)[0] for o in (2.40, 2.75)], [False, True])      # 0 x 0: só com odd que pague
+        self.assertEqual([self.linhas(56, 0, 0, k(o), 0.65, dict(CFG, over15_zero_a_zero=True))[0] for o in (2.40, 2.75)], [False, True])      # 0 x 0 liberado: só com odd que pague
         self.assertEqual(self.linhas(66, 0, 0, k(9))[0], False)                                            # 0 x 0 depois dos 65': não
         self.assertEqual(self.linhas(60, 1, 1)[0], True)                                                   # já com 2 gols nada muda
+
+    def test_zero_a_zero_nao_sai(self):
+        k = {"gols": {1.5: {"Over": 9, "Under": 1.05}, 0.5: {"Over": 1.6, "Under": 2.3}}, "escanteios": {}}
+        self.assertEqual([self.linhas(m, 0, 0, k)[0] for m in (39, 46, 55, 65, 66)], [True, False, False, False, False])
+        self.assertEqual(self.linhas(55, 0, 0)[1], [(55, "Over 1.5 com 0 x 0 dos 46 aos 65': guarda a vez do over limite")])   # anota para medir
+        with mock.patch.object(aovivo, "quase", lambda *a: None):
+            self.assertEqual(set(aovivo._sem_over15(CFG, E, LIGA, 0, 0, 55, k, P, None, [])["gols"]), {0.5})                   # só a linha de 1.5 sai
 
     def test_stats_do_1t(self):
         c, foto = aovivo.chance_over15, lambda a, b: {1: [(44, {"gol_c": a, "gol_f": b}), (52, {"gol_c": 5, "gol_f": 5})]}
