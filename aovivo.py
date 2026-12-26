@@ -2,7 +2,7 @@
 
 Roda em turnos de ~5h50 no GitHub Actions (4 por dia = 24h). A cada minuto:
   1. odds PRÉ-JOGO da Pinnacle (20 ligas, atualizadas a cada 15 min) definem quem é o favorito
-     - super favorito: odd pré-jogo <= 1,40 | favorito: <= 1,80
+     - super favorito: odd pré-jogo <= 1,50 | favorito: <= 2,00 perdendo, <= 1,80 empatando
   2. jogos AO VIVO na Kambi (placar, minuto, odds) e na Pinnacle (odds ao vivo = preço justo)
   3. alerta se o favorito está perdendo, entre os minutos 10 e 75, e a odd ao vivo da Kambi
      tem EV entre o mínimo e o máximo realista contra a Pinnacle ao vivo
@@ -920,7 +920,7 @@ def checar(cfg, fav, avisados):
             motivos_fav.append("favorito sem objetivo na tabela")
         if len(motivos_fav) > 1:
             continue
-        tipo = "EQUILIBRADO" if equilibrado else "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
+        tipo = "EQUILIBRADO" if equilibrado else "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.50) else "FAVORITO"
         time_fav = casa if lado_fav == "casa" else fora
         bo = next((b for b in e.get("betOffers", []) if b.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
         if not bo or len(P["h2h"]) != 3:
@@ -1052,18 +1052,25 @@ def _odd_pre(fav, casa, fora):
     return (None, None) if not f else ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
 
 
+def favorito_max(cfg, perdendo):
+    """Odd de antes até a qual o time é favorito (pedido do usuário, 26/12/2026: super até 1.50, favorito até 2.00). Medido em 43 mil jogos
+    (backtest/faixas_favorito.py): perdendo no intervalo, 1.80 a 2.00 ainda empata ou vira 42% (1.60 a 1.80: 48%). Empatando não vale: vence só
+    40% (48% até 1.80) e saem 5% menos gols do que o previsto; aí o corte segue 1.80."""
+    return cfg.get("aovivo_favorito_max", 2.0) if perdendo else cfg.get("aovivo_favorito_max_empate", 1.80)
+
+
 def lado_favorito(cfg, f, gc, gf, sk="", casa="", fora=""):
     """(lado que as regras de favorito acompanham, odd de antes do jogo, jogo equilibrado?) ou (None, None, False).
-    Com favorito (até 1.80) é ele. Sem favorito (ex.: big six), é quem está perdendo, se a odd dele era de até equilibrado_odd_max
+    Com favorito (favorito_max) é ele. Sem favorito (ex.: big six), é quem está perdendo, se a odd dele era de até equilibrado_odd_max
     (pedido do usuário, 26/12/2026). Medido em 54 mil jogos (backtest/classicos_equilibrados.py): nesses jogos quem perde reage só o que
     a odd já previa (entre grandes e médios: empata ou vira 34%, vira 11%), por isso não ganha o bônus de _reacao; valem as mesmas travas
     do favorito (pressão agora e valor contra a Pinnacle). Só entre times grandes (clube tradicional) e médios (fora do terço de baixo da tabela)."""
     if not f:
         return None, None, False
     lado, odd = ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
-    if odd <= cfg.get("aovivo_favorito_max", 1.80):
-        return lado, odd, False
     atras = "casa" if gc < gf else "fora" if gf < gc else None
+    if odd <= favorito_max(cfg, atras == lado):
+        return lado, odd, False
     if atras and f[f"odd_{atras}"] <= cfg.get("equilibrado_odd_max", 3.6) and all(futebol_perfil.camisa(sk, t) or contexto.medio(sk, t) for t in (casa, fora)):
         return atras, f[f"odd_{atras}"], True
     return None, None, False
@@ -1078,7 +1085,7 @@ def _reacao(cfg, fav, sk, casa, fora, gc, gf):
         return 1.0
     atras = "casa" if gc < gf else "fora"
     lado, odd = _odd_pre(fav, casa, fora)
-    r = 1.0 if lado != atras else 1.15 if odd <= cfg.get("aovivo_super_max", 1.40) else 1.05 if odd <= cfg.get("aovivo_favorito_max", 1.80) else 1.0
+    r = 1.0 if lado != atras else 1.15 if odd <= 1.40 else 1.05 if odd <= favorito_max(cfg, True) else 1.0
     if r == 1.0 and (_odds_pre(fav, casa, fora) or {}).get(f"odd_{atras}", 0) <= 7:
         r = 1.03 if abs(gc - gf) == 1 else 1.05
     return r * (1.05 if futebol_perfil.camisa(sk, casa if atras == "casa" else fora) else 1.0)
@@ -1177,9 +1184,9 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         return []
     sk = SPORT.get(liga, "")
     lado_fav, odd_fav = _odd_pre(fav, casa, fora)
-    if not lado_fav or odd_fav > cfg.get("aovivo_favorito_max", 1.80):
-        lado_fav = None
     atras = "casa" if gc < gf else "fora" if gf < gc else None
+    if not lado_fav or odd_fav > favorito_max(cfg, atras == lado_fav):
+        lado_fav = None
     ref = atras or lado_fav
     if not ref:
         return []  # empate sem favorito
@@ -1194,10 +1201,10 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         batidos, atq = st.get(f"cantos_{x}"), escanteio_time.ataque((mom or {}).get(f"chutes_{x}"), (mom or {}).get(f"chutes_{y}"))
         if batidos is None or (ganha and atq != 1):
             continue  # quem ganha só entra se for ele que está propondo o jogo
-        no_jogo = st.get(f"chutes_{x}")
+        no_jogo, odd_dele = st.get(f"chutes_{x}"), (_odds_pre(fav, casa, fora) or {}).get(f"odd_{lado}")
         poucos = minuto >= 46 and no_jogo is not None and no_jogo / minuto * 10 < 1
         c3 = dict(cfg, escanteio_time_desconto_perde=cfg.get("escanteio_time_desconto_perde", 0.05) + cfg.get("escanteio_time_desconto_poucos_chutes", 0.03)) if poucos else cfg
-        m = escanteio_time.avaliar(c3, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha, not atras)
+        m = escanteio_time.avaliar(c3, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha, not atras, odd_dele)
         if not m:
             continue
         linha, odd, evp, p, motivo = m
@@ -1214,11 +1221,11 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         # valor de 5 a 8% é do tamanho do erro da conta: metade da aposta (pedido do usuário, 26/12/2026)
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if not cheia else cfg
         reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
-        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, chutes_jogo=no_jogo, necessidade=(nec or {}).get("txt"))
+        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, odd_time=odd_dele, chutes_jogo=no_jogo, necessidade=(nec or {}).get("txt"))
         if motivo:
             quase(avisados, f"{chave}|{'ganha|' if ganha else ''}{motivo}", reg, f"escanteios do time: {motivo}")
             continue
-        quem = "super favorito" if odd_fav and odd_fav <= cfg.get("aovivo_super_max", 1.40) else "favorito"
+        quem = "super favorito" if odd_fav and odd_fav <= cfg.get("aovivo_super_max", 1.50) else "favorito"
         porque = "está ganhando e segue atacando sozinho" if ganha else (f"é o {quem} (odd {odd_fav:.2f} antes do jogo) e está " if lado == lado_fav else "está ") + ("perdendo" if atras else "empatando")
         boas.append((evp, repetida, (reg, _msg(c2, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
                                                f"{time_} {porque}; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)" + (f"; {nec['txt']}" if nec else "")))))

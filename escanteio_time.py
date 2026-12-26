@@ -23,7 +23,11 @@ chance: pesa no valor da aposta (sem contexto, metade). Favorito empatando tamb�
 
 Stats (pedido do usuário, 26/12/2026; backtest/cantos_time_risco.py, parte K): dos 40' ao intervalo alerta como nos outros minutos, sem a espera do
 Over 1.5: previsto 66%, saiu 71% em 602 jogos. Sem os chutes dos últimos minutos não alerta. Dos 46' em diante, time com menos de 1 chute a cada 10 min no jogo perde mais
-3 pontos: previsto 65% e saiu 62%, contra 70 a 72% de quem chuta mais."""
+3 pontos: previsto 65% e saiu 62%, contra 70 a 72% de quem chuta mais.
+
+Força (pedido do usuário, 26/12/2026: "o Hull não é favorito contra o Liverpool"; backtest/cantos_favorito.py, parte H, 450 jogos): só pelo saldo de gols
+da temporada o Hull (odd 5.10) saía igual ao Liverpool (1.68). Agora a odd de antes do jogo entra junto com o saldo. Em azarões com saldo parecido
+(40 jogos) a conta antiga previa 65% e saiu 58%; com a odd, 65% e 64%. No geral o ganho é pequeno e não está provado (+5,8 ±6,9). Sem a odd, conta antiga."""
 import math
 
 import coletor
@@ -32,6 +36,8 @@ TIPO = "Escanteios do time"
 FILTRO_ANTIGA = "regra antiga de escanteios (sombra)"
 # base, tempo, força, casa, só ele ataca, só o outro ataca, dispersão
 PERDE = (-2.5707, 0.9227, 0.2508, 0.1915, 0.1122, -0.0785, 8.0)
+PERDE_ODD = (-2.1868, 0.9060, 0.1421, 0.0328, 0.0304, -0.0839, 8.5)  # com a odd de antes do jogo
+PESO_ODD = -0.2693  # x ln(odd de antes de quem perde)
 GANHA = (-4.186, 1.2297, 0.1213, 0.2081, 0.1474, -0.1004, 5.0)
 EMPATA = (-3.2673, 1.0479, 0.1716, 0.2485, 0.0922, -0.1017, 8.0)
 
@@ -43,9 +49,11 @@ def ataque(meu, dele):
     return 1 if meu >= 3 and dele <= 1 else -1 if dele >= 3 and meu <= 1 else 0
 
 
-def chance(faltam, minuto, forca, casa, atq=0, ganha=False, empata=False):
-    """Chance de o time bater `faltam` cantos ou mais até o fim (binomial negativa)."""
-    base, tempo, fo, ca, ele, outro, r = GANHA if ganha else EMPATA if empata else PERDE
+def chance(faltam, minuto, forca, casa, atq=0, ganha=False, empata=False, odd=None):
+    """Chance de o time bater `faltam` cantos ou mais até o fim (binomial negativa). odd: a de antes do jogo, só para quem perde."""
+    com_odd = bool(odd) and not ganha and not empata
+    base, tempo, fo, ca, ele, outro, r = GANHA if ganha else EMPATA if empata else PERDE_ODD if com_odd else PERDE
+    base += PESO_ODD * math.log(max(odd, 1.01)) if com_odd else 0
     mu = math.exp(base + tempo * math.log(97 - minuto) + fo * forca + ca * bool(casa) + (ele if atq > 0 else outro if atq < 0 else 0))
     p = r / (r + mu)
     termo = p ** r
@@ -80,14 +88,14 @@ def disputa(sk, nec):
     return not (nec and nec["sem_objetivo"]) and any(x in sk for x in ("_cup", "copa", "coppa", "coupe", "pokal", "taca", "beker", "uefa", "conmebol"))
 
 
-def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False, empata=False):
+def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False, empata=False, odd_antes=None):
     """(linha, odd, ev, chance, motivo para só anotar ou None) do melhor Over do time, ou None. `linhas`: {linha: {Over, Under}} da Unibet."""
     melhor = None
     for linha, k in linhas.items():
         odd = k.get("Over", 0)
         if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
             continue
-        p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha, empata) - (0 if ganha or empata else cfg.get("escanteio_time_desconto_perde", 0.05))
+        p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha, empata, odd_antes) - (0 if ganha or empata else cfg.get("escanteio_time_desconto_perde", 0.05))
         ev = p * odd - 1
         if ev < cfg.get("escanteio_time_ev_minimo", 0.05):
             continue

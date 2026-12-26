@@ -65,6 +65,18 @@ class Escanteio(unittest.TestCase):
             pouco = self.rodar()[0][0]
         self.assertAlmostEqual(1 / muito["odd_justa"] - 1 / pouco["odd_justa"], 0.03, delta=0.002)
 
+    def test_azarao_nao_passa_por_igual(self):
+        """Hull (5.10) x Liverpool (1.68): saldo de gols quase igual, mas a odd diz quem é o mais forte."""
+        c = lambda odd: et.chance(3, 45, -0.05, True, odd=odd)
+        self.assertGreater(c(None) - 0.05, 0.55)                           # como saiu o alerta
+        self.assertLess(c(5.1) - 0.05, 0.45)
+        self.assertGreater(c(1.6), c(3.0))
+        self.assertEqual(et.chance(2, 60, 1, True, 0, False, True, 1.5), et.chance(2, 60, 1, True, 0, False, True))   # empate: conta de antes
+
+    def test_faixas_de_favorito(self):
+        lado = lambda c, f, gc, gf: aovivo.lado_favorito(CFG, {"odd_casa": c, "odd_fora": f}, gc, gf)[0]
+        self.assertEqual([lado(1.95, 4, 0, 1), lado(1.95, 4, 0, 0), lado(1.75, 5, 0, 0), lado(2.05, 3.8, 0, 1), lado(5.1, 1.68, 0, 1)], ["casa", None, "casa", None, "fora"])
+
     def test_quem_ganha_propoe_o_jogo(self):
         self.assertEqual([et.ataque(*x) for x in ((3, 1), (1, 3), (3, 2), (0, 0), (None, 3))], [1, -1, 0, 0, 0])
         self.assertLess(et.chance(3, 60, 1, True, -1), et.chance(3, 60, 1, True))          # só o outro ataca: cai
@@ -130,10 +142,11 @@ class Escanteio(unittest.TestCase):
         sem, com = dict(self.nec, precisa=False), self.nec
         for odd, nec, reais in ((1.6, com, 100), (1.6, sem, 100), (3.0, com, 100), (3.0, sem, 50)):
             self.nec = nec
+            self.linhas = {5.5: {"Over": 1.57, "Under": 2.36} if odd < 2 else {"Over": 1.75, "Under": 2.05}}   # o menos favorito precisa de odd maior
             with mock.patch.dict(self.fav["x"], odd_casa=odd):
                 linha, _ = self.rodar()[0]
             self.assertEqual((linha["stake"], linha["favorito"], linha["disputa"]), (reais, odd == 1.6, nec is com), (odd, nec))
-        self.nec, self.fav = None, {}
+        self.nec, self.fav, self.linhas = None, {}, {5.5: {"Over": 1.57, "Under": 2.36}}
         self.assertEqual(self.rodar()[0][0]["stake"], 50)                 # sem odd e sem tabela: vale, com metade
         self.f, self.linhas = -0.2, {5.5: {"Over": 1.78, "Under": 2.01}}
         self.assertEqual(len(self.rodar()), 1)                            # o mais fraco perdendo também entra

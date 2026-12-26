@@ -256,3 +256,35 @@ for n, q in (('todos', per_), ('mais forte (força > 0)', per_ & (fo > 0)), ('ma
     v = np.array([(J[k], y[k] >= n_, Pd[k, n_]) for k in np.where(q)[0] for n_ in range(1, 10) if .55 <= Pd[k, n_] < .70], float)
     cl = np.bincount(v[:, 0].astype(int), v[:, 1] - v[:, 2])
     print(f"      sem escolher pelo preço: {len(set(v[:, 0]))} jogos, previsto {v[:, 2].mean():.0%}, saiu {v[:, 1].mean():.0%} ±{math.sqrt((cl ** 2).sum()) / len(v):.0%}")
+
+print('\nH) FORÇA PELA ODD DE ANTES no lugar do saldo de gols (só quem perde; jogos não vistos)')
+h = ~emp & (odd > 1)
+lo = np.log(np.maximum(odd, 1.01))
+MOD = {'saldo de gols (hoje)': np.c_[um, np.log(97 - T), fo, casa, at > 0, at < 0], 'odd de antes': np.c_[um, np.log(97 - T), lo, casa, at > 0, at < 0], 'as duas': np.c_[um, np.log(97 - T), lo, casa, at > 0, at < 0, fo]}
+PH = {}
+for n, X in MOD.items():
+    mu, r = np.ones(len(y)), np.full(len(y), 8.)
+    for q in range(5):
+        tr, te = h & (J % 5 != q), h & (J % 5 == q)
+        w = fit(X[tr], y[tr])
+        mu[te], r[te] = np.exp(X[te] @ w), disp(np.exp(X[tr] @ w), y[tr])
+    PH[n] = mu, cauda(mu, r)
+    w = fit(X[h], y[h])
+    print(f"  {n:22} pesos {w.round(4)} dispersão {disp(np.exp(X[h] @ w), y[h]):.1f} | jogos {len(set(J[h]))}")
+base = PH['saldo de gols (hoje)'][0]
+for n in ('odd de antes', 'as duas'):
+    g = np.bincount(J[h], (y * np.log(PH[n][0]) - PH[n][0] - y * np.log(base) + base)[h], len(ids))
+    b = (W @ g) / h.sum() * 1000
+    print(f"  ganho de '{n}' por 1000 momentos: {g.sum() / h.sum() * 1000:+.1f} ±{b.std():.1f}")
+FX = (('favorito (até 1.80)', odd <= 1.8), ('1.81 a 2.50', (odd > 1.8) & (odd <= 2.5)), ('2.51 a 3.50', (odd > 2.5) & (odd <= 3.5)), ('3.51 a 5.00', (odd > 3.5) & (odd <= 5)), ('acima de 5.00', odd > 5),
+      ('odd 3.50+ mas força parecida (> -0,3)', (odd > 3.5) & (fo > -.3)), ('odd até 2.00 mas força parecida (< 0,3)', (odd <= 2) & (fo < .3)))
+for n in PH:
+    mu, P = PH[n]
+    P = P - .05
+    print('  --', n)
+    for f, q0 in FX:
+        q = h & q0
+        a, b = np.bincount(J[q], y[q], len(ids)), np.bincount(J[q], mu[q], len(ids))
+        v = np.array([(J[k], y[k] >= n_, P[k, n_]) for k in np.where(q)[0] for n_ in range(1, 10) if .55 <= P[k, n_] < .75] or [(0, 0, 0)], float)
+        cl = np.bincount(v[:, 0].astype(int), v[:, 1] - v[:, 2])
+        print(f"    {f:42}{len(set(J[q])):4} jogos | cantos real/conta {a.sum() / b.sum():.2f} ±{np.nanstd((W @ a) / np.maximum(W @ b, 1e-9)):.2f} | 55 a 75%: previsto {v[:, 2].mean():.0%}, saiu {v[:, 1].mean():.0%} ±{math.sqrt((cl ** 2).sum()) / len(v):.0%}")
