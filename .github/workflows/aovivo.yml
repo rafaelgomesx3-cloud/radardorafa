@@ -51,6 +51,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}   # resultados da NBA
           GH_TOKEN: ${{ github.token }}
           LINHAS_PASTA: ${{ runner.temp }}/linhas   # linhas_nba.py: fora do projeto, que é público
         run: |

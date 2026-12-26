@@ -55,6 +55,7 @@ jobs:
       - name: Comparar Pinnacle de agora x Unibet (só anota)
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}   # resultados da NBA
           GH_TOKEN: ${{ github.token }}
         run: python varredura.py ${{ github.event_name == 'workflow_dispatch' && !inputs.horario && '--manual' || '' }}
       - name: Guardar

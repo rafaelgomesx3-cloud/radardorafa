@@ -1,0 +1,127 @@
+"""Resultados da NBA pela balldontlie (decisão do usuário, 26/12/2026: principal da NBA para resultados; a ESPN fica de reserva).
+
+API oficial com chave grátis (segredo BALLDONTLIE_KEY): 5 consultas por minuto, placar por quarto. Uma consulta traz todos os jogos
+do dia. Só vale placar encerrado e que fecha com a soma dos quartos; qualquer dúvida ou falha cai na ESPN, na mesma hora."""
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta
+
+import coletor
+
+URL = "https://api.balldontlie.io/v1/games"
+POR_MINUTO = 4            # o plano grátis aceita 5; a folga é para o robô do pré-jogo, que usa a mesma chave
+MERCADOS = ("h2h", "spreads", "totals")  # e os pontos_* (time, 1º tempo e quartos)
+_COPIA = {}               # dias pedidos -> (vence, jogos)
+_PEDIDAS = []             # relógio das últimas consultas
+_EST = {"seguidas": 0, "ate": 0.0, "motivo": "", "avisado": False}
+
+
+def _chave():
+    return os.environ.get("BALLDONTLIE_KEY", "").strip()
+
+
+def _contas():
+    return coletor._SAUDE.setdefault("balldontlie", {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
+
+
+def _abrir(url):
+    req = urllib.request.Request(url, headers={"Authorization": _chave(), "Accept": "application/json", "User-Agent": "python-client/1.0"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.load(r)
+
+
+def _falhou(campo, motivo, descanso):
+    c, agora = _contas(), time.monotonic()
+    c[campo] += 1
+    if campo == "recusas":
+        c["ultima"] = f"{datetime.now(coletor.TZ_BR):%d/%m %H:%M} {motivo}"
+        c.setdefault("quais", {})[f"jogos do dia ({motivo})"] = c.get("quais", {}).get(f"jogos do dia ({motivo})", 0) + 1
+    _EST.update(seguidas=_EST["seguidas"] + 1, ate=agora + descanso, motivo=motivo)
+    print(f"balldontlie falhou ({motivo}): NBA pela ESPN; nova tentativa em {descanso // 60} min", flush=True)
+
+
+def _jogos(dias):
+    """Jogos dos dias pedidos, ou None se não der para consultar agora."""
+    agora = time.monotonic()
+    c = _COPIA.get(dias)
+    if c and agora < c[0]:
+        return c[1]
+    _PEDIDAS[:] = [t for t in _PEDIDAS if agora - t < 60]
+    if agora < _EST["ate"] or len(_PEDIDAS) >= POR_MINUTO:
+        _contas()["poupadas"] += 1
+        return None
+    _PEDIDAS.append(agora)
+    try:
+        d = _abrir(URL + "?" + urllib.parse.urlencode([("dates[]", x) for x in dias] + [("per_page", 100)]))["data"]
+        if not isinstance(d, list):
+            raise ValueError("resposta fora do formato")
+    except urllib.error.HTTPError as e:
+        chave = e.code in (401, 403)
+        _falhou("recusas" if chave or e.code == 429 else "falhas", f"HTTP {e.code}", 3600 if chave else 120)
+        return None
+    except Exception as e:
+        _falhou("falhas", type(e).__name__, 120)
+        return None
+    _EST.update(seguidas=0, ate=0.0, motivo="")
+    _contas()["ok"] += 1
+    _COPIA[dias] = (agora + (1800 if d and all(_fim(j) for j in d) else 120), d)
+    while len(_COPIA) > 20:
+        _COPIA.pop(next(iter(_COPIA)))
+    return d
+
+
+def _fim(j):
+    return (j.get("status_state") or j.get("status") or "").lower() == "final"
+
+
+def _lado(j, l):
+    """Placar e quartos de um lado no formato da ESPN, ou None se a soma dos períodos não fecha."""
+    q = [j.get(f"{l}_q{i}") for i in range(1, 5)]
+    total = j.get(f"{l}_team_score")
+    if total is None or any(x is None for x in q) or sum(q) + sum(j.get(f"{l}_ot{i}") or 0 for i in range(1, 4)) != total or not 50 <= total <= 220:
+        return None
+    return {"score": total, "linescores": [{"value": x} for x in q]}
+
+
+def serve(p):
+    return p.get("sport_key") == "basketball_nba" and bool(_chave()) and (p["mercado"] in MERCADOS or p["mercado"].startswith("pontos_"))
+
+
+def lados(p, agora=None):
+    """{"home", "away"} do jogo encerrado; False = ainda não acabou; None = sem resposta segura (usar a ESPN)."""
+    from datetime import timezone
+
+    from analista import casar
+    ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+    dias = tuple(sorted({f"{ini:%Y-%m-%d}", f"{ini - timedelta(hours=6):%Y-%m-%d}"}))  # a data deles é a dos EUA
+    for j in _jogos(dias) or []:
+        try:
+            nomes = [j["home_team"]["full_name"], j["visitor_team"]["full_name"]]
+            if casar(p["casa_time"], nomes, 0.7) != nomes[0] or casar(p["fora_time"], nomes, 0.7) != nomes[1]:
+                continue
+            if abs((datetime.fromisoformat(j["datetime"].replace("Z", "+00:00")) - ini).total_seconds()) > 6 * 3600:
+                continue  # os mesmos times jogam em dias seguidos
+            if _fim(j):
+                h, f = _lado(j, "home"), _lado(j, "visitor")
+                return {"home": h, "away": f} if h and f and h["score"] != f["score"] else None
+            # 4 h depois do início e ainda "em andamento": pode estar parada, confere na ESPN
+            return False if (agora or datetime.now(timezone.utc)) < ini + timedelta(hours=4) else None
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+    return None
+
+
+def avisar(enviar):
+    """Avisa quando ela para (chave recusada na hora; outras falhas, na 3ª seguida) e quando volta. Só no monitor."""
+    parou = _EST["seguidas"] >= 3 or _EST["motivo"] in ("HTTP 401", "HTTP 403")
+    if parou and not _EST["avisado"]:
+        dica = " Confira a chave BALLDONTLIE_KEY no GitHub." if _EST["motivo"] in ("HTTP 401", "HTTP 403") else ""
+        enviar("balldontlie parou de responder", f"Motivo: {_EST['motivo']}.{dica} Os resultados da NBA saem pela ESPN até ela voltar.")
+        _EST["avisado"] = True
+    elif _EST["avisado"] and not _EST["seguidas"]:
+        enviar("balldontlie voltou", "Os resultados da NBA voltaram a sair por ela.")
+        _EST["avisado"] = False

@@ -94,7 +94,7 @@ def risco_bloqueio():
                         d[campo][q] = d[campo].get(q, 0) + n
                 if c.get("ultima"):
                     d["ultimas"].append(c["ultima"])
-    l = [("", False), ("RISCO DE BLOQUEIO (Unibet, Pinnacle e ESPN):", True)]
+    l = [("", False), ("RISCO DE BLOQUEIO (Unibet, Pinnacle, ESPN e balldontlie):", True)]
     if not dias:
         return l + [("  sem medição ainda", False)]
     for f in sorted(dias):

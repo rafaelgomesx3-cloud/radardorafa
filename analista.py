@@ -1088,8 +1088,15 @@ def teve_prorrogacao(s):
 
 
 def resultado_espn(p):
-    """Resultado final de uma aposta da planilha pela ESPN: (placar_txt, ganhou/perdeu/anulada) ou None."""
-    if p.get("sport_key") == "basketball_euroleague":  # API oficial da EuroLeague no mesmo formato
+    """Resultado final de uma aposta da planilha: (placar_txt, ganhou/perdeu/anulada) ou None. NBA: balldontlie, com a ESPN de reserva;
+    EuroLeague: API oficial; o resto: ESPN."""
+    import balldontlie
+    nba = balldontlie.lados(p) if balldontlie.serve(p) else None
+    if nba is False:  # ainda não acabou
+        return None
+    if nba:
+        lados, s = nba, {}
+    elif p.get("sport_key") == "basketball_euroleague":  # API oficial da EuroLeague no mesmo formato
         g = _euroleague_jogo(p["casa_time"], p["fora_time"], p["inicio"])
         if not g or not g.get("played"):
             return None

@@ -18,6 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import acompanhar
+import balldontlie
 import barradas
 import canto_limite
 import confirmar
@@ -1928,13 +1929,14 @@ def revisar_escalacao(cfg, avisados, sh=None, agora=None):
     return r.returncode == 0
 
 
-def avisar_espn(cfg):
-    """Push no celular (não vai ao grupo do Telegram) quando a ESPN bloqueia e quando volta."""
+def avisar_fontes(cfg):
+    """Push no celular (não vai ao grupo do Telegram) quando a ESPN ou a balldontlie param e quando voltam."""
     try:
         if (cfg.get("ntfy_topico") or "").strip():
-            espn.avisar(lambda titulo, texto: bot.enviar_ntfy(cfg, [(titulo, True), (texto, False)]))
+            for fonte in (espn, balldontlie):
+                fonte.avisar(lambda titulo, texto: bot.enviar_ntfy(cfg, [(titulo, True), (texto, False)]))
     except Exception as e:
-        print(f"aviso da ESPN: {type(e).__name__}", flush=True)
+        print(f"aviso das fontes: {type(e).__name__}", flush=True)
 
 
 def salvar_saude():
@@ -2155,7 +2157,7 @@ def main(minutos):
             ult_disp = time.monotonic()
         if not pressa and time.monotonic() - ult_git > 10 * 60:
             salvar_saude()
-            avisar_espn(cfg)
+            avisar_fontes(cfg)
             guardar_no_github()
             ult_git = time.monotonic()
         t_volta, n_avisados = time.monotonic(), len(avisados)
