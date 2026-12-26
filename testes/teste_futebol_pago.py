@@ -234,6 +234,23 @@ class Futebol(unittest.TestCase):
         self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
         self.assertEqual(sum(self.olhar(60)[1] for _ in range(6)), CFG.get("futebol_pago_jogo", 4) - CFG["futebol_pago_intervalo"])
 
+    def test_jogo_equilibrado_vale_como_favorito(self):
+        lf = lambda c, f, gc, gf, a="Arsenal", b="Chelsea": aovivo.lado_favorito(CFG, {"odd_casa": c, "odd_fora": f}, gc, gf, "soccer_epl", a, b)
+        tab = [[{"time": n, "rank": i + 1, "jogos": 10} for i, n in enumerate(("Arsenal", "Brentford", "Fulham", "Everton", "Burnley", "Chelsea"))]]
+        p = mock.patch.object(aovivo.contexto, "_tabela", lambda liga: tab)
+        p.start()
+        self.addCleanup(p.stop)
+        self.assertTrue(lf(2.4, 2.9, 0, 1, b="Brentford")[2])         # grande x médio
+        self.assertTrue(lf(2.4, 2.9, 0, 1, "Fulham", "Brentford")[2])  # médio x médio
+        self.assertFalse(lf(2.4, 2.9, 0, 1, b="Burnley")[2])          # pequeno (terço de baixo) fica fora
+        self.assertEqual(lf(1.5, 6.0, 1, 0, b="Burnley")[:2], ("casa", 1.5))  # favorito de verdade segue com qualquer adversário
+        self.assertEqual(lf(2.4, 2.9, 0, 1), ("casa", 2.4, True))     # big six: vale para quem estiver perdendo
+        self.assertEqual(lf(2.4, 2.9, 2, 1), ("fora", 2.9, True))
+        self.assertEqual(lf(2.4, 2.9, 1, 1), (None, None, False))     # ninguém perde
+        self.assertEqual(lf(1.9, 4.2, 1, 0), (None, None, False))     # azarão perdendo não entra
+        self.assertEqual(lf(1.5, 6.0, 1, 0), ("casa", 1.5, False))    # com favorito, tudo como antes
+        self.assertEqual(aovivo.lado_favorito(CFG, None, 0, 1), (None, None, False))
+
     def test_confirmacao_no_intervalo(self):
         p = {"evento_id": "k1", "esporte": "Futebol", "tipo": "Intervalo", "mercado": "totals", "selecao": "Over 2.5", "sport_key": "soccer_epl", "ev": .05, "idade_justa": 300,
              "jogo": "Arsenal x Chelsea", "casa_time": "Arsenal", "fora_time": "Chelsea", "inicio": self.ini, "odd": 2.0, "stake": 50, "minuto": 45, "placar_alerta": "0 x 0"}

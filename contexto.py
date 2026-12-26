@@ -121,6 +121,19 @@ def necessidade(sport_key, time_nome):
 _NBA = {}
 
 
+def medio(sport_key, time_nome):
+    """O time está fora do terço de baixo da tabela da liga (5 jogos ou mais)? Sem tabela: False."""
+    liga = analista.ESPN.get(sport_key or "")
+    if not liga or not liga.startswith("soccer"):
+        return False
+    for g in _tabela(liga):
+        nome = achar(time_nome, [e["time"] for e in g])
+        if nome:
+            t = next(e for e in g if e["time"] == nome)
+            return t["jogos"] >= 5 and 0 < t["rank"] <= len(g) * 2 / 3
+    return False
+
+
 def necessidade_nba(time_nome):
     agora = time.monotonic()
     if "t" not in _NBA or agora - _NBA["t"] > 6 * 3600:

@@ -685,12 +685,10 @@ def checar(cfg, fav, avisados):
         pressao_tabela = minuto >= 60 and ((precisa["casa"] and gc <= gf) or (precisa["fora"] and gf <= gc))
         # favorito do pré-jogo (odds da Pinnacle guardadas antes do jogo)
         ch_fav = next((k for k, v in fav.items() if casar(casa, [v["casa"]], 0.6) and casar(fora, [v["fora"]], 0.6)), None)
-        lado_fav_pre = None
+        lado_fav_pre, equilibrado = None, False
         if ch_fav:
             fv = fav[ch_fav]
-            lado_fav_pre = "casa" if fv["odd_casa"] < fv["odd_fora"] else "fora"
-            if min(fv["odd_casa"], fv["odd_fora"]) > cfg.get("aovivo_favorito_max", 1.80):
-                lado_fav_pre = None
+            lado_fav_pre, _, equilibrado = lado_favorito(cfg, fv, gc, gf, sk, casa, fora)
         atras = "casa" if gc < gf else "fora" if gf < gc else None
         lg_espn = __import__("analista").ESPN.get(sk)
         bom_reacao, txt_reacao = futebol_perfil.reacao(lg_espn, casa if atras == "casa" else fora, atras) if atras else (False, "")
@@ -751,7 +749,7 @@ def checar(cfg, fav, avisados):
                         quem = casa if atras == "casa" else fora
                         alertas.append((_linha(cfg, e, liga, "Jogo aberto", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
                                         _msg(cfg, "🔓 Jogo aberto", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, pj, evp,
-                                             f"{quem} " + ("precisa vencer" if precisa[atras] else "era o favorito" if lado_fav_pre == atras else "costuma reagir") + " e pressiona; "
+                                             f"{quem} " + ("precisa vencer" if precisa[atras] else "perde um jogo equilibrado" if lado_fav_pre == atras and equilibrado else "era o favorito" if lado_fav_pre == atras else "costuma reagir") + " e pressiona; "
                                              + (txt_reacao + "; " if txt_reacao else "") + perf["over_txt"].split(";")[0])))
 
             # ---- GOL TARDIO: 60-80', placar aberto a 1 gol (ou empate), os dois times com gol depois dos 70' em muitos jogos
@@ -864,8 +862,8 @@ def checar(cfg, fav, avisados):
         if not chave:
             continue
         f = fav[chave]
-        lado_fav, odd_pre = ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
-        if odd_pre > cfg.get("aovivo_favorito_max", 1.80):
+        lado_fav, odd_pre, equilibrado = lado_favorito(cfg, f, gc, gf, sk, casa, fora)
+        if not lado_fav:
             continue
         if not (gc < gf if lado_fav == "casa" else gf < gc):
             continue
@@ -879,7 +877,7 @@ def checar(cfg, fav, avisados):
             motivos_fav.append("favorito sem objetivo na tabela")
         if len(motivos_fav) > 1:
             continue
-        tipo = "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
+        tipo = "EQUILIBRADO" if equilibrado else "SUPER FAVORITO" if odd_pre <= cfg.get("aovivo_super_max", 1.40) else "FAVORITO"
         time_fav = casa if lado_fav == "casa" else fora
         bo = next((b for b in e.get("betOffers", []) if b.get("criterion", {}).get("label") in ("Full Time", "Match Odds")), None)
         if not bo or len(P["h2h"]) != 3:
@@ -915,7 +913,7 @@ def checar(cfg, fav, avisados):
             avisados.append(k)
             alertas.append((_linha(cfg, e, liga, f"{tipo.capitalize()} perdendo", "h2h",
                                    (casa if s_ == "home" else fora) if s_ != "draw" else "Draw", odd, justa[s_], evp, minuto, gc, gf, mom),
-                            _msg(cfg, ("⭐ Super favorito" if tipo == "SUPER FAVORITO" else "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
+                            _msg(cfg, {"SUPER FAVORITO": "⭐ Super favorito", "EQUILIBRADO": "⚖️ Jogo equilibrado:"}.get(tipo, "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
                                  rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
     barradas.FILA += [x[0] for x in sombra[1]]
     barradas.CANDS += [x for x in sombra[1] if x[0]["tipo"] != linha_baixa.TIPO]  # a Pinnacle não tem essa linha: não gasta crédito
@@ -1009,6 +1007,23 @@ def _odd_pre(fav, casa, fora):
     """(lado do favorito do pré-jogo, odd dele) ou (None, None)."""
     f = _odds_pre(fav, casa, fora)
     return (None, None) if not f else ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
+
+
+def lado_favorito(cfg, f, gc, gf, sk="", casa="", fora=""):
+    """(lado que as regras de favorito acompanham, odd de antes do jogo, jogo equilibrado?) ou (None, None, False).
+    Com favorito (até 1.80) é ele. Sem favorito (ex.: big six), é quem está perdendo, se a odd dele era de até equilibrado_odd_max
+    (pedido do usuário, 26/12/2026). Medido em 54 mil jogos (backtest/classicos_equilibrados.py): nesses jogos quem perde reage só o que
+    a odd já previa (entre grandes e médios: empata ou vira 34%, vira 11%), por isso não ganha o bônus de _reacao; valem as mesmas travas
+    do favorito (pressão agora e valor contra a Pinnacle). Só entre times grandes (clube tradicional) e médios (fora do terço de baixo da tabela)."""
+    if not f:
+        return None, None, False
+    lado, odd = ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
+    if odd <= cfg.get("aovivo_favorito_max", 1.80):
+        return lado, odd, False
+    atras = "casa" if gc < gf else "fora" if gf < gc else None
+    if atras and f[f"odd_{atras}"] <= cfg.get("equilibrado_odd_max", 3.6) and all(futebol_perfil.camisa(sk, t) or contexto.medio(sk, t) for t in (casa, fora)):
+        return atras, f[f"odd_{atras}"], True
+    return None, None, False
 
 
 def _reacao(cfg, fav, sk, casa, fora, gc, gf):
@@ -1109,8 +1124,7 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     perf = perfil_times(liga, casa, fora)
     reage = False
     if atras:  # mesma conta de checar(): quem perde precisa, era o favorito ou costuma reagir
-        lado, odd_pre = _odd_pre(fav, casa, fora)
-        era = lado == atras and odd_pre <= cfg.get("aovivo_favorito_max", 1.80)
+        era = lado_favorito(cfg, _odds_pre(fav, casa, fora), gc, gf, sk, casa, fora)[0] == atras
         reage = bool(atras in precisa or era or (abs(gc - gf) == 1 and futebol_perfil.reacao(__import__("analista").ESPN.get(sk), casa if atras == "casa" else fora, atras)[0]))
     if intervalo and not ((perf and perf["over"]) or reage):
         return None
