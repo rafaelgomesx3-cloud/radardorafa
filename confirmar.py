@@ -174,7 +174,7 @@ def tentar(cfg, cands, plan, pre=()):
             continue
         if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan) or bot.over15_antes(p, list(pre) + plan) or bot.contra_aberta(p, list(pre) + plan + [o[0] for o in out]):
             continue
-        if fut and p.get("tipo") == "Intervalo" and p["selecao"] != "Over 1.5":
+        if fut and (p.get("tipo") == "Over à frente" or p.get("tipo") == "Intervalo" and p["selecao"] != "Over 1.5"):
             p["confirmacao"] = "intervalo: crédito só para Over 1.5"  # pedido do usuário, 26/12/2026
             continue
         if not bot.contra_pontos_pre(cfg, p, pre)[1]:

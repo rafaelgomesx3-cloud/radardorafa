@@ -31,7 +31,7 @@ class Prioridade(unittest.TestCase):
         self.assertEqual([x[0]["ev"] for x in pr.ordenar([(a, ["m"]), (b, ["m"]), (c, [])])], [0.05, 0.09, 0.10])
         self.assertEqual(pr.ordenar([]), [])
 
-    def despacha(self, al):
+    def despacha(self, al, av=None):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
         t, env = Path(t.name), []
@@ -39,7 +39,8 @@ class Prioridade(unittest.TestCase):
                         (bot, "ler_planilha", lambda: []), (bot, "enviar", lambda cfg, l, push=None: env.append(l))):
             self.addCleanup(setattr, m, n, getattr(m, n))
             setattr(m, n, v)
-        saiu = aovivo.despachar(CFG, al, [])
+        aovivo.VOLTA[0] = 0
+        saiu = aovivo.despachar(CFG, al, [] if av is None else av)
         return saiu, env, json.loads((t / "q.json").read_text(encoding="utf-8")) if (t / "q.json").exists() else []
 
     def test_com_dinheiro_saem_os_dois(self):
@@ -54,6 +55,16 @@ class Prioridade(unittest.TestCase):
         saiu, _, q = self.despacha([(ap("escanteios_time", 0.10, 290, sel="A Over 5.5", minuto=30), m), (ap("totals", 0.05, 290, minuto=30), m)])
         self.assertEqual([(p["mercado"], p["stake"]) for p in saiu], [("totals", 290)])
         self.assertEqual([(p["mercado"], p["filtro"]) for p in q], [("escanteios_time", pr.FILTRO_TETO)])
+
+    def test_barrada_devolve_a_vez(self):
+        m = [("x", True), ("EV 5.0% · R$ 290", False)]
+        av = ["1|gols|Over|0-1", "1|escanteios_time", "1|escanteios_time|A 5.5", "2|gols|Over|0-0", "q|1|x"]
+        self.despacha([(ap("escanteios_time", 0.10, 290, sel="A Over 5.5", minuto=30), m), (ap("totals", 0.05, 290, minuto=30), m)], av)
+        self.assertEqual([k for k in av if not k.startswith("q|")], ["1|gols|Over|0-1", "2|gols|Over|0-0"])   # canto barrado pelo teto: livre; o gol saiu: segue marcado
+        self.assertIn("q|1|x", av)
+        av = ["1|gols|Over|0-1"]
+        self.despacha([(ap("totals", 0.05), m), (ap("totals", 0.05, sel="Over 1.5", odd=3.0), m)], av)
+        self.assertEqual([k for k in av if not k.startswith("q|")], ["1|gols|Over|0-1"])                       # um do mesmo assunto saiu: não repete
 
     def test_primeiro_tempo_nao_usa_a_cota_toda(self):
         livre = lambda minuto, *ja, **k: bot.livre_aovivo(CFG, ap("totals", 0.05, minuto=minuto, **k), [], list(ja))

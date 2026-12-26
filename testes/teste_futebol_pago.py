@@ -257,6 +257,9 @@ class Futebol(unittest.TestCase):
         with mock.patch.object(confirmar.bot, "contra_aberta", lambda *a: None):
             self.assertEqual(confirmar.tentar(CFG, [(p, [("x", False)])], []), [])
         self.assertIn("só para Over 1.5", p["confirmacao"])
+        p.update(tipo="Over à frente", selecao="Over 1.5")
+        with mock.patch.object(confirmar.bot, "contra_aberta", lambda *a: None):
+            self.assertEqual(confirmar.tentar(CFG, [(p, [("x", False)])], []), [])   # não gasta crédito nem volta para a aposta cheia
         self.assertFalse([c for c in self.q if c.endswith("/odds")])
 
 

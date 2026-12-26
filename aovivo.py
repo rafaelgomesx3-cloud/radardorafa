@@ -602,7 +602,21 @@ def _liga_de(ev):
     return next((n for c, n in CAMINHOS.items() if caminho == c or caminho.endswith("/" + c.split("/", 1)[1])), None)
 
 
+VOLTA = [0]  # onde começam, em avisados, as chaves marcadas nesta volta
+
+
+def devolver_vez(avisados, barradas_, enviadas):
+    """O alerta de futebol barrado no último passo (teto, aposta contrária, Over 1.5 já dado, odd alta) não gasta a vez do jogo: suas chaves
+    saem de avisados e outro alerta ainda pode sair no mesmo placar ou tempo. Não mexe se um do mesmo jogo e assunto saiu nesta volta."""
+    ja = {(p["evento_id"], prioridade.assunto(p)) for p in enviadas}
+    livres = {(p["evento_id"], prioridade.assunto(p)) for p in barradas_ if p.get("esporte") == "Futebol" and p.get("tipo") != "Canto limite"} - ja
+    if livres:
+        dono = lambda k: ("k" + k.split("|", 1)[0], "canto" if "|escanteios" in k else "gol")
+        avisados[VOLTA[0]:] = [k for k in avisados[VOLTA[0]:] if k.startswith("q|") or dono(k) not in livres]
+
+
 def checar(cfg, fav, avisados):
+    VOLTA[0] = len(avisados)
     _K_VOLTA.clear()
     if agenda.pular_futebol(cfg):  # nenhum jogo das ligas perto de começar: a lista é lida só de tempos em tempos
         return []
@@ -1631,6 +1645,7 @@ def despachar(cfg, al, avisados):
     Devolve as linhas que saíram."""
     if not al:
         return []
+    pedidas = [x[0] for x in al]
     al, altas = odd_alta.separar(cfg, al)
     for linha, _ in altas:
         print(f"{odd_alta.FILTRO}, sem alerta: {linha['jogo']} {linha['selecao']} @ {linha['odd']}", flush=True)
@@ -1719,6 +1734,8 @@ def despachar(cfg, al, avisados):
         enviadas.append(linha)
         coletor.somar("alertas", f"{linha.get('esporte', 'outro')}, " + ("confirmação paga" if linha.get("confirmada") else "preço novo" if linha.get("idade_justa") is not None else "sem Pinnacle"))
         print(" | ".join(t for t, _ in linhas if t), flush=True)
+    saiu = {(p["evento_id"], p["mercado"], p["selecao"]) for p in enviadas}
+    devolver_vez(avisados, [p for p in pedidas if (p["evento_id"], p["mercado"], p["selecao"]) not in saiu], enviadas)
     salvar_av(plan)
     AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
     return enviadas
