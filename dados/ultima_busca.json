@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-26T15:01:54.904556+00:00",
  "demo": false,
- "eventos_analisados": 33,
+ "eventos_analisados": 47,
  "esportes": [],
  "apostas": [
   {
@@ -19,186 +19,14 @@
    "fora_time": "Indiana Pacers",
    "origem": "coletor",
    "mercado": "pontos_1t",
-   "selecao": "Over 114.5",
-   "odd": 2.1,
-   "odd_justa": 1.982,
-   "prob": 0.5045,
-   "ev": 0.0594,
-   "stake": 134.93,
-   "stake_pct": 0.0135,
-   "unidades": 1.35,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 114.5": 2.03,
-     "Under 114.5": 1.826
-    },
-    "prob_justa": {
-     "Over 114.5": 0.5045,
-     "Under 114.5": 0.4955
-    },
-    "melhores": {
-     "Over 114.5": {
-      "odd": 2.1,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 114.5": {
-      "odd": 1.68,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 117.0,
-     "prob_over_perfil": 0.5791
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0078,
-   "analise": {
-    "p_mercado": 0.4725,
-    "p_modelo": null,
-    "p_final": 0.4725,
-    "ev_ajustado": -0.0078,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
-      "Indiana Pacers vem em excelente momento com 7 vitórias nos últimos 10 jogos e busca consolidar vaga no play-in [ESPN]",
-      "Desfalques de Tyrese Haliburton (Pacers) e Darryn Peterson (Jazz) confirmados por lesão [ESPN]"
-     ],
-     "analise": "O confronto apresenta ritmo acelerado (101.4 posses projetadas) entre a frágil defesa do Utah Jazz e o ataque eficiente do Indiana Pacers. O Pacers mantém forte momento (7V-3D nos últimos 10) e necessita da vitória na briga pelos playoffs do Leste. Apesar da tendência de pontuação nos períodos iniciais, as cotações atuais da Unibet estão ajustadas ao mercado e não oferecem EV positivo mínimo de +2%.",
-     "desfalques": {
-      "Utah Jazz": [
-       "Darryn Peterson",
-       "Josh Green"
-      ],
-      "Indiana Pacers": [
-       "Tyrese Haliburton",
-       "Quenton Jackson",
-       "Ben Sheppard"
-      ]
-     },
-     "desfalques_principais": {
-      "Utah Jazz": [
-       "Darryn Peterson"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "pequena",
-      "superior": "indiana pacers",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.1,
-     "prob_final": 0.471,
-     "veredito": "APOSTAR SE A ODD FOR >= 2.17",
-     "odd_minima": 2.17,
-     "resumo": "Linha com probabilidade Sem valor (47.1%), sem valor nesta odd.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-26T15:03:36.696373+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [
-     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
-     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
-    ],
-    "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?",
-     "Utah: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
-     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
-     "Utah Jazz: Josh Green - Out (Ankle)",
-     "Utah Jazz: Darryn Peterson - Out (Groin)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
-     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
-     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
-     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
-     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
-     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
-     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
-     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
-     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
-     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
-    ],
-    "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
-    "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
-    ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
-    ],
-    "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
-    ]
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Utah Jazz x Indiana Pacers",
-   "inicio": "2026-12-26T22:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754253",
-   "sport_key": "basketball_nba",
-   "casa_time": "Utah Jazz",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
    "selecao": "Over 112.5",
-   "odd": 1.85,
+   "odd": 1.86,
    "odd_justa": 1.746,
    "prob": 0.5726,
-   "ev": 0.0594,
-   "stake": 174.65,
-   "stake_pct": 0.0175,
-   "unidades": 1.75,
+   "ev": 0.0651,
+   "stake": 189.26,
+   "stake_pct": 0.0189,
+   "unidades": 1.89,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
@@ -212,7 +40,7 @@
     },
     "melhores": {
      "Over 112.5": {
-      "odd": 1.85,
+      "odd": 1.86,
       "casa": "Unibet (Kambi)"
      },
      "Under 112.5": {
@@ -229,12 +57,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.0057,
+   "ev_copia": 0.0111,
    "analise": {
     "p_mercado": 0.5436,
     "p_modelo": null,
     "p_final": 0.5436,
-    "ev_ajustado": 0.0057,
+    "ev_ajustado": 0.0111,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
@@ -867,6 +695,1078 @@
   {
    "esporte": "Basquete",
    "liga": "NBA",
+   "jogo": "Utah Jazz x Indiana Pacers",
+   "inicio": "2026-12-26T22:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754253",
+   "sport_key": "basketball_nba",
+   "casa_time": "Utah Jazz",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 114.5",
+   "odd": 2.08,
+   "odd_justa": 1.982,
+   "prob": 0.5045,
+   "ev": 0.0493,
+   "stake": 114.08,
+   "stake_pct": 0.0114,
+   "unidades": 1.14,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 114.5": 2.03,
+     "Under 114.5": 1.826
+    },
+    "prob_justa": {
+     "Over 114.5": 0.5045,
+     "Under 114.5": 0.4955
+    },
+    "melhores": {
+     "Over 114.5": {
+      "odd": 2.08,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 114.5": {
+      "odd": 1.68,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 117.0,
+     "prob_over_perfil": 0.5791
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0172,
+   "analise": {
+    "p_mercado": 0.4725,
+    "p_modelo": null,
+    "p_final": 0.4725,
+    "ev_ajustado": -0.0172,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
+      "Indiana Pacers vem em excelente momento com 7 vitórias nos últimos 10 jogos e busca consolidar vaga no play-in [ESPN]",
+      "Desfalques de Tyrese Haliburton (Pacers) e Darryn Peterson (Jazz) confirmados por lesão [ESPN]"
+     ],
+     "analise": "O confronto apresenta ritmo acelerado (101.4 posses projetadas) entre a frágil defesa do Utah Jazz e o ataque eficiente do Indiana Pacers. O Pacers mantém forte momento (7V-3D nos últimos 10) e necessita da vitória na briga pelos playoffs do Leste. Apesar da tendência de pontuação nos períodos iniciais, as cotações atuais da Unibet estão ajustadas ao mercado e não oferecem EV positivo mínimo de +2%.",
+     "desfalques": {
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green"
+      ],
+      "Indiana Pacers": [
+       "Tyrese Haliburton",
+       "Quenton Jackson",
+       "Ben Sheppard"
+      ]
+     },
+     "desfalques_principais": {
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "pequena",
+      "superior": "indiana pacers",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.471,
+     "veredito": "APOSTAR SE A ODD FOR >= 2.17",
+     "odd_minima": 2.17,
+     "resumo": "Linha com probabilidade Sem valor (47.1%), sem valor nesta odd.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-26T15:03:36.696373+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
+     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Utah: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
+     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
+     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
+     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
+     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
+     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
+     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
+     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
+     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
+     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
+     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
+    ],
+    "basq_eficiencia": [
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
+     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 219.5",
+   "odd": 1.92,
+   "odd_justa": 1.832,
+   "prob": 0.5459,
+   "ev": 0.0481,
+   "stake": 130.76,
+   "stake_pct": 0.0131,
+   "unidades": 1.31,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 219.5": 1.847,
+     "Under 219.5": 2.03
+    },
+    "prob_justa": {
+     "Over 219.5": 0.5244,
+     "Under 219.5": 0.4756
+    },
+    "melhores": {
+     "Over 219.5": {
+      "odd": 1.92,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 219.5": {
+      "odd": 1.89,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.596
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.0069,
+   "analise": {
+    "p_mercado": 0.5244,
+    "p_modelo": null,
+    "p_final": 0.5244,
+    "ev_ajustado": 0.0069,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.92,
+     "prob_final": 0.517,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.98,
+     "resumo": "Sem valor nesta odd (Marginal, EV -0.6%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493638+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [25/12 | NBA.com] All Possessions: Golden State Warriors @ LA Clippers",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "fonte": "ESPN (basketball/nba)"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 218.5",
+   "odd": 1.84,
+   "odd_justa": 1.757,
+   "prob": 0.5691,
+   "ev": 0.0472,
+   "stake": 140.46,
+   "stake_pct": 0.014,
+   "unidades": 1.4,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 218.5": 1.769,
+     "Under 218.5": 2.13
+    },
+    "prob_justa": {
+     "Over 218.5": 0.5479,
+     "Under 218.5": 0.4521
+    },
+    "melhores": {
+     "Over 218.5": {
+      "odd": 1.84,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 218.5": {
+      "odd": 1.97,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.6187
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.0081,
+   "analise": {
+    "p_mercado": 0.5479,
+    "p_modelo": null,
+    "p_final": 0.5479,
+    "ev_ajustado": 0.0081,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Clippers com 4 titulares fora, incluindo Darius Garland (principal) – fonte ESPN",
+      "Grizzlies com 4 jogadores fora, mas sem perder principais pontuadores – fonte ESPN",
+      "Grizzlies forte como visitante (12-3) e em boa forma recente – fonte ESPN"
+     ],
+     "analise": "Os Clippers chegam ao jogo com graves desfalques, perdendo o armador titular e outros três titulares, o que reduz consideravelmente seu potencial ofensivo. Os Grizzlies, por outro lado, vêm de boa fase, com forte desempenho fora de casa e sem perder seus principais pontuadores. A projeção de pontos total (224) deve ser reduzida, tornando os mercados de over desfavoráveis. Nenhuma das linhas analisadas apresenta EV positivo suficiente para apostar.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.84,
+     "prob_final": 0.48,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Desfalques dos Clippers reduzem chance de over 218.5; EV negativo",
+     "fato_contra": "Desfalques de 4 titulares dos Clippers, incluindo Darius Garland (principal) – fonte ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-26T16:17:30.526778+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [25/12 | NBA.com] All Possessions: Golden State Warriors @ LA Clippers",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "fonte": "ESPN (basketball/nba)"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 221.5",
+   "odd": 2.1,
+   "odd_justa": 2.008,
+   "prob": 0.4979,
+   "ev": 0.0456,
+   "stake": 103.59,
+   "stake_pct": 0.0104,
+   "unidades": 1.04,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 221.5": 2.03,
+     "Under 221.5": 1.847
+    },
+    "prob_justa": {
+     "Over 221.5": 0.4756,
+     "Under 221.5": 0.5244
+    },
+    "melhores": {
+     "Over 221.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 221.5": {
+      "odd": 1.73,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.5499
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0012,
+   "analise": {
+    "p_mercado": 0.4756,
+    "p_modelo": null,
+    "p_final": 0.4756,
+    "ev_ajustado": -0.0012,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.47,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.17,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -1.3%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493647+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [25/12 | NBA.com] All Possessions: Golden State Warriors @ LA Clippers",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "fonte": "ESPN (basketball/nba)"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 222.5",
+   "odd": 2.2,
+   "odd_justa": 2.105,
+   "prob": 0.4751,
+   "ev": 0.0452,
+   "stake": 94.24,
+   "stake_pct": 0.0094,
+   "unidades": 0.94,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 222.5": 2.13,
+     "Under 222.5": 1.775
+    },
+    "prob_justa": {
+     "Over 222.5": 0.4531,
+     "Under 222.5": 0.5469
+    },
+    "melhores": {
+     "Over 222.5": {
+      "odd": 2.2,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 222.5": {
+      "odd": 1.68,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.5266
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0033,
+   "analise": {
+    "p_mercado": 0.4531,
+    "p_modelo": null,
+    "p_final": 0.4531,
+    "ev_ajustado": -0.0033,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.2,
+     "prob_final": 0.446,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.29,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -1.9%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493657+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [25/12 | NBA.com] All Possessions: Golden State Warriors @ LA Clippers",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "fonte": "ESPN (basketball/nba)"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 220.5",
+   "odd": 2.0,
+   "odd_justa": 1.916,
+   "prob": 0.5219,
+   "ev": 0.0439,
+   "stake": 109.66,
+   "stake_pct": 0.011,
+   "unidades": 1.1,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 220.5": 1.943,
+     "Under 220.5": 1.943
+    },
+    "prob_justa": {
+     "Over 220.5": 0.5,
+     "Under 220.5": 0.5
+    },
+    "melhores": {
+     "Over 220.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 220.5": {
+      "odd": 1.82,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.5731
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0,
+   "analise": {
+    "p_mercado": 0.5,
+    "p_modelo": null,
+    "p_final": 0.5,
+    "ev_ajustado": -0.0,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.0,
+     "prob_final": 0.493,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.07,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -1.4%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493652+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [25/12 | NBA.com] All Possessions: Golden State Warriors @ LA Clippers",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "fonte": "ESPN (basketball/nba)"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
    "jogo": "Brooklyn Nets x New Orleans Pelicans",
    "inicio": "2026-12-26T23:00:00Z",
    "casa": "Unibet (Kambi)",
@@ -1206,51 +2106,51 @@
    "casa_time": "LA Clippers",
    "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 219.5",
-   "odd": 1.92,
-   "odd_justa": 1.848,
-   "prob": 0.5411,
-   "ev": 0.0389,
-   "stake": 105.63,
-   "stake_pct": 0.0106,
-   "unidades": 1.06,
+   "mercado": "pontos_q1_time",
+   "selecao": "Memphis Grizzlies Under 29.5",
+   "odd": 2.02,
+   "odd_justa": 1.958,
+   "prob": 0.5107,
+   "ev": 0.0317,
+   "stake": 77.66,
+   "stake_pct": 0.0078,
+   "unidades": 0.78,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 219.5": 1.869,
-     "Under 219.5": 2.0
+     "Memphis Grizzlies Over 29.5": 1.892,
+     "Memphis Grizzlies Under 29.5": 1.943
     },
     "prob_justa": {
-     "Over 219.5": 0.5175,
-     "Under 219.5": 0.4825
+     "Memphis Grizzlies Over 29.5": 0.4893,
+     "Memphis Grizzlies Under 29.5": 0.5107
     },
     "melhores": {
-     "Over 219.5": {
-      "odd": 1.92,
+     "Memphis Grizzlies Over 29.5": {
+      "odd": 1.72,
       "casa": "Unibet (Kambi)"
      },
-     "Under 219.5": {
-      "odd": 1.89,
+     "Memphis Grizzlies Under 29.5": {
+      "odd": 2.02,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 223.6,
-     "prob_over_perfil": 0.596
+     "pontos_esperados": 28.7,
+     "prob_over_perfil": 0.448
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0066,
+   "ev_copia": -0.0037,
    "analise": {
-    "p_mercado": 0.5175,
+    "p_mercado": 0.4931,
     "p_modelo": null,
-    "p_final": 0.5175,
-    "ev_ajustado": -0.0064,
+    "p_final": 0.4931,
+    "ev_ajustado": -0.004,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -1320,776 +2220,13 @@
      "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
      "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
      "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
+     "[alta] [25/12 | NBA.com] All Possessions: Golden State Warriors @ LA Clippers",
      "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
      "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
      "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
      "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
      "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
-      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
-      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
-     ],
-     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
-     "desfalques": {
-      "LA Clippers": [
-       "Darius Garland",
-       "Bradley Beal",
-       "Isaiah Jackson",
-       "Jordan Miller"
-      ],
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {
-      "LA Clippers": [
-       "Darius Garland"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "memphis grizzlies",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.92,
-     "prob_final": 0.517,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.98,
-     "resumo": "Sem valor nesta odd (Marginal, EV -0.6%).",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T15:43:37.493638+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "LA Clippers x Memphis Grizzlies",
-   "inicio": "2026-12-27T03:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754331",
-   "sport_key": "basketball_nba",
-   "casa_time": "LA Clippers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 218.5",
-   "odd": 1.84,
-   "odd_justa": 1.773,
-   "prob": 0.5641,
-   "ev": 0.038,
-   "stake": 113.1,
-   "stake_pct": 0.0113,
-   "unidades": 1.13,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 218.5": 1.793,
-     "Under 218.5": 2.1
-    },
-    "prob_justa": {
-     "Over 218.5": 0.5408,
-     "Under 218.5": 0.4592
-    },
-    "melhores": {
-     "Over 218.5": {
-      "odd": 1.84,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 218.5": {
-      "odd": 1.97,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 223.6,
-     "prob_over_perfil": 0.6187
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0053,
-   "analise": {
-    "p_mercado": 0.5408,
-    "p_modelo": null,
-    "p_final": 0.5408,
-    "ev_ajustado": -0.005,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
-     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "LA Clippers: Darius Garland - Out (Ankle)",
-     "LA Clippers: Isaiah Jackson - Out (Illness)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
-     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
-     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
-    ],
-    "basq_principais": [
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
-     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
-     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
-    ],
-    "basq_quartos": [
-     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
-     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
-     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
-     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
-     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
-      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
-      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
-     ],
-     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
-     "desfalques": {
-      "LA Clippers": [
-       "Darius Garland",
-       "Bradley Beal",
-       "Isaiah Jackson",
-       "Jordan Miller"
-      ],
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {
-      "LA Clippers": [
-       "Darius Garland"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "memphis grizzlies",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.84,
-     "prob_final": 0.541,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.89,
-     "resumo": "Sem valor nesta odd (Marginal, EV -0.5%).",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T15:43:37.493620+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "LA Clippers x Memphis Grizzlies",
-   "inicio": "2026-12-27T03:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754331",
-   "sport_key": "basketball_nba",
-   "casa_time": "LA Clippers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 221.5",
-   "odd": 2.1,
-   "odd_justa": 2.024,
-   "prob": 0.494,
-   "ev": 0.0375,
-   "stake": 85.16,
-   "stake_pct": 0.0085,
-   "unidades": 0.85,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 221.5": 2.05,
-     "Under 221.5": 1.826
-    },
-    "prob_justa": {
-     "Over 221.5": 0.4701,
-     "Under 221.5": 0.5299
-    },
-    "melhores": {
-     "Over 221.5": {
-      "odd": 2.1,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 221.5": {
-      "odd": 1.73,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 223.6,
-     "prob_over_perfil": 0.5499
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0128,
-   "analise": {
-    "p_mercado": 0.4701,
-    "p_modelo": null,
-    "p_final": 0.4701,
-    "ev_ajustado": -0.0128,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
-     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "LA Clippers: Darius Garland - Out (Ankle)",
-     "LA Clippers: Isaiah Jackson - Out (Illness)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
-     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
-     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
-    ],
-    "basq_principais": [
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
-     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
-     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
-    ],
-    "basq_quartos": [
-     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
-     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
-     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
-     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
-     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
-      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
-      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
-     ],
-     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
-     "desfalques": {
-      "LA Clippers": [
-       "Darius Garland",
-       "Bradley Beal",
-       "Isaiah Jackson",
-       "Jordan Miller"
-      ],
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {
-      "LA Clippers": [
-       "Darius Garland"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "memphis grizzlies",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.1,
-     "prob_final": 0.47,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.17,
-     "resumo": "Sem valor nesta odd (Sem valor, EV -1.3%).",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T15:43:37.493647+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "LA Clippers x Memphis Grizzlies",
-   "inicio": "2026-12-27T03:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754331",
-   "sport_key": "basketball_nba",
-   "casa_time": "LA Clippers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 222.5",
-   "odd": 2.2,
-   "odd_justa": 2.127,
-   "prob": 0.4701,
-   "ev": 0.0343,
-   "stake": 71.39,
-   "stake_pct": 0.0071,
-   "unidades": 0.71,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 222.5": 2.16,
-     "Under 222.5": 1.751
-    },
-    "prob_justa": {
-     "Over 222.5": 0.4459,
-     "Under 222.5": 0.5541
-    },
-    "melhores": {
-     "Over 222.5": {
-      "odd": 2.2,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 222.5": {
-      "odd": 1.68,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 223.6,
-     "prob_over_perfil": 0.5266
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0186,
-   "analise": {
-    "p_mercado": 0.4459,
-    "p_modelo": null,
-    "p_final": 0.4459,
-    "ev_ajustado": -0.019,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
-     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "LA Clippers: Darius Garland - Out (Ankle)",
-     "LA Clippers: Isaiah Jackson - Out (Illness)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
-     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
-     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
-    ],
-    "basq_principais": [
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
-     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
-     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
-    ],
-    "basq_quartos": [
-     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
-     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
-     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
-     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
-     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
-      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
-      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
-     ],
-     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
-     "desfalques": {
-      "LA Clippers": [
-       "Darius Garland",
-       "Bradley Beal",
-       "Isaiah Jackson",
-       "Jordan Miller"
-      ],
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {
-      "LA Clippers": [
-       "Darius Garland"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "memphis grizzlies",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.2,
-     "prob_final": 0.446,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.29,
-     "resumo": "Sem valor nesta odd (Sem valor, EV -1.9%).",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T15:43:37.493657+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "LA Clippers x Memphis Grizzlies",
-   "inicio": "2026-12-27T03:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754331",
-   "sport_key": "basketball_nba",
-   "casa_time": "LA Clippers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 220.5",
-   "odd": 2.0,
-   "odd_justa": 1.934,
-   "prob": 0.517,
-   "ev": 0.034,
-   "stake": 85.1,
-   "stake_pct": 0.0085,
-   "unidades": 0.85,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 220.5": 1.97,
-     "Under 220.5": 1.917
-    },
-    "prob_justa": {
-     "Over 220.5": 0.493,
-     "Under 220.5": 0.507
-    },
-    "melhores": {
-     "Over 220.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 220.5": {
-      "odd": 1.82,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 223.6,
-     "prob_over_perfil": 0.5731
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0143,
-   "analise": {
-    "p_mercado": 0.493,
-    "p_modelo": null,
-    "p_final": 0.493,
-    "ev_ajustado": -0.014,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
-     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "LA Clippers: Darius Garland - Out (Ankle)",
-     "LA Clippers: Isaiah Jackson - Out (Illness)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
-     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
-     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
-    ],
-    "basq_principais": [
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
-     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
-     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
-    ],
-    "basq_quartos": [
-     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
-     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
-     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
-     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
-     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
-      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
-      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
-     ],
-     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
-     "desfalques": {
-      "LA Clippers": [
-       "Darius Garland",
-       "Bradley Beal",
-       "Isaiah Jackson",
-       "Jordan Miller"
-      ],
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {
-      "LA Clippers": [
-       "Darius Garland"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "memphis grizzlies",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.0,
-     "prob_final": 0.493,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.07,
-     "resumo": "Sem valor nesta odd (Sem valor, EV -1.4%).",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T15:43:37.493652+00:00",
-    "com_escalacao": false
+    ]
    }
   },
   {
@@ -2108,13 +2245,13 @@
    "origem": "coletor",
    "mercado": "pontos_q1",
    "selecao": "Over 55.5",
-   "odd": 1.72,
+   "odd": 1.71,
    "odd_justa": 1.664,
    "prob": 0.6011,
-   "ev": 0.0339,
-   "stake": 117.59,
-   "stake_pct": 0.0118,
-   "unidades": 1.18,
+   "ev": 0.0279,
+   "stake": 98.08,
+   "stake_pct": 0.0098,
+   "unidades": 0.98,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
@@ -2128,11 +2265,11 @@
     },
     "melhores": {
      "Over 55.5": {
-      "odd": 1.72,
+      "odd": 1.71,
       "casa": "Unibet (Kambi)"
      },
      "Under 55.5": {
-      "odd": 2.02,
+      "odd": 2.05,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -2145,12 +2282,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0268,
+   "ev_copia": -0.0325,
    "analise": {
     "p_mercado": 0.5658,
     "p_modelo": null,
     "p_final": 0.5658,
-    "ev_ajustado": -0.0268,
+    "ev_ajustado": -0.0325,
     "selo": "descartada",
     "parecer": {
      "fatos_chave": [
@@ -2278,127 +2415,52 @@
    "casa_time": "LA Clippers",
    "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "pontos_q1_time",
-   "selecao": "LA Clippers Over 27.5",
-   "odd": 2.02,
-   "odd_justa": 1.966,
-   "prob": 0.5087,
-   "ev": 0.0276,
-   "stake": 67.67,
+   "mercado": "pontos_1t_time",
+   "selecao": "LA Clippers Over 54.5",
+   "odd": 1.98,
+   "odd_justa": 1.929,
+   "prob": 0.5185,
+   "ev": 0.0266,
+   "stake": 67.89,
    "stake_pct": 0.0068,
    "unidades": 0.68,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "LA Clippers Over 27.5": 2.0,
-     "LA Clippers Under 27.5": 1.84
+     "LA Clippers Over 54.5": 1.961,
+     "LA Clippers Under 54.5": 1.892
     },
     "prob_justa": {
-     "LA Clippers Over 27.5": 0.5087,
-     "LA Clippers Under 27.5": 0.4913
+     "LA Clippers Over 54.5": 0.5185,
+     "LA Clippers Under 54.5": 0.4815
     },
     "melhores": {
-     "LA Clippers Over 27.5": {
-      "odd": 2.02,
+     "LA Clippers Over 54.5": {
+      "odd": 1.98,
       "casa": "Unibet (Kambi)"
      },
-     "LA Clippers Under 27.5": {
-      "odd": 1.73,
+     "LA Clippers Under 54.5": {
+      "odd": 1.74,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 28.8,
-     "prob_over_perfil": 0.5798
+     "pontos_esperados": 56.4,
+     "prob_over_perfil": 0.5833
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0339,
+   "ev_copia": -0.0284,
    "analise": {
-    "p_mercado": 0.4783,
+    "p_mercado": 0.4907,
     "p_modelo": null,
-    "p_final": 0.4783,
-    "ev_ajustado": -0.0339,
+    "p_final": 0.4907,
+    "ev_ajustado": -0.0284,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
-     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "LA Clippers: Darius Garland - Out (Ankle)",
-     "LA Clippers: Isaiah Jackson - Out (Illness)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
-     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
-     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
-    ],
-    "basq_principais": [
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
-     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
-     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
-    ],
-    "basq_quartos": [
-     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
-     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
-     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
-     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
-     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
-    ],
     "parecer": {
      "fatos_chave": [
       "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
@@ -2431,17 +2493,92 @@
       "superior": "memphis grizzlies",
       "importancia": "media"
      },
-     "odd_analisada": 2.02,
-     "prob_final": 0.478,
+     "odd_analisada": 1.98,
+     "prob_final": 0.487,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.14,
-     "resumo": "Sem valor nesta odd (Sem valor, EV -3.4%).",
+     "odd_minima": 2.1,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -3.5%).",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T15:43:37.493661+00:00",
-    "com_escalacao": false
+    "analisado_em": "2026-12-26T15:43:37.493665+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [25/12 | NBA.com] All Possessions: Golden State Warriors @ LA Clippers",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "fonte": "ESPN (basketball/nba)"
    }
   },
   {
@@ -2625,368 +2762,16 @@
      "Toronto Raptors, últimos 10: 4V, ritmo 99.3 (temporada 99.4), ataque 109.4 (111.6), defesa 115.8 (112.7) por 100 posses, eFG 49.2% (sofre 57.6%), total médio 223.7 pts"
     ]
    }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "LA Clippers x Memphis Grizzlies",
-   "inicio": "2026-12-27T03:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754331",
-   "sport_key": "basketball_nba",
-   "casa_time": "LA Clippers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "pontos_1t_time",
-   "selecao": "LA Clippers Over 54.5",
-   "odd": 1.98,
-   "odd_justa": 1.937,
-   "prob": 0.5162,
-   "ev": 0.0221,
-   "stake": 56.31,
-   "stake_pct": 0.0056,
-   "unidades": 0.56,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "LA Clippers Over 54.5": 1.97,
-     "LA Clippers Under 54.5": 1.877
-    },
-    "prob_justa": {
-     "LA Clippers Over 54.5": 0.5162,
-     "LA Clippers Under 54.5": 0.4838
-    },
-    "melhores": {
-     "LA Clippers Over 54.5": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     },
-     "LA Clippers Under 54.5": {
-      "odd": 1.74,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 56.4,
-     "prob_over_perfil": 0.5833
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0258,
-   "analise": {
-    "p_mercado": 0.4874,
-    "p_modelo": null,
-    "p_final": 0.4874,
-    "ev_ajustado": -0.0349,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
-     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "LA Clippers: Darius Garland - Out (Ankle)",
-     "LA Clippers: Isaiah Jackson - Out (Illness)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
-     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
-     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
-    ],
-    "basq_principais": [
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
-     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
-     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
-    ],
-    "basq_quartos": [
-     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
-     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
-     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
-     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
-     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
-     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
-      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
-      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
-     ],
-     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
-     "desfalques": {
-      "LA Clippers": [
-       "Darius Garland",
-       "Bradley Beal",
-       "Isaiah Jackson",
-       "Jordan Miller"
-      ],
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {
-      "LA Clippers": [
-       "Darius Garland"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "memphis grizzlies",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.98,
-     "prob_final": 0.487,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.1,
-     "resumo": "Sem valor nesta odd (Sem valor, EV -3.5%).",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2026-12-26T15:43:37.493665+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Dallas Mavericks x Phoenix Suns",
-   "inicio": "2026-12-27T01:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754329",
-   "sport_key": "basketball_nba",
-   "casa_time": "Dallas Mavericks",
-   "fora_time": "Phoenix Suns",
-   "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "Phoenix Suns +4.5",
-   "odd": 1.77,
-   "odd_justa": 1.734,
-   "prob": 0.5766,
-   "ev": 0.0207,
-   "stake": 67.1,
-   "stake_pct": 0.0067,
-   "unidades": 0.67,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Dallas Mavericks -4.5": 2.27,
-     "Phoenix Suns +4.5": 1.684
-    },
-    "prob_justa": {
-     "Dallas Mavericks -4.5": 0.4234,
-     "Phoenix Suns +4.5": 0.5766
-    },
-    "melhores": {
-     "Dallas Mavericks -4.5": {
-      "odd": 2.06,
-      "casa": "Unibet (Kambi)"
-     },
-     "Phoenix Suns +4.5": {
-      "odd": 1.77,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.006,
-   "analise": {
-    "p_mercado": 0.5766,
-    "p_modelo": null,
-    "p_final": 0.5766,
-    "ev_ajustado": 0.0207,
-    "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Dallas Mavericks: 2026-12-17 W 124-118 fora vs Brooklyn Nets; 2026-12-18 L 111-108 fora vs Philadelphia 76ers; 2026-12-20 W 128-107 casa vs Chicago Bulls; 2026-12-23 W 128-118 fora vs Golden State Warriors; 2026-12-24 W 117-111 fora vs Sacramento Kings",
-     "Phoenix Suns: 2026-12-17 W 120-108 fora vs Detroit Pistons; 2026-12-19 W 119-113 fora vs Milwaukee Bucks; 2026-12-20 W 105-96 fora vs Memphis Grizzlies; 2026-12-22 W 119-113 fora vs Minnesota Timberwolves; 2026-12-24 L 111-82 casa vs Indiana Pacers"
-    ],
-    "tabela": [
-     "Phoenix: ?º, ? pts em ? jogos, saldo ?",
-     "Dallas: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Dallas Mavericks: Tobi Lawal - Day-To-Day (Ankle)",
-     "Dallas Mavericks: Tarik Biberovic - Out (Heel)",
-     "Dallas Mavericks: Naji Marshall - Day-To-Day (Shoulder)",
-     "Dallas Mavericks: Kyrie Irving - Out (Knee)",
-     "Dallas Mavericks: Jett Howard - Out (Knee)",
-     "Phoenix Suns: Collin Gillespie - Out (Ankle)",
-     "Phoenix Suns: Dillon Brooks - Out (Knee)",
-     "Phoenix Suns: Koa Peat - Out (Ankle)",
-     "Phoenix Suns: Mark Williams - Out (Shoulder)"
-    ],
-    "escalacoes": [
-     "Dallas Mavericks (titulares prováveis, NBA): Caleb Martin, Zaccharie Risacher, Cooper Flagg, Morez Johnson Jr., Daniel Gafford",
-     "Phoenix Suns (titulares prováveis, NBA): Devin Booker, Ryan Dunn, Dejounte Murray, Miles Bridges, Khaman Maluach"
-    ],
-    "contexto_tabela": [
-     "Dallas Mavericks: 6º no Western Conf. (18-11, 29/82 jogos) - defendendo vaga direta nos playoffs (1 jogo(s) sobre o 7º)",
-     "Phoenix Suns: 10º no Western Conf. (15-15, 30/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Dallas Mavericks: ritmo ~99.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 112.2 sofridos/100 | saldo +2.4/100 | eFG 54.3% | TS 58.3% | 3PT 33.9% | perdas 14.5% das posses | reb. ofensivos 12.8 | lances livres tentados 24.2/jogo",
-     "Phoenix Suns: ritmo ~99.2 posses/jogo | ataque 113.0 pts/100 posses | defesa 114.6 sofridos/100 | saldo -1.6/100 | eFG 54.1% | TS 57.5% | 3PT 36.1% | perdas 13.4% das posses | reb. ofensivos 11.5 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~99.5 posses projetadas (Dallas Mavericks 99.7 x Phoenix Suns 99.2; ritmo médio) -> projeção Dallas Mavericks 114 x 112 Phoenix Suns = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Dallas Mavericks: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Phoenix Suns: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Dallas Mavericks (mandante): 18-11 | em casa 10-5 | fora 8-6 | últimos 10 6-4 | sequência W3 | 114.3 feitos x 111.9 sofridos | posição para playoffs 6",
-     "Phoenix Suns (visitante): 15-15 | em casa 7-9 | fora 8-6 | últimos 10 6-4 | sequência L1 | 112.0 feitos x 113.6 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Dallas Mavericks: Cooper Flagg (27.1 pontos; 7.9 assistências; 6.9 rebotes), Kyrie Irving (19.4 pontos)",
-     "Phoenix Suns: Devin Booker (26.5 pontos; 5.0 assistências), Dillon Brooks (17.3 pontos), Miles Bridges (6.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 55.6% x visitante 44.4% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: DAL leads series 1-0 (3 jogos previstos)",
-     "2026-11-28: Phoenix Suns 109 x Dallas Mavericks 113"
-    ],
-    "basq_quartos": [
-     "Dallas Mavericks (em casa, 15 jogos): marca Q1 28.9 Q2 27.5 Q3 29.9 Q4 29.1 | sofre Q1 26.9 Q2 27.5 Q3 27.2 Q4 26.1 | melhor quarto Q4 (+2.9 de saldo), pior Q2 (-0.1) | 1º tempo 56.3 x 2º tempo 59.0 pts (liga: 56.3 x 55.7)",
-     "Phoenix Suns (fora, 14 jogos): marca Q1 27.1 Q2 28.9 Q3 29.6 Q4 25.7 | sofre Q1 28.4 Q2 28.6 Q3 29.2 Q4 25.7 | melhor quarto Q3 (+0.4 de saldo), pior Q1 (-1.3) | 1º tempo 55.9 x 2º tempo 55.3 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Dallas Mavericks, últimos 10: 6V, ritmo 99.3 (temporada 100.8), ataque 118.0 (113.4), defesa 113.0 (110.9) por 100 posses, eFG 56.0% (sofre 54.5%), total médio 229.4 pts",
-     "Phoenix Suns, últimos 10: 6V, ritmo 99.0 (temporada 100.0), ataque 112.9 (111.7), defesa 113.4 (113.2) por 100 posses, eFG 53.3% (sofre 54.4%), total médio 224.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [26/12 | Sports Illustrated] Will Mavericks Guard Kyrie Irving Return Against the Phoenix Suns?",
-     "[média] [26/12 | Yahoo Sports] Dallas gets updates as 8 players remain on injury report",
-     "[média] [23/12 | Sports Illustrated] Kyrie Irving's Injury Status as Mavericks Look to Avenge Embarrassing Loss to Kings",
-     "[alta] [26/12 | NBA.com] Mavericks-Suns preview: Caleb Martin settling into a nice little groove this season",
-     "[alta] [25/12 | NBA.com] Sacramento Kings Best Plays vs. Dallas Mavericks",
-     "[alta] [24/12 | ESPN] Phoenix Suns Injury Status",
-     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
-     "[média] [23/12 | Yahoo] Suns vs. Pacers Injury Report: 3 Key Contributors Could Be Sidelined for Phoenix",
-     "[média] [26/12 | Diario AS] Phoenix Suns vs Golden State Warriors: previous stats | NBA 2026/2027",
-     "[alta] [25/12 | ESPN] Phoenix Suns NBA Roster"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Mavericks tem vantagem de mando de casa (10-5) e registro ligeiramente melhor que Suns (15-15) – fonte ESPN",
-      "Phoenix está sem o ala defensivo Dillon Brooks, titular principal – fonte ESPN",
-      "Kyrie Irving está fora dos Mavericks, mas a Pinnacle já precificou isso – fonte ESPN"
-     ],
-     "analise": "Os Mavericks são ligeiramente superiores e jogam em casa, enquanto os Suns perdem um dos principais defensores. Esses fatores reduzem a probabilidade de cobertura do spread +4.5 pelos Suns.",
-     "desfalques": {
-      "Dallas Mavericks": [
-       "Kyrie Irving"
-      ],
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ]
-     },
-     "desfalques_principais": {
-      "Dallas Mavericks": [
-       "Kyrie Irving"
-      ],
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "dallas mavericks",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.77,
-     "prob_final": 0.55,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Sem valor nesta odd; Mavericks favoritos em casa e Suns com falta de Brooks",
-     "fato_contra": "Mavericks tem vantagem de mando de casa e registro melhor; Suns sem Dillon Brooks; Kyrie Irving fora – ESPN (alta)",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-26T15:40:13.699355+00:00",
-    "com_escalacao": false
-   }
   }
  ],
- "cota_restante": "270",
- "cota_usada": "230",
+ "cota_restante": "267",
+ "cota_usada": "233",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-26T15:39:33.862891+00:00",
+  "rodou": "2026-12-26T16:17:03.234365+00:00",
   "revisao": true,
-  "analisadas": 17,
-  "confirmadas": 1,
+  "analisadas": 15,
+  "confirmadas": 0,
   "descartadas": 16
  }
 }
