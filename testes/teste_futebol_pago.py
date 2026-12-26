@@ -72,6 +72,20 @@ class Futebol(unittest.TestCase):
         self.gols = {1.5: {"Over": 1.35, "Under": 3.0}, 2.5: {"Over": 2.0, "Under": 1.8}}
         self.assertEqual(self.intervalo(1, 0)[1], 0)        # odd abaixo de 1.50
 
+    def test_over_15_na_medida(self):
+        """Só com 50% ou mais pela Pinnacle; abaixo disso anota em silêncio e a vaga fica para o over limite."""
+        q = []
+        faz = lambda over, under: aovivo._intervalo(CFG, self.e, LIGA, "Arsenal", "Chelsea", 0, 0, {"gols": {1.5: {"over": over, "under": under}}, "h2h": {}},
+                                                    {"casa": True, "fora": False}, False, None, None, None, [])
+        with mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append(m)):
+            self.gols = {1.5: {"Over": 2.0, "Under": 1.8}}
+            self.assertEqual(self.intervalo()[1], 1)
+            self.assertEqual([x[0]["selecao"] for x in faz(1.8, 2.05)], ["Over 1.5"])
+            self.gols = {1.5: {"Over": 2.3, "Under": 1.6}}
+            self.assertEqual(faz(2.1, 1.75), [])                 # ~45% de chance: valor de sobra, mas perde mais do que ganha
+            self.assertEqual(self.intervalo()[1], 0)             # e nem gasta crédito
+        self.assertEqual(q, ["Over 1.5 com menos de 50% de chance"])
+
     def test_intervalo_sem_motivo(self):
         aovivo.HIST[1] = [(45, dict(VIVO, chutes_c=2, chutes_f=1))]
         self.assertEqual(self.intervalo()[1], 0)            # 1º tempo parado
@@ -90,7 +104,9 @@ class Futebol(unittest.TestCase):
         c = aovivo.chance_over
         self.assertAlmostEqual(c(1, 60), 0.70, delta=0.02)   # medido: 70% dos jogos têm mais um gol depois dos 60'
         self.assertAlmostEqual(c(2, 60), 0.35, delta=0.02)
-        self.assertAlmostEqual(c(1, 45), 0.82, delta=0.02)
+        self.assertAlmostEqual(c(1, 70), 0.59, delta=0.02)
+        self.assertAlmostEqual(c(1, 80), 0.42, delta=0.02)
+        self.assertGreater(c(1, 70, {"gols_liga": 3.3}) - c(1, 70, {"gols_liga": 2.3}), 0.07)  # cada campeonato tem a sua média
         self.assertGreater(c(1, 60, {"confronto": 1.3}), c(1, 60, {"confronto": 0.8}))
 
     def test_quem_escolhe_e_a_conta(self):

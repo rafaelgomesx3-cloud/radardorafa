@@ -960,11 +960,11 @@ def _movimentado(st):
 
 
 def chance_over(faltam, minuto, perf=None, bonus=0):
-    """Chance de saírem `faltam` gols ou mais até o fim, sem olhar odd nenhuma. Medida em 735 jogos de 8 ligas (backtest/equacao_gols.py,
-    26/12/2026): 0,036 gol por minuto dali em diante, com ou sem gols antes; ataques x defesas com peso 0,4 e média da liga com 0,2
-    (este, pouco certo). bonus: 5% por sinal que a base não tem como medir (necessidade, pressão); é suposição."""
+    """Chance de saírem `faltam` gols ou mais até o fim, sem olhar odd nenhuma. Medida em 3.767 jogos de 30 campeonatos
+    (backtest/over15_x_limite.py, 26/12/2026): 0,036 gol por minuto dali em diante; média de gols do campeonato com peso 0,6 e
+    ataques x defesas com 0,35. bonus: 5% por sinal que a base não tem como medir (necessidade, pressão); é suposição."""
     p = perf or {}
-    mu = 0.036 * max(1, 94 - minuto) * max(0.3, p.get("confronto") or 1) ** 0.4 * ((p.get("gols_liga") or 2.7) / 2.7) ** 0.2 * (1 + 0.05 * bonus)
+    mu = 0.036 * max(1, 95 - minuto) * max(0.3, p.get("confronto") or 1) ** 0.35 * ((p.get("gols_liga") or 2.9) / 2.9) ** 0.6 * (1 + 0.05 * bonus)
     return 1 - sum(math.exp(-mu) * mu ** k / math.factorial(k) for k in range(faltam))
 
 
@@ -1000,16 +1000,22 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
         gols = kambi_totais_ao_vivo(e["event"]["id"])["gols"]  # fica guardada para esta volta: a mesma leitura serve às regras
     except Exception:
         return None
-    linhas = [1.5] if intervalo else [l for l in gols if l % 1 == 0.5 and gc + gf < l <= gc + gf + (0.5 if limite else cfg.get("aovivo_over_max_gols", 1.5))]
+    if intervalo:
+        # 0 x 0 no intervalo: nem times nem campeonato separaram quem chega a 2 gols (47 a 49% em todas as faixas). Vale a chance que a
+        # própria Unibet dá: perto de 50% ou mais, a Pinnacle confirma; abaixo disso o Over 1.5 não sairia (over15_chance_min)
+        k = gols.get(1.5) or {}
+        return "intervalo" if (len(k) == 2 and cfg.get("aovivo_odd_minima", 1.5) <= k["Over"] <= cfg.get("odd_maxima", 3.5)
+                               and coletor._shin(k)["Over"] >= cfg.get("over15_chance_min", 0.50) - 0.04) else None
+    linhas = [l for l in gols if l % 1 == 0.5 and gc + gf < l <= gc + gf + (0.5 if limite else cfg.get("aovivo_over_max_gols", 1.5))]
     ev = e["event"]
     mais1 = {"esporte": "Futebol", "mercado": "totals", "selecao": f"Over {gc + gf + 0.5:g}", "placar_alerta": f"{gc} x {gf}", "evento_id": f"k{ev['id']}",
              "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora, "inicio": ev["start"], "sport_key": sk}
     if gc + gf + 0.5 in linhas and bot.over15_antes(mais1, bot.ler_planilha() + _ler(PLAN_AV, [])):
         linhas.remove(gc + gf + 0.5)  # já teve Over 1.5: o over limite não sairia
-    bonus = bool(precisa) + (not intervalo)  # perto dos 60' só chega aqui com pressão agora
-    valor = max((chance_over(int(l + 0.5) - gc - gf, 45 if intervalo else minuto, perf, bonus) * gols[l]["Over"] - 1 for l in linhas
+    bonus = bool(precisa) + 1  # só chega aqui com pressão agora
+    valor = max((chance_over(int(l + 0.5) - gc - gf, minuto, perf, bonus) * gols[l]["Over"] - 1 for l in linhas
                  if l in gols and cfg.get("aovivo_odd_minima", 1.5) <= gols[l].get("Over", 0) <= cfg.get("odd_maxima", 3.5)), default=-1)
-    return ("intervalo" if intervalo else "limite" if limite else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
+    return ("limite" if limite else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 
 
 def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao=""):
@@ -1037,6 +1043,11 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
         perf = perfil_times(liga, casa, fora)
         if (perf and perf["over"]) or reage:
             m = _melhor_over(K, P, gc, gf, cfg, ev_min, desaj_max)
+            if m and m[0] == 1.5 and m[3] < cfg.get("over15_chance_min", 0.50):
+                # medida certa (pedido do usuário, 26/12/2026): 0 x 0 no intervalo chega a 2 gols em só 47% dos jogos, e o over limite
+                # mais tarde bate ~60%. Abaixo de 50% pela Pinnacle não recomenda: deixa a vaga para o over limite
+                quase(avisados, f"{ev['id']}|over15baixo", _linha(cfg, e, liga, "Intervalo", "totals", "Over 1.5", m[1], m[3], m[2], 45, gc, gf, None), "Over 1.5 com menos de 50% de chance")
+                m = _melhor_over(dict(K, gols={l: x for l, x in K["gols"].items() if l != 1.5}), P, gc, gf, cfg, ev_min, desaj_max)
             if m:  # _melhor_over já limita a linha a no máximo 2 gols acima do placar
                 linha, odd, evp, pj = m
                 tipo = "⚡ Intervalo (desajustada)" if evp > cfg.get("ev_maximo", 0.15) or evp >= desaj_min else "⏸️ Intervalo"
