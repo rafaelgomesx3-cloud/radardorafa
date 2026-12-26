@@ -208,10 +208,62 @@ def tipo_consulta(url, d=None):
     return f"odds {_ESPORTE.get(i, 'outro')}" + (" (vagas cheias)" if i in CHEIOS else "")
 
 
+# HTTP 410 da Unibet (22 e 26/12/2026): às vezes o servidor de entrega que atende a máquina responde 410 vazio a TUDO, da primeira à
+# última consulta, e a rodada seguinte volta ao normal. O robô do pré-jogo espera e tenta de novo a mesma consulta (conexão nova) antes
+# de seguir, no máximo uma vez por rodada; se continuar, ou no monitor após 5 seguidas, a Unibet descansa em vez de ser consultada à toa.
+ESPERAS_410 = []          # segundos entre as tentativas; vazio = não espera (monitor, varredura e revisão da escalação)
+DESCANSO_410 = [180]      # descanso depois de falhar; o robô do pré-jogo usa o resto da rodada
+SEGUIDAS_410 = 5
+ESPEROU = [0.0]           # segundos gastos nas esperas (não contam no limite de tempo da coleta)
+_SEM_JOGOS = {}           # lista de liga que respondeu 404 -> relógio monotônico: não é pedida de novo por SEM_JOGOS_SEG
+SEM_JOGOS_SEG = 600
+
+
+def _abrir(url, timeout, f):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
+        d = json.load(r)
+        IDADE[url.split("?")[0]] = _idade(r.headers)
+        VALIDADE[url.split("?")[0]] = _validade(r.headers)
+        if f != "Pinnacle":
+            QUANDO[url] = time.monotonic()
+        return d
+
+
+def _lista_de_liga(url):
+    return url.startswith(f"{KAMBI}/listView/") and "in-play" not in url
+
+
+def _tentar_410(url, timeout, f, est, c):
+    """Chamada num 410 da Unibet. Devolve a resposta se uma nova tentativa der certo; senão None (e liga o descanso se for geral)."""
+    est["gone"] = est.get("gone", 0) + 1
+    geral = est["gone"] >= SEGUIDAS_410
+    if ESPERAS_410 and not est.get("esperou") and (geral or not est.get("respondeu")):
+        est["esperou"] = geral = True
+        for s in ESPERAS_410:
+            print(f"Unibet respondeu 410: nova tentativa em {s} s", flush=True)
+            time.sleep(s)
+            ESPEROU[0] += s
+            try:
+                d = _abrir(url, timeout, f)
+                print("Unibet voltou a responder", flush=True)
+                return d
+            except Exception as e:
+                c["falhas"] += 1
+                if getattr(e, "code", None) != 410:  # outro erro: não insiste
+                    return None
+    if geral:
+        est["gone"] = SEGUIDAS_410 - 1  # depois do descanso, uma consulta só decide se volta
+        est["ate"] = time.monotonic() + DESCANSO_410[0]
+        print(f"Unibet fora do ar para esta máquina (HTTP 410): sem consultar por {DESCANSO_410[0] // 60} min", flush=True)
+    return None
+
+
 def _json(url, timeout=25):
     if url in LIDAS:
         return LIDAS[url]
     f = _fonte(url)
+    if url in _SEM_JOGOS and time.monotonic() - _SEM_JOGOS[url] < SEM_JOGOS_SEG:
+        raise urllib.error.HTTPError(url, 404, "liga sem jogos (já respondido há pouco)", {}, None)
     est = _FONTE.setdefault(f, {"seguidas": 0, "ate": 0.0})
     c = _SAUDE.setdefault(f, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
     falta = est["ate"] - time.monotonic()
@@ -219,12 +271,7 @@ def _json(url, timeout=25):
         c["poupadas"] += 1
         raise EmDescanso(f"{f} em descanso por mais {falta:.0f} s (recusou consultas)")
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
-            d = json.load(r)
-            IDADE[url.split("?")[0]] = _idade(r.headers)
-            VALIDADE[url.split("?")[0]] = _validade(r.headers)
-            if f != "Pinnacle":
-                QUANDO[url] = time.monotonic()
+        d = _abrir(url, timeout, f)
     except urllib.error.HTTPError as e:
         if e.code not in RECUSAS:
             c["falhas"] += 1
@@ -234,7 +281,12 @@ def _json(url, timeout=25):
                 except Exception:
                     corpo = ""
                 print(f"FALHA {f}: HTTP {e.code} em {url.split('?')[0].replace(PIN, '').replace(KAMBI, '')} | servidor {(e.headers or {}).get('X-Amz-Cf-Pop')} | {corpo}", flush=True)
-            raise
+            elif _lista_de_liga(url):
+                _SEM_JOGOS[url] = time.monotonic()
+            d = _tentar_410(url, timeout, f, est, c) if e.code == 410 and f != "Pinnacle" and url.startswith(KAMBI) else None
+            if d is None:
+                raise
+            return _contar(url, f, est, c, d)
         c["recusas"] += 1
         c["ultima"] = f"{datetime.now(TZ_BR):%d/%m %H:%M} HTTP {e.code}"
         try:
@@ -263,7 +315,11 @@ def _json(url, timeout=25):
     except Exception:
         c["falhas"] += 1
         raise
-    est["seguidas"], est["ate"] = 0, 0.0
+    return _contar(url, f, est, c, d)
+
+
+def _contar(url, f, est, c, d):
+    est["seguidas"], est["ate"], est["gone"], est["respondeu"] = 0, 0.0, 0, True
     c["ok"] += 1
     if f == "Unibet (Kambi)":
         try:
@@ -367,14 +423,7 @@ def pinnacle(liga_id):
 # ---------------------------------------------------------------- Kambi
 def kambi_eventos(caminho):
     q = "lang=en_GB&market=GB&useCombined=true"
-    try:
-        d = _json(f"{KAMBI}/listView/{caminho}.json?{q}")
-    except urllib.error.HTTPError as e:
-        if e.code != 410:
-            raise
-        # a Kambi às vezes responde 410 (visto só no servidor do GitHub, 22/12/2026) mesmo com jogos: tenta o caminho completo
-        partes = (caminho.split("/") + ["all"] * 3)[:4]
-        d = _json(f"{KAMBI}/listView/{'/'.join(partes)}/matches.json?{q}")
+    d = _json(f"{KAMBI}/listView/{caminho}.json?{q}")  # HTTP 410: ver _tentar_410
     # sem homeName/awayName = aposta de campeão da liga, não é jogo; _ofertas = odds da listagem (nomes.py confere o par)
     return [{**e["event"], "_ofertas": e.get("betOffers", [])} for e in d.get("events", [])
             if e["event"].get("state") == "NOT_STARTED" and e["event"].get("homeName") and e["event"].get("awayName")]
@@ -759,6 +808,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     import linha_pre
     import nomes as nomes_
     inicio_t = time.monotonic()
+    esperou = ESPEROU[0]
     agora = datetime.now(timezone.utc)
     fim_dia = fim_do_dia(cfg, agora)
     apostas, eventos, erros = [], 0, []
@@ -793,7 +843,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
 
     for i_liga, (nome, pin_id, kpath, sport_key, fd) in enumerate(ligas):
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
-        if time.monotonic() - inicio_t > limite_seg:
+        if time.monotonic() - inicio_t - (ESPEROU[0] - esperou) > limite_seg:
             erros.append("coletor: tempo esgotado")
             AGENDA_COMPLETA = False
             break
@@ -803,6 +853,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                 continue  # sem jogo no dia, pela última leitura
         except Exception as e:
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
+                if isinstance(e, EmDescanso) and "Unibet em descanso: coleta incompleta" not in erros:
+                    erros.append("Unibet em descanso: coleta incompleta")
                 AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou
         _COM_JOGO[kpath] = (time.monotonic(), [e["start"] for e in kev if e.get("homeName") and e.get("awayName")])  # poupa a consulta dos favoritos

@@ -1761,6 +1761,9 @@ def demo(cfg):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cfg = carregar_config()
+    if "--so-publicar" not in sys.argv:  # HTTP 410 da Unibet: o pré-jogo pode esperar; a revisão da escalação, não
+        import coletor
+        coletor.ESPERAS_410[:], coletor.DESCANSO_410[0] = [20, 40, 60], 1800
     usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
     if "--busca-extra" in sys.argv and CACHE.exists() and cfg.get("busca_paga_1x2", False):
         # 2ª busca do dia (12:00): só se a cota do mês sobrar; guarda ~12 consultas por dia restante do mês
