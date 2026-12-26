@@ -1,11 +1,12 @@
 {
  "dia": "2026-12-26",
- "usadas": 19,
- "futebol": 3,
+ "usadas": 20,
+ "futebol": 4,
  "jogos": {
   "k1028142887": 1,
   "k1028142859": 1,
-  "k1028061390": 1
+  "k1028061390": 1,
+  "k1028157172": 1
  },
  "log": [
   {
@@ -982,6 +983,19 @@
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-26T18:02:51",
+   "esporte": "Futebol",
+   "jogo": "OH Leuven x Westerlo",
+   "mercado": "totals",
+   "selecao": "Over 1.5",
+   "odd": 1.95,
+   "ev_velho": 0.0351,
+   "idade_velha": 284,
+   "ev_novo": 0.0893,
+   "idade_nova": 21,
+   "alertou": true
   }
  ],
  "acomp": {

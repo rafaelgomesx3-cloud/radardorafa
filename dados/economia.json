@@ -19,7 +19,7 @@
  },
  "2026-12-26": {
   "futebol: lista ao vivo": {
-   "lidas": 416,
+   "lidas": 435,
    "perdidos": [
     {
      "regra": "minuto",
@@ -33,24 +33,37 @@
      "confirmada": true,
      "detectada": "2026-12-26T16:32:34.018694+00:00",
      "evento_id": "k1028142859"
+    },
+    {
+     "regra": "minuto",
+     "motivo": "preço velho, leu há menos de 1 min",
+     "jogo": "OH Leuven x Westerlo",
+     "tipo": "Gols",
+     "mercado": "totals",
+     "selecao": "Over 1.5",
+     "odd": 1.95,
+     "minuto": 45,
+     "confirmada": true,
+     "detectada": "2026-12-26T18:02:49.332306+00:00",
+     "evento_id": "k1028157172"
     }
    ],
    "segura": {},
    "minuto": {
     "preço velho, leu há menos de 1 min": 100
    },
-   "alertas": 10
+   "alertas": 11
   },
   "basquete: lista ao vivo": {
-   "lidas": 455,
+   "lidas": 474,
    "perdidos": [],
    "segura": {
-    "antes dos 6 min": 45,
+    "antes dos 6 min": 62,
     "vagas cheias": 82
    },
    "minuto": {
     "preço velho, leu há menos de 1 min": 107,
-    "antes dos 6 min": 45,
+    "antes dos 6 min": 62,
     "vagas cheias": 82
    },
    "alertas": 3
@@ -67,12 +80,12 @@
    "alertas": 0
   },
   "futebol: odds dos jogos": {
-   "lidas": 2282,
+   "lidas": 2339,
    "perdidos": [],
    "segura": {},
    "minuto": {
     "a lista seria dispensada": 640,
-    "preço velho, leu há menos de 1 min": 75
+    "preço velho, leu há menos de 1 min": 94
    },
    "alertas": 0
   }
