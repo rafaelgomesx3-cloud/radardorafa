@@ -39,7 +39,7 @@ class OverFrente(unittest.TestCase):
         q = []
         with mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append((l["selecao"], m))):
             self.assertEqual(self.rodar(0.70, {5.5: (3.0, 1.36)}, {5.5: (2.7, 1.49)}), [])        # valor bom, mas a odd não paga os 33%
-            self.assertEqual(self.rodar(0.70, {5.5: (3.2, 1.33)}, {5.5: (2.87, 1.44)}), [])       # odd paga, valor abaixo de 6%
+            self.assertEqual(self.rodar(0.70, {5.5: (3.2, 1.33)}, {5.5: (2.905, 1.432)}), [])       # odd paga, valor abaixo de 6%
         self.assertEqual(q, [("Over 5.5", "over à frente: mais 3 gols sem risco x retorno")] * 2)
 
     def test_travas(self):
