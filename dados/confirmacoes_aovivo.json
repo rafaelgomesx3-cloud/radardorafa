@@ -1,12 +1,13 @@
 {
  "dia": "2026-12-26",
- "usadas": 22,
+ "usadas": 23,
  "futebol": 4,
  "jogos": {
   "k1028142887": 1,
   "k1028142859": 1,
   "k1028061390": 1,
-  "k1028157172": 1
+  "k1028157172": 1,
+  "k1028754279": 1
  },
  "log": [
   {
@@ -995,6 +996,19 @@
    "idade_velha": 284,
    "ev_novo": 0.0893,
    "idade_nova": 21,
+   "alertou": true
+  },
+  {
+   "hora": "2026-12-26T18:47:55",
+   "esporte": "Basquete",
+   "jogo": "Washington Wizards x Portland Trail Blazers",
+   "mercado": "spreads",
+   "selecao": "Washington Wizards -2.5",
+   "odd": 2.06,
+   "ev_velho": 0.0576,
+   "idade_velha": 399,
+   "ev_novo": 0.1465,
+   "idade_nova": 1,
    "alertou": true
   }
  ],
