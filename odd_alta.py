@@ -11,7 +11,7 @@ FILTRO = "odd alta sem contexto"
 # alertas ao vivo que já nascem de um cenário do jogo, conferido antes de sair
 CENARIOS = {"Trocação": "os dois times atacando", "Jogo aberto": "jogo aberto e quem perde pressiona", "Gol tardio": "times de gol no fim e jogo vivo",
             "Intervalo": "1º tempo lido no intervalo", "Over à frente": "jogo bom para gols, com aposta reduzida",
-            "Escanteios do time": "critérios dos cantos batidos: placar, força, quem ataca e 8% de valor", "Favorito perdendo": "favorito perde e pressiona", "Super favorito perdendo": "super favorito perde e pressiona",
+            "Escanteios do time": "critérios dos cantos batidos: placar, força, quem ataca e valor", "Favorito perdendo": "favorito perde e pressiona", "Super favorito perdendo": "super favorito perde e pressiona",
             "Remontada": "perdia por 15 ou mais e encostou com uma corrida de pontos",
             "Q4 forte": "time forte no 4º quarto, perdendo por pouco", "Canto limite": "acréscimo do canto limite"}
 chave = lambda p: (p.get("evento_id"), p["mercado"], p["selecao"])

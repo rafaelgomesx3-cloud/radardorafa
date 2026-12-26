@@ -68,7 +68,7 @@ def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False):
             continue
         p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha)
         ev = p * odd - 1
-        if ev < cfg.get("escanteio_time_ev_minimo", 0.08):
+        if ev < cfg.get("escanteio_time_ev_minimo", 0.05):
             continue
         # conta muito longe da casa: quase sempre é canto que uma das leituras ainda não contou
         longe = ev > cfg.get("desajuste_ev_maximo", 0.25) or abs(p - coletor._shin(k)["Over"]) > cfg.get("escanteio_time_divergencia_max", 0.15)
