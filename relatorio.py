@@ -247,6 +247,8 @@ def main():
             linhas += canto_limite.resumo()
             import projecao
             linhas += projecao.resumo(barradas.ler(barradas.ARQ.with_name("planilha_aovivo.json")), barradas.ler(barradas.ARQ.with_name("planilha_quase.json")))
+            import posse
+            linhas += posse.do_disco()
             import odd_alta
             linhas += odd_alta.resumo(bot.ler_planilha(), *(barradas.ler(barradas.ARQ.with_name(f"planilha_{n}.json")) for n in ("aovivo", "quase")))
             import oddspapi

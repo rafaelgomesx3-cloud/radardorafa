@@ -34,6 +34,7 @@ import odd_alta
 import relogio
 import pausa as pausa_robos
 import placa
+import posse
 import sincronia
 import futebol_perfil
 from analista import casar
@@ -442,7 +443,7 @@ def _pressao(mom):
 def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, gf, mom):
     ev = e["event"]
     frac = min(evp / (odd - 1) * cfg["fracao_kelly"], cfg.get("aovivo_aposta_maxima_pct", 0.02))
-    return {"detectada": datetime.now(timezone.utc).isoformat(), "inicio": ev["start"], "esporte": "Futebol", "liga": liga,
+    reg = {"detectada": datetime.now(timezone.utc).isoformat(), "inicio": ev["start"], "esporte": "Futebol", "liga": liga,
             "sport_key": SPORT.get(liga, ""), "evento_id": f"k{ev['id']}", "jogo": f"{ev['homeName']} x {ev['awayName']}",
             "casa_time": ev["homeName"], "fora_time": ev["awayName"], "tipo": tipo, "mercado": mercado, "selecao": selecao,
             "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / justa_p, 3), "ev": round(evp, 4),
@@ -450,6 +451,7 @@ def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, 
             "placar_alerta": f"{gc} x {gf}", "idade_justa": e.get("_idade"), "momento": _txt_momento(mom, ev["homeName"], ev["awayName"]),
             "pressao": _pressao(mom),
             "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0}
+    return posse.anotar(cfg, reg, HIST.get(ev["id"]))  # teste silencioso: só guarda os números
 
 
 def salvar_av(plan):
@@ -1577,6 +1579,8 @@ def main(minutos):
             print(f"placa (sombra): {type(ex).__name__} {ex}", flush=True)
         try:
             cantos = canto_limite.alertas(cfg, _msg)
+            for x in cantos:
+                posse.anotar(cfg, x[0], next((h for i, h in HIST.items() if f"k{i}" == x[0].get("evento_id")), None))
             economia.conferir([x[0] for x in cantos])
             canto_limite.marcar(despachar(cfg, cantos, avisados))
         except Exception as ex:
