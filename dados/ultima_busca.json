@@ -1,10 +1,133 @@
 {
  "atualizado": "2026-12-26T09:01:33.150311+00:00",
  "demo": false,
- "eventos_analisados": 0,
+ "eventos_analisados": 37,
  "esportes": [],
- "apostas": [],
+ "apostas": [
+  {
+   "esporte": "Futebol",
+   "liga": "Pro League (Bélgica)",
+   "jogo": "Kortrijk x Cercle Brugge",
+   "inicio": "2026-12-26T15:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028157144",
+   "sport_key": "soccer_belgium_first_div",
+   "casa_time": "Kortrijk",
+   "fora_time": "Cercle Brugge",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 2.5",
+   "odd": 2.1,
+   "odd_justa": 2.059,
+   "prob": 0.4857,
+   "ev": 0.02,
+   "stake": 45.53,
+   "stake_pct": 0.0046,
+   "unidades": 0.46,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 2.5": 1.892,
+     "Under 2.5": 2.0
+    },
+    "prob_justa": {
+     "Over 2.5": 0.5143,
+     "Under 2.5": 0.4857
+    },
+    "melhores": {
+     "Over 2.5": {
+      "odd": 1.7,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 2.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0153,
+   "analise": {
+    "p_mercado": 0.4857,
+    "p_modelo": 0.4986,
+    "p_final": 0.4896,
+    "ev_ajustado": 0.0281,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/bel.1)",
+    "ultimos_5": [
+     "KV Kortrijk: 2026-11-08 L 1-0 fora vs KAA Gent; 2026-11-22 L 1-0 casa vs Union St.-Gilloise; 2026-11-27 D 2-2 fora vs Oud-Heverlee Leuven; 2026-12-12 D 1-1 casa vs Lommel SK; 2026-12-20 L 5-1 fora vs Sint-Truidense",
+     "Cercle Brugge KSV: 2026-11-07 W 1-0 fora vs RAAL La Louvière; 2026-11-20 W 1-0 casa vs KVC Westerlo; 2026-11-28 W 3-1 casa vs KV Mechelen; 2026-12-12 L 3-0 fora vs Waasland-Beveren; 2026-12-19 D 3-3 casa vs Zulte-Waregem"
+    ],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "KV Kortrijk: 18º com 6 pts (rodada 15/34) - ameaçado pelo rebaixamento: só -10 pts acima da zona",
+     "Cercle Brugge KSV: 15º com 16 pts (rodada 15/34) - brigando por vaga (European playoffs): 1 pts do 12º; na zona de rebaixamento, 1 pts para sair"
+    ],
+    "mando": [
+     "KV Kortrijk em casa (7 jogos): 0.57 gols feitos e 1.86 sofridos por jogo (no geral 0.53 x 2.13) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 0%) | 0% dos gols feitos e 46% dos sofridos depois dos 75' (com acréscimos)",
+     "Cercle Brugge KSV fora de casa (7 jogos): 1.14 gols feitos e 2.14 sofridos por jogo (no geral 1.40 x 1.93) | saiu atrás 6x: buscou 2 (virou 0) | gol depois dos 70' em 57% dos jogos (marcou em 43%) | 25% dos gols feitos e 13% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "KV Kortrijk em casa, últimos 7 (liga e copas): gols 0.57x1.86, chutes 13.1x13.9, no gol 3.4x4.9, escanteios 4.1x5.3, faltas 13.1x11.4, posse 46%",
+     "Cercle Brugge KSV fora, últimos 7 (liga e copas): gols 1.14x2.14, chutes 10.4x18.3, no gol 3.4x6.1, escanteios 5.0x8.0, faltas 13.7x10.1, posse 38%"
+    ],
+    "xg": [
+     "Kortrijk (últimos 6 jogos): 0.83 gols pró e 2.17 contra por jogo; xG 1.20 pró e 1.82 contra",
+     "Cercle Brugge (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 1.28 pró e 2.07 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | The New York Times] Genk vs KV Kortrijk Box Score - February 20, 2027 - The Athletic",
+     "[alta] [24/12 | The New York Times] Cercle Brugge vs Union Saint-Gilloise Box Score - March 14, 2027 - The Athletic",
+     "[alta] [23/12 | The New York Times] Cercle Brugge vs Yellow-Red KV Mechelen Box Score - February 06, 2027 - The Athletic"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Kortrijk marca apenas 0.57 gols por jogo em casa (ESPN, alta)",
+      "Cercle Brugge sofre 2.14 gols por jogo fora (ESPN, alta)",
+      "Ambas equipes lutam contra o rebaixamento, aumentando a necessidade de pontos (ESPN, alta)"
+     ],
+     "analise": "Ambas as equipes têm baixa produção ofensiva e alta vulnerabilidade defensiva, especialmente em jogos fora. O contexto de luta contra o rebaixamento pode gerar cautela, favorecendo menos gols. A probabilidade de menos de 2.5 gols está em torno de 49%, gerando EV positivo.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.49,
+     "veredito": "APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Under 2.5 tem EV +2.9% (prob 49%) – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-26T12:18:20.848328+00:00",
+    "com_escalacao": false
+   }
+  }
+ ],
  "cota_restante": "278",
  "cota_usada": "222",
- "erros": []
+ "erros": [],
+ "analista": {
+  "rodou": "2026-12-26T12:17:10.732595+00:00",
+  "revisao": true,
+  "analisadas": 1,
+  "confirmadas": 1,
+  "descartadas": 0
+ }
 }
