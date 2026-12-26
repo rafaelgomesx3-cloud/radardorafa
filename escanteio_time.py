@@ -64,8 +64,7 @@ def forca(lg, casa, fora, atras):
 
 
 def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False):
-    """(linha, odd, ev, chance, motivo para só anotar ou None) do melhor Over do time, ou None. `linhas`: {linha: {Over, Under}} da Unibet.
-    Caça a linha mais BAIXA entre as que cumprem todos os critérios (pedido do usuário, 26/12/2026); medido: mesmos greens e reds que a de maior valor."""
+    """(linha, odd, ev, chance, motivo para só anotar ou None) do melhor Over do time, ou None. `linhas`: {linha: {Over, Under}} da Unibet."""
     melhor = None
     for linha, k in linhas.items():
         odd = k.get("Over", 0)
@@ -78,7 +77,6 @@ def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False):
         # conta muito longe da casa: quase sempre é canto que uma das leituras ainda não contou
         longe = ev > cfg.get("desajuste_ev_maximo", 0.25) or abs(p - coletor._shin(k)["Over"]) > cfg.get("escanteio_time_divergencia_max", 0.15)
         motivo = "chance muito longe da casa" if longe else "quem perde é o mais fraco" if not ganha and f <= 0 else "chance abaixo do mínimo" if p < cfg.get("escanteio_time_chance_min", 0.55) else None
-        nota = (motivo is None, ev if motivo else -linha)
-        if melhor is None or nota > melhor[0]:
-            melhor = (nota, (linha, odd, ev, p, motivo))
-    return melhor and melhor[1]
+        if melhor is None or (motivo is None, ev) > (melhor[4] is None, melhor[2]):
+            melhor = (linha, odd, ev, p, motivo)
+    return melhor

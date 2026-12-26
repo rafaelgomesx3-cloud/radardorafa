@@ -85,15 +85,6 @@ class Escanteio(unittest.TestCase):
         self.assertEqual(self.rodar(), [])
         self.assertEqual([m for _, m in self.q], ["escanteios do time: chance abaixo do mínimo"])
 
-    def test_cacador_de_linha_baixa(self):
-        livre = dict(CFG, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9)
-        av = lambda **k: et.avaliar(livre, {float(l[1:]) + 0.5: {"Over": o, "Under": 1.9} for l, o in k.items()}, 4, 60, 1.5, True)
-        self.assertGreater(av(l6=2.6)[2], av(l5=1.6)[2])
-        self.assertEqual([av(l5=1.6, l6=2.6)[0], av(l6=2.6, l5=1.6)[0]], [5.5, 5.5])     # as duas servem: a mais baixa, mesmo com menos valor
-        self.assertEqual(av(l5=1.5, l6=2.6)[0], 6.5)                                     # a baixa sem a odd mínima não serve
-        self.assertEqual(av(l5=1.6, l8=3.4)[0], 5.5)
-        self.assertIsNone(av(l5=1.5))
-
     def test_valor_baixo_meia_aposta(self):
         for ev, reais in ((0.05, 50), (0.079, 50), (0.08, 100), (0.12, 100)):
             with mock.patch.object(et, "avaliar", lambda *a, ev=ev: (6.5, 1.9, ev, (1 + ev) / 1.9, None)):
