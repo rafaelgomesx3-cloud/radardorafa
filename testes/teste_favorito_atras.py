@@ -64,6 +64,13 @@ class FavoritoAtras(unittest.TestCase):
         a = self.rodar(1.6, (0, 0), dict(MORNO, chutes_c=2, chutes_f=1), pin=None, kambi=1.95, minuto=70)
         self.assertEqual([(x["selecao"], x["tipo"], x["criterio"], x["sem_pinnacle"]) for x, _ in a], [("Over 0.5", "Trocação", 1, True)])
 
+    def test_over15_sem_a_pinnacle(self):
+        quente = dict(MORNO, chutes_c=4, gol_c=2)
+        ver = lambda **k: [(x["selecao"], x["tipo"], x.get("criterio"), x["sem_pinnacle"]) for x, _ in self.rodar(**{"odd": 2.4, "pin": None, "mom": quente, "kambi": 1.62, **k})]
+        self.assertEqual(ver(), [("Over 1.5", "Gols", None, True)])                              # 1 gol, sem favorito: vale pelos critérios do Over 1.5
+        for k in ({"mom": MORNO}, {"minuto": 45}, {"minuto": 66}, {"kambi": 1.50}, {"mom": dict(quente, verm_f=1)}, {"placar": (1, 1)}):
+            self.assertEqual(ver(**k), [], k)                                                    # sem stats, fora da janela, odd que não paga, expulsão, já com 2 gols
+
     def test_com_pressao_fica_como_antes(self):
         a = self.rodar(mom=dict(MORNO, chutes_c=4, gol_c=2))
         self.assertEqual([(x["selecao"], x.get("favorito_sem_pressao")) for x, _ in a], [("Over 1.5", None)])

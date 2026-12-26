@@ -785,7 +785,7 @@ def checar(cfg, fav, avisados):
             fv = fav[ch_fav]
             lado_fav_pre, _, equilibrado = lado_favorito(cfg, fv, gc, gf, sk, casa, fora)
         atras = "casa" if gc < gf else "fora" if gf < gc else None
-        fav_sem_vencer = bool(lado_fav_pre and atras in (None, lado_fav_pre))
+        fav_sem_vencer = bool(lado_fav_pre and not equilibrado and atras in (None, lado_fav_pre))
         lg_espn = __import__("analista").ESPN.get(sk)
         bom_reacao, txt_reacao = futebol_perfil.reacao(lg_espn, casa if atras == "casa" else fora, atras) if atras else (False, "")
         # quem perde precisa do resultado, é favorito ou costuma buscar o resultado quando sai atrás
@@ -1217,10 +1217,10 @@ def _conta_over15(cfg, alertas, minuto, gols, over25, gol_1t=None):
 
 
 def _sem_pinnacle(cfg, d, fav, pin, avisados):
-    """Trocação ou favorito perdendo em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
+    """Trocação, favorito perdendo ou Over 1.5 em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
     paga a nossa conta (pedido do usuário, 26/12/2026: "se o preço da Pinnacle não bater, mas o jogo bater os critérios, pode alertar; nos dois
-    casos entramos e depois comparamos"). Só mais um gol, que é onde a conta foi medida jogo a jogo (backtest/favorito_sem_pressao.py), com
-    aposta de até 0,5% da banca. Marca sem_pinnacle e ev_pinnacle para comparar. Roda depois das regras de sempre: quem a Pinnacle confirma tem a vez."""
+    casos entramos e depois comparamos"). Vale também o Over 1.5 dentro
+    dos critérios dele (46 a 65', stats a favor). Nos outros, só mais um gol, onde a conta foi medida jogo a jogo (backtest/favorito_sem_pressao.py). Aposta de até 0,5% da banca. Marca sem_pinnacle e ev_pinnacle para comparar. Roda depois das regras de sempre: quem a Pinnacle confirma tem a vez."""
     out = []
     if not cfg.get("sem_pinnacle", True):
         return out
@@ -1242,23 +1242,30 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
         sk = SPORT.get(liga, "")
         atras = "casa" if gc < gf else "fora" if gf < gc else None
         lado, _, igual = lado_favorito(cfg, pre, gc, gf, sk, casa, fora)
+        gols, casos = gc + gf, []  # (tipo, motivo, linha, favorito sem vencer?)
         if favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf):
-            tipo, motivo = "Gols", f"{casa if atras == 'casa' else fora} era o favorito e está perdendo"
+            casos.append(("Gols", f"{casa if atras == 'casa' else fora} era o favorito e está perdendo", gols + 0.5, True))
         elif not atras and cfg.get("aovivo_trocacao", True) and cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70) and trocacao_leve(mom):
             nec = {l: contexto.necessidade(sk, t) for l, t in (("casa", casa), ("fora", fora))}
-            tipo, motivo = "Trocação", _motivo_trocacao(liga, casa, fora, {l: bool(n and n["precisa"]) for l, n in nec.items()}, lado)[1]
+            motivo = _motivo_trocacao(liga, casa, fora, {l: bool(n and n["precisa"]) for l, n in nec.items()}, lado)[1]
+            if motivo:
+                casos.append(("Trocação", motivo, gols + 0.5, True))
+        if (gols <= 1 and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65) and not any(c[2] == 1.5 for c in casos)
+                and (momento_ok(mom, "gols", "Over") or ganha_ataca(mom, atras))):  # Over 1.5 dentro dos critérios dele: janela, stats a favor e a nossa conta
+            casos.append(("Gols", "Over 1.5 dentro dos critérios; " + _motivo_mom(mom, "Over"), 1.5, bool(lado and not igual and atras in (None, lado))))
+        if not casos:
+            continue
+        g1, minimo = no_gol_1t(ev["id"]), cfg.get("sem_pinnacle_ev", 0.05)
+        for tipo, motivo, linha, fav_sem_vencer in casos:
+            k = kambi_totais_ao_vivo(ev["id"])["gols"].get(linha) or {}
+            odd = k.get("Over", 0)
+            if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
+                continue
+            p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(1, minuto, o25)
+            valor = p * odd - 1
+            if minimo <= valor <= cfg.get("ev_maximo", 0.15):
+                break
         else:
-            continue
-        if not motivo:
-            continue
-        gols, linha = gc + gf, gc + gf + 0.5
-        k = kambi_totais_ao_vivo(ev["id"])["gols"].get(linha) or {}
-        odd, g1 = k.get("Over", 0), no_gol_1t(ev["id"])
-        if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
-            continue
-        p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(1, minuto, o25)
-        valor, minimo = p * odd - 1, cfg.get("sem_pinnacle_ev", 0.05)
-        if not minimo <= valor <= cfg.get("ev_maximo", 0.15):
             continue
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)
         reg = _linha(c2, e, liga, tipo, "totals", f"Over {linha:g}", odd, p, valor, minuto, gc, gf, mom)
@@ -1270,7 +1277,7 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
         al = [(reg, _msg(c2, "⚔️ Trocação" if tipo == "Trocação" else "⚽ Gols", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, p, valor, motivo)
                + [("⚠️ Sem a Pinnacle: ela não confirmou o valor" + (f" (EV {reg['ev_pinnacle'] * 100:.1f}% por ela)" if reg["ev_pinnacle"] is not None else "")
                    + f"; vale só a nossa conta, chance {p:.0%}. Aposta reduzida", False)])]
-        _criterio(al, True)
+        _criterio(al, fav_sem_vencer)
         avisados.append(chave)
         out += al
     return out
