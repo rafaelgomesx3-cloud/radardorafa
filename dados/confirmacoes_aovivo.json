@@ -1,8 +1,10 @@
 {
  "dia": "2026-12-26",
- "usadas": 5,
- "futebol": 0,
- "jogos": {},
+ "usadas": 6,
+ "futebol": 1,
+ "jogos": {
+  "k1028142887": 1
+ },
  "log": [
   {
    "hora": "2026-12-21T21:08:11",
@@ -938,6 +940,19 @@
    "idade_velha": 355,
    "ev_novo": null,
    "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-26T13:48:28",
+   "esporte": "Futebol",
+   "jogo": "Bolton x Burnley",
+   "mercado": "totals",
+   "selecao": "Over 2.5",
+   "odd": 2.85,
+   "ev_velho": 0.0804,
+   "idade_velha": 420,
+   "ev_novo": 0.1995,
+   "idade_nova": 14,
    "alertou": false
   }
  ],
