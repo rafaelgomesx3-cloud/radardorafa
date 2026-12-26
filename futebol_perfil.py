@@ -126,6 +126,16 @@ CAMISA = {("epl", "england", "efl", "fa_cup"): ["Manchester United", "Manchester
           ("turkey",): ["Galatasaray", "Fenerbahce", "Besiktas"], ("spl", "scotland"): ["Celtic", "Rangers", "Glasgow Rangers"], ("belgium",): ["Anderlecht", "Club Brugge"],
           ("greece",): ["Olympiacos", "Olympiakos", "Panathinaikos", "AEK Athens", "PAOK"]}
 
+# Brasil, Argentina e México: incluídos a pedido do usuário (26/12/2026). Em 10.825 jogos o efeito NÃO apareceu (sai +1 gol: 75,7% x 75,4%
+# esperados pela odd; backtest/camisa_americas.py): rever na análise de 04/01/2027.
+CAMISA_AMERICAS = {("brazil", "conmebol"): ["Flamengo", "Flamengo RJ", "Corinthians", "Corinthians SP", "Palmeiras", "Palmeiras SP", "São Paulo", "Santos", "Santos SP", "Vasco", "Vasco da Gama",
+                                            "Fluminense", "Fluminense RJ", "Botafogo", "Botafogo RJ", "Grêmio", "Internacional", "Internacional RS", "Cruzeiro", "Cruzeiro MG",
+                                            "Atlético Mineiro", "Atlético MG"],
+                   ("argentina", "conmebol"): ["Boca Juniors", "CA Boca Juniors", "River Plate", "CA River Plate", "Racing Club", "Racing Club Avellaneda", "Independiente", "CA Independiente",
+                                               "Independiente Avellaneda", "San Lorenzo", "San Lorenzo de Almagro", "CA San Lorenzo"],
+                   ("mexico",): ["América", "Club América", "América Mexico", "Guadalajara", "Guadalajara Chivas", "Chivas Guadalajara", "Chivas", "CD Guadalajara", "Cruz Azul", "Pumas",
+                                 "Pumas UNAM", "UNAM Pumas", "UNAM"]}
+
 
 def camisa(sport_key, nome):
     """O time é um clube tradicional? Procura só no país da liga (nas copas da UEFA, em todos): o Inter de Milão não é o Inter Miami."""
@@ -133,7 +143,7 @@ def camisa(sport_key, nome):
     sk = sport_key or ""
     limpo = lambda n: " ".join(t for t in unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower().replace(".", "").replace("-", " ").split()
                                if t not in ("fc", "ac", "as", "cf", "sk", "sc", "ssc", "afc", "rsc", "jk"))  # nome inteiro igual: Cercle não é Club Brugge
-    return limpo(nome) in {limpo(n) for chaves, ns in CAMISA.items() if "uefa" in sk or any(c in sk for c in chaves) for n in ns}
+    return limpo(nome) in {limpo(n) for chaves, ns in (CAMISA if "uefa" in sk else {**CAMISA, **CAMISA_AMERICAS}).items() if "uefa" in sk or any(c in sk for c in chaves) for n in ns}
 
 
 def metodo_btts(lg, casa, fora, h2h, nec):

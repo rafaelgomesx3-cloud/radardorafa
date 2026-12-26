@@ -976,14 +976,19 @@ def chance_over(faltam, minuto, perf=None, bonus=0, chutes=None, reacao=1.0):
     return 1 - sum(math.exp(-mu) * mu ** k / math.factorial(k) for k in range(faltam))
 
 
+def _odds_pre(fav, casa, fora):
+    return next((v for v in (fav or {}).values() if casar(casa, [v["casa"]], 0.6) and casar(fora, [v["fora"]], 0.6)), None)
+
+
 def _odd_pre(fav, casa, fora):
     """(lado do favorito do pré-jogo, odd dele) ou (None, None)."""
-    f = next((v for v in (fav or {}).values() if casar(casa, [v["casa"]], 0.6) and casar(fora, [v["fora"]], 0.6)), None)
+    f = _odds_pre(fav, casa, fora)
     return (None, None) if not f else ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
 
 
 def _reacao(cfg, fav, sk, casa, fora, gc, gf):
     """Quanto sobe o ritmo de gols quando quem perde por 1 ou 2 é super favorito (+15%), favorito (+5%) ou clube tradicional (+5%).
+    Quem não é favorito também se abre (backtest/quem_perde_se_abre.py): +3% perdendo por 1, +5% por 2; grande azarão (acima de 7.00), não.
     Medido do intervalo em diante em 54 mil jogos (backtest/favorito_perdendo.py, 26/12/2026); perto dos 60' é estimativa. Só na conta de
     chance de gol: não alerta sozinho e não vale para vitória nem empate, em que a odd já diz tudo."""
     if not 1 <= abs(gc - gf) <= 2:
@@ -991,6 +996,8 @@ def _reacao(cfg, fav, sk, casa, fora, gc, gf):
     atras = "casa" if gc < gf else "fora"
     lado, odd = _odd_pre(fav, casa, fora)
     r = 1.0 if lado != atras else 1.15 if odd <= cfg.get("aovivo_super_max", 1.40) else 1.05 if odd <= cfg.get("aovivo_favorito_max", 1.80) else 1.0
+    if r == 1.0 and (_odds_pre(fav, casa, fora) or {}).get(f"odd_{atras}", 0) <= 7:
+        r = 1.03 if abs(gc - gf) == 1 else 1.05
     return r * (1.05 if futebol_perfil.camisa(sk, casa if atras == "casa" else fora) else 1.0)
 
 

@@ -117,17 +117,22 @@ class Futebol(unittest.TestCase):
         r = lambda fv, gc, gf, casa="Arsenal", fora="Everton", sk="soccer_epl": round(aovivo._reacao(CFG, fv, sk, casa, fora, gc, gf), 4)
         self.assertEqual(r(fav(1.35, 9), 0, 2), round(1.15 * 1.05, 4))   # super favorito e clube tradicional perdendo
         self.assertEqual(r(fav(1.7, 5), 0, 1), round(1.05 * 1.05, 4))
-        self.assertEqual(r(fav(2.2, 3.4), 0, 1), 1.05)                   # só a camisa
-        self.assertEqual((r(fav(1.35, 9), 0, 0), r(fav(1.35, 9), 2, 0), r(fav(1.35, 9), 0, 3)), (1.0, 1.0, 1.0))
+        self.assertEqual(r(fav(2.2, 3.4), 0, 1), round(1.03 * 1.05, 4))  # parelho e a camisa
+        self.assertEqual((r(fav(1.7, 5), 1, 0), r(fav(1.7, 5), 2, 0), r(fav(1.2, 13), 1, 0)), (1.03, 1.05, 1.0))   # quem não é favorito também se abre; o grande azarão, não
+        self.assertEqual((r(fav(1.35, 9), 0, 0), r(fav(1.35, 9), 2, 0), r(fav(1.7, 5), 0, 3)), (1.0, 1.0, 1.0))
         self.assertEqual(r({"x": {"casa": "Hull", "fora": "Everton", "odd_casa": 6, "odd_fora": 1.38}}, 1, 0, "Hull"), 1.15)
-        self.assertEqual(r({}, 0, 1, "Hull"), 1.0)                       # sem odd guardada
+        self.assertEqual(r({}, 0, 1, "Hull"), 1.03)                      # sem odd guardada
         self.assertGreater(aovivo.chance_over(1, 70, reacao=1.2), aovivo.chance_over(1, 70))
         c = aovivo.futebol_perfil.camisa
         for sk, n in (("soccer_italy_serie_a", "Inter"), ("soccer_portugal_primeira_liga", "Sporting Lisbon"), ("soccer_turkey_super_league", "Fenerbahçe"), ("soccer_spl", "Rangers"),
-                      ("soccer_uefa_champs_league", "FC Barcelona"), ("soccer_spain_la_liga", "Atlético Madrid"), ("soccer_belgium_first_div", "Club Brugge")):
+                      ("soccer_uefa_champs_league", "FC Barcelona"), ("soccer_spain_la_liga", "Atlético Madrid"), ("soccer_belgium_first_div", "Club Brugge"),
+                      ("soccer_brazil_campeonato", "Atlético-MG"), ("soccer_brazil_campeonato", "Sao Paulo"), ("soccer_conmebol_copa_libertadores", "Boca Juniors"),
+                      ("soccer_argentina_primera_division", "River Plate"), ("soccer_mexico_ligamx", "Club America")):
             self.assertTrue(c(sk, n), n)
         for sk, n in (("soccer_usa_mls", "Inter Miami"), ("soccer_efl_champ", "Queens Park Rangers"), ("soccer_spain_la_liga", "Athletic Bilbao"), ("soccer_belgium_first_div", "Cercle Brugge"),
-                      ("soccer_epl", "Newcastle United"), ("soccer_portugal_primeira_liga", "Sporting Braga"), ("soccer_germany_bundesliga", "Borussia Mönchengladbach"), ("", "Arsenal")):
+                      ("soccer_epl", "Newcastle United"), ("soccer_portugal_primeira_liga", "Sporting Braga"), ("soccer_germany_bundesliga", "Borussia Mönchengladbach"), ("", "Arsenal"),
+                      ("soccer_brazil_serie_b", "América"), ("soccer_brazil_serie_b", "Botafogo-SP"), ("soccer_brazil_campeonato", "Athletico Paranaense"), ("soccer_mexico_ligamx", "Santos Laguna"),
+                      ("soccer_conmebol_copa_libertadores", "Barcelona"), ("soccer_conmebol_copa_libertadores", "Independiente del Valle"), ("soccer_uefa_champs_league", "Santos")):
             self.assertFalse(c(sk, n), n)
 
     def test_intervalo_sem_motivo(self):
