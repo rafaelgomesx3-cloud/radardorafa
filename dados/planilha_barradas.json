@@ -5846,5 +5846,109 @@
     40.7
    ]
   }
+ },
+ {
+  "detectada": "2026-12-26T15:30:56.674959+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072762",
+  "jogo": "Ipswich Town x Brentford",
+  "casa_time": "Ipswich Town",
+  "fora_time": "Brentford",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.15,
+  "odd_justa": 2.004,
+  "ev": 0.0727,
+  "stake": 158.07,
+  "stake_pct": 0.0158,
+  "minuto": 30,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 226,
+  "momento": "Momento (últimos 10 min): Ipswich Town: 2 chutes, 0 no gol, 0 escanteios | Brentford: 3 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 5.0,
+   "gol": 0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    22.7,
+    77.3
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    3.0
+   ],
+   "posse_jogo": [
+    39.7,
+    60.3
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T15:30:56.994540+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premiership (Escócia)",
+  "sport_key": "soccer_spl",
+  "evento_id": "k1028061389",
+  "jogo": "Celtic x Motherwell",
+  "casa_time": "Celtic",
+  "fora_time": "Motherwell",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.98,
+  "odd_justa": 1.892,
+  "ev": 0.0463,
+  "stake": 118.04,
+  "stake_pct": 0.0118,
+  "minuto": 31,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 226,
+  "momento": "Momento (últimos 10 min): Celtic: 4 chutes, 2 no gol, 0 escanteios | Motherwell: 3 chutes, 0 no gol, 2 escanteios",
+  "pressao": {
+   "chutes": 7.0,
+   "gol": 2.0,
+   "cantos": 2
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    53.9,
+    46.1
+   ],
+   "gol": [
+    2.0,
+    0
+   ],
+   "chutes": [
+    4.0,
+    3.0
+   ],
+   "posse_jogo": [
+    65.9,
+    34.1
+   ]
+  }
  }
 ]
