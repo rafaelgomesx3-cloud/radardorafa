@@ -5950,5 +5950,317 @@
     34.1
    ]
   }
+ },
+ {
+  "detectada": "2026-12-26T15:33:30.694120+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142859",
+  "jogo": "Blackburn Rovers x Birmingham",
+  "casa_time": "Blackburn Rovers",
+  "fora_time": "Birmingham",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.55,
+  "odd_justa": 2.399,
+  "ev": 0.0628,
+  "stake": 101.24,
+  "stake_pct": 0.0101,
+  "minuto": 32,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 383,
+  "momento": "Momento (últimos 10 min): Blackburn Rovers: 2 chutes, 1 no gol, 0 escanteios | Birmingham: 1 chutes, 1 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 2.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    55.1,
+    44.9
+   ],
+   "gol": [
+    1.0,
+    1.0
+   ],
+   "chutes": [
+    2.0,
+    1.0
+   ],
+   "posse_jogo": [
+    46.5,
+    53.5
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T15:34:13.152166+00:00",
+  "inicio": "2026-12-26T15:02:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142900",
+  "jogo": "West Ham x Norwich City",
+  "casa_time": "West Ham",
+  "fora_time": "Norwich City",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.16,
+  "odd_justa": 2.0,
+  "ev": 0.08,
+  "stake": 172.41,
+  "stake_pct": 0.0172,
+  "minuto": 31,
+  "placar_alerta": "1 x 0",
+  "idade_justa": 426,
+  "momento": "Momento (últimos 10 min): West Ham: 4 chutes, 2 no gol, 1 escanteios | Norwich City: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 2.0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    77.5,
+    22.5
+   ],
+   "gol": [
+    2.0,
+    0
+   ],
+   "chutes": [
+    4.0,
+    0
+   ],
+   "posse_jogo": [
+    60.1,
+    39.9
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T15:37:22.142383+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072762",
+  "jogo": "Ipswich Town x Brentford",
+  "casa_time": "Ipswich Town",
+  "fora_time": "Brentford",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.5,
+  "odd_justa": 1.441,
+  "ev": 0.0407,
+  "stake": 200.0,
+  "stake_pct": 0.02,
+  "minuto": 37,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 612,
+  "momento": "Momento (últimos 10 min): Ipswich Town: 2 chutes, 0 no gol, 0 escanteios | Brentford: 2 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    34.4,
+    65.6
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    2.0
+   ],
+   "posse_jogo": [
+    39.3,
+    60.7
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T15:39:13.708542+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072759",
+  "jogo": "Fulham x Brighton",
+  "casa_time": "Fulham",
+  "fora_time": "Brighton",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.64,
+  "odd_justa": 1.573,
+  "ev": 0.0425,
+  "stake": 166.08,
+  "stake_pct": 0.0166,
+  "minuto": 38,
+  "placar_alerta": "0 x 1",
+  "idade_justa": 727,
+  "momento": "Momento (últimos 10 min): Fulham: 0 chutes, 0 no gol, 0 escanteios | Brighton: 4 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    40.0,
+    60.0
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    0,
+    4.0
+   ],
+   "posse_jogo": [
+    36.1,
+    63.9
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T15:40:31.324615+00:00",
+  "inicio": "2026-12-26T15:01:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142879",
+  "jogo": "Preston North End x Derby County",
+  "casa_time": "Preston North End",
+  "fora_time": "Derby County",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.77,
+  "odd_justa": 1.71,
+  "ev": 0.0353,
+  "stake": 114.56,
+  "stake_pct": 0.0115,
+  "minuto": 38,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 800,
+  "momento": "Momento (últimos 10 min): Preston North End: 1 chutes, 0 no gol, 0 escanteios | Derby County: 3 chutes, 1 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    29.9,
+    70.1
+   ],
+   "gol": [
+    0,
+    1.0
+   ],
+   "chutes": [
+    1.0,
+    3.0
+   ],
+   "posse_jogo": [
+    40.3,
+    59.7
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-26T15:41:45.387115+00:00",
+  "inicio": "2026-12-26T15:01:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142889",
+  "jogo": "Lincoln City x West Bromwich",
+  "casa_time": "Lincoln City",
+  "fora_time": "West Bromwich",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.0,
+  "odd_justa": 1.929,
+  "ev": 0.0371,
+  "stake": 92.64,
+  "stake_pct": 0.0093,
+  "minuto": 40,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 874,
+  "momento": "Momento (últimos 10 min): Lincoln City: 6 chutes, 1 no gol, 1 escanteios | West Bromwich: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 6.0,
+   "gol": 1.0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    37.6,
+    62.4
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    6.0,
+    0
+   ],
+   "posse_jogo": [
+    27.4,
+    72.6
+   ]
+  }
  }
 ]
