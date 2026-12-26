@@ -455,11 +455,11 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                     filtro = f"projeção contra ({margem:+.0f} pts para o time)"
             # LINHA DESAJUSTADA: odd muito acima da Pinnacle (EV 8-25%) com a projeção a favor,
             # ou linha longe da projeção (>= 8 pts no jogo / 5 no time) com algum valor (EV >= 1%)
-            limiar = cfg.get("nba_desajuste_pontos", 8) if merc == "totals" else cfg.get("nba_desajuste_pontos_time", 5)
-            desaj = folga is not None and not filtro and ((cfg.get("desajuste_ev_minimo", 0.08) <= evp <= cfg.get("desajuste_ev_maximo", 0.25))
-                                          or (folga >= limiar and cfg.get("nba_desajuste_ev_min", 0.01) <= evp <= ev_max))
+            desaj = folga is not None and not filtro and proj_sombra.desajustada(cfg, merc, folga, evp)
             if not desaj and not (ev_min <= evp <= ev_max):
-                continue
+                if not proj_sombra.so_antiga(cfg, merc, rot, lado if merc != "pontos_time" else (lado, lado_t), (proj_h, proj_a), evp):
+                    continue
+                filtro = filtro or proj_sombra.FILTRO_ANTIGA  # sombra da regra antiga: anota em silêncio, com resultado
             if not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
                 continue
             if abs(pj - pk) > cfg.get("aovivo_divergencia_max", 0.10):
@@ -495,7 +495,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 linha_plan.update(folga=round(folga, 1), quartos=round(dec / QM, 2))
             elif folga_placar is not None:
                 linha_plan.update(folga_placar=folga_placar, quartos=round(dec / QM, 2))
-            proj_sombra.anotar(cfg, linha_plan, lado if merc != "pontos_time" else (lado, lado_t), (proj_h, proj_a), proj_nova, parado or evp >= ev_rol)
+            proj_sombra.anotar(cfg, linha_plan, lado if merc != "pontos_time" else (lado, lado_t), (proj_h, proj_a), proj_nova, parado or evp >= ev_rol, evp)
             if not filtro and not parado and evp < ev_rol:
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"
             if not filtro and odd_alta.barrada(cfg, linha_plan):

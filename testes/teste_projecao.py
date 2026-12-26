@@ -16,7 +16,7 @@ import sincronia
 CFG = json.load(open("config.json", encoding="utf-8"))
 ST = (datetime.now(timezone.utc) - timedelta(minutes=50)).strftime("%Y-%m-%dT%H:%M:%SZ")
 CASA, FORA = "Boston Celtics", "Miami Heat"
-NOVOS = ("proj_atual", "proj_nova", "folga_atual", "folga_nova", "passa_ev", "regra_proj")
+NOVOS = ("proj_atual", "proj_nova", "folga_atual", "folga_nova", "passa_ev", "regra_proj", "aceita_antiga", "aceita_nova")
 
 
 class Projecao(unittest.TestCase):
@@ -33,13 +33,13 @@ class Projecao(unittest.TestCase):
         self.assertEqual(f("spreads", f"{FORA} +6.5", "away", 117, 110), -0.5)
         self.assertEqual(f("h2h", CASA, "home", 117, 110), 7)
 
-    def rodar(self, cfg):
+    def rodar(self, cfg, uni240=None):
         """Início quente (50 x 46 aos 17 min): a regra atual projeta mais pontos que a nova."""
         ev = {"event": {"id": 7, "homeName": CASA, "awayName": FORA, "start": ST}, "liveData": {"matchClock": {"minute": 17, "second": 0, "running": False, "periodId": "Q2"}, "score": {"home": "50", "away": "46"}}}
         tot = lambda o, u: {"over": o, "under": u}   # Pinnacle
         uni = lambda o, u: {"Over": o, "Under": u}   # Unibet
         pin = {(CASA, FORA): {"totals": {240.5: tot(1.85, 1.97), 262.5: tot(1.85, 1.97)}, "spreads": {}, "h2h": {"home": 1.7, "away": 2.2}, "times": {"home": {110.5: tot(1.85, 1.97)}, "away": {}}}}
-        of = {"h2h": {CASA: 1.8, FORA: 2.05}, "totals": {240.5: uni(2.02, 1.8), 262.5: uni(2.02, 1.8)}, "spreads": {}, "parciais": {}}
+        of = {"h2h": {CASA: 1.8, FORA: 2.05}, "totals": {240.5: uni240 or uni(2.02, 1.8), 262.5: uni(2.02, 1.8)}, "spreads": {}, "parciais": {}}
         quase = []
         with mock.patch.object(coletor, "_json", lambda *a, **k: {"events": [ev]}), mock.patch.object(sincronia, "lista_vazia", lambda u: False), mock.patch.object(n, "pinnacle_nba", lambda *a: pin), \
                 mock.patch.dict(n.IDADE_PIN, {"s": 10, "placar": 10}), mock.patch.object(n, "_espn", lambda x: None), mock.patch.object(sincronia, "diferenca", lambda *a: 10), mock.patch.object(sincronia, "adiantar", lambda *a: None), \
@@ -82,16 +82,26 @@ class Projecao(unittest.TestCase):
         self.assertEqual(projecao.escolher(CFG, "totals", (1, 2), None, "x"), (1, 2, "x"))                               # sem a nova: antiga
         self.assertIn("Over 262.5", {**barr, **velha[1]})
 
+    def test_sombra_da_antiga(self):
+        """Valor baixo (EV ~2%), longe da linha só na conta antiga: ela alertaria, a nova não. Fica anotada em silêncio."""
+        uni = {"Over": 1.98, "Under": 1.84}
+        al, qu = self.rodar(CFG, uni)
+        self.assertFalse([p for p, _ in al if p["selecao"] == "Over 240.5"])
+        p = next(p for p in qu if p["selecao"] == "Over 240.5")
+        self.assertEqual((p["filtro"], p["aceita_antiga"], p["aceita_nova"]), (projecao.FILTRO_ANTIGA, True, False))
+        self.assertTrue([p for p, _ in self.rodar(dict(CFG, projecao_nova_pontos=False), uni)[0] if p["selecao"] == "Over 240.5"])  # a antiga alertava mesmo
+        self.assertFalse([p for p in self.rodar(dict(CFG, projecao_sombra=False), uni)[1] if p["selecao"] == "Over 240.5"])
+
     def test_erro_nao_derruba(self):
         l = {"mercado": "totals", "selecao": "estranha"}
-        projecao.anotar(CFG, l, "Over", (1, 2), (1, 2), True)
+        projecao.anotar(CFG, l, "Over", (1, 2), (1, 2), True, 0.05)
         self.assertNotIn("folga_nova", l)
 
     def test_resumo(self):
-        P = lambda i, r, fa, fn, **k: dict({"evento_id": i, "mercado": "totals", "selecao": "Over 220.5", "odd": 2.0, "ev": 0.05, "detectada": "2026-12-26T01", "resultado": r, "folga_atual": fa, "folga_nova": fn, "passa_ev": True}, **k)
+        P = lambda i, r, fa, fn, **k: dict({"evento_id": i, "mercado": "totals", "selecao": "Over 220.5", "odd": 2.0, "ev": 0.05, "detectada": "2026-12-26T01", "resultado": r, "folga_atual": fa, "folga_nova": fn, "aceita_antiga": fa >= 0, "aceita_nova": fn >= 0, "regra_proj": "nova"}, **k)
         q = "projeção de ritmo contra a aposta"
-        t = [x for x, _ in projecao.resumo([P(1, "ganhou", 3, 3), P(1, "ganhou", 2, 2, selecao="Over 221.5"), P(2, "perdeu", 4, -1), {"evento_id": 9}, P(7, "ganhou", 1, 1, mercado="h2h", selecao="A")],
-                                           [P(3, "ganhou", -1, 1, filtro=q), P(4, "ganhou", -1, 1, filtro=q, passa_ev=False), P(5, "perdeu", -3, -2, filtro=q), P(6, "ganhou", 1, 1, filtro="outro")])]
+        t = [x for x, _ in projecao.resumo([P(1, "ganhou", 3, 3), P(1, "ganhou", 2, 2, selecao="Over 221.5"), P(3, "ganhou", -1, 1), {"evento_id": 9}, P(7, "ganhou", 1, 1, mercado="h2h", selecao="A")],
+                                           [P(2, "perdeu", 4, -1, filtro=q), P(4, "ganhou", -1, 1, filtro="mesmo tipo já apostado no jogo"), P(5, "perdeu", -3, -2, filtro=q), P(6, "ganhou", 1, 1, filtro="outro")])]
         self.assertIn("Pontos, as duas aceitam: 1V 0D, +1.00 un", t[2])
         self.assertIn("Pontos, só a nova aceita: 1V 0D, +1.00 un", t[3])
         self.assertIn("Pontos, só a antiga aceita: 0V 1D, -1.00 un", t[4])
