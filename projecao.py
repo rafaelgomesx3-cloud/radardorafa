@@ -20,13 +20,14 @@ FILTROS_PROJ = ("projeção de ritmo contra", "projeção contra", FILTRO_ANTIGA
 
 
 def fim_parelho(cfg, pc, pf, restante, tot):
-    """Pontos a somar no último quarto da NBA com placar próximo (faltas, lances livres, prorrogação): 0,25 por minuto jogado no quarto,
-    até 2,5. Inteiro com até 8 pontos de diferença, some aos 12. Medido em 1.258 jogos de 2025/26, calibrando numa metade e testando na outra:
-    o ganho é claro nos minutos finais. EuroLeague não foi medida e fica sem."""
-    jogados, dif = tot - restante - 36, abs(pc - pf)
-    if tot != 48 or jogados <= 0 or dif >= 12 or not cfg.get("projecao_fim_parelho", True):
+    """Pontos a somar no último quarto com placar próximo (faltas, lances livres, prorrogação): sobe aos poucos, de 0 no começo do quarto a
+    2,5 faltando 2 min. Inteiro com até 8 pontos de diferença, some aos 12. Calibrado numa parte dos jogos e testado na outra: NBA 2025/26
+    (1.258 jogos) e EuroLeague 2024/25 e 2025/26 (656), onde o mesmo ajuste serviu. O ganho é claro nos minutos finais."""
+    quarto = tot / 4
+    jogados, dif = quarto - restante, abs(pc - pf)
+    if jogados <= 0 or dif >= 12 or not cfg.get("projecao_fim_parelho", True):
         return 0.0
-    return min(2.5, 0.25 * jogados) * min(1.0, (12 - dif) / 4)
+    return min(2.5, 2.5 * jogados / (quarto - 2)) * min(1.0, (12 - dif) / 4)
 
 
 def nova(cfg, pc, pf, restante, tot, rh=None, ra=None, esperado=None):
