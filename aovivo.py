@@ -29,6 +29,7 @@ import coletor
 import contexto
 import cs2
 import economia
+import escanteio_time
 import fotos_cantos
 import linha_baixa
 import odd_alta
@@ -154,16 +155,17 @@ def kambi_totais_ao_vivo(evento_id, foto=False):
 def _kambi_totais_ao_vivo(evento_id):
     """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro) e "gols_1t"."""
     d = coletor._json(f"{coletor.KAMBI}/betoffer/event/{evento_id}.json?lang=en_GB&market=GB")
-    out = {"gols": {}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}}
+    out = {"gols": {}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}, "escanteios_time": {}}
     for b in d.get("betOffers", []):
-        rot = b.get("criterion", {}).get("label")
+        rot = b.get("criterion", {}).get("label") or ""
         campo = {"Total Goals": "gols", "Total Corners": "escanteios", "Total Goals - 1st Half": "gols_1t",
                  "Total Corners - 1st Half": "escanteios_1t"}.get(rot)
-        if not campo or b.get("suspended"):
+        alvo = out[campo] if campo else out["escanteios_time"].setdefault(rot[len("Total Corners by "):], {}) if rot.startswith("Total Corners by ") else None
+        if alvo is None or b.get("suspended"):
             continue
         for o in b.get("outcomes", []):
             if o.get("type") in ("OT_OVER", "OT_UNDER") and o.get("line") is not None and o.get("odds") and o.get("status", "OPEN") == "OPEN":
-                out[campo].setdefault(o["line"] / 1000, {})["Over" if o["type"] == "OT_OVER" else "Under"] = o["odds"] / 1000
+                alvo.setdefault(o["line"] / 1000, {})["Over" if o["type"] == "OT_OVER" else "Under"] = o["odds"] / 1000
     return out
 
 
@@ -626,6 +628,10 @@ def checar(cfg, fav, avisados):
                 _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav)
             except Exception as ex:
                 print(f"over limite (teste): {type(ex).__name__} {ex}", flush=True)
+            try:
+                reais[1].extend(_escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, reais[0]))
+            except Exception as ex:
+                print(f"escanteios do time: {type(ex).__name__} {ex}", flush=True)
         if reto:  # jogo acompanhado de perto (chave paga): total de gols com preço atual
             relogio = live.get("matchClock") or {}
             P = acompanhar.futebol(cfg, SPORT.get(liga, ""), ev, gc, gf, minuto >= 45 and relogio.get("running") is False,
@@ -821,6 +827,10 @@ def checar(cfg, fav, avisados):
                 if v[6] not in por_campo or v[0] > por_campo[v[6]][0]:
                     por_campo[v[6]] = v
             for evp, linha, lado, odd, justa, chave_av, campo, nome_m in por_campo.values():
+                        if campo == "escanteios" and cfg.get("escanteios_total_sombra", True):  # regra antiga: só anota (pedido do usuário, 26/12/2026)
+                            quase(avisados, chave_av + "|sombra", _linha(cfg, e, liga, nome_m.capitalize(), "escanteios", f"{lado} {linha:g}", odd, justa[lado],
+                                                                         evp, minuto, gc, gf, mom), escanteio_time.FILTRO_ANTIGA)
+                            continue
                         avisados.append(chave_av)
                         cantos = P.get("cantos")
                         merc = "totals" if campo == "gols" else "escanteios"
@@ -837,7 +847,12 @@ def checar(cfg, fav, avisados):
             # ---- CAÇADOR DE LINHAS BAIXAS: Over de cantos numa linha que a Pinnacle não oferece, abaixo da principal dela
             if not decidido and "escanteios" not in por_campo:
                 try:
-                    alertas += _linha_baixa(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, avisados)
+                    baixas = _linha_baixa(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, avisados)
+                    if cfg.get("escanteios_total_sombra", True):
+                        for reg, _ in baixas:
+                            quase(avisados, f"{ev.get('id')}|baixa|{reg['cantos_alerta']}|sombra", reg, escanteio_time.FILTRO_ANTIGA)
+                        baixas = []
+                    alertas += baixas
                 except Exception as ex:
                     print(f"linha baixa: {ex}", flush=True)
 
@@ -1034,6 +1049,35 @@ def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
     linha = _linha(cfg, e, liga, "Over limite", "totals", f"Over {gc + gf + 0.5:g}", odd, p, p * odd - 1, minuto, gc, gf, mom)
     if not bot.over15_antes(linha, bot.ler_planilha() + _ler(PLAN_AV, [])):
         quase(avisados, k, linha, "over limite pela pressão, sem Pinnacle (teste)")
+
+
+def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
+    """Over de escanteios do time que perde por 1 ou 2 e é o mais forte (escanteio_time.py). Um alerta por jogo, com aposta de até 1%."""
+    ev = e["event"]
+    chave = f"{ev['id']}|escanteios_time"
+    if not cfg.get("escanteio_time", True) or not 1 <= abs(gc - gf) <= 2 or not 20 <= minuto <= 80 or chave in avisados:
+        return []
+    m_foto, st = (HIST.get(ev["id"]) or [(None, {})])[-1]
+    if m_foto is None or abs(m_foto - minuto) > 1 or st.get("verm_c") or st.get("verm_f"):
+        return []
+    atras = "casa" if gc < gf else "fora"
+    batidos, time_ = st.get("cantos_c" if atras == "casa" else "cantos_f"), casa if atras == "casa" else fora
+    if batidos is None:
+        return []
+    f = escanteio_time.forca(__import__("analista").ESPN.get(SPORT.get(liga, "")), casa, fora, atras)
+    m = f is not None and escanteio_time.avaliar(cfg, kambi_totais_ao_vivo(ev["id"]).get("escanteios_time", {}).get(time_) or {}, int(batidos), minuto, f, atras == "casa")
+    if not m:
+        return []
+    linha, odd, evp, p, motivo = m
+    cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.08), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
+    reg = _linha(cfg, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
+    reg.update(cantos_alerta=int(batidos), forca=round(f, 2))
+    if motivo:
+        quase(avisados, f"{chave}|{motivo}", reg, f"escanteios do time: {motivo}")
+        return []
+    avisados.append(chave)
+    return [(reg, _msg(cfg, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
+                       f"{time_} é o mais forte e está perdendo; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)"))]
 
 
 def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):

@@ -1,0 +1,86 @@
+"""Escanteios do time que perde e é o mais forte (26/12/2026); o total de escanteios ao vivo só anota."""
+import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import json
+import unittest
+from unittest import mock
+
+import analista
+import aovivo
+import escanteio_time as et
+
+CFG = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
+LIGA = next(n for n, k in aovivo.SPORT.items() if k == "soccer_epl")
+MOM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 1, "cantos_c": 1, "cantos_f": 0}
+
+
+class Escanteio(unittest.TestCase):
+    def setUp(self):
+        self.q, self.f = [], 1.0
+        self.linhas = {6.5: {"Over": 2.0, "Under": 1.72}}
+        self.st = {"cantos_c": 4, "cantos_f": 2, "verm_c": 0, "verm_f": 0}
+        for a, n, v in ((aovivo, "HIST", {1: [(60, self.st)]}), (aovivo, "quase", lambda av, ch, l, m: self.q.append((l["selecao"], m))), (et, "forca", lambda *a: self.f),
+                        (aovivo, "kambi_totais_ao_vivo", lambda i: {"escanteios_time": {"Arsenal": self.linhas}})):
+            p = mock.patch.object(a, n, v)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def rodar(self, gc=0, gf=1, minuto=60, av=None):
+        e = {"event": {"id": 1, "homeName": "Arsenal", "awayName": "Chelsea", "start": "2026-12-26T14:30:00Z"}}
+        return aovivo._escanteio_time(CFG, e, LIGA, "Arsenal", "Chelsea", gc, gf, minuto, MOM, [] if av is None else av)
+
+    def test_chance(self):
+        self.assertGreater(et.chance(3, 45, 1, True), et.chance(3, 60, 1, True))
+        self.assertGreater(et.chance(3, 60, 1, True), et.chance(3, 60, -1, True))
+        self.assertGreater(et.chance(2, 60, 0, False), et.chance(3, 60, 0, False))
+        self.assertAlmostEqual(et.chance(1, 60, 0, False), 1 - (et.R / (et.R + 2.139)) ** et.R, places=2)
+        self.assertEqual(et.chance(0, 60, 0, False), 1.0)
+
+    def test_alerta_uma_vez(self):
+        self.linhas = {6.5: {"Over": 1.83, "Under": 1.91}}
+        av = []
+        a = self.rodar(av=av)
+        self.assertEqual([(x[0]["mercado"], x[0]["selecao"], x[0]["tipo"]) for x in a], [("escanteios_time", "Arsenal Over 6.5", et.TIPO)])
+        self.assertGreaterEqual(a[0][0]["ev"], CFG["escanteio_time_ev_minimo"])
+        self.assertLessEqual(a[0][0]["stake_pct"], 0.01)
+        self.assertEqual(self.rodar(av=av), [])
+
+    def test_quando_nao(self):
+        self.linhas = {6.5: {"Over": 1.83, "Under": 1.91}}
+        self.assertEqual([self.rodar(*x) for x in ((0, 0), (1, 0), (0, 3), (0, 1, 85), (0, 1, 15), (0, 1, 70))], [[]] * 6)   # 70': foto velha
+        self.st["verm_f"] = 1
+        self.assertEqual(self.rodar(), [])
+        self.st["verm_f"] = 0
+        self.f = None                                  # sem dados da temporada
+        self.assertEqual(self.rodar(), [])
+        self.assertEqual(self.q, [])
+
+    def test_so_anota(self):
+        self.f, self.linhas = -0.3, {5.5: {"Over": 1.75, "Under": 2.01}}
+        self.assertEqual(self.rodar(), [])
+        self.f, self.linhas = 1.0, {5.5: {"Over": 3.2, "Under": 1.3}}
+        self.assertEqual(self.rodar(), [])
+        self.assertEqual([m.split(": ")[1] for _, m in self.q], ["quem perde é o mais fraco", "chance muito longe da casa"])
+
+    def test_le_a_unibet(self):
+        of = lambda rot, l, a, b, s=False: {"criterion": {"label": rot}, "suspended": s, "outcomes": [{"type": t, "line": l, "odds": o, "status": "OPEN"} for t, o in (("OT_OVER", a), ("OT_UNDER", b))]}
+        with mock.patch.object(aovivo.coletor, "_json", lambda u: {"betOffers": [of("Total Corners by Burnley", 3500, 1980, 1710), of("Total Corners by Bolton", 6500, 1220, 3700, True),
+                                                                                   of("Total Corners", 10500, 1400, 2650), of("Corners 3-Way Handicap", 1000, 2000, 2000)]}):
+            k = aovivo._kambi_totais_ao_vivo(9)
+        self.assertEqual(k["escanteios_time"], {"Burnley": {3.5: {"Over": 1.98, "Under": 1.71}}, "Bolton": {}})
+        self.assertEqual(k["escanteios"], {10.5: {"Over": 1.4, "Under": 2.65}})
+
+    def test_forca(self):
+        jogos = [["d", "Arsenal", "X", 2, 0], ["d", "Y", "Arsenal", 0, 2]] * 5 + [["d", "Chelsea", "Z", 0, 1]] * 5
+        with mock.patch.object(aovivo.futebol_perfil, "_jogos", lambda lg: jogos), mock.patch.object(et, "forca", FORCA):
+            self.assertAlmostEqual(et.forca("x", "Arsenal", "Chelsea", "casa"), 20 / 15 + 5 / 10)
+            self.assertAlmostEqual(et.forca("x", "Arsenal", "Chelsea", "fora"), -20 / 15 - 5 / 10)
+            self.assertIsNone(et.forca("x", "Arsenal", "Fulham", "casa"))
+
+    def test_resultado(self):
+        self.assertIn("escanteios", analista.ESTAT)
+        self.assertTrue(CFG["escanteios_total_sombra"])
+
+
+FORCA = et.forca
+if __name__ == "__main__":
+    unittest.main()

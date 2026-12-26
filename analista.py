@@ -1194,7 +1194,7 @@ def resultado_espn(p):
             resto, linha = sel.rsplit(" ", 1)
             time_, lado_txt = resto.rsplit(" ", 1)
             lado = "home" if casar(time_, [p["casa_time"], p["fora_time"]]) == p["casa_time"] else "away"
-            valor = est.get(lado, {}).get(chave)
+            valor = None if prorrogou and base == "escanteios" else est.get(lado, {}).get(chave)  # a ESPN soma a prorrogação
         else:
             lado_txt, linha = sel.rsplit(" ", 1)
             a, b = est.get("home", {}).get(chave), est.get("away", {}).get(chave)
