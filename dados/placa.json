@@ -11256,7 +11256,7 @@
   "fora_time": "Manchester City",
   "inicio": "2026-12-26T20:00:00Z",
   "tempo": "1T",
-  "placa": null,
+  "placa": 3,
   "leituras": [
    {
     "hora": "2026-12-26T20:31:02",
@@ -11540,6 +11540,25 @@
      "ate": 2,
      "odd": null,
      "chance": 0.249,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T20:46:47",
+    "min": 46,
+    "resta": 1,
+    "seg_da_placa": 2,
+    "previsto": null,
+    "gol": {
+     "ate": 3,
+     "odd": 8.0,
+     "chance": 0.032,
+     "ev": -0.744
+    },
+    "canto": {
+     "ate": 3,
+     "odd": null,
+     "chance": 0.111,
      "ev": null
     }
    }
