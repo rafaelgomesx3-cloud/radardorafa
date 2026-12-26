@@ -3208,5 +3208,62 @@
   "ataque": 1,
   "odd_alta": "critérios dos cantos batidos: placar, força, quem ataca e valor",
   "extra": false
+ },
+ {
+  "detectada": "2026-12-26T15:46:02.560009+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142908",
+  "jogo": "Stoke City x Wrexham",
+  "casa_time": "Stoke City",
+  "fora_time": "Wrexham",
+  "tipo": "Escanteios do time",
+  "mercado": "escanteios_time",
+  "selecao": "Wrexham Over 2.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.92,
+  "odd_justa": 1.678,
+  "ev": 0.1443,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 45,
+  "placar_alerta": "0 x 2",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Stoke City: 1 chutes, 1 no gol, 0 escanteios | Wrexham: 5 chutes, 2 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 6.0,
+   "gol": 3.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    63.3,
+    36.7
+   ],
+   "gol": [
+    1.0,
+    2.0
+   ],
+   "chutes": [
+    1.0,
+    5.0
+   ],
+   "posse_jogo": [
+    64.7,
+    35.3
+   ]
+  },
+  "cantos_alerta": 1,
+  "forca": -0.19,
+  "time_ganha": true,
+  "ataque": 1,
+  "extra": false
  }
 ]

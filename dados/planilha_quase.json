@@ -25231,5 +25231,62 @@
    ]
   },
   "filtro": "momento do jogo"
+ },
+ {
+  "detectada": "2026-12-26T15:45:25.331152+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142897",
+  "jogo": "Wolves x Swansea City",
+  "casa_time": "Wolves",
+  "fora_time": "Swansea City",
+  "tipo": "Escanteios do time",
+  "mercado": "escanteios_time",
+  "selecao": "Swansea City Over 4.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.14,
+  "odd_justa": 2.037,
+  "ev": 0.0506,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 45,
+  "placar_alerta": "1 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Wolves: 2 chutes, 1 no gol, 1 escanteios | Swansea City: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 1.0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    46.0,
+    54.0
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    1.0
+   ],
+   "posse_jogo": [
+    52.3,
+    47.7
+   ]
+  },
+  "cantos_alerta": 2,
+  "forca": -0.26,
+  "time_ganha": false,
+  "ataque": 0,
+  "filtro": "escanteios do time: quem perde é o mais fraco"
  }
 ]
