@@ -18,6 +18,7 @@ import bot
 import coletor
 import contexto
 import nba_perfil
+import linhas_nba
 import odd_alta
 import projecao as proj_sombra
 import economia
@@ -265,6 +266,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue  # garbage time
         # cópia velha da Pinnacle = EV falso: segue as mesmas regras, mas só anota em silêncio (barradas.py)
         if (reais if idade_p is not None and idade_p <= limite else sombra)[1].get(e["id"], 0) >= 2:
+            linhas_nba.anotar(cfg, e, NOME, dec, parado, (pc, pf), perto if reto else pin[chave_pin], None, idade_p, "perto" if reto else "copia")
             continue  # teto de entradas por jogo
         try:
             if e["id"] not in ofertas:  # uma consulta por jogo, mesmo com as duas passadas
@@ -275,6 +277,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue
         if not reto:  # a idade que vale é a diferença entre os dois preços comparados: Pinnacle x a leitura deste jogo na Unibet
             idade_p = sincronia.diferenca("Basquete", sincronia.url_jogo(e["id"]))
+        linhas_nba.anotar(cfg, e, NOME, dec, parado, (pc, pf), perto if reto else pin[chave_pin], of, idade_p, "perto" if reto else "copia")  # só guarda
         avisados, por_jogo, alertas = reais if coletor.preco_fresco(cfg, idade_p, "basquete, de perto" if reto else "basquete") else sombra
         if por_jogo.get(e["id"], 0) >= 2:
             continue

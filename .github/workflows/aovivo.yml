@@ -52,6 +52,7 @@ jobs:
           NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
+          LINHAS_PASTA: ${{ runner.temp }}/linhas   # linhas_nba.py: fora do projeto, que é público
         run: |
           mkdir -p dados
           python aovivo.py 345 || true
@@ -63,3 +64,21 @@ jobs:
           for f in dados/favoritos.json dados/aovivo_avisados.json dados/planilha_aovivo.json dados/planilha_aovivo.csv dados/planilha_quase.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/fechamento.json dados/disponibilidade.json dados/push_estado.json dados/saude_aovivo.json dados/planilha_barradas.json dados/barradas_avisados.json dados/confirmacoes_aovivo.json dados/economia.json dados/placa.json dados/cota_semana.json dados/planilha_canto_limite.json dados/cs2/jogos.json dados/cs2/forca.json; do [ -f "$f" ] && git add -f "$f"; done; true
           [ -d dados/cantos ] && git add -f dados/cantos; true
           bash guardar.sh "Monitor ao vivo [skip ci]" || true
+
+      # Linhas do basquete -> repositório PRIVADO radar-stats. A chave de escrita só entra aqui, depois do monitor. Falha não derruba nada.
+      - name: Linhas do basquete, tem o que guardar?
+        id: linhas
+        if: always()
+        run: '[ -n "$(ls -A "$RUNNER_TEMP/linhas" 2>/dev/null)" ] && echo "tem=sim" >> "$GITHUB_OUTPUT"; true'
+      - name: Repositório privado
+        if: always() && steps.linhas.outputs.tem == 'sim'
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          repository: rafaelgomesx3-cloud/radar-stats
+          ssh-key: ${{ secrets.STATS_ESCRITA }}
+          path: .stats
+      - name: Guardar as linhas do basquete
+        if: always() && steps.linhas.outputs.tem == 'sim'
+        continue-on-error: true
+        run: bash guardar_linhas.sh "$RUNNER_TEMP/linhas" .stats
