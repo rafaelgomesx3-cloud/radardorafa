@@ -25629,5 +25629,172 @@
    ]
   },
   "filtro": "momento do favorito (posse/pressão/goleiro)"
+ },
+ {
+  "detectada": "2026-12-26T16:26:35.226129+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142882",
+  "jogo": "Portsmouth x Watford",
+  "casa_time": "Portsmouth",
+  "fora_time": "Watford",
+  "tipo": "Escanteios do time",
+  "mercado": "escanteios_time",
+  "selecao": "Watford Over 4.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.45,
+  "odd_justa": 2.27,
+  "ev": 0.0791,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 67,
+  "placar_alerta": "3 x 2",
+  "idade_justa": null,
+  "momento": "Momento (últimos 5 min): Portsmouth: 0 chutes, 0 no gol, 0 escanteios | Watford: 3 chutes, 1 no gol, 2 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 1.0,
+   "cantos": 2
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 5,
+   "posse": [
+    33.3,
+    66.7
+   ],
+   "gol": [
+    0,
+    1.0
+   ],
+   "chutes": [
+    0,
+    3.0
+   ],
+   "posse_jogo": [
+    50.7,
+    49.3
+   ]
+  },
+  "cantos_alerta": 3,
+  "forca": -0.56,
+  "time_ganha": false,
+  "ataque": 1,
+  "favorito": false,
+  "disputa": true,
+  "odd_pre": 2.1,
+  "necessidade": "Watford: 20º com 20 pts (rodada 22/46) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+  "filtro": "escanteios do time: chance abaixo do mínimo"
+ },
+ {
+  "detectada": "2026-12-26T16:27:36.659040+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premiership (Escócia)",
+  "sport_key": "soccer_spl",
+  "evento_id": "k1028061389",
+  "jogo": "Celtic x Motherwell",
+  "casa_time": "Celtic",
+  "fora_time": "Motherwell",
+  "tipo": "Escanteios",
+  "mercado": "escanteios",
+  "selecao": "Over 10.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.5,
+  "odd_justa": 2.286,
+  "ev": 0.0935,
+  "stake": 155.83,
+  "stake_pct": 0.0156,
+  "minuto": 71,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 1,
+  "momento": "Momento (últimos 6 min): Celtic: 3 chutes, 1 no gol, 0 escanteios | Motherwell: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 6,
+   "posse": [
+    69.1,
+    30.9
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    3.0,
+    0
+   ],
+   "posse_jogo": [
+    68.0,
+    32.0
+   ]
+  },
+  "filtro": "momento do jogo"
+ },
+ {
+  "detectada": "2026-12-26T16:27:54.411282+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072754",
+  "jogo": "Everton x Sunderland",
+  "casa_time": "Everton",
+  "fora_time": "Sunderland",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Under 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.38,
+  "odd_justa": 2.307,
+  "ev": 0.0318,
+  "stake": 57.52,
+  "stake_pct": 0.0058,
+  "minuto": 68,
+  "placar_alerta": "0 x 1",
+  "idade_justa": 19,
+  "momento": "Momento (últimos 7 min): Everton: 2 chutes, 0 no gol, 1 escanteios | Sunderland: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 7,
+   "posse": [
+    81.6,
+    18.4
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    1.0
+   ],
+   "posse_jogo": [
+    64.2,
+    35.8
+   ]
+  },
+  "filtro": "momento do jogo"
  }
 ]
