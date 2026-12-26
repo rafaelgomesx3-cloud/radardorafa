@@ -33,6 +33,7 @@ import linha_baixa
 import odd_alta
 import relogio
 import pausa as pausa_robos
+import placa
 import sincronia
 import futebol_perfil
 from analista import casar
@@ -1112,7 +1113,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, fotos_cantos.PASTA, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, placa.ARQ, fotos_cantos.PASTA, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1455,6 +1456,7 @@ def main(minutos):
                     liquidar_quase()
                     liquidar_av(barradas.ARQ)
                     canto_limite.liquidar()
+                    placa.liquidar()
                 except Exception as ex:
                     print(f"quase: {ex}", flush=True)
                 if n:
@@ -1569,6 +1571,10 @@ def main(minutos):
             fotos_cantos.gravar(cfg, _K_VOLTA, lambda i: kambi_totais_ao_vivo(i, foto=True), momento)
         except Exception as ex:
             print(f"foto dos cantos: {ex}", flush=True)
+        try:  # modo sombra: odd de mais um gol e mais um canto logo que a placa de acréscimos sobe
+            placa.rodar(cfg, fotos_cantos.VISTOS, _K_VOLTA, lambda i: kambi_totais_ao_vivo(i, foto=True))
+        except Exception as ex:
+            print(f"placa (sombra): {type(ex).__name__} {ex}", flush=True)
         try:
             cantos = canto_limite.alertas(cfg, _msg)
             economia.conferir([x[0] for x in cantos])
