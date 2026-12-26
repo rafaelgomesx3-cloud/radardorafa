@@ -631,19 +631,6 @@ def gemini(prompt):
     raise RuntimeError(f"Gemini falhou: {ultimo}")
 
 
-def github_models(prompt):
-    tok = os.environ.get("GITHUB_TOKEN")
-    if not tok:
-        raise RuntimeError("sem GITHUB_TOKEN")
-    modelo_ = os.environ.get("GITHUB_MODEL", "openai/gpt-4.1-mini")
-    corpo = {"model": modelo_, "temperature": 0.2, "messages": [{"role": "user", "content": prompt}]}
-    req = urllib.request.Request("https://models.github.ai/inference/chat/completions", json.dumps(corpo).encode(),
-                                 {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=75) as r:
-        d = json.load(r)
-    return _json_da_resposta(d["choices"][0]["message"]["content"]), f"GitHub Models ({modelo_})"
-
-
 def groq(prompt):
     """GPT-OSS (modelo aberto da OpenAI) no Groq, plano grátis: ~100 pedidos/dia e 8 mil tokens/min por modelo."""
     chave = os.environ.get("GROQ_API_KEY")
@@ -683,9 +670,9 @@ def anotar_uso(nome, ok, detalhe=""):
 
 
 def parecer(prompt):
-    """GPT primeiro (Groq; o GitHub Models parece desligado), Gemini se falhar (pedido do usuário, 21/12/2026)."""
+    """GPT no Groq primeiro, Gemini se falhar (o GPT do GitHub saiu em 26/12/2026: falhou em todas as chamadas)."""
     erros = []
-    for nome, f in (("groq", groq), ("gpt", github_models), ("gemini", gemini)):
+    for nome, f in (("groq", groq), ("gemini", gemini)):
         if nome in _ia_falhou:
             continue
         espera = _IA_ATE.get(nome, 0) - time.monotonic()
@@ -709,8 +696,8 @@ def parecer(prompt):
                     seg = 60
                 _IA_ATE[nome] = time.monotonic() + min(seg, 4 * 3600)  # limite do minuto (ou do dia): espera e volta
                 continue
-            if nome == "gpt" or "sem " in str(e) or "413" in str(e) or "429" in str(e) or "tempo do analista" in str(e):
-                _ia_falhou.add(nome)  # cota acabou ou serviço fora (GitHub Models responde só "OK"): não insiste nesta rodada
+            if "sem " in str(e) or "413" in str(e) or "429" in str(e) or "tempo do analista" in str(e):
+                _ia_falhou.add(nome)  # cota acabou: não insiste nesta rodada
     raise RuntimeError("; ".join(erros))
 
 
