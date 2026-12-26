@@ -117,6 +117,25 @@ def reacao(lg, nome, lado):
     return m["recuperou"] / m["atras"] >= 0.5, f"{m['time']} buscou {m['recuperou']} de {m['atras']} jogos em que saiu atrás ({'casa' if lado == 'casa' else 'fora'})"
 
 
+# clubes tradicionais por país (pedido do usuário, 26/12/2026: "tem time que a camisa pesa"). Perdendo por 1 ou 2 no intervalo, com a mesma
+# odd, marcam 65,8% x 63,2% esperados e sai mais gol; empatar ou virar, não (backtest/favorito_perdendo.py). Só apoia Over.
+CAMISA = {("epl", "england", "efl", "fa_cup"): ["Manchester United", "Manchester City", "Liverpool", "Arsenal", "Chelsea", "Tottenham Hotspur", "Tottenham", "Man United", "Man Utd", "Man City"],
+          ("spain",): ["Real Madrid", "Barcelona", "Atletico Madrid", "Atletico de Madrid"], ("germany",): ["Bayern Munich", "Bayern München", "Borussia Dortmund"],
+          ("italy",): ["Juventus", "Milan", "Inter", "Internazionale", "Inter Milan", "Roma", "Napoli"], ("france",): ["Paris Saint-Germain", "Paris SG", "PSG", "Marseille", "Olympique Marseille", "Olympique de Marseille", "Lyon", "Olympique Lyonnais"],
+          ("netherlands",): ["Ajax", "Ajax Amsterdam", "PSV", "PSV Eindhoven", "Feyenoord", "Feyenoord Rotterdam"], ("portugal",): ["Benfica", "Porto", "Sporting Lisbon", "Sporting CP"],
+          ("turkey",): ["Galatasaray", "Fenerbahce", "Besiktas"], ("spl", "scotland"): ["Celtic", "Rangers", "Glasgow Rangers"], ("belgium",): ["Anderlecht", "Club Brugge"],
+          ("greece",): ["Olympiacos", "Olympiakos", "Panathinaikos", "AEK Athens", "PAOK"]}
+
+
+def camisa(sport_key, nome):
+    """O time é um clube tradicional? Procura só no país da liga (nas copas da UEFA, em todos): o Inter de Milão não é o Inter Miami."""
+    import unicodedata
+    sk = sport_key or ""
+    limpo = lambda n: " ".join(t for t in unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower().replace(".", "").replace("-", " ").split()
+                               if t not in ("fc", "ac", "as", "cf", "sk", "sc", "ssc", "afc", "rsc", "jk"))  # nome inteiro igual: Cercle não é Club Brugge
+    return limpo(nome) in {limpo(n) for chaves, ns in CAMISA.items() if "uefa" in sk or any(c in sk for c in chaves) for n in ns}
+
+
 def metodo_btts(lg, casa, fora, h2h, nec):
     """Método Ambas Marcam.
     Passo 1 (obrigatório): mandante marcou em casa em mais da metade dos últimos 10 jogos em casa (mín. 5 jogos);

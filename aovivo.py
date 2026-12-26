@@ -615,7 +615,7 @@ def checar(cfg, fav, avisados):
         mom = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
         if reto:
             try:
-                _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados)
+                _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav)
             except Exception as ex:
                 print(f"over limite (teste): {type(ex).__name__} {ex}", flush=True)
         if reto:  # jogo acompanhado de perto (chave paga): total de gols com preço atual
@@ -964,15 +964,34 @@ def _movimentado(st):
     return ch_c + ch_f >= 10 and sg_c + sg_f >= 4 if None not in (ch_c, ch_f, sg_c, sg_f) else (st.get("cantos_c") or 0) + (st.get("cantos_f") or 0) >= 7
 
 
-def chance_over(faltam, minuto, perf=None, bonus=0, chutes=None):
+def chance_over(faltam, minuto, perf=None, bonus=0, chutes=None, reacao=1.0):
     """Chance de saírem `faltam` gols ou mais até o fim, sem olhar odd nenhuma. Medida em 3.767 jogos de 30 campeonatos
     (backtest/over15_x_limite.py, 26/12/2026): 0,036 gol por minuto dali em diante; média de gols do campeonato com peso 0,6 e
     ataques x defesas com 0,35. chutes nos últimos 10 min: 4 ou mais = +8%, 0 ou 1 = -8% (aos 70', saiu gol em 63% x 54% dos jogos).
-    bonus: 5% se alguém precisa do resultado, que a base não tem como medir; é suposição."""
+    bonus: 5% se alguém precisa do resultado, que a base não tem como medir; é suposição. reacao: ver _reacao."""
     p = perf or {}
     mu = 0.036 * max(1, 95 - minuto) * max(0.3, p.get("confronto") or 1) ** 0.35 * ((p.get("gols_liga") or 2.9) / 2.9) ** 0.6 * (1 + 0.05 * bonus)
     mu *= 1 if chutes is None or 2 <= chutes <= 3 else 1.08 if chutes >= 4 else 0.92
+    mu *= reacao
     return 1 - sum(math.exp(-mu) * mu ** k / math.factorial(k) for k in range(faltam))
+
+
+def _odd_pre(fav, casa, fora):
+    """(lado do favorito do pré-jogo, odd dele) ou (None, None)."""
+    f = next((v for v in (fav or {}).values() if casar(casa, [v["casa"]], 0.6) and casar(fora, [v["fora"]], 0.6)), None)
+    return (None, None) if not f else ("casa", f["odd_casa"]) if f["odd_casa"] < f["odd_fora"] else ("fora", f["odd_fora"])
+
+
+def _reacao(cfg, fav, sk, casa, fora, gc, gf):
+    """Quanto sobe o ritmo de gols quando quem perde por 1 ou 2 é super favorito (+15%), favorito (+5%) ou clube tradicional (+5%).
+    Medido do intervalo em diante em 54 mil jogos (backtest/favorito_perdendo.py, 26/12/2026); perto dos 60' é estimativa. Só na conta de
+    chance de gol: não alerta sozinho e não vale para vitória nem empate, em que a odd já diz tudo."""
+    if not 1 <= abs(gc - gf) <= 2:
+        return 1.0
+    atras = "casa" if gc < gf else "fora"
+    lado, odd = _odd_pre(fav, casa, fora)
+    r = 1.0 if lado != atras else 1.15 if odd <= cfg.get("aovivo_super_max", 1.40) else 1.05 if odd <= cfg.get("aovivo_favorito_max", 1.80) else 1.0
+    return r * (1.05 if futebol_perfil.camisa(sk, casa if atras == "casa" else fora) else 1.0)
 
 
 def _over15_min(cfg, st):
@@ -982,7 +1001,7 @@ def _over15_min(cfg, st):
     return cfg.get("over15_chance_min", 0.50) + (0.03 if no_gol is not None and no_gol <= 1 else 0)
 
 
-def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
+def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav=None):
     """TESTE SILENCIOSO (pedido do usuário, 26/12/2026): over limite dos 70 aos 80' só pela nossa conta e pela pressão, sem a Pinnacle.
     Não alerta nem gasta: vai para as quase entradas, para comparar com os que a Pinnacle confirma."""
     ev, ch = e["event"], _soma(mom, "chutes") if mom else None
@@ -993,7 +1012,7 @@ def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
     odd = o.get("Over", 0)
     if len(o) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5):
         return
-    p = chance_over(1, minuto, perfil_times(liga, casa, fora), 0, ch)
+    p = chance_over(1, minuto, perfil_times(liga, casa, fora), 0, ch, _reacao(cfg, fav, SPORT.get(liga, ""), casa, fora, gc, gf))
     if p * odd - 1 < cfg.get("aovivo_ev_minimo", 0.03):
         return
     linha = _linha(cfg, e, liga, "Over limite", "totals", f"Over {gc + gf + 0.5:g}", odd, p, p * odd - 1, minuto, gc, gf, mom)
@@ -1024,8 +1043,8 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     perf = perfil_times(liga, casa, fora)
     reage = False
     if atras:  # mesma conta de checar(): quem perde precisa, era o favorito ou costuma reagir
-        f = next((v for v in (fav or {}).values() if casar(casa, [v["casa"]], 0.6) and casar(fora, [v["fora"]], 0.6)), None)
-        era = f and min(f["odd_casa"], f["odd_fora"]) <= cfg.get("aovivo_favorito_max", 1.80) and ("casa" if f["odd_casa"] < f["odd_fora"] else "fora") == atras
+        lado, odd_pre = _odd_pre(fav, casa, fora)
+        era = lado == atras and odd_pre <= cfg.get("aovivo_favorito_max", 1.80)
         reage = bool(atras in precisa or era or (abs(gc - gf) == 1 and futebol_perfil.reacao(__import__("analista").ESPN.get(sk), casa if atras == "casa" else fora, atras)[0]))
     if (abs(gc - gf) == 2 and not reage) or (intervalo and not ((perf and perf["over"]) or reage)):
         return None
@@ -1045,8 +1064,8 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
              "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora, "inicio": ev["start"], "sport_key": sk}
     if gc + gf + 0.5 in linhas and bot.over15_antes(mais1, bot.ler_planilha() + _ler(PLAN_AV, [])):
         linhas.remove(gc + gf + 0.5)  # já teve Over 1.5: o over limite não sairia
-    bonus = bool(precisa)
-    valor = max((chance_over(int(l + 0.5) - gc - gf, minuto, perf, bonus, _soma(mom, "chutes")) * gols[l]["Over"] - 1 for l in linhas
+    bonus, reac = bool(precisa), _reacao(cfg, fav, sk, casa, fora, gc, gf)
+    valor = max((chance_over(int(l + 0.5) - gc - gf, minuto, perf, bonus, _soma(mom, "chutes"), reac) * gols[l]["Over"] - 1 for l in linhas
                  if l in gols and cfg.get("aovivo_odd_minima", 1.5) <= gols[l].get("Over", 0) <= cfg.get("odd_maxima", 3.5)), default=-1)
     return ("limite" if limite else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 

@@ -112,6 +112,24 @@ class Futebol(unittest.TestCase):
         self.assertEqual(q, [("Over 1.5", "over limite pela pressão, sem Pinnacle (teste)")])
         self.assertEqual(len(self.q), n)                         # sem gastar crédito
 
+    def test_favorito_e_camisa(self):
+        fav = lambda c, f: {"x": {"casa": "Arsenal", "fora": "Everton", "odd_casa": c, "odd_fora": f}}
+        r = lambda fv, gc, gf, casa="Arsenal", fora="Everton", sk="soccer_epl": round(aovivo._reacao(CFG, fv, sk, casa, fora, gc, gf), 4)
+        self.assertEqual(r(fav(1.35, 9), 0, 2), round(1.15 * 1.05, 4))   # super favorito e clube tradicional perdendo
+        self.assertEqual(r(fav(1.7, 5), 0, 1), round(1.05 * 1.05, 4))
+        self.assertEqual(r(fav(2.2, 3.4), 0, 1), 1.05)                   # só a camisa
+        self.assertEqual((r(fav(1.35, 9), 0, 0), r(fav(1.35, 9), 2, 0), r(fav(1.35, 9), 0, 3)), (1.0, 1.0, 1.0))
+        self.assertEqual(r({"x": {"casa": "Hull", "fora": "Everton", "odd_casa": 6, "odd_fora": 1.38}}, 1, 0, "Hull"), 1.15)
+        self.assertEqual(r({}, 0, 1, "Hull"), 1.0)                       # sem odd guardada
+        self.assertGreater(aovivo.chance_over(1, 70, reacao=1.2), aovivo.chance_over(1, 70))
+        c = aovivo.futebol_perfil.camisa
+        for sk, n in (("soccer_italy_serie_a", "Inter"), ("soccer_portugal_primeira_liga", "Sporting Lisbon"), ("soccer_turkey_super_league", "Fenerbahçe"), ("soccer_spl", "Rangers"),
+                      ("soccer_uefa_champs_league", "FC Barcelona"), ("soccer_spain_la_liga", "Atlético Madrid"), ("soccer_belgium_first_div", "Club Brugge")):
+            self.assertTrue(c(sk, n), n)
+        for sk, n in (("soccer_usa_mls", "Inter Miami"), ("soccer_efl_champ", "Queens Park Rangers"), ("soccer_spain_la_liga", "Athletic Bilbao"), ("soccer_belgium_first_div", "Cercle Brugge"),
+                      ("soccer_epl", "Newcastle United"), ("soccer_portugal_primeira_liga", "Sporting Braga"), ("soccer_germany_bundesliga", "Borussia Mönchengladbach"), ("", "Arsenal")):
+            self.assertFalse(c(sk, n), n)
+
     def test_intervalo_sem_motivo(self):
         aovivo.HIST[1] = [(45, dict(VIVO, verm_c=1))]
         self.assertEqual(self.intervalo()[1], 0)            # expulsão
