@@ -2353,10 +2353,10 @@
   ],
   "resultado": null,
   "vivo": {
-   "hora": "2026-12-26T16:03Z",
+   "hora": "2026-12-26T16:15Z",
    "odds": [
-    3.3,
-    1.3
+    4.5,
+    1.18
    ],
    "dados": {
     "eventId": 1030346973,
@@ -2602,7 +2602,10 @@
    }
   ],
   "valor": [],
-  "resultado": null,
+  "resultado": {
+   "lado": 1,
+   "fonte": "provavel"
+  },
   "vivo": {
    "hora": "2026-12-26T09:14Z",
    "odds": [
@@ -2639,7 +2642,7 @@
     "p_modelo": 0.5019,
     "series": 1,
     "melhor_de": 3,
-    "ate": "2026-12-26T16:03Z"
+    "ate": "2026-12-26T16:15Z"
    }
   ],
   "valor": [],
