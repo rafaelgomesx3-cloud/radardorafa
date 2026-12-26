@@ -1087,9 +1087,36 @@ def teve_prorrogacao(s):
             or any(len(x.get("linescores") or []) > 2 for x in c.get("competitors", [])))
 
 
+def _ficha_espn(p):
+    """Resumo da ESPN do jogo encerrado, ou None (não achado ou ainda em andamento)."""
+    liga, eid = espn_evento({"sport_key": p.get("sport_key", ""), "inicio": p["inicio"],
+                             "casa_time": p["casa_time"], "fora_time": p["fora_time"]})
+    if not eid:
+        return None
+    s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
+    comp = s.get("header", {}).get("competitions", [{}])[0]
+    if comp.get("status", {}).get("type", {}).get("completed") is not True:
+        return None
+    return s if {"home", "away"} <= {c.get("homeAway") for c in comp.get("competitors", [])} else None
+
+
+def _futebol_reserva(p, agora=None):
+    """Futebol com a ESPN falhando: o jogo visto pela Unibet, sem consulta nova (pedido do usuário, 26/12/2026: "com a regra de
+    segurança"). Só vale se a ESPN está recusando (ou falhou e já se passaram 6 h do início), 2h30 depois do início, com os mesmos
+    times e horário e com o fim do jogo visto pelo monitor (fotos_cantos: relógio parado depois dos 90). Na dúvida, espera a ESPN."""
+    import espn
+    import fotos_cantos
+    passou = (agora or datetime.now(timezone.utc)) - datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+    if passou < timedelta(hours=2, minutes=30) or not (espn.falhando() or passou >= timedelta(hours=6)):
+        return None
+    if not fotos_cantos.mesmo_jogo(p):
+        return None
+    return fotos_cantos.resumo_unibet(p.get("evento_id"))
+
+
 def resultado_espn(p):
     """Resultado final de uma aposta da planilha: (placar_txt, ganhou/perdeu/anulada) ou None. NBA: balldontlie, com a ESPN de reserva;
-    EuroLeague: API oficial; o resto: ESPN."""
+    EuroLeague: API oficial; o resto: ESPN, e no futebol a Unibet se a ESPN falhar (_futebol_reserva)."""
     import balldontlie
     nba = balldontlie.lados(p) if balldontlie.serve(p) else None
     if nba is False:  # ainda não acabou
@@ -1110,17 +1137,21 @@ def resultado_espn(p):
             return None
         lados = {c["homeAway"]: c for c in s["header"]["competitions"][0]["competitors"]}
     else:
-        liga, eid = espn_evento({"sport_key": p.get("sport_key", ""), "inicio": p["inicio"],
-                                 "casa_time": p["casa_time"], "fora_time": p["fora_time"]})
-        if not eid:
+        import espn
+        antes, erro = espn.FALHAS[0], None
+        try:
+            s = _ficha_espn(p)
+        except Exception as e:
+            s, erro = None, e
+        if not s and p.get("sport_key", "").startswith("soccer") and (erro or espn.FALHAS[0] > antes):
+            s = _futebol_reserva(p)
+            if s:
+                p["fonte_resultado"] = "Unibet"
+        if not s:
+            if erro:
+                raise erro
             return None
-        s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
-        comp = s.get("header", {}).get("competitions", [{}])[0]
-        if comp.get("status", {}).get("type", {}).get("completed") is not True:
-            return None
-        lados = {c["homeAway"]: c for c in comp.get("competitors", [])}
-        if "home" not in lados or "away" not in lados:
-            return None
+        lados = {c["homeAway"]: c for c in s["header"]["competitions"][0]["competitors"]}
     gc, gf = float(lados["home"].get("score") or 0), float(lados["away"].get("score") or 0)
     est = {}
     for t in s.get("boxscore", {}).get("teams", []):

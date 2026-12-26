@@ -82,6 +82,16 @@ def cantos_vistos(evento_id, tempo):
     return sum(c) if t.get("ok") and c and None not in c else None
 
 
+def mesmo_jogo(p):
+    """O placar guardado é mesmo do jogo desta aposta? Mesmos times e início a até 90 min."""
+    v = _placares().get(str(p.get("evento_id")).lstrip("k"), {})
+    try:
+        dif = datetime.fromisoformat(v["inicio"].replace("Z", "+00:00")) - datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
+        return v["jogo"] == f"{p['casa_time']} x {p['fora_time']}" and abs(dif.total_seconds()) <= 5400
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
 def resumo_unibet(evento_id):
     """O jogo no formato do resumo da ESPN (para analista.resultado_espn), ou None se o fim não foi visto."""
     p = _placares().get(str(evento_id).lstrip("k"), {})
