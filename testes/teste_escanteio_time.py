@@ -77,6 +77,19 @@ class Escanteio(unittest.TestCase):
         lado = lambda c, f, gc, gf: aovivo.lado_favorito(CFG, {"odd_casa": c, "odd_fora": f}, gc, gf)[0]
         self.assertEqual([lado(1.95, 4, 0, 1), lado(1.95, 4, 0, 0), lado(1.75, 5, 0, 0), lado(2.05, 3.8, 0, 1), lado(5.1, 1.68, 0, 1)], ["casa", None, "casa", None, "fora"])
 
+    def test_intervalo_nao_chama_de_favorito_quem_nao_e(self):
+        st = {"chutes_c": 9, "chutes_f": 3, "gol_c": 4, "gol_f": 1, "cantos_c": 5, "cantos_f": 1, "posse_c": 60, "posse_f": 40}
+        bo = {"criterion": {"label": "Full Time"}, "outcomes": [{"type": t, "odds": o} for t, o in (("OT_ONE", 3300), ("OT_CROSS", 3300), ("OT_TWO", 2300))]}
+        e = {"event": {"id": 1, "homeName": "Arsenal", "awayName": "Chelsea", "start": "2026-12-26T14:30:00Z"}, "betOffers": [bo]}
+        P = {"gols": {}, "h2h": {"home": 2.95, "draw": 3.4, "away": 2.5}}
+        with mock.patch.object(aovivo, "HIST", {1: [(45, st)]}), mock.patch.object(aovivo, "perfil_times", lambda *a: None), \
+                mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: {"gols": {}, "escanteios": {}}):
+            for eq, tem, nao in ((True, "perde um jogo equilibrado", "favorito"), (False, "era o favorito", "equilibrado")):
+                a = aovivo._intervalo(CFG, e, LIGA, "Arsenal", "Chelsea", 0, 1, P, {"casa": False, "fora": False}, True, "casa", None, None, [], "", None, eq)
+                txt = " ".join(t for t, _ in a[0][1])
+                self.assertIn(tem, txt)
+                self.assertNotIn(nao, txt)
+
     def test_quem_ganha_propoe_o_jogo(self):
         self.assertEqual([et.ataque(*x) for x in ((3, 1), (1, 3), (3, 2), (0, 0), (None, 3))], [1, -1, 0, 0, 0])
         self.assertLess(et.chance(3, 60, 1, True, -1), et.chance(3, 60, 1, True))          # só o outro ataca: cai
@@ -219,6 +232,10 @@ class Escanteio(unittest.TestCase):
             self.assertEqual([aovivo.tirar_cantos_regra_antiga(), aovivo.tirar_cantos_regra_antiga()], [1, 0])
             le = lambda f: [p["evento_id"] for p in json.loads(f.read_text(encoding="utf-8"))]
             self.assertEqual((le(aovivo.PLAN_AV), le(aovivo.PLAN_QUASE)), (["k2", "k3", "k4"], ["k1"]))
+            hull = dict(ap(5, 1.725, det="2026-12-26T18:21:21+00:00"), evento_id="k1028072757", selecao="Hull City Over 3.5")
+            aovivo.PLAN_AV.write_text(json.dumps([*plan[1:], hull]), encoding="utf-8")
+            self.assertEqual([aovivo.tirar_cantos_regra_antiga(), aovivo.tirar_cantos_regra_antiga()], [1, 0])
+            self.assertEqual((le(aovivo.PLAN_AV), le(aovivo.PLAN_QUASE)), (["k2", "k3", "k4"], ["k1", "k1028072757"]))
 
     def test_resultado(self):
         self.assertIn("escanteios", analista.ESTAT)

@@ -738,7 +738,7 @@ def checar(cfg, fav, avisados):
         pid = str(clock.get("periodId", "")).upper()
         if pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False):
             if cfg.get("aovivo_intervalo", True) and not over_decidido:  # com 2 gols, lá dentro só sai Over
-                alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao, (fav.get(ch_fav) or {}).get("over25"))
+                alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao, (fav.get(ch_fav) or {}).get("over25"), equilibrado)
             continue
 
         # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
@@ -1346,7 +1346,7 @@ def _over_a_frente(cfg, K, P, gc, gf, over25, min15):
     return None
 
 
-def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao="", over25=None):
+def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao="", over25=None, equilibrado=False):
     ev = e["event"]
     k_iv = f"{ev['id']}|intervalo"
     if k_iv in avisados:
@@ -1421,8 +1421,8 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
                         and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
                     nome = casa if s_ == "home" else fora
                     out.append((_linha(cfg, e, liga, "Intervalo", "h2h", nome, odd, justa[s_], evp, 45, gc, gf, None),
-                                _msg(cfg, "⏸️ Intervalo · favorito", liga, casa, gc, gf, fora, "Int", f"{nome} vence", odd, justa[s_], evp,
-                                     f"{rend}; {nome} era o favorito e dominou" + (f"; {txt_reacao}" if txt_reacao else ""))))
+                                _msg(cfg, "⏸️ Intervalo · " + ("jogo equilibrado" if equilibrado else "favorito"), liga, casa, gc, gf, fora, "Int", f"{nome} vence", odd, justa[s_], evp,
+                                     f"{rend}; {nome} " + ("perde um jogo equilibrado" if equilibrado else "era o favorito") + " e dominou" + (f"; {txt_reacao}" if txt_reacao else ""))))
     if out:
         avisados.append(k_iv)
     return out[:1]
@@ -1880,14 +1880,16 @@ def despachar(cfg, al, avisados):
 
 def tirar_cantos_regra_antiga():
     """Escanteios do time alertados em 26/12/2026 antes da chance mínima de 55%: saem da planilha (pedido do usuário) e ficam nas quase entradas,
-    com resultado, para medir. Roda ao ligar o monitor; depois da primeira vez não acha mais nada."""
+    com resultado, para medir. Também o Hull City x Liverpool, que saiu sem as stats logo depois de um reinício (pedido do usuário, 26/12/2026).
+    Roda ao ligar o monitor; depois da primeira vez não acha mais nada."""
     plan = _ler(PLAN_AV, [])
-    sai = [p for p in plan if p.get("tipo") == escanteio_time.TIPO and p["detectada"] < "2026-12-26T17:30" and 1 / p["odd_justa"] < 0.549]
+    hull = lambda p: p.get("evento_id") == "k1028072757" and p["selecao"] == "Hull City Over 3.5"
+    sai = [p for p in plan if p.get("tipo") == escanteio_time.TIPO and (hull(p) or p["detectada"] < "2026-12-26T17:30" and 1 / p["odd_justa"] < 0.549)]
     if not sai:
         return 0
     qe = _ler(PLAN_QUASE, [])
     ja = {(p.get("evento_id"), p.get("selecao"), p.get("detectada")) for p in qe}
-    qe += [dict(p, filtro="escanteios do time: regra antiga, chance abaixo de 55%") for p in sai if (p["evento_id"], p["selecao"], p["detectada"]) not in ja]
+    qe += [dict(p, filtro="escanteios do time: saiu sem as stats, após reinício" if hull(p) else "escanteios do time: regra antiga, chance abaixo de 55%") for p in sai if (p["evento_id"], p["selecao"], p["detectada"]) not in ja]
     PLAN_QUASE.write_text(json.dumps(qe, ensure_ascii=False, indent=1), encoding="utf-8")
     salvar_av([p for p in plan if p not in sai])
     print(f"escanteios do time da regra antiga: {len(sai)} fora da planilha", flush=True)
