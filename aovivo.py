@@ -508,6 +508,14 @@ def _trocacao(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, precisa, avis
                        f"{motivo}; os dois atacando ({mom['chutes_c'] + mom['chutes_f']:g} chutes em {mom['minutos']} min)"))]
 
 
+def favorito_atras_ok(cfg, m, atras, lado_fav, equilibrado, gc, gf):
+    """Favorito ou super favorito perdendo por 1 ou 2: o Over de gols não espera a pressão (pedido do usuário, 26/12/2026). Nesses jogos os chutes de
+    quem perde não separam quem tem mais gol (backtest/fome_e_diferenca.py), e jogo por jogo, sem olhar a pressão, saiu mais um gol em 573 de 716
+    entradas: 80%, contra 78% previstos (backtest/favorito_sem_pressao.py). Sem expulsão; o valor na Pinnacle continua obrigatório."""
+    return bool(cfg.get("favorito_atras_sem_pressao", True) and m and not (m["verm_c"] or m["verm_f"]) and atras and lado_fav == atras
+                and not equilibrado and abs(gc - gf) <= 2)
+
+
 def _criterio(al, fav_sem_vencer):
     """Anota o critério do contexto nos Overs de gols (pedido do usuário, 26/12/2026): 1 = trocação; 2 = favorito ou super favorito sem vencer.
     prioridade.ordenar usa isso para decidir quem fica primeiro com o dinheiro do teto; não cria nem corta alerta."""
@@ -851,6 +859,7 @@ def checar(cfg, fav, avisados):
                                             _msg(cfg, "⏱️ Gol tardio", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, pj, evp,
                                                  f"gol depois dos 70' em {mc_['jogos_gol_70']:.0%} (casa) e {mf_['jogos_gol_70']:.0%} (fora) dos jogos; liga {ml_['jogos_gol_70']:.0%}")))
 
+            fav_livre = favorito_atras_ok(cfg, mom, atras, lado_fav_pre, equilibrado, gc, gf) and not momento_ok(mom, "gols", "Over") and not ganha_ataca(mom, atras)
             melhores = {}  # (campo, lado) -> melhor linha por EV: um alerta por mercado e placar, não um por linha
             melhores_q = {}  # idem para as quase entradas
             todas = {}  # (campo, lado) -> todas as linhas que passaram (mesmo sentido convive, como no pré-jogo)
@@ -876,7 +885,7 @@ def checar(cfg, fav, avisados):
                         if not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
                             continue
                         motivos = []
-                        if not momento_ok(mom, campo, lado) and not (campo == "gols" and lado == "Over" and ganha_ataca(mom, atras)):
+                        if not momento_ok(mom, campo, lado) and not (campo == "gols" and lado == "Over" and (fav_livre or ganha_ataca(mom, atras))):
                             motivos.append("momento do jogo")  # chutes/defesas/posse/cruzamentos não confirmam
                         if lado == "Under" and pressao_tabela:
                             motivos.append("tabela (alguém precisa do resultado)")
@@ -915,12 +924,18 @@ def checar(cfg, fav, avisados):
                         cantos = P.get("cantos")
                         merc = "totals" if campo == "gols" else "escanteios"
                         extras = sorted((x for x in todas.get((campo, lado), []) if x[1] != linha), key=lambda x: x[1])
+                        sem_pressao = campo == "gols" and lado == "Over" and fav_livre
                         msg = _msg(cfg, "⚽ Gols" if campo == "gols" else "🚩 Escanteios", liga, casa, gc, gf, fora, minuto,
                                    f"{lado} {linha:g} {'gols' if campo == 'gols' else 'escanteios'}", odd, justa[lado], evp,
-                                   _motivo_mom(mom, lado) + (f" | escanteios {cantos[0]}-{cantos[1]}" if campo == "escanteios" and cantos and None not in cantos else ""))
+                                   (_motivo_mom(mom, lado).replace("pressão", "stats", 1) if sem_pressao else _motivo_mom(mom, lado)) + (f" | escanteios {cantos[0]}-{cantos[1]}" if campo == "escanteios" and cantos and None not in cantos else ""))
+                        if sem_pressao:
+                            msg.append((f"⭐ {casa if atras == 'casa' else fora} era o favorito e está perdendo: entrada sem esperar a pressão", False))
                         if extras:  # outras linhas no mesmo sentido, também com valor: uma linha só na mensagem
                             msg.insert(4, ("➕ também: " + " · ".join(f"{lado} {x[1]:g} @ {x[2]:.2f} (EV {x[0] * 100:.1f}%)" for x in extras), False))
-                        alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {linha:g}", odd, justa[lado], evp, minuto, gc, gf, mom), msg))
+                        reg = _linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {linha:g}", odd, justa[lado], evp, minuto, gc, gf, mom)
+                        if sem_pressao:
+                            reg["favorito_sem_pressao"] = True  # para medir à parte
+                        alertas.append((reg, msg))
                         for evx, lx, ox, pjx in extras:
                             alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {lx:g}", ox, pjx, evx, minuto, gc, gf, mom), []))
 
@@ -1298,6 +1313,9 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     st = (HIST.get(e["event"]["id"]) or [(0, {})])[-1][1]
     atras = "casa" if gc < gf else "fora" if gf < gc else None
     anima = intervalo or momento_ok(mom, "gols", "Over") or trocacao_ok(mom) or (atras and (jogo_aberto_ok(mom, atras) or ganha_ataca(mom, atras)))
+    if not anima and atras:
+        lado, _, igual = lado_favorito(cfg, _odds_pre(fav, casa, fora), gc, gf, SPORT.get(liga, ""), casa, fora)
+        anima = favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf)
     leve = not atras and minuto <= cfg.get("trocacao_minuto_max", 70) and trocacao_leve(mom)  # só vale com times ofensivos ou contexto, conferido abaixo
     if st.get("verm_c") or st.get("verm_f") or not (anima or leve):
         return None
