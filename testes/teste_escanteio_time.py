@@ -47,6 +47,24 @@ class Escanteio(unittest.TestCase):
         self.assertLessEqual(a[0][0]["stake_pct"], 0.01)
         self.assertEqual(self.rodar(av=av), [])
 
+    def test_intervalo_vale_e_sem_stats_nao(self):
+        self.linhas = {5.5: {"Over": 1.7, "Under": 2.1}}
+        for minuto, linha, sai, motivo in ((39, 6.5, 1, None), (42, 6.5, 1, None), (45, 6.5, 1, None), (60, 5.5, 1, None)):
+            self.q.clear()
+            aovivo.HIST[1], self.linhas = [(minuto, self.st)], {linha: {"Over": 1.7, "Under": 2.1}}
+            with mock.patch.dict(CFG, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9):
+                self.assertEqual((len(self.rodar(minuto=minuto)), [m for _, m in self.q]), (sai, [f"escanteios do time: {motivo}"] if motivo else []), minuto)
+        aovivo.HIST[1], self.linhas = [(60, self.st)], {5.5: {"Over": 1.7, "Under": 2.1}}
+        self.q.clear()
+        with mock.patch.dict(MOM, chutes_c=None), mock.patch.dict(CFG, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9):   # monitor recém-reiniciado
+            self.assertEqual((self.rodar(), [m for _, m in self.q]), ([], ["escanteios do time: sem as stats dos últimos minutos"]))
+        with mock.patch.dict(CFG, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9):
+            self.st["chutes_c"] = 8
+            muito = self.rodar()[0][0]
+            self.st["chutes_c"] = 4                                        # menos de 1 a cada 10 min: 3 pontos a menos
+            pouco = self.rodar()[0][0]
+        self.assertAlmostEqual(1 / muito["odd_justa"] - 1 / pouco["odd_justa"], 0.03, delta=0.002)
+
     def test_quem_ganha_propoe_o_jogo(self):
         self.assertEqual([et.ataque(*x) for x in ((3, 1), (1, 3), (3, 2), (0, 0), (None, 3))], [1, -1, 0, 0, 0])
         self.assertLess(et.chance(3, 60, 1, True, -1), et.chance(3, 60, 1, True))          # só o outro ataca: cai
@@ -134,9 +152,9 @@ class Escanteio(unittest.TestCase):
 
     def test_um_em_cada_tempo(self):
         self.linhas, av = {6.5: {"Over": 1.83, "Under": 1.91}}, []
-        with mock.patch.object(aovivo, "HIST", {1: [(40, self.st)]}), mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
-            self.assertEqual(len(self.rodar(minuto=40, av=av)), 1)
-            self.assertEqual(self.rodar(minuto=41, av=av), [])
+        with mock.patch.object(aovivo, "HIST", {1: [(38, self.st)]}), mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
+            self.assertEqual(len(self.rodar(minuto=38, av=av)), 1)
+            self.assertEqual(self.rodar(minuto=39, av=av), [])
         with mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
             self.assertEqual(self.rodar(av=av), [])          # 2º tempo, a mesma linha: não repete
         with mock.patch.object(et, "avaliar", lambda *a: (7.5, 1.83, 0.1, 0.6, None)):

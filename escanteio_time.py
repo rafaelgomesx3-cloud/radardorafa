@@ -19,7 +19,11 @@ Só alerta com 55% de chance ou mais depois do desconto; abaixo disso, só anota
 Vale em todos os jogos para quem perde por 1 ou 2 (previsto 63%, saiu 67% em 879 jogos; simulação 30 greens x 18 reds) e para o favorito ou super
 favorito (odd de antes até 1.80) empatando. Contexto pesa mais (pedidos do usuário, 26/12/2026; backtest/cantos_favorito.py): ser o favorito, ou o
 jogo valer título, vaga em copas, rebaixamento, ou ser de copa. Como o contexto não aumentou os cantos (-3% ±6% entre favoritos), ele não entra na
-chance: pesa no valor da aposta (sem contexto, metade). Favorito empatando também fica na metade: previsto 63%, saiu 60%, simulação 18 x 29. Quem ganha atacando sozinho saiu da regra (escanteio_time_quem_ganha)."""
+chance: pesa no valor da aposta (sem contexto, metade). Favorito empatando também fica na metade: previsto 63%, saiu 60%, simulação 18 x 29. Quem ganha atacando sozinho saiu da regra (escanteio_time_quem_ganha).
+
+Stats (pedido do usuário, 26/12/2026; backtest/cantos_time_risco.py, parte K): dos 40' ao intervalo alerta como nos outros minutos, sem a espera do
+Over 1.5: previsto 66%, saiu 71% em 602 jogos. Sem os chutes dos últimos minutos não alerta. Dos 46' em diante, time com menos de 1 chute a cada 10 min no jogo perde mais
+3 pontos: previsto 65% e saiu 62%, contra 70 a 72% de quem chuta mais."""
 import math
 
 import coletor

@@ -73,7 +73,7 @@ for f in glob.glob(sys.argv[1] + '/*.json'):
             a, b = (lg, nm[lado]), (lg, nm[1 - lado])
             R.append((i, T, len(falta), ganha, fo if lado == 0 else -fo, lado == 0, ch[0], ch[1], ja,
                       math.log(med(C, a, i, ml, 10) / ml * med(S, b, i, ml, 10) / ml), math.log(ml / geral), (ja + 1.5) / (T + 30) * 97 / ml,
-                      sum(c[2] == lado and T - 10 < c[1] <= T for c in co)))
+                      sum(c[2] == lado and T - 10 < c[1] <= T for c in co), sum(q == lado and m <= T for m, q in sh)))
 ids = {j: n for n, j in enumerate(sorted({r[0] for r in R}))}
 J = np.array([ids[r[0]] for r in R])
 T, y, gan, fo, casa, c1, c2, ja, per, lig, rit, cu = (np.array([r[k] for r in R], float) for k in range(1, 13))
@@ -230,3 +230,39 @@ for c, h in (('sabe tudo', P2), ('sabe metade', metade_ruim), ('sabe tudo, mas e
         a, b = apostas(Pd, h, p_min=.55, ev_min=ev), apostas(Pd, h, p_min=.55, ev_min=ev, baixa=True)
         lin(f"{c}, valor {ev:.0%}+: maior valor", a)
         lin(f"{c}, valor {ev:.0%}+: linha mais baixa", b)
+
+print("\nK) QUEM PERDE, POR MINUTO E COM AS STATS: já com o desconto de 5 pontos, chance de 55 a 75% (jogos não vistos)")
+tot = np.array([r[13] for r in R], float)
+pq = gan == 0
+
+
+def prec(n, seg, P=Pd, lo=.55, hi=.75):
+    q = np.array([(J[k], y[k] >= n_, P[k, n_]) for k in np.where(seg & pq)[0] for n_ in range(1, 10) if lo <= P[k, n_] < hi], float)
+    if len(q) < 40:
+        return print(f"  {n:46}{len(q):4} (poucos)")
+    cl = np.bincount(q[:, 0].astype(int), q[:, 1] - q[:, 2])
+    print(f"  {n:46}{len(set(q[:, 0])):4} jogos | previsto {q[:, 2].mean():.0%}, saiu {q[:, 1].mean():.0%} ±{math.sqrt((cl ** 2).sum()) / len(q):.0%}")
+
+
+FX = (("20-35'", (T <= 35)), ("40' e intervalo", (T >= 40) & (T <= 45)), ("50-65'", (T >= 50) & (T <= 65)), ("70-80'", T >= 70))
+for n, f in FX:
+    prec(n, f)
+    q = f & pq
+    print(f"      cantos que faltam, real/conta: {y[q].sum() / m1[q].sum():.2f} | faltando 1, 2 e 3 cantos ou mais: " + ' '.join(f"{(y[q] >= k).mean():.0%} (conta {P1[q, k].mean():.0%})" for k in (1, 2, 3)))
+for n, f in FX + (('todos', T > 0),):
+    print('  --', n)
+    for nome, w in (('ele com 0-1 chute em 10 min', c1 <= 1), ('2 chutes', c1 == 2), ('3+ chutes', c1 >= 3), ('o outro ataca sozinho', at < 0), ('0 canto dele em 10 min', cu == 0), ('1+ canto em 10 min', cu >= 1),
+                    ('ritmo: até 3 cantos por 90 min', ja / np.maximum(T, 1) * 90 <= 3), ('ritmo: mais de 3', ja / np.maximum(T, 1) * 90 > 3),
+                    ('menos de 1 chute a cada 10 min no jogo', tot / T * 10 < 1), ('1+ chute a cada 10 min', tot / T * 10 >= 1),
+                    ('com pressão: 3+ chutes, ou 2 e 1+ canto', (c1 >= 3) | ((c1 >= 2) & (cu >= 1))), ('sem pressão', ~((c1 >= 3) | ((c1 >= 2) & (cu >= 1))))):
+        prec('   ' + nome, f & w)
+print('  -- conta completa (perfil de cantos dos times, liga, ritmo e pressão), chance 55 a 75%')
+for n, f in FX:
+    prec(n, f, P2)
+print('  -- simulação de apostas (casa sabe tudo / metade): chance 55%+, valor 5%+')
+Pn = np.where((gan == 1)[:, None], 0, Pd)
+ok = np.ones(len(R), bool)
+press = (c1 >= 3) | ((c1 >= 2) & (cu >= 1))
+for n, f in FX + (('46-65 com pressão', (T >= 50) & (T <= 65) & press), ('46-80 com pressão', (T >= 50) & press), ('46-80', T >= 50)):
+    for c, h in (('tudo', P2), ('metade', mistura)):
+        lin(f"{n} | {c}", apostas(Pn, h, p_min=.55, sel=f))

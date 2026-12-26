@@ -1194,7 +1194,10 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         batidos, atq = st.get(f"cantos_{x}"), escanteio_time.ataque((mom or {}).get(f"chutes_{x}"), (mom or {}).get(f"chutes_{y}"))
         if batidos is None or (ganha and atq != 1):
             continue  # quem ganha só entra se for ele que está propondo o jogo
-        m = escanteio_time.avaliar(cfg, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha, not atras)
+        no_jogo = st.get(f"chutes_{x}")
+        poucos = minuto >= 46 and no_jogo is not None and no_jogo / minuto * 10 < 1
+        c3 = dict(cfg, escanteio_time_desconto_perde=cfg.get("escanteio_time_desconto_perde", 0.05) + cfg.get("escanteio_time_desconto_poucos_chutes", 0.03)) if poucos else cfg
+        m = escanteio_time.avaliar(c3, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha, not atras)
         if not m:
             continue
         linha, odd, evp, p, motivo = m
@@ -1204,12 +1207,14 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         nec = contexto.necessidade(sk, time_)
         if not motivo and not ganha:
             motivo = "favorito empatando" if not atras and not cfg.get("escanteio_time_empate", True) else None
+        if not motivo and None in ((mom or {}).get("chutes_c"), (mom or {}).get("chutes_f")):
+            motivo = "sem as stats dos últimos minutos"  # ex.: monitor recém-reiniciado (Hull x Liverpool, 26/12/2026): não alerta no escuro
         disputa = escanteio_time.disputa(sk, nec)
         cheia = evp >= cfg.get("escanteio_time_ev_cheio", 0.08) and bool(atras) and (lado == lado_fav or disputa)
         # valor de 5 a 8% é do tamanho do erro da conta: metade da aposta (pedido do usuário, 26/12/2026)
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if not cheia else cfg
         reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
-        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, necessidade=(nec or {}).get("txt"))
+        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, chutes_jogo=no_jogo, necessidade=(nec or {}).get("txt"))
         if motivo:
             quase(avisados, f"{chave}|{'ganha|' if ganha else ''}{motivo}", reg, f"escanteios do time: {motivo}")
             continue
