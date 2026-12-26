@@ -172,7 +172,7 @@ def tentar(cfg, cands, plan, pre=()):
         jogo, fut = p["evento_id"], p["esporte"] == "Futebol"
         if uso["usadas"] >= teto or (fut and uso["futebol"] >= teto_fut) or uso["jogos"].get(jogo, 0) >= teto_jogo:
             continue
-        if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan) or bot.contra_aberta(p, list(pre) + plan + [o[0] for o in out]):
+        if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan) or bot.over15_antes(p, list(pre) + plan) or bot.contra_aberta(p, list(pre) + plan + [o[0] for o in out]):
             continue
         if fut and p.get("tipo") == "Intervalo" and p["selecao"] != "Over 1.5":
             p["confirmacao"] = "intervalo: crédito só para Over 1.5"  # pedido do usuário, 26/12/2026

@@ -744,6 +744,20 @@ def contra_aberta(a, abertas):
     return None
 
 
+def over15_antes(a, apostas):
+    """a é over limite (só mais um gol) num jogo que já teve Over 1.5 recomendado, no pré-jogo ou ao vivo? Então não recomenda
+    (pedido do usuário, 26/12/2026). Devolve a aposta de Over 1.5, ou None."""
+    if a.get("esporte") != "Futebol" or a.get("mercado") != "totals" or not a["selecao"].startswith("Over "):
+        return None
+    try:
+        if float(a["selecao"].split()[-1]) != sum(int(x) for x in a["placar_alerta"].split(" x ")) + 0.5:
+            return None
+    except (KeyError, ValueError):
+        return None
+    return next((p for p in apostas if p is not a and p.get("mercado") == "totals" and p.get("selecao") == "Over 1.5"
+                 and (p.get("evento_id") == a["evento_id"] or chave_jogo(p) == chave_jogo(a))), None)
+
+
 def contra_pontos_pre(cfg, a, pre):
     """Basquete AO VIVO (usuário, 23/12/2026): aposta de pontos no sentido contrário (mais x menos) de uma de pontos do PRÉ-JOGO
     ainda aberta no mesmo jogo, seja do jogo, do time ou do tempo. Devolve (aposta do pré, forte): forte = a projeção ao vivo tem

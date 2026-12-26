@@ -970,14 +970,16 @@ def chance_over(faltam, minuto, perf=None, bonus=0):
 
 def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     """Plano grátis: este jogo merece 1 crédito da The Odds API agora? (pedido do usuário, 26/12/2026)
-    "intervalo" = só para Over 1.5; "quente" = perto dos 60', quando a odd do Over já subiu; None = não gasta.
+    "intervalo" = só para Over 1.5; "quente" = perto dos 60', quando a odd do Over já subiu;
+    "limite" = dos 70 aos 80', só mais um gol; None = não gasta.
     Quem escolhe é a conta: chance_over x odd da Unibet. Fora dela, só o que as regras de alerta já barrariam (seria crédito perdido).
     Só decide o gasto: quem decide a aposta são as regras de sempre, com o preço da Pinnacle."""
     clock = (e.get("liveData") or {}).get("matchClock") or {}
     pid = str(clock.get("periodId", "")).upper()
     intervalo = pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False)
-    if not intervalo and not cfg.get("quente_minuto_min", 55) <= minuto <= cfg.get("quente_minuto_max", 70):
+    if not intervalo and not cfg.get("quente_minuto_min", 55) <= minuto <= cfg.get("limite_minuto_max", 80):
         return None
+    limite = not intervalo and minuto > cfg.get("quente_minuto_max", 70)  # daí em diante só o over limite (mais um gol): odd justa de ~1.73 aos 70' a ~2.33 aos 80'
     if abs(gc - gf) > 2 or (intervalo and gc + gf > 1):
         return None  # decidido, ou o Over 1.5 já bateu
     st = (HIST.get(e["event"]["id"]) or [(0, {})])[-1][1]
@@ -998,11 +1000,16 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
         gols = kambi_totais_ao_vivo(e["event"]["id"])["gols"]  # fica guardada para esta volta: a mesma leitura serve às regras
     except Exception:
         return None
-    linhas = [1.5] if intervalo else [l for l in gols if l % 1 == 0.5 and gc + gf < l <= gc + gf + cfg.get("aovivo_over_max_gols", 1.5)]
+    linhas = [1.5] if intervalo else [l for l in gols if l % 1 == 0.5 and gc + gf < l <= gc + gf + (0.5 if limite else cfg.get("aovivo_over_max_gols", 1.5))]
+    ev = e["event"]
+    mais1 = {"esporte": "Futebol", "mercado": "totals", "selecao": f"Over {gc + gf + 0.5:g}", "placar_alerta": f"{gc} x {gf}", "evento_id": f"k{ev['id']}",
+             "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora, "inicio": ev["start"], "sport_key": sk}
+    if gc + gf + 0.5 in linhas and bot.over15_antes(mais1, bot.ler_planilha() + _ler(PLAN_AV, [])):
+        linhas.remove(gc + gf + 0.5)  # já teve Over 1.5: o over limite não sairia
     bonus = bool(precisa) + (not intervalo)  # perto dos 60' só chega aqui com pressão agora
     valor = max((chance_over(int(l + 0.5) - gc - gf, 45 if intervalo else minuto, perf, bonus) * gols[l]["Over"] - 1 for l in linhas
                  if l in gols and cfg.get("aovivo_odd_minima", 1.5) <= gols[l].get("Over", 0) <= cfg.get("odd_maxima", 3.5)), default=-1)
-    return ("intervalo" if intervalo else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
+    return ("intervalo" if intervalo else "limite" if limite else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 
 
 def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao=""):
@@ -1438,6 +1445,13 @@ def despachar(cfg, al, avisados):
             try:
                 aovivo_nba.quase(avisados, f"contra|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
                                  "contra aposta aberta")
+            except Exception as ex:
+                print(f"quase entrada: {ex}", flush=True)
+            continue
+        if bot.over15_antes(linha, pre + plan):
+            print(f"over limite com Over 1.5 já recomendado, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            try:
+                aovivo_nba.quase(avisados, f"limite15|{linha['evento_id']}|{linha['selecao']}", linha, "já tem Over 1.5 no jogo")
             except Exception as ex:
                 print(f"quase entrada: {ex}", flush=True)
             continue

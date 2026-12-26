@@ -9,6 +9,7 @@ from unittest import mock
 
 import acompanhar
 import aovivo
+import aovivo_nba
 import bot
 import confirmar
 import lote
@@ -25,10 +26,10 @@ class Futebol(unittest.TestCase):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
         self.q, self.gols, self.precisa, self.over = [], {1.5: {"Over": 2.0, "Under": 1.8}, 2.5: {"Over": 3.2, "Under": 1.3}}, {"Arsenal"}, True
-        self.conf, self.cen = 1.2, None
+        self.conf, self.cen, self.pre = 1.2, None, []
         for a, n, v in ((bot, "BTTS_USO", Path(t.name) / "b.json"), (confirmar, "ARQ", Path(t.name) / "c.json"), (confirmar, "_COTA", {"ate": 0.0, "pago": None, "gratis": None}),
                         (confirmar, "_PAUSA", {"ate": 0.0}), (confirmar, "_EVENTOS", {}), (acompanhar, "JOGOS", {}), (acompanhar, "VAZIO", {}), (acompanhar, "VAZIO_ATE", {}),
-                        (aovivo, "HIST", {1: [(45, VIVO)]}), (bot, "_get", self.api), (lote, "ultimo_dia", lambda a: False),
+                        (aovivo, "HIST", {1: [(45, VIVO)]}), (bot, "_get", self.api), (bot, "ler_planilha", lambda: self.pre), (aovivo, "PLAN_AV", Path(t.name) / "av.json"), (aovivo, "PLAN_AV_CSV", Path(t.name) / "av.csv"), (aovivo, "AVISADOS", Path(t.name) / "avis.json"), (lote, "ultimo_dia", lambda a: False),
                         (aovivo.futebol_perfil, "reacao", lambda *a: (False, "")),
                         (aovivo.contexto, "necessidade", lambda sk, n: {"precisa": n in self.precisa}), (aovivo, "perfil_times", lambda *a: {"over": self.over, "over_txt": "campeonato over", "cenario": self.cen, "confronto": self.conf, "gols_liga": 2.9}),
                         (aovivo, "kambi_totais_ao_vivo", lambda i: {"gols": self.gols, "escanteios": {}, "gols_1t": {}})):
@@ -81,7 +82,7 @@ class Futebol(unittest.TestCase):
     def test_quente(self):
         P, n = self.olhar(60, 1, 0)
         self.assertEqual((n, set(P["gols"])), (1, {1.5, 2.5}))
-        for m in (30, 50, 78):
+        for m in (30, 50, 82):
             self.assertEqual(self.olhar(m)[1], 0)
         self.assertEqual(self.olhar(60, mom=dict(QUENTE, chutes_c=1, chutes_f=0, gol_c=0, gol_f=0))[1], 0)  # sem pressão
 
@@ -115,6 +116,36 @@ class Futebol(unittest.TestCase):
             forte, fraco = PERFIL(LIGA, "Arsenal", "Chelsea"), PERFIL(LIGA, "Everton", "Fulham")
         self.assertGreater(forte["confronto"], 1.2)
         self.assertLess(fraco["confronto"], 0.5)
+
+    def test_over_limite(self):
+        self.gols = {1.5: {"Over": 2.1, "Under": 1.7}, 2.5: {"Over": 3.4, "Under": 1.3}}
+        P, n = self.olhar(75, 1, 0)
+        self.assertEqual((n, set(P["gols"])), (1, {1.5}))     # só mais um gol
+        self.gols = {2.5: {"Over": 3.4, "Under": 1.3}}
+        self.assertEqual(self.olhar(75, 1, 0)[1], 0)          # sem a linha do limite na Unibet
+        self.gols = {1.5: {"Over": 1.6, "Under": 2.3}}
+        self.assertEqual(self.olhar(79, 1, 0)[1], 0)          # odd baixa para o tempo que falta
+        self.gols = {1.5: {"Over": 2.1, "Under": 1.7}}
+        self.assertEqual(self.olhar(75, 1, 0, mom=dict(QUENTE, chutes_c=1, chutes_f=0, gol_c=0, gol_f=0))[1], 0)  # sem pressão
+
+    def test_over_15_ja_recomendado(self):
+        ap = lambda sel, placar="1 x 1", **k: {"evento_id": "k1", "esporte": "Futebol", "mercado": "totals", "selecao": sel, "placar_alerta": placar, "jogo": "Arsenal x Chelsea",
+                                                "casa_time": "Arsenal", "fora_time": "Chelsea", "inicio": self.ini, "sport_key": "soccer_epl", "resultado": "pendente", "liga": LIGA,
+                                                "odd": 2.2, "odd_justa": 2.0, "ev": .05, "stake": 50, "stake_pct": .005, "tipo": "Gols", "minuto": 75, "detectada": self.ini, "casa": "Unibet (Kambi)", "momento": "", "placar": "", "lucro": 0.0, "lucro_unidade": 0.0, **k}
+        antes = ap("Over 1.5", "0 x 0", resultado="ganhou")
+        self.assertTrue(bot.over15_antes(ap("Over 2.5"), [antes]))
+        self.assertIsNone(bot.over15_antes(ap("Over 3.5"), [antes]))     # mais dois gols: não é over limite
+        self.assertIsNone(bot.over15_antes(ap("Under 2.5"), [antes]))
+        self.assertIsNone(bot.over15_antes(ap("Over 2.5"), [ap("Over 2.5", "0 x 0")]))
+        self.assertIsNone(bot.over15_antes(ap("Over 2.5"), [ap("Over 1.5", evento_id="k9", jogo="A x B", casa_time="Everton", fora_time="Fulham")]))
+        self.gols = {2.5: {"Over": 2.2, "Under": 1.65}}
+        self.assertEqual(self.olhar(75, 1, 1)[1], 1)
+        aovivo.PLAN_AV.write_text(json.dumps([antes]), encoding="utf-8")
+        self.assertEqual(self.olhar(75, 1, 1)[1], 0)                     # nem gasta crédito
+        env, q = [], []
+        with mock.patch.object(bot, "enviar", lambda c, l, **k: env.append(l)), mock.patch.object(aovivo_nba, "quase", lambda av, ch, l, f: q.append(f)):
+            self.assertEqual(aovivo.despachar(CFG, [(ap("Over 2.5"), [("x", False)])], []), [])
+        self.assertEqual((env, q), ([], ["já tem Over 1.5 no jogo"]))
 
     def test_limite_por_jogo(self):
         self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}

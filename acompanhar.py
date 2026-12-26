@@ -129,7 +129,7 @@ def marcar(alertas):
 
 
 def _futebol_gratis(cfg, sport_key, ev, estado, quer):
-    """Plano grátis: 1 crédito traz todas as linhas de gols do jogo. quer() diz se vale: "intervalo" (só a linha 1.5), "quente" ou None."""
+    """Plano grátis: 1 crédito traz todas as linhas de gols do jogo. quer() diz se vale: "intervalo" (só a linha 1.5), "quente", "limite" (só mais um gol) ou None."""
     motivo = quer() if quer and cfg.get("lote_gratis", False) else None
     if not motivo:
         return None
@@ -153,7 +153,8 @@ def _futebol_gratis(cfg, sport_key, ev, estado, quer):
         return None
     agora = datetime.now(timezone.utc)
     idade = max(0.0, min((agora - j["gerado"]).total_seconds(), (agora - j["buscado"]).total_seconds() + 10))  # mesma conta de precos()
-    linhas = {l: x for l, x in j["linhas"].items() if motivo != "intervalo" or l == 1.5}
+    so = {"intervalo": 1.5, "limite": sum(map(int, estado.split("-"))) + 0.5}.get(motivo)
+    linhas = {l: x for l, x in j["linhas"].items() if so is None or l == so}
     return (linhas, idade) if linhas and idade <= cfg.get("aovivo_idade_max_seg", 60) else None
 
 
