@@ -24,7 +24,7 @@ for f in glob.glob(sys.argv[1] + '/*.json'):
         m = int(m.group(1)); u = tx.lower()
         if 'red card' in (tp + ' ' + u).lower(): red.append(m)
         if u.startswith('corner,'): co.append((p, m, 0 if tx[8:].startswith(nm[0]) else 1 if tx[8:].startswith(nm[1]) else -1))
-        elif u.startswith(('attempt', 'goal!')): sh.append((p, m, 0 if f'({nm[0]})' in tx else 1))
+        elif u.startswith(('attempt', 'goal!')): sh.append((p, m, 0 if f'({nm[0]})' in tx else 1 if f'({nm[1]})' in tx else -1))
     if not co or abs(sum(c[2] == 0 for c in co) - x['c']['escanteios']) + abs(sum(c[2] == 1 for c in co) - x['f']['escanteios']) > 1: continue
     g = (x['c']['min_gols'], x['f']['min_gols'])
     if len(g[0]) != x['c']['gols'] or len(g[1]) != x['f']['gols']: continue
@@ -41,7 +41,7 @@ for f in glob.glob(sys.argv[1] + '/*.json'):
         R.append(dict(i=i, T=T, d=abs(d), fo=fo, casa=at == 0, ch=len(w), conf=conf,
             g=sum(m > T for l in g for m in l), c=sum(c[2] == at and fut(c[0], c[1]) for c in co),
             mg=0.036 * (95 - T) * conf ** .35 * (ml / 2.9) ** .6,
-            mc=math.exp(E.BASE + E.TEMPO * math.log(97 - T) + E.FORCA * fo + E.CASA * (at == 0))))
+            mc=math.exp(-2.6478 + 0.9437 * math.log(97 - T) + 0.2769 * fo + 0.2177 * (at == 0))))
 print(jogos, 'jogos;', len({r['i'] for r in R}), 'com alguém perdendo por 1 ou 2;', len(R), 'momentos')
 rng = np.random.default_rng(1)
 def ic(rs, fn, B=300):

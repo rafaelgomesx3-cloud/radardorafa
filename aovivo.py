@@ -61,6 +61,15 @@ def _ler(p, padrao):
         return padrao
 
 
+def _over25(j):
+    """Chance de Over 2.5 pela Pinnacle antes do jogo, ou None. É o que melhor prevê os gols do 2º tempo (backtest/over_a_frente.py)."""
+    t = (j.get("totals") or {}).get(2.5) or {}
+    try:
+        return round(coletor._shin({"Over": t["over"], "Under": t["under"]})["Over"], 4)
+    except (KeyError, TypeError, ValueError, ZeroDivisionError):
+        return None
+
+
 def atualizar_favoritos(fav):
     """Guarda a odd pré-jogo da Pinnacle de cada jogo das 20 ligas (antes de começar)."""
     agora = datetime.now(timezone.utc)
@@ -85,7 +94,7 @@ def atualizar_favoritos(fav):
             if ini <= agora or not j["h2h"].get("home") or not j["h2h"].get("away"):
                 continue  # só odds de antes do jogo começar
             fav[f"{j['casa']}|{j['fora']}"] = {"liga": nome, "inicio": j["inicio"], "casa": j["casa"], "fora": j["fora"],
-                                               "odd_casa": j["h2h"]["home"], "odd_fora": j["h2h"]["away"]}
+                                               "odd_casa": j["h2h"]["home"], "odd_fora": j["h2h"]["away"], "over25": _over25(j)}
     # limpa jogos com mais de 1 dia
     for k in [k for k, v in fav.items() if (agora - datetime.fromisoformat(v["inicio"].replace("Z", "+00:00"))).days >= 1]:
         fav.pop(k)
@@ -431,6 +440,15 @@ def jogo_aberto_ok(m, atras):
     return ca_ >= 3 and cb_ >= 1 and (ca_ + cb_ >= 5 or (m.get(f"gol_{a}") or 0) >= 1)
 
 
+def ganha_ataca(m, atras):
+    """Só quem está ganhando ataca (3+ chutes a 0-1 em ~10 min), sem expulsão. Também é pressão para o Over de gols: em 320 jogos os gols dele
+    ficaram 11% (±8) acima do esperado e saiu mais um gol em 69% x 66% (backtest/quem_ganha_propoe.py). A Pinnacle segue confirmando o valor."""
+    if not m or not atras or m["verm_c"] or m["verm_f"]:
+        return False
+    a, b = ("f", "c") if atras == "casa" else ("c", "f")
+    return escanteio_time.ataque(m.get(f"chutes_{a}"), m.get(f"chutes_{b}")) == 1
+
+
 def placar_decidido(gc, gf, reage, over=False):
     """3+ gols de diferença = decidido. Com 2: Under e escanteios só seguem se quem perde precisa do resultado ou é favorito; o Over de gols
     segue com qualquer time (pedido do usuário, 26/12/2026): aos 70' sai mais um em 57% dos jogos com 2 de diferença e em 54% com 1
@@ -705,7 +723,7 @@ def checar(cfg, fav, avisados):
         pid = str(clock.get("periodId", "")).upper()
         if pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False):
             if cfg.get("aovivo_intervalo", True) and not over_decidido:  # com 2 gols, lá dentro só sai Over
-                alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao)
+                alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao, (fav.get(ch_fav) or {}).get("over25"))
             continue
 
         # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
@@ -795,7 +813,7 @@ def checar(cfg, fav, avisados):
                         if not (cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)):
                             continue
                         motivos = []
-                        if not momento_ok(mom, campo, lado):
+                        if not momento_ok(mom, campo, lado) and not (campo == "gols" and lado == "Over" and ganha_ataca(mom, atras)):
                             motivos.append("momento do jogo")  # chutes/defesas/posse/cruzamentos não confirmam
                         if lado == "Under" and pressao_tabela:
                             motivos.append("tabela (alguém precisa do resultado)")
@@ -1068,7 +1086,7 @@ def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
 
 
 def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
-    """Over de escanteios do time que perde por 1 ou 2 e é o mais forte (escanteio_time.py). Um alerta em cada tempo e
+    """Over de escanteios do time que perde por 1 ou 2 e é o mais forte, ou de quem ganha e ataca sozinho (escanteio_time.py). Um alerta em cada tempo e
     nunca a mesma linha duas vezes, com aposta de até 1%: o do 1º tempo não impede outro no 2º (pedido do usuário, 26/12/2026)."""
     ev = e["event"]
     base = f"{ev['id']}|escanteios_time"
@@ -1079,26 +1097,37 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
     if m_foto is None or abs(m_foto - minuto) > 1 or st.get("verm_c") or st.get("verm_f"):
         return []
     atras = "casa" if gc < gf else "fora"
-    batidos, time_ = st.get("cantos_c" if atras == "casa" else "cantos_f"), casa if atras == "casa" else fora
-    if batidos is None:
-        return []
     f = escanteio_time.forca(__import__("analista").ESPN.get(SPORT.get(liga, "")), casa, fora, atras)
-    m = f is not None and escanteio_time.avaliar(cfg, kambi_totais_ao_vivo(ev["id"]).get("escanteios_time", {}).get(time_) or {}, int(batidos), minuto, f, atras == "casa")
-    if not m:
-        return []
-    linha, odd, evp, p, motivo = m
-    repetida = f"{base}|{time_} {linha:g}"
-    if repetida in avisados:
+    if f is None:
         return []
     cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.08), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
-    reg = _linha(cfg, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
-    reg.update(cantos_alerta=int(batidos), forca=round(f, 2), chutes_atras=(mom or {}).get("chutes_c" if atras == "casa" else "chutes_f"))
-    if motivo:
-        quase(avisados, f"{chave}|{motivo}", reg, f"escanteios do time: {motivo}")
+    linhas, boas = kambi_totais_ao_vivo(ev["id"]).get("escanteios_time", {}), []
+    for ganha in (False, True):
+        lado = atras if not ganha else "fora" if atras == "casa" else "casa"
+        x, y, time_ = ("c", "f", casa) if lado == "casa" else ("f", "c", fora)
+        batidos, atq = st.get(f"cantos_{x}"), escanteio_time.ataque((mom or {}).get(f"chutes_{x}"), (mom or {}).get(f"chutes_{y}"))
+        if batidos is None or (ganha and (atq != 1 or not cfg.get("escanteio_time_quem_ganha", True))):
+            continue  # quem ganha só entra se for ele que está propondo o jogo
+        m = escanteio_time.avaliar(cfg, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha)
+        if not m:
+            continue
+        linha, odd, evp, p, motivo = m
+        repetida = f"{base}|{time_} {linha:g}"
+        if repetida in avisados:
+            continue
+        reg = _linha(cfg, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
+        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq)
+        if motivo:
+            quase(avisados, f"{chave}|{'ganha|' if ganha else ''}{motivo}", reg, f"escanteios do time: {motivo}")
+            continue
+        porque = "está ganhando e segue atacando sozinho" if ganha else "é o mais forte e está perdendo"
+        boas.append((evp, repetida, (reg, _msg(cfg, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
+                                               f"{time_} {porque}; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)"))))
+    if not boas:
         return []
+    _, repetida, alerta = max(boas, key=lambda b: b[0])
     avisados += [chave, repetida]
-    return [(reg, _msg(cfg, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
-                       f"{time_} é o mais forte e está perdendo; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)"))]
+    return [alerta]
 
 
 def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
@@ -1117,7 +1146,7 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
         return None  # decidido, ou o Over 1.5 já bateu
     st = (HIST.get(e["event"]["id"]) or [(0, {})])[-1][1]
     atras = "casa" if gc < gf else "fora" if gf < gc else None
-    if st.get("verm_c") or st.get("verm_f") or not (intervalo or momento_ok(mom, "gols", "Over") or trocacao_ok(mom) or (atras and jogo_aberto_ok(mom, atras))):
+    if st.get("verm_c") or st.get("verm_f") or not (intervalo or momento_ok(mom, "gols", "Over") or trocacao_ok(mom) or (atras and (jogo_aberto_ok(mom, atras) or ganha_ataca(mom, atras)))):
         return None
     sk = SPORT.get(liga, "")
     precisa = {l for l, n in (("casa", contexto.necessidade(sk, casa)), ("fora", contexto.necessidade(sk, fora))) if n and n["precisa"]}
@@ -1150,7 +1179,27 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     return ("limite" if limite else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 
 
-def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao=""):
+def _over_a_frente(cfg, K, P, gc, gf, over25, min15):
+    """(linha, odd, ev, chance, gols que faltam, teto da aposta, motivo para só anotar ou None) do Over de mais 2 ou mais 3 gols no intervalo, só em jogo bom, ou None.
+    Jogo bom = chance de Over 2.5 antes do apito. Em 52 mil jogos (backtest/over_a_frente.py), com 58 a 65% saem mais 2 gols em 53% e com
+    65% ou mais em 62% (mais 3: 33%); o placar, a liga e os times não acrescentam nada a essa odd. A de mais 3 só entra com 65% ou mais e
+    com a menor aposta. O valor contra a Pinnacle é obrigatório nas duas."""
+    if not over25 or not cfg.get("over_frente", True) or abs(gc - gf) > 2:
+        return None
+    for gols, minimo, teto in ((2, cfg.get("over_frente_min", 0.58), cfg.get("over_frente_aposta_pct", 0.01)),
+                               (3, cfg.get("over_frente_min_3", 0.65), cfg.get("over_frente_aposta_pct_3", 0.005))):
+        if over25 < minimo:
+            continue
+        linha = gc + gf + gols - 0.5
+        m = _melhor_over(dict(K, gols={l: x for l, x in K["gols"].items() if l == linha}), P, gc, gf, dict(cfg, aovivo_over_max_gols=2.5), cfg.get("intervalo_ev_minimo", 0.03))
+        if m and not (linha == 1.5 and m[3] < min15):
+            # a de mais 3 é exceção (pedido do usuário): valor folgado na Pinnacle E odd que paga a chance medida no histórico
+            vale = gols == 2 or (m[2] >= cfg.get("over_frente_ev_3", 0.06) and m[1] * cfg.get("over_frente_chance_3", 0.33) >= 1)
+            return (*m, gols, teto, None if vale else "over à frente: mais 3 gols sem risco x retorno")
+    return None
+
+
+def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao="", over25=None):
     ev = e["event"]
     k_iv = f"{ev['id']}|intervalo"
     if k_iv in avisados:
@@ -1189,6 +1238,19 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
                 motivo = rend + ("; " + perf["over_txt"].split(";")[0] if perf and perf["over"] else "; quem perde precisa reagir")
                 out.append((_linha(cfg, e, liga, "Intervalo", "totals", f"Over {linha:g}", odd, pj, evp, 45, gc, gf, None),
                             _msg(cfg, tipo, liga, casa, gc, gf, fora, "Int", f"Over {linha:g} gols", odd, pj, evp, motivo)))
+    # A2) over à frente em jogo bom (pedido do usuário, 26/12/2026)
+    if not out:
+        m = _over_a_frente(cfg, K, P, gc, gf, over25, _over15_min(cfg, st))
+        if m:
+            linha, odd, evp, pj, gols, teto, motivo = m
+            c2 = dict(cfg, aovivo_aposta_maxima_pct=teto)
+            reg = _linha(c2, e, liga, "Over à frente", "totals", f"Over {linha:g}", odd, pj, evp, 45, gc, gf, None)
+            reg.update(over25_pre=over25, gols_a_frente=gols)
+            if motivo:
+                quase(avisados, f"{ev['id']}|frente3", reg, motivo)
+            else:
+                out.append((reg, _msg(c2, "🎯 Over à frente", liga, casa, gc, gf, fora, "Int", f"Over {linha:g} gols", odd, pj, evp,
+                                      f"jogo bom para gols: {over25:.0%} de Over 2.5 antes do apito; faltam {gols} gols; aposta reduzida")))
     # B) favorito perdendo/empatando no intervalo, mas mandando no 1º tempo
     if not out and lado_fav and tem_chutes and len(P.get("h2h") or {}) == 3:
         a, b = ("c", "f") if lado_fav == "casa" else ("f", "c")

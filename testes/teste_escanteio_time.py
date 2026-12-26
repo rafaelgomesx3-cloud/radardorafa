@@ -10,7 +10,7 @@ import escanteio_time as et
 
 CFG = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
 LIGA = next(n for n, k in aovivo.SPORT.items() if k == "soccer_epl")
-MOM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 1, "cantos_c": 1, "cantos_f": 0}
+MOM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 2, "cantos_c": 1, "cantos_f": 0}  # ninguém ataca sozinho
 
 
 class Escanteio(unittest.TestCase):
@@ -32,7 +32,7 @@ class Escanteio(unittest.TestCase):
         self.assertGreater(et.chance(3, 45, 1, True), et.chance(3, 60, 1, True))
         self.assertGreater(et.chance(3, 60, 1, True), et.chance(3, 60, -1, True))
         self.assertGreater(et.chance(2, 60, 0, False), et.chance(3, 60, 0, False))
-        self.assertAlmostEqual(et.chance(1, 60, 0, False), 1 - (et.R / (et.R + 2.139)) ** et.R, places=2)
+        self.assertAlmostEqual(et.chance(1, 60, 0, False), 1 - (8 / (8 + 2.141)) ** 8, places=2)
         self.assertEqual(et.chance(0, 60, 0, False), 1.0)
 
     def test_alerta_uma_vez(self):
@@ -43,6 +43,23 @@ class Escanteio(unittest.TestCase):
         self.assertGreaterEqual(a[0][0]["ev"], CFG["escanteio_time_ev_minimo"])
         self.assertLessEqual(a[0][0]["stake_pct"], 0.01)
         self.assertEqual(self.rodar(av=av), [])
+
+    def test_quem_ganha_propoe_o_jogo(self):
+        self.assertEqual([et.ataque(*x) for x in ((3, 1), (1, 3), (3, 2), (0, 0), (None, 3))], [1, -1, 0, 0, 0])
+        self.assertLess(et.chance(3, 60, 1, True, -1), et.chance(3, 60, 1, True))          # só o outro ataca: cai
+        self.assertGreater(et.chance(3, 60, 0, True, 1, True), et.chance(3, 60, 0, True, 0, True))
+        lin = {l: {"Over": 1.9, "Under": 1.85} for l in (3.5, 4.5)}
+        with mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: {"escanteios_time": {"Arsenal": lin}}), mock.patch.dict(CFG, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9), mock.patch.dict(MOM, chutes_f=1):
+            self.st["cantos_c"] = 3
+            ganha = self.rodar(1, 0)                                       # Arsenal ganha e ataca sozinho (3 a 1)
+            self.assertEqual([(x[0]["selecao"].split(" Over")[0], x[0]["time_ganha"]) for x in ganha], [("Arsenal", True)])
+            with mock.patch.dict(MOM, chutes_f=2):
+                self.assertEqual(self.rodar(1, 0), [])                     # o outro também ataca: fora
+        so_casa = dict(MOM, chutes_f=1)
+        self.assertTrue(aovivo.ganha_ataca(so_casa, "fora"))
+        self.assertFalse(aovivo.ganha_ataca(so_casa, "casa"))              # quem ataca é quem perde
+        self.assertFalse(aovivo.ganha_ataca(dict(so_casa, verm_f=1), "fora"))
+        self.assertFalse(aovivo.ganha_ataca(MOM, "fora"))
 
     def test_um_em_cada_tempo(self):
         self.linhas, av = {6.5: {"Over": 1.83, "Under": 1.91}}, []

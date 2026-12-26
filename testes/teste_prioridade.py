@@ -25,9 +25,6 @@ class Prioridade(unittest.TestCase):
         canto = lambda ev, **k: pr.nota(ap("escanteios_time", ev, **k))
         self.assertLess(canto(0.10), pr.nota(ap("totals", 0.04)))      # EV alto da conta própria não passa na frente do gol conferido
         self.assertGreater(canto(0.20), pr.nota(ap("totals", 0.04)))   # valor muito maior passa
-        self.assertGreater(canto(0.12, chutes_atras=4), pr.nota(ap("totals", 0.05)))  # quem perde pressiona: canto sobe
-        self.assertLess(canto(0.12, chutes_atras=3), pr.nota(ap("totals", 0.05)))
-        canto(0.1, chutes_atras=None)
 
     def test_ordem_leva_extras_juntas(self):
         a, b, c = ap("escanteios_time", 0.10), ap("totals", 0.05), ap("totals", 0.09, sel="Over 3.5")

@@ -4,24 +4,40 @@ ao vivo, que segue em modo sombra (FILTRO_ANTIGA, nas quase entradas).
 Medido em 1.583 jogos com o minuto de cada canto (backtest/cantos_placar.py): o placar quase não muda o total de cantos, muda quem bate.
 Quem perde fica com 57% (1º tempo) e 60% (2º) dos que ainda saem; se é o mais forte, 74% e 72%. A chance vem de backtest/cantos_time.py:
 em jogos que a conta não viu, previu 40% e saiu 42%, 50% e 51%, 60% e 60%. Não há histórico de odds ao vivo deste mercado, nem preço da
-Pinnacle: o lucro só o teste mostra. Por isso o valor mínimo é maior e a aposta, menor."""
+Pinnacle: o lucro só o teste mostra. Por isso o valor mínimo é maior e a aposta, menor.
+
+Quem está atacando (pedido do usuário, 26/12/2026; backtest/quem_ganha_propoe.py, 898 jogos): se só quem GANHA ataca (3+ chutes a 0-1 em
+10 min), ele bate 14% (±7) mais cantos do que o esperado e quem perde, 7% (±4) menos. Em jogos que a conta não viu, sem o ajuste ela dava 50% para
+quem perde e saiu 46%; para quem ganha dava 50% e saiu 61% (com ajuste, 54%). Daí o ajuste e o Over de quem ganha nesse cenário.
+Perder por 2 (backtest/dois_gols_atras.py, 1.073 jogos): quem perde bate 29% mais cantos do que a força dele diz, contra 21% perdendo por 1.
+A conta já nasce de jogos assim; o peso a mais do 2º gol (4%) não se confirmou em jogos não vistos e ficou de fora. 3 gols: fora da regra."""
 import math
 
 import coletor
 
 TIPO = "Escanteios do time"
 FILTRO_ANTIGA = "regra antiga de escanteios (sombra)"
-BASE, TEMPO, FORCA, CASA, R = -2.6478, 0.9437, 0.2769, 0.2177, 7.6
+# base, tempo, força, casa, só ele ataca, só o outro ataca, dispersão
+PERDE = (-2.5707, 0.9227, 0.2508, 0.1915, 0.1122, -0.0785, 8.0)
+GANHA = (-4.186, 1.2297, 0.1213, 0.2081, 0.1474, -0.1004, 5.0)
 
 
-def chance(faltam, minuto, forca, casa):
-    """Chance de o time que perde bater `faltam` cantos ou mais até o fim (binomial negativa)."""
-    mu = math.exp(BASE + TEMPO * math.log(97 - minuto) + FORCA * forca + CASA * bool(casa))
-    p = R / (R + mu)
-    termo = p ** R
+def ataque(meu, dele):
+    """1 = só ele ataca (3+ chutes a 0-1 nos últimos 10 min), -1 = só o outro, 0 = nenhum dos dois casos ou sem dados."""
+    if meu is None or dele is None:
+        return 0
+    return 1 if meu >= 3 and dele <= 1 else -1 if dele >= 3 and meu <= 1 else 0
+
+
+def chance(faltam, minuto, forca, casa, atq=0, ganha=False):
+    """Chance de o time bater `faltam` cantos ou mais até o fim (binomial negativa)."""
+    base, tempo, fo, ca, ele, outro, r = GANHA if ganha else PERDE
+    mu = math.exp(base + tempo * math.log(97 - minuto) + fo * forca + ca * bool(casa) + (ele if atq > 0 else outro if atq < 0 else 0))
+    p = r / (r + mu)
+    termo = p ** r
     soma = termo
     for k in range(1, faltam):
-        termo *= (R + k - 1) / k * (1 - p)
+        termo *= (r + k - 1) / k * (1 - p)
         soma += termo
     return 1 - soma if faltam > 0 else 1.0
 
@@ -43,20 +59,20 @@ def forca(lg, casa, fora, atras):
     return saldo[0] - saldo[1] if atras == "casa" else saldo[1] - saldo[0]
 
 
-def avaliar(cfg, linhas, batidos, minuto, f, casa):
+def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False):
     """(linha, odd, ev, chance, motivo para só anotar ou None) do melhor Over do time, ou None. `linhas`: {linha: {Over, Under}} da Unibet."""
     melhor = None
     for linha, k in linhas.items():
         odd = k.get("Over", 0)
         if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5):
             continue
-        p = chance(int(linha + 0.5) - batidos, minuto, f, casa)
+        p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha)
         ev = p * odd - 1
         if ev < cfg.get("escanteio_time_ev_minimo", 0.08):
             continue
         # conta muito longe da casa: quase sempre é canto que uma das leituras ainda não contou
         longe = ev > cfg.get("desajuste_ev_maximo", 0.25) or abs(p - coletor._shin(k)["Over"]) > cfg.get("escanteio_time_divergencia_max", 0.15)
-        motivo = "chance muito longe da casa" if longe else None if f > 0 else "quem perde é o mais fraco"
+        motivo = "chance muito longe da casa" if longe else None if ganha or f > 0 else "quem perde é o mais fraco"
         if melhor is None or (motivo is None, ev) > (melhor[4] is None, melhor[2]):
             melhor = (linha, odd, ev, p, motivo)
     return melhor

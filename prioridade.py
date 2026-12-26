@@ -2,8 +2,7 @@
 usa primeiro o dinheiro do teto por jogo e por dia.
 
 Medido em 1.362 jogos com alguém perdendo por 1 ou 2 (backtest/canto_ou_gol.py): os dois perdem juntos em 12% das vezes (10% se fossem
-independentes), então com valor nos dois vale sair com os dois. Com 4 ou mais chutes de quem perde em 10 min saem 11% (±4) mais cantos
-dele do que a conta prevê, e os gols não sobem.
+independentes), então com valor nos dois vale sair com os dois. Quem está atacando já entra na conta de cantos (escanteio_time.py).
 O valor do gol vem do preço da Pinnacle. O do canto do time vem de conta própria, sem histórico de odds: aqui (só na ordem, não no
 alerta) entra a média entre a nossa chance e a da casa. Esse meio a meio é suposição, a rever com os resultados."""
 
@@ -19,8 +18,7 @@ def nota(l):
     ev = l.get("ev") or 0
     if l.get("mercado") != "escanteios_time":
         return ev
-    nossa = (1 + ev) * (1.05 if (l.get("chutes_atras") or 0) >= 4 else 1)  # +11% de cantos = uns 5% a mais de chance
-    return (nossa + 0.94) / 2 - 1  # 0,94 = retorno da odd da casa, com uns 6% de margem
+    return (1 + ev + 0.94) / 2 - 1  # 0,94 = retorno da odd da casa, com uns 6% de margem
 
 
 def ordenar(al):
