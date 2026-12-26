@@ -36,10 +36,10 @@ class Escanteio(unittest.TestCase):
         self.assertEqual(et.chance(0, 60, 0, False), 1.0)
 
     def test_alerta_uma_vez(self):
-        self.linhas = {6.5: {"Over": 1.83, "Under": 1.91}}
+        self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
         av = []
         a = self.rodar(av=av)
-        self.assertEqual([(x[0]["mercado"], x[0]["selecao"], x[0]["tipo"]) for x in a], [("escanteios_time", "Arsenal Over 6.5", et.TIPO)])
+        self.assertEqual([(x[0]["mercado"], x[0]["selecao"], x[0]["tipo"]) for x in a], [("escanteios_time", "Arsenal Over 5.5", et.TIPO)])
         self.assertGreaterEqual(a[0][0]["ev"], CFG["escanteio_time_ev_minimo"])
         self.assertLessEqual(a[0][0]["stake_pct"], 0.01)
         self.assertEqual(self.rodar(av=av), [])
@@ -74,6 +74,17 @@ class Escanteio(unittest.TestCase):
         self.assertIsNone(av(1.56))
         self.assertEqual(av(1.57)[1], 1.57)
 
+    def test_chance_minima(self):
+        livre = dict(CFG, escanteio_time_ev_minimo=-1, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9)
+        av = lambda falta, ganha=False, f=1.0: et.avaliar(livre, {3.5 + falta: {"Over": 1.9, "Under": 1.9}}, 4, 60, f, True, 0, ganha)
+        self.assertAlmostEqual(av(2)[3], et.chance(2, 60, 1.0, True) - 0.05)             # quem perde: 5 pontos a menos
+        self.assertAlmostEqual(av(2, True)[3], et.chance(2, 60, 1.0, True, 0, True))      # quem ganha: a conta como é
+        self.assertEqual([av(2)[4], av(3, f=0.3)[4]], [None, "chance abaixo do mínimo"])         # 55% ou mais alerta; menos só anota
+        self.assertEqual(av(2, f=-0.5)[4], "quem perde é o mais fraco")
+        self.f, self.linhas = 0.3, {6.5: {"Over": 2.42, "Under": 1.55}}
+        self.assertEqual(self.rodar(), [])
+        self.assertEqual([m for _, m in self.q], ["escanteios do time: chance abaixo do mínimo"])
+
     def test_valor_baixo_meia_aposta(self):
         for ev, reais in ((0.05, 50), (0.079, 50), (0.08, 100), (0.12, 100)):
             with mock.patch.object(et, "avaliar", lambda *a, ev=ev: (6.5, 1.9, ev, (1 + ev) / 1.9, None)):
@@ -93,7 +104,7 @@ class Escanteio(unittest.TestCase):
             self.assertEqual(self.rodar(av=av), [])
 
     def test_quando_nao(self):
-        self.linhas = {6.5: {"Over": 1.83, "Under": 1.91}}
+        self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
         self.assertEqual([self.rodar(*x) for x in ((0, 0), (1, 0), (0, 3), (0, 1, 85), (0, 1, 15), (0, 1, 70))], [[]] * 6)   # 70': foto velha
         self.st["verm_f"] = 1
         self.assertEqual(self.rodar(), [])

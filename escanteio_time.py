@@ -10,7 +10,11 @@ Quem está atacando (pedido do usuário, 26/12/2026; backtest/quem_ganha_propoe.
 10 min), ele bate 14% (±7) mais cantos do que o esperado e quem perde, 7% (±4) menos. Em jogos que a conta não viu, sem o ajuste ela dava 50% para
 quem perde e saiu 46%; para quem ganha dava 50% e saiu 61% (com ajuste, 54%). Daí o ajuste e o Over de quem ganha nesse cenário.
 Perder por 2 (backtest/dois_gols_atras.py, 1.073 jogos): quem perde bate 29% mais cantos do que a força dele diz, contra 21% perdendo por 1.
-A conta já nasce de jogos assim; o peso a mais do 2º gol (4%) não se confirmou em jogos não vistos e ficou de fora. 3 gols: fora da regra."""
+A conta já nasce de jogos assim; o peso a mais do 2º gol (4%) não se confirmou em jogos não vistos e ficou de fora. 3 gols: fora da regra.
+
+Precisão (pedido do usuário, 26/12/2026: "os reds não podem ser maiores que os greens"; backtest/cantos_time_risco.py, 901 jogos): sem chance mínima
+a regra daria 149 greens x 204 reds, porque escolhia odds altas. Para quem perde a conta era otimista (dizia 60%, saiu 55%): desconta 5 pontos.
+Só alerta com 55% de chance ou mais depois do desconto; abaixo disso, só anota."""
 import math
 
 import coletor
@@ -66,13 +70,13 @@ def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False):
         odd = k.get("Over", 0)
         if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
             continue
-        p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha)
+        p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha) - (0 if ganha else cfg.get("escanteio_time_desconto_perde", 0.05))
         ev = p * odd - 1
         if ev < cfg.get("escanteio_time_ev_minimo", 0.05):
             continue
         # conta muito longe da casa: quase sempre é canto que uma das leituras ainda não contou
         longe = ev > cfg.get("desajuste_ev_maximo", 0.25) or abs(p - coletor._shin(k)["Over"]) > cfg.get("escanteio_time_divergencia_max", 0.15)
-        motivo = "chance muito longe da casa" if longe else None if ganha or f > 0 else "quem perde é o mais fraco"
+        motivo = "chance muito longe da casa" if longe else "quem perde é o mais fraco" if not ganha and f <= 0 else "chance abaixo do mínimo" if p < cfg.get("escanteio_time_chance_min", 0.55) else None
         if melhor is None or (motivo is None, ev) > (melhor[4] is None, melhor[2]):
             melhor = (linha, odd, ev, p, motivo)
     return melhor
