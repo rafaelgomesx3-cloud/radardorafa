@@ -11575,7 +11575,7 @@
   "fora_time": "Manchester City",
   "inicio": "2026-12-26T20:00:00Z",
   "tempo": "FT",
-  "placa": null,
+  "placa": 8,
   "leituras": [
    {
     "hora": "2026-12-26T21:37:53",
@@ -11613,6 +11613,196 @@
      "odd": 1.08,
      "chance": 0.87,
      "ev": -0.06
+    }
+   },
+   {
+    "hora": "2026-12-26T21:41:08",
+    "min": 81,
+    "resta": 16.4,
+    "seg_da_placa": null,
+    "previsto": 7.4,
+    "gol": {
+     "ate": 3,
+     "odd": 2.08,
+     "chance": 0.452,
+     "ev": -0.059
+    },
+    "canto": {
+     "ate": 8,
+     "odd": 1.12,
+     "chance": 0.842,
+     "ev": -0.057
+    }
+   },
+   {
+    "hora": "2026-12-26T21:42:11",
+    "min": 82,
+    "resta": 15.4,
+    "seg_da_placa": null,
+    "previsto": 7.4,
+    "gol": {
+     "ate": 3,
+     "odd": 1.86,
+     "chance": 0.433,
+     "ev": -0.194
+    },
+    "canto": {
+     "ate": 8,
+     "odd": 1.09,
+     "chance": 0.819,
+     "ev": -0.108
+    }
+   },
+   {
+    "hora": "2026-12-26T21:42:53",
+    "min": 83,
+    "resta": 14.3,
+    "seg_da_placa": null,
+    "previsto": 7.3,
+    "gol": {
+     "ate": 3,
+     "odd": 1.94,
+     "chance": 0.411,
+     "ev": -0.202
+    },
+    "canto": {
+     "ate": 8,
+     "odd": 1.11,
+     "chance": 0.795,
+     "ev": -0.117
+    }
+   },
+   {
+    "hora": "2026-12-26T21:44:10",
+    "min": 84,
+    "resta": 13.3,
+    "seg_da_placa": null,
+    "previsto": 7.3,
+    "gol": {
+     "ate": 3,
+     "odd": 2.0,
+     "chance": 0.391,
+     "ev": -0.218
+    },
+    "canto": {
+     "ate": 8,
+     "odd": 1.12,
+     "chance": 0.775,
+     "ev": -0.132
+    }
+   },
+   {
+    "hora": "2026-12-26T21:44:56",
+    "min": 85,
+    "resta": 12.3,
+    "seg_da_placa": null,
+    "previsto": 7.3,
+    "gol": {
+     "ate": 3,
+     "odd": 2.0,
+     "chance": 0.37,
+     "ev": -0.26
+    },
+    "canto": {
+     "ate": 8,
+     "odd": 1.13,
+     "chance": 0.755,
+     "ev": -0.146
+    }
+   },
+   {
+    "hora": "2026-12-26T21:46:16",
+    "min": 86,
+    "resta": 11.3,
+    "seg_da_placa": null,
+    "previsto": 7.3,
+    "gol": {
+     "ate": 3,
+     "odd": 2.3,
+     "chance": 0.348,
+     "ev": -0.2
+    },
+    "canto": {
+     "ate": 8,
+     "odd": 1.19,
+     "chance": 0.738,
+     "ev": -0.122
+    }
+   },
+   {
+    "hora": "2026-12-26T21:47:18",
+    "min": 87,
+    "resta": 10.3,
+    "seg_da_placa": null,
+    "previsto": 7.3,
+    "gol": {
+     "ate": 3,
+     "odd": 2.4,
+     "chance": 0.325,
+     "ev": -0.219
+    },
+    "canto": {
+     "ate": 8,
+     "odd": 1.24,
+     "chance": 0.698,
+     "ev": -0.134
+    }
+   },
+   {
+    "hora": "2026-12-26T21:48:19",
+    "min": 88,
+    "resta": 9.2,
+    "seg_da_placa": null,
+    "previsto": 7.2,
+    "gol": {
+     "ate": 3,
+     "odd": 2.55,
+     "chance": 0.299,
+     "ev": -0.237
+    },
+    "canto": {
+     "ate": 8,
+     "odd": null,
+     "chance": 0.659,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T21:48:51",
+    "min": 89,
+    "resta": 8.0,
+    "seg_da_placa": null,
+    "previsto": 7.0,
+    "gol": {
+     "ate": 3,
+     "odd": 2.65,
+     "chance": 0.269,
+     "ev": -0.287
+    },
+    "canto": {
+     "ate": 8,
+     "odd": null,
+     "chance": 0.606,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T21:50:54",
+    "min": 91,
+    "resta": 6,
+    "seg_da_placa": 0,
+    "previsto": null,
+    "gol": {
+     "ate": 3,
+     "odd": 3.65,
+     "chance": 0.213,
+     "ev": -0.223
+    },
+    "canto": {
+     "ate": 8,
+     "odd": null,
+     "chance": 0.548,
+     "ev": null
     }
    }
   ],
