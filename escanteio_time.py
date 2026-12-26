@@ -30,7 +30,7 @@ da temporada o Hull (odd 5.10) saía igual ao Liverpool (1.68). Agora a odd de a
 (40 jogos) a conta antiga previa 65% e saiu 58%; com a odd, 65% e 64%. No geral o ganho é pequeno e não está provado (+5,8 ±6,9). Sem a odd, conta antiga.
 
 Odd mínima própria de 1.80 (pedido do usuário, 26/12/2026: "1.57 não quero, o risco x retorno é alto nesse mercado"): a 1.57, 4 reds pedem 7 greens; a 1.80,
-5. O canto limite segue com cantos_odd_minima."""
+5. O canto limite segue com cantos_odd_minima. Valor mínimo de 8% (era 5%), também a pedido."""
 import math
 
 import coletor
@@ -100,7 +100,7 @@ def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False, empata=Fa
             continue
         p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha, empata, odd_antes) - (0 if ganha or empata else cfg.get("escanteio_time_desconto_perde", 0.05))
         ev = p * odd - 1
-        if ev < cfg.get("escanteio_time_ev_minimo", 0.05):
+        if ev < cfg.get("escanteio_time_ev_minimo", 0.08):
             continue
         # conta muito longe da casa: quase sempre é canto que uma das leituras ainda não contou
         longe = ev > cfg.get("desajuste_ev_maximo", 0.25) or abs(p - coletor._shin(k)["Over"]) > cfg.get("escanteio_time_divergencia_max", 0.15)

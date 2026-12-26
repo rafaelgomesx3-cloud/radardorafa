@@ -1193,7 +1193,7 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
     f = escanteio_time.forca(__import__("analista").ESPN.get(sk), casa, fora, ref)
     if f is None:
         return []
-    cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.05), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
+    cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.08), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
     linhas, boas = kambi_totais_ao_vivo(ev["id"]).get("escanteios_time", {}), []
     for ganha in (False, True) if atras and cfg.get("escanteio_time_quem_ganha", False) else (False,):
         lado = ref if not ganha else "fora" if atras == "casa" else "casa"
