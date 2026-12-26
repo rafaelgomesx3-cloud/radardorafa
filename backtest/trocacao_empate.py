@@ -65,7 +65,7 @@ for f in glob.glob(sys.argv[2] + '/*.json'):
     for x in js:
         c, z = x['c'], x['f']
         a, b, ga, gb = c['time'], z['time'], c['gols'], z['gols']
-        cen = prec = conf = None
+        cen = prec = conf = forca = None
         if min(n[a], n[b]) >= 5 and H[a] and A[b]:
             m = np.mean([v for q in todos for v in q])
             mh, ma = np.mean([q[0] for q in todos]), np.mean([q[1] for q in todos])
@@ -73,6 +73,7 @@ for f in glob.glob(sys.argv[2] + '/*.json'):
             at = lambda t, q, ref: .5 * np.mean([v[0] for v in t]) / m + .5 * np.mean([v[0] for v in q]) / ref
             df = lambda t, q, ref: .5 * np.mean([v[1] for v in t]) / m + .5 * np.mean([v[1] for v in q]) / ref
             fc, ff, rc, rf = at(ta, H[a], mh) >= 1.25, at(tb, A[b], ma) >= 1.25, df(ta, H[a], ma) >= 1.2, df(tb, A[b], mh) >= 1.2
+            forca = at(ta, H[a], mh), at(tb, A[b], ma), df(ta, H[a], ma), df(tb, A[b], mh)
             conf = (max(.4, np.mean(at(ta, H[a], mh))) * max(.4, df(tb, A[b], mh)) + max(.4, at(tb, A[b], ma)) * max(.4, df(ta, H[a], ma))) / 2, 2 * m
             cen = bool((fc and ff) or (fc and rf) or (ff and rc))
             tab = sorted((pts[t] for t in times), reverse=True)
@@ -88,16 +89,16 @@ for f in glob.glob(sys.argv[2] + '/*.json'):
             continue
         if TODOS:
             if conf:
-                G.append((x, conf, cen, prec))
+                G.append((x, conf, cen, prec, forca))
             continue
         d = datetime.fromisoformat(x['inicio'].replace('Z', '+00:00')).replace(tzinfo=None)
         k = [(sim(a, o[1]) + sim(b, o[2]), o[5]) for o in O[LG[lg]] if abs((o[0] - d).total_seconds()) < 36 * 3600 and (o[3], o[4]) == (ga, gb)]
         if k and max(k)[0] > 1:
-            G.append((x, max(k)[1], cen, prec))
+            G.append((x, max(k)[1], cen, prec, forca))
 with ThreadPoolExecutor(8) as ex:
     S = list(ex.map(narra, [g[0] for g in G]))
 R = []
-for i, ((x, p, cen, prec), s) in enumerate(zip(G, S)):
+for i, ((x, p, cen, prec, _), s) in enumerate(zip(G, S)):
     if not s:
         continue
     mc, mf = x['c']['min_gols'], x['f']['min_gols']
@@ -171,3 +172,34 @@ for n, q in (("15-30'", T <= 30), ("35-45'", (T >= 35) & (T <= 45)), ("50-60'", 
 print('\nTROCAÇÃO MAIS FORTE')
 for n, q in (('3+ de cada lado', (CC >= 3) & (CF >= 3)), ('7+ chutes, 2+ cada', tr & (CC + CF >= 7)), ('3+ no gol, 2+ chutes cada', tr & (SG >= 3))):
     lin(n, q)
+
+# ataque x defesa: não precisa da narração, então usa todos os jogos com o minuto dos gols
+R = []
+for i, (x, p, _, _, fo) in enumerate(G):
+    if not fo:
+        continue
+    mc, mf = x['c']['min_gols'], x['f']['min_gols']
+    for t in range(15, 71, 5):
+        a, b = sum(m <= t for m in mc), sum(m <= t for m in mf)
+        R.append((i, t, p[0] if TODOS else p, a + b, len(mc) + len(mf) - a - b, a == b, *fo, p[1] if TODOS else 1))
+J, T, P, GA, Y, EMP, AC, AF, DC, DF, LIGA = np.array(R, float).T
+J = np.unique(J, return_inverse=True)[1]
+nj = J.max() + 1
+X = np.c_[np.ones(len(J)), np.log(97 - T), np.log(P) if TODOS else np.log(P / (1 - P)), GA == 0, np.log(LIGA)][:, :5 if TODOS else 4]
+E = np.zeros(len(J))
+for q in range(5):
+    t = J % 5 == q
+    E[t] = np.exp(X[t] @ fit(X[~t], Y[~t]))
+W = np.random.default_rng(1).multinomial(nj, np.ones(nj) / nj, 500)
+p1, p2 = 1 - np.exp(-E), 1 - np.exp(-E) * (1 + E)
+fc, ff, rc, rf, bc, bf = AC >= 1.2, AF >= 1.2, DC >= 1.2, DF >= 1.2, DC <= .8, DF <= .8
+for nome, base in (('QUALQUER PLACAR', T > 0), ('EMPATE', EMP == 1)):
+    print(f'\nATAQUE x DEFESA, {nome} (15 a 70 min; forte/fraco = 20% da média da liga; {nj} jogos)')
+    lin('todos', base)
+    lin('ataque forte x defesa fraca', base & ((fc & rf) | (ff & rc)))
+    lin('ataque forte x defesa forte', base & ((fc & bf) | (ff & bc)))
+    lin('dois ataques fortes', base & fc & ff)
+    lin('dois ataques fortes, duas defesas fracas', base & fc & ff & rc & rf)
+    lin('duas defesas fracas', base & rc & rf)
+    lin('duas defesas fortes', base & bc & bf)
+    lin('nenhum ataque forte x defesa fraca', base & ~((fc & rf) | (ff & rc)))
