@@ -2499,7 +2499,10 @@
   "extra": false,
   "odd_5min": 2.1,
   "disp_5min": false,
-  "min_conf_5": 7
+  "min_conf_5": 7,
+  "odd_15min": 2.1,
+  "disp_15min": false,
+  "min_conf_15": 15
  },
  {
   "evento_id": "k1028061389",
@@ -2541,7 +2544,10 @@
   "ia_em": "2026-12-26T14:47:25.695308+00:00",
   "ia_confianca": "media",
   "ia_barrou": false,
-  "ia_fato": "Média combinada de gols (Celtic 2.7 + Motherwell 1.33 ≈ 4.0) indica probabilidade de Under abaixo da do mercado (ESPN)"
+  "ia_fato": "Média combinada de gols (Celtic 2.7 + Motherwell 1.33 ≈ 4.0) indica probabilidade de Under abaixo da do mercado (ESPN)",
+  "odd_15min": 2.06,
+  "disp_15min": true,
+  "min_conf_15": 15
  },
  {
   "evento_id": "k1028142897",
@@ -2583,7 +2589,10 @@
   "ia_em": "2026-12-26T14:47:08.288050+00:00",
   "ia_confianca": "media",
   "ia_barrou": false,
-  "ia_fato": ""
+  "ia_fato": "",
+  "odd_15min": 1.84,
+  "disp_15min": false,
+  "min_conf_15": 15
  },
  {
   "evento_id": "k1028142908",
