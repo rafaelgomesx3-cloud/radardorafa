@@ -20,6 +20,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import analista
+import coletor
+import espn
 
 PASTA = Path(os.environ.get("STATS_PASTA") or Path(__file__).resolve().parent.parent / "radar-stats" / "dados")
 API = "https://site.api.espn.com/apis/site/v2/sports/"
@@ -48,8 +50,8 @@ def _baixar(url):
     for i in range(2):
         try:
             return json.loads(analista._get(url))
-        except Exception:
-            if i:
+        except Exception as e:
+            if i or isinstance(e, coletor.EmDescanso) or getattr(e, "code", None) in espn.RECUSAS:  # recusada: insistir piora
                 raise
             time.sleep(1.5)
 
@@ -396,4 +398,5 @@ if __name__ == "__main__":
     import pausa
     if pausa.resta():
         sys.exit(print("robôs em pausa programada: base de stats não atualizada"))
+    espn.INTERVALO[0] = 0.4  # baixa muito de uma vez: mais devagar
     main()

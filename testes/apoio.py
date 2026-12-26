@@ -76,4 +76,7 @@ def _fim():
 
 import ferias  # noqa: E402  depois da troca da data
 
+import espn  # noqa: E402
+
+espn.PC[0] = False  # o limite do PC grava arquivo; os testes que precisam dele ligam por conta própria
 ferias.ARQ = RAIZ / "dados" / "nenhuma_liga_de_ferias.json"  # os testes não dependem das férias de hoje

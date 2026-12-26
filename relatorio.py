@@ -81,20 +81,20 @@ def _ler(nome):
 
 
 def risco_bloqueio():
-    """Consultas aceitas e recusadas pela Unibet (Kambi) e pela Pinnacle, por dia."""
+    """Consultas aceitas e recusadas pela Unibet (Kambi), pela Pinnacle e pela ESPN, por dia."""
     dias = {}
     for arq in ("saude_aovivo.json", "saude_bot.json"):
         for dia, fontes in (_ler(arq) or {}).items():
             for f, c in fontes.items():
-                d = dias.setdefault(f, {}).setdefault(dia, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0, "ultimas": [], "quais": {}, "tipos": {}, "alertas": {}})
-                for k in ("ok", "recusas", "falhas", "poupadas"):
+                d = dias.setdefault(f, {}).setdefault(dia, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0, "repetidas": 0, "bloqueios": 0, "min_bloqueio": 0, "ultimas": [], "quais": {}, "tipos": {}, "alertas": {}})
+                for k in ("ok", "recusas", "falhas", "poupadas", "repetidas", "bloqueios", "min_bloqueio"):
                     d[k] += c.get(k, 0)
                 for campo in ("quais", "tipos", "alertas"):
                     for q, n in (c.get(campo) or {}).items():
                         d[campo][q] = d[campo].get(q, 0) + n
                 if c.get("ultima"):
                     d["ultimas"].append(c["ultima"])
-    l = [("", False), ("RISCO DE BLOQUEIO (Unibet e Pinnacle):", True)]
+    l = [("", False), ("RISCO DE BLOQUEIO (Unibet, Pinnacle e ESPN):", True)]
     if not dias:
         return l + [("  sem medição ainda", False)]
     for f in sorted(dias):
@@ -109,6 +109,8 @@ def risco_bloqueio():
             l.append((f"  {f} {dia[8:]}/{dia[5:7]}: {nivel} | {d['ok']} aceitas | bloqueio: {bloqueio} ({taxa:.1f}%) | sem cópia: {sem_copia}"
                       + (f" | recusas sem motivo anotado: {sem_detalhe}" if sem_detalhe else "") + f" | {d['falhas']} outras falhas"
                       + (f", {d['poupadas']} poupadas no descanso" if d["poupadas"] else "")
+                      + (f", {d['repetidas']} evitadas pela cópia" if d["repetidas"] else "")
+                      + (f" | fora do ar por bloqueio: {d['bloqueios']}x, {d['min_bloqueio']:.0f} min" if d["bloqueios"] or d["min_bloqueio"] else "")
                       + (f" | última recusa {', '.join(d['ultimas'])}" if d["ultimas"] else ""), False))
             for q, n in sorted(d["quais"].items(), key=lambda t: ("(sem cópia no cache)" in t[0], -t[1]))[:8]:
                 l.append((f"    {n}x {q}", False))

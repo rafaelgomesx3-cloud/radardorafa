@@ -73,6 +73,13 @@ ALIAS = {"manchester united": "man united", "manchester city": "man city", "nott
 
 
 def _get(url, timeout=25, headers=None):
+    import espn
+    if espn.eh(url):  # cópia, ritmo e descanso contra bloqueio
+        return espn.pegar(url, lambda u: _abrir(u, timeout, headers))
+    return _abrir(url, timeout, headers)
+
+
+def _abrir(url, timeout=25, headers=None):
     req = urllib.request.Request(url, headers={**UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()

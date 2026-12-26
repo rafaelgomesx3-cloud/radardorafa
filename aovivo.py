@@ -29,6 +29,7 @@ import coletor
 import contexto
 import cs2
 import economia
+import espn
 import escanteio_time
 import ferias
 import prioridade
@@ -193,13 +194,8 @@ def _espn_stats(e, liga_nome):
     import analista
     ev = e["event"]
     k = ev["id"]
-    if k not in ESPN_ID:
-        try:
-            ESPN_ID[k] = analista.espn_evento({"sport_key": SPORT.get(liga_nome, ""), "inicio": ev["start"],
-                                               "casa_time": ev["homeName"], "fora_time": ev["awayName"]})
-        except Exception:
-            ESPN_ID[k] = (None, None)
-    liga, eid = ESPN_ID[k]
+    liga, eid = espn.achar(ESPN_ID, k, lambda: analista.espn_evento({"sport_key": SPORT.get(liga_nome, ""), "inicio": ev["start"],
+                                                                     "casa_time": ev["homeName"], "fora_time": ev["awayName"]}), (None, None))
     if not eid:
         return None
     d = json.loads(sincronia.espn(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}", analista._get))
@@ -372,7 +368,7 @@ def perfil_times(liga_nome, casa, fora):
             j = sum(t[0] for t in tab.values())
             _PERFIL[lg] = (agora, tab, sum(t[1] for t in tab.values()) / j if j else None)
         except Exception:
-            _PERFIL[lg] = (agora, {}, None)
+            _PERFIL[lg] = (agora - 6 * 3600 + 600, {}, None)  # falhou: tenta de novo em 10 min
     _, tab, media = _PERFIL[lg]
     if not tab or not media:
         return None
@@ -602,7 +598,7 @@ def liquidar_av(arq=None):
             p["lucro_unidade"] = bot.lucro_un(p["odd"], r[1])
             p["lucro"] = round(p["stake"] * p["lucro_unidade"], 2)
             feitas += 1
-        elif agora > ini + timedelta(days=2):
+        elif agora > ini + timedelta(days=2) and not espn.falhando():
             p["resultado"] = "sem placar"
             feitas += 1
     if feitas:
@@ -1932,8 +1928,18 @@ def revisar_escalacao(cfg, avisados, sh=None, agora=None):
     return r.returncode == 0
 
 
+def avisar_espn(cfg):
+    """Push no celular (não vai ao grupo do Telegram) quando a ESPN bloqueia e quando volta."""
+    try:
+        if (cfg.get("ntfy_topico") or "").strip():
+            espn.avisar(lambda titulo, texto: bot.enviar_ntfy(cfg, [(titulo, True), (texto, False)]))
+    except Exception as e:
+        print(f"aviso da ESPN: {type(e).__name__}", flush=True)
+
+
 def salvar_saude():
     try:
+        espn.medir()
         coletor.guardar_saude(SAUDE)
     except Exception as e:
         print(f"saúde das fontes: {e}", flush=True)
@@ -2149,6 +2155,7 @@ def main(minutos):
             ult_disp = time.monotonic()
         if not pressa and time.monotonic() - ult_git > 10 * 60:
             salvar_saude()
+            avisar_espn(cfg)
             guardar_no_github()
             ult_git = time.monotonic()
         t_volta, n_avisados = time.monotonic(), len(avisados)

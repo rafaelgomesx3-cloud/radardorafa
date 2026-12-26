@@ -31,6 +31,7 @@ from functools import lru_cache
 import agenda
 import bot
 import coletor
+import espn
 
 RAIZ = bot.RAIZ
 DADOS = RAIZ / "dados"
@@ -758,10 +759,11 @@ def _resultados_tml():
 
 
 def _resultados_espn():
+    import analista
     res = {}
     for liga in ("atp", "wta"):
         try:
-            d = coletor._json(f"https://site.api.espn.com/apis/site/v2/sports/tennis/{liga}/scoreboard")
+            d = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/tennis/{liga}/scoreboard"))
         except Exception:
             continue
         for e in d.get("events", []):
@@ -808,7 +810,7 @@ def liquidar(arqs=(PLAN, PLAN_AV)):
         for p in pend:
             r = _casar_res(res, p["casa_time"], p["fora_time"])
             if not r:
-                if p["inicio"] < (datetime.now(timezone.utc) - timedelta(days=4)).isoformat():
+                if p["inicio"] < (datetime.now(timezone.utc) - timedelta(days=4)).isoformat() and not espn.falhando():
                     p["resultado"] = "sem placar"
                 continue
             venc, placar, ret, data = r

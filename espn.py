@@ -1,0 +1,245 @@
+"""Porta única das consultas à ESPN (26/12/2026, pedido do usuário: "temos que criar um mecanismo pra evitar bloqueio").
+
+A ESPN passou a responder 403 a este PC e o robô não percebia. O mecanismo é consultar menos e parar quando ela recusa; nunca
+disfarçar a origem (outro IP, proxy ou navegador trocado).
+  1. cópia: a mesma página não é pedida de novo enquanto vale (a liquidação pedia o placar uma vez por APOSTA, não por jogo);
+  2. ritmo: intervalo mínimo entre consultas, mesmo com várias tarefas ao mesmo tempo;
+  3. descanso: 429 na hora, ou 3 recusas seguidas, param tudo por 10, 20, 40 e até 60 min; depois, uma consulta só decide se volta;
+  4. contagem: entra na saúde das fontes, junto com a Pinnacle e a Unibet (com quantos bloqueios e quantos minutos), e gera um aviso (push).
+No PC (fora do GitHub) o limite é mais duro: 1 consulta por segundo, 300 por dia e 24 h de descanso na 1ª recusa."""
+import json
+import os
+import re
+import threading
+import time
+import urllib.error
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import coletor
+
+RECUSAS = (401, 403, 429, 451)
+PC = [not os.environ.get("GITHUB_ACTIONS")]
+ARQ_PC = Path(__file__).resolve().parent / ".espn_pc.json"  # fora do git: contagem do dia e descanso do PC
+LIMITE_PC, DESCANSO_PC = 300, 24 * 3600
+INTERVALO = [0.1]      # segundos entre consultas no GitHub; base_stats.py, que baixa muito de uma vez, usa mais
+MAX_COPIAS, MAX_BYTES = 200, 60_000_000
+
+_COPIA = {}            # url -> (vence, corpo)
+_EST = {"seguidas": 0, "nivel": 0, "ate": 0.0, "proxima": 0.0, "avisado": False}
+_TRAVA = threading.Lock()
+_EM_CURSO = {}         # url -> trava: duas tarefas não pedem a mesma página ao mesmo tempo
+_DEPOIS = {}           # jogo sem resposta -> quando procurar de novo
+FALHAS = [0]
+
+
+def eh(url):
+    return re.match(r"https?://[^/]*\bespn\.com/", url) is not None
+
+
+def tipo(url):
+    p = url.split("?")[0].rsplit("/", 1)[-1]
+    if p == "scoreboard":
+        return "calendário do mês" if re.search(r"dates=\d{6}(&|$)", url) else "placar do dia"
+    return {"summary": "ficha do jogo", "standings": "tabela"}.get(p, "times")
+
+
+def _vale(url, corpo):
+    """Por quantos segundos a cópia serve. Jogo rolando: 10 s (o monitor já tem o ritmo dele em sincronia.espn)."""
+    t = tipo(url)
+    if t == "ficha do jogo":
+        try:
+            fim = json.loads(corpo)["header"]["competitions"][0]["status"]["type"].get("completed") is True
+        except (ValueError, KeyError, IndexError, TypeError, AttributeError):
+            fim = False
+        return 600 if fim else 10
+    return {"placar do dia": 60, "calendário do mês": 600}.get(t, 1800)
+
+
+def _guardar(url, corpo):
+    agora = time.monotonic()
+    _COPIA[url] = (agora + _vale(url, corpo), corpo)
+    for k in [k for k, v in _COPIA.items() if v[0] <= agora]:
+        _COPIA.pop(k, None)
+    while len(_COPIA) > MAX_COPIAS or sum(len(v[1]) for v in _COPIA.values()) > MAX_BYTES:
+        _COPIA.pop(next(iter(_COPIA)))
+
+
+def _contas():
+    return coletor._SAUDE.setdefault("ESPN", {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
+
+
+def _mais(campo, n=1):
+    c = _contas()
+    c[campo] = c.get(campo, 0) + n
+
+
+# ---------------------------------------------------------------- PC
+def _ler_pc():
+    try:
+        return json.loads(ARQ_PC.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _conferir_pc():
+    """Conta a consulta do dia; recusa se o PC estiver de descanso ou no limite."""
+    d, hoje = _ler_pc(), f"{datetime.now(coletor.TZ_BR):%Y-%m-%d}"
+    if d.get("ate") and datetime.now(timezone.utc) < datetime.fromisoformat(d["ate"]):
+        raise coletor.EmDescanso(f"ESPN: este PC foi recusado e descansa até {datetime.fromisoformat(d['ate']).astimezone(coletor.TZ_BR):%d/%m %H:%M}")
+    n = d.get("n", 0) if d.get("dia") == hoje else 0
+    if n >= LIMITE_PC:
+        raise coletor.EmDescanso(f"ESPN: limite de {LIMITE_PC} consultas por dia neste PC")
+    ARQ_PC.write_text(json.dumps({"dia": hoje, "n": n + 1}), encoding="utf-8")
+
+
+def descansar_pc(motivo):
+    d = _ler_pc()
+    d.update(ate=(datetime.now(timezone.utc) + timedelta(seconds=DESCANSO_PC)).isoformat(), motivo=motivo)
+    ARQ_PC.write_text(json.dumps(d), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- consulta
+def em_descanso():
+    return time.monotonic() < _EST["ate"]
+
+
+def falhando():
+    """A ESPN está recusando? Quem liquida usa para não marcar "sem placar" por culpa do bloqueio."""
+    return _EST["seguidas"] > 0
+
+
+def _vez():
+    """Espera a vez desta consulta; devolve a hora em que ela saiu."""
+    with _TRAVA:
+        falta = _EST["ate"] - time.monotonic()
+        if falta > 0:
+            _mais("poupadas")
+            raise coletor.EmDescanso(f"ESPN em descanso por mais {falta:.0f} s (recusou consultas)")
+        if PC[0]:
+            _conferir_pc()
+        agora = time.monotonic()
+        vai = max(agora, _EST["proxima"])
+        _EST["proxima"] = vai + (1.0 if PC[0] else INTERVALO[0])
+    if vai > agora:
+        time.sleep(vai - agora)
+        if em_descanso():  # outra tarefa foi recusada enquanto esta esperava
+            _mais("poupadas")
+            raise coletor.EmDescanso("ESPN em descanso (recusou consultas)")
+    return vai
+
+
+def _recusada(e, url, saiu):
+    with _TRAVA:
+        c = _contas()
+        c["recusas"] += 1
+        c["ultima"] = f"{datetime.now(coletor.TZ_BR):%d/%m %H:%M} HTTP {e.code}"
+        qual = f"{tipo(url)} (HTTP {e.code})"
+        c.setdefault("quais", {})[qual] = c.get("quais", {}).get(qual, 0) + 1
+        print(f"RECUSA ESPN: HTTP {e.code} em {url.split('?')[0]}", flush=True)
+        if PC[0]:
+            descansar_pc(f"HTTP {e.code}")
+        if saiu <= _EST.get("desde", -1e9):
+            return  # já tinha saído quando o descanso começou: não aumenta a pena
+        _EST["seguidas"] += 1
+        if e.code != 429 and _EST["seguidas"] < 3 and not PC[0]:
+            return
+        _EST["seguidas"] = max(_EST["seguidas"], 3)
+        if not _EST["nivel"]:
+            _mais("bloqueios")
+            _EST["medido"] = time.monotonic()
+        _EST["nivel"] += 1
+        espera = min(600 * 2 ** (_EST["nivel"] - 1), 3600)
+        try:
+            espera = max(espera, min(int((e.headers or {}).get("Retry-After") or 0), 6 * 3600))
+        except ValueError:
+            pass
+        _EST["desde"] = time.monotonic()
+        _EST["ate"] = _EST["desde"] + espera
+        print(f"PROTEÇÃO: ESPN recusou (HTTP {e.code}); sem consultar por {espera // 60} min", flush=True)
+
+
+def pegar(url, abrir):
+    """Corpo da página. abrir(url) faz a consulta de verdade; levanta coletor.EmDescanso se a ESPN estiver de descanso."""
+    c = _COPIA.get(url)
+    if c and time.monotonic() < c[0]:
+        _mais("repetidas")
+        return c[1]
+    with _TRAVA:
+        t = _EM_CURSO.setdefault(url, threading.Lock())
+    try:
+        with t:
+            c = _COPIA.get(url)
+            if c and time.monotonic() < c[0]:
+                _mais("repetidas")
+                return c[1]
+            return _consultar(url, abrir)
+    finally:
+        with _TRAVA:
+            _EM_CURSO.pop(url, None)
+
+
+def medir():
+    """Soma os minutos de bloqueio até agora (chamada na volta e a cada gravação da saúde das fontes)."""
+    if _EST["nivel"]:
+        agora = time.monotonic()
+        _mais("min_bloqueio", round((agora - _EST["medido"]) / 60, 1))
+        _EST["medido"] = agora
+
+
+def _consultar(url, abrir):
+    try:
+        saiu = _vez()
+        corpo = abrir(url)
+    except urllib.error.HTTPError as e:
+        FALHAS[0] += 1
+        if e.code in RECUSAS:
+            _recusada(e, url, saiu)
+        else:
+            _mais("falhas")
+        raise
+    except coletor.EmDescanso:
+        FALHAS[0] += 1
+        raise
+    except Exception:
+        FALHAS[0] += 1
+        _mais("falhas")
+        raise
+    with _TRAVA:
+        if saiu > _EST.get("desde", -1e9):  # resposta de antes do descanso não prova que voltou
+            medir()
+            _EST.update(seguidas=0, nivel=0, ate=0.0)
+        c = _contas()
+        c["ok"] += 1
+        c.setdefault("tipos", {})[tipo(url)] = c.get("tipos", {}).get(tipo(url), 0) + 1
+        _guardar(url, corpo)
+    return corpo
+
+
+def achar(guardado, chave, buscar, vazio=None):
+    """Id do jogo na ESPN, guardado pelo turno. Se a ESPN falhou, não guarda o "não achei": procura de novo em 5 min."""
+    if chave in guardado:
+        return guardado[chave]
+    if time.monotonic() < _DEPOIS.get(chave, -1e9):
+        return vazio
+    antes = FALHAS[0]
+    try:
+        r = buscar()
+    except Exception:
+        r = vazio
+    if r != vazio and (not isinstance(r, tuple) or r[1]) or FALHAS[0] == antes:
+        guardado[chave] = r
+    else:
+        _DEPOIS[chave] = time.monotonic() + 300
+    return r
+
+
+def avisar(enviar):
+    """Um aviso quando a ESPN bloqueia e outro quando volta. Só no monitor, que fica ligado o dia todo."""
+    if _EST["nivel"] and not _EST["avisado"]:
+        enviar("ESPN recusou o robô", "Parei de consultar a ESPN por um tempo e volto a tentar sozinho. Resultados e estatísticas ao vivo "
+               "ficam em espera; as odds da Unibet e da Pinnacle seguem normais.")
+        _EST["avisado"] = True
+    elif _EST["avisado"] and not falhando():
+        enviar("ESPN voltou a responder", "Resultados e estatísticas ao vivo normalizados.")
+        _EST["avisado"] = False

@@ -239,6 +239,7 @@ def dar_resultado(odds, agora):
     """Preenche pela ESPN (grátis) o resultado das odds anotadas. Devolve quantas."""
     import analista
     import bot
+    import espn
     feitas = 0
     for o in odds:
         if o["resultado"] != "pendente" or agora < _ini(o["inicio"]) + timedelta(hours=2):
@@ -251,7 +252,7 @@ def dar_resultado(odds, agora):
             o["placar"], o["resultado"] = r
             o["lucro_unidade"] = bot.lucro_un(o["odd"], r[1])
             o["lucro"] = round(o["stake"] * o["lucro_unidade"], 2)
-        elif agora > _ini(o["inicio"]) + timedelta(days=3):
+        elif agora > _ini(o["inicio"]) + timedelta(days=3) and not espn.falhando():
             o["resultado"] = "sem placar"
         else:
             continue

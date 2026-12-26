@@ -16,6 +16,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import coletor
+import espn
 
 ARQ = Path(__file__).resolve().parent / "dados" / "planilha_canto_limite.json"
 # chance de sair pelo menos mais 1 canto até o fim do tempo, depois do minuto da chave (minuto da narração)
@@ -362,7 +363,7 @@ def liquidar(agora=None):
             g = total > p["linha"]
             p.update(cantos=total, resultado="ganhou" if g else "perdeu", lucro_unidade=round(p["odd"] - 1, 3) if g else -1.0)
             n += 1
-        elif agora > ini + timedelta(days=2):
+        elif agora > ini + timedelta(days=2) and not espn.falhando():
             p["resultado"] = "sem placar"
             n += 1
     if n:

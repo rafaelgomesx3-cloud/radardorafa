@@ -36,7 +36,7 @@ def _tabela(liga):
             if ent:
                 grupos.append(ent)
     except Exception:
-        pass
+        agora -= 6 * 3600 - 600  # falhou: tenta de novo em 10 min
     _CACHE[liga] = (agora, grupos)
     return grupos
 
@@ -149,7 +149,7 @@ def necessidade_nba(time_nome):
                 ent.sort(key=lambda x: x["seed"])
                 confs.append((ch.get("name", ""), ent))
         except Exception:
-            pass
+            agora -= 6 * 3600 - 600  # falhou: tenta de novo em 10 min
         _NBA.update(t=agora, confs=confs)
     for conf, g in _NBA["confs"]:
         nome = achar(time_nome, [e["time"] for e in g])

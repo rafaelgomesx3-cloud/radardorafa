@@ -25,6 +25,7 @@ import odd_alta
 import linha_pre
 import projecao as proj_sombra
 import economia
+import espn
 import sincronia
 import turno
 
@@ -107,14 +108,8 @@ def pinnacle_nba(liga_pin=None):
 
 def _espn(e):
     """Últimos 3 min (pontos de cada time) e problemas de falta, pelo play-by-play/box score da ESPN."""
-    eid = ESPN_ID.get(e["id"], "?")
-    if eid == "?":
-        try:
-            _, eid = analista.espn_evento({"sport_key": "basketball_nba", "inicio": e["start"],
-                                           "casa_time": e["homeName"], "fora_time": e["awayName"]})
-        except Exception:
-            eid = None
-        ESPN_ID[e["id"]] = eid
+    eid = espn.achar(ESPN_ID, e["id"], lambda: analista.espn_evento({"sport_key": "basketball_nba", "inicio": e["start"],
+                                                                     "casa_time": e["homeName"], "fora_time": e["awayName"]})[1])
     if not eid:
         return None
     s = json.loads(sincronia.espn(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={eid}", analista._get))

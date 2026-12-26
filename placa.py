@@ -15,6 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import canto_limite
+import espn
 
 ARQ = Path(__file__).resolve().parent / "dados" / "placa.json"
 TAXA = {"gol": {"1T": .0325, "FT": .0399}, "canto": canto_limite.TAXA_ACR}  # por minuto anunciado
@@ -134,7 +135,7 @@ def liquidar(agora=None):
         fim = {"gol": gols_do_jogo(s).get(p["tempo"]) if s else None, "canto": canto_limite.cantos_do_jogo(s)[p["tempo"]] if s else None}
         if fim["canto"] is None:
             fim["canto"] = fotos_cantos.cantos_vistos(p["evento_id"], p["tempo"])
-        velho = agora > ini + timedelta(days=2)
+        velho = agora > ini + timedelta(days=2) and not espn.falhando()
         if fim["gol"] is None or (fim["canto"] is None and not velho):
             if velho:
                 p["resultado"] = "sem placar"

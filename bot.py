@@ -1087,8 +1087,9 @@ def liquidar(cfg):
         print(f"ESPN resultados: {e}")
     # 2) The Odds API (gasta cota) só para o que a ESPN não resolveu e só se ligado na config
     if not pend or not cfg.get("api_key") or not cfg.get("placares_odds_api", False):
+        import espn
         for p in pend:
-            if datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) < agora - timedelta(days=3):
+            if datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) < agora - timedelta(days=3) and not espn.falhando():
                 p["resultado"] = "sem placar"
         salvar_planilha(plan)
         return feitas
