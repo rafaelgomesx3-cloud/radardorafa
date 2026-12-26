@@ -266,3 +266,18 @@ press = (c1 >= 3) | ((c1 >= 2) & (cu >= 1))
 for n, f in FX + (('46-65 com pressão', (T >= 50) & (T <= 65) & press), ('46-80 com pressão', (T >= 50) & press), ('46-80', T >= 50)):
     for c, h in (('tudo', P2), ('metade', mistura)):
         lin(f"{n} | {c}", apostas(Pn, h, p_min=.55, sel=f))
+
+print("\nL) ODD MÍNIMA, quem perde: greens x reds na odd mais baixa em que a regra entraria (valor de 5% na nossa conta, já com o desconto); 1 linha por jogo em cada tempo")
+for a, b in ((1.57, 1.65), (1.65, 1.8), (1.8, 1.91), (1.57, 1.8), (1.57, 1.91), (1.7, 1.91), (1.75, 1.91)):
+    vis, out = set(), []
+    for k in np.lexsort((T, J)):
+        ch = (J[k], T[k] >= 45)
+        if gan[k] or ch in vis:
+            continue
+        n_ = next((n for n in range(1, 10) if Pd[k, n] >= .55 and a <= 1.05 / Pd[k, n] < b), None)
+        if n_:
+            vis.add(ch)
+            out.append((J[k], y[k] >= n_, 1.05 / Pd[k, n_]))
+    q = np.array(out, float)
+    l = np.where(q[:, 1] == 1, q[:, 2] - 1, -1)
+    print(f"  odd {a:.2f} a {b:.2f}: {len(q):4} casos em {len(set(q[:, 0]))} jogos | acerto {q[:, 1].mean():.0%} (empata com {np.mean(1 / q[:, 2]):.0%}) | greens para pagar 1 red: {1 / (q[:, 2].mean() - 1):.1f} | retorno {l.mean():+.1%} ±{l.std() / math.sqrt(len(l)):.1%}")

@@ -8,7 +8,8 @@ import analista
 import aovivo
 import escanteio_time as et
 
-CFG = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
+REAL = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
+CFG = dict(REAL, escanteio_time_odd_minima=1.57)  # os exemplos abaixo são de antes da odd mínima de 1.80 (test_odd_minima_dos_cantos)
 LIGA = next(n for n, k in aovivo.SPORT.items() if k == "soccer_epl")
 MOM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 2, "cantos_c": 1, "cantos_f": 0}  # ninguém ataca sozinho
 
@@ -116,9 +117,10 @@ class Escanteio(unittest.TestCase):
         self.assertEqual((len(sai), fora), (1, []))
 
     def test_odd_minima_dos_cantos(self):
-        av = lambda odd: et.avaliar(dict(CFG, escanteio_time_ev_minimo=-1, escanteio_time_divergencia_max=1), {6.5: {"Over": odd, "Under": 2.1}}, 4, 60, 1, True)
-        self.assertIsNone(av(1.56))
-        self.assertEqual(av(1.57)[1], 1.57)
+        self.assertEqual((REAL["escanteio_time_odd_minima"], REAL["cantos_odd_minima"]), (1.8, 1.57))   # a do canto limite não mudou
+        av = lambda odd: et.avaliar(dict(REAL, escanteio_time_ev_minimo=-1, escanteio_time_divergencia_max=1), {6.5: {"Over": odd, "Under": 2.1}}, 4, 60, 1, True)
+        self.assertIsNone(av(1.79))
+        self.assertEqual(av(1.80)[1], 1.80)
 
     def test_chance_minima(self):
         livre = dict(CFG, escanteio_time_ev_minimo=-1, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9)

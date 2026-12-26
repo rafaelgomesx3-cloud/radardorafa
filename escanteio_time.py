@@ -27,7 +27,10 @@ Over 1.5: previsto 66%, saiu 71% em 602 jogos. Sem os chutes dos últimos minuto
 
 Força (pedido do usuário, 26/12/2026: "o Hull não é favorito contra o Liverpool"; backtest/cantos_favorito.py, parte H, 450 jogos): só pelo saldo de gols
 da temporada o Hull (odd 5.10) saía igual ao Liverpool (1.68). Agora a odd de antes do jogo entra junto com o saldo. Em azarões com saldo parecido
-(40 jogos) a conta antiga previa 65% e saiu 58%; com a odd, 65% e 64%. No geral o ganho é pequeno e não está provado (+5,8 ±6,9). Sem a odd, conta antiga."""
+(40 jogos) a conta antiga previa 65% e saiu 58%; com a odd, 65% e 64%. No geral o ganho é pequeno e não está provado (+5,8 ±6,9). Sem a odd, conta antiga.
+
+Odd mínima própria de 1.80 (pedido do usuário, 26/12/2026: "1.57 não quero, o risco x retorno é alto nesse mercado"): a 1.57, 4 reds pedem 7 greens; a 1.80,
+5. O canto limite segue com cantos_odd_minima."""
 import math
 
 import coletor
@@ -93,7 +96,7 @@ def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False, empata=Fa
     melhor = None
     for linha, k in linhas.items():
         odd = k.get("Over", 0)
-        if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
+        if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("escanteio_time_odd_minima", 1.80) <= odd <= cfg.get("odd_maxima", 3.5):
             continue
         p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha, empata, odd_antes) - (0 if ganha or empata else cfg.get("escanteio_time_desconto_perde", 0.05))
         ev = p * odd - 1
