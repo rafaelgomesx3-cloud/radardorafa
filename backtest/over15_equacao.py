@@ -1,4 +1,4 @@
-"""Equação do Over 1.5 dos 55 aos 65' (0 ou 1 gol no jogo): minuto, chance de Over 2.5 antes do apito, placar e chutes dos últimos 10 min.
+"""Equação do Over 1.5 dos 46 aos 65' (0 ou 1 gol no jogo): minuto, chance de Over 2.5 antes do apito, placar e chutes dos últimos 10 min.
 Uso: python backtest/over15_equacao.py <pasta football-data> <pasta futebol/jogos> <pasta de narrações>"""
 import collections
 import csv
@@ -46,8 +46,8 @@ def narra(i):
     s, verm = [], 999
     for t, per, tp, tx in json.loads(p.read_text(encoding='utf-8'))[1]:
         m, u = re.match(r'(\d+)', t), tx.lower()
-        if m and per == 2 and u.startswith(('attempt', 'goal!')):
-            s.append(int(m[1]))
+        if m and per in (1, 2) and u.startswith(('attempt', 'goal!')):
+            s.append((int(m[1]) if per == 2 else min(45, int(m[1])), u.startswith(('goal!', 'attempt saved'))))
         if m and 'red card' in (tp + ' ' + u).lower():
             verm = min(verm, int(m[1]))
     return s, verm
@@ -92,13 +92,13 @@ for k in (0, 1):
 R = []
 for i, p, mg in G:
     s = S[i]
-    for t in range(55, 66):
+    for t in range(46, 66):
         k = sum(m <= t for m in mg)
         if k <= 1 and not (s and s[1] <= t):
-            R.append((i, t, p, k, len(mg) - k, sum(t - 10 < q <= t for q in s[0]) if s and len(s[0]) >= 3 else -1))
+            R.append((i, t, p, k, len(mg) - k, *((sum(t - 10 < q[0] <= t for q in s[0]), sum(t - 10 < q[0] <= t and q[1] for q in s[0]), sum(q[0] <= 45 and q[1] for q in s[0]), sum(q[0] <= 45 for q in s[0])) if s and len(s[0]) >= 8 else (-1,) * 4)))
 ids = {j: n for n, j in enumerate(sorted({r[0] for r in R}))}
 J = np.array([ids[r[0]] for r in R])
-T, P, K, Y, C = (np.array([r[c] for r in R], float) for c in range(1, 6))
+T, P, K, Y, C, CG, G1, C1 = (np.array([r[c] for r in R], float) for c in range(1, 9))
 E = mu0(T, P) * np.where(K == 0, ADJ[0], ADJ[1])
 V = np.where(K == 0, Y >= 2, Y >= 1)
 Q = np.where(K == 0, po(E, 2), po(E, 1))
@@ -112,17 +112,19 @@ def lin(n, q):
         print(f"  {n:34}{len(set(J[q])):5} jogos | bateu {V[q].mean():.1%} ±{np.nanstd((W @ v) / (W @ c)):.1%} equação {Q[q].mean():.1%} | gols real/equação {a.sum() / b.sum():.2f} ±{np.nanstd((W @ a) / (W @ b)):.2f}")
 
 
-print("\nESTA TEMPORADA (não usada no ajuste do placar), 55 a 65':")
+print("\nESTA TEMPORADA (não usada no ajuste do placar), 46 a 65':")
 for k in (0, 1):
     q = K == k
     lin(f'{k} gol', q)
-    for a, b in ((55, 57), (58, 61), (62, 65)):
+    for a, b in ((46, 49), (50, 54), (55, 59), (60, 65)):
         lin(f"   {a}-{b}'", q & (T >= a) & (T <= b))
     for a, b in ((0, .5), (.5, .58), (.58, 1)):
         lin(f'   Over 2.5 antes {a:.0%}-{b:.0%}', q & (P >= a) & (P < b))
-    for n, w in (('0-1 chute em 10 min', (C >= 0) & (C <= 1)), ('2-3 chutes', (C >= 2) & (C <= 3)), ('4-5 chutes', (C >= 4) & (C <= 5)), ('6+ chutes', C >= 6)):
-        lin('   ' + n, q & w)
+    for n, w in (('0-1 chute em 10 min', (C >= 0) & (C <= 1)), ('2-3 chutes', (C >= 2) & (C <= 3)), ('4-5 chutes', (C >= 4) & (C <= 5)), ('6+ chutes', C >= 6), ('com pressão (2+ no gol ou 4+ chutes)', (C >= 4) | (CG >= 2)), ('sem pressão', (C >= 0) & (C < 4) & (CG < 2)),
+                 ('1T: 0-1 no gol', (G1 >= 0) & (G1 <= 1)), ('1T: 2-3 no gol', (G1 >= 2) & (G1 <= 3)), ('1T: 4+ no gol', G1 >= 4), ('1T: até 9 chutes', (C1 >= 0) & (C1 <= 9)), ('1T: 10+ chutes', C1 >= 10)):
+            lin('   ' + n, q & w)
+            lin('      46-54\'', q & w & (T < 55))
 print('\nCHANCE E ODD MÍNIMA (5% de folga), por Over 2.5 antes do apito')
 for k in (0, 1):
     for p in (.45, .52, .58, .65, .72):
-        print(f"  {k} gol, {p:.0%}: " + ' | '.join(f"{t}' {c:.0%} {1.05 / c:.2f}" for t in (55, 58, 60, 62, 65) for c in [float(po(mu0(t, p) * ADJ[k], 2 - k))]))
+        print(f"  {k} gol, {p:.0%}: " + ' | '.join(f"{t}' {c:.0%} {1.05 / c:.2f}" for t in (46, 50, 55, 60, 65) for c in [float(po(mu0(t, p) * ADJ[k], 2 - k))]))

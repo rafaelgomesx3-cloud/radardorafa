@@ -21,7 +21,7 @@ PERFIL = aovivo.perfil_times
 VIVO = {"chutes_c": 7, "chutes_f": 5, "gol_c": 3, "gol_f": 2, "cantos_c": 4, "cantos_f": 3}
 
 
-SEM_ESPERA = mock.patch.dict(CFG, over15_espera_de=99)  # regra do intervalo, hoje desligada pela espera dos 55' (teste_over15_espera.py)
+SEM_ESPERA = mock.patch.dict(CFG, over15_espera_de=99)  # regra do intervalo, hoje desligada pela espera do intervalo (teste_over15_espera.py)
 
 
 class Futebol(unittest.TestCase):
@@ -156,7 +156,8 @@ class Futebol(unittest.TestCase):
     def test_espera_nao_gasta_credito(self):
         self.assertEqual(self.intervalo()[1], 0)
         self.gols = {1.5: {"Over": 2.1, "Under": 1.7}}
-        self.assertEqual([self.olhar(m, 1, 0)[1] for m in (54, 55, 60)], [0, 1, 1])
+        self.assertEqual([self.olhar(m, 1, 0)[1] for m in (45, 47, 55, 60)], [0, 1, 1, 1])
+        self.assertEqual(self.olhar(50, 2, 0)[1], 0)         # dos 46 aos 54' o crédito é só do Over 1.5
         self.gols = {1.5: {"Over": 3.4, "Under": 1.3}}
         self.assertEqual(self.olhar(60)[1], 0)               # 0 x 0: a odd não paga a nossa conta
 

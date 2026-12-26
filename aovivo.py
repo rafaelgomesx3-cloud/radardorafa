@@ -884,7 +884,7 @@ def checar(cfg, fav, avisados):
                         for evx, lx, ox, pjx in extras:
                             alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {lx:g}", ox, pjx, evx, minuto, gc, gf, mom), []))
 
-            _conta_over15(cfg, alertas[n15:], minuto, gc + gf, o25)
+            _conta_over15(cfg, alertas[n15:], minuto, gc + gf, o25, no_gol_1t(ev["id"]))
 
             # ---- CAÇADOR DE LINHAS BAIXAS: Over de cantos numa linha que a Pinnacle não oferece, abaixo da principal dela
             if not decidido and "escanteios" not in por_campo:
@@ -1091,49 +1091,57 @@ def _over15_min(cfg, st):
     return cfg.get("over15_chance_min", 0.50) + (0.03 if no_gol is not None and no_gol <= 1 else 0)
 
 
-def chance_over15(minuto, gols, over25=None):
+def no_gol_1t(evento_id):
+    """Chutes no gol dos dois times no 1º tempo (última foto até os 45'), ou None se não foi vista."""
+    st = next((s for m, s in reversed(HIST.get(evento_id) or []) if 40 <= m <= 45), {})
+    return None if None in (st.get("gol_c"), st.get("gol_f")) else st["gol_c"] + st["gol_f"]
+
+
+def chance_over15(minuto, gols, over25=None, gol_1t=None):
     """Chance de o jogo passar de 1.5 com 0 ou 1 gol até aqui (pedido do usuário, 26/12/2026: "equacione isso"; backtest/over15_equacao.py).
     Gols que faltam = exp(-3.6988 + 1.0352 ln(97 - minuto) + 0.3746 logit(chance de Over 2.5 antes do jogo)), 4% a menos no 0 x 0 (11.601 jogos).
-    Dos 55 aos 65' desta temporada: com 1 gol previu 69% e bateu 67% (603 jogos); 0 x 0, previu 30% e bateu 28% (305). Os chutes dos últimos
-    10 min não melhoram a conta: ficam só como critério de pressão. Sem a odd de antes do jogo, usa 50%."""
+    Dos 46 aos 65' desta temporada: com 1 gol previu 73% e bateu 73% (805 jogos); 0 x 0, previu 36% e bateu 34% (421). Com 0 ou 1 chute no gol
+    no 1º tempo (gol_1t) saem menos gols (-14%±9 no 0 x 0, -24%±11 com 1 gol): desconto de 15%. Os chutes dos últimos 10 min quase não mudam a
+    conta: ficam como critério de pressão. Sem a odd de antes do jogo, usa 50%."""
     o = min(max(over25 or 0.5, 0.2), 0.92)
-    mu = math.exp(-3.6988 + 1.0352 * math.log(97 - min(minuto, 95)) + 0.3746 * math.log(o / (1 - o))) * (0.96 if gols == 0 else 1)
+    mu = math.exp(-3.6988 + 1.0352 * math.log(97 - min(minuto, 95)) + 0.3746 * math.log(o / (1 - o))) * (0.96 if gols == 0 else 1) * (0.85 if gol_1t is not None and gol_1t <= 1 else 1)
     return 1 - math.exp(-mu) * (1 + mu if gols == 0 else 1)
 
 
-def trava_over15(cfg, minuto, gols, over25, odd):
-    """Por que o Over 1.5 ao vivo não pode alertar agora, ou None. Antes dos 40' nada muda; dos 40 aos 54' (intervalo incluído) espera; dos 55
+def trava_over15(cfg, minuto, gols, over25, odd, gol_1t=None):
+    """Por que o Over 1.5 ao vivo não pode alertar agora, ou None. Antes dos 40' nada muda; dos 40' ao intervalo espera; dos 46
     aos 65' a odd precisa pagar também a nossa conta; depois, só com 1 gol, que é o over limite de sempre."""
     if gols > 1 or minuto < cfg.get("over15_espera_de", 40):
         return None
-    if minuto < cfg.get("over15_espera_ate", 55):
-        return "Over 1.5 antes dos 55': esperando"
+    if minuto < cfg.get("over15_espera_ate", 46):
+        return "Over 1.5 dos 40' ao intervalo: esperando"
     if minuto > cfg.get("over15_minuto_max", 65):
         return None if gols else "Over 1.5 com 0 x 0 depois dos 65'"
-    return None if chance_over15(minuto, gols, over25) * odd - 1 >= cfg.get("over15_ev_proprio", 0.05) else "Over 1.5 dos 55 aos 65': a odd não paga a nossa conta"
+    return None if chance_over15(minuto, gols, over25, gol_1t) * odd - 1 >= cfg.get("over15_ev_proprio", 0.05) else "Over 1.5 dos 46 aos 65': a odd não paga a nossa conta"
 
 
 def _sem_over15(cfg, e, liga, gc, gf, minuto, K, P, mom, avisados, over25=None):
     """As odds sem a linha de Over 1.5 quando ela não pode alertar; a que teria valor na Pinnacle fica nas quase entradas, para medir a trava."""
-    motivo = trava_over15(cfg, minuto, gc + gf, over25, (K["gols"].get(1.5) or {}).get("Over", 0)) if 1.5 in K["gols"] else None
+    g1 = no_gol_1t(e["event"]["id"])
+    motivo = trava_over15(cfg, minuto, gc + gf, over25, (K["gols"].get(1.5) or {}).get("Over", 0), g1) if 1.5 in K["gols"] else None
     if not motivo:
         return K
     m = _melhor_over(dict(K, gols={1.5: K["gols"][1.5]}), P, gc, gf, cfg, cfg.get("aovivo_ev_minimo", 0.03))
     if m:
         reg = _linha(cfg, e, liga, "Gols", "totals", "Over 1.5", m[1], m[3], m[2], minuto, gc, gf, mom)
-        reg.update(over25_pre=over25, chance_propria=round(chance_over15(minuto, gc + gf, over25), 4))
+        reg.update(over25_pre=over25, no_gol_1t=g1, chance_propria=round(chance_over15(minuto, gc + gf, over25, g1), 4))
         quase(avisados, f"{e['event']['id']}|{motivo}", reg, motivo)
     return dict(K, gols={l: x for l, x in K["gols"].items() if l != 1.5})
 
 
-def _conta_over15(cfg, alertas, minuto, gols, over25):
-    """Escreve a nossa conta no alerta de Over 1.5 dos 55 aos 65' e na planilha."""
+def _conta_over15(cfg, alertas, minuto, gols, over25, gol_1t=None):
+    """Escreve a nossa conta no alerta de Over 1.5 dos 46 aos 65' e na planilha."""
     for reg, msg in alertas:
-        if reg["selecao"] == "Over 1.5" and reg["mercado"] == "totals" and cfg.get("over15_espera_ate", 55) <= minuto <= cfg.get("over15_minuto_max", 65):
-            p = chance_over15(minuto, gols, over25)
-            reg.update(over25_pre=over25, chance_propria=round(p, 4))
+        if reg["selecao"] == "Over 1.5" and reg["mercado"] == "totals" and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65):
+            p = chance_over15(minuto, gols, over25, gol_1t)
+            reg.update(over25_pre=over25, no_gol_1t=gol_1t, chance_propria=round(p, 4))
             if msg:
-                msg.append((f"🧮 Nossa conta: chance {p:.0%}; não entre abaixo de {(1 + cfg.get('over15_ev_proprio', 0.05)) / p:.2f}", False))
+                msg.append((f"🧮 Nossa conta: chance {p:.0%}; não entre abaixo de {(1 + cfg.get('over15_ev_proprio', 0.05)) / p:.2f}" + (f"; {gol_1t:g} chutes no gol no 1º tempo" if gol_1t is not None else ""), False))
 
 
 def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav=None):
@@ -1218,14 +1226,15 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
 
 def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     """Plano grátis: este jogo merece 1 crédito da The Odds API agora? (pedido do usuário, 26/12/2026)
-    "intervalo" = só para Over 1.5; "quente" = perto dos 60', quando a odd do Over já subiu;
+    "intervalo" = só para Over 1.5, hoje dos 46 aos 54'; "quente" = perto dos 60', quando a odd do Over já subiu;
     "limite" = dos 70 aos 80', só mais um gol; None = não gasta.
     Quem escolhe é a conta: chance_over x odd da Unibet. Fora dela, só o que as regras de alerta já barrariam (seria crédito perdido).
     Só decide o gasto: quem decide a aposta são as regras de sempre, com o preço da Pinnacle."""
     clock = (e.get("liveData") or {}).get("matchClock") or {}
     pid = str(clock.get("periodId", "")).upper()
     intervalo = pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False)
-    if not intervalo and not cfg.get("quente_minuto_min", 55) <= minuto <= cfg.get("limite_minuto_max", 80):
+    cedo = not intervalo and cfg.get("over15_espera_ate", 46) <= minuto < cfg.get("quente_minuto_min", 55) and gc + gf <= 1  # só o Over 1.5, com a cota que era do intervalo
+    if not intervalo and not cedo and not cfg.get("quente_minuto_min", 55) <= minuto <= cfg.get("limite_minuto_max", 80):
         return None
     limite = not intervalo and minuto > cfg.get("quente_minuto_max", 70)  # daí em diante só o over limite (mais um gol): odd justa de ~1.73 aos 70' a ~2.33 aos 80'
     if abs(gc - gf) > 2 or (intervalo and gc + gf > 1):
@@ -1254,8 +1263,10 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
         return "intervalo" if (len(k) == 2 and cfg.get("aovivo_odd_minima", 1.5) <= k["Over"] <= cfg.get("odd_maxima", 3.5)
                                and coletor._shin(k)["Over"] >= _over15_min(cfg, st) - 0.04) else None
     linhas = [l for l in gols if l % 1 == 0.5 and gc + gf < l <= gc + gf + (0.5 if limite else cfg.get("aovivo_over_max_gols", 1.5))]
-    if 1.5 in linhas and trava_over15(cfg, minuto, gc + gf, (_odds_pre(fav, casa, fora) or {}).get("over25"), gols[1.5].get("Over", 0)):
+    if 1.5 in linhas and trava_over15(cfg, minuto, gc + gf, (_odds_pre(fav, casa, fora) or {}).get("over25"), gols[1.5].get("Over", 0), no_gol_1t(e["event"]["id"])):
         linhas.remove(1.5)  # não alertaria: seria crédito perdido
+    if cedo:
+        linhas = [l for l in linhas if l == 1.5]
     ev = e["event"]
     mais1 = {"esporte": "Futebol", "mercado": "totals", "selecao": f"Over {gc + gf + 0.5:g}", "placar_alerta": f"{gc} x {gf}", "evento_id": f"k{ev['id']}",
              "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora, "inicio": ev["start"], "sport_key": sk}
@@ -1264,7 +1275,7 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     bonus, reac = bool(precisa), _reacao(cfg, fav, sk, casa, fora, gc, gf)
     valor = max((chance_over(int(l + 0.5) - gc - gf, minuto, perf, bonus, _soma(mom, "chutes"), reac) * gols[l]["Over"] - 1 for l in linhas
                  if l in gols and cfg.get("aovivo_odd_minima", 1.5) <= gols[l].get("Over", 0) <= cfg.get("odd_maxima", 3.5)), default=-1)
-    return ("limite" if limite else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
+    return ("limite" if limite else "intervalo" if cedo else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 
 
 def chance_mais(gols, minuto, over25, chutes=None):

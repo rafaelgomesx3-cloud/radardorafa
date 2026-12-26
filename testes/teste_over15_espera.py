@@ -1,4 +1,4 @@
-"""Over 1.5 ao vivo: espera dos 40 aos 54' e, dos 55 aos 65', só alerta se a odd pagar também a nossa conta."""
+"""Over 1.5 ao vivo: espera dos 40' ao intervalo e, dos 46 aos 65', só alerta se a odd pagar também a nossa conta."""
 import json
 import unittest
 from unittest import mock
@@ -27,8 +27,8 @@ class Over15(unittest.TestCase):
         self.assertEqual(c(60, 1, None), c(60, 1, .5))
 
     def test_janela(self):
-        self.assertEqual([self.linhas(m)[0] for m in (39, 40, 45, 54, 55, 65, 75)], [True, False, False, False, True, True, True])
-        self.assertEqual(self.linhas(50)[1], [(50, "Over 1.5 antes dos 55': esperando")])
+        self.assertEqual([self.linhas(m)[0] for m in (39, 40, 45, 46, 55, 65, 75)], [True, False, False, True, True, True, True])
+        self.assertEqual(self.linhas(45)[1], [(45, "Over 1.5 dos 40' ao intervalo: esperando")])
         self.assertIn(1.5, K["gols"])  # a leitura guardada não muda: o Under 1.5 continua valendo
 
     def test_preco(self):
@@ -37,6 +37,16 @@ class Over15(unittest.TestCase):
         self.assertEqual([self.linhas(56, 0, 0, k(o), 0.65)[0] for o in (2.40, 2.75)], [False, True])      # 0 x 0: só com odd que pague
         self.assertEqual(self.linhas(66, 0, 0, k(9))[0], False)                                            # 0 x 0 depois dos 65': não
         self.assertEqual(self.linhas(60, 1, 1)[0], True)                                                   # já com 2 gols nada muda
+
+    def test_stats_do_1t(self):
+        c, foto = aovivo.chance_over15, lambda a, b: {1: [(44, {"gol_c": a, "gol_f": b}), (52, {"gol_c": 5, "gol_f": 5})]}
+        self.assertLess(c(50, 1, .55, 1), c(50, 1, .55, 2))
+        self.assertEqual(c(50, 1, .55, None), c(50, 1, .55, 4))
+        k = {"gols": {1.5: {"Over": 1.62, "Under": 2.3}}, "escanteios": {}}
+        for a, b, sai in ((3, 1, True), (1, 0, False)):  # a mesma odd vale com 4 chutes no gol e não vale com 1
+            with mock.patch.object(aovivo, "HIST", foto(a, b)):
+                self.assertEqual((aovivo.no_gol_1t(1), self.linhas(60, k=k)[0]), (a + b, sai))
+        self.assertIsNone(aovivo.no_gol_1t(99))
 
     def test_mensagem(self):
         a = [({"selecao": "Over 1.5", "mercado": "totals"}, [("x", True)]), ({"selecao": "Over 2.5", "mercado": "totals"}, [("x", True)])]
@@ -51,7 +61,7 @@ class Over15(unittest.TestCase):
             with mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: K), mock.patch.object(aovivo, "perfil_times", lambda *a: {"over": True, "over_txt": "x"}), \
                     mock.patch.object(aovivo, "HIST", {}), mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append(m)):
                 return aovivo._intervalo(cfg, E, LIGA, "A", "B", 0, 0, P, {"casa": False, "fora": False}, False, None, None, None, [], "", 0.60)
-        self.assertEqual((faz(CFG), q), ([], ["Over 1.5 antes dos 55': esperando"]))
+        self.assertEqual((faz(CFG), q), ([], ["Over 1.5 dos 40' ao intervalo: esperando"]))
         self.assertEqual([x[0]["selecao"] for x in faz(dict(CFG, over15_espera_de=99))], ["Over 1.5"])  # desligada, volta a alertar
 
 
