@@ -2711,7 +2711,7 @@
   "teste_firme": true,
   "odd_fech": 2.009,
   "clv": -0.0742,
-  "fech_min_antes": 9,
+  "fech_min_antes": 3,
   "clv_estimado": false
  },
  {
@@ -2807,6 +2807,12 @@
   "extra": false,
   "odd_5min": 1.96,
   "disp_5min": false,
-  "min_conf_5": 5
+  "min_conf_5": 5,
+  "odd_15min": 1.96,
+  "disp_15min": false,
+  "min_conf_15": 16,
+  "ev_15min": -0.0065,
+  "valor_durou": false,
+  "teste_firme": false
  }
 ]
