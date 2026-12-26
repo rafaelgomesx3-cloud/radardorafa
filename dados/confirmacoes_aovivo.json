@@ -1,9 +1,10 @@
 {
  "dia": "2026-12-26",
- "usadas": 16,
- "futebol": 1,
+ "usadas": 18,
+ "futebol": 2,
  "jogos": {
-  "k1028142887": 1
+  "k1028142887": 1,
+  "k1028142859": 1
  },
  "log": [
   {
@@ -954,6 +955,19 @@
    "ev_novo": 0.1995,
    "idade_nova": 14,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-26T16:32:39",
+   "esporte": "Futebol",
+   "jogo": "Blackburn Rovers x Birmingham",
+   "mercado": "totals",
+   "selecao": "Over 1.5",
+   "odd": 1.81,
+   "ev_velho": 0.0604,
+   "idade_velha": 300,
+   "ev_novo": 0.1099,
+   "idade_nova": 5,
+   "alertou": true
   }
  ],
  "acomp": {
@@ -1000,6 +1014,11 @@
   "1028142897": {
    "esporte": "Futebol",
    "jogo": "Wolves x Swansea City",
+   "n": 1
+  },
+  "1028142879": {
+   "esporte": "Futebol",
+   "jogo": "Preston North End x Derby County",
    "n": 1
   }
  }

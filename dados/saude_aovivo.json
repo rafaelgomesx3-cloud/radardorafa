@@ -118,29 +118,31 @@
  },
  "2026-12-26": {
   "Unibet (Kambi)": {
-   "ok": 3758,
+   "ok": 4069,
    "recusas": 0,
    "falhas": 25,
    "poupadas": 0,
    "tipos": {
     "agenda futebol": 775,
     "agenda basquete": 50,
-    "lista ao vivo futebol": 272,
+    "lista ao vivo futebol": 289,
     "lista ao vivo basquete": 426,
     "odds basquete": 30,
     "lista tênis": 30,
-    "cs2 (oculto, fora do total)": 62,
+    "cs2 (oculto, fora do total)": 63,
     "odds basquete (vagas cheias)": 5,
-    "odds futebol": 2170
+    "odds futebol": 2463,
+    "releitura antes do alerta": 1
    },
    "alertas": {
     "Basquete, preço novo": 2,
     "Futebol, preço novo": 1,
-    "Futebol, sem Pinnacle": 5
+    "Futebol, sem Pinnacle": 6,
+    "Futebol, confirmação paga": 1
    }
   },
   "Pinnacle": {
-   "ok": 677,
+   "ok": 685,
    "recusas": 2,
    "falhas": 0,
    "poupadas": 0,

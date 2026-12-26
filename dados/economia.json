@@ -19,13 +19,27 @@
  },
  "2026-12-26": {
   "futebol: lista ao vivo": {
-   "lidas": 272,
-   "perdidos": [],
+   "lidas": 289,
+   "perdidos": [
+    {
+     "regra": "minuto",
+     "motivo": "preço velho, leu há menos de 1 min",
+     "jogo": "Blackburn Rovers x Birmingham",
+     "tipo": "Gols",
+     "mercado": "totals",
+     "selecao": "Over 1.5",
+     "odd": 1.81,
+     "minuto": 73,
+     "confirmada": true,
+     "detectada": "2026-12-26T16:32:34.018694+00:00",
+     "evento_id": "k1028142859"
+    }
+   ],
    "segura": {},
    "minuto": {
-    "preço velho, leu há menos de 1 min": 73
+    "preço velho, leu há menos de 1 min": 75
    },
-   "alertas": 7
+   "alertas": 9
   },
   "basquete: lista ao vivo": {
    "lidas": 426,
@@ -42,7 +56,7 @@
    "alertas": 3
   },
   "futebol: foto dos cantos": {
-   "lidas": 197,
+   "lidas": 241,
    "perdidos": [],
    "segura": {
     "foto de estudo, bastaria 1 a cada 3 min": 80
@@ -53,12 +67,12 @@
    "alertas": 0
   },
   "futebol: odds dos jogos": {
-   "lidas": 1913,
+   "lidas": 2162,
    "perdidos": [],
    "segura": {},
    "minuto": {
-    "a lista seria dispensada": 581,
-    "preço velho, leu há menos de 1 min": 25
+    "a lista seria dispensada": 619,
+    "preço velho, leu há menos de 1 min": 64
    },
    "alertas": 0
   }
