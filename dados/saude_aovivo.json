@@ -115,5 +115,27 @@
    "falhas": 0,
    "poupadas": 0
   }
+ },
+ "2026-12-26": {
+  "Unibet (Kambi)": {
+   "ok": 33,
+   "recusas": 0,
+   "falhas": 1,
+   "poupadas": 0,
+   "tipos": {
+    "agenda futebol": 31,
+    "agenda basquete": 2
+   }
+  },
+  "Pinnacle": {
+   "ok": 9,
+   "recusas": 1,
+   "falhas": 0,
+   "poupadas": 0,
+   "ultima": "26/12 00:01 HTTP 401",
+   "quais": {
+    "/leagues/1980/markets/straight (sem cópia no cache)": 1
+   }
+  }
  }
 }
