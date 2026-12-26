@@ -60,7 +60,7 @@ def cacar(cfg, uni, pin, atual):
         if abs(l0 - linha) > cfg.get("linha_baixa_distancia_max", 2) or not 0.05 < escada[l0] < 0.95:
             continue
         odd, p = k["Over"], levar(l0, escada[l0], linha, atual)
-        if not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5):
+        if not cfg.get("cantos_odd_minima", 1.6) <= odd <= cfg.get("odd_maxima", 3.5):
             continue
         if abs(coletor._shin(k)["Over"] - p) > cfg.get("aovivo_divergencia_max", 0.10):
             continue  # um dos lados atrasado ou suspenso

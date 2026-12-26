@@ -69,6 +69,11 @@ class Escanteio(unittest.TestCase):
         sai, fora = odd_alta.separar(CFG, a)          # 2.30 ou mais não barra canto que bateu os critérios (pedido do usuário, 26/12/2026)
         self.assertEqual((len(sai), fora), (1, []))
 
+    def test_odd_minima_dos_cantos(self):
+        av = lambda odd: et.avaliar(dict(CFG, escanteio_time_ev_minimo=-1, escanteio_time_divergencia_max=1), {6.5: {"Over": odd, "Under": 2.1}}, 4, 60, 1, True)
+        self.assertIsNone(av(1.59))
+        self.assertEqual(av(1.60)[1], 1.60)
+
     def test_um_em_cada_tempo(self):
         self.linhas, av = {6.5: {"Over": 1.83, "Under": 1.91}}, []
         with mock.patch.object(aovivo, "HIST", {1: [(40, self.st)]}), mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
