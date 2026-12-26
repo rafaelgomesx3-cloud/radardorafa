@@ -1,5 +1,5 @@
 """Mede o que explica gol depois dos 45' e dos 60': confronto (ataques x defesas até a véspera), liga, placar. Ajusta na 1ª parte, testa na 2ª."""
-import json, collections, math, sys
+import json, collections, math
 import numpy as np
 D=json.load(open('dados/futebol_perfil.json',encoding='utf8'))
 R=[]
