@@ -10577,5 +10577,58 @@
    "gol": 2,
    "canto": 11
   }
+ },
+ {
+  "evento_id": "k1028072757",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "jogo": "Hull City x Liverpool",
+  "casa_time": "Hull City",
+  "fora_time": "Liverpool",
+  "inicio": "2026-12-26T17:30:00Z",
+  "tempo": "1T",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-26T18:00:35",
+    "min": 30,
+    "resta": 16.6,
+    "seg_da_placa": null,
+    "previsto": 1.6,
+    "gol": {
+     "ate": 0,
+     "odd": 1.88,
+     "chance": 0.391,
+     "ev": -0.265
+    },
+    "canto": {
+     "ate": 5,
+     "odd": null,
+     "chance": 0.806,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T18:01:41",
+    "min": 31,
+    "resta": 15.6,
+    "seg_da_placa": null,
+    "previsto": 1.6,
+    "gol": {
+     "ate": 0,
+     "odd": 1.95,
+     "chance": 0.373,
+     "ev": -0.273
+    },
+    "canto": {
+     "ate": 5,
+     "odd": 1.1,
+     "chance": 0.785,
+     "ev": -0.136
+    }
+   }
+  ],
+  "resultado": "pendente"
  }
 ]

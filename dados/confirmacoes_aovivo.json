@@ -1,10 +1,11 @@
 {
  "dia": "2026-12-26",
- "usadas": 18,
- "futebol": 2,
+ "usadas": 19,
+ "futebol": 3,
  "jogos": {
   "k1028142887": 1,
-  "k1028142859": 1
+  "k1028142859": 1,
+  "k1028061390": 1
  },
  "log": [
   {
@@ -968,6 +969,19 @@
    "ev_novo": 0.1099,
    "idade_nova": 5,
    "alertou": true
+  },
+  {
+   "hora": "2026-12-26T18:01:41",
+   "esporte": "Futebol",
+   "jogo": "Kilmarnock x Rangers FC",
+   "mercado": "gols_1t",
+   "selecao": "Over 2.5",
+   "odd": 3.0,
+   "ev_velho": 0.1,
+   "idade_velha": 213,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
   }
  ],
  "acomp": {
