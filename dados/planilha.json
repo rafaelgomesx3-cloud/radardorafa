@@ -2708,7 +2708,11 @@
   "min_conf_15": 16,
   "ev_15min": 0.028,
   "valor_durou": true,
-  "teste_firme": true
+  "teste_firme": true,
+  "odd_fech": 2.009,
+  "clv": -0.0742,
+  "fech_min_antes": 9,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028754255",
@@ -2800,6 +2804,9 @@
   "ev_copia": 0.0391,
   "stake_kelly": 237.79,
   "stake_pct": 0.0238,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.96,
+  "disp_5min": false,
+  "min_conf_5": 5
  }
 ]
