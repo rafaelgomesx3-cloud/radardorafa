@@ -17,6 +17,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import ferias
+
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
 PIN = "https://guest.api.arcadia.pinnacle.com/0.1"
 KAMBI = "https://eu-offering-api.kambicdn.com/offering/v2018/ub"
@@ -71,6 +73,11 @@ def jogo_perto(kpath, horas=48, na_duvida=False):
     """A Unibet tem jogo desta liga nas próximas `horas`? (lista guardada por 3 h). na_duvida: resposta se a Unibet falhar."""
     t = time.monotonic()
     if kpath not in _COM_JOGO or t - _COM_JOGO[kpath][0] > VAZIA_SEG:
+        volta = ferias.dormindo(kpath)
+        if volta:  # campeonato de férias: não pede a lista até 1 dia antes do primeiro jogo
+            _LISTA_FALHOU.discard(kpath)
+            _COM_JOGO[kpath] = (t, [volta.isoformat()])
+            return False
         try:
             ini = [e["start"] for e in kambi_eventos(kpath) if e.get("homeName") and e.get("awayName")]
             _LISTA_FALHOU.discard(kpath)
@@ -82,6 +89,8 @@ def jogo_perto(kpath, horas=48, na_duvida=False):
             if na_duvida and getattr(e, "code", None) != 404:  # 404 = sem jogos; o resto é falha e não prova nada
                 return True
             ini = []
+        if kpath not in _LISTA_FALHOU:
+            ferias.anotar(kpath, ini)
         _COM_JOGO[kpath] = (t, ini)
     agora = datetime.now(timezone.utc)
     return any(agora < datetime.fromisoformat(i.replace("Z", "+00:00")) <= agora + timedelta(hours=horas) for i in _COM_JOGO[kpath][1])
@@ -692,7 +701,7 @@ class Listas:
     def __init__(self, cfg, limite, poupar):
         self.limite, self.agora, self.poupadas = limite + timedelta(hours=3), datetime.now(timezone.utc), set()
         self.ligado, self.validade = cfg.get("agenda_ligas", True), timedelta(hours=cfg.get("agenda_ligas_horas", 7))
-        self.poupar = poupar and self.ligado
+        self.poupar, self.ferias = poupar and self.ligado, cfg.get("ferias_ligas", True)
         try:
             self.d = json.loads(AGENDA_LIGAS.read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -703,6 +712,11 @@ class Listas:
         if self.poupar and self._sem_jogo(kpath):
             self.poupadas.add(kpath)
             _COM_JOGO[kpath] = (time.monotonic(), self.d[kpath]["inicios"])  # os favoritos também não pedem a lista de novo
+            return None
+        volta = ferias.dormindo(kpath) if self.ferias else None
+        if volta:  # campeonato de férias (ferias.py): só volta a ser lido 1 dia antes do primeiro jogo
+            self.poupadas.add(kpath)
+            _COM_JOGO[kpath] = (time.monotonic(), [volta.isoformat()])
             return None
         try:
             evs = kambi_eventos(kpath)

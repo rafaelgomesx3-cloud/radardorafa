@@ -30,6 +30,7 @@ import contexto
 import cs2
 import economia
 import escanteio_time
+import ferias
 import prioridade
 import fotos_cantos
 import linha_baixa
@@ -1823,6 +1824,7 @@ def main(minutos):
     ate = pausa_robos.ate_inicio()
     minutos = min(minutos, ate / 60) if ate else minutos  # turno que pega o começo da pausa termina nela
     cfg = bot.carregar_config()
+    ferias.ATIVO[0] = ferias.GRAVA[0] = cfg.get("ferias_ligas", True)
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     canto_limite.FAV, canto_limite.PERFIL[0] = fav, perfil_times
     por_jogo_nba = {}

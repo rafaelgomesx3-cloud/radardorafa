@@ -72,3 +72,8 @@ def _fim():
     if PROIBIDO:
         print("FALHOU: o teste tentou sair do isolamento:", *sorted(set(PROIBIDO)), sep="\n  ", flush=True)
         os._exit(3)
+
+
+import ferias  # noqa: E402  depois da troca da data
+
+ferias.ARQ = RAIZ / "dados" / "nenhuma_liga_de_ferias.json"  # os testes não dependem das férias de hoje
