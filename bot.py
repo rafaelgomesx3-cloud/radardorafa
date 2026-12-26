@@ -756,11 +756,13 @@ def contra_aberta(a, abertas):
 
 def over15_antes(a, apostas):
     """a é over limite (só mais um gol) num jogo que já teve Over 1.5 recomendado, no pré-jogo ou ao vivo? Então não recomenda
-    (pedido do usuário, 26/12/2026). Devolve a aposta de Over 1.5, ou None."""
+    (pedido do usuário, 26/12/2026). Com 2 gols ou mais o Over 1.5 já ganhou e a trava não vale: a chance de mais um gol é a mesma dos outros
+    jogos (58% aos 70' em 3.894 jogos, backtest/limite_depois_over15.py). Devolve a aposta de Over 1.5, ou None."""
     if a.get("esporte") != "Futebol" or a.get("mercado") != "totals" or not a["selecao"].startswith("Over "):
         return None
     try:
-        if float(a["selecao"].split()[-1]) != sum(int(x) for x in a["placar_alerta"].split(" x ")) + 0.5:
+        gols = sum(int(x) for x in a["placar_alerta"].split(" x "))
+        if gols >= 2 or float(a["selecao"].split()[-1]) != gols + 0.5:
             return None
     except (KeyError, ValueError):
         return None

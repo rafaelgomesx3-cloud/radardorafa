@@ -211,19 +211,27 @@ class Futebol(unittest.TestCase):
                                                 "casa_time": "Arsenal", "fora_time": "Chelsea", "inicio": self.ini, "sport_key": "soccer_epl", "resultado": "pendente", "liga": LIGA,
                                                 "odd": 2.2, "odd_justa": 2.0, "ev": .05, "stake": 50, "stake_pct": .005, "tipo": "Gols", "minuto": 75, "detectada": self.ini, "casa": "Unibet (Kambi)", "momento": "", "placar": "", "lucro": 0.0, "lucro_unidade": 0.0, **k}
         antes = ap("Over 1.5", "0 x 0", resultado="ganhou")
-        self.assertTrue(bot.over15_antes(ap("Over 2.5"), [antes]))
-        self.assertIsNone(bot.over15_antes(ap("Over 3.5"), [antes]))     # mais dois gols: não é over limite
+        self.assertTrue(bot.over15_antes(ap("Over 1.5", "1 x 0"), [antes]))
+        self.assertTrue(bot.over15_antes(ap("Over 0.5", "0 x 0"), [antes]))
+        self.assertIsNone(bot.over15_antes(ap("Over 2.5"), [antes]))     # 2 gols: o Over 1.5 já ganhou, o over limite pode sair
+        self.assertIsNone(bot.over15_antes(ap("Over 3.5", "2 x 1"), [antes]))
+        self.assertIsNone(bot.over15_antes(ap("Over 2.5", "1 x 0"), [antes]))     # mais dois gols: não é over limite
         self.assertIsNone(bot.over15_antes(ap("Under 2.5"), [antes]))
         self.assertIsNone(bot.over15_antes(ap("Over 2.5"), [ap("Over 2.5", "0 x 0")]))
         self.assertIsNone(bot.over15_antes(ap("Over 2.5"), [ap("Over 1.5", evento_id="k9", jogo="A x B", casa_time="Everton", fora_time="Fulham")]))
         self.gols = {2.5: {"Over": 2.2, "Under": 1.65}}
         self.assertEqual(self.olhar(75, 1, 1)[1], 1)
         aovivo.PLAN_AV.write_text(json.dumps([antes]), encoding="utf-8")
-        self.assertEqual(self.olhar(75, 1, 1)[1], 0)                     # nem gasta crédito
+        self.gols = {1.5: {"Over": 2.2, "Under": 1.65}}
+        self.assertEqual(self.olhar(75, 1, 0)[1], 0)                     # 1 gol: nem gasta crédito
+        aovivo.PLAN_AV.write_text("[]", encoding="utf-8")
+        self.assertEqual(self.olhar(75, 1, 0)[1], 1)                     # sem o Over 1.5 antes, olharia
+        aovivo.PLAN_AV.write_text(json.dumps([antes]), encoding="utf-8")
         env, q = [], []
         with mock.patch.object(bot, "enviar", lambda c, l, **k: env.append(l)), mock.patch.object(aovivo_nba, "quase", lambda av, ch, l, f: q.append(f)):
-            self.assertEqual(aovivo.despachar(CFG, [(ap("Over 2.5"), [("x", False)])], []), [])
-        self.assertEqual((env, q), ([], ["já tem Over 1.5 no jogo"]))
+            self.assertEqual(aovivo.despachar(CFG, [(ap("Over 1.5", "1 x 0"), [("x", False)])], []), [])
+            self.assertEqual((env, q), ([], ["já tem Over 1.5 no jogo"]))
+            self.assertEqual([p["selecao"] for p in aovivo.despachar(CFG, [(ap("Over 2.5"), [("x", False)])], [])], ["Over 2.5"])   # 2 gols: sai
 
     def test_limite_por_jogo(self):
         self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
