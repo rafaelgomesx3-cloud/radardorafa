@@ -37,7 +37,7 @@ class Handicap(unittest.TestCase):
         self.assertAlmostEqual(c + f, 230)
         self.assertAlmostEqual(c - f, d(10, 6.5, 24))
         self.assertIsNone(projecao.resultado(CFG, 60, 50, 24, 48, None, (118, 112)))
-        self.assertIsNone(projecao.resultado(CFG, 60, 50, 20, 40, 6.5, (90, 80)))  # EuroLeague
+        self.assertIsNone(projecao.resultado(dict(CFG, projecao_nova_resultado_el=False), 60, 50, 20, 40, 6.5, (90, 80)))  # EuroLeague
         self.assertIsNone(projecao.resultado(dict(CFG, projecao_nova_resultado=False), 60, 50, 24, 48, 6.5, (118, 112)))
 
     def test_linha_da_espn(self):

@@ -742,6 +742,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     de novo a lista de liga sem jogo no dia (Listas)."""
     from analista import casar
     from bot import fim_do_dia
+    import linha_pre
     import nomes as nomes_
     inicio_t = time.monotonic()
     agora = datetime.now(timezone.utc)
@@ -832,6 +833,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             copia, novo = pj, novos.get(str(PIN_ID.get(f"k{ke['id']}"))) if pj else None
             if novo:
                 pj = renovar(copia, novo)
+            if nome == "EuroLeague" and pj and not coberto:
+                linha_pre.guardar(ke["id"], ini, pj["spreads"])  # o monitor ao vivo usa na projeção do handicap
             try:
                 of = kambi_ofertas(ke)
                 time.sleep(0.15)

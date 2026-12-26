@@ -3,7 +3,8 @@
 
 Desde 26/12/2026 a NOVA vale nas apostas de PONTOS (Over/Under do jogo e do time), a pedido do usuário; voltar: "projecao_nova_pontos": false.
 VENCEDOR e HANDICAP da NBA (também a pedido, 26/12/2026): placar de agora com desconto + handicap PRÉ-JOGO no tempo que falta (resultado);
-voltar: "projecao_nova_resultado": false. Sem a linha pré-jogo, e na EuroLeague (não medida), seguem na antiga. As duas ficam gravadas em cada aposta (folga_atual = ANTIGA, folga_nova, aceita_antiga, aceita_nova),
+voltar: "projecao_nova_resultado": false. Na EuroLeague vale a mesma conta, com a linha de linha_pre.py (voltar só nela:
+"projecao_nova_resultado_el": false). Sem a linha pré-jogo, seguem na antiga. As duas ficam gravadas em cada aposta (folga_atual = ANTIGA, folga_nova, aceita_antiga, aceita_nova),
 e as que só a antiga pegaria vão para a planilha_quase, com resultado: é a sombra dela (desligar: "projecao_sombra": false).
 
 Resumo com os resultados: python projecao.py
@@ -56,17 +57,18 @@ def _peso(tabela, t):
     return tabela[-1]
 
 
-def diferenca(dif, linha_pre, restante):
-    """Vantagem final do mandante (NBA). dif = vantagem de agora; linha_pre = vantagem esperada antes do jogo (favorito em casa por 6,5 = +6,5)."""
-    t = 48 - restante
-    return _peso(PESO_PLACAR, t) * dif + _peso(PESO_LINHA, t) * linha_pre * restante / 48
+def diferenca(dif, linha_pre, restante, tot=48):
+    """Vantagem final do mandante. Na EuroLeague (40 min) os pesos são os da mesma fração do jogo: nos 656 jogos de 2024/25 e 2025/26
+    erraram o mesmo que pesos próprios (backtest/handicap_el.py). dif = vantagem de agora; linha_pre = vantagem esperada antes do jogo (favorito em casa por 6,5 = +6,5)."""
+    t = 48 * (1 - restante / tot)
+    return _peso(PESO_PLACAR, t) * dif + _peso(PESO_LINHA, t) * linha_pre * restante / tot
 
 
 def resultado(cfg, pc, pf, restante, tot, linha_pre, pontos):
     """(casa, fora) para vencedor e handicap: a diferença vem de diferenca(); a soma, da projeção de pontos. None = segue a antiga."""
-    if linha_pre is None or tot != 48 or not cfg.get("projecao_nova_resultado", True):
+    if linha_pre is None or not cfg.get("projecao_nova_resultado", True) or tot != 48 and not cfg.get("projecao_nova_resultado_el", True):
         return None
-    d, soma = diferenca(pc - pf, linha_pre, restante), sum(pontos)
+    d, soma = diferenca(pc - pf, linha_pre, restante, tot), sum(pontos)
     return (soma + d) / 2, (soma - d) / 2
 
 
@@ -89,10 +91,10 @@ def linha_pre(resumo_espn, casa, casar):
     return None
 
 
-def escolher(cfg, merc, antiga, nv, base, res=None):
+def escolher(cfg, merc, antiga, nv, base, res=None, fonte="handicap pré-jogo"):
     """(casa, fora, texto da base) da regra que vale para a aposta. res = resultado(), só para vencedor e handicap."""
     if merc not in PONTOS and res:
-        return *res, "placar + handicap pré-jogo"
+        return *res, f"placar + {fonte}"
     if merc in PONTOS and nv and cfg.get("projecao_nova_pontos", True):
         return *nv, base.replace("ritmo do jogo", "pontos feitos")
     return *antiga, base
@@ -130,7 +132,7 @@ def _aceita(cfg, linha, f, evp, passa_ev):
                 and not odd_alta.barrada(cfg, dict(linha, **{"folga" if pontos else "folga_placar": f})))
 
 
-def anotar(cfg, linha, lado, atual, nv, passa_ev, evp, res=None, pre=None):
+def anotar(cfg, linha, lado, atual, nv, passa_ev, evp, res=None, pre=None, fonte=None):
     """Campos novos na aposta (alertada, quase ou barrada). passa_ev = EV suficiente com a bola rolando.
     Um erro aqui nunca pode derrubar o alerta."""
     res = res if linha["mercado"] not in PONTOS else None
@@ -143,7 +145,7 @@ def anotar(cfg, linha, lado, atual, nv, passa_ev, evp, res=None, pre=None):
                      aceita_antiga=_aceita(cfg, linha, f[0], evp, passa_ev), aceita_nova=_aceita(cfg, linha, f[1], evp, passa_ev),
                      regra_proj="nova" if res or linha["mercado"] in PONTOS and cfg.get("projecao_nova_pontos", True) else "antiga")
         if res:
-            linha["linha_pre"] = pre
+            linha.update(linha_pre=pre, **({"linha_pre_fonte": fonte} if fonte else {}))
     except Exception as e:
         print(f"projeção em sombra: {e}", flush=True)
 
@@ -168,7 +170,7 @@ def resumo(aovivo, quase):
     # das não apostadas: as que só a outra regra aceitaria e as que a trava da projeção barrou nas duas
     ba = [p for p in quase if tem(p) and p["aceita_antiga"] != p["aceita_nova"] and outra(p) and str(p.get("filtro", "")).startswith((*FILTROS_PROJ, odd_alta.FILTRO))
           or tem(p) and max(p["folga_atual"], p["folga_nova"]) < 0]
-    out = [("", False), ("PROJEÇÃO DO BASQUETE AO VIVO, ANTIGA x NOVA (a nova vale desde 26/12/2026 nos pontos e, na NBA, em vencedor e handicap):", True)]
+    out = [("", False), ("PROJEÇÃO DO BASQUETE AO VIVO, ANTIGA x NOVA (a nova vale desde 26/12/2026 nos pontos, em vencedor e em handicap):", True)]
     if not al and not ba:
         return out + [("  nenhuma aposta anotada ainda", False)]
     com_linha = lambda p: p.get("linha_pre") is not None
