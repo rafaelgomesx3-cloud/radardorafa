@@ -65,10 +65,11 @@ class FavoritoAtras(unittest.TestCase):
         self.assertEqual([(x["selecao"], x["tipo"], x["criterio"], x["sem_pinnacle"]) for x, _ in a], [("Over 0.5", "Trocação", 1, True)])
 
     def test_over15_sem_a_pinnacle(self):
-        quente = dict(MORNO, chutes_c=4, gol_c=2)
+        quente = dict(MORNO, chutes_c=4, chutes_f=2, gol_c=2)
         ver = lambda **k: [(x["selecao"], x["tipo"], x.get("criterio"), x["sem_pinnacle"]) for x, _ in self.rodar(**{"odd": 2.4, "pin": None, "mom": quente, "kambi": 1.62, **k})]
         self.assertEqual(ver(), [("Over 1.5", "Gols", None, True)])                              # 1 gol, sem favorito: vale pelos critérios do Over 1.5
-        for k in ({"mom": MORNO}, {"minuto": 45}, {"minuto": 66}, {"kambi": 1.50}, {"mom": dict(quente, verm_f=1)}, {"placar": (1, 1)}):
+        self.assertEqual(len(ver(mom=dict(quente, chutes_c=2, gol_f=1))), 1)                     # 3 no gol também é muito forte
+        for k in ({"mom": MORNO}, {"mom": dict(quente, chutes_c=3)}, {"minuto": 45}, {"minuto": 66}, {"kambi": 1.50}, {"mom": dict(quente, verm_f=1)}, {"placar": (1, 1)}):
             self.assertEqual(ver(**k), [], k)                                                    # sem stats, fora da janela, odd que não paga, expulsão, já com 2 gols
 
     def test_com_pressao_fica_como_antes(self):
