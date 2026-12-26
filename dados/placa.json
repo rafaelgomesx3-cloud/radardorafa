@@ -1857,13 +1857,15 @@
      "ate": 0,
      "odd": 2.07,
      "chance": 0.385,
-     "ev": -0.203
+     "ev": -0.203,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.12,
      "chance": 0.799,
-     "ev": -0.105
+     "ev": -0.105,
+     "saiu": true
     }
    },
    {
@@ -1876,13 +1878,15 @@
      "ate": 0,
      "odd": 2.2,
      "chance": 0.365,
-     "ev": -0.198
+     "ev": -0.198,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.15,
      "chance": 0.775,
-     "ev": -0.109
+     "ev": -0.109,
+     "saiu": true
     }
    },
    {
@@ -1895,13 +1899,15 @@
      "ate": 0,
      "odd": 2.3,
      "chance": 0.345,
-     "ev": -0.205
+     "ev": -0.205,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.18,
      "chance": 0.758,
-     "ev": -0.105
+     "ev": -0.105,
+     "saiu": true
     }
    },
    {
@@ -1914,13 +1920,15 @@
      "ate": 0,
      "odd": 2.4,
      "chance": 0.324,
-     "ev": -0.223
+     "ev": -0.223,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": 1.21,
      "chance": 0.727,
-     "ev": -0.12
+     "ev": -0.12,
+     "saiu": true
     }
    },
    {
@@ -1933,13 +1941,15 @@
      "ate": 0,
      "odd": 2.43,
      "chance": 0.303,
-     "ev": -0.263
+     "ev": -0.263,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": 1.23,
      "chance": 0.698,
-     "ev": -0.142
+     "ev": -0.142,
+     "saiu": true
     }
    },
    {
@@ -1952,13 +1962,15 @@
      "ate": 0,
      "odd": 2.38,
      "chance": 0.28,
-     "ev": -0.334
+     "ev": -0.334,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": 1.24,
      "chance": 0.651,
-     "ev": -0.193
+     "ev": -0.193,
+     "saiu": true
     }
    },
    {
@@ -1971,13 +1983,15 @@
      "ate": 0,
      "odd": 2.5,
      "chance": 0.258,
-     "ev": -0.354
+     "ev": -0.354,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": 1.28,
      "chance": 0.617,
-     "ev": -0.21
+     "ev": -0.21,
+     "saiu": true
     }
    },
    {
@@ -1990,13 +2004,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.234,
-     "ev": -0.404
+     "ev": -0.404,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.3,
      "chance": 0.572,
-     "ev": -0.257
+     "ev": -0.257,
+     "saiu": false
     }
    },
    {
@@ -2009,13 +2025,15 @@
      "ate": 0,
      "odd": 3.1,
      "chance": 0.211,
-     "ev": -0.347
+     "ev": -0.347,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.44,
      "chance": 0.52,
-     "ev": -0.252
+     "ev": -0.252,
+     "saiu": false
     }
    },
    {
@@ -2028,13 +2046,15 @@
      "ate": 0,
      "odd": 3.1,
      "chance": 0.187,
-     "ev": -0.421
+     "ev": -0.421,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.45,
      "chance": 0.463,
-     "ev": -0.329
+     "ev": -0.329,
+     "saiu": false
     }
    },
    {
@@ -2047,13 +2067,15 @@
      "ate": 0,
      "odd": 3.7,
      "chance": 0.165,
-     "ev": -0.389
+     "ev": -0.389,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.62,
      "chance": 0.412,
-     "ev": -0.333
+     "ev": -0.333,
+     "saiu": false
     }
    },
    {
@@ -2066,13 +2088,15 @@
      "ate": 0,
      "odd": 3.9,
      "chance": 0.137,
-     "ev": -0.465
+     "ev": -0.465,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.72,
      "chance": 0.33,
-     "ev": -0.433
+     "ev": -0.433,
+     "saiu": false
     }
    },
    {
@@ -2085,13 +2109,15 @@
      "ate": 0,
      "odd": 4.7,
      "chance": 0.111,
-     "ev": -0.477
+     "ev": -0.477,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.264,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2104,13 +2130,15 @@
      "ate": 0,
      "odd": 5.3,
      "chance": 0.082,
-     "ev": -0.567
+     "ev": -0.567,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.163,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2123,17 +2151,23 @@
      "ate": 0,
      "odd": 5.6,
      "chance": 0.051,
-     "ev": -0.714
+     "ev": -0.714,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.057,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 0,
+   "canto": 10
+  }
  },
  {
   "evento_id": "k1028142884",
@@ -2157,13 +2191,15 @@
      "ate": 1,
      "odd": 1.97,
      "chance": 0.395,
-     "ev": -0.222
+     "ev": -0.222,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.811,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -2176,13 +2212,15 @@
      "ate": 1,
      "odd": 2.02,
      "chance": 0.375,
-     "ev": -0.243
+     "ev": -0.243,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": 1.12,
      "chance": 0.788,
-     "ev": -0.118
+     "ev": -0.118,
+     "saiu": true
     }
    },
    {
@@ -2195,13 +2233,15 @@
      "ate": 1,
      "odd": 2.02,
      "chance": 0.356,
-     "ev": -0.281
+     "ev": -0.281,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": 1.12,
      "chance": 0.772,
-     "ev": -0.135
+     "ev": -0.135,
+     "saiu": true
     }
    },
    {
@@ -2214,13 +2254,15 @@
      "ate": 1,
      "odd": 2.32,
      "chance": 0.334,
-     "ev": -0.224
+     "ev": -0.224,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": 1.17,
      "chance": 0.743,
-     "ev": -0.131
+     "ev": -0.131,
+     "saiu": true
     }
    },
    {
@@ -2233,13 +2275,15 @@
      "ate": 1,
      "odd": 2.32,
      "chance": 0.314,
-     "ev": -0.27
+     "ev": -0.27,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": 1.17,
      "chance": 0.715,
-     "ev": -0.163
+     "ev": -0.163,
+     "saiu": true
     }
    },
    {
@@ -2252,13 +2296,15 @@
      "ate": 1,
      "odd": 2.4,
      "chance": 0.294,
-     "ev": -0.295
+     "ev": -0.295,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.22,
      "chance": 0.675,
-     "ev": -0.176
+     "ev": -0.176,
+     "saiu": false
     }
    },
    {
@@ -2271,13 +2317,15 @@
      "ate": 1,
      "odd": 2.75,
      "chance": 0.27,
-     "ev": -0.257
+     "ev": -0.257,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.29,
      "chance": 0.64,
-     "ev": -0.175
+     "ev": -0.175,
+     "saiu": false
     }
    },
    {
@@ -2290,13 +2338,15 @@
      "ate": 1,
      "odd": 2.75,
      "chance": 0.248,
-     "ev": -0.317
+     "ev": -0.317,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.29,
      "chance": 0.601,
-     "ev": -0.224
+     "ev": -0.224,
+     "saiu": false
     }
    },
    {
@@ -2309,13 +2359,15 @@
      "ate": 1,
      "odd": 3.05,
      "chance": 0.223,
-     "ev": -0.319
+     "ev": -0.319,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.4,
      "chance": 0.548,
-     "ev": -0.233
+     "ev": -0.233,
+     "saiu": false
     }
    },
    {
@@ -2328,13 +2380,15 @@
      "ate": 1,
      "odd": 3.15,
      "chance": 0.2,
-     "ev": -0.37
+     "ev": -0.37,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.45,
      "chance": 0.494,
-     "ev": -0.284
+     "ev": -0.284,
+     "saiu": false
     }
    },
    {
@@ -2347,13 +2401,15 @@
      "ate": 1,
      "odd": 3.55,
      "chance": 0.176,
-     "ev": -0.375
+     "ev": -0.375,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.54,
      "chance": 0.439,
-     "ev": -0.324
+     "ev": -0.324,
+     "saiu": false
     }
    },
    {
@@ -2366,13 +2422,15 @@
      "ate": 1,
      "odd": 4.0,
      "chance": 0.148,
-     "ev": -0.406
+     "ev": -0.406,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.75,
      "chance": 0.361,
-     "ev": -0.368
+     "ev": -0.368,
+     "saiu": false
     }
    },
    {
@@ -2385,13 +2443,15 @@
      "ate": 1,
      "odd": 4.4,
      "chance": 0.123,
-     "ev": -0.46
+     "ev": -0.46,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.88,
      "chance": 0.299,
-     "ev": -0.438
+     "ev": -0.438,
+     "saiu": false
     }
    },
    {
@@ -2404,13 +2464,15 @@
      "ate": 1,
      "odd": 5.3,
      "chance": 0.094,
-     "ev": -0.504
+     "ev": -0.504,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.203,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2423,17 +2485,23 @@
      "ate": 1,
      "odd": 5.4,
      "chance": 0.063,
-     "ev": -0.658
+     "ev": -0.658,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.101,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 6
+  }
  },
  {
   "evento_id": "k1028072759",
@@ -2457,13 +2525,15 @@
      "ate": 1,
      "odd": 2.35,
      "chance": 0.401,
-     "ev": -0.058
+     "ev": -0.058,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": 1.18,
      "chance": 0.818,
-     "ev": -0.035
+     "ev": -0.035,
+     "saiu": true
     }
    },
    {
@@ -2476,13 +2546,15 @@
      "ate": 1,
      "odd": 2.43,
      "chance": 0.383,
-     "ev": -0.07
+     "ev": -0.07,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": 1.2,
      "chance": 0.798,
-     "ev": -0.043
+     "ev": -0.043,
+     "saiu": true
     }
    },
    {
@@ -2495,13 +2567,15 @@
      "ate": 1,
      "odd": 2.55,
      "chance": 0.364,
-     "ev": -0.071
+     "ev": -0.071,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.783,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2514,13 +2588,15 @@
      "ate": 1,
      "odd": 2.5,
      "chance": 0.343,
-     "ev": -0.142
+     "ev": -0.142,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.755,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2533,13 +2609,15 @@
      "ate": 1,
      "odd": 2.5,
      "chance": 0.326,
-     "ev": -0.186
+     "ev": -0.186,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.732,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2552,13 +2630,15 @@
      "ate": 1,
      "odd": 2.5,
      "chance": 0.305,
-     "ev": -0.237
+     "ev": -0.237,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.694,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2571,13 +2651,15 @@
      "ate": 1,
      "odd": 2.75,
      "chance": 0.287,
-     "ev": -0.211
+     "ev": -0.211,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.669,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2590,13 +2672,15 @@
      "ate": 1,
      "odd": 2.95,
      "chance": 0.263,
-     "ev": -0.224
+     "ev": -0.224,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.629,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2609,13 +2693,15 @@
      "ate": 1,
      "odd": 3.1,
      "chance": 0.241,
-     "ev": -0.254
+     "ev": -0.254,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.584,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2628,13 +2714,15 @@
      "ate": 1,
      "odd": 3.55,
      "chance": 0.215,
-     "ev": -0.235
+     "ev": -0.235,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.529,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2647,13 +2735,15 @@
      "ate": 1,
      "odd": 4.0,
      "chance": 0.192,
-     "ev": -0.233
+     "ev": -0.233,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.478,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2666,13 +2756,15 @@
      "ate": 1,
      "odd": 4.4,
      "chance": 0.168,
-     "ev": -0.263
+     "ev": -0.263,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.412,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2685,13 +2777,15 @@
      "ate": 1,
      "odd": 4.7,
      "chance": 0.14,
-     "ev": -0.343
+     "ev": -0.343,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.347,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2704,13 +2798,15 @@
      "ate": 1,
      "odd": 5.8,
      "chance": 0.114,
-     "ev": -0.339
+     "ev": -0.339,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.267,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -2723,17 +2819,23 @@
      "ate": 1,
      "odd": 6.25,
      "chance": 0.081,
-     "ev": -0.492
+     "ev": -0.492,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.163,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 9
+  }
  },
  {
   "evento_id": "k1028072754",
@@ -2757,13 +2859,15 @@
      "ate": 0,
      "odd": 2.45,
      "chance": 0.407,
-     "ev": -0.004
+     "ev": -0.004,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.19,
      "chance": 0.824,
-     "ev": -0.019
+     "ev": -0.019,
+     "saiu": true
     }
    },
    {
@@ -2776,13 +2880,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.389,
-     "ev": -0.008
+     "ev": -0.008,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.2,
      "chance": 0.805,
-     "ev": -0.034
+     "ev": -0.034,
+     "saiu": true
     }
    },
    {
@@ -2795,13 +2901,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.368,
-     "ev": -0.06
+     "ev": -0.06,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.22,
      "chance": 0.788,
-     "ev": -0.038
+     "ev": -0.038,
+     "saiu": true
     }
    },
    {
@@ -2814,13 +2922,15 @@
      "ate": 0,
      "odd": 2.65,
      "chance": 0.352,
-     "ev": -0.068
+     "ev": -0.068,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.25,
      "chance": 0.766,
-     "ev": -0.042
+     "ev": -0.042,
+     "saiu": true
     }
    },
    {
@@ -2833,13 +2943,15 @@
      "ate": 0,
      "odd": 2.9,
      "chance": 0.332,
-     "ev": -0.037
+     "ev": -0.037,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.3,
      "chance": 0.741,
-     "ev": -0.036
+     "ev": -0.036,
+     "saiu": true
     }
    },
    {
@@ -2852,13 +2964,15 @@
      "ate": 0,
      "odd": 2.95,
      "chance": 0.31,
-     "ev": -0.086
+     "ev": -0.086,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.33,
      "chance": 0.701,
-     "ev": -0.067
+     "ev": -0.067,
+     "saiu": true
     }
    },
    {
@@ -2871,13 +2985,15 @@
      "ate": 0,
      "odd": 3.35,
      "chance": 0.289,
-     "ev": -0.032
+     "ev": -0.032,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.44,
      "chance": 0.673,
-     "ev": -0.031
+     "ev": -0.031,
+     "saiu": true
     }
    },
    {
@@ -2890,13 +3006,15 @@
      "ate": 0,
      "odd": 3.35,
      "chance": 0.268,
-     "ev": -0.103
+     "ev": -0.103,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.48,
      "chance": 0.638,
-     "ev": -0.056
+     "ev": -0.056,
+     "saiu": true
     }
    },
    {
@@ -2909,13 +3027,15 @@
      "ate": 0,
      "odd": 3.45,
      "chance": 0.248,
-     "ev": -0.144
+     "ev": -0.144,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.5,
      "chance": 0.599,
-     "ev": -0.102
+     "ev": -0.102,
+     "saiu": true
     }
    },
    {
@@ -2928,13 +3048,15 @@
      "ate": 0,
      "odd": 4.0,
      "chance": 0.223,
-     "ev": -0.108
+     "ev": -0.108,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.63,
      "chance": 0.546,
-     "ev": -0.11
+     "ev": -0.11,
+     "saiu": true
     }
    },
    {
@@ -2947,13 +3069,15 @@
      "ate": 1,
      "odd": null,
      "chance": 0.202,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.503,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -2966,13 +3090,15 @@
      "ate": 1,
      "odd": null,
      "chance": 0.178,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.44,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -2985,13 +3111,15 @@
      "ate": 1,
      "odd": 5.5,
      "chance": 0.162,
-     "ev": -0.11
+     "ev": -0.11,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 2.05,
      "chance": 0.407,
-     "ev": -0.165
+     "ev": -0.165,
+     "saiu": true
     }
    },
    {
@@ -3004,13 +3132,15 @@
      "ate": 1,
      "odd": 5.75,
      "chance": 0.137,
-     "ev": -0.214
+     "ev": -0.214,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": null,
      "chance": 0.334,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3023,17 +3153,23 @@
      "ate": 1,
      "odd": 6.4,
      "chance": 0.105,
-     "ev": -0.328
+     "ev": -0.328,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": null,
      "chance": 0.24,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 5
+  }
  },
  {
   "evento_id": "k1028142897",
@@ -3057,13 +3193,15 @@
      "ate": 1,
      "odd": 2.23,
      "chance": 0.397,
-     "ev": -0.115
+     "ev": -0.115,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.16,
      "chance": 0.813,
-     "ev": -0.057
+     "ev": -0.057,
+     "saiu": true
     }
    },
    {
@@ -3076,13 +3214,15 @@
      "ate": 1,
      "odd": 2.28,
      "chance": 0.379,
-     "ev": -0.136
+     "ev": -0.136,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.18,
      "chance": 0.793,
-     "ev": -0.064
+     "ev": -0.064,
+     "saiu": true
     }
    },
    {
@@ -3095,13 +3235,15 @@
      "ate": 1,
      "odd": 2.3,
      "chance": 0.358,
-     "ev": -0.176
+     "ev": -0.176,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.18,
      "chance": 0.775,
-     "ev": -0.085
+     "ev": -0.085,
+     "saiu": true
     }
    },
    {
@@ -3114,13 +3256,15 @@
      "ate": 1,
      "odd": 2.65,
      "chance": 0.339,
-     "ev": -0.102
+     "ev": -0.102,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.28,
      "chance": 0.749,
-     "ev": -0.041
+     "ev": -0.041,
+     "saiu": true
     }
    },
    {
@@ -3133,13 +3277,15 @@
      "ate": 1,
      "odd": 2.7,
      "chance": 0.317,
-     "ev": -0.145
+     "ev": -0.145,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.27,
      "chance": 0.719,
-     "ev": -0.087
+     "ev": -0.087,
+     "saiu": true
     }
    },
    {
@@ -3152,13 +3298,15 @@
      "ate": 1,
      "odd": null,
      "chance": 0.296,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.679,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -3171,13 +3319,15 @@
      "ate": 1,
      "odd": 2.9,
      "chance": 0.275,
-     "ev": -0.202
+     "ev": -0.202,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.4,
      "chance": 0.648,
-     "ev": -0.093
+     "ev": -0.093,
+     "saiu": true
     }
    },
    {
@@ -3190,13 +3340,15 @@
      "ate": 1,
      "odd": 3.2,
      "chance": 0.256,
-     "ev": -0.182
+     "ev": -0.182,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.46,
      "chance": 0.615,
-     "ev": -0.101
+     "ev": -0.101,
+     "saiu": true
     }
    },
    {
@@ -3209,13 +3361,15 @@
      "ate": 1,
      "odd": 3.4,
      "chance": 0.231,
-     "ev": -0.215
+     "ev": -0.215,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.55,
      "chance": 0.564,
-     "ev": -0.127
+     "ev": -0.127,
+     "saiu": true
     }
    },
    {
@@ -3228,13 +3382,15 @@
      "ate": 1,
      "odd": 3.4,
      "chance": 0.208,
-     "ev": -0.294
+     "ev": -0.294,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.55,
      "chance": 0.512,
-     "ev": -0.207
+     "ev": -0.207,
+     "saiu": true
     }
    },
    {
@@ -3247,13 +3403,15 @@
      "ate": 1,
      "odd": 4.3,
      "chance": 0.181,
-     "ev": -0.221
+     "ev": -0.221,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.85,
      "chance": 0.453,
-     "ev": -0.163
+     "ev": -0.163,
+     "saiu": true
     }
    },
    {
@@ -3266,13 +3424,15 @@
      "ate": 1,
      "odd": 4.1,
      "chance": 0.157,
-     "ev": -0.358
+     "ev": -0.358,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": null,
      "chance": 0.384,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3285,13 +3445,15 @@
      "ate": 1,
      "odd": 5.0,
      "chance": 0.131,
-     "ev": -0.343
+     "ev": -0.343,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": 2.17,
      "chance": 0.323,
-     "ev": -0.298
+     "ev": -0.298,
+     "saiu": false
     }
    },
    {
@@ -3304,13 +3466,15 @@
      "ate": 1,
      "odd": 6.0,
      "chance": 0.102,
-     "ev": -0.386
+     "ev": -0.386,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": null,
      "chance": 0.231,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3323,17 +3487,23 @@
      "ate": 1,
      "odd": 6.25,
      "chance": 0.069,
-     "ev": -0.567
+     "ev": -0.567,
+     "saiu": false
     },
     "canto": {
      "ate": 5,
      "odd": null,
      "chance": 0.122,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 5
+  }
  },
  {
   "evento_id": "k1028072762",
@@ -3357,13 +3527,15 @@
      "ate": 0,
      "odd": 2.05,
      "chance": 0.431,
-     "ev": -0.116
+     "ev": -0.116,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.14,
      "chance": 0.85,
-     "ev": -0.032
+     "ev": -0.032,
+     "saiu": true
     }
    },
    {
@@ -3376,13 +3548,15 @@
      "ate": 0,
      "odd": 2.2,
      "chance": 0.412,
-     "ev": -0.093
+     "ev": -0.093,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.18,
      "chance": 0.831,
-     "ev": -0.019
+     "ev": -0.019,
+     "saiu": true
     }
    },
    {
@@ -3395,13 +3569,15 @@
      "ate": 0,
      "odd": 2.23,
      "chance": 0.395,
-     "ev": -0.12
+     "ev": -0.12,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.19,
      "chance": 0.819,
-     "ev": -0.026
+     "ev": -0.026,
+     "saiu": true
     }
    },
    {
@@ -3414,13 +3590,15 @@
      "ate": 0,
      "odd": 2.28,
      "chance": 0.374,
-     "ev": -0.147
+     "ev": -0.147,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.22,
      "chance": 0.795,
-     "ev": -0.03
+     "ev": -0.03,
+     "saiu": true
     }
    },
    {
@@ -3433,13 +3611,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.356,
-     "ev": -0.093
+     "ev": -0.093,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.27,
      "chance": 0.773,
-     "ev": -0.018
+     "ev": -0.018,
+     "saiu": true
     }
    },
    {
@@ -3452,13 +3632,15 @@
      "ate": 0,
      "odd": 2.65,
      "chance": 0.334,
-     "ev": -0.115
+     "ev": -0.115,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.32,
      "chance": 0.738,
-     "ev": -0.026
+     "ev": -0.026,
+     "saiu": true
     }
    },
    {
@@ -3471,13 +3653,15 @@
      "ate": 0,
      "odd": 2.8,
      "chance": 0.314,
-     "ev": -0.121
+     "ev": -0.121,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.37,
      "chance": 0.713,
-     "ev": -0.023
+     "ev": -0.023,
+     "saiu": true
     }
    },
    {
@@ -3490,13 +3674,15 @@
      "ate": 0,
      "odd": 3.05,
      "chance": 0.291,
-     "ev": -0.112
+     "ev": -0.112,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.45,
      "chance": 0.679,
-     "ev": -0.016
+     "ev": -0.016,
+     "saiu": true
     }
    },
    {
@@ -3509,13 +3695,15 @@
      "ate": 0,
      "odd": 3.4,
      "chance": 0.27,
-     "ev": -0.083
+     "ev": -0.083,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 1.55,
      "chance": 0.64,
-     "ev": -0.008
+     "ev": -0.008,
+     "saiu": true
     }
    },
    {
@@ -3528,13 +3716,15 @@
      "ate": 0,
      "odd": 3.4,
      "chance": 0.248,
-     "ev": -0.157
+     "ev": -0.157,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.597,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3547,13 +3737,15 @@
      "ate": 0,
      "odd": 3.9,
      "chance": 0.223,
-     "ev": -0.131
+     "ev": -0.131,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.74,
      "chance": 0.548,
-     "ev": -0.046
+     "ev": -0.046,
+     "saiu": false
     }
    },
    {
@@ -3566,13 +3758,15 @@
      "ate": 0,
      "odd": 4.6,
      "chance": 0.199,
-     "ev": -0.083
+     "ev": -0.083,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 2.0,
      "chance": 0.491,
-     "ev": -0.018
+     "ev": -0.018,
+     "saiu": false
     }
    },
    {
@@ -3585,13 +3779,15 @@
      "ate": 0,
      "odd": 4.6,
      "chance": 0.173,
-     "ev": -0.206
+     "ev": -0.206,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 2.08,
      "chance": 0.435,
-     "ev": -0.095
+     "ev": -0.095,
+     "saiu": false
     }
    },
    {
@@ -3604,13 +3800,15 @@
      "ate": 0,
      "odd": 5.75,
      "chance": 0.148,
-     "ev": -0.15
+     "ev": -0.15,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.365,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3623,13 +3821,15 @@
      "ate": 0,
      "odd": 5.75,
      "chance": 0.116,
-     "ev": -0.33
+     "ev": -0.33,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.276,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3642,17 +3842,23 @@
      "ate": 0,
      "odd": 11.5,
      "chance": 0.032,
-     "ev": -0.632
+     "ev": -0.632,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.111,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 0,
+   "canto": 3
+  }
  },
  {
   "evento_id": "k1028072769",
@@ -3676,13 +3882,15 @@
      "ate": 1,
      "odd": 2.1,
      "chance": 0.401,
-     "ev": -0.158
+     "ev": -0.158,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.12,
      "chance": 0.818,
-     "ev": -0.084
+     "ev": -0.084,
+     "saiu": false
     }
    },
    {
@@ -3695,13 +3903,15 @@
      "ate": 1,
      "odd": 2.23,
      "chance": 0.383,
-     "ev": -0.146
+     "ev": -0.146,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.15,
      "chance": 0.798,
-     "ev": -0.083
+     "ev": -0.083,
+     "saiu": false
     }
    },
    {
@@ -3714,13 +3924,15 @@
      "ate": 1,
      "odd": 2.38,
      "chance": 0.364,
-     "ev": -0.133
+     "ev": -0.133,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.19,
      "chance": 0.783,
-     "ev": -0.068
+     "ev": -0.068,
+     "saiu": false
     }
    },
    {
@@ -3733,13 +3945,15 @@
      "ate": 1,
      "odd": 2.5,
      "chance": 0.343,
-     "ev": -0.142
+     "ev": -0.142,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.21,
      "chance": 0.755,
-     "ev": -0.086
+     "ev": -0.086,
+     "saiu": false
     }
    },
    {
@@ -3752,13 +3966,15 @@
      "ate": 1,
      "odd": 2.5,
      "chance": 0.323,
-     "ev": -0.192
+     "ev": -0.192,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.21,
      "chance": 0.728,
-     "ev": -0.119
+     "ev": -0.119,
+     "saiu": false
     }
    },
    {
@@ -3771,13 +3987,15 @@
      "ate": 1,
      "odd": 2.65,
      "chance": 0.301,
-     "ev": -0.203
+     "ev": -0.203,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.27,
      "chance": 0.687,
-     "ev": -0.128
+     "ev": -0.128,
+     "saiu": false
     }
    },
    {
@@ -3790,13 +4008,15 @@
      "ate": 1,
      "odd": 2.9,
      "chance": 0.282,
-     "ev": -0.182
+     "ev": -0.182,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.33,
      "chance": 0.661,
-     "ev": -0.121
+     "ev": -0.121,
+     "saiu": false
     }
    },
    {
@@ -3809,13 +4029,15 @@
      "ate": 1,
      "odd": 3.05,
      "chance": 0.261,
-     "ev": -0.205
+     "ev": -0.205,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.36,
      "chance": 0.625,
-     "ev": -0.151
+     "ev": -0.151,
+     "saiu": false
     }
    },
    {
@@ -3828,13 +4050,15 @@
      "ate": 1,
      "odd": 3.35,
      "chance": 0.236,
-     "ev": -0.21
+     "ev": -0.21,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.45,
      "chance": 0.574,
-     "ev": -0.168
+     "ev": -0.168,
+     "saiu": false
     }
    },
    {
@@ -3847,13 +4071,15 @@
      "ate": 1,
      "odd": 3.45,
      "chance": 0.213,
-     "ev": -0.266
+     "ev": -0.266,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.5,
      "chance": 0.523,
-     "ev": -0.215
+     "ev": -0.215,
+     "saiu": false
     }
    },
    {
@@ -3866,13 +4092,15 @@
      "ate": 1,
      "odd": 4.0,
      "chance": 0.189,
-     "ev": -0.243
+     "ev": -0.243,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.73,
      "chance": 0.472,
-     "ev": -0.184
+     "ev": -0.184,
+     "saiu": false
     }
    },
    {
@@ -3885,13 +4113,15 @@
      "ate": 1,
      "odd": 4.5,
      "chance": 0.162,
-     "ev": -0.27
+     "ev": -0.27,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.9,
      "chance": 0.398,
-     "ev": -0.243
+     "ev": -0.243,
+     "saiu": false
     }
    },
    {
@@ -3904,13 +4134,15 @@
      "ate": 1,
      "odd": 5.1,
      "chance": 0.137,
-     "ev": -0.301
+     "ev": -0.301,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.34,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3923,13 +4155,15 @@
      "ate": 1,
      "odd": 5.8,
      "chance": 0.108,
-     "ev": -0.373
+     "ev": -0.373,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.249,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -3942,17 +4176,23 @@
      "ate": 1,
      "odd": 6.25,
      "chance": 0.078,
-     "ev": -0.51
+     "ev": -0.51,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.153,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 3
+  }
  },
  {
   "evento_id": "k1028142882",
@@ -3976,13 +4216,15 @@
      "ate": 2,
      "odd": 2.4,
      "chance": 0.407,
-     "ev": -0.024
+     "ev": -0.024,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.21,
      "chance": 0.824,
-     "ev": -0.003
+     "ev": -0.003,
+     "saiu": true
     }
    },
    {
@@ -3995,13 +4237,15 @@
      "ate": 2,
      "odd": 2.4,
      "chance": 0.389,
-     "ev": -0.067
+     "ev": -0.067,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.21,
      "chance": 0.805,
-     "ev": -0.026
+     "ev": -0.026,
+     "saiu": true
     }
    },
    {
@@ -4014,13 +4258,15 @@
      "ate": 2,
      "odd": 2.6,
      "chance": 0.373,
-     "ev": -0.031
+     "ev": -0.031,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.25,
      "chance": 0.793,
-     "ev": -0.008
+     "ev": -0.008,
+     "saiu": true
     }
    },
    {
@@ -4033,13 +4279,15 @@
      "ate": 2,
      "odd": 2.7,
      "chance": 0.352,
-     "ev": -0.051
+     "ev": -0.051,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.26,
      "chance": 0.766,
-     "ev": -0.034
+     "ev": -0.034,
+     "saiu": true
     }
    },
    {
@@ -4052,13 +4300,15 @@
      "ate": 2,
      "odd": 3.05,
      "chance": 0.332,
-     "ev": 0.013
+     "ev": 0.013,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.37,
      "chance": 0.741,
-     "ev": 0.015
+     "ev": 0.015,
+     "saiu": true
     }
    },
    {
@@ -4071,13 +4321,15 @@
      "ate": 2,
      "odd": 3.05,
      "chance": 0.312,
-     "ev": -0.048
+     "ev": -0.048,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.37,
      "chance": 0.705,
-     "ev": -0.034
+     "ev": -0.034,
+     "saiu": true
     }
    },
    {
@@ -4090,13 +4342,15 @@
      "ate": 2,
      "odd": 3.3,
      "chance": 0.289,
-     "ev": -0.046
+     "ev": -0.046,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.47,
      "chance": 0.673,
-     "ev": -0.011
+     "ev": -0.011,
+     "saiu": false
     }
    },
    {
@@ -4109,13 +4363,15 @@
      "ate": 2,
      "odd": 3.6,
      "chance": 0.268,
-     "ev": -0.036
+     "ev": -0.036,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.53,
      "chance": 0.638,
-     "ev": -0.024
+     "ev": -0.024,
+     "saiu": false
     }
    },
    {
@@ -4128,13 +4384,15 @@
      "ate": 2,
      "odd": 3.9,
      "chance": 0.243,
-     "ev": -0.051
+     "ev": -0.051,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.61,
      "chance": 0.589,
-     "ev": -0.052
+     "ev": -0.052,
+     "saiu": false
     }
    },
    {
@@ -4147,13 +4405,15 @@
      "ate": 2,
      "odd": 4.2,
      "chance": 0.22,
-     "ev": -0.074
+     "ev": -0.074,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.74,
      "chance": 0.54,
-     "ev": -0.06
+     "ev": -0.06,
+     "saiu": false
     }
    },
    {
@@ -4166,13 +4426,15 @@
      "ate": 2,
      "odd": 4.7,
      "chance": 0.194,
-     "ev": -0.086
+     "ev": -0.086,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.89,
      "chance": 0.484,
-     "ev": -0.084
+     "ev": -0.084,
+     "saiu": false
     }
    },
    {
@@ -4185,13 +4447,15 @@
      "ate": 2,
      "odd": 5.2,
      "chance": 0.17,
-     "ev": -0.115
+     "ev": -0.115,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 2.15,
      "chance": 0.419,
-     "ev": -0.098
+     "ev": -0.098,
+     "saiu": false
     }
    },
    {
@@ -4204,13 +4468,15 @@
      "ate": 2,
      "odd": 5.5,
      "chance": 0.145,
-     "ev": -0.201
+     "ev": -0.201,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 2.25,
      "chance": 0.363,
-     "ev": -0.184
+     "ev": -0.184,
+     "saiu": false
     }
    },
    {
@@ -4223,13 +4489,15 @@
      "ate": 2,
      "odd": 6.5,
      "chance": 0.117,
-     "ev": -0.241
+     "ev": -0.241,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.276,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -4242,17 +4510,23 @@
      "ate": 3,
      "odd": 9.5,
      "chance": 0.087,
-     "ev": -0.171
+     "ev": -0.171,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.183,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 4,
+   "canto": 3
+  }
  },
  {
   "evento_id": "k1028142908",
@@ -4276,13 +4550,15 @@
      "ate": 0,
      "odd": 2.75,
      "chance": 0.385,
-     "ev": 0.059
+     "ev": 0.059,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.2,
      "chance": 0.799,
-     "ev": -0.041
+     "ev": -0.041,
+     "saiu": false
     }
    },
    {
@@ -4295,13 +4571,15 @@
      "ate": 0,
      "odd": 2.75,
      "chance": 0.365,
-     "ev": 0.002
+     "ev": 0.002,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.2,
      "chance": 0.775,
-     "ev": -0.07
+     "ev": -0.07,
+     "saiu": false
     }
    },
    {
@@ -4314,13 +4592,15 @@
      "ate": 0,
      "odd": 2.9,
      "chance": 0.345,
-     "ev": 0.002
+     "ev": 0.002,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.25,
      "chance": 0.758,
-     "ev": -0.052
+     "ev": -0.052,
+     "saiu": false
     }
    },
    {
@@ -4333,13 +4613,15 @@
      "ate": 0,
      "odd": 3.15,
      "chance": 0.324,
-     "ev": 0.019
+     "ev": 0.019,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.3,
      "chance": 0.727,
-     "ev": -0.055
+     "ev": -0.055,
+     "saiu": false
     }
    },
    {
@@ -4352,13 +4634,15 @@
      "ate": 0,
      "odd": 3.4,
      "chance": 0.303,
-     "ev": 0.031
+     "ev": 0.031,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.37,
      "chance": 0.698,
-     "ev": -0.044
+     "ev": -0.044,
+     "saiu": false
     }
    },
    {
@@ -4371,13 +4655,15 @@
      "ate": 0,
      "odd": 3.5,
      "chance": 0.28,
-     "ev": -0.02
+     "ev": -0.02,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.4,
      "chance": 0.651,
-     "ev": -0.089
+     "ev": -0.089,
+     "saiu": false
     }
    },
    {
@@ -4390,13 +4676,15 @@
      "ate": 1,
      "odd": 3.9,
      "chance": 0.27,
-     "ev": 0.054
+     "ev": 0.054,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.49,
      "chance": 0.64,
-     "ev": -0.047
+     "ev": -0.047,
+     "saiu": false
     }
    },
    {
@@ -4409,13 +4697,15 @@
      "ate": 1,
      "odd": 3.9,
      "chance": 0.248,
-     "ev": -0.031
+     "ev": -0.031,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.5,
      "chance": 0.601,
-     "ev": -0.098
+     "ev": -0.098,
+     "saiu": false
     }
    },
    {
@@ -4428,13 +4718,15 @@
      "ate": 1,
      "odd": 4.0,
      "chance": 0.223,
-     "ev": -0.107
+     "ev": -0.107,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.55,
      "chance": 0.548,
-     "ev": -0.151
+     "ev": -0.151,
+     "saiu": false
     }
    },
    {
@@ -4447,13 +4739,15 @@
      "ate": 1,
      "odd": 4.5,
      "chance": 0.2,
-     "ev": -0.1
+     "ev": -0.1,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.7,
      "chance": 0.494,
-     "ev": -0.16
+     "ev": -0.16,
+     "saiu": false
     }
    },
    {
@@ -4466,13 +4760,15 @@
      "ate": 1,
      "odd": 4.7,
      "chance": 0.176,
-     "ev": -0.173
+     "ev": -0.173,
+     "saiu": true
     },
     "canto": {
      "ate": 2,
      "odd": 1.8,
      "chance": 0.439,
-     "ev": -0.209
+     "ev": -0.209,
+     "saiu": false
     }
    },
    {
@@ -4485,13 +4781,15 @@
      "ate": 2,
      "odd": null,
      "chance": 0.151,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": null,
      "chance": 0.369,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -4504,13 +4802,15 @@
      "ate": 2,
      "odd": 6.4,
      "chance": 0.126,
-     "ev": -0.196
+     "ev": -0.196,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": 2.48,
      "chance": 0.307,
-     "ev": -0.239
+     "ev": -0.239,
+     "saiu": false
     }
    },
    {
@@ -4523,13 +4823,15 @@
      "ate": 2,
      "odd": 7.0,
      "chance": 0.108,
-     "ev": -0.243
+     "ev": -0.243,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": null,
      "chance": 0.249,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -4542,17 +4844,23 @@
      "ate": 2,
      "odd": 8.0,
      "chance": 0.078,
-     "ev": -0.373
+     "ev": -0.373,
+     "saiu": false
     },
     "canto": {
      "ate": 2,
      "odd": null,
      "chance": 0.153,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 2
+  }
  },
  {
   "evento_id": "k1028142859",
@@ -4576,13 +4884,15 @@
      "ate": 0,
      "odd": 2.43,
      "chance": 0.387,
-     "ev": -0.059
+     "ev": -0.059,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.16,
      "chance": 0.802,
-     "ev": -0.07
+     "ev": -0.07,
+     "saiu": true
     }
    },
    {
@@ -4595,13 +4905,15 @@
      "ate": 0,
      "odd": 2.43,
      "chance": 0.369,
-     "ev": -0.104
+     "ev": -0.104,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.16,
      "chance": 0.78,
-     "ev": -0.095
+     "ev": -0.095,
+     "saiu": true
     }
    },
    {
@@ -4614,13 +4926,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.348,
-     "ev": -0.114
+     "ev": -0.114,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.2,
      "chance": 0.761,
-     "ev": -0.087
+     "ev": -0.087,
+     "saiu": true
     }
    },
    {
@@ -4633,13 +4947,15 @@
      "ate": 0,
      "odd": 2.7,
      "chance": 0.328,
-     "ev": -0.114
+     "ev": -0.114,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.21,
      "chance": 0.734,
-     "ev": -0.112
+     "ev": -0.112,
+     "saiu": true
     }
    },
    {
@@ -4652,13 +4968,15 @@
      "ate": 0,
      "odd": 2.85,
      "chance": 0.306,
-     "ev": -0.129
+     "ev": -0.129,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.28,
      "chance": 0.701,
-     "ev": -0.103
+     "ev": -0.103,
+     "saiu": true
     }
    },
    {
@@ -4671,13 +4989,15 @@
      "ate": 0,
      "odd": 2.95,
      "chance": 0.285,
-     "ev": -0.16
+     "ev": -0.16,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.29,
      "chance": 0.659,
-     "ev": -0.15
+     "ev": -0.15,
+     "saiu": true
     }
    },
    {
@@ -4690,13 +5010,15 @@
      "ate": 0,
      "odd": 3.05,
      "chance": 0.266,
-     "ev": -0.19
+     "ev": -0.19,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.36,
      "chance": 0.631,
-     "ev": -0.142
+     "ev": -0.142,
+     "saiu": true
     }
    },
    {
@@ -4709,13 +5031,15 @@
      "ate": 0,
      "odd": 3.4,
      "chance": 0.246,
-     "ev": -0.164
+     "ev": -0.164,
+     "saiu": true
     },
     "canto": {
      "ate": 6,
      "odd": 1.42,
      "chance": 0.597,
-     "ev": -0.153
+     "ev": -0.153,
+     "saiu": false
     }
    },
    {
@@ -4728,13 +5052,15 @@
      "ate": 0,
      "odd": 3.4,
      "chance": 0.221,
-     "ev": -0.249
+     "ev": -0.249,
+     "saiu": true
     },
     "canto": {
      "ate": 6,
      "odd": 1.42,
      "chance": 0.542,
-     "ev": -0.23
+     "ev": -0.23,
+     "saiu": false
     }
    },
    {
@@ -4747,13 +5073,15 @@
      "ate": 1,
      "odd": 4.3,
      "chance": 0.2,
-     "ev": -0.14
+     "ev": -0.14,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.66,
      "chance": 0.494,
-     "ev": -0.18
+     "ev": -0.18,
+     "saiu": false
     }
    },
    {
@@ -4766,13 +5094,15 @@
      "ate": 1,
      "odd": 4.5,
      "chance": 0.187,
-     "ev": -0.16
+     "ev": -0.16,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.77,
      "chance": 0.466,
-     "ev": -0.176
+     "ev": -0.176,
+     "saiu": false
     }
    },
    {
@@ -4785,13 +5115,15 @@
      "ate": 1,
      "odd": 4.7,
      "chance": 0.162,
-     "ev": -0.238
+     "ev": -0.238,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.85,
      "chance": 0.398,
-     "ev": -0.263
+     "ev": -0.263,
+     "saiu": false
     }
    },
    {
@@ -4804,13 +5136,15 @@
      "ate": 1,
      "odd": 5.3,
      "chance": 0.134,
-     "ev": -0.289
+     "ev": -0.289,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.332,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -4823,13 +5157,15 @@
      "ate": 1,
      "odd": 5.5,
      "chance": 0.108,
-     "ev": -0.405
+     "ev": -0.405,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.249,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -4842,17 +5178,23 @@
      "ate": 1,
      "odd": 6.25,
      "chance": 0.078,
-     "ev": -0.51
+     "ev": -0.51,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.153,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 6
+  }
  },
  {
   "evento_id": "k1028142889",
@@ -4876,13 +5218,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.387,
-     "ev": -0.013
+     "ev": -0.013,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.2,
      "chance": 0.802,
-     "ev": -0.038
+     "ev": -0.038,
+     "saiu": true
     }
    },
    {
@@ -4895,13 +5239,15 @@
      "ate": 0,
      "odd": 2.75,
      "chance": 0.369,
-     "ev": 0.014
+     "ev": 0.014,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.24,
      "chance": 0.78,
-     "ev": -0.033
+     "ev": -0.033,
+     "saiu": true
     }
    },
    {
@@ -4914,13 +5260,15 @@
      "ate": 0,
      "odd": 2.8,
      "chance": 0.348,
-     "ev": -0.027
+     "ev": -0.027,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.761,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -4933,13 +5281,15 @@
      "ate": 0,
      "odd": 2.9,
      "chance": 0.328,
-     "ev": -0.049
+     "ev": -0.049,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.28,
      "chance": 0.734,
-     "ev": -0.061
+     "ev": -0.061,
+     "saiu": true
     }
    },
    {
@@ -4952,13 +5302,15 @@
      "ate": 0,
      "odd": 3.0,
      "chance": 0.306,
-     "ev": -0.083
+     "ev": -0.083,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.32,
      "chance": 0.701,
-     "ev": -0.074
+     "ev": -0.074,
+     "saiu": true
     }
    },
    {
@@ -4971,13 +5323,15 @@
      "ate": 0,
      "odd": 3.1,
      "chance": 0.285,
-     "ev": -0.118
+     "ev": -0.118,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.37,
      "chance": 0.659,
-     "ev": -0.097
+     "ev": -0.097,
+     "saiu": true
     }
    },
    {
@@ -4990,13 +5344,15 @@
      "ate": 0,
      "odd": 3.35,
      "chance": 0.261,
-     "ev": -0.126
+     "ev": -0.126,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.43,
      "chance": 0.622,
-     "ev": -0.111
+     "ev": -0.111,
+     "saiu": true
     }
    },
    {
@@ -5009,13 +5365,15 @@
      "ate": 0,
      "odd": 3.7,
      "chance": 0.239,
-     "ev": -0.117
+     "ev": -0.117,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.52,
      "chance": 0.582,
-     "ev": -0.116
+     "ev": -0.116,
+     "saiu": true
     }
    },
    {
@@ -5028,13 +5386,15 @@
      "ate": 0,
      "odd": 3.9,
      "chance": 0.213,
-     "ev": -0.169
+     "ev": -0.169,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.58,
      "chance": 0.525,
-     "ev": -0.17
+     "ev": -0.17,
+     "saiu": true
     }
    },
    {
@@ -5047,13 +5407,15 @@
      "ate": 0,
      "odd": 4.2,
      "chance": 0.189,
-     "ev": -0.204
+     "ev": -0.204,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.77,
      "chance": 0.469,
-     "ev": -0.17
+     "ev": -0.17,
+     "saiu": true
     }
    },
    {
@@ -5066,13 +5428,15 @@
      "ate": 0,
      "odd": 4.7,
      "chance": 0.168,
-     "ev": -0.211
+     "ev": -0.211,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.88,
      "chance": 0.419,
-     "ev": -0.213
+     "ev": -0.213,
+     "saiu": true
     }
    },
    {
@@ -5085,13 +5449,15 @@
      "ate": 0,
      "odd": 4.8,
      "chance": 0.143,
-     "ev": -0.314
+     "ev": -0.314,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.95,
      "chance": 0.345,
-     "ev": -0.326
+     "ev": -0.326,
+     "saiu": true
     }
    },
    {
@@ -5104,13 +5470,15 @@
      "ate": 0,
      "odd": 5.5,
      "chance": 0.12,
-     "ev": -0.34
+     "ev": -0.34,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 2.2,
      "chance": 0.29,
-     "ev": -0.362
+     "ev": -0.362,
+     "saiu": true
     }
    },
    {
@@ -5123,13 +5491,15 @@
      "ate": 0,
      "odd": 6.25,
      "chance": 0.091,
-     "ev": -0.434
+     "ev": -0.434,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.193,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5142,17 +5512,23 @@
      "ate": 0,
      "odd": 7.0,
      "chance": 0.06,
-     "ev": -0.579
+     "ev": -0.579,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.09,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 0,
+   "canto": 5
+  }
  },
  {
   "evento_id": "k1028142890",
@@ -5176,13 +5552,15 @@
      "ate": 1,
      "odd": 2.02,
      "chance": 0.397,
-     "ev": -0.198
+     "ev": -0.198,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.813,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5195,13 +5573,15 @@
      "ate": 1,
      "odd": 2.16,
      "chance": 0.379,
-     "ev": -0.182
+     "ev": -0.182,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.793,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5214,13 +5594,15 @@
      "ate": 1,
      "odd": 2.25,
      "chance": 0.358,
-     "ev": -0.194
+     "ev": -0.194,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.775,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5233,13 +5615,15 @@
      "ate": 1,
      "odd": 2.43,
      "chance": 0.339,
-     "ev": -0.177
+     "ev": -0.177,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.749,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5252,13 +5636,15 @@
      "ate": 1,
      "odd": 2.6,
      "chance": 0.317,
-     "ev": -0.177
+     "ev": -0.177,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.25,
      "chance": 0.719,
-     "ev": -0.102
+     "ev": -0.102,
+     "saiu": true
     }
    },
    {
@@ -5271,13 +5657,15 @@
      "ate": 1,
      "odd": 2.6,
      "chance": 0.296,
-     "ev": -0.23
+     "ev": -0.23,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.25,
      "chance": 0.679,
-     "ev": -0.151
+     "ev": -0.151,
+     "saiu": true
     }
    },
    {
@@ -5290,13 +5678,15 @@
      "ate": 1,
      "odd": 2.88,
      "chance": 0.275,
-     "ev": -0.208
+     "ev": -0.208,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.33,
      "chance": 0.648,
-     "ev": -0.138
+     "ev": -0.138,
+     "saiu": true
     }
    },
    {
@@ -5309,13 +5699,15 @@
      "ate": 1,
      "odd": 2.88,
      "chance": 0.251,
-     "ev": -0.278
+     "ev": -0.278,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.33,
      "chance": 0.606,
-     "ev": -0.194
+     "ev": -0.194,
+     "saiu": true
     }
    },
    {
@@ -5328,13 +5720,15 @@
      "ate": 1,
      "odd": 3.35,
      "chance": 0.228,
-     "ev": -0.235
+     "ev": -0.235,
+     "saiu": true
     },
     "canto": {
      "ate": 4,
      "odd": 1.47,
      "chance": 0.558,
-     "ev": -0.179
+     "ev": -0.179,
+     "saiu": true
     }
    },
    {
@@ -5347,13 +5741,15 @@
      "ate": 1,
      "odd": 3.4,
      "chance": 0.203,
-     "ev": -0.311
+     "ev": -0.311,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": null,
      "chance": 0.5,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5366,13 +5762,15 @@
      "ate": 1,
      "odd": 3.55,
      "chance": 0.179,
-     "ev": -0.366
+     "ev": -0.366,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.58,
      "chance": 0.446,
-     "ev": -0.295
+     "ev": -0.295,
+     "saiu": true
     }
    },
    {
@@ -5385,13 +5783,15 @@
      "ate": 1,
      "odd": 4.1,
      "chance": 0.151,
-     "ev": -0.38
+     "ev": -0.38,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.75,
      "chance": 0.369,
-     "ev": -0.355
+     "ev": -0.355,
+     "saiu": true
     }
    },
    {
@@ -5404,13 +5804,15 @@
      "ate": 1,
      "odd": 4.6,
      "chance": 0.126,
-     "ev": -0.422
+     "ev": -0.422,
+     "saiu": true
     },
     "canto": {
      "ate": 5,
      "odd": 1.93,
      "chance": 0.307,
-     "ev": -0.407
+     "ev": -0.407,
+     "saiu": true
     }
    },
    {
@@ -5423,13 +5825,15 @@
      "ate": 1,
      "odd": 5.5,
      "chance": 0.099,
-     "ev": -0.453
+     "ev": -0.453,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.222,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -5442,17 +5846,23 @@
      "ate": 1,
      "odd": 7.0,
      "chance": 0.066,
-     "ev": -0.536
+     "ev": -0.536,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.112,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 7
+  }
  },
  {
   "evento_id": "k1028142879",
@@ -5476,13 +5886,15 @@
      "ate": 0,
      "odd": 2.45,
      "chance": 0.385,
-     "ev": -0.057
+     "ev": -0.057,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.799,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -5495,13 +5907,15 @@
      "ate": 0,
      "odd": 2.63,
      "chance": 0.365,
-     "ev": -0.041
+     "ev": -0.041,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.14,
      "chance": 0.775,
-     "ev": -0.117
+     "ev": -0.117,
+     "saiu": false
     }
    },
    {
@@ -5514,13 +5928,15 @@
      "ate": 0,
      "odd": 2.63,
      "chance": 0.345,
-     "ev": -0.091
+     "ev": -0.091,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.14,
      "chance": 0.758,
-     "ev": -0.135
+     "ev": -0.135,
+     "saiu": false
     }
    },
    {
@@ -5533,13 +5949,15 @@
      "ate": 0,
      "odd": 2.8,
      "chance": 0.368,
-     "ev": 0.031
+     "ev": 0.031,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.19,
      "chance": 0.788,
-     "ev": -0.062
+     "ev": -0.062,
+     "saiu": false
     }
    },
    {
@@ -5552,13 +5970,15 @@
      "ate": 0,
      "odd": 2.95,
      "chance": 0.366,
-     "ev": 0.08
+     "ev": 0.08,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.23,
      "chance": 0.786,
-     "ev": -0.033
+     "ev": -0.033,
+     "saiu": false
     }
    },
    {
@@ -5571,13 +5991,15 @@
      "ate": 0,
      "odd": 3.1,
      "chance": 0.364,
-     "ev": 0.127
+     "ev": 0.127,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.27,
      "chance": 0.779,
-     "ev": -0.011
+     "ev": -0.011,
+     "saiu": false
     }
    },
    {
@@ -5590,13 +6012,15 @@
      "ate": 0,
      "odd": 3.45,
      "chance": 0.361,
-     "ev": 0.247
+     "ev": 0.247,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.37,
      "chance": 0.78,
-     "ev": 0.068
+     "ev": 0.068,
+     "saiu": false
     }
    },
    {
@@ -5609,13 +6033,15 @@
      "ate": 0,
      "odd": 3.45,
      "chance": 0.261,
-     "ev": -0.101
+     "ev": -0.101,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.38,
      "chance": 0.625,
-     "ev": -0.138
+     "ev": -0.138,
+     "saiu": false
     }
    },
    {
@@ -5628,13 +6054,15 @@
      "ate": 0,
      "odd": 4.0,
      "chance": 0.236,
-     "ev": -0.057
+     "ev": -0.057,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.53,
      "chance": 0.574,
-     "ev": -0.122
+     "ev": -0.122,
+     "saiu": false
     }
    },
    {
@@ -5647,13 +6075,15 @@
      "ate": 0,
      "odd": 3.9,
      "chance": 0.213,
-     "ev": -0.17
+     "ev": -0.17,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.52,
      "chance": 0.523,
-     "ev": -0.204
+     "ev": -0.204,
+     "saiu": false
     }
    },
    {
@@ -5666,13 +6096,15 @@
      "ate": 0,
      "odd": 4.3,
      "chance": 0.187,
-     "ev": -0.198
+     "ev": -0.198,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.65,
      "chance": 0.466,
-     "ev": -0.232
+     "ev": -0.232,
+     "saiu": false
     }
    },
    {
@@ -5685,13 +6117,15 @@
      "ate": 0,
      "odd": 4.8,
      "chance": 0.162,
-     "ev": -0.222
+     "ev": -0.222,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.82,
      "chance": 0.398,
-     "ev": -0.275
+     "ev": -0.275,
+     "saiu": false
     }
    },
    {
@@ -5704,13 +6138,15 @@
      "ate": 0,
      "odd": 5.1,
      "chance": 0.137,
-     "ev": -0.301
+     "ev": -0.301,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.9,
      "chance": 0.34,
-     "ev": -0.355
+     "ev": -0.355,
+     "saiu": false
     }
    },
    {
@@ -5723,13 +6159,15 @@
      "ate": 0,
      "odd": 6.1,
      "chance": 0.108,
-     "ev": -0.34
+     "ev": -0.34,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.249,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -5742,17 +6180,23 @@
      "ate": 0,
      "odd": 6.75,
      "chance": 0.075,
-     "ev": -0.491
+     "ev": -0.491,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.143,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 0,
+   "canto": 3
+  }
  },
  {
   "evento_id": "k1028142900",
@@ -5776,13 +6220,15 @@
      "ate": 1,
      "odd": 2.02,
      "chance": 0.397,
-     "ev": -0.198
+     "ev": -0.198,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.813,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5795,13 +6241,15 @@
      "ate": 1,
      "odd": 2.16,
      "chance": 0.379,
-     "ev": -0.182
+     "ev": -0.182,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.17,
      "chance": 0.793,
-     "ev": -0.072
+     "ev": -0.072,
+     "saiu": true
     }
    },
    {
@@ -5814,13 +6262,15 @@
      "ate": 1,
      "odd": 2.3,
      "chance": 0.358,
-     "ev": -0.176
+     "ev": -0.176,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.21,
      "chance": 0.775,
-     "ev": -0.062
+     "ev": -0.062,
+     "saiu": true
     }
    },
    {
@@ -5833,13 +6283,15 @@
      "ate": 1,
      "odd": 2.5,
      "chance": 0.339,
-     "ev": -0.153
+     "ev": -0.153,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.25,
      "chance": 0.749,
-     "ev": -0.064
+     "ev": -0.064,
+     "saiu": true
     }
    },
    {
@@ -5852,13 +6304,15 @@
      "ate": 1,
      "odd": null,
      "chance": 0.317,
-     "ev": null
+     "ev": null,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.719,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -5871,13 +6325,15 @@
      "ate": 1,
      "odd": 2.75,
      "chance": 0.296,
-     "ev": -0.185
+     "ev": -0.185,
+     "saiu": true
     },
     "canto": {
      "ate": 3,
      "odd": 1.34,
      "chance": 0.679,
-     "ev": -0.09
+     "ev": -0.09,
+     "saiu": true
     }
    },
    {
@@ -5890,13 +6346,15 @@
      "ate": 2,
      "odd": 3.15,
      "chance": 0.27,
-     "ev": -0.148
+     "ev": -0.148,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.43,
      "chance": 0.64,
-     "ev": -0.085
+     "ev": -0.085,
+     "saiu": true
     }
    },
    {
@@ -5909,13 +6367,15 @@
      "ate": 2,
      "odd": 3.2,
      "chance": 0.258,
-     "ev": -0.174
+     "ev": -0.174,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.45,
      "chance": 0.62,
-     "ev": -0.101
+     "ev": -0.101,
+     "saiu": true
     }
    },
    {
@@ -5928,13 +6388,15 @@
      "ate": 2,
      "odd": 3.2,
      "chance": 0.233,
-     "ev": -0.253
+     "ev": -0.253,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.45,
      "chance": 0.569,
-     "ev": -0.175
+     "ev": -0.175,
+     "saiu": true
     }
    },
    {
@@ -5947,13 +6409,15 @@
      "ate": 2,
      "odd": 3.7,
      "chance": 0.21,
-     "ev": -0.222
+     "ev": -0.222,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.62,
      "chance": 0.518,
-     "ev": -0.161
+     "ev": -0.161,
+     "saiu": true
     }
    },
    {
@@ -5966,13 +6430,15 @@
      "ate": 2,
      "odd": 4.0,
      "chance": 0.187,
-     "ev": -0.254
+     "ev": -0.254,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.73,
      "chance": 0.466,
-     "ev": -0.195
+     "ev": -0.195,
+     "saiu": true
     }
    },
    {
@@ -5985,13 +6451,15 @@
      "ate": 2,
      "odd": 4.4,
      "chance": 0.159,
-     "ev": -0.299
+     "ev": -0.299,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 1.85,
      "chance": 0.391,
-     "ev": -0.277
+     "ev": -0.277,
+     "saiu": true
     }
    },
    {
@@ -6004,13 +6472,15 @@
      "ate": 2,
      "odd": 4.9,
      "chance": 0.134,
-     "ev": -0.343
+     "ev": -0.343,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": 2.08,
      "chance": 0.332,
-     "ev": -0.31
+     "ev": -0.31,
+     "saiu": true
     }
    },
    {
@@ -6023,13 +6493,15 @@
      "ate": 2,
      "odd": 5.8,
      "chance": 0.105,
-     "ev": -0.39
+     "ev": -0.39,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.24,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6042,17 +6514,23 @@
      "ate": 2,
      "odd": 6.5,
      "chance": 0.072,
-     "ev": -0.53
+     "ev": -0.53,
+     "saiu": false
     },
     "canto": {
      "ate": 3,
      "odd": null,
      "chance": 0.133,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 4
+  }
  },
  {
   "evento_id": "k1028142907",
@@ -6076,13 +6554,15 @@
      "ate": 0,
      "odd": 2.02,
      "chance": 0.434,
-     "ev": -0.124
+     "ev": -0.124,
+     "saiu": true
     },
     "canto": {
      "ate": 18,
      "odd": 1.09,
      "chance": 0.807,
-     "ev": -0.121
+     "ev": -0.121,
+     "saiu": true
     }
    },
    {
@@ -6095,13 +6575,15 @@
      "ate": 0,
      "odd": 2.1,
      "chance": 0.412,
-     "ev": -0.135
+     "ev": -0.135,
+     "saiu": true
     },
     "canto": {
      "ate": 18,
      "odd": 1.1,
      "chance": 0.785,
-     "ev": -0.137
+     "ev": -0.137,
+     "saiu": true
     }
    },
    {
@@ -6114,13 +6596,15 @@
      "ate": 0,
      "odd": 2.15,
      "chance": 0.391,
-     "ev": -0.158
+     "ev": -0.158,
+     "saiu": true
     },
     "canto": {
      "ate": 18,
      "odd": 1.12,
      "chance": 0.764,
-     "ev": -0.144
+     "ev": -0.144,
+     "saiu": true
     }
    },
    {
@@ -6133,13 +6617,15 @@
      "ate": 0,
      "odd": 2.25,
      "chance": 0.37,
-     "ev": -0.167
+     "ev": -0.167,
+     "saiu": true
     },
     "canto": {
      "ate": 18,
      "odd": 1.12,
      "chance": 0.737,
-     "ev": -0.174
+     "ev": -0.174,
+     "saiu": true
     }
    },
    {
@@ -6152,13 +6638,15 @@
      "ate": 0,
      "odd": 2.4,
      "chance": 0.348,
-     "ev": -0.164
+     "ev": -0.164,
+     "saiu": true
     },
     "canto": {
      "ate": 19,
      "odd": 1.14,
      "chance": 0.699,
-     "ev": -0.203
+     "ev": -0.203,
+     "saiu": true
     }
    },
    {
@@ -6171,13 +6659,15 @@
      "ate": 0,
      "odd": 2.5,
      "chance": 0.323,
-     "ev": -0.192
+     "ev": -0.192,
+     "saiu": true
     },
     "canto": {
      "ate": 20,
      "odd": 1.18,
      "chance": 0.66,
-     "ev": -0.221
+     "ev": -0.221,
+     "saiu": true
     }
    },
    {
@@ -6190,13 +6680,15 @@
      "ate": 0,
      "odd": 2.8,
      "chance": 0.3,
-     "ev": -0.161
+     "ev": -0.161,
+     "saiu": true
     },
     "canto": {
      "ate": 20,
      "odd": 1.22,
      "chance": 0.627,
-     "ev": -0.235
+     "ev": -0.235,
+     "saiu": true
     }
    },
    {
@@ -6209,13 +6701,15 @@
      "ate": 0,
      "odd": 2.9,
      "chance": 0.275,
-     "ev": -0.201
+     "ev": -0.201,
+     "saiu": true
     },
     "canto": {
      "ate": 20,
      "odd": 1.26,
      "chance": 0.594,
-     "ev": -0.252
+     "ev": -0.252,
+     "saiu": true
     }
    },
    {
@@ -6228,13 +6722,15 @@
      "ate": 1,
      "odd": 3.35,
      "chance": 0.259,
-     "ev": -0.132
+     "ev": -0.132,
+     "saiu": true
     },
     "canto": {
      "ate": 20,
      "odd": 1.42,
      "chance": 0.583,
-     "ev": -0.173
+     "ev": -0.173,
+     "saiu": true
     }
    },
    {
@@ -6247,13 +6743,15 @@
      "ate": 1,
      "odd": 3.3,
      "chance": 0.24,
-     "ev": -0.209
+     "ev": -0.209,
+     "saiu": true
     },
     "canto": {
      "ate": 20,
      "odd": null,
      "chance": 0.534,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6266,13 +6764,15 @@
      "ate": 1,
      "odd": 3.8,
      "chance": 0.179,
-     "ev": -0.318
+     "ev": -0.318,
+     "saiu": true
     },
     "canto": {
      "ate": 20,
      "odd": null,
      "chance": 0.401,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6285,17 +6785,23 @@
      "ate": 2,
      "odd": 16.0,
      "chance": 0.039,
-     "ev": -0.374
+     "ev": -0.374,
+     "saiu": false
     },
     "canto": {
      "ate": 20,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 21
+  }
  },
  {
   "evento_id": "k1028072769",
@@ -6319,13 +6825,15 @@
      "ate": 1,
      "odd": 1.91,
      "chance": 0.449,
-     "ev": -0.142
+     "ev": -0.142,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.12,
      "chance": 0.825,
-     "ev": -0.076
+     "ev": -0.076,
+     "saiu": true
     }
    },
    {
@@ -6338,13 +6846,15 @@
      "ate": 1,
      "odd": 2.0,
      "chance": 0.43,
-     "ev": -0.139
+     "ev": -0.139,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.14,
      "chance": 0.808,
-     "ev": -0.079
+     "ev": -0.079,
+     "saiu": true
     }
    },
    {
@@ -6357,13 +6867,15 @@
      "ate": 1,
      "odd": 2.14,
      "chance": 0.408,
-     "ev": -0.127
+     "ev": -0.127,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.17,
      "chance": 0.787,
-     "ev": -0.079
+     "ev": -0.079,
+     "saiu": true
     }
    },
    {
@@ -6376,13 +6888,15 @@
      "ate": 1,
      "odd": 2.23,
      "chance": 0.388,
-     "ev": -0.136
+     "ev": -0.136,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.19,
      "chance": 0.763,
-     "ev": -0.093
+     "ev": -0.093,
+     "saiu": true
     }
    },
    {
@@ -6395,13 +6909,15 @@
      "ate": 1,
      "odd": 2.23,
      "chance": 0.366,
-     "ev": -0.183
+     "ev": -0.183,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.19,
      "chance": 0.728,
-     "ev": -0.134
+     "ev": -0.134,
+     "saiu": true
     }
    },
    {
@@ -6414,13 +6930,15 @@
      "ate": 1,
      "odd": 2.45,
      "chance": 0.344,
-     "ev": -0.156
+     "ev": -0.156,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.26,
      "chance": 0.697,
-     "ev": -0.121
+     "ev": -0.121,
+     "saiu": true
     }
    },
    {
@@ -6433,13 +6951,15 @@
      "ate": 1,
      "odd": 2.7,
      "chance": 0.322,
-     "ev": -0.131
+     "ev": -0.131,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.32,
      "chance": 0.668,
-     "ev": -0.119
+     "ev": -0.119,
+     "saiu": true
     }
    },
    {
@@ -6452,13 +6972,15 @@
      "ate": 1,
      "odd": 2.9,
      "chance": 0.298,
-     "ev": -0.135
+     "ev": -0.135,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.37,
      "chance": 0.638,
-     "ev": -0.126
+     "ev": -0.126,
+     "saiu": true
     }
    },
    {
@@ -6471,13 +6993,15 @@
      "ate": 1,
      "odd": 3.05,
      "chance": 0.274,
-     "ev": -0.165
+     "ev": -0.165,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.43,
      "chance": 0.612,
-     "ev": -0.125
+     "ev": -0.125,
+     "saiu": true
     }
    },
    {
@@ -6490,13 +7014,15 @@
      "ate": 1,
      "odd": 3.25,
      "chance": 0.249,
-     "ev": -0.192
+     "ev": -0.192,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.554,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6509,13 +7035,15 @@
      "ate": 1,
      "odd": 3.75,
      "chance": 0.223,
-     "ev": -0.165
+     "ev": -0.165,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.503,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6528,13 +7056,15 @@
      "ate": 1,
      "odd": 4.0,
      "chance": 0.189,
-     "ev": -0.243
+     "ev": -0.243,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.426,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6547,13 +7077,15 @@
      "ate": 1,
      "odd": 6.0,
      "chance": 0.113,
-     "ev": -0.323
+     "ev": -0.323,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.328,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6566,13 +7098,15 @@
      "ate": 1,
      "odd": 7.5,
      "chance": 0.077,
-     "ev": -0.425
+     "ev": -0.425,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -6585,17 +7119,23 @@
      "ate": 1,
      "odd": 9.0,
      "chance": 0.039,
-     "ev": -0.648
+     "ev": -0.648,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 9
+  }
  },
  {
   "evento_id": "k1028142884",
@@ -6619,13 +7159,15 @@
      "ate": 1,
      "odd": 1.67,
      "chance": 0.438,
-     "ev": -0.268
+     "ev": -0.268,
+     "saiu": false
     },
     "canto": {
      "ate": 11,
      "odd": 1.08,
      "chance": 0.812,
-     "ev": -0.123
+     "ev": -0.123,
+     "saiu": true
     }
    },
    {
@@ -6638,13 +7180,15 @@
      "ate": 1,
      "odd": 1.72,
      "chance": 0.416,
-     "ev": -0.284
+     "ev": -0.284,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.09,
      "chance": 0.791,
-     "ev": -0.138
+     "ev": -0.138,
+     "saiu": true
     }
    },
    {
@@ -6657,13 +7201,15 @@
      "ate": 1,
      "odd": 1.72,
      "chance": 0.396,
-     "ev": -0.318
+     "ev": -0.318,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.1,
      "chance": 0.771,
-     "ev": -0.152
+     "ev": -0.152,
+     "saiu": true
     }
    },
    {
@@ -6676,13 +7222,15 @@
      "ate": 1,
      "odd": 2.0,
      "chance": 0.375,
-     "ev": -0.249
+     "ev": -0.249,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.17,
      "chance": 0.745,
-     "ev": -0.129
+     "ev": -0.129,
+     "saiu": true
     }
    },
    {
@@ -6695,13 +7243,15 @@
      "ate": 1,
      "odd": 2.23,
      "chance": 0.354,
-     "ev": -0.211
+     "ev": -0.211,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.21,
      "chance": 0.707,
-     "ev": -0.144
+     "ev": -0.144,
+     "saiu": true
     }
    },
    {
@@ -6714,13 +7264,15 @@
      "ate": 1,
      "odd": 2.3,
      "chance": 0.329,
-     "ev": -0.244
+     "ev": -0.244,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.23,
      "chance": 0.67,
-     "ev": -0.176
+     "ev": -0.176,
+     "saiu": true
     }
    },
    {
@@ -6733,13 +7285,15 @@
      "ate": 1,
      "odd": 2.4,
      "chance": 0.308,
-     "ev": -0.261
+     "ev": -0.261,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.25,
      "chance": 0.643,
-     "ev": -0.196
+     "ev": -0.196,
+     "saiu": true
     }
    },
    {
@@ -6752,13 +7306,15 @@
      "ate": 1,
      "odd": 2.65,
      "chance": 0.284,
-     "ev": -0.247
+     "ev": -0.247,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.33,
      "chance": 0.611,
-     "ev": -0.187
+     "ev": -0.187,
+     "saiu": true
     }
    },
    {
@@ -6771,13 +7327,15 @@
      "ate": 1,
      "odd": 3.05,
      "chance": 0.259,
-     "ev": -0.21
+     "ev": -0.21,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.47,
      "chance": 0.583,
-     "ev": -0.144
+     "ev": -0.144,
+     "saiu": true
     }
    },
    {
@@ -6790,13 +7348,15 @@
      "ate": 1,
      "odd": 3.05,
      "chance": 0.233,
-     "ev": -0.288
+     "ev": -0.288,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.47,
      "chance": 0.52,
-     "ev": -0.235
+     "ev": -0.235,
+     "saiu": true
     }
    },
    {
@@ -6809,13 +7369,15 @@
      "ate": 1,
      "odd": 3.55,
      "chance": 0.204,
-     "ev": -0.277
+     "ev": -0.277,
+     "saiu": false
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.458,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6828,17 +7390,23 @@
      "ate": 1,
      "odd": 10.5,
      "chance": 0.039,
-     "ev": -0.589
+     "ev": -0.589,
+     "saiu": false
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 1,
+   "canto": 16
+  }
  },
  {
   "evento_id": "k1028142897",
@@ -6862,13 +7430,15 @@
      "ate": 3,
      "odd": null,
      "chance": 0.465,
-     "ev": null
+     "ev": null,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.842,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -6881,13 +7451,15 @@
      "ate": 3,
      "odd": 2.15,
      "chance": 0.45,
-     "ev": -0.032
+     "ev": -0.032,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.16,
      "chance": 0.832,
-     "ev": -0.035
+     "ev": -0.035,
+     "saiu": true
     }
    },
    {
@@ -6900,13 +7472,15 @@
      "ate": 3,
      "odd": 2.15,
      "chance": 0.431,
-     "ev": -0.073
+     "ev": -0.073,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.816,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -6919,13 +7493,15 @@
      "ate": 3,
      "odd": 2.2,
      "chance": 0.412,
-     "ev": -0.094
+     "ev": -0.094,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.19,
      "chance": 0.795,
-     "ev": -0.054
+     "ev": -0.054,
+     "saiu": false
     }
    },
    {
@@ -6938,13 +7514,15 @@
      "ate": 3,
      "odd": 2.33,
      "chance": 0.389,
-     "ev": -0.094
+     "ev": -0.094,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.21,
      "chance": 0.761,
-     "ev": -0.079
+     "ev": -0.079,
+     "saiu": false
     }
    },
    {
@@ -6957,13 +7535,15 @@
      "ate": 3,
      "odd": 2.45,
      "chance": 0.368,
-     "ev": -0.1
+     "ev": -0.1,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.25,
      "chance": 0.734,
-     "ev": -0.082
+     "ev": -0.082,
+     "saiu": false
     }
    },
    {
@@ -6976,13 +7556,15 @@
      "ate": 3,
      "odd": 2.55,
      "chance": 0.346,
-     "ev": -0.119
+     "ev": -0.119,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.29,
      "chance": 0.708,
-     "ev": -0.086
+     "ev": -0.086,
+     "saiu": false
     }
    },
    {
@@ -6995,13 +7577,15 @@
      "ate": 3,
      "odd": 2.75,
      "chance": 0.32,
-     "ev": -0.119
+     "ev": -0.119,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.36,
      "chance": 0.678,
-     "ev": -0.078
+     "ev": -0.078,
+     "saiu": false
     }
    },
    {
@@ -7014,13 +7598,15 @@
      "ate": 3,
      "odd": 2.95,
      "chance": 0.299,
-     "ev": -0.117
+     "ev": -0.117,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.47,
      "chance": 0.659,
-     "ev": -0.031
+     "ev": -0.031,
+     "saiu": false
     }
    },
    {
@@ -7033,13 +7619,15 @@
      "ate": 3,
      "odd": 3.1,
      "chance": 0.272,
-     "ev": -0.156
+     "ev": -0.156,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.49,
      "chance": 0.603,
-     "ev": -0.102
+     "ev": -0.102,
+     "saiu": false
     }
    },
    {
@@ -7052,13 +7640,15 @@
      "ate": 3,
      "odd": 3.9,
      "chance": 0.215,
-     "ev": -0.163
+     "ev": -0.163,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.489,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7071,13 +7661,15 @@
      "ate": 4,
      "odd": 5.8,
      "chance": 0.148,
-     "ev": -0.144
+     "ev": -0.144,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.411,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7090,13 +7682,15 @@
      "ate": 4,
      "odd": 6.1,
      "chance": 0.113,
-     "ev": -0.312
+     "ev": -0.312,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.328,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7109,13 +7703,15 @@
      "ate": 4,
      "odd": 7.5,
      "chance": 0.077,
-     "ev": -0.425
+     "ev": -0.425,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7128,17 +7724,23 @@
      "ate": 4,
      "odd": 11.0,
      "chance": 0.039,
-     "ev": -0.57
+     "ev": -0.57,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 4,
+   "canto": 8
+  }
  },
  {
   "evento_id": "k1028142889",
@@ -7162,13 +7764,15 @@
      "ate": 0,
      "odd": 2.45,
      "chance": 0.454,
-     "ev": 0.112
+     "ev": 0.112,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.18,
      "chance": 0.83,
-     "ev": -0.02
+     "ev": -0.02,
+     "saiu": false
     }
    },
    {
@@ -7181,13 +7785,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.435,
-     "ev": 0.109
+     "ev": 0.109,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.19,
      "chance": 0.814,
-     "ev": -0.032
+     "ev": -0.032,
+     "saiu": false
     }
    },
    {
@@ -7200,13 +7806,15 @@
      "ate": 0,
      "odd": 2.6,
      "chance": 0.413,
-     "ev": 0.073
+     "ev": 0.073,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.21,
      "chance": 0.793,
-     "ev": -0.04
+     "ev": -0.04,
+     "saiu": false
     }
    },
    {
@@ -7219,13 +7827,15 @@
      "ate": 0,
      "odd": 2.7,
      "chance": 0.393,
-     "ev": 0.06
+     "ev": 0.06,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.27,
      "chance": 0.769,
-     "ev": -0.023
+     "ev": -0.023,
+     "saiu": false
     }
    },
    {
@@ -7238,13 +7848,15 @@
      "ate": 0,
      "odd": 2.85,
      "chance": 0.374,
-     "ev": 0.066
+     "ev": 0.066,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.29,
      "chance": 0.74,
-     "ev": -0.046
+     "ev": -0.046,
+     "saiu": false
     }
    },
    {
@@ -7257,13 +7869,15 @@
      "ate": 0,
      "odd": 3.0,
      "chance": 0.35,
-     "ev": 0.049
+     "ev": 0.049,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.3,
      "chance": 0.706,
-     "ev": -0.082
+     "ev": -0.082,
+     "saiu": false
     }
    },
    {
@@ -7276,13 +7890,15 @@
      "ate": 0,
      "odd": 3.0,
      "chance": 0.327,
-     "ev": -0.019
+     "ev": -0.019,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.3,
      "chance": 0.677,
-     "ev": -0.12
+     "ev": -0.12,
+     "saiu": false
     }
    },
    {
@@ -7295,13 +7911,15 @@
      "ate": 0,
      "odd": 3.45,
      "chance": 0.304,
-     "ev": 0.048
+     "ev": 0.048,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.44,
      "chance": 0.649,
-     "ev": -0.066
+     "ev": -0.066,
+     "saiu": false
     }
    },
    {
@@ -7314,13 +7932,15 @@
      "ate": 0,
      "odd": 3.8,
      "chance": 0.28,
-     "ev": 0.062
+     "ev": 0.062,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": 1.58,
      "chance": 0.623,
-     "ev": -0.016
+     "ev": -0.016,
+     "saiu": false
     }
    },
    {
@@ -7333,13 +7953,15 @@
      "ate": 0,
      "odd": null,
      "chance": 0.23,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.513,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7352,13 +7974,15 @@
      "ate": 0,
      "odd": 5.1,
      "chance": 0.179,
-     "ev": -0.085
+     "ev": -0.085,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.401,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7371,13 +7995,15 @@
      "ate": 0,
      "odd": 7.0,
      "chance": 0.077,
-     "ev": -0.463
+     "ev": -0.463,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7390,17 +8016,23 @@
      "ate": 0,
      "odd": 12.0,
      "chance": 0.039,
-     "ev": -0.531
+     "ev": -0.531,
+     "saiu": false
     },
     "canto": {
      "ate": 6,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 0,
+   "canto": 6
+  }
  },
  {
   "evento_id": "k1028142859",
@@ -7424,13 +8056,15 @@
      "ate": 1,
      "odd": 2.05,
      "chance": 0.441,
-     "ev": -0.097
+     "ev": -0.097,
+     "saiu": true
     },
     "canto": {
      "ate": 9,
      "odd": 1.09,
      "chance": 0.815,
-     "ev": -0.112
+     "ev": -0.112,
+     "saiu": true
     }
    },
    {
@@ -7443,13 +8077,15 @@
      "ate": 1,
      "odd": 2.12,
      "chance": 0.419,
-     "ev": -0.112
+     "ev": -0.112,
+     "saiu": true
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.794,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -7462,13 +8098,15 @@
      "ate": 1,
      "odd": 2.23,
      "chance": 0.399,
-     "ev": -0.111
+     "ev": -0.111,
+     "saiu": true
     },
     "canto": {
      "ate": 10,
      "odd": 1.15,
      "chance": 0.774,
-     "ev": -0.11
+     "ev": -0.11,
+     "saiu": true
     }
    },
    {
@@ -7481,13 +8119,15 @@
      "ate": 1,
      "odd": 2.48,
      "chance": 0.354,
-     "ev": -0.123
+     "ev": -0.123,
+     "saiu": true
     },
     "canto": {
      "ate": 10,
      "odd": 1.21,
      "chance": 0.707,
-     "ev": -0.144
+     "ev": -0.144,
+     "saiu": true
     }
    },
    {
@@ -7500,13 +8140,15 @@
      "ate": 1,
      "odd": 2.55,
      "chance": 0.331,
-     "ev": -0.155
+     "ev": -0.155,
+     "saiu": true
     },
     "canto": {
      "ate": 10,
      "odd": 1.22,
      "chance": 0.675,
-     "ev": -0.177
+     "ev": -0.177,
+     "saiu": true
     }
    },
    {
@@ -7519,13 +8161,15 @@
      "ate": 2,
      "odd": 3.1,
      "chance": 0.294,
-     "ev": -0.088
+     "ev": -0.088,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.32,
      "chance": 0.616,
-     "ev": -0.187
+     "ev": -0.187,
+     "saiu": true
     }
    },
    {
@@ -7538,13 +8182,15 @@
      "ate": 2,
      "odd": 3.15,
      "chance": 0.275,
-     "ev": -0.133
+     "ev": -0.133,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.33,
      "chance": 0.594,
-     "ev": -0.21
+     "ev": -0.21,
+     "saiu": true
     }
    },
    {
@@ -7557,13 +8203,15 @@
      "ate": 2,
      "odd": 3.15,
      "chance": 0.25,
-     "ev": -0.212
+     "ev": -0.212,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.37,
      "chance": 0.564,
-     "ev": -0.227
+     "ev": -0.227,
+     "saiu": true
     }
    },
    {
@@ -7576,13 +8224,15 @@
      "ate": 2,
      "odd": 3.4,
      "chance": 0.224,
-     "ev": -0.238
+     "ev": -0.238,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.499,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -7595,13 +8245,15 @@
      "ate": 2,
      "odd": 4.4,
      "chance": 0.159,
-     "ev": -0.298
+     "ev": -0.298,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.346,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -7614,13 +8266,15 @@
      "ate": 2,
      "odd": null,
      "chance": 0.113,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.328,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -7633,13 +8287,15 @@
      "ate": 2,
      "odd": null,
      "chance": 0.077,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -7652,17 +8308,23 @@
      "ate": 2,
      "odd": null,
      "chance": 0.039,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 12
+  }
  },
  {
   "evento_id": "k1028142882",
@@ -7686,13 +8348,15 @@
      "ate": 6,
      "odd": null,
      "chance": 0.456,
-     "ev": null
+     "ev": null,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.833,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -7705,13 +8369,15 @@
      "ate": 6,
      "odd": 2.45,
      "chance": 0.442,
-     "ev": 0.082
+     "ev": 0.082,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.23,
      "chance": 0.822,
-     "ev": 0.011
+     "ev": 0.011,
+     "saiu": true
     }
    },
    {
@@ -7724,13 +8390,15 @@
      "ate": 6,
      "odd": 2.45,
      "chance": 0.422,
-     "ev": 0.034
+     "ev": 0.034,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.23,
      "chance": 0.805,
-     "ev": -0.01
+     "ev": -0.01,
+     "saiu": true
     }
    },
    {
@@ -7743,13 +8411,15 @@
      "ate": 6,
      "odd": 2.65,
      "chance": 0.4,
-     "ev": 0.059
+     "ev": 0.059,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.28,
      "chance": 0.779,
-     "ev": -0.003
+     "ev": -0.003,
+     "saiu": true
     }
    },
    {
@@ -7762,13 +8432,15 @@
      "ate": 6,
      "odd": 2.75,
      "chance": 0.379,
-     "ev": 0.042
+     "ev": 0.042,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.33,
      "chance": 0.747,
-     "ev": -0.007
+     "ev": -0.007,
+     "saiu": true
     }
    },
    {
@@ -7781,13 +8453,15 @@
      "ate": 6,
      "odd": 2.9,
      "chance": 0.355,
-     "ev": 0.029
+     "ev": 0.029,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.37,
      "chance": 0.714,
-     "ev": -0.021
+     "ev": -0.021,
+     "saiu": true
     }
    },
    {
@@ -7800,13 +8474,15 @@
      "ate": 6,
      "odd": 3.15,
      "chance": 0.332,
-     "ev": 0.047
+     "ev": 0.047,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.44,
      "chance": 0.687,
-     "ev": -0.011
+     "ev": -0.011,
+     "saiu": true
     }
    },
    {
@@ -7819,13 +8495,15 @@
      "ate": 6,
      "odd": 3.25,
      "chance": 0.309,
-     "ev": 0.005
+     "ev": 0.005,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.659,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7838,13 +8516,15 @@
      "ate": 7,
      "odd": 4.1,
      "chance": 0.272,
-     "ev": 0.116
+     "ev": 0.116,
+     "saiu": true
     },
     "canto": {
      "ate": 8,
      "odd": 1.82,
      "chance": 0.603,
-     "ev": 0.097
+     "ev": 0.097,
+     "saiu": false
     }
    },
    {
@@ -7857,13 +8537,15 @@
      "ate": 8,
      "odd": null,
      "chance": 0.241,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.544,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7876,13 +8558,15 @@
      "ate": 8,
      "odd": null,
      "chance": 0.215,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.489,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7895,13 +8579,15 @@
      "ate": 8,
      "odd": 7.5,
      "chance": 0.113,
-     "ev": -0.154
+     "ev": -0.154,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.328,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7914,13 +8600,15 @@
      "ate": 8,
      "odd": 9.0,
      "chance": 0.077,
-     "ev": -0.31
+     "ev": -0.31,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -7933,17 +8621,23 @@
      "ate": 8,
      "odd": 12.0,
      "chance": 0.039,
-     "ev": -0.531
+     "ev": -0.531,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 8,
+   "canto": 8
+  }
  },
  {
   "evento_id": "k1028072759",
@@ -7967,13 +8661,15 @@
      "ate": 3,
      "odd": 2.06,
      "chance": 0.425,
-     "ev": -0.125
+     "ev": -0.125,
+     "saiu": true
     },
     "canto": {
      "ate": 13,
      "odd": 1.15,
      "chance": 0.795,
-     "ev": -0.086
+     "ev": -0.086,
+     "saiu": true
     }
    },
    {
@@ -7986,13 +8682,15 @@
      "ate": 3,
      "odd": 2.17,
      "chance": 0.405,
-     "ev": -0.122
+     "ev": -0.122,
+     "saiu": true
     },
     "canto": {
      "ate": 13,
      "odd": 1.18,
      "chance": 0.775,
-     "ev": -0.086
+     "ev": -0.086,
+     "saiu": true
     }
    },
    {
@@ -8005,13 +8703,15 @@
      "ate": 3,
      "odd": 2.1,
      "chance": 0.382,
-     "ev": -0.199
+     "ev": -0.199,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.75,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8024,13 +8724,15 @@
      "ate": 3,
      "odd": 2.3,
      "chance": 0.36,
-     "ev": -0.172
+     "ev": -0.172,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": 1.22,
      "chance": 0.722,
-     "ev": -0.12
+     "ev": -0.12,
+     "saiu": true
     }
    },
    {
@@ -8043,13 +8745,15 @@
      "ate": 3,
      "odd": 2.55,
      "chance": 0.338,
-     "ev": -0.138
+     "ev": -0.138,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": 1.26,
      "chance": 0.681,
-     "ev": -0.142
+     "ev": -0.142,
+     "saiu": true
     }
    },
    {
@@ -8062,13 +8766,15 @@
      "ate": 3,
      "odd": 2.63,
      "chance": 0.315,
-     "ev": -0.172
+     "ev": -0.172,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": 1.29,
      "chance": 0.645,
-     "ev": -0.168
+     "ev": -0.168,
+     "saiu": true
     }
    },
    {
@@ -8081,13 +8787,15 @@
      "ate": 3,
      "odd": 2.7,
      "chance": 0.294,
-     "ev": -0.206
+     "ev": -0.206,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": 1.37,
      "chance": 0.616,
-     "ev": -0.156
+     "ev": -0.156,
+     "saiu": true
     }
    },
    {
@@ -8100,13 +8808,15 @@
      "ate": 3,
      "odd": 2.95,
      "chance": 0.267,
-     "ev": -0.213
+     "ev": -0.213,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": 1.43,
      "chance": 0.576,
-     "ev": -0.177
+     "ev": -0.177,
+     "saiu": true
     }
    },
    {
@@ -8119,13 +8829,15 @@
      "ate": 3,
      "odd": 3.45,
      "chance": 0.218,
-     "ev": -0.248
+     "ev": -0.248,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.484,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8138,13 +8850,15 @@
      "ate": 3,
      "odd": 3.65,
      "chance": 0.188,
-     "ev": -0.315
+     "ev": -0.315,
+     "saiu": true
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.417,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8157,13 +8871,15 @@
      "ate": 4,
      "odd": null,
      "chance": 0.153,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.327,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8176,17 +8892,23 @@
      "ate": 4,
      "odd": 10.5,
      "chance": 0.039,
-     "ev": -0.589
+     "ev": -0.589,
+     "saiu": false
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 4,
+   "canto": 15
+  }
  },
  {
   "evento_id": "k1028072762",
@@ -8210,13 +8932,15 @@
      "ate": 0,
      "odd": 2.02,
      "chance": 0.462,
-     "ev": -0.066
+     "ev": -0.066,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.14,
      "chance": 0.84,
-     "ev": -0.043
+     "ev": -0.043,
+     "saiu": true
     }
    },
    {
@@ -8229,13 +8953,15 @@
      "ate": 0,
      "odd": 2.17,
      "chance": 0.442,
-     "ev": -0.042
+     "ev": -0.042,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.17,
      "chance": 0.822,
-     "ev": -0.039
+     "ev": -0.039,
+     "saiu": true
     }
    },
    {
@@ -8248,13 +8974,15 @@
      "ate": 0,
      "odd": 2.17,
      "chance": 0.422,
-     "ev": -0.084
+     "ev": -0.084,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.17,
      "chance": 0.805,
-     "ev": -0.058
+     "ev": -0.058,
+     "saiu": true
     }
    },
    {
@@ -8267,13 +8995,15 @@
      "ate": 0,
      "odd": 2.25,
      "chance": 0.4,
-     "ev": -0.101
+     "ev": -0.101,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.21,
      "chance": 0.779,
-     "ev": -0.057
+     "ev": -0.057,
+     "saiu": true
     }
    },
    {
@@ -8286,13 +9016,15 @@
      "ate": 0,
      "odd": 2.55,
      "chance": 0.379,
-     "ev": -0.034
+     "ev": -0.034,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.28,
      "chance": 0.747,
-     "ev": -0.044
+     "ev": -0.044,
+     "saiu": true
     }
    },
    {
@@ -8305,13 +9037,15 @@
      "ate": 0,
      "odd": 2.6,
      "chance": 0.357,
-     "ev": -0.071
+     "ev": -0.071,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.3,
      "chance": 0.719,
-     "ev": -0.066
+     "ev": -0.066,
+     "saiu": true
     }
    },
    {
@@ -8324,13 +9058,15 @@
      "ate": 0,
      "odd": 2.6,
      "chance": 0.332,
-     "ev": -0.136
+     "ev": -0.136,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.33,
      "chance": 0.687,
-     "ev": -0.087
+     "ev": -0.087,
+     "saiu": true
     }
    },
    {
@@ -8343,13 +9079,15 @@
      "ate": 0,
      "odd": 2.88,
      "chance": 0.309,
-     "ev": -0.109
+     "ev": -0.109,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.41,
      "chance": 0.659,
-     "ev": -0.071
+     "ev": -0.071,
+     "saiu": true
     }
    },
    {
@@ -8362,13 +9100,15 @@
      "ate": 0,
      "odd": 3.15,
      "chance": 0.285,
-     "ev": -0.101
+     "ev": -0.101,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": 1.48,
      "chance": 0.634,
-     "ev": -0.062
+     "ev": -0.062,
+     "saiu": true
     }
    },
    {
@@ -8381,13 +9121,15 @@
      "ate": 0,
      "odd": 3.65,
      "chance": 0.235,
-     "ev": -0.143
+     "ev": -0.143,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.531,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8400,13 +9142,15 @@
      "ate": 0,
      "odd": 4.1,
      "chance": 0.199,
-     "ev": -0.185
+     "ev": -0.185,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.451,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8419,13 +9163,15 @@
      "ate": 0,
      "odd": 4.7,
      "chance": 0.181,
-     "ev": -0.15
+     "ev": -0.15,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.484,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8438,13 +9184,15 @@
      "ate": 0,
      "odd": 5.4,
      "chance": 0.148,
-     "ev": -0.203
+     "ev": -0.203,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.411,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8457,13 +9205,15 @@
      "ate": 0,
      "odd": 6.5,
      "chance": 0.113,
-     "ev": -0.267
+     "ev": -0.267,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.328,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8476,13 +9226,15 @@
      "ate": 0,
      "odd": 7.0,
      "chance": 0.077,
-     "ev": -0.463
+     "ev": -0.463,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8495,17 +9247,23 @@
      "ate": 0,
      "odd": 8.0,
      "chance": 0.039,
-     "ev": -0.687
+     "ev": -0.687,
+     "saiu": false
     },
     "canto": {
      "ate": 4,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 0,
+   "canto": 5
+  }
  },
  {
   "evento_id": "k1028142908",
@@ -8529,13 +9287,15 @@
      "ate": 3,
      "odd": 2.02,
      "chance": 0.438,
-     "ev": -0.115
+     "ev": -0.115,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.12,
      "chance": 0.812,
-     "ev": -0.09
+     "ev": -0.09,
+     "saiu": true
     }
    },
    {
@@ -8548,13 +9308,15 @@
      "ate": 3,
      "odd": 2.2,
      "chance": 0.419,
-     "ev": -0.079
+     "ev": -0.079,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.16,
      "chance": 0.794,
-     "ev": -0.079
+     "ev": -0.079,
+     "saiu": true
     }
    },
    {
@@ -8567,13 +9329,15 @@
      "ate": 3,
      "odd": 2.35,
      "chance": 0.399,
-     "ev": -0.063
+     "ev": -0.063,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.21,
      "chance": 0.774,
-     "ev": -0.063
+     "ev": -0.063,
+     "saiu": true
     }
    },
    {
@@ -8586,13 +9350,15 @@
      "ate": 3,
      "odd": 2.35,
      "chance": 0.378,
-     "ev": -0.112
+     "ev": -0.112,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.21,
      "chance": 0.748,
-     "ev": -0.094
+     "ev": -0.094,
+     "saiu": true
     }
    },
    {
@@ -8605,13 +9371,15 @@
      "ate": 3,
      "odd": 2.5,
      "chance": 0.356,
-     "ev": -0.109
+     "ev": -0.109,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.25,
      "chance": 0.712,
-     "ev": -0.11
+     "ev": -0.11,
+     "saiu": true
     }
    },
    {
@@ -8624,13 +9392,15 @@
      "ate": 3,
      "odd": 2.7,
      "chance": 0.334,
-     "ev": -0.099
+     "ev": -0.099,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.33,
      "chance": 0.679,
-     "ev": -0.097
+     "ev": -0.097,
+     "saiu": true
     }
    },
    {
@@ -8643,13 +9413,15 @@
      "ate": 3,
      "odd": 2.75,
      "chance": 0.311,
-     "ev": -0.145
+     "ev": -0.145,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.32,
      "chance": 0.648,
-     "ev": -0.145
+     "ev": -0.145,
+     "saiu": true
     }
    },
    {
@@ -8662,13 +9434,15 @@
      "ate": 3,
      "odd": 3.1,
      "chance": 0.284,
-     "ev": -0.12
+     "ev": -0.12,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.43,
      "chance": 0.611,
-     "ev": -0.126
+     "ev": -0.126,
+     "saiu": true
     }
    },
    {
@@ -8681,13 +9455,15 @@
      "ate": 3,
      "odd": 3.25,
      "chance": 0.259,
-     "ev": -0.158
+     "ev": -0.158,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.48,
      "chance": 0.583,
-     "ev": -0.138
+     "ev": -0.138,
+     "saiu": true
     }
    },
    {
@@ -8700,13 +9476,15 @@
      "ate": 3,
      "odd": 3.4,
      "chance": 0.204,
-     "ev": -0.307
+     "ev": -0.307,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.458,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -8719,13 +9497,15 @@
      "ate": 3,
      "odd": 4.1,
      "chance": 0.169,
-     "ev": -0.305
+     "ev": -0.305,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.374,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -8738,13 +9518,15 @@
      "ate": 3,
      "odd": 7.5,
      "chance": 0.077,
-     "ev": -0.425
+     "ev": -0.425,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -8757,17 +9539,23 @@
      "ate": 3,
      "odd": 9.5,
      "chance": 0.039,
-     "ev": -0.628
+     "ev": -0.628,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 3,
+   "canto": 8
+  }
  },
  {
   "evento_id": "k1028072754",
@@ -8791,13 +9579,15 @@
      "ate": 2,
      "odd": 2.17,
      "chance": 0.443,
-     "ev": -0.039
+     "ev": -0.039,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.09,
      "chance": 0.817,
-     "ev": -0.109
+     "ev": -0.109,
+     "saiu": true
     }
    },
    {
@@ -8810,13 +9600,15 @@
      "ate": 2,
      "odd": 2.3,
      "chance": 0.423,
-     "ev": -0.026
+     "ev": -0.026,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.12,
      "chance": 0.8,
-     "ev": -0.104
+     "ev": -0.104,
+     "saiu": true
     }
    },
    {
@@ -8829,13 +9621,15 @@
      "ate": 2,
      "odd": 2.35,
      "chance": 0.401,
-     "ev": -0.058
+     "ev": -0.058,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.14,
      "chance": 0.778,
-     "ev": -0.114
+     "ev": -0.114,
+     "saiu": true
     }
    },
    {
@@ -8848,13 +9642,15 @@
      "ate": 2,
      "odd": 2.5,
      "chance": 0.38,
-     "ev": -0.049
+     "ev": -0.049,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.15,
      "chance": 0.752,
-     "ev": -0.135
+     "ev": -0.135,
+     "saiu": true
     }
    },
    {
@@ -8867,13 +9663,15 @@
      "ate": 2,
      "odd": 2.55,
      "chance": 0.356,
-     "ev": -0.092
+     "ev": -0.092,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.17,
      "chance": 0.712,
-     "ev": -0.167
+     "ev": -0.167,
+     "saiu": true
     }
    },
    {
@@ -8886,13 +9684,15 @@
      "ate": 2,
      "odd": 2.75,
      "chance": 0.334,
-     "ev": -0.082
+     "ev": -0.082,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.23,
      "chance": 0.679,
-     "ev": -0.164
+     "ev": -0.164,
+     "saiu": true
     }
    },
    {
@@ -8905,13 +9705,15 @@
      "ate": 2,
      "odd": 2.8,
      "chance": 0.311,
-     "ev": -0.13
+     "ev": -0.13,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.23,
      "chance": 0.648,
-     "ev": -0.203
+     "ev": -0.203,
+     "saiu": true
     }
    },
    {
@@ -8924,13 +9726,15 @@
      "ate": 2,
      "odd": 3.1,
      "chance": 0.287,
-     "ev": -0.111
+     "ev": -0.111,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.3,
      "chance": 0.617,
-     "ev": -0.198
+     "ev": -0.198,
+     "saiu": true
     }
    },
    {
@@ -8943,13 +9747,15 @@
      "ate": 2,
      "odd": 3.3,
      "chance": 0.262,
-     "ev": -0.135
+     "ev": -0.135,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": 1.36,
      "chance": 0.589,
-     "ev": -0.2
+     "ev": -0.2,
+     "saiu": true
     }
    },
    {
@@ -8962,13 +9768,15 @@
      "ate": 3,
      "odd": null,
      "chance": 0.202,
-     "ev": null
+     "ev": null,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": null,
      "chance": 0.445,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -8981,13 +9789,15 @@
      "ate": 2,
      "odd": 4.0,
      "chance": 0.207,
-     "ev": -0.172
+     "ev": -0.172,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": null,
      "chance": 0.465,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9000,13 +9810,15 @@
      "ate": 2,
      "odd": 4.2,
      "chance": 0.173,
-     "ev": -0.274
+     "ev": -0.274,
+     "saiu": false
     },
     "canto": {
      "ate": 13,
      "odd": null,
      "chance": 0.383,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9019,17 +9831,23 @@
      "ate": 2,
      "odd": 11.0,
      "chance": 0.039,
-     "ev": -0.57
+     "ev": -0.57,
+     "saiu": false
     },
     "canto": {
      "ate": 14,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 15
+  }
  },
  {
   "evento_id": "k1028142879",
@@ -9053,13 +9871,15 @@
      "ate": 1,
      "odd": 2.0,
      "chance": 0.443,
-     "ev": -0.114
+     "ev": -0.114,
+     "saiu": true
     },
     "canto": {
      "ate": 6,
      "odd": 1.08,
      "chance": 0.817,
-     "ev": -0.117
+     "ev": -0.117,
+     "saiu": true
     }
    },
    {
@@ -9072,13 +9892,15 @@
      "ate": 1,
      "odd": 2.08,
      "chance": 0.423,
-     "ev": -0.119
+     "ev": -0.119,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.1,
      "chance": 0.8,
-     "ev": -0.12
+     "ev": -0.12,
+     "saiu": true
     }
    },
    {
@@ -9091,13 +9913,15 @@
      "ate": 1,
      "odd": 2.15,
      "chance": 0.401,
-     "ev": -0.138
+     "ev": -0.138,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": 1.12,
      "chance": 0.778,
-     "ev": -0.129
+     "ev": -0.129,
+     "saiu": true
     }
    },
    {
@@ -9110,13 +9934,15 @@
      "ate": 1,
      "odd": 2.35,
      "chance": 0.359,
-     "ev": -0.157
+     "ev": -0.157,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.716,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9129,13 +9955,15 @@
      "ate": 1,
      "odd": 2.5,
      "chance": 0.334,
-     "ev": -0.165
+     "ev": -0.165,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.679,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9148,13 +9976,15 @@
      "ate": 1,
      "odd": 2.45,
      "chance": 0.311,
-     "ev": -0.239
+     "ev": -0.239,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.648,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9167,13 +9997,15 @@
      "ate": 1,
      "odd": 2.75,
      "chance": 0.287,
-     "ev": -0.211
+     "ev": -0.211,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.617,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9186,13 +10018,15 @@
      "ate": 1,
      "odd": 3.2,
      "chance": 0.237,
-     "ev": -0.243
+     "ev": -0.243,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.527,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9205,13 +10039,15 @@
      "ate": 1,
      "odd": 3.4,
      "chance": 0.207,
-     "ev": -0.297
+     "ev": -0.297,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.465,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9224,17 +10060,23 @@
      "ate": 1,
      "odd": 3.8,
      "chance": 0.176,
-     "ev": -0.331
+     "ev": -0.331,
+     "saiu": true
     },
     "canto": {
      "ate": 7,
      "odd": null,
      "chance": 0.392,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 8
+  }
  },
  {
   "evento_id": "k1028142890",
@@ -9258,13 +10100,15 @@
      "ate": 3,
      "odd": 1.72,
      "chance": 0.445,
-     "ev": -0.235
+     "ev": -0.235,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.82,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -9277,13 +10121,15 @@
      "ate": 3,
      "odd": 1.85,
      "chance": 0.426,
-     "ev": -0.212
+     "ev": -0.212,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.803,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -9296,13 +10142,15 @@
      "ate": 3,
      "odd": 1.9,
      "chance": 0.44,
-     "ev": -0.163
+     "ev": -0.163,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.12,
      "chance": 0.826,
-     "ev": -0.075
+     "ev": -0.075,
+     "saiu": false
     }
    },
    {
@@ -9315,13 +10163,15 @@
      "ate": 3,
      "odd": 1.98,
      "chance": 0.397,
-     "ev": -0.213
+     "ev": -0.213,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.15,
      "chance": 0.776,
-     "ev": -0.108
+     "ev": -0.108,
+     "saiu": false
     }
    },
    {
@@ -9334,13 +10184,15 @@
      "ate": 3,
      "odd": 2.05,
      "chance": 0.376,
-     "ev": -0.228
+     "ev": -0.228,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.16,
      "chance": 0.743,
-     "ev": -0.138
+     "ev": -0.138,
+     "saiu": false
     }
    },
    {
@@ -9353,13 +10205,15 @@
      "ate": 3,
      "odd": 2.35,
      "chance": 0.33,
-     "ev": -0.225
+     "ev": -0.225,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.26,
      "chance": 0.682,
-     "ev": -0.141
+     "ev": -0.141,
+     "saiu": false
     }
    },
    {
@@ -9372,13 +10226,15 @@
      "ate": 3,
      "odd": 2.43,
      "chance": 0.309,
-     "ev": -0.248
+     "ev": -0.248,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": 1.28,
      "chance": 0.659,
-     "ev": -0.157
+     "ev": -0.157,
+     "saiu": false
     }
    },
    {
@@ -9391,13 +10247,15 @@
      "ate": 3,
      "odd": 2.85,
      "chance": 0.261,
-     "ev": -0.258
+     "ev": -0.258,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.579,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -9410,13 +10268,15 @@
      "ate": 3,
      "odd": 3.2,
      "chance": 0.232,
-     "ev": -0.258
+     "ev": -0.258,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.524,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -9429,13 +10289,15 @@
      "ate": 3,
      "odd": 3.4,
      "chance": 0.199,
-     "ev": -0.324
+     "ev": -0.324,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.451,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -9448,13 +10310,15 @@
      "ate": 3,
      "odd": 6.5,
      "chance": 0.077,
-     "ev": -0.501
+     "ev": -0.501,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.233,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    },
    {
@@ -9467,17 +10331,23 @@
      "ate": 3,
      "odd": 8.0,
      "chance": 0.039,
-     "ev": -0.687
+     "ev": -0.687,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.124,
-     "ev": null
+     "ev": null,
+     "saiu": false
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 3,
+   "canto": 10
+  }
  },
  {
   "evento_id": "k1028142900",
@@ -9501,13 +10371,15 @@
      "ate": 2,
      "odd": 1.8,
      "chance": 0.434,
-     "ev": -0.219
+     "ev": -0.219,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.1,
      "chance": 0.807,
-     "ev": -0.113
+     "ev": -0.113,
+     "saiu": true
     }
    },
    {
@@ -9520,13 +10392,15 @@
      "ate": 2,
      "odd": 1.87,
      "chance": 0.412,
-     "ev": -0.23
+     "ev": -0.23,
+     "saiu": false
     },
     "canto": {
      "ate": 7,
      "odd": 1.12,
      "chance": 0.785,
-     "ev": -0.121
+     "ev": -0.121,
+     "saiu": true
     }
    },
    {
@@ -9539,13 +10413,15 @@
      "ate": 2,
      "odd": 2.07,
      "chance": 0.391,
-     "ev": -0.19
+     "ev": -0.19,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": 1.17,
      "chance": 0.764,
-     "ev": -0.106
+     "ev": -0.106,
+     "saiu": true
     }
    },
    {
@@ -9558,13 +10434,15 @@
      "ate": 2,
      "odd": 2.07,
      "chance": 0.368,
-     "ev": -0.239
+     "ev": -0.239,
+     "saiu": false
     },
     "canto": {
      "ate": 8,
      "odd": 1.18,
      "chance": 0.733,
-     "ev": -0.135
+     "ev": -0.135,
+     "saiu": true
     }
    },
    {
@@ -9577,13 +10455,15 @@
      "ate": 2,
      "odd": 2.25,
      "chance": 0.323,
-     "ev": -0.273
+     "ev": -0.273,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": 1.23,
      "chance": 0.66,
-     "ev": -0.188
+     "ev": -0.188,
+     "saiu": true
     }
    },
    {
@@ -9596,13 +10476,15 @@
      "ate": 2,
      "odd": 2.5,
      "chance": 0.297,
-     "ev": -0.258
+     "ev": -0.258,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": 1.28,
      "chance": 0.621,
-     "ev": -0.204
+     "ev": -0.204,
+     "saiu": true
     }
    },
    {
@@ -9615,13 +10497,15 @@
      "ate": 2,
      "odd": 2.63,
      "chance": 0.272,
-     "ev": -0.283
+     "ev": -0.283,
+     "saiu": false
     },
     "canto": {
      "ate": 9,
      "odd": 1.34,
      "chance": 0.588,
-     "ev": -0.212
+     "ev": -0.212,
+     "saiu": true
     }
    },
    {
@@ -9634,13 +10518,15 @@
      "ate": 2,
      "odd": 2.8,
      "chance": 0.218,
-     "ev": -0.39
+     "ev": -0.39,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.484,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9653,13 +10539,15 @@
      "ate": 2,
      "odd": 3.2,
      "chance": 0.194,
-     "ev": -0.379
+     "ev": -0.379,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.433,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    },
    {
@@ -9672,16 +10560,22 @@
      "ate": 2,
      "odd": 3.55,
      "chance": 0.159,
-     "ev": -0.434
+     "ev": -0.434,
+     "saiu": false
     },
     "canto": {
      "ate": 10,
      "odd": null,
      "chance": 0.346,
-     "ev": null
+     "ev": null,
+     "saiu": true
     }
    }
   ],
-  "resultado": "pendente"
+  "resultado": "conferido",
+  "fim": {
+   "gol": 2,
+   "canto": 11
+  }
  }
 ]
