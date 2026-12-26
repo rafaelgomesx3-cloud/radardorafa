@@ -2533,7 +2533,10 @@
   "preco_pin": "copia",
   "stake_kelly": 48.03,
   "stake_pct": 0.0048,
-  "extra": false
+  "extra": false,
+  "odd_5min": 2.06,
+  "disp_5min": true,
+  "min_conf_5": 5
  },
  {
   "evento_id": "k1028142897",
@@ -2567,6 +2570,9 @@
   "preco_pin": "copia",
   "stake_kelly": 68.8,
   "stake_pct": 0.0069,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.84,
+  "disp_5min": false,
+  "min_conf_5": 5
  }
 ]
