@@ -15,6 +15,14 @@ def dias_restantes(hoje):
     return calendar.monthrange(hoje.year, hoje.month)[1] - hoje.day + 1
 
 
+def dia_da_cota(agora):
+    """Dia de Brasília para a conta da cota grátis. Ela zera às 00:00 UTC do dia 1º (21h de Brasília da véspera): daí em diante já é o
+    mês novo, e não o último dia do velho (que poderia gastar tudo o que resta)."""
+    import bot
+    utc, br = agora.astimezone(timezone.utc).date(), agora.astimezone(bot.TZ_BR).date()
+    return utc if utc.day == 1 else br
+
+
 def ler_uso(arq, hoje):
     """Uso do dia; na virada zera o dia, mas guarda a medição e o gasto do mês."""
     try:
@@ -86,7 +94,7 @@ def criar(cfg, r, agora=None):
     import bot
     import coletor
     agora = agora or datetime.now(timezone.utc)
-    hoje = agora.astimezone(bot.TZ_BR).date()
+    hoje = dia_da_cota(agora)
     est = {"cota_lida": False}
 
     def cobrir(nome, sport_key, esporte, inicios):

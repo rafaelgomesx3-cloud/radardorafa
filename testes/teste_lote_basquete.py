@@ -19,6 +19,7 @@ A=U(2027,1,5,12); h=lambda x:A.replace(hour=0)+timedelta(hours=x)
 casos={"NBA 8 jogos":[("Basquete",[h(24),h(24),h(24.5),h(25),h(25),h(26),h(27),h(27.5)])],
  "sábado cheio":[("Futebol",[h(12.5),h(15),h(15),h(15),h(17.5)]),("Futebol",[h(13),h(15.25),h(17.5),h(20)]),("Futebol",[h(14),h(17),h(19.75)]),("Futebol",[h(14.5)]*5+[h(17.5)]),("Basquete",[h(22),h(24),h(25),h(27)])],
  "terça com 2 jogos":[("Futebol",[h(20)]),("Basquete",[h(25)])]}
+confirmar._COTA["pago"]={"fim":False}  # esta parte mede a chave paga
 for n,L in casos.items():
     ag={f"{e}{i}":(e,x) for i,(e,x) in enumerate(L)}
     for teto in (650,7500):
@@ -34,6 +35,7 @@ for n,L in casos.items():
                 uso["usadas"]+=300/r["seg"][k]*len(lote.MERCADOS[e])
             t+=timedelta(minutes=5)
         print(f"{n:18} verba {teto}: gasta {uso['usadas']:.0f}, jogos com preço de até 60 s em {cob/tot:.0%} do tempo; intervalos",{k:round(sum(v)/len(v)) for k,v in segs.items() if v}); assert uso["usadas"]<=teto-100+8
+confirmar._COTA["pago"]=None
 # leitura + integração com o monitor da NBA
 import aovivo_nba,sincronia,analista
 N=datetime.now(timezone.utc); st=(N-timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")

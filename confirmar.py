@@ -52,14 +52,15 @@ def tetos(cfg, uso):
     """(consultas por dia, máximo do futebol, máximo por jogo). Com plano pago os limites crescem sozinhos."""
     agora = time.monotonic()
     if agora >= _COTA["ate"]:
-        _COTA["ate"] = agora + 1800
+        utc = datetime.now(timezone.utc)
+        _COTA["ate"] = agora + min(1800, 86400 - (utc - utc.replace(hour=0, minute=0, second=0, microsecond=0)).total_seconds() + 60)  # relê logo após 00:00 UTC
         _, resta, usada = bot._get("/sports", {"apiKey": cfg["api_key"]})  # não gasta crédito: só lê a cota
         hoje = datetime.fromisoformat(uso["dia"]).date()
         if int(float(resta)) + int(float(usada)) >= 5000:  # chave paga: aprende o dia em que a assinatura renova
             import semana
             semana.observar(int(float(usada)), hoje)
         _COTA["pago"] = bot.plano_pago(cfg, int(float(resta)), int(float(usada)), uso["usadas"], hoje)
-        _COTA["gratis"] = bot.creditos_vivo(cfg, int(float(resta)), uso["usadas"], hoje) if cfg.get("odds_api_prioridade_vivo", True) else None
+        _COTA["gratis"] = bot.creditos_vivo(cfg, int(float(resta)), uso["usadas"], hoje, int(float(usada))) if cfg.get("odds_api_prioridade_vivo", True) else None
         if _COTA["pago"]:  # regra da sobra da semana: só com a chave paga (pedido do usuário)
             import semana
             semana.anotar(uso["dia"], _COTA["pago"]["vivo"])

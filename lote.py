@@ -1,9 +1,13 @@
-"""Só com a chave paga da The Odds API: preço de agora da Pinnacle para a LIGA INTEIRA numa consulta (pedido do usuário, 24/12/2026:
+"""The Odds API: preço de agora da Pinnacle para a LIGA INTEIRA numa consulta (pedido do usuário, 24/12/2026:
 "mecanismo eficiente de usar os 20 mil créditos até o fim do mês").
 
 A consulta por liga custa 1 crédito por mercado, com 1 ou 10 jogos ao vivo; a consulta por jogo custa 1 por jogo. Traz só a linha
 principal: as alternativas (acompanhar.py) entram com o que sobrar, e a confirmação avulsa (confirmar.py) tem reserva própria.
-O ritmo vem da agenda: os créditos do dia são espalhados pelos jogos que ainda faltam até as 6h, com mais consultas onde há mais jogos juntos."""
+O ritmo vem da agenda: os créditos do dia são espalhados pelos jogos que ainda faltam até as 6h, com mais consultas onde há mais jogos juntos.
+
+Plano grátis (pedido do usuário, 26/12/2026: "gaste de forma inteligente, não deixe sobrar nada pro dia 1"): a confirmação avulsa vem
+primeiro (lote_gratis_reserva por dia); o resto da parte do dia lê a liga só no intervalo ou fim de quarto, quando a cópia grátis está
+velha. É quando a odd para e dá tempo de entrar. Desligar: "lote_gratis": false."""
 import json
 import time
 from datetime import datetime, timedelta, timezone
@@ -13,6 +17,11 @@ import confirmar
 
 MERCADOS = {"Futebol": ("totals",), "Basquete": ("totals", "spreads")}  # os que deram lucro ao vivo com preço recente (até 24/12/2026)
 DURA = {"Futebol": 2.0, "Basquete": 2.6}  # horas de jogo, com intervalos
+# plano grátis: as principais e as que têm jogo entre o Natal e o Ano-Novo
+LIGAS_GRATIS = ["basketball_nba", "basketball_euroleague", "soccer_epl", "soccer_efl_champ", "soccer_spl", "soccer_belgium_first_div",
+                "soccer_portugal_primeira_liga", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga",
+                "soccer_france_ligue_one", "soccer_uefa_champs_league"]
+PARADO = 0.25  # plano grátis: só cerca de 1/4 do tempo é intervalo ou fim de quarto, então o ritmo nessas horas é maior
 LOTES = {}   # sport_key -> {"ult", "buscado", "jogos", "vazias", "pausa"}
 _RITMO = {"ate": -1e9, "v": None}
 z = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -24,8 +33,23 @@ def ligas(cfg):
     import coletor
     todas = {l[3]: "Futebol" for l in coletor.LIGAS} | {"basketball_nba": "Basquete", "basketball_euroleague": "Basquete"}
     fim = (confirmar._COTA.get("pago") or {}).get("fim")
-    quais = todas if fim else cfg.get("acompanhar_ligas", acompanhar.LIGAS)
+    quais = cfg.get("lote_gratis_ligas", LIGAS_GRATIS) if not confirmar._COTA.get("pago") else todas if fim else cfg.get("acompanhar_ligas", acompanhar.LIGAS)
     return {k: todas[k] for k in quais if k in todas and k not in coletor.SEM_ODDS_API}
+
+
+def ultimo_dia(agora):
+    """Dia da cota (06:00 às 06:00) em que ela zera, antes de zerar (00:00 UTC do dia 1º)."""
+    a = agora.astimezone(timezone.utc)
+    return (a + timedelta(days=1)).day == 1 and a.hour >= 9
+
+
+def reserva(cfg, uso, agora):
+    """Créditos do dia que a consulta por liga não toca. Grátis: o que falta da parte das confirmações; no último dia não guarda."""
+    if confirmar._COTA["pago"]:
+        return int(cfg.get("acompanhar_reserva", 100))
+    if ultimo_dia(agora):
+        return 0
+    return max(0, int(cfg.get("lote_gratis_reserva", 12)) - (uso["usadas"] - sum((uso.get("lote") or {}).values())))
 
 
 def calcular(cfg, uso, teto, agenda, agora):
@@ -34,8 +58,10 @@ def calcular(cfg, uso, teto, agenda, agora):
     Cada consulta cobre todos os jogos da liga, então a frequência cresce com a raiz de (jogos ao mesmo tempo / custo): a liga com 8
     jogos é lida mais vezes que a de 1, sem deixar a de 1 de fora. A soma do dia inteiro fecha com a verba, e a conta é refeita a cada minuto."""
     vira = datetime.fromisoformat(uso["dia"]).replace(tzinfo=bot.TZ_BR) + timedelta(days=1, hours=6)  # o dia da cota vira às 6h
-    verba = teto - uso["usadas"] - int(cfg.get("acompanhar_reserva", 100))
-    minimo, passo = int(cfg.get("lote_seg_min", 45)), 300  # ao vivo a The Odds API atualiza a cada 40 s
+    if not confirmar._COTA["pago"] and ultimo_dia(agora):
+        vira = min(vira, (agora.astimezone(timezone.utc) + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0))
+    verba = teto - uso["usadas"] - reserva(cfg, uso, agora)
+    minimo, passo = int(cfg.get("lote_seg_min", 45) if confirmar._COTA["pago"] else cfg.get("lote_gratis_seg_min", 120)), 300  # ao vivo a The Odds API atualiza a cada 40 s
     peso = lambda n, custo: (max(1, n) / custo) ** 0.5
     demanda = maximo = 0.0
     t = agora
@@ -51,15 +77,15 @@ def calcular(cfg, uso, teto, agenda, agora):
     seg = {}
     for sk, (esp, inis) in agenda.items():
         n = sum(i <= agora < i + timedelta(hours=DURA[esp]) for i in inis)
-        seg[sk] = max(minimo, demanda / verba / peso(n, len(MERCADOS[esp])))
+        seg[sk] = max(minimo, demanda / verba / peso(n, len(MERCADOS[esp])) * (1 if confirmar._COTA["pago"] else PARADO))
     return {"seg": seg, "sobra": max(0, verba - maximo)}
 
 
 def ritmo(cfg, uso):
-    """Ritmo atual, recalculado a cada minuto; None no plano grátis."""
+    """Ritmo atual, recalculado a cada minuto; None no plano grátis com lote_gratis desligado."""
     t = time.monotonic()
     teto = confirmar.tetos(cfg, uso)[0]
-    if not confirmar._COTA["pago"] or not cfg.get("lote_ativo", True):
+    if not (confirmar._COTA["pago"] or (cfg.get("lote_gratis", False) and confirmar._COTA["gratis"])) or not cfg.get("lote_ativo", True):
         return None
     if t >= _RITMO["ate"] or _RITMO["v"] is None:
         agenda = {}
@@ -98,7 +124,14 @@ def ler(d, esporte):
     return out
 
 
-def jogo(cfg, esporte, sport_key, casa, fora, inicio):
+def hora_boa(calmo, parado, idade_copia):
+    """Plano grátis: vale gastar agora? Só com o jogo parado e a cópia grátis velha. No último dia, qualquer relógio parado serve."""
+    if idade_copia is not None and idade_copia <= 60:
+        return False
+    return bool(calmo or (parado and ultimo_dia(datetime.now(timezone.utc))))
+
+
+def jogo(cfg, esporte, sport_key, casa, fora, inicio, calmo=False, parado=False, idade_copia=None):
     """{"totals", "spreads", "gerado", "idade"} do jogo com o preço de agora, ou None. Consulta a liga quando vence o ritmo."""
     from analista import casar
     if not cfg.get("api_key") or not cfg.get("lote_ativo", True) or not cfg.get("acompanhar_ativo", True):
@@ -113,6 +146,9 @@ def jogo(cfg, esporte, sport_key, casa, fora, inicio):
             print(f"lote, cota: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
             r = None
         seg = r and r["seg"].get(sport_key)
+        if seg and not confirmar._COTA["pago"] and (not hora_boa(calmo, parado, idade_copia)
+                                                    or confirmar.tetos(cfg, uso)[0] - uso["usadas"] - reserva(cfg, uso, datetime.now(timezone.utc)) < len(MERCADOS[esporte])):
+            seg = None
         if seg and (L["ult"] is None or t - L["ult"] >= seg - 5):
             L["ult"] = t
             _consultar(cfg, uso, L, sport_key, esporte, seg)

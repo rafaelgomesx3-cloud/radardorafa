@@ -22,7 +22,7 @@ ARQ = Path(__file__).resolve().parent / "dados" / "varredura.json"  # {"nomes": 
 HORAS_UTC = range(11, 24)  # 08:00 às 20:59 de Brasília, 2 por hora; igual ao cron do varredura.yml
 JANELA_H = 14              # jogos que começam em até 14 h
 FOLGA = 0.7                # o GitHub pula horários do cron: gasta um pouco adiantado para não sobrar no fim do mês
-RESERVA_DIA = 14           # por dia que falta, para o preço de agora nas buscas (oddspapi.Fresco): em mês de pouca cota ele vem primeiro
+RESERVA_DIA = 14           # por dia que falta, para o preço de agora nas buscas (oddspapi.Fresco); no máximo 60% da parte do dia
 _ini = oddspapi._ini
 z = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -53,10 +53,20 @@ def faltam(agora):
     return 1 + hoje + dias * len(HORAS_UTC) * 2, dias
 
 
-def parte(resta, agora, sorte=random.random):
-    """Consultas desta varredura. Menos de uma por vez (mês com pouca cota): sorteia, e no fim do mês a conta fecha."""
+def peso(t, inicios):
+    """Quanto vale varrer em t: cresce com os jogos que começam nas 4 h seguintes, quando a odd mais anda e ainda dá para entrar."""
+    return 0.25 + min(12, sum(t < i <= t + timedelta(hours=4) for i in inicios)) ** 0.5
+
+
+def parte(resta, agora, sorte=random.random, inicios=()):
+    """Consultas desta varredura. A parte do dia vai mais para os horários com jogo perto (inicios); sem agenda, igual para todos.
+    Menos de uma por vez (mês com pouca cota): sorteia, e no fim do mês a conta fecha."""
     n, dias = faltam(agora)
-    x = max(0, resta - RESERVA_DIA * dias) / max(1, n * FOLGA)
+    hoje, a = n - dias * len(HORAS_UTC) * 2, agora.astimezone(timezone.utc)
+    livre = max(0, resta - min(RESERVA_DIA, int(0.6 * resta / (dias + 1))) * dias)
+    outras = [a.replace(hour=h, minute=m, second=0, microsecond=0) for h in HORAS_UTC for m in (0, 30) if (h, m) > (a.hour, a.minute)]
+    meu = peso(a, inicios)
+    x = livre * hoje / n * meu / (meu + sum(peso(t, inicios) for t in outras)) / FOLGA
     return min(resta, math.floor(x) + (sorte() < x % 1))
 
 
@@ -100,7 +110,7 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
     from analista import casar
     agora = agora or datetime.now(timezone.utc)
     d, resta = ler(), cota()
-    pode = parte(resta, agora, sorte)
+    pode = parte(resta, agora, sorte, [_ini(n[2]) for n in d["nomes"].values()])
     if not pode:
         return f"não é a vez de gastar; restam {resta} no mês"
     gastas = sum(_nomes(d, e, agora) for e in (10, 11))
@@ -278,6 +288,12 @@ def resumo():
     return out
 
 
+def repetir(resta, agora):
+    """No dia em que a cota zera, com poucas ligas em jogo, uma consulta por varredura não gasta tudo: repete se sobraria."""
+    n, dias = faltam(agora)
+    return dias == 0 and agora.astimezone(timezone.utc).hour in HORAS_UTC and resta > (n - 1) * 1.5
+
+
 def main():
     import os
 
@@ -291,11 +307,16 @@ def main():
         print("Varredura: desligada")
         return
     plan = bot.ler_planilha()
-    print(f"Varredura (OddsPapi): {varrer(cfg, plan, agora, janela=24 if '--manual' in sys.argv else JANELA_H)}", flush=True)
-    try:
-        print(f"Revisão imediata: {pedir_revisao(cfg, plan, agora)}", flush=True)
-    except Exception as e:
-        print(f"ERRO revisão imediata: {type(e).__name__} {e}", flush=True)
+    for volta in range(3):
+        print(f"Varredura (OddsPapi): {varrer(cfg, plan, agora, janela=24 if '--manual' in sys.argv else JANELA_H)}", flush=True)
+        try:
+            print(f"Revisão imediata: {pedir_revisao(cfg, plan, agora)}", flush=True)
+        except Exception as e:
+            print(f"ERRO revisão imediata: {type(e).__name__} {e}", flush=True)
+        if volta == 2 or "--manual" in sys.argv or not repetir(cota(), datetime.now(timezone.utc)):
+            break
+        time.sleep(240)  # último dia do mês com cota de sobra: olha de novo em 4 min
+        agora = datetime.now(timezone.utc)
     print(f"Varredura: {liquidar(plan)} anotação(ões) atualizada(s)", flush=True)
 
 

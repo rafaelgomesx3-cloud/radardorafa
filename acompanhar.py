@@ -131,7 +131,7 @@ def marcar(alertas):
 def futebol(cfg, sport_key, ev, gc, gf, calmo):
     """Preço no formato de aovivo.pinnacle_ao_vivo, só com gols do jogo inteiro."""
     r = precos(cfg, "Futebol", sport_key, ev["id"], ev["homeName"], ev["awayName"], ev["start"], f"{gc}-{gf}", calmo)
-    l = lote.jogo(cfg, "Futebol", sport_key, ev["homeName"], ev["awayName"], ev["start"])
+    l = lote.jogo(cfg, "Futebol", sport_key, ev["homeName"], ev["awayName"], ev["start"], calmo)
     mudou = JOGOS.get(str(ev["id"]), {}).get("mudou")
     if l and mudou and l["gerado"] < mudou:
         l = None  # preço de antes do gol
@@ -139,10 +139,10 @@ def futebol(cfg, sport_key, ev, gc, gf, calmo):
     return {"h2h": {}, "gols": gols, "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": idade, "placar": (gc, gf)} if gols else None
 
 
-def basquete(cfg, sport_key, e):
+def basquete(cfg, sport_key, e, calmo=False, parado=False, idade_copia=None):
     """Preço no formato de aovivo_nba.pinnacle_nba, só com o total de pontos."""
     r = precos(cfg, "Basquete", sport_key, e["id"], e["homeName"], e["awayName"], e["start"])
-    l = lote.jogo(cfg, "Basquete", sport_key, e["homeName"], e["awayName"], e["start"])
+    l = lote.jogo(cfg, "Basquete", sport_key, e["homeName"], e["awayName"], e["start"], calmo, parado, idade_copia)
     totais, idade = _juntar(r, l, e["id"])
     hand = l["spreads"] if l else {}
     return {"h2h": {}, "spreads": hand, "totals": totais, "times": {"home": {}, "away": {}}, "idade": idade} if totais or hand else None

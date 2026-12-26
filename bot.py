@@ -1446,16 +1446,24 @@ def plano_pago(cfg, cota, usada_mes, usadas_hoje, hoje_br, agora=None):
     return {"pre": total - vivo, "vivo": vivo, "fim": fim, "dias": dias}
 
 
-def creditos_vivo(cfg, cota, usadas, hoje_br):
+def creditos_vivo(cfg, cota, usadas, hoje_br, usada_mes=None, agora=None):
     """Plano grátis: créditos do ao vivo hoje = cota que resta / dias até renovar (dia 1º), menos a parte do pré-jogo."""
     import calendar
     import cobertura
+    velhas = 0
+    if usada_mes is not None and cobertura.dia_da_cota(agora or datetime.now(timezone.utc)).day == 1 and hoje_br.day != 1:
+        # 21h do último dia: a cota já é a do mês novo; o que esta noite gastou da velha não conta nela
+        hoje_br, velhas, usadas = hoje_br + timedelta(days=1), max(0, usadas - usada_mes), min(usadas, usada_mes)
     dias = calendar.monthrange(hoje_br.year, hoje_br.month)[1] - hoje_br.day + 1
     maximo = int(cfg.get("odds_api_vivo_dia_max", 40))
     verba_pre = cobertura.resta_verba(cfg, cobertura.ler_uso(BTTS_USO, hoje_br), hoje_br)
     if verba_pre is not None:  # mês com verba própria do pré-jogo: todo o resto da cota é do ao vivo
-        return max(0, min(maximo, (cota + usadas - verba_pre) // dias))
-    return max(0, min(maximo, (cota + usadas) // dias - int(cfg.get("odds_api_pre_dia", 3))))
+        if dias <= int(cfg.get("odds_api_fim_mes_dias", 3)):  # fim do mês: o pré-jogo guarda só uma liga por dia que falta e o teto cai, para não sobrar
+            verba_pre, maximo = min(verba_pre, cobertura.RESERVA * (dias - 1)), cota + usadas
+        return velhas + max(0, min(maximo, (cota + usadas - verba_pre) // dias))
+    if dias <= int(cfg.get("odds_api_fim_mes_dias", 3)):
+        maximo = cota + usadas
+    return velhas + max(0, min(maximo, (cota + usadas) // dias - (int(cfg.get("odds_api_pre_dia", 3)) if dias > 1 else 0)))
 
 
 def renovacao(cfg, hoje_br, pago):
@@ -1552,8 +1560,8 @@ def odds_api_melhor_preco(cfg, r, metodo_btts, quase_valor, escanteios=(), agend
     if not cfg.get("api_key") or not (metodo_btts or quase_valor or escanteios):
         return "nada a consultar"
     agora = datetime.now(timezone.utc)
-    hoje_br = datetime.now(TZ_BR).date()
     import cobertura
+    hoje_br = cobertura.dia_da_cota(agora)
     uso = cobertura.ler_uso(BTTS_USO, hoje_br)
     # medição por esporte|mercado: [consultas, consultas em que alguma casa tinha preço]; recomeça a cada mês
     med = uso.setdefault("medicao", {})

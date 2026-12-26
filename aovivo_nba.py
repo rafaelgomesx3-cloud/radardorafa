@@ -254,7 +254,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         chave_pin = next((k for k in pin if analista.casar(e["homeName"], [k[0]], 0.6) and analista.casar(e["awayName"], [k[1]], 0.6)), None)
         if dec < 6 or restante < 2:
             continue
-        perto = acompanhar.basquete(cfg, SK, e) if reto and not (q == 4 and abs(pc - pf) >= 20) else None  # chave paga: total de pontos com preço atual
+        perto = acompanhar.basquete(cfg, SK, e, fim_q, parado, IDADE_PIN.get("s") if chave_pin else None) if reto and not (q == 4 and abs(pc - pf) >= 20) else None  # The Odds API: linha principal com preço atual
         if reto:
             acompanhado = perto is not None
         if not (perto if reto else chave_pin):

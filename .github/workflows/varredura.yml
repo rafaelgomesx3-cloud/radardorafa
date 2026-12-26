@@ -43,7 +43,7 @@ jobs:
     needs: vez
     if: ${{ !cancelled() && needs.vez.outputs.ligado != 'false' }}   # checagem falhou = roda
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20   # último dia do mês: até 3 voltas, com 4 min entre elas
     steps:
       - uses: actions/checkout@v4
         with:
