@@ -113,7 +113,7 @@ class Projecao(unittest.TestCase):
         self.assertIn("Pontos, só a nova aceita: 1V 0D, +1.00 un", t[3])
         self.assertIn("Pontos, só a antiga aceita: 0V 1D, -1.00 un", t[4])
         self.assertIn("Pontos, as duas barram: 0V 1D, -1.00 un", t[5])
-        self.assertIn("Vencedor e handicap, as duas aceitam: 1V 0D", t[6])
+        self.assertIn("Vencedor e handicap sem a linha pré-jogo (vale a antiga), as duas aceitam: 1V 0D", t[6])
 
 
 if __name__ == "__main__":

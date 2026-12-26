@@ -4,7 +4,8 @@ filtrado pela leitura do jogo (regras do "trader de basquete ao vivo"):
 - sem entrada em garbage time (4º quarto com diferença >= 20);
 - pontos (jogo e time): a projeção tem que concordar com a aposta. Desde 26/12/2026 = pontos já feitos + perfil da temporada no tempo que falta
   (projecao.py; antes, metade do que falta era ritmo do jogo e exagerava em começo quente ou frio; config projecao_nova_pontos);
-- vencedor/handicap: não entra contra um "run" forte e recente (>= 10 pontos de diferença nos últimos 3 min);
+- vencedor/handicap: a projeção da diferença final tem que cobrir a aposta. Na NBA, desde 26/12/2026 = placar de agora + handicap pré-jogo
+  no tempo que falta (projecao.py; config projecao_nova_resultado); e não entra contra um "run" forte e recente (>= 10 pontos de diferença nos últimos 3 min);
 - Pinnacle e Kambi precisam concordar (senão é preço velho, não valor);
 - stake fixa em unidades (0,5 / 1 / 1,5 un conforme o EV), no máximo 2 entradas por jogo.
 """
@@ -150,7 +151,7 @@ def _espn(e):
                     continue
                 if a.get("starter") and pf_ >= 4:
                     faltas.append(f"{a['athlete']['displayName']} ({t['team']['abbreviation']}) {pf_} faltas")
-    return {"ult3_casa": pc, "ult3_fora": pf, "faltas": faltas, "pior": pior, "amostra_min": round(min(agora, 180) / 60, 1) if jogadas else 0}
+    return {"ult3_casa": pc, "ult3_fora": pf, "faltas": faltas, "pior": pior, "linha_pre": proj_sombra.linha_pre(s, e.get("homeName", ""), analista.casar), "amostra_min": round(min(agora, 180) / 60, 1) if jogadas else 0}
 
 
 PLACARES = {}  # evento Kambi -> [(minutos jogados, vantagem do mandante)], visto por este monitor
@@ -351,7 +352,9 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             proj_h = pc + ritmo * restante * (pc / max(pc + pf, 1))
             proj_a = pf + ritmo * restante * (pf / max(pc + pf, 1))
             base_perfil = "ritmo do jogo + linha pré-jogo"
-        proj_nova = proj_sombra.nova(cfg, pc, pf, restante, TOT, rh, ra, esperado)  # vale nas apostas de pontos; no resto só vai gravada
+        proj_nova = proj_sombra.nova(cfg, pc, pf, restante, TOT, rh, ra, esperado)  # vale nas apostas de pontos
+        pre = (esp or {}).get("linha_pre")
+        proj_res = proj_sombra.resultado(cfg, pc, pf, restante, TOT, pre, proj_nova or (proj_h, proj_a))  # vencedor e handicap da NBA
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:
@@ -432,7 +435,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             evp = pj * odd - 1
             # pontos (jogo ou time): folga da projeção a favor da aposta, em pontos
             folga = None
-            ph, pa, base = proj_sombra.escolher(cfg, merc, (proj_h, proj_a), proj_nova, base_perfil)
+            ph, pa, base = proj_sombra.escolher(cfg, merc, (proj_h, proj_a), proj_nova, base_perfil, proj_res)
             if merc == "totals":
                 linha = float(rot.split()[-1])
                 folga = (ph + pa - linha) if lado == "Over" else (linha - ph - pa)
@@ -445,7 +448,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 filtro = "projeção de ritmo contra a aposta"  # a projeção não sustenta a entrada
             if merc in ("spreads", "h2h") and lado in ("home", "away"):
                 # vencedor/handicap: a projeção do placar final tem que cobrir a aposta (time vence ou cobre o handicap)
-                margem = (proj_h - proj_a) if lado == "home" else (proj_a - proj_h)
+                margem = (ph - pa) if lado == "home" else (pa - ph)
                 try:
                     hcp = float(rot.split()[-1]) if merc == "spreads" else 0.0
                 except ValueError:
@@ -495,7 +498,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 linha_plan.update(folga=round(folga, 1), quartos=round(dec / QM, 2))
             elif folga_placar is not None:
                 linha_plan.update(folga_placar=folga_placar, quartos=round(dec / QM, 2))
-            proj_sombra.anotar(cfg, linha_plan, lado if merc != "pontos_time" else (lado, lado_t), (proj_h, proj_a), proj_nova, parado or evp >= ev_rol, evp)
+            proj_sombra.anotar(cfg, linha_plan, lado if merc != "pontos_time" else (lado, lado_t), (proj_h, proj_a), proj_nova, parado or evp >= ev_rol, evp, proj_res, pre)
             if not filtro and not parado and evp < ev_rol:
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"
             if not filtro and odd_alta.barrada(cfg, linha_plan):
