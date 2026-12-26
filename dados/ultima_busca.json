@@ -1,9 +1,134 @@
 {
  "atualizado": "2026-12-26T09:01:33.150311+00:00",
  "demo": false,
- "eventos_analisados": 37,
+ "eventos_analisados": 70,
  "esportes": [],
  "apostas": [
+  {
+   "esporte": "Futebol",
+   "liga": "Premier League",
+   "jogo": "Fulham x Brighton",
+   "inicio": "2026-12-26T15:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028072759",
+   "sport_key": "soccer_epl",
+   "casa_time": "Fulham",
+   "fora_time": "Brighton",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 2.5",
+   "odd": 2.07,
+   "odd_justa": 2.029,
+   "prob": 0.4928,
+   "ev": 0.0201,
+   "stake": 46.88,
+   "stake_pct": 0.0047,
+   "unidades": 0.47,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 2.5": 1.925,
+     "Under 2.5": 1.98
+    },
+    "prob_justa": {
+     "Over 2.5": 0.5072,
+     "Under 2.5": 0.4928
+    },
+    "melhores": {
+     "Over 2.5": {
+      "odd": 1.74,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 2.5": {
+      "odd": 2.07,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.0203,
+   "analise": {
+    "p_mercado": 0.4928,
+    "p_modelo": 0.6181,
+    "p_final": 0.5304,
+    "ev_ajustado": 0.0979,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/eng.1)",
+    "ultimos_5": [
+     "Fulham: 2026-11-29 L 2-1 casa vs AFC Bournemouth; 2026-12-03 D 1-1 fora vs Tottenham Hotspur; 2026-12-06 D 2-2 fora vs Everton; 2026-12-12 L 2-0 casa vs Brentford; 2026-12-19 L 3-0 fora vs Leeds United",
+     "Brighton & Hove Albion: 2026-12-05 D 0-0 fora vs Nottingham Forest; 2026-12-10 D 2-2 casa vs AS Monaco; 2026-12-13 W 2-1 casa vs Everton; 2026-12-17 D 1-1 fora vs Panathinaikos; 2026-12-20 W 4-0 casa vs Ipswich Town"
+    ],
+    "tabela": [
+     "Brighton & Hove Albion: 3º, 30 pts em 16 jogos, saldo +21",
+     "Fulham: 17º, 13 pts em 16 jogos, saldo -8"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Fulham: 17º com 13 pts (rodada 16/38) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Brighton & Hove Albion: 3º com 30 pts (rodada 16/38) - confortável na zona de vaga (Champions League)"
+    ],
+    "mando": [
+     "Fulham em casa (7 jogos): 1.14 gols feitos e 1.71 sofridos por jogo (no geral 0.94 x 1.44) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 14%) | 12% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 27.359",
+     "Brighton & Hove Albion fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 2.00 x 0.69) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 38%) | 36% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Fulham em casa, últimos 9 (liga e copas): gols 1.22x1.44, chutes 17.1x11.6, no gol 5.7x4.1, escanteios 6.6x3.4, faltas 10.3x9.6, posse 62%",
+     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.8x0.7, chutes 16.1x13.2, no gol 3.6x4.0, escanteios 4.6x4.5, faltas 14.1x9.1, posse 57%"
+    ],
+    "xg": [
+     "Fulham (últimos 6 jogos): 0.83 gols pró e 1.83 contra por jogo; xG 1.19 pró e 2.08 contra",
+     "Brighton (últimos 6 jogos): 1.00 gols pró e 0.67 contra por jogo; xG 2.00 pró e 1.30 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | Sky Sports] Where do Fulham stand going into Christmas? Premier League struggles, injuries and transfer plans!",
+     "[média] [24/12 | Yahoo Sports] PREVIEW | Fulham vs Brighton & Hove Albion: team news, lineups, predictions (Premier League 26/12)",
+     "[alta] [24/12 | BBC] Alvaro Arbeola press conference: Fulham vs Brighton",
+     "[alta] [23/12 | BBC] Fabian Hurzeler press conference: Fulham vs Brighton",
+     "[alta] [24/12 | The New York Times] Brighton & Hove Albion vs Fulham Box Score - March 03, 2027 - The Athletic",
+     "[alta] [22/12 | BBC] Arturo Ruiz: Brighton manager leaves just four months into his tenure",
+     "[alta] [26/12 | The New York Times] Brighton January Transfer DealSheet: Latest on Cozier-Duberry and other loans ahead of window - The Athletic",
+     "[alta] [24/12 | BBC] Brighton news: Seagulls expect quiet January window - Paul Barber",
+     "[alta] [23/12 | BBC] Brighton & Hove Buses and Metrobus drivers to strike again over pay",
+     "[alta] [23/12 | BBC] Brighton cyclist's festive thanks to NHS teams care after crash"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Fulham tem média de 1.22 gols marcados em casa (ESPN)",
+      "Brighton sofre apenas 0.7 gols por jogo fora (ESPN)",
+      "Fulham luta contra o rebaixamento enquanto Brighton está confortável na zona de Champions (ESPN)"
+     ],
+     "analise": "Fulham tem ataque fraco em casa e concede muitos gols, enquanto Brighton apresenta defesa sólida como visitante. Ambos os times apresentam baixa produção ofensiva recente, o que favorece um jogo com menos de 2.5 gols. O fator de mando de campo de Fulham não compensa a diferença de qualidade defensiva. O EV positivo indica valor na aposta.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "media",
+      "superior": "brighton & hove albion",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.07,
+     "prob_final": 0.56,
+     "veredito": "APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Under 2.5 tem EV +15.9%; baixa marcação de Fulham e defesa sólida do Brighton aumentam chance de menos de 2.5 gols.",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-26T12:40:29.711715+00:00",
+    "com_escalacao": false
+   }
+  },
   {
    "esporte": "Futebol",
    "liga": "Pro League (Bélgica)",
@@ -53,44 +178,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0153,
+   "ev_copia": 0.0203,
    "analise": {
     "p_mercado": 0.4857,
     "p_modelo": 0.4986,
     "p_final": 0.4896,
     "ev_ajustado": 0.0281,
     "selo": "confirmada",
-    "fonte": "ESPN (soccer/bel.1)",
-    "ultimos_5": [
-     "KV Kortrijk: 2026-11-08 L 1-0 fora vs KAA Gent; 2026-11-22 L 1-0 casa vs Union St.-Gilloise; 2026-11-27 D 2-2 fora vs Oud-Heverlee Leuven; 2026-12-12 D 1-1 casa vs Lommel SK; 2026-12-20 L 5-1 fora vs Sint-Truidense",
-     "Cercle Brugge KSV: 2026-11-07 W 1-0 fora vs RAAL La Louvière; 2026-11-20 W 1-0 casa vs KVC Westerlo; 2026-11-28 W 3-1 casa vs KV Mechelen; 2026-12-12 L 3-0 fora vs Waasland-Beveren; 2026-12-19 D 3-3 casa vs Zulte-Waregem"
-    ],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "KV Kortrijk: 18º com 6 pts (rodada 15/34) - ameaçado pelo rebaixamento: só -10 pts acima da zona",
-     "Cercle Brugge KSV: 15º com 16 pts (rodada 15/34) - brigando por vaga (European playoffs): 1 pts do 12º; na zona de rebaixamento, 1 pts para sair"
-    ],
-    "mando": [
-     "KV Kortrijk em casa (7 jogos): 0.57 gols feitos e 1.86 sofridos por jogo (no geral 0.53 x 2.13) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 0%) | 0% dos gols feitos e 46% dos sofridos depois dos 75' (com acréscimos)",
-     "Cercle Brugge KSV fora de casa (7 jogos): 1.14 gols feitos e 2.14 sofridos por jogo (no geral 1.40 x 1.93) | saiu atrás 6x: buscou 2 (virou 0) | gol depois dos 70' em 57% dos jogos (marcou em 43%) | 25% dos gols feitos e 13% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "KV Kortrijk em casa, últimos 7 (liga e copas): gols 0.57x1.86, chutes 13.1x13.9, no gol 3.4x4.9, escanteios 4.1x5.3, faltas 13.1x11.4, posse 46%",
-     "Cercle Brugge KSV fora, últimos 7 (liga e copas): gols 1.14x2.14, chutes 10.4x18.3, no gol 3.4x6.1, escanteios 5.0x8.0, faltas 13.7x10.1, posse 38%"
-    ],
-    "xg": [
-     "Kortrijk (últimos 6 jogos): 0.83 gols pró e 2.17 contra por jogo; xG 1.20 pró e 1.82 contra",
-     "Cercle Brugge (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 1.28 pró e 2.07 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [24/12 | The New York Times] Genk vs KV Kortrijk Box Score - February 20, 2027 - The Athletic",
-     "[alta] [24/12 | The New York Times] Cercle Brugge vs Union Saint-Gilloise Box Score - March 14, 2027 - The Athletic",
-     "[alta] [23/12 | The New York Times] Cercle Brugge vs Yellow-Red KV Mechelen Box Score - February 06, 2027 - The Athletic"
-    ],
     "parecer": {
      "fatos_chave": [
       "Kortrijk marca apenas 0.57 gols por jogo em casa (ESPN, alta)",
@@ -116,7 +210,37 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-26T12:18:20.848328+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "KV Kortrijk: 2026-11-08 L 1-0 fora vs KAA Gent; 2026-11-22 L 1-0 casa vs Union St.-Gilloise; 2026-11-27 D 2-2 fora vs Oud-Heverlee Leuven; 2026-12-12 D 1-1 casa vs Lommel SK; 2026-12-20 L 5-1 fora vs Sint-Truidense",
+     "Cercle Brugge KSV: 2026-11-07 W 1-0 fora vs RAAL La Louvière; 2026-11-20 W 1-0 casa vs KVC Westerlo; 2026-11-28 W 3-1 casa vs KV Mechelen; 2026-12-12 L 3-0 fora vs Waasland-Beveren; 2026-12-19 D 3-3 casa vs Zulte-Waregem"
+    ],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [
+     "Kortrijk (últimos 6 jogos): 0.83 gols pró e 2.17 contra por jogo; xG 1.20 pró e 1.82 contra",
+     "Cercle Brugge (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 1.28 pró e 2.07 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | The New York Times] Genk vs KV Kortrijk Box Score - February 20, 2027 - The Athletic",
+     "[alta] [24/12 | The New York Times] Cercle Brugge vs Union Saint-Gilloise Box Score - March 14, 2027 - The Athletic",
+     "[alta] [23/12 | The New York Times] Cercle Brugge vs Yellow-Red KV Mechelen Box Score - February 06, 2027 - The Athletic"
+    ],
+    "contexto_tabela": [
+     "KV Kortrijk: 18º com 6 pts (rodada 15/34) - ameaçado pelo rebaixamento: só -10 pts acima da zona",
+     "Cercle Brugge KSV: 15º com 16 pts (rodada 15/34) - brigando por vaga (European playoffs): 1 pts do 12º; na zona de rebaixamento, 1 pts para sair"
+    ],
+    "mando": [
+     "KV Kortrijk em casa (7 jogos): 0.57 gols feitos e 1.86 sofridos por jogo (no geral 0.53 x 2.13) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 0%) | 0% dos gols feitos e 46% dos sofridos depois dos 75' (com acréscimos)",
+     "Cercle Brugge KSV fora de casa (7 jogos): 1.14 gols feitos e 2.14 sofridos por jogo (no geral 1.40 x 1.93) | saiu atrás 6x: buscou 2 (virou 0) | gol depois dos 70' em 57% dos jogos (marcou em 43%) | 25% dos gols feitos e 13% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "KV Kortrijk em casa, últimos 7 (liga e copas): gols 0.57x1.86, chutes 13.1x13.9, no gol 3.4x4.9, escanteios 4.1x5.3, faltas 13.1x11.4, posse 46%",
+     "Cercle Brugge KSV fora, últimos 7 (liga e copas): gols 1.14x2.14, chutes 10.4x18.3, no gol 3.4x6.1, escanteios 5.0x8.0, faltas 13.7x10.1, posse 38%"
+    ]
    }
   }
  ],
@@ -124,10 +248,10 @@
  "cota_usada": "222",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-26T12:17:10.732595+00:00",
+  "rodou": "2026-12-26T12:39:36.508740+00:00",
   "revisao": true,
-  "analisadas": 1,
-  "confirmadas": 1,
+  "analisadas": 2,
+  "confirmadas": 2,
   "descartadas": 0
  }
 }
