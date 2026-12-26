@@ -1226,11 +1226,24 @@ def _conta_over15(cfg, alertas, minuto, gols, over25, gol_1t=None):
                 msg.append((f"🧮 Nossa conta: chance {p:.0%}; não entre abaixo de {(1 + cfg.get('over15_ev_proprio', 0.05)) / p:.2f}" + (f"; {gol_1t:g} chutes no gol no 1º tempo" if gol_1t is not None else ""), False))
 
 
+_GOLS_VISTOS = {}  # jogo -> [(minuto, total de gols)]
+
+
+def gols_recentes(eid, minuto, gols, janela=15):
+    """Gols vistos por este monitor nos últimos 15 min (começa em 0 quando ele reinicia)."""
+    h = _GOLS_VISTOS.setdefault(eid, [])
+    if not h or h[-1][1] != gols:
+        h.append((minuto, gols))
+    antes = [g for m, g in h if m <= minuto - janela]
+    return max(0, gols - (antes[-1] if antes else h[0][1]))
+
+
 def _sem_pinnacle(cfg, d, fav, pin, avisados):
-    """Trocação, favorito perdendo, Over 1.5 ou over limite em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
+    """Trocação, favorito perdendo, over à frente ou over limite em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
     paga a nossa conta (pedido do usuário, 26/12/2026: "se o preço da Pinnacle não bater, mas o jogo bater os critérios, pode alertar; nos dois
-    casos entramos e depois comparamos"). Vale também o Over 1.5 dentro
-    dos critérios dele (46 a 65') e o over limite (70 a 80'), os dois só com intensidade_forte. Nos outros, só mais um gol, onde a conta foi medida jogo a jogo (backtest/favorito_sem_pressao.py). Aposta de até 0,5% da banca. Marca sem_pinnacle e ev_pinnacle para comparar. Roda depois das regras de sempre: quem a Pinnacle confirma tem a vez."""
+    casos entramos e depois comparamos"). Vale também o over
+    à frente (46 a 65', mais 1 ou 2 gols em jogo muito aberto: 3+ gols com intensidade_forte, ou 2+ gols em 15 min;
+    backtest/over_frente_loucura.py) e o over limite (70 a 80', com intensidade_forte). Nos outros, só mais um gol, onde a conta foi medida jogo a jogo (backtest/favorito_sem_pressao.py). Aposta de até 0,5% da banca. Marca sem_pinnacle e ev_pinnacle para comparar. Roda depois das regras de sempre: quem a Pinnacle confirma tem a vez."""
     out = []
     if not cfg.get("sem_pinnacle", True):
         return out
@@ -1243,8 +1256,17 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
         except (TypeError, ValueError):
             continue
         chave = f"{ev.get('id')}|gols|Over|{gc}-{gf}"
-        if not liga or minuto is None or relogio.get("running") is False or not _minuto_totais(cfg, minuto) or chave in avisados:
+        if not liga or minuto is None or relogio.get("running") is False or not _minuto_totais(cfg, minuto):
             continue
+        # quem entrou antes dos 70' sem a Pinnacle não tira a vez do over limite no mesmo placar (com ou sem ela)
+        if minuto >= cfg.get("quente_minuto_max", 70) and f"{chave}|cedo" in avisados:
+            for x in (chave, f"{chave}|cedo"):
+                while x in avisados:
+                    avisados.remove(x)
+            continue  # na próxima volta as regras com a Pinnacle olham primeiro
+        if chave in avisados:
+            continue
+        gols_recentes(ev["id"], minuto, gc + gf)  # guarda o placar mesmo sem stats
         pre, mom = _odds_pre(fav, casa, fora), momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
         o25 = (pre or {}).get("over25")
         if not mom or not o25 or not 0 < o25 < 1:
@@ -1260,10 +1282,13 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             motivo = _motivo_trocacao(liga, casa, fora, {l: bool(n and n["precisa"]) for l, n in nec.items()}, lado)[1]
             if motivo:
                 casos.append(("Trocação", motivo, gols + 0.5, True))
-        # Over 1.5 só com 1 gol: bate em 70%, contra 31% no 0 x 0, e um Over 1.5 dado no 0 x 0 tiraria a vez do over limite (pedido do usuário, 26/12/2026)
-        if (gols == 1 and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65) and not any(c[2] == 1.5 for c in casos)
-                and intensidade_forte(cfg, mom)):  # Over 1.5 dentro dos critérios dele: janela, intensidade muito forte e a nossa conta
-            casos.append(("Gols", "Over 1.5 com intensidade muito forte; " + _motivo_mom(mom, "Over"), 1.5, bool(lado and not igual and atras in (None, lado))))
+        # Over à frente só em jogo louco: 3+ gols com intensidade muito forte (mais 2 gols: 45% x 34% da média) ou 2+ gols em 15 min (mais 1: 77% x 71%;
+        # mais 2: 41% x 35%). Com 0 ou 1 gol a intensidade não separa nada, e a vez fica para o over limite (pedidos do usuário, 26/12/2026)
+        louco = gols_recentes(ev["id"], minuto, gols) >= cfg.get("loucura_gols_15", 2) and not (mom["verm_c"] or mom["verm_f"])
+        if gols and abs(gc - gf) <= 2 and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65) and (louco or (gols >= 3 and intensidade_forte(cfg, mom))):
+            porque = "jogo louco: 2 ou mais gols em 15 min" if louco else "intensidade muito forte"
+            for l in ((gols + 1.5, gols + 0.5) if gols >= 3 else (gols + 0.5, gols + 1.5)):  # com 3+ gols, mais 2 é onde o jogo louco mais passa da média
+                casos.append(("Over à frente", f"{porque}; " + _motivo_mom(mom, "Over"), l, bool(lado and not igual and atras in (None, lado))))
         if (cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80) and abs(gc - gf) <= 2 and not casos and intensidade_forte(cfg, mom)):
             casos.append(("Gols", "Over limite com intensidade muito forte; " + _motivo_mom(mom, "Over"), gols + 0.5, bool(lado and not igual and atras in (None, lado))))
         if not casos:
@@ -1274,7 +1299,7 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             odd = k.get("Over", 0)
             if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
                 continue
-            p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(1, minuto, o25)
+            p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(int(linha + 0.5) - gols, minuto, o25)
             valor = p * odd - 1
             if minimo <= valor <= cfg.get("ev_maximo", 0.15):
                 break
@@ -1287,11 +1312,11 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
         x = ((P or {}).get("gols") or {}).get(linha) or {}
         if "over" in x and "under" in x:
             reg["ev_pinnacle"] = round(coletor._shin({"Over": x["over"], "Under": x["under"]})["Over"] * odd - 1, 4)
-        al = [(reg, _msg(c2, "⚔️ Trocação" if tipo == "Trocação" else "⚽ Gols", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, p, valor, motivo)
+        al = [(reg, _msg(c2, {"Trocação": "⚔️ Trocação", "Over à frente": "🎯 Over à frente"}.get(tipo, "⚽ Gols"), liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, p, valor, motivo)
                + [("⚠️ Sem a Pinnacle: ela não confirmou o valor" + (f" (EV {reg['ev_pinnacle'] * 100:.1f}% por ela)" if reg["ev_pinnacle"] is not None else "")
                    + f"; vale só a nossa conta, chance {p:.0%}. Aposta reduzida", False)])]
         _criterio(al, fav_sem_vencer)
-        avisados.append(chave)
+        avisados += [chave] + ([f"{chave}|cedo"] if minuto < cfg.get("quente_minuto_max", 70) else [])
         out += al
     return out
 
