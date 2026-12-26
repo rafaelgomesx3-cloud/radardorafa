@@ -1,13 +1,17 @@
-"""Projeção do basquete ao vivo: a regra ATUAL (metade ritmo do jogo + metade perfil da temporada no tempo que falta) ao lado da NOVA
-(pontos já feitos + expectativa pré-jogo no tempo que falta). Modo sombra: só grava as duas em cada aposta; nenhum alerta muda.
+"""Projeção do basquete ao vivo: a regra ANTIGA (metade ritmo do jogo + metade perfil da temporada no tempo que falta) e a NOVA
+(pontos já feitos + expectativa pré-jogo no tempo que falta).
 
-Resumo com os resultados: python projecao.py | Desligar: "projecao_sombra": false no config.json
-Origem: na NBA 2025/26 completa (1.258 jogos) a nova errou menos até os 36 min; o lucro com odds reais ainda não está provado. Decidir em 04/01/2027."""
+Desde 26/12/2026 a NOVA vale nas apostas de PONTOS (Over/Under do jogo e do time), a pedido do usuário; voltar: "projecao_nova_pontos": false.
+Vencedor e handicap seguem na antiga. As duas ficam gravadas em cada aposta para comparar (desligar: "projecao_sombra": false).
+
+Resumo com os resultados: python projecao.py
+Origem: na NBA 2025/26 completa (1.258 jogos) a nova errou menos até os 36 min; o lucro com odds reais ainda não está provado. Conferir em 04/01/2027."""
 import json
 import re
 from pathlib import Path
 
 DADOS = Path(__file__).resolve().parent / "dados"
+PONTOS = ("totals", "pontos_time")
 FILTROS_PROJ = ("projeção de ritmo contra", "projeção contra")
 
 
@@ -20,9 +24,16 @@ def nova(pc, pf, restante, tot, rh=None, ra=None, esperado=None):
     return pc + rh, pf + ra
 
 
+def escolher(cfg, merc, antiga, nv, base):
+    """(casa, fora, texto da base) da regra que vale para a aposta."""
+    if merc in PONTOS and nv and cfg.get("projecao_nova_pontos", True):
+        return *nv, base.replace("ritmo do jogo", "pontos feitos")
+    return *antiga, base
+
+
 def folga(merc, rot, lado, casa, fora):
     """Pontos a favor da aposta (negativo = projeção contra), na mesma conta do monitor."""
-    if merc in ("totals", "pontos_time"):
+    if merc in PONTOS:
         lado, time = lado if merc == "pontos_time" else (lado, None)
         p = casa + fora if time is None else casa if time == "home" else fora
         linha = float(rot.split()[-1])
@@ -38,7 +49,8 @@ def anotar(cfg, linha, lado, atual, nv, passa_ev):
         return
     try:
         f = [round(folga(linha["mercado"], linha["selecao"], lado, *p), 1) for p in (atual, nv)]
-        linha.update(proj_atual=[round(x, 1) for x in atual], proj_nova=[round(x, 1) for x in nv], folga_atual=f[0], folga_nova=f[1], passa_ev=bool(passa_ev))
+        linha.update(proj_atual=[round(x, 1) for x in atual], proj_nova=[round(x, 1) for x in nv], folga_atual=f[0], folga_nova=f[1], passa_ev=bool(passa_ev),
+                     regra_proj="nova" if linha["mercado"] in PONTOS and cfg.get("projecao_nova_pontos", True) else "antiga")
     except Exception as e:
         print(f"projeção em sombra: {e}", flush=True)
 
@@ -56,17 +68,19 @@ def _placar(ps):
 
 
 def resumo(aovivo, quase):
-    """Linhas do relatório: o que cada regra mudaria."""
+    """Linhas do relatório: o que cada regra aceita, com o resultado. A trava da projeção é igual nas duas; muda só a conta."""
     al = [p for p in aovivo if p.get("folga_nova") is not None]
     ba = [p for p in quase if p.get("folga_nova") is not None and str(p.get("filtro", "")).startswith(FILTROS_PROJ)]
-    out = [("", False), ("PROJEÇÃO DO BASQUETE AO VIVO, ATUAL x NOVA (sombra, nenhum alerta muda):", True)]
+    out = [("", False), ("PROJEÇÃO DO BASQUETE AO VIVO, ANTIGA x NOVA (a nova vale nos pontos desde 26/12/2026):", True)]
     if not al and not ba:
         return out + [("  nenhuma aposta anotada ainda", False)]
-    for nome, ps in (("alertadas que a nova manteria", [p for p in al if p["folga_nova"] >= 0]),
-                     ("alertadas que a nova barraria", [p for p in al if p["folga_nova"] < 0]),
-                     ("barradas pela atual que a nova liberaria", [p for p in ba if p["folga_nova"] >= 0 and p.get("passa_ev")]),
-                     ("barradas pelas duas", [p for p in ba if p["folga_nova"] < 0])):
-        out.append((f"  {nome}: {_placar(ps)}", False))
+    for grupo, ms in (("Pontos", PONTOS), ("Vencedor e handicap", ("h2h", "spreads"))):
+        # barrada pela projeção só conta como aceita pela outra regra se também tinha EV para entrar
+        ps = [p for p in al + [p for p in ba if p.get("passa_ev") or max(p["folga_atual"], p["folga_nova"]) < 0] if p["mercado"] in ms]
+        for nome, a, n in (("as duas aceitam", True, True), ("só a nova aceita", False, True), ("só a antiga aceita", True, False), ("as duas barram", False, False)):
+            g = [p for p in ps if (p["folga_atual"] >= 0) == a and (p["folga_nova"] >= 0) == n]
+            if g:
+                out.append((f"  {grupo}, {nome}: {_placar(g)}", False))
     return out
 
 

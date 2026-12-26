@@ -2,7 +2,8 @@
 filtrado pela leitura do jogo (regras do "trader de basquete ao vivo"):
 - só entra com amostra mínima (>= 6 min jogados) e longe do fim (>= 2 min restantes), nunca na prorrogação;
 - sem entrada em garbage time (4º quarto com diferença >= 20);
-- total de pontos: a projeção de ritmo (posses reais do jogo + expectativa pré-jogo) tem que concordar com a aposta;
+- pontos (jogo e time): a projeção tem que concordar com a aposta. Desde 26/12/2026 = pontos já feitos + perfil da temporada no tempo que falta
+  (projecao.py; antes, metade do que falta era ritmo do jogo e exagerava em começo quente ou frio; config projecao_nova_pontos);
 - vencedor/handicap: não entra contra um "run" forte e recente (>= 10 pontos de diferença nos últimos 3 min);
 - Pinnacle e Kambi precisam concordar (senão é preço velho, não valor);
 - stake fixa em unidades (0,5 / 1 / 1,5 un conforme o EV), no máximo 2 entradas por jogo.
@@ -350,8 +351,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             proj_h = pc + ritmo * restante * (pc / max(pc + pf, 1))
             proj_a = pf + ritmo * restante * (pf / max(pc + pf, 1))
             base_perfil = "ritmo do jogo + linha pré-jogo"
-        projecao = proj_h + proj_a
-        proj_nova = proj_sombra.nova(pc, pf, restante, TOT, rh, ra, esperado)  # modo sombra: só vai gravada na aposta
+        proj_nova = proj_sombra.nova(pc, pf, restante, TOT, rh, ra, esperado)  # vale nas apostas de pontos; no resto só vai gravada
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:
@@ -432,16 +432,17 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             evp = pj * odd - 1
             # pontos (jogo ou time): folga da projeção a favor da aposta, em pontos
             folga = None
+            ph, pa, base = proj_sombra.escolher(cfg, merc, (proj_h, proj_a), proj_nova, base_perfil)
             if merc == "totals":
                 linha = float(rot.split()[-1])
-                folga = (projecao - linha) if lado == "Over" else (linha - projecao)
+                folga = (ph + pa - linha) if lado == "Over" else (linha - ph - pa)
             elif merc == "pontos_time":
                 linha, (lado, lado_t) = float(rot.split()[-1]), lado
-                pt = proj_h if lado_t == "home" else proj_a
+                pt = ph if lado_t == "home" else pa
                 folga = (pt - linha) if lado == "Over" else (linha - pt)
             filtro, folga_placar = None, None
             if folga is not None and folga < 0:
-                filtro = "projeção de ritmo contra a aposta"  # ritmo + perfil não sustentam a entrada
+                filtro = "projeção de ritmo contra a aposta"  # a projeção não sustenta a entrada
             if merc in ("spreads", "h2h") and lado in ("home", "away"):
                 # vencedor/handicap: a projeção do placar final tem que cobrir a aposta (time vence ou cobre o handicap)
                 margem = (proj_h - proj_a) if lado == "home" else (proj_a - proj_h)
@@ -479,7 +480,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 continue
             un = _stake_un(evp)
             stake = un * cfg.get("unidade", 100)
-            leitura = (f"Ritmo: {ritmo_jogo * TOT:.0f} pts/{TOT}min no jogo | projeção final {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']} = {projecao:.0f} ({base_perfil})"
+            leitura = (f"Ritmo: {ritmo_jogo * TOT:.0f} pts/{TOT}min no jogo | projeção final {e['homeName']} {ph:.0f} x {pa:.0f} {e['awayName']} = {ph + pa:.0f} ({base})"
                        + (f" | {'; '.join(fortes)}" if fortes else "")
                        + (f" | últimos 3 min: {e['homeName']} {esp['ult3_casa']} x {esp['ult3_fora']} {e['awayName']}" if esp else "")
                        + (f" | faltas: {', '.join(esp['faltas'][:3])}" if esp and esp["faltas"] else ""))
@@ -508,7 +509,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                          (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
                                          (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
                                          (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
-                                         (f"📌 projeção {e['homeName']} {proj_h:.0f} x {proj_a:.0f} {e['awayName']} = {projecao:.0f}"
+                                         (f"📌 projeção {e['homeName']} {ph:.0f} x {pa:.0f} {e['awayName']} = {ph + pa:.0f}"
                                           + (f" (folga de {folga:.0f} pts sobre a linha)" if folga is not None else "")
                                           + (f"; {fortes[0]}" if fortes else ""), False)]))
     barradas.FILA += [x[0] for x in sombra[2]]
