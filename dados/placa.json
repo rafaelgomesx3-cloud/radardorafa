@@ -10877,5 +10877,153 @@
    }
   ],
   "resultado": "pendente"
+ },
+ {
+  "evento_id": "k1028072757",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "jogo": "Hull City x Liverpool",
+  "casa_time": "Hull City",
+  "fora_time": "Liverpool",
+  "inicio": "2026-12-26T17:30:00Z",
+  "tempo": "FT",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-26T19:06:29",
+    "min": 78,
+    "resta": 17.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 1.74,
+     "chance": 0.475,
+     "ev": -0.173
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.06,
+     "chance": 0.853,
+     "ev": -0.096
+    }
+   },
+   {
+    "hora": "2026-12-26T19:07:37",
+    "min": 79,
+    "resta": 16.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 1.82,
+     "chance": 0.457,
+     "ev": -0.168
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.07,
+     "chance": 0.839,
+     "ev": -0.102
+    }
+   },
+   {
+    "hora": "2026-12-26T19:08:42",
+    "min": 80,
+    "resta": 15.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 1.85,
+     "chance": 0.438,
+     "ev": -0.19
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.08,
+     "chance": 0.824,
+     "ev": -0.11
+    }
+   },
+   {
+    "hora": "2026-12-26T19:09:14",
+    "min": 81,
+    "resta": 14.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 1.91,
+     "chance": 0.419,
+     "ev": -0.2
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.09,
+     "chance": 0.803,
+     "ev": -0.124
+    }
+   },
+   {
+    "hora": "2026-12-26T19:10:18",
+    "min": 82,
+    "resta": 13.8,
+    "seg_da_placa": null,
+    "previsto": 5.8,
+    "gol": {
+     "ate": 2,
+     "odd": 2.06,
+     "chance": 0.396,
+     "ev": -0.184
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.14,
+     "chance": 0.771,
+     "ev": -0.121
+    }
+   },
+   {
+    "hora": "2026-12-26T19:11:22",
+    "min": 83,
+    "resta": 12.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 2.1,
+     "chance": 0.378,
+     "ev": -0.207
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.15,
+     "chance": 0.749,
+     "ev": -0.138
+    }
+   },
+   {
+    "hora": "2026-12-26T19:12:21",
+    "min": 84,
+    "resta": 11.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 2.1,
+     "chance": 0.356,
+     "ev": -0.252
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.15,
+     "chance": 0.725,
+     "ev": -0.166
+    }
+   }
+  ],
+  "resultado": "pendente"
  }
 ]

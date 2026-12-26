@@ -1,13 +1,14 @@
 {
  "dia": "2026-12-26",
- "usadas": 23,
- "futebol": 4,
+ "usadas": 24,
+ "futebol": 5,
  "jogos": {
   "k1028142887": 1,
   "k1028142859": 1,
   "k1028061390": 1,
   "k1028157172": 1,
-  "k1028754279": 1
+  "k1028754279": 1,
+  "k1028072757": 1
  },
  "log": [
   {
@@ -1010,6 +1011,19 @@
    "ev_novo": 0.1465,
    "idade_nova": 1,
    "alertou": true
+  },
+  {
+   "hora": "2026-12-26T19:04:19",
+   "esporte": "Futebol",
+   "jogo": "Hull City x Liverpool",
+   "mercado": "totals",
+   "selecao": "Over 2.5",
+   "odd": 1.72,
+   "ev_velho": 0.0754,
+   "idade_velha": 351,
+   "ev_novo": 0.2075,
+   "idade_nova": 10,
+   "alertou": false
   }
  ],
  "acomp": {
