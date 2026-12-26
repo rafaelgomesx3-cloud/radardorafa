@@ -24405,5 +24405,51 @@
   "aceita_nova": false,
   "regra_proj": "nova",
   "filtro": "projeção de ritmo contra a aposta"
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2026-12-26T04:07:06.325092+00:00",
+  "inicio": "2026-12-26T03:43:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k1028726111",
+  "jogo": "Golden State Warriors x Denver Nuggets",
+  "casa_time": "Golden State Warriors",
+  "fora_time": "Denver Nuggets",
+  "tipo": "Handicap",
+  "mercado": "spreads",
+  "selecao": "Denver Nuggets -1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.8,
+  "odd_justa": 1.735,
+  "ev": 0.0375,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": "Q1 1:54",
+  "placar_alerta": "23 x 21",
+  "idade_justa": 50,
+  "placar_pin": "igual",
+  "momento": "Ritmo: 209 pts/48min no jogo | projeção final Golden State Warriors 112 x 104 Denver Nuggets = 215 (ritmo do jogo + perfil por quarto) | Golden State Warriors costuma fazer 30 no Q3; Denver Nuggets costuma fazer 30 no Q3 | últimos 3 min: Golden State Warriors 10 x 11 Denver Nuggets",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "folga_placar": -9.6,
+  "quartos": 0.84,
+  "proj_atual": [
+   111.6,
+   103.5
+  ],
+  "proj_nova": [
+   113.9,
+   107.2
+  ],
+  "folga_atual": -9.6,
+  "folga_nova": -8.2,
+  "passa_ev": false,
+  "aceita_antiga": false,
+  "aceita_nova": false,
+  "regra_proj": "antiga",
+  "filtro": "projeção contra (-8 pts para o time)"
  }
 ]
