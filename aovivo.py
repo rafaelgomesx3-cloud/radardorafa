@@ -1770,7 +1770,7 @@ def despachar(cfg, al, avisados):
         if under:
             linha["com_under"] = True  # para medir à parte
             if linhas:
-                linhas = list(linhas) + [(f"Junto com o {under['selecao']} já recomendado: se sair só mais 1 gol, ganham os dois", False)]
+                linhas = list(linhas) + [(f"Junto com o {under['selecao']} já recomendado: se sair só mais {'1 ou 2 gols' if (under['selecao'], linha['selecao']) == ('Under 3.5', 'Over 1.5') else '1 gol'}, ganham os dois", False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
             bot.enviar(cfg, linhas, push=4)
         if linha.get("esporte") == "Futebol":

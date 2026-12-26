@@ -73,6 +73,9 @@ class Prioridade(unittest.TestCase):
         self.assertIsNone(contra())
         u35 = ap("totals", 0.05, sel="Under 3.5")
         self.assertIsNone(contra(u35, "Over 2.5", placar_alerta="1 x 1"))
+        self.assertIsNone(contra(u35, "Over 1.5"))                     # 1 gol: over limite é o Over 1.5
+        self.assertIsNotNone(contra(u35, "Over 1.5", minuto=69))
+        self.assertIsNotNone(contra(u35, "Over 0.5", placar_alerta="0 x 0"))
         self.assertIsNone(contra(u35, "Over 2.5", placar_alerta="2 x 0"))
         for k in ({"minuto": 69, "placar_alerta": "1 x 1"}, {"placar_alerta": "1 x 0"}, {"placar_alerta": "2 x 1"}):
             self.assertIsNotNone(contra(u35, "Over 2.5", **k), k)
