@@ -515,7 +515,8 @@ def _trocacao(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, precisa, avis
 
 def intensidade_forte(cfg, m):
     """Jogo muito forte: 6+ chutes ou 3+ no gol nos últimos 10 min, somando os dois times, sem expulsão. É a linha mais forte do mapa de intensidade
-    (backtest/mapa_intensidade.py), exigida a pedido do usuário (26/12/2026) no Over 1.5 sem a Pinnacle. Não aumenta o acerto do Over 1.5: com 1 gol,
+    (backtest/mapa_intensidade.py), exigida a pedido do usuário (26/12/2026) no Over 1.5 e no over limite sem a Pinnacle. No over limite
+    (70 a 80') acerta mais: 56% x 50% (±4) em 521 jogos (backtest/limite_intensidade.py). No Over 1.5 não aumenta o acerto: com 1 gol,
     70% x 71% do mesmo minuto, e nenhum de 109 cortes se confirmou na outra metade dos jogos (backtest/over15_intensidade.py)."""
     return bool(m and not (m["verm_c"] or m["verm_f"]) and ((_soma(m, "chutes") or 0) >= cfg.get("intensidade_chutes", 6) or (_soma(m, "gol") or 0) >= cfg.get("intensidade_no_gol", 3)))
 
@@ -1224,10 +1225,10 @@ def _conta_over15(cfg, alertas, minuto, gols, over25, gol_1t=None):
 
 
 def _sem_pinnacle(cfg, d, fav, pin, avisados):
-    """Trocação, favorito perdendo ou Over 1.5 em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
+    """Trocação, favorito perdendo, Over 1.5 ou over limite em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
     paga a nossa conta (pedido do usuário, 26/12/2026: "se o preço da Pinnacle não bater, mas o jogo bater os critérios, pode alertar; nos dois
     casos entramos e depois comparamos"). Vale também o Over 1.5 dentro
-    dos critérios dele (46 a 65', intensidade_forte). Nos outros, só mais um gol, onde a conta foi medida jogo a jogo (backtest/favorito_sem_pressao.py). Aposta de até 0,5% da banca. Marca sem_pinnacle e ev_pinnacle para comparar. Roda depois das regras de sempre: quem a Pinnacle confirma tem a vez."""
+    dos critérios dele (46 a 65') e o over limite (70 a 80'), os dois só com intensidade_forte. Nos outros, só mais um gol, onde a conta foi medida jogo a jogo (backtest/favorito_sem_pressao.py). Aposta de até 0,5% da banca. Marca sem_pinnacle e ev_pinnacle para comparar. Roda depois das regras de sempre: quem a Pinnacle confirma tem a vez."""
     out = []
     if not cfg.get("sem_pinnacle", True):
         return out
@@ -1260,6 +1261,8 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
         if (gols <= 1 and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65) and not any(c[2] == 1.5 for c in casos)
                 and intensidade_forte(cfg, mom)):  # Over 1.5 dentro dos critérios dele: janela, intensidade muito forte e a nossa conta
             casos.append(("Gols", "Over 1.5 com intensidade muito forte; " + _motivo_mom(mom, "Over"), 1.5, bool(lado and not igual and atras in (None, lado))))
+        if (cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80) and abs(gc - gf) <= 2 and not casos and intensidade_forte(cfg, mom)):
+            casos.append(("Gols", "Over limite com intensidade muito forte; " + _motivo_mom(mom, "Over"), gols + 0.5, bool(lado and not igual and atras in (None, lado))))
         if not casos:
             continue
         g1, minimo = no_gol_1t(ev["id"]), cfg.get("sem_pinnacle_ev", 0.05)
