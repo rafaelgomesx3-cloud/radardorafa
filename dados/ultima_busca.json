@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-26T15:01:54.904556+00:00",
  "demo": false,
- "eventos_analisados": 109,
+ "eventos_analisados": 114,
  "esportes": [],
  "apostas": [
   {
@@ -20,31 +20,31 @@
    "origem": "coletor",
    "mercado": "pontos_1t_time",
    "selecao": "Memphis Grizzlies Under 59.5",
-   "odd": 2.05,
-   "odd_justa": 1.864,
-   "prob": 0.5365,
-   "ev": 0.0999,
-   "stake": 237.79,
-   "stake_pct": 0.0238,
-   "unidades": 2.38,
+   "odd": 1.96,
+   "odd_justa": 1.875,
+   "prob": 0.5332,
+   "ev": 0.0451,
+   "stake": 117.48,
+   "stake_pct": 0.0117,
+   "unidades": 1.17,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Memphis Grizzlies Over 59.5": 1.952,
-     "Memphis Grizzlies Under 59.5": 1.9
+     "Memphis Grizzlies Over 59.5": 1.934,
+     "Memphis Grizzlies Under 59.5": 1.917
     },
     "prob_justa": {
-     "Memphis Grizzlies Over 59.5": 0.4635,
-     "Memphis Grizzlies Under 59.5": 0.5365
+     "Memphis Grizzlies Over 59.5": 0.4668,
+     "Memphis Grizzlies Under 59.5": 0.5332
     },
     "melhores": {
      "Memphis Grizzlies Over 59.5": {
-      "odd": 1.71,
+      "odd": 1.77,
       "casa": "Unibet (Kambi)"
      },
      "Memphis Grizzlies Under 59.5": {
-      "odd": 2.05,
+      "odd": 1.96,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -53,17 +53,17 @@
      "prob_over_perfil": 0.3946
     }
    },
-   "desajustada": true,
+   "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.0391,
+   "ev_copia": -0.0152,
    "analise": {
-    "p_mercado": 0.507,
+    "p_mercado": 0.5023,
     "p_modelo": null,
-    "p_final": 0.507,
-    "ev_ajustado": 0.0394,
-    "selo": "confirmada",
+    "p_final": 0.5023,
+    "ev_ajustado": -0.0155,
+    "selo": "descartada",
     "parecer": {
      "fatos_chave": [
       "Memphis venceu o último encontro 115-97 (fonte alta)",
@@ -172,191 +172,573 @@
     "base_stats": [
      "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
      "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
-    ],
-    "fonte": "ESPN (basketball/nba)"
+    ]
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "LA Clippers x Memphis Grizzlies",
-   "inicio": "2026-12-27T03:30:00Z",
+   "jogo": "Orlando Magic x Toronto Raptors",
+   "inicio": "2026-12-27T00:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754331",
+   "evento_id": "k1028754258",
    "sport_key": "basketball_nba",
-   "casa_time": "LA Clippers",
-   "fora_time": "Memphis Grizzlies",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Toronto Raptors",
    "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Under 116.5",
-   "odd": 1.74,
-   "odd_justa": 1.697,
-   "prob": 0.5893,
-   "ev": 0.0254,
-   "stake": 85.86,
-   "stake_pct": 0.0086,
-   "unidades": 0.86,
+   "mercado": "pontos_q1_time",
+   "selecao": "Orlando Magic Over 26.5",
+   "odd": 1.85,
+   "odd_justa": 1.781,
+   "prob": 0.5614,
+   "ev": 0.0385,
+   "stake": 113.31,
+   "stake_pct": 0.0113,
+   "unidades": 1.13,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 116.5": 2.31,
-     "Under 116.5": 1.649
+     "Orlando Magic Over 26.5": 1.826,
+     "Orlando Magic Under 26.5": 2.02
     },
     "prob_justa": {
-     "Over 116.5": 0.4107,
-     "Under 116.5": 0.5893
+     "Orlando Magic Over 26.5": 0.5614,
+     "Orlando Magic Under 26.5": 0.4386
     },
     "melhores": {
-     "Over 116.5": {
-      "odd": 2.0,
+     "Orlando Magic Over 26.5": {
+      "odd": 1.85,
       "casa": "Unibet (Kambi)"
      },
-     "Under 116.5": {
-      "odd": 1.74,
+     "Orlando Magic Under 26.5": {
+      "odd": 1.87,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 113.5,
-     "prob_over_perfil": 0.4047
+     "pontos_esperados": 28.9,
+     "prob_over_perfil": 0.6432
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.021,
+   "ev_copia": -0.0263,
    "analise": {
-    "p_mercado": 0.5868,
+    "p_mercado": 0.5263,
     "p_modelo": null,
-    "p_final": 0.5868,
-    "ev_ajustado": 0.021,
-    "selo": "confirmada",
+    "p_final": 0.5263,
+    "ev_ajustado": -0.0263,
+    "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
-     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+     "Orlando Magic: 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks; 2026-12-22 W 136-103 casa vs Sacramento Kings; 2026-12-24 L 129-114 casa vs Charlotte Hornets",
+     "Toronto Raptors: 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets; 2026-12-23 L 109-102 fora vs Washington Wizards; 2026-12-24 L 141-104 fora vs Memphis Grizzlies"
     ],
     "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?",
-     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
-     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "LA Clippers: Darius Garland - Out (Ankle)",
-     "LA Clippers: Isaiah Jackson - Out (Illness)",
-     "LA Clippers: Bradley Beal - Out (Knee)",
-     "LA Clippers: Jordan Miller - Out (Shoulder)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+     "Orlando Magic: Jase Richardson - Out (Concussion)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
     ],
     "escalacoes": [
-     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+     "Orlando Magic (titulares prováveis, NBA): Desmond Bane, Tristan da Silva, Jalen Suggs, Wendell Carter Jr., Nikola Vučević",
+     "Toronto Raptors (titulares prováveis, NBA): Jamal Shead, RJ Barrett, Immanuel Quickley, Allen Graves, Jakob Poeltl"
     ],
     "contexto_tabela": [
-     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
-     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+     "Orlando Magic: 6º no Eastern Conf. (15-14, 29/82 jogos) - defendendo vaga direta nos playoffs (1 jogo(s) sobre o 7º)",
+     "Toronto Raptors: 11º no Eastern Conf. (12-18, 30/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
     ],
     "basq_eficiencia": [
-     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
-     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+     "Orlando Magic: ritmo ~97.7 posses/jogo | ataque 112.1 pts/100 posses | defesa 111.7 sofridos/100 | saldo +0.4/100 | eFG 54.2% | TS 57.8% | 3PT 36.7% | perdas 15.2% das posses | reb. ofensivos 11.9 | lances livres tentados 22.6/jogo",
+     "Toronto Raptors: ritmo ~99.5 posses/jogo | ataque 111.9 pts/100 posses | defesa 113.0 sofridos/100 | saldo -1.1/100 | eFG 51.8% | TS 55.6% | 3PT 33.8% | perdas 12.8% das posses | reb. ofensivos 13.2 | lances livres tentados 25.7/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (Orlando Magic 97.7 x Toronto Raptors 99.5; ritmo médio) -> projeção Orlando Magic 111 x 110 Toronto Raptors = 221 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "Orlando Magic: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
-     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+     "Orlando Magic (mandante): 15-14 | em casa 3-9 | fora 12-5 | últimos 10 6-4 | sequência L1 | 109.6 feitos x 109.2 sofridos | posição para playoffs 6",
+     "Toronto Raptors (visitante): 12-18 | em casa 7-8 | fora 5-10 | últimos 10 4-6 | sequência L2 | 111.3 feitos x 112.4 sofridos | posição para playoffs 11"
     ],
     "basq_principais": [
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
-     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+     "Orlando Magic: Franz Wagner (24.7 pontos; 7.7 assistências), Desmond Bane (19.5 pontos), Wendell Carter Jr. (8.5 rebotes)",
+     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.3 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.2 rebotes)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+     "Modelo BPI da ESPN: mandante 59% x visitante 41% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
-     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-28: Toronto Raptors 129 x Orlando Magic 99",
+     "2026-10-30: Toronto Raptors 114 x Orlando Magic 121"
     ],
     "basq_quartos": [
-     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.8)",
-     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.8)"
+     "Orlando Magic (em casa, 12 jogos): marca Q1 28.3 Q2 27.0 Q3 27.1 Q4 27.1 | sofre Q1 25.6 Q2 30.3 Q3 28.4 Q4 28.2 | melhor quarto Q1 (+2.8 de saldo), pior Q2 (-3.3) | 1º tempo 55.3 x 2º tempo 54.2 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 15 jogos): marca Q1 27.2 Q2 27.7 Q3 26.9 Q4 29.6 | sofre Q1 29.1 Q2 29.1 Q3 31.2 Q4 28.1 | melhor quarto Q4 (+1.5 de saldo), pior Q3 (-4.3) | 1º tempo 54.9 x 2º tempo 56.5 pts (liga: 56.3 x 55.8)"
     ],
     "base_stats": [
-     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
-     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+     "Orlando Magic, últimos 10: 6V, ritmo 97.9 (temporada 98.4), ataque 115.3 (111.0), defesa 108.9 (110.6) por 100 posses, eFG 54.4% (sofre 51.6%), total médio 219.4 pts",
+     "Toronto Raptors, últimos 10: 4V, ritmo 99.3 (temporada 99.4), ataque 109.4 (111.6), defesa 115.8 (112.7) por 100 posses, eFG 49.2% (sofre 57.6%), total médio 223.7 pts"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
-     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [25/12 | ESPN] LA Clippers 2026-27 NBA Depth Chart",
-     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Sports Illustrated] Richardson, Poeltl & Battle's status for Magic-Raptors: Injuries, Odds & How to Watch",
+     "[média] [26/12 | Yahoo Sports] How to Watch Magic vs Bucks, Injury Reports and More",
+     "[alta] [26/12 | NBA.com] Toronto Raptors vs Orlando Magic Dec 26, 2026 Box Scores",
+     "[alta] [26/12 | NBA.com] Shootaround Sound: Sean Sweeney (12/26/26) | Orlando Magic",
+     "[alta] [25/12 | ESPN] Orlando Magic 2026-27 NBA Regular Season Stats",
      "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
-     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats",
-     "[alta] [24/12 | NBA.com] Memphis Grizzlies vs. Toronto Raptors - 2nd Quarter Highlights"
+     "[alta] [26/12 | NBA.com] Raptors Pregame: Wendell Carter Jr. | Orlando Magic",
+     "[média] [26/12 | Yahoo Sports] Which Center Makes Moving RJ Barrett Worth It For the Raptors?",
+     "[alta] [24/12 | NBA.com] Memphis Grizzlies vs. Toronto Raptors - 2nd Half Highlights",
+     "[alta] [24/12 | NBA.com] Toronto Raptors Full Media Availability | Post Game at Grizzlies| December 23, 2026"
     ],
     "parecer": {
      "fatos_chave": [
-      "Memphis venceu o último encontro 115-97 (fonte alta)",
-      "Clippers sem Darius Garland e Bradley Beal (fonte alta)",
-      "Média de pontos no 1T: Memphis 58.4, Clippers 58.2 (fonte alta)"
+      "Magic sem Wagner e Banchero (principais) - ESPN",
+      "Raptors sem Barnes e Leonard (principais) - ESPN",
+      "Média Q1: Magic 28.3 pts, Raptors 27.2 pts => total esperado ~55.5, acima da linha 52.5 - ESPN"
      ],
-     "analise": "Memphis chega como favorito claro (21-11) e tem vantagem ofensiva no 1T. Os Clippers, sem seus principais armadores, têm defesa fraca que pode gerar mais pontos do adversário. O total de pontos no 1T está muito próximo da linha de 116.5, favorecendo o Under. O Under de 59.5 para Memphis tem probabilidade reduzida pelo ritmo acelerado dos Clippers.",
+     "analise": "Ambas as equipes chegam com várias ausências de jogadores chave, reduzindo o ritmo ofensivo esperado no primeiro quarto. A média de pontos do Q1 das duas equipes indica cerca de 55,5 pontos, mas os desfalques tornam o over menos provável. As odds oferecidas não compensam o risco, resultando em EV negativo para todas as linhas analisadas.",
      "desfalques": {
-      "LA Clippers": [
-       "Darius Garland",
-       "Bradley Beal"
+      "Orlando Magic": [
+       "Franz Wagner",
+       "Paolo Banchero",
+       "Jase Richardson",
+       "Goga Bitadze",
+       "Noah Penda"
+      ],
+      "Toronto Raptors": [
+       "Scottie Barnes",
+       "Kawhi Leonard",
+       "Jakob Poeltl"
       ]
      },
      "desfalques_principais": {
-      "LA Clippers": [
-       "Darius Garland"
+      "Orlando Magic": [
+       "Franz Wagner"
+      ],
+      "Toronto Raptors": [
+       "Scottie Barnes",
+       "Jakob Poeltl"
       ]
      },
      "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "memphis grizzlies",
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "orlando magic",
       "importancia": "alta"
      },
-     "odd_analisada": 1.74,
-     "prob_final": 0.6,
-     "veredito": "APOSTAR",
+     "odd_analisada": 1.85,
+     "prob_final": 0.45,
+     "veredito": "NAO APOSTAR",
      "odd_minima": 0.0,
-     "resumo": "Under 116.5 tem EV +4.4% – aposta recomendada",
+     "resumo": "sem valor nesta odd",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-26T21:40:24.245623+00:00",
+    "analisado_em": "2026-12-26T22:16:55.678354+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Orlando Magic x Toronto Raptors",
+   "inicio": "2026-12-27T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754258",
+   "sport_key": "basketball_nba",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Toronto Raptors",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 54.5",
+   "odd": 2.28,
+   "odd_justa": 2.226,
+   "prob": 0.4493,
+   "ev": 0.0243,
+   "stake": 47.45,
+   "stake_pct": 0.0047,
+   "unidades": 0.47,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 54.5": 2.24,
+     "Under 54.5": 1.662
+    },
+    "prob_justa": {
+     "Over 54.5": 0.4493,
+     "Under 54.5": 0.5507
+    },
+    "melhores": {
+     "Over 54.5": {
+      "odd": 2.28,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 54.5": {
+      "odd": 1.58,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 54.8,
+     "prob_over_perfil": 0.512
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.037,
+   "analise": {
+    "p_mercado": 0.4224,
+    "p_modelo": null,
+    "p_final": 0.4224,
+    "ev_ajustado": -0.037,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Orlando Magic: 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks; 2026-12-22 W 136-103 casa vs Sacramento Kings; 2026-12-24 L 129-114 casa vs Charlotte Hornets",
+     "Toronto Raptors: 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets; 2026-12-23 L 109-102 fora vs Washington Wizards; 2026-12-24 L 141-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Orlando Magic: Jase Richardson - Out (Concussion)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Orlando Magic (titulares prováveis, NBA): Desmond Bane, Tristan da Silva, Jalen Suggs, Wendell Carter Jr., Nikola Vučević",
+     "Toronto Raptors (titulares prováveis, NBA): Jamal Shead, RJ Barrett, Immanuel Quickley, Allen Graves, Jakob Poeltl"
+    ],
+    "contexto_tabela": [
+     "Orlando Magic: 6º no Eastern Conf. (15-14, 29/82 jogos) - defendendo vaga direta nos playoffs (1 jogo(s) sobre o 7º)",
+     "Toronto Raptors: 11º no Eastern Conf. (12-18, 30/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_eficiencia": [
+     "Orlando Magic: ritmo ~97.7 posses/jogo | ataque 112.1 pts/100 posses | defesa 111.7 sofridos/100 | saldo +0.4/100 | eFG 54.2% | TS 57.8% | 3PT 36.7% | perdas 15.2% das posses | reb. ofensivos 11.9 | lances livres tentados 22.6/jogo",
+     "Toronto Raptors: ritmo ~99.5 posses/jogo | ataque 111.9 pts/100 posses | defesa 113.0 sofridos/100 | saldo -1.1/100 | eFG 51.8% | TS 55.6% | 3PT 33.8% | perdas 12.8% das posses | reb. ofensivos 13.2 | lances livres tentados 25.7/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (Orlando Magic 97.7 x Toronto Raptors 99.5; ritmo médio) -> projeção Orlando Magic 111 x 110 Toronto Raptors = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Orlando Magic: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Orlando Magic (mandante): 15-14 | em casa 3-9 | fora 12-5 | últimos 10 6-4 | sequência L1 | 109.6 feitos x 109.2 sofridos | posição para playoffs 6",
+     "Toronto Raptors (visitante): 12-18 | em casa 7-8 | fora 5-10 | últimos 10 4-6 | sequência L2 | 111.3 feitos x 112.4 sofridos | posição para playoffs 11"
+    ],
+    "basq_principais": [
+     "Orlando Magic: Franz Wagner (24.7 pontos; 7.7 assistências), Desmond Bane (19.5 pontos), Wendell Carter Jr. (8.5 rebotes)",
+     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.3 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.2 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 59% x visitante 41% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-28: Toronto Raptors 129 x Orlando Magic 99",
+     "2026-10-30: Toronto Raptors 114 x Orlando Magic 121"
+    ],
+    "basq_quartos": [
+     "Orlando Magic (em casa, 12 jogos): marca Q1 28.3 Q2 27.0 Q3 27.1 Q4 27.1 | sofre Q1 25.6 Q2 30.3 Q3 28.4 Q4 28.2 | melhor quarto Q1 (+2.8 de saldo), pior Q2 (-3.3) | 1º tempo 55.3 x 2º tempo 54.2 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 15 jogos): marca Q1 27.2 Q2 27.7 Q3 26.9 Q4 29.6 | sofre Q1 29.1 Q2 29.1 Q3 31.2 Q4 28.1 | melhor quarto Q4 (+1.5 de saldo), pior Q3 (-4.3) | 1º tempo 54.9 x 2º tempo 56.5 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Orlando Magic, últimos 10: 6V, ritmo 97.9 (temporada 98.4), ataque 115.3 (111.0), defesa 108.9 (110.6) por 100 posses, eFG 54.4% (sofre 51.6%), total médio 219.4 pts",
+     "Toronto Raptors, últimos 10: 4V, ritmo 99.3 (temporada 99.4), ataque 109.4 (111.6), defesa 115.8 (112.7) por 100 posses, eFG 49.2% (sofre 57.6%), total médio 223.7 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [26/12 | Sports Illustrated] Richardson, Poeltl & Battle's status for Magic-Raptors: Injuries, Odds & How to Watch",
+     "[média] [26/12 | Yahoo Sports] How to Watch Magic vs Bucks, Injury Reports and More",
+     "[alta] [26/12 | NBA.com] Toronto Raptors vs Orlando Magic Dec 26, 2026 Box Scores",
+     "[alta] [26/12 | NBA.com] Shootaround Sound: Sean Sweeney (12/26/26) | Orlando Magic",
+     "[alta] [25/12 | ESPN] Orlando Magic 2026-27 NBA Regular Season Stats",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[alta] [26/12 | NBA.com] Raptors Pregame: Wendell Carter Jr. | Orlando Magic",
+     "[média] [26/12 | Yahoo Sports] Which Center Makes Moving RJ Barrett Worth It For the Raptors?",
+     "[alta] [24/12 | NBA.com] Memphis Grizzlies vs. Toronto Raptors - 2nd Half Highlights",
+     "[alta] [24/12 | NBA.com] Toronto Raptors Full Media Availability | Post Game at Grizzlies| December 23, 2026"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Magic sem Wagner e Banchero (principais) - ESPN",
+      "Raptors sem Barnes e Leonard (principais) - ESPN",
+      "Média Q1: Magic 28.3 pts, Raptors 27.2 pts => total esperado ~55.5, acima da linha 52.5 - ESPN"
+     ],
+     "analise": "Ambas as equipes chegam com várias ausências de jogadores chave, reduzindo o ritmo ofensivo esperado no primeiro quarto. A média de pontos do Q1 das duas equipes indica cerca de 55,5 pontos, mas os desfalques tornam o over menos provável. As odds oferecidas não compensam o risco, resultando em EV negativo para todas as linhas analisadas.",
+     "desfalques": {
+      "Orlando Magic": [
+       "Franz Wagner",
+       "Paolo Banchero",
+       "Jase Richardson",
+       "Goga Bitadze",
+       "Noah Penda"
+      ],
+      "Toronto Raptors": [
+       "Scottie Barnes",
+       "Kawhi Leonard",
+       "Jakob Poeltl"
+      ]
+     },
+     "desfalques_principais": {
+      "Orlando Magic": [
+       "Franz Wagner"
+      ],
+      "Toronto Raptors": [
+       "Scottie Barnes",
+       "Jakob Poeltl"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "orlando magic",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.28,
+     "prob_final": 0.38,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-26T22:16:55.678361+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Orlando Magic x Toronto Raptors",
+   "inicio": "2026-12-27T00:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754258",
+   "sport_key": "basketball_nba",
+   "casa_time": "Orlando Magic",
+   "fora_time": "Toronto Raptors",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 52.5",
+   "odd": 1.89,
+   "odd_justa": 1.845,
+   "prob": 0.5419,
+   "ev": 0.0242,
+   "stake": 67.87,
+   "stake_pct": 0.0068,
+   "unidades": 0.68,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 52.5": 1.854,
+     "Under 52.5": 1.98
+    },
+    "prob_justa": {
+     "Over 52.5": 0.5419,
+     "Under 52.5": 0.4581
+    },
+    "melhores": {
+     "Over 52.5": {
+      "odd": 1.89,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 52.5": {
+      "odd": 1.85,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 54.8,
+     "prob_over_perfil": 0.5996
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0228,
+   "analise": {
+    "p_mercado": 0.5172,
+    "p_modelo": null,
+    "p_final": 0.5172,
+    "ev_ajustado": -0.0226,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Orlando Magic: 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks; 2026-12-22 W 136-103 casa vs Sacramento Kings; 2026-12-24 L 129-114 casa vs Charlotte Hornets",
+     "Toronto Raptors: 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets; 2026-12-23 L 109-102 fora vs Washington Wizards; 2026-12-24 L 141-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Orlando Magic: Jase Richardson - Out (Concussion)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Orlando Magic (titulares prováveis, NBA): Desmond Bane, Tristan da Silva, Jalen Suggs, Wendell Carter Jr., Nikola Vučević",
+     "Toronto Raptors (titulares prováveis, NBA): Jamal Shead, RJ Barrett, Immanuel Quickley, Allen Graves, Jakob Poeltl"
+    ],
+    "contexto_tabela": [
+     "Orlando Magic: 6º no Eastern Conf. (15-14, 29/82 jogos) - defendendo vaga direta nos playoffs (1 jogo(s) sobre o 7º)",
+     "Toronto Raptors: 11º no Eastern Conf. (12-18, 30/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_eficiencia": [
+     "Orlando Magic: ritmo ~97.7 posses/jogo | ataque 112.1 pts/100 posses | defesa 111.7 sofridos/100 | saldo +0.4/100 | eFG 54.2% | TS 57.8% | 3PT 36.7% | perdas 15.2% das posses | reb. ofensivos 11.9 | lances livres tentados 22.6/jogo",
+     "Toronto Raptors: ritmo ~99.5 posses/jogo | ataque 111.9 pts/100 posses | defesa 113.0 sofridos/100 | saldo -1.1/100 | eFG 51.8% | TS 55.6% | 3PT 33.8% | perdas 12.8% das posses | reb. ofensivos 13.2 | lances livres tentados 25.7/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (Orlando Magic 97.7 x Toronto Raptors 99.5; ritmo médio) -> projeção Orlando Magic 111 x 110 Toronto Raptors = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Orlando Magic: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Orlando Magic (mandante): 15-14 | em casa 3-9 | fora 12-5 | últimos 10 6-4 | sequência L1 | 109.6 feitos x 109.2 sofridos | posição para playoffs 6",
+     "Toronto Raptors (visitante): 12-18 | em casa 7-8 | fora 5-10 | últimos 10 4-6 | sequência L2 | 111.3 feitos x 112.4 sofridos | posição para playoffs 11"
+    ],
+    "basq_principais": [
+     "Orlando Magic: Franz Wagner (24.7 pontos; 7.7 assistências), Desmond Bane (19.5 pontos), Wendell Carter Jr. (8.5 rebotes)",
+     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.3 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.2 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 59% x visitante 41% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-28: Toronto Raptors 129 x Orlando Magic 99",
+     "2026-10-30: Toronto Raptors 114 x Orlando Magic 121"
+    ],
+    "basq_quartos": [
+     "Orlando Magic (em casa, 12 jogos): marca Q1 28.3 Q2 27.0 Q3 27.1 Q4 27.1 | sofre Q1 25.6 Q2 30.3 Q3 28.4 Q4 28.2 | melhor quarto Q1 (+2.8 de saldo), pior Q2 (-3.3) | 1º tempo 55.3 x 2º tempo 54.2 pts (liga: 56.3 x 55.8)",
+     "Toronto Raptors (fora, 15 jogos): marca Q1 27.2 Q2 27.7 Q3 26.9 Q4 29.6 | sofre Q1 29.1 Q2 29.1 Q3 31.2 Q4 28.1 | melhor quarto Q4 (+1.5 de saldo), pior Q3 (-4.3) | 1º tempo 54.9 x 2º tempo 56.5 pts (liga: 56.3 x 55.8)"
+    ],
+    "base_stats": [
+     "Orlando Magic, últimos 10: 6V, ritmo 97.9 (temporada 98.4), ataque 115.3 (111.0), defesa 108.9 (110.6) por 100 posses, eFG 54.4% (sofre 51.6%), total médio 219.4 pts",
+     "Toronto Raptors, últimos 10: 4V, ritmo 99.3 (temporada 99.4), ataque 109.4 (111.6), defesa 115.8 (112.7) por 100 posses, eFG 49.2% (sofre 57.6%), total médio 223.7 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [26/12 | Sports Illustrated] Richardson, Poeltl & Battle's status for Magic-Raptors: Injuries, Odds & How to Watch",
+     "[média] [26/12 | Yahoo Sports] How to Watch Magic vs Bucks, Injury Reports and More",
+     "[alta] [26/12 | NBA.com] Toronto Raptors vs Orlando Magic Dec 26, 2026 Box Scores",
+     "[alta] [26/12 | NBA.com] Shootaround Sound: Sean Sweeney (12/26/26) | Orlando Magic",
+     "[alta] [25/12 | ESPN] Orlando Magic 2026-27 NBA Regular Season Stats",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[alta] [26/12 | NBA.com] Raptors Pregame: Wendell Carter Jr. | Orlando Magic",
+     "[média] [26/12 | Yahoo Sports] Which Center Makes Moving RJ Barrett Worth It For the Raptors?",
+     "[alta] [24/12 | NBA.com] Memphis Grizzlies vs. Toronto Raptors - 2nd Half Highlights",
+     "[alta] [24/12 | NBA.com] Toronto Raptors Full Media Availability | Post Game at Grizzlies| December 23, 2026"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Magic sem Wagner e Banchero (principais) - ESPN",
+      "Raptors sem Barnes e Leonard (principais) - ESPN",
+      "Média Q1: Magic 28.3 pts, Raptors 27.2 pts => total esperado ~55.5, acima da linha 52.5 - ESPN"
+     ],
+     "analise": "Ambas as equipes chegam com várias ausências de jogadores chave, reduzindo o ritmo ofensivo esperado no primeiro quarto. A média de pontos do Q1 das duas equipes indica cerca de 55,5 pontos, mas os desfalques tornam o over menos provável. As odds oferecidas não compensam o risco, resultando em EV negativo para todas as linhas analisadas.",
+     "desfalques": {
+      "Orlando Magic": [
+       "Franz Wagner",
+       "Paolo Banchero",
+       "Jase Richardson",
+       "Goga Bitadze",
+       "Noah Penda"
+      ],
+      "Toronto Raptors": [
+       "Scottie Barnes",
+       "Kawhi Leonard",
+       "Jakob Poeltl"
+      ]
+     },
+     "desfalques_principais": {
+      "Orlando Magic": [
+       "Franz Wagner"
+      ],
+      "Toronto Raptors": [
+       "Scottie Barnes",
+       "Jakob Poeltl"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "orlando magic",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.89,
+     "prob_final": 0.48,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-26T22:16:55.678337+00:00",
     "com_escalacao": false
    }
   }
  ],
- "cota_restante": "243",
- "cota_usada": "257",
+ "cota_restante": "242",
+ "cota_usada": "258",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-26T21:39:51.357256+00:00",
+  "rodou": "2026-12-26T22:16:37.222185+00:00",
   "revisao": true,
-  "analisadas": 2,
-  "confirmadas": 2,
-  "descartadas": 0
+  "analisadas": 4,
+  "confirmadas": 0,
+  "descartadas": 4
  }
 }
