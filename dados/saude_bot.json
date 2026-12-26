@@ -117,22 +117,27 @@
  },
  "2026-12-26": {
   "Unibet (Kambi)": {
-   "ok": 73,
+   "ok": 143,
    "recusas": 0,
-   "falhas": 2,
+   "falhas": 5,
    "poupadas": 0,
    "tipos": {
-    "agenda futebol": 31,
-    "odds futebol": 29,
-    "agenda basquete": 4,
-    "odds basquete": 9
+    "agenda futebol": 62,
+    "odds futebol": 58,
+    "agenda basquete": 6,
+    "odds basquete": 16,
+    "lista tênis": 1
    }
   },
   "Pinnacle": {
-   "ok": 23,
-   "recusas": 0,
+   "ok": 67,
+   "recusas": 1,
    "falhas": 0,
-   "poupadas": 0
+   "poupadas": 0,
+   "ultima": "26/12 01:16 HTTP 401",
+   "quais": {
+    "/leagues/284074/markets/straight (sem cópia no cache)": 1
+   }
   }
  }
 }
