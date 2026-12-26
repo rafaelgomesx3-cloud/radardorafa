@@ -11245,5 +11245,134 @@
    "gol": 2,
    "canto": 10
   }
+ },
+ {
+  "evento_id": "k1028072763",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "jogo": "Newcastle United x Manchester City",
+  "casa_time": "Newcastle United",
+  "fora_time": "Manchester City",
+  "inicio": "2026-12-26T20:00:00Z",
+  "tempo": "1T",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-26T20:31:02",
+    "min": 30,
+    "resta": 17.6,
+    "seg_da_placa": null,
+    "previsto": 2.6,
+    "gol": {
+     "ate": 1,
+     "odd": 2.2,
+     "chance": 0.411,
+     "ev": -0.097
+    },
+    "canto": {
+     "ate": 1,
+     "odd": null,
+     "chance": 0.828,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T20:32:07",
+    "min": 31,
+    "resta": 16.5,
+    "seg_da_placa": null,
+    "previsto": 2.5,
+    "gol": {
+     "ate": 1,
+     "odd": 2.3,
+     "chance": 0.391,
+     "ev": -0.101
+    },
+    "canto": {
+     "ate": 1,
+     "odd": null,
+     "chance": 0.807,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T20:32:40",
+    "min": 32,
+    "resta": 15.5,
+    "seg_da_placa": null,
+    "previsto": 2.5,
+    "gol": {
+     "ate": 1,
+     "odd": 2.4,
+     "chance": 0.373,
+     "ev": -0.106
+    },
+    "canto": {
+     "ate": 1,
+     "odd": 1.18,
+     "chance": 0.793,
+     "ev": -0.064
+    }
+   },
+   {
+    "hora": "2026-12-26T20:33:44",
+    "min": 33,
+    "resta": 14.4,
+    "seg_da_placa": null,
+    "previsto": 2.4,
+    "gol": {
+     "ate": 1,
+     "odd": 2.55,
+     "chance": 0.352,
+     "ev": -0.103
+    },
+    "canto": {
+     "ate": 1,
+     "odd": 1.22,
+     "chance": 0.766,
+     "ev": -0.065
+    }
+   },
+   {
+    "hora": "2026-12-26T20:34:49",
+    "min": 34,
+    "resta": 13.4,
+    "seg_da_placa": null,
+    "previsto": 2.4,
+    "gol": {
+     "ate": 1,
+     "odd": 2.7,
+     "chance": 0.332,
+     "ev": -0.103
+    },
+    "canto": {
+     "ate": 1,
+     "odd": 1.26,
+     "chance": 0.741,
+     "ev": -0.066
+    }
+   },
+   {
+    "hora": "2026-12-26T20:35:54",
+    "min": 35,
+    "resta": 12.3,
+    "seg_da_placa": null,
+    "previsto": 2.3,
+    "gol": {
+     "ate": 1,
+     "odd": 2.8,
+     "chance": 0.31,
+     "ev": -0.133
+    },
+    "canto": {
+     "ate": 2,
+     "odd": null,
+     "chance": 0.701,
+     "ev": null
+    }
+   }
+  ],
+  "resultado": "pendente"
  }
 ]

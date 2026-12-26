@@ -1,14 +1,15 @@
 {
  "dia": "2026-12-26",
- "usadas": 30,
- "futebol": 5,
+ "usadas": 31,
+ "futebol": 6,
  "jogos": {
   "k1028142887": 1,
   "k1028142859": 1,
   "k1028061390": 1,
   "k1028157172": 1,
   "k1028754279": 1,
-  "k1028072757": 1
+  "k1028072757": 1,
+  "k1028072763": 1
  },
  "log": [
   {
@@ -1023,6 +1024,19 @@
    "idade_velha": 351,
    "ev_novo": 0.2075,
    "idade_nova": 10,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-26T20:35:21",
+   "esporte": "Futebol",
+   "jogo": "Newcastle United x Manchester City",
+   "mercado": "totals",
+   "selecao": "Over 2.5",
+   "odd": 1.56,
+   "ev_velho": 0.0894,
+   "idade_velha": 384,
+   "ev_novo": null,
+   "idade_nova": null,
    "alertou": false
   }
  ],
