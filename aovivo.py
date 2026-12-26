@@ -469,6 +469,55 @@ def trocacao_ok(m):
     return cc >= 2 and cf >= 2 and (cc + cf >= 5 or gol >= 2)
 
 
+def trocacao_leve(m):
+    """A trocação que alerta (pedido do usuário, 26/12/2026): 1+ chute de cada time e 3+ somados nos últimos ~10 min, sem expulsão. Vale com o
+    perfil ofensivo dos times (perfil_times) ou com o contexto do jogo (_trocacao). Em 601 jogos empatados (backtest/trocacao_empate.py): com o perfil, 51 jogos e gols 31% (±13)
+    acima do previsto; sem ele, a trocação não traz gol a mais (-2% ±6)."""
+    if not m or m["verm_c"] or m["verm_f"]:
+        return False
+    cc, cf = m.get("chutes_c"), m.get("chutes_f")
+    return cc is not None and cf is not None and cc >= 1 and cf >= 1 and cc + cf >= 3
+
+
+def _trocacao(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, precisa, avisados, lado_fav=None):
+    """Critério 1 dos gols: empate e trocacao_leve, com valor na Pinnacle e um destes motivos: times ofensivos na temporada (valor de 2%+) ou o
+    contexto (pedido do usuário, 26/12/2026: não ficar preso aos números da temporada): alguém precisa do resultado ou o favorito empata. Só pelo
+    contexto os gols saíram na média do previsto, então vale o valor mínimo dos alertas comuns (3%). A regra anterior (trocacao_ok e alguém precisando
+    do resultado) segue em modo sombra: só anota, para comparar as duas."""
+    if not cfg.get("aovivo_trocacao", True) or gc != gf or not cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70):
+        return []
+    chave, antiga = f"{e['event']['id']}|trocacao|{gc}-{gf}", trocacao_ok(mom) and (precisa["casa"] or precisa["fora"])
+    if not trocacao_leve(mom) or (chave in avisados and not antiga):
+        return []
+    perf = perfil_times(liga, casa, fora)
+    cen = perf["cenario"] if perf else None
+    motivo = cen or " e ".join([f"{t} precisa do resultado" for l, t in (("casa", casa), ("fora", fora)) if precisa[l]]
+                               + ([f"{casa if lado_fav == 'casa' else fora} é o favorito e não está vencendo"] if lado_fav else []))
+    melhor = _melhor_over(K, P, gc, gf, cfg, cfg.get("trocacao_ev_minimo", 0.02) if cen else cfg.get("aovivo_ev_minimo", 0.03)) if motivo else None
+    if not melhor:
+        return []
+    linha, odd, evp, pj = melhor
+    reg = _linha(cfg, e, liga, "Trocação", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom)
+    reg["trocacao_via"] = "times ofensivos" if cen else "contexto"
+    if antiga and cen:
+        quase(avisados, chave + "|antiga", reg, "trocação: regra antiga (modo sombra)")
+    if chave in avisados:
+        return []
+    avisados += [chave, f"{e['event']['id']}|gols|Over|{gc}-{gf}"]  # não repete como alerta comum de gols
+    return [(reg, _msg(cfg, "⚔️ Trocação", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, pj, evp,
+                       f"{motivo}; os dois atacando ({mom['chutes_c'] + mom['chutes_f']:g} chutes em {mom['minutos']} min)"))]
+
+
+def _criterio(al, fav_sem_vencer):
+    """Anota o critério do contexto nos Overs de gols (pedido do usuário, 26/12/2026): 1 = trocação; 2 = favorito ou super favorito sem vencer.
+    prioridade.ordenar usa isso para decidir quem fica primeiro com o dinheiro do teto; não cria nem corta alerta."""
+    for l, _ in al:
+        if l["mercado"] in ("totals", "gols_1t") and "Over" in l["selecao"]:
+            c = 1 if l["tipo"] == "Trocação" else 2 if fav_sem_vencer else None
+            if c:
+                l["criterio"] = c
+
+
 # ---------------------------------------------------------------- planilha ao vivo
 def _pressao(mom):
     return {"chutes": _soma(mom, "chutes"), "gol": _soma(mom, "gol"), "cantos": _soma(mom, "cantos")} if mom else None
@@ -723,6 +772,7 @@ def checar(cfg, fav, avisados):
             fv = fav[ch_fav]
             lado_fav_pre, _, equilibrado = lado_favorito(cfg, fv, gc, gf, sk, casa, fora)
         atras = "casa" if gc < gf else "fora" if gf < gc else None
+        fav_sem_vencer = bool(lado_fav_pre and atras in (None, lado_fav_pre))
         lg_espn = __import__("analista").ESPN.get(sk)
         bom_reacao, txt_reacao = futebol_perfil.reacao(lg_espn, casa if atras == "casa" else fora, atras) if atras else (False, "")
         # quem perde precisa do resultado, é favorito ou costuma buscar o resultado quando sai atrás
@@ -738,7 +788,9 @@ def checar(cfg, fav, avisados):
         pid = str(clock.get("periodId", "")).upper()
         if pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False):
             if cfg.get("aovivo_intervalo", True) and not over_decidido:  # com 2 gols, lá dentro só sai Over
-                alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao, (fav.get(ch_fav) or {}).get("over25"), equilibrado)
+                do_intervalo = _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao, (fav.get(ch_fav) or {}).get("over25"), equilibrado)
+                _criterio(do_intervalo, fav_sem_vencer)
+                alertas += do_intervalo
             continue
 
         # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
@@ -757,20 +809,8 @@ def checar(cfg, fav, avisados):
                 alertas += _mais3(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, (fav.get(ch_fav) or {}).get("over25"), avisados)
             except Exception as ex:
                 print(f"mais 3 gols: {type(ex).__name__} {ex}", flush=True)
-            # ---- JOGO DE TROCAÇÃO: empate + perfil ofensivo + os dois atacando agora -> over de gols com valor
-            m_tr = cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70)
-            if cfg.get("aovivo_trocacao", True) and gc == gf and m_tr and trocacao_ok(mom) and f"{ev['id']}|trocacao|{gc}-{gf}" not in avisados:
-                perf = perfil_times(liga, casa, fora)
-                exige = cfg.get("trocacao_exige_necessidade", True)
-                if perf and perf["cenario"] and (not exige or precisa["casa"] or precisa["fora"]):
-                    melhor = _melhor_over(K15, P, gc, gf, cfg, cfg.get("trocacao_ev_minimo", 0.02))
-                    if melhor:
-                        linha, odd, evp, pj = melhor
-                        avisados.append(f"{ev['id']}|trocacao|{gc}-{gf}")
-                        avisados.append(f"{ev.get('id')}|gols|Over|{gc}-{gf}")  # não repete como alerta comum de gols
-                        alertas.append((_linha(cfg, e, liga, "Trocação", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom),
-                                        _msg(cfg, "⚔️ Trocação", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, pj, evp,
-                                             f"{perf['cenario']}; os dois atacando ({(mom.get('chutes_c') or 0) + (mom.get('chutes_f') or 0):g} chutes em {mom['minutos']} min)")))
+            # ---- JOGO DE TROCAÇÃO: empate + perfil ofensivo + os dois atacando agora -> over de gols com valor (critério 1 dos gols)
+            alertas += _trocacao(cfg, e, liga, casa, fora, gc, gf, minuto, K15, P, mom, precisa, avisados, lado_fav_pre)
 
             # ---- JOGO ABERTO: 1 ou 2 gols de diferença, quem perde PRECISA da vitória e pressiona, quem ganha ainda chega,
             #      em campeonato/times de muitos gols -> tende a sair mais gol
@@ -885,6 +925,7 @@ def checar(cfg, fav, avisados):
                             alertas.append((_linha(cfg, e, liga, nome_m.capitalize(), merc, f"{lado} {lx:g}", ox, pjx, evx, minuto, gc, gf, mom), []))
 
             _conta_over15(cfg, alertas[n15:], minuto, gc + gf, o25, no_gol_1t(ev["id"]))
+            _criterio(alertas[n15:], fav_sem_vencer)
 
             # ---- CAÇADOR DE LINHAS BAIXAS: Over de cantos numa linha que a Pinnacle não oferece, abaixo da principal dela
             if not decidido and "escanteios" not in por_campo:
@@ -1256,11 +1297,15 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
         return None  # decidido, ou o Over 1.5 já bateu
     st = (HIST.get(e["event"]["id"]) or [(0, {})])[-1][1]
     atras = "casa" if gc < gf else "fora" if gf < gc else None
-    if st.get("verm_c") or st.get("verm_f") or not (intervalo or momento_ok(mom, "gols", "Over") or trocacao_ok(mom) or (atras and (jogo_aberto_ok(mom, atras) or ganha_ataca(mom, atras)))):
+    anima = intervalo or momento_ok(mom, "gols", "Over") or trocacao_ok(mom) or (atras and (jogo_aberto_ok(mom, atras) or ganha_ataca(mom, atras)))
+    leve = not atras and minuto <= cfg.get("trocacao_minuto_max", 70) and trocacao_leve(mom)  # só vale com times ofensivos ou contexto, conferido abaixo
+    if st.get("verm_c") or st.get("verm_f") or not (anima or leve):
         return None
     sk = SPORT.get(liga, "")
     precisa = {l for l, n in (("casa", contexto.necessidade(sk, casa)), ("fora", contexto.necessidade(sk, fora))) if n and n["precisa"]}
     perf = perfil_times(liga, casa, fora)
+    if not anima and not ((perf and perf["cenario"]) or precisa or lado_favorito(cfg, _odds_pre(fav, casa, fora), gc, gf, sk, casa, fora)[0]):
+        return None
     reage = False
     if atras:  # mesma conta de checar(): quem perde precisa, era o favorito ou costuma reagir
         era = lado_favorito(cfg, _odds_pre(fav, casa, fora), gc, gf, sk, casa, fora)[0] == atras

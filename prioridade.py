@@ -22,14 +22,19 @@ def nota(l):
 
 
 def ordenar(al):
-    """Futebol da maior nota para a menor. al = [(linha, mensagens)]; as linhas extras (sem mensagem) seguem coladas na principal."""
+    """Futebol da maior nota para a menor; entre os de gols, o critério do contexto vem antes (aovivo._criterio). al = [(linha, mensagens)]; as linhas extras (sem mensagem) seguem coladas na principal."""
     grupos = []
     for x in al:
         if x[1] or not grupos:
             grupos.append([x])
         else:
             grupos[-1].append(x)
-    return [x for g in sorted(grupos, key=lambda g: -nota(g[0][0])) for x in g]
+    grupos.sort(key=lambda g: -nota(g[0][0]))
+    vagas = [i for i, g in enumerate(grupos) if g[0][0].get("mercado") in ("totals", "gols_1t")]
+    # entre os alertas de gols (pedido do usuário, 26/12/2026): 1º trocação, 2º favorito ou super favorito sem vencer, depois o valor
+    for i, g in zip(vagas, sorted((grupos[i] for i in vagas), key=lambda g: g[0][0].get("criterio") or 3)):
+        grupos[i] = g
+    return [x for g in grupos for x in g]
 
 
 def marcar(linha, apostas):
