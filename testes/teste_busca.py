@@ -13,6 +13,7 @@ import nomes
 import oddspapi
 
 CFG = json.load(open("config.json", encoding="utf-8"))
+coletor.AGENDA_LIGAS = Path(tempfile.mkdtemp()) / "a.json"
 MAPA = json.loads(oddspapi.MERCADOS.read_text(encoding="utf-8"))
 AGORA = datetime.now(timezone.utc)
 INICIO = (AGORA + timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ")

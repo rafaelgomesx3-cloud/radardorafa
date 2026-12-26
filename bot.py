@@ -1777,7 +1777,7 @@ if __name__ == "__main__":
                     fresco = oddspapi.Fresco(cfg, completa=not sem_odds)
                 except Exception as e:
                     print(f"ERRO preço de agora: {type(e).__name__} {e}", flush=True)
-            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True), fresco=fresco,
+            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True), fresco=fresco, poupar=sem_odds,
                                                       cobrir=cobertura.criar(cfg, r) if "--analisar" in sys.argv else None)
             antigas = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") for a in r["apostas"] if a.get("origem") == "coletor"}
             for a in extra:  # guarda a análise já feita do mesmo palpite

@@ -1,14 +1,17 @@
 """Pré-jogo vai até as 2h da madrugada seguinte: o corte, a virada do dia e a busca inteira."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import bot
 import coletor
 import nomes
 
 CFG = json.load(open("config.json", encoding="utf-8"))
+coletor.AGENDA_LIGAS = Path(tempfile.mkdtemp()) / "a.json"
 br = lambda *a: datetime(*a, tzinfo=bot.TZ_BR)
 
 

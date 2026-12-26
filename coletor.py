@@ -681,10 +681,65 @@ def preco_de(mercado, j):
     return "agora" if chaves and all(k in novo for k in chaves) else "copia"
 
 
-def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None, cobrir=None, fresco=None):
+AGENDA_LIGAS = Path(__file__).parent / "dados" / "agenda_ligas.json"  # caminho na Kambi -> {"lida": quando, "inicios": [...]}
+
+
+class Listas:
+    """Listas de jogos da Unibet no pré-jogo (pedido do usuário, 26/12/2026: menos consultas sem perder aposta). A lista traz os jogos
+    de dias à frente: na revisão, liga sem jogo até o fim da janela (com 3 h de folga) na última leitura não é pedida de novo por
+    agenda_ligas_horas. As buscas das 6h e das 12h leem todas; na dúvida, lê. Desligar: "agenda_ligas": false."""
+
+    def __init__(self, cfg, limite, poupar):
+        self.limite, self.agora, self.poupadas = limite + timedelta(hours=3), datetime.now(timezone.utc), set()
+        self.ligado, self.validade = cfg.get("agenda_ligas", True), timedelta(hours=cfg.get("agenda_ligas_horas", 7))
+        self.poupar = poupar and self.ligado
+        try:
+            self.d = json.loads(AGENDA_LIGAS.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            self.d = {}
+
+    def ler(self, kpath):
+        """Jogos abertos da liga, ou None se a leitura foi dispensada."""
+        if self.poupar and self._sem_jogo(kpath):
+            self.poupadas.add(kpath)
+            _COM_JOGO[kpath] = (time.monotonic(), self.d[kpath]["inicios"])  # os favoritos também não pedem a lista de novo
+            return None
+        try:
+            evs = kambi_eventos(kpath)
+        except Exception as e:
+            self.d.pop(kpath, None)
+            if getattr(e, "code", None) == 404:  # liga sem nenhum jogo aberto
+                self._anotar(kpath, [])
+            raise
+        self._anotar(kpath, [e["start"] for e in evs])
+        return evs
+
+    def _anotar(self, kpath, inicios):
+        self.d[kpath] = {"lida": self.agora.isoformat(timespec="seconds"), "inicios": sorted(set(inicios))}
+
+    def _sem_jogo(self, kpath):
+        try:
+            x, h = self.d[kpath], lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+            return timedelta(0) <= self.agora - h(x["lida"]) < self.validade and not any(self.agora < h(i) <= self.limite for i in x["inicios"])
+        except (KeyError, TypeError, ValueError):
+            return False
+
+    def fechar(self):
+        if not self.ligado:
+            return
+        if self.poupadas:
+            print(f"Unibet: {len(self.poupadas)} lista(s) de ligas sem jogo no dia não pedida(s) de novo", flush=True)
+        try:
+            AGENDA_LIGAS.write_text(json.dumps(self.d, ensure_ascii=False, indent=1), encoding="utf-8")
+        except OSError as e:
+            print(f"agenda das ligas: {e}", flush=True)
+
+
+def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None, cobrir=None, fresco=None, poupar=False):
     """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py. so_ligas: só essas; ate_min: só jogos que
     começam em até N minutos (usado depois da escalação da NBA); cobrir: chamada quando a Pinnacle recusa a liga (cobertura.py);
-    fresco: oddspapi.Fresco, que troca o preço da cópia grátis da Pinnacle (até 15 min) pelo de agora."""
+    fresco: oddspapi.Fresco, que troca o preço da cópia grátis da Pinnacle (até 15 min) pelo de agora; poupar: revisão, não pede
+    de novo a lista de liga sem jogo no dia (Listas)."""
     from analista import casar
     from bot import fim_do_dia
     import nomes as nomes_
@@ -704,6 +759,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     limite = agora + timedelta(minutes=ate_min) if ate_min else fim_dia if so_hoje else agora + timedelta(days=7)
     na_janela = lambda evs: [e for e in evs if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= limite]
     ligas = [l for l in LIGAS + LIGAS_BASQ if not so_ligas or l[0] in so_ligas]
+    listas = Listas(cfg, limite, poupar)
     adiantadas = {}  # listas da Unibet lidas antes da vez para juntar até 5 ligas numa consulta do OddsPapi; não são pedidas de novo
 
     def proximas(i):
@@ -711,9 +767,12 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
         for _, _, k, sk, _ in ligas[i + 1:]:
             if k not in adiantadas:
                 try:
-                    adiantadas[k] = kambi_eventos(k)
+                    evs = listas.ler(k)
                 except Exception:
                     continue  # na vez dela a consulta é refeita e o erro tratado
+                if evs is None:
+                    continue
+                adiantadas[k] = evs
             if na_janela(adiantadas[k]):
                 yield sk
 
@@ -724,7 +783,9 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             AGENDA_COMPLETA = False
             break
         try:
-            kev = adiantadas.pop(kpath) if kpath in adiantadas else kambi_eventos(kpath)
+            kev = adiantadas.pop(kpath) if kpath in adiantadas else listas.ler(kpath)
+            if kev is None:
+                continue  # sem jogo no dia, pela última leitura
         except Exception as e:
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
                 AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
@@ -960,6 +1021,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                         except Exception:
                             pc = None
                         apostas[-1]["ev_copia"] = round(pc * odd - 1, 4) if pc else None
+    listas.fechar()
     return apostas, eventos, erros
 
 
