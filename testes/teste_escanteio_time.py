@@ -61,6 +61,14 @@ class Escanteio(unittest.TestCase):
         self.assertFalse(aovivo.ganha_ataca(dict(so_casa, verm_f=1), "fora"))
         self.assertFalse(aovivo.ganha_ataca(MOM, "fora"))
 
+    def test_odd_boa_alerta(self):
+        import odd_alta
+        self.linhas = {7.5: {"Over": 2.6, "Under": 1.45}}
+        with mock.patch.object(et, "avaliar", lambda *a: (7.5, 2.6, 0.12, 0.43, None)):
+            a = self.rodar()
+        sai, fora = odd_alta.separar(CFG, a)          # 2.30 ou mais não barra canto que bateu os critérios (pedido do usuário, 26/12/2026)
+        self.assertEqual((len(sai), fora), (1, []))
+
     def test_um_em_cada_tempo(self):
         self.linhas, av = {6.5: {"Over": 1.83, "Under": 1.91}}, []
         with mock.patch.object(aovivo, "HIST", {1: [(40, self.st)]}), mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
