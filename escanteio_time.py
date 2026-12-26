@@ -36,6 +36,7 @@ import math
 import coletor
 
 TIPO = "Escanteios do time"
+FILTRO_SOMBRA = "escanteios do time: modo sombra (passou na regra)"
 FILTRO_ANTIGA = "regra antiga de escanteios (sombra)"
 # base, tempo, força, casa, só ele ataca, só o outro ataca, dispersão
 PERDE = (-2.5707, 0.9227, 0.2508, 0.1915, 0.1122, -0.0785, 8.0)

@@ -1233,6 +1233,9 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         return []
     _, repetida, alerta = max(boas, key=lambda b: b[0])
     avisados += [chave, repetida]
+    if cfg.get("escanteio_time_sombra", True):  # modo sombra até 04/01/2027 (pedido do usuário, 26/12/2026): passou na regra, só anota
+        quase(avisados, repetida + "|sombra", alerta[0], escanteio_time.FILTRO_SOMBRA)
+        return []
     return [alerta]
 
 
