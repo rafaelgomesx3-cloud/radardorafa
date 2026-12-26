@@ -351,7 +351,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             proj_h = pc + ritmo * restante * (pc / max(pc + pf, 1))
             proj_a = pf + ritmo * restante * (pf / max(pc + pf, 1))
             base_perfil = "ritmo do jogo + linha pré-jogo"
-        proj_nova = proj_sombra.nova(pc, pf, restante, TOT, rh, ra, esperado)  # vale nas apostas de pontos; no resto só vai gravada
+        proj_nova = proj_sombra.nova(cfg, pc, pf, restante, TOT, rh, ra, esperado)  # vale nas apostas de pontos; no resto só vai gravada
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:

@@ -21,9 +21,16 @@ NOVOS = ("proj_atual", "proj_nova", "folga_atual", "folga_nova", "passa_ev", "re
 
 class Projecao(unittest.TestCase):
     def test_conta(self):
-        self.assertEqual(projecao.nova(44, 40, 31, 48, 73, 70), (117, 110))
-        self.assertAlmostEqual(sum(projecao.nova(44, 40, 31, 48, esperado=225)), 84 + 225 * 31 / 48)  # sem perfil: linha pré-jogo
-        self.assertIsNone(projecao.nova(44, 40, 31, 48))
+        self.assertEqual(projecao.nova(CFG, 44, 40, 31, 48, 73, 70), (117, 110))
+        self.assertAlmostEqual(sum(projecao.nova(CFG, 44, 40, 31, 48, esperado=225)), 84 + 225 * 31 / 48)  # sem perfil: linha pré-jogo
+        self.assertIsNone(projecao.nova(CFG, 44, 40, 31, 48))
+
+    def test_fim_parelho(self):
+        f = lambda dec, a, b, tot=48, cfg=CFG: projecao.fim_parelho(cfg, a, b, tot - dec, tot)
+        for r, x in ((0, f(36, 90, 90)), (0, f(24, 60, 58)), (1.5, f(42, 100, 95)), (2.5, f(46, 110, 102)), (2.5, f(47.5, 110, 109)),
+                     (0.75, f(42, 100, 90)), (0, f(42, 100, 88)), (0, f(35, 80, 78, 40)), (0, f(42, 100, 95, cfg=dict(CFG, projecao_fim_parelho=False)))):
+            self.assertAlmostEqual(x, r)
+        self.assertAlmostEqual(sum(projecao.nova(CFG, 100, 95, 6, 48, 14, 14)), 195 + 28 + 1.5)  # metade para cada time
 
     def test_folga(self):
         f = projecao.folga

@@ -1,5 +1,5 @@
 """Projeção do basquete ao vivo: a regra ANTIGA (metade ritmo do jogo + metade perfil da temporada no tempo que falta) e a NOVA
-(pontos já feitos + expectativa pré-jogo no tempo que falta).
+(pontos já feitos + expectativa pré-jogo no tempo que falta + ajuste de fim de jogo parelho).
 
 Desde 26/12/2026 a NOVA vale nas apostas de PONTOS (Over/Under do jogo e do time), a pedido do usuário; voltar: "projecao_nova_pontos": false.
 Vencedor e handicap seguem na antiga. As duas ficam gravadas em cada aposta (folga_atual = ANTIGA, folga_nova, aceita_antiga, aceita_nova),
@@ -19,13 +19,24 @@ FILTRO_ANTIGA = "projeção antiga aceitaria (linha desajustada)"
 FILTROS_PROJ = ("projeção de ritmo contra", "projeção contra", FILTRO_ANTIGA)
 
 
-def nova(pc, pf, restante, tot, rh=None, ra=None, esperado=None):
+def fim_parelho(cfg, pc, pf, restante, tot):
+    """Pontos a somar no último quarto da NBA com placar próximo (faltas, lances livres, prorrogação): 0,25 por minuto jogado no quarto,
+    até 2,5. Inteiro com até 8 pontos de diferença, some aos 12. Medido em 1.258 jogos de 2025/26, calibrando numa metade e testando na outra:
+    o ganho é claro nos minutos finais. EuroLeague não foi medida e fica sem."""
+    jogados, dif = tot - restante - 36, abs(pc - pf)
+    if tot != 48 or jogados <= 0 or dif >= 12 or not cfg.get("projecao_fim_parelho", True):
+        return 0.0
+    return min(2.5, 0.25 * jogados) * min(1.0, (12 - dif) / 4)
+
+
+def nova(cfg, pc, pf, restante, tot, rh=None, ra=None, esperado=None):
     """(casa, fora) no fim do jogo pela regra nova. rh/ra = perfil dos dois times no tempo que falta; sem perfil, a linha pré-jogo dividida ao meio."""
     if rh is None or ra is None:
         if not esperado:
             return None
         rh = ra = esperado * restante / tot / 2
-    return pc + rh, pf + ra
+    mais = fim_parelho(cfg, pc, pf, restante, tot) / 2
+    return pc + rh + mais, pf + ra + mais
 
 
 def escolher(cfg, merc, antiga, nv, base):
