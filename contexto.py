@@ -44,6 +44,10 @@ def _tabela(liga):
 def achar(nome, opcoes):
     """Casamento estrito: todas as palavras de um nome aparecem (ou começam) no outro; evita Atlético x Real Madrid."""
     import difflib
+    import nomes
+    certo = next((o for o in opcoes if nomes.par(analista._norm(nome), analista._norm(o))), None)
+    if certo:
+        return certo
     formas = {analista._norm(nome), analista._norm(analista.ALIAS.get(analista._norm(nome), nome))}
     palavras = lambda s: [t for t in s.split() if t not in analista.STOP] or s.split()
     # palavra igual, ou abreviação de 3+ letras (Man -> Manchester); letra solta não casa ("W" != Wizards)

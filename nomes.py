@@ -9,6 +9,10 @@ from pathlib import Path
 
 ARQ = Path(__file__).resolve().parent / "dados" / "nomes.json"
 MINUTOS, DIF_CHANCE = 15, 0.08
+# Unibet -> ESPN: nomes que nenhuma regra de semelhança casa, conferidos com a agenda das ligas em 26/12/2026 (sem eles o time ficava sem
+# perfil, sem tabela e fora dos escanteios do time)
+FIXOS = (("Athletic Bilbao", "Athletic Club"), ("1. FC Köln", "FC Cologne"), ("Rennes", "Stade Rennais"), ("Nacional Madeira", "C.D. Nacional"),
+         ("KRC Genk", "Racing Genk"), ("SK Beveren", "Waasland-Beveren"), ("Sporting de Charleroi", "Royal Charleroi SC"))
 CATEGORIAS = ("(W)", "U19", "U20", "U21", "U23", "II", "Reserves", "Women")
 
 
@@ -28,11 +32,12 @@ def _montar():
     from analista import _norm
     PARES.clear()
     PARES.update(frozenset((_norm(p["unibet"]), _norm(p["pinnacle"]))) for p in DADOS["pares"])
+    PARES.update(frozenset((_norm(a), _norm(b))) for a, b in FIXOS)
 
 
 def par(a, b):
     """a e b (já normalizados) são o mesmo time segundo o que foi aprendido?"""
-    if DADOS["pares"] and not PARES:
+    if not PARES:
         _montar()
     return frozenset((a, b)) in PARES
 
