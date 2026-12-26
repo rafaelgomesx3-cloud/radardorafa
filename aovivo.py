@@ -750,6 +750,10 @@ def checar(cfg, fav, avisados):
                 K = {"gols": {}, "escanteios": {}, "gols_1t": {}}
             if not over_decidido:
                 alertas += _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados)
+            try:
+                alertas += _mais3(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, (fav.get(ch_fav) or {}).get("over25"), avisados)
+            except Exception as ex:
+                print(f"mais 3 gols: {type(ex).__name__} {ex}", flush=True)
             # ---- JOGO DE TROCAÇÃO: empate + perfil ofensivo + os dois atacando agora -> over de gols com valor
             m_tr = cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70)
             if cfg.get("aovivo_trocacao", True) and gc == gf and m_tr and trocacao_ok(mom) and f"{ev['id']}|trocacao|{gc}-{gf}" not in avisados:
@@ -1195,6 +1199,42 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     return ("limite" if limite else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 
 
+def chance_mais(gols, minuto, over25, chutes=None):
+    """Chance de saírem mais `gols` até o fim, pela chance de Over 2.5 antes do jogo. Medida dos 20 aos 60' em 1.820 jogos com o minuto de cada gol
+    e corrigida pelo nível de 3 temporadas fechadas (backtest/mais3_ao_vivo.py). Mais 3 com 65%+: previsto 60/51/40/29/18% aos 20/30/40/50/60',
+    saiu 62/52/43/31/18%. Com até 3 chutes nos últimos 10 min saem 12% menos gols do que o esperado."""
+    mu = math.exp(-3.6988 + 1.0352 * math.log(97 - minuto) + 0.3746 * math.log(over25 / (1 - over25))) * (0.88 if chutes is not None and chutes <= 3 else 1)
+    return 1 - sum(math.exp(-mu) * mu ** k / math.factorial(k) for k in range(gols))
+
+
+def _mais3(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, over25, avisados):
+    """Over de mais 3 gols com o jogo rolando, dos 20 aos 60' (pedido do usuário, 26/12/2026): exceção, só em jogo bom, com a menor aposta e
+    quando a odd paga o risco nas DUAS contas (Pinnacle e chance_mais). Um por jogo; não gasta a vez dos outros alertas de gols.
+    A odd pode passar de 3.50, até 6.00: a conta acertou também aí (odd justa 3.5 a 4.5: 25% x 26%; 4.5 a 6: 20% x 20%). Não há peso por
+    campeonato: a diferença de gols no fim entre eles é a do acaso (backtest/gols_no_fim.py)."""
+    eid = e["event"]["id"]
+    chave, linha = f"{eid}|mais3", gc + gf + 2.5
+    if (not cfg.get("mais3", True) or not over25 or not cfg.get("over_frente_min", 0.58) <= over25 < 0.95 or abs(gc - gf) > 2 or chave in avisados
+            or not cfg.get("mais3_minuto_min", 20) <= minuto <= cfg.get("mais3_minuto_max", 60) or not mom or mom["verm_c"] or mom["verm_f"]):
+        return []
+    m = _melhor_over(dict(K, gols={l: x for l, x in K["gols"].items() if l == linha}), P, gc, gf, dict(cfg, aovivo_over_max_gols=2.5, odd_maxima=cfg.get("mais3_odd_maxima", 6.0)), cfg.get("aovivo_ev_minimo", 0.03))
+    if not m:
+        return []
+    _, odd, evp, pj = m
+    nossa, folga = chance_mais(3, minuto, over25, _soma(mom, "chutes")), cfg.get("over_frente_ev_3", 0.06)
+    alta = odd > cfg.get("odd_maxima", 3.5)  # odd acima de 3.50: mais folga e metade da aposta
+    folga = cfg.get("mais3_ev_alta", 0.10) if alta else folga
+    c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("mais3_aposta_alta_pct", 0.0025) if alta else cfg.get("over_frente_aposta_pct_3", 0.005))
+    reg = _linha(c2, e, liga, "Over à frente", "totals", f"Over {linha:g}", odd, pj, evp, minuto, gc, gf, mom)
+    reg.update(over25_pre=over25, gols_a_frente=3, chance_propria=round(nossa, 4))
+    if evp < folga or nossa * odd - 1 < folga:
+        quase(avisados, f"{chave}|{gc}-{gf}", reg, "over à frente: mais 3 gols sem risco x retorno")
+        return []
+    avisados.append(chave)
+    return [(reg, _msg(c2, "🎯 Over à frente", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, pj, evp,
+                       f"jogo bom para gols: {over25:.0%} de Over 2.5 antes do apito; faltam 3 gols, chance {nossa:.0%} pela nossa conta; aposta reduzida"))]
+
+
 def _over_a_frente(cfg, K, P, gc, gf, over25, min15):
     """(linha, odd, ev, chance, gols que faltam, teto da aposta, motivo para só anotar ou None) do Over de mais 2 ou mais 3 gols no intervalo, só em jogo bom, ou None.
     Jogo bom = chance de Over 2.5 antes do apito. Em 52 mil jogos (backtest/over_a_frente.py), com 58 a 65% saem mais 2 gols em 53% e com
@@ -1210,7 +1250,7 @@ def _over_a_frente(cfg, K, P, gc, gf, over25, min15):
         m = _melhor_over(dict(K, gols={l: x for l, x in K["gols"].items() if l == linha}), P, gc, gf, dict(cfg, aovivo_over_max_gols=2.5), cfg.get("intervalo_ev_minimo", 0.03))
         if m and not (linha == 1.5 and m[3] < min15):
             # a de mais 3 é exceção (pedido do usuário): valor folgado na Pinnacle E odd que paga a chance medida no histórico
-            vale = gols == 2 or (m[2] >= cfg.get("over_frente_ev_3", 0.06) and m[1] * cfg.get("over_frente_chance_3", 0.33) >= 1)
+            vale = gols == 2 or (m[2] >= cfg.get("over_frente_ev_3", 0.06) and chance_mais(3, 45, over25) * m[1] >= 1 + cfg.get("over_frente_ev_3", 0.06))
             return (*m, gols, teto, None if vale else "over à frente: mais 3 gols sem risco x retorno")
     return None
 
