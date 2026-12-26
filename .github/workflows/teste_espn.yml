@@ -1,0 +1,28 @@
+name: Teste da ESPN
+
+on:
+  workflow_dispatch:   # só no botão: mede se a ESPN recusa o robô, no ritmo do monitor
+    inputs:
+      minutos:
+        description: "Duração em minutos"
+        default: "30"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-espn
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          MINUTOS: ${{ inputs.minutos }}
+        run: python medir_espn.py "$MINUTOS"
