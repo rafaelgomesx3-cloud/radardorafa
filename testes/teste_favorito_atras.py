@@ -14,18 +14,18 @@ MORNO = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 1, "chutes_f": 0, 
 
 
 class FavoritoAtras(unittest.TestCase):
-    def rodar(self, odd=1.6, placar=(0, 1), mom=MORNO, cfg=CFG):
+    def rodar(self, odd=1.6, placar=(0, 1), mom=MORNO, cfg=CFG, pin=(1.75, 2.12), kambi=1.92, minuto=58, idade=10):
         gc, gf = placar
         l = gc + gf + 0.5
         fav = {"x": {"casa": CASA, "fora": FORA, "odd_casa": odd, "odd_fora": 6.0, "over25": 0.55}}
-        ev = {"event": {"id": 7, "homeName": CASA, "awayName": FORA, "start": ST}, "liveData": {"matchClock": {"minute": 58, "periodId": "SECOND_HALF", "running": True}, "score": {"home": str(gc), "away": str(gf)}}}
-        P = {"placar": placar, "idade": 10, "gols": {l: {"over": 1.75, "under": 2.12}}, "escanteios": {}, "gols_1t": {}, "h2h": {}, "cantos": (3, 0)}
-        K = {"gols": {l: {"Over": 1.92, "Under": 1.88}}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}}
+        ev = {"event": {"id": 7, "homeName": CASA, "awayName": FORA, "start": ST}, "liveData": {"matchClock": {"minute": minuto, "periodId": "SECOND_HALF", "running": True}, "score": {"home": str(gc), "away": str(gf)}}}
+        P = {"placar": placar, "idade": idade, "gols": {l: {"over": pin[0], "under": pin[1]}} if pin else {}, "escanteios": {}, "gols_1t": {}, "h2h": {}, "cantos": (3, 0)}
+        K = {"gols": {l: {"Over": kambi, "Under": 1.88}}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}}
         self.q, nada = [], lambda *a, **k: None
         with mock.patch.object(coletor, "_json", lambda *a, **k: {"events": [ev]}), mock.patch.object(aovivo, "_liga_de", lambda e: "Premier League"), mock.patch.dict(aovivo.HIST, {7: [(48, S(3, 3)), (58, S(4, 3))]}, clear=True), \
                 mock.patch.object(aovivo.agenda, "pular_futebol", lambda c: False), mock.patch.object(aovivo.agenda, "anotar", nada), mock.patch.object(aovivo, "economia"), mock.patch.object(aovivo, "fotos_cantos"), \
-                mock.patch.object(aovivo, "registrar_momento", nada), mock.patch.object(aovivo, "momento", lambda *a, **k: mom), mock.patch.object(aovivo, "pinnacle_ao_vivo", lambda: {(CASA, FORA): P}), mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: K), \
-                mock.patch.object(aovivo.acompanhar, "futebol", nada), mock.patch.object(aovivo.sincronia, "recente", lambda *a: False), mock.patch.object(aovivo.sincronia, "diferenca", lambda *a: 10), \
+                mock.patch.object(aovivo, "registrar_momento", nada), mock.patch.object(aovivo, "momento", lambda *a, **k: mom), mock.patch.object(aovivo, "pinnacle_ao_vivo", lambda: {(CASA, FORA): P} if idade is not None else {}), mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: K), \
+                mock.patch.object(aovivo.acompanhar, "futebol", nada), mock.patch.object(aovivo.sincronia, "recente", lambda *a: False), mock.patch.object(aovivo.sincronia, "diferenca", lambda *a: idade), \
                 mock.patch.object(aovivo.contexto, "necessidade", nada), mock.patch.object(aovivo, "perfil_times", nada), mock.patch.object(aovivo.futebol_perfil, "reacao", lambda *a: (False, "")), mock.patch.object(aovivo, "_escanteio_time", lambda *a: []), mock.patch.object(aovivo.futebol_perfil, "mando", nada), mock.patch.object(aovivo.futebol_perfil, "media_liga", nada), \
                 mock.patch.object(aovivo, "quase", lambda av, ch, x, f: self.q.append((x["selecao"], f))):
             return [(x, m) for x, m in aovivo.checar(cfg, fav, []) if x["mercado"] == "totals"]
@@ -40,10 +40,29 @@ class FavoritoAtras(unittest.TestCase):
         self.assertIn("stats nos últimos 10 min", texto)
 
     def test_os_outros_seguem_com_pressao(self):
-        for k in ({"odd": 2.4}, {"placar": (1, 0)}, {"mom": dict(MORNO, verm_c=1)}, {"mom": None}, {"cfg": dict(CFG, favorito_atras_sem_pressao=False)}):
+        sem = dict(CFG, sem_pinnacle=False)
+        for k in ({"odd": 2.4}, {"placar": (1, 0)}, {"mom": dict(MORNO, verm_c=1)}, {"mom": None}, {"cfg": dict(sem, favorito_atras_sem_pressao=False)}):
             self.assertEqual(self.rodar(**k), [], k)
         self.rodar(odd=2.4)
         self.assertEqual(self.q, [("Over 1.5", "momento do jogo")])
+
+    def test_sem_a_pinnacle(self):
+        ver = lambda **k: [(x["selecao"], x["sem_pinnacle"], x["stake"], x["idade_justa"]) for x, _ in self.rodar(kambi=1.62, **k)]
+        certo = [("Over 1.5", True, 50.0, None)]
+        for k in ({"pin": (1.75, 2.12)}, {"pin": None}, {"idade": None}, {"idade": 600}):   # não bate, sem a linha, sem o jogo, preço velho
+            self.assertEqual(ver(**k), certo, k)
+        x, m = self.rodar(kambi=1.62)[0]
+        self.assertAlmostEqual(x["ev_pinnacle"], 0.546 * 1.62 - 1, delta=0.02)
+        self.assertIn("ela não confirmou o valor", " ".join(t for t, _ in m))
+        self.assertIsNone(self.rodar()[0][0].get("sem_pinnacle"))                          # a Pinnacle confirma: sai o de sempre, um só
+        self.assertEqual(len(self.rodar()), 1)
+        for k in ({"cfg": dict(CFG, sem_pinnacle=False)}, {"minuto": 43}, {"odd": 2.4}, {"placar": (1, 0)}, {"mom": None}):
+            self.assertEqual(ver(**k), [], k)
+        self.assertEqual(self.rodar(kambi=1.50), [])                                         # a odd não paga a nossa conta
+
+    def test_trocacao_sem_a_pinnacle(self):
+        a = self.rodar(1.6, (0, 0), dict(MORNO, chutes_c=2, chutes_f=1), pin=None, kambi=1.95, minuto=70)
+        self.assertEqual([(x["selecao"], x["tipo"], x["criterio"], x["sem_pinnacle"]) for x, _ in a], [("Over 0.5", "Trocação", 1, True)])
 
     def test_com_pressao_fica_como_antes(self):
         a = self.rodar(mom=dict(MORNO, chutes_c=4, gol_c=2))

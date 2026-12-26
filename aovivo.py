@@ -479,6 +479,14 @@ def trocacao_leve(m):
     return cc is not None and cf is not None and cc >= 1 and cf >= 1 and cc + cf >= 3
 
 
+def _motivo_trocacao(liga, casa, fora, precisa, lado_fav):
+    """(cenário dos times ofensivos ou None, texto do motivo; vazio = a trocação não vale)."""
+    perf = perfil_times(liga, casa, fora)
+    cen = perf["cenario"] if perf else None
+    return cen, cen or " e ".join([f"{t} precisa do resultado" for l, t in (("casa", casa), ("fora", fora)) if precisa[l]]
+                                  + ([f"{casa if lado_fav == 'casa' else fora} é o favorito e não está vencendo"] if lado_fav else []))
+
+
 def _trocacao(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, precisa, avisados, lado_fav=None):
     """Critério 1 dos gols: empate e trocacao_leve, com valor na Pinnacle e um destes motivos: times ofensivos na temporada (valor de 2%+) ou o
     contexto (pedido do usuário, 26/12/2026: não ficar preso aos números da temporada): alguém precisa do resultado ou o favorito empata. Só pelo
@@ -489,10 +497,7 @@ def _trocacao(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, precisa, avis
     chave, antiga = f"{e['event']['id']}|trocacao|{gc}-{gf}", trocacao_ok(mom) and (precisa["casa"] or precisa["fora"])
     if not trocacao_leve(mom) or (chave in avisados and not antiga):
         return []
-    perf = perfil_times(liga, casa, fora)
-    cen = perf["cenario"] if perf else None
-    motivo = cen or " e ".join([f"{t} precisa do resultado" for l, t in (("casa", casa), ("fora", fora)) if precisa[l]]
-                               + ([f"{casa if lado_fav == 'casa' else fora} é o favorito e não está vencendo"] if lado_fav else []))
+    cen, motivo = _motivo_trocacao(liga, casa, fora, precisa, lado_fav)
     melhor = _melhor_over(K, P, gc, gf, cfg, cfg.get("trocacao_ev_minimo", 0.02) if cen else cfg.get("aovivo_ev_minimo", 0.03)) if motivo else None
     if not melhor:
         return []
@@ -1014,6 +1019,10 @@ def checar(cfg, fav, avisados):
                                    (casa if s_ == "home" else fora) if s_ != "draw" else "Draw", odd, justa[s_], evp, minuto, gc, gf, mom),
                             _msg(cfg, {"SUPER FAVORITO": "⭐ Super favorito", "EQUILIBRADO": "⚖️ Jogo equilibrado:"}.get(tipo, "⭐ Favorito") + " perdendo", liga, casa, gc, gf, fora, minuto,
                                  rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
+    try:
+        reais[1].extend(_sem_pinnacle(cfg, d, fav, pin, reais[0]))
+    except Exception as ex:
+        print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
     barradas.FILA += [x[0] for x in sombra[1]]
     barradas.CANDS += [x for x in sombra[1] if x[0]["tipo"] != linha_baixa.TIPO]  # a Pinnacle não tem essa linha: não gasta crédito
     return reais[1]
@@ -1205,6 +1214,66 @@ def _conta_over15(cfg, alertas, minuto, gols, over25, gol_1t=None):
             reg.update(over25_pre=over25, no_gol_1t=gol_1t, chance_propria=round(p, 4))
             if msg:
                 msg.append((f"🧮 Nossa conta: chance {p:.0%}; não entre abaixo de {(1 + cfg.get('over15_ev_proprio', 0.05)) / p:.2f}" + (f"; {gol_1t:g} chutes no gol no 1º tempo" if gol_1t is not None else ""), False))
+
+
+def _sem_pinnacle(cfg, d, fav, pin, avisados):
+    """Trocação ou favorito perdendo em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
+    paga a nossa conta (pedido do usuário, 26/12/2026: "se o preço da Pinnacle não bater, mas o jogo bater os critérios, pode alertar; nos dois
+    casos entramos e depois comparamos"). Só mais um gol, que é onde a conta foi medida jogo a jogo (backtest/favorito_sem_pressao.py), com
+    aposta de até 0,5% da banca. Marca sem_pinnacle e ev_pinnacle para comparar. Roda depois das regras de sempre: quem a Pinnacle confirma tem a vez."""
+    out = []
+    if not cfg.get("sem_pinnacle", True):
+        return out
+    for e in d.get("events", []):
+        ev, live = e.get("event", {}), e.get("liveData") or {}
+        liga, relogio, placar = _liga_de(ev), live.get("matchClock") or {}, live.get("score") or {}
+        minuto, casa, fora = relogio.get("minute"), ev.get("homeName"), ev.get("awayName")
+        try:
+            gc, gf = int(placar.get("home")), int(placar.get("away"))
+        except (TypeError, ValueError):
+            continue
+        chave = f"{ev.get('id')}|gols|Over|{gc}-{gf}"
+        if not liga or minuto is None or relogio.get("running") is False or not _minuto_totais(cfg, minuto) or chave in avisados:
+            continue
+        pre, mom = _odds_pre(fav, casa, fora), momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
+        o25 = (pre or {}).get("over25")
+        if not mom or not o25 or not 0 < o25 < 1:
+            continue
+        sk = SPORT.get(liga, "")
+        atras = "casa" if gc < gf else "fora" if gf < gc else None
+        lado, _, igual = lado_favorito(cfg, pre, gc, gf, sk, casa, fora)
+        if favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf):
+            tipo, motivo = "Gols", f"{casa if atras == 'casa' else fora} era o favorito e está perdendo"
+        elif not atras and cfg.get("aovivo_trocacao", True) and cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70) and trocacao_leve(mom):
+            nec = {l: contexto.necessidade(sk, t) for l, t in (("casa", casa), ("fora", fora))}
+            tipo, motivo = "Trocação", _motivo_trocacao(liga, casa, fora, {l: bool(n and n["precisa"]) for l, n in nec.items()}, lado)[1]
+        else:
+            continue
+        if not motivo:
+            continue
+        gols, linha = gc + gf, gc + gf + 0.5
+        k = kambi_totais_ao_vivo(ev["id"])["gols"].get(linha) or {}
+        odd, g1 = k.get("Over", 0), no_gol_1t(ev["id"])
+        if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
+            continue
+        p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(1, minuto, o25)
+        valor, minimo = p * odd - 1, cfg.get("sem_pinnacle_ev", 0.05)
+        if not minimo <= valor <= cfg.get("ev_maximo", 0.15):
+            continue
+        c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)
+        reg = _linha(c2, e, liga, tipo, "totals", f"Over {linha:g}", odd, p, valor, minuto, gc, gf, mom)
+        reg.update(idade_justa=None, sem_pinnacle=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(p, 4))
+        P = next((v for (a, b), v in (pin or {}).items() if casar(casa, [a], 0.6) and casar(fora, [b], 0.6) and v.get("placar") == (gc, gf)), None)
+        x = ((P or {}).get("gols") or {}).get(linha) or {}
+        if "over" in x and "under" in x:
+            reg["ev_pinnacle"] = round(coletor._shin({"Over": x["over"], "Under": x["under"]})["Over"] * odd - 1, 4)
+        al = [(reg, _msg(c2, "⚔️ Trocação" if tipo == "Trocação" else "⚽ Gols", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, p, valor, motivo)
+               + [("⚠️ Sem a Pinnacle: ela não confirmou o valor" + (f" (EV {reg['ev_pinnacle'] * 100:.1f}% por ela)" if reg["ev_pinnacle"] is not None else "")
+                   + f"; vale só a nossa conta, chance {p:.0%}. Aposta reduzida", False)])]
+        _criterio(al, True)
+        avisados.append(chave)
+        out += al
+    return out
 
 
 def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav=None):
