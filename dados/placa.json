@@ -10888,7 +10888,7 @@
   "fora_time": "Liverpool",
   "inicio": "2026-12-26T17:30:00Z",
   "tempo": "FT",
-  "placa": null,
+  "placa": 5,
   "leituras": [
    {
     "hora": "2026-12-26T19:06:29",
@@ -11021,6 +11021,139 @@
      "odd": 1.15,
      "chance": 0.725,
      "ev": -0.166
+    }
+   },
+   {
+    "hora": "2026-12-26T19:13:29",
+    "min": 85,
+    "resta": 10.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 2.28,
+     "chance": 0.334,
+     "ev": -0.239
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.19,
+     "chance": 0.7,
+     "ev": -0.167
+    }
+   },
+   {
+    "hora": "2026-12-26T19:14:24",
+    "min": 86,
+    "resta": 9.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 2.4,
+     "chance": 0.311,
+     "ev": -0.255
+    },
+    "canto": {
+     "ate": 9,
+     "odd": 1.22,
+     "chance": 0.678,
+     "ev": -0.172
+    }
+   },
+   {
+    "hora": "2026-12-26T19:15:27",
+    "min": 87,
+    "resta": 8.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 2.48,
+     "chance": 0.287,
+     "ev": -0.289
+    },
+    "canto": {
+     "ate": 9,
+     "odd": null,
+     "chance": 0.63,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T19:16:32",
+    "min": 88,
+    "resta": 7.9,
+    "seg_da_placa": null,
+    "previsto": 5.9,
+    "gol": {
+     "ate": 2,
+     "odd": 2.63,
+     "chance": 0.262,
+     "ev": -0.311
+    },
+    "canto": {
+     "ate": 9,
+     "odd": null,
+     "chance": 0.588,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T19:17:36",
+    "min": 89,
+    "resta": 6.8,
+    "seg_da_placa": null,
+    "previsto": 5.8,
+    "gol": {
+     "ate": 2,
+     "odd": 3.0,
+     "chance": 0.233,
+     "ev": -0.3
+    },
+    "canto": {
+     "ate": 9,
+     "odd": null,
+     "chance": 0.532,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T19:19:44",
+    "min": 91,
+    "resta": 3,
+    "seg_da_placa": 1,
+    "previsto": null,
+    "gol": {
+     "ate": 2,
+     "odd": 5.6,
+     "chance": 0.113,
+     "ev": -0.368
+    },
+    "canto": {
+     "ate": 9,
+     "odd": null,
+     "chance": 0.328,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T19:20:16",
+    "min": 92,
+    "resta": 2,
+    "seg_da_placa": 33,
+    "previsto": null,
+    "gol": {
+     "ate": 2,
+     "odd": 6.4,
+     "chance": 0.077,
+     "ev": -0.509
+    },
+    "canto": {
+     "ate": 9,
+     "odd": null,
+     "chance": 0.233,
+     "ev": null
     }
    }
   ],
