@@ -121,7 +121,7 @@ for n, g in (('quem perde', 0), ('quem ganha', 1)):
     print(f"{n}: a conta mais completa acerta mais? ganho por 1000 momentos em jogos não vistos: {1000 * np.mean((y * np.log(m2) - m2 - y * np.log(m1) + m1)[q]):+.1f}")
 
 
-def apostas(P, casa_p, ev_min=.05, p_min=0., odd_min=1.57, odd_max=3.5, ev_max=.25, sel=None):
+def apostas(P, casa_p, ev_min=.05, p_min=0., odd_min=1.57, odd_max=3.5, ev_max=.25, sel=None, baixa=False):
     """Uma por jogo em cada tempo (a primeira que passar): (jogo, ganhou, odd, chance, ev, ganha, minuto)."""
     out, visto = [], set()
     ok = ((gan == 0) & (fo > 0)) | ((gan == 1) & (at == 1))
@@ -133,7 +133,7 @@ def apostas(P, casa_p, ev_min=.05, p_min=0., odd_min=1.57, odd_max=3.5, ev_max=.
         for n in range(1, 10):
             odd = 1 / (casa_p[k, n] * 1.07)
             e = P[k, n] * odd - 1
-            if odd_min <= odd <= odd_max and ev_min <= e <= ev_max and P[k, n] >= p_min and abs(P[k, n] - casa_p[k, n]) <= .15 and (not melhor or e > melhor[4]):
+            if odd_min <= odd <= odd_max and ev_min <= e <= ev_max and P[k, n] >= p_min and abs(P[k, n] - casa_p[k, n]) <= .15 and (not melhor or (not baixa and e > melhor[4])):
                 melhor = (J[k], y[k] >= n, odd, P[k, n], e, gan[k], T[k])
         if melhor:
             visto.add(ch)
@@ -220,3 +220,13 @@ for lo in (.50, .55, .60, .65):
     q = np.array([(J[k], y[k] >= n_, Pd[k, n_]) for k in np.where(ok)[0] for n_ in range(1, 10) if lo <= Pd[k, n_] < lo + .05], float)
     cl = np.bincount(q[:, 0].astype(int), q[:, 1] - q[:, 2])
     print(f"  chance {lo:.0%} a {lo + .05:.0%}: {len(set(q[:, 0]))} jogos | previsto {q[:, 2].mean():.0%}, saiu {q[:, 1].mean():.0%} ±{math.sqrt((cl ** 2).sum()) / len(q):.0%}")
+
+print('\nJ) CAÇAR A LINHA MAIS BAIXA: entre as que cumprem os critérios, a de menos cantos x a de maior valor (chance 55%+)')
+metade_ruim = P1 * .5 + P2 * .5
+rng = np.random.default_rng(7)
+ruido = np.clip(P2 * np.exp(rng.normal(0, .08, (len(y), 1))), .02, .98)
+for c, h in (('sabe tudo', P2), ('sabe metade', metade_ruim), ('sabe tudo, mas erra o preço em 8%', ruido)):
+    for ev in (.05, .08):
+        a, b = apostas(Pd, h, p_min=.55, ev_min=ev), apostas(Pd, h, p_min=.55, ev_min=ev, baixa=True)
+        lin(f"{c}, valor {ev:.0%}+: maior valor", a)
+        lin(f"{c}, valor {ev:.0%}+: linha mais baixa", b)
