@@ -967,11 +967,12 @@ def _movimentado(st):
 def chance_over(faltam, minuto, perf=None, bonus=0, chutes=None, reacao=1.0):
     """Chance de saírem `faltam` gols ou mais até o fim, sem olhar odd nenhuma. Medida em 3.767 jogos de 30 campeonatos
     (backtest/over15_x_limite.py, 26/12/2026): 0,036 gol por minuto dali em diante; média de gols do campeonato com peso 0,6 e
-    ataques x defesas com 0,35. chutes nos últimos 10 min: 4 ou mais = +8%, 0 ou 1 = -8% (aos 70', saiu gol em 63% x 54% dos jogos).
+    ataques x defesas com 0,35. chutes nos últimos 10 min: 4 ou mais = +3%, 0 ou 1 = -3% (aos 70', saiu gol em 60% x 55%;
+    aos 60, 65 e 75' quase não separa: backtest/pressao_70.py).
     bonus: 5% se alguém precisa do resultado, que a base não tem como medir; é suposição. reacao: ver _reacao."""
     p = perf or {}
     mu = 0.036 * max(1, 95 - minuto) * max(0.3, p.get("confronto") or 1) ** 0.35 * ((p.get("gols_liga") or 2.9) / 2.9) ** 0.6 * (1 + 0.05 * bonus)
-    mu *= 1 if chutes is None or 2 <= chutes <= 3 else 1.08 if chutes >= 4 else 0.92
+    mu *= 1 if chutes is None or 2 <= chutes <= 3 else 1.03 if chutes >= 4 else 0.97
     mu *= reacao
     return 1 - sum(math.exp(-mu) * mu ** k / math.factorial(k) for k in range(faltam))
 
