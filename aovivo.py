@@ -1115,13 +1115,15 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
         repetida = f"{base}|{time_} {linha:g}"
         if repetida in avisados:
             continue
-        reg = _linha(cfg, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
+        # valor de 5 a 8% é do tamanho do erro da conta: metade da aposta (pedido do usuário, 26/12/2026)
+        c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if evp < cfg.get("escanteio_time_ev_cheio", 0.08) else cfg
+        reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
         reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq)
         if motivo:
             quase(avisados, f"{chave}|{'ganha|' if ganha else ''}{motivo}", reg, f"escanteios do time: {motivo}")
             continue
         porque = "está ganhando e segue atacando sozinho" if ganha else "é o mais forte e está perdendo"
-        boas.append((evp, repetida, (reg, _msg(cfg, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
+        boas.append((evp, repetida, (reg, _msg(c2, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
                                                f"{time_} {porque}; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)"))))
     if not boas:
         return []

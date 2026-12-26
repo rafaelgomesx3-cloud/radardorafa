@@ -74,6 +74,13 @@ class Escanteio(unittest.TestCase):
         self.assertIsNone(av(1.56))
         self.assertEqual(av(1.57)[1], 1.57)
 
+    def test_valor_baixo_meia_aposta(self):
+        for ev, reais in ((0.05, 50), (0.079, 50), (0.08, 100), (0.12, 100)):
+            with mock.patch.object(et, "avaliar", lambda *a, ev=ev: (6.5, 1.9, ev, (1 + ev) / 1.9, None)):
+                linha, msg = self.rodar()[0]
+            self.assertEqual(linha["stake"], reais)
+            self.assertTrue(any(f"R$ {reais}" in t for t, _ in msg))
+
     def test_um_em_cada_tempo(self):
         self.linhas, av = {6.5: {"Over": 1.83, "Under": 1.91}}, []
         with mock.patch.object(aovivo, "HIST", {1: [(40, self.st)]}), mock.patch.object(et, "avaliar", lambda *a: (6.5, 1.83, 0.1, 0.6, None)):
