@@ -64,7 +64,7 @@ def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False):
     melhor = None
     for linha, k in linhas.items():
         odd = k.get("Over", 0)
-        if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("cantos_odd_minima", 1.6) <= odd <= cfg.get("odd_maxima", 3.5):
+        if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
             continue
         p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha)
         ev = p * odd - 1

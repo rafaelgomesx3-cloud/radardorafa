@@ -231,7 +231,7 @@ def avaliar(cfg, v, K, mom, plan):
         return None  # expulsão ou jogo decidido: mesma regra do resto do ao vivo
     linha = sum(v["cantos"]) + 0.5
     odd = ((K.get("escanteios_1t" if tempo == "1T" else "escanteios") or {}).get(linha) or {}).get("Over")
-    if not odd or not cfg.get("cantos_odd_minima", 1.6) <= odd <= cfg.get("odd_maxima", 3.5):
+    if not odd or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
         return None
     p, motivo = chance(v, tempo, mom)
     ev = p * odd - 1

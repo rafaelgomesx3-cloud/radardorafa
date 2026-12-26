@@ -71,8 +71,8 @@ class Escanteio(unittest.TestCase):
 
     def test_odd_minima_dos_cantos(self):
         av = lambda odd: et.avaliar(dict(CFG, escanteio_time_ev_minimo=-1, escanteio_time_divergencia_max=1), {6.5: {"Over": odd, "Under": 2.1}}, 4, 60, 1, True)
-        self.assertIsNone(av(1.59))
-        self.assertEqual(av(1.60)[1], 1.60)
+        self.assertIsNone(av(1.56))
+        self.assertEqual(av(1.57)[1], 1.57)
 
     def test_um_em_cada_tempo(self):
         self.linhas, av = {6.5: {"Over": 1.83, "Under": 1.91}}, []
