@@ -8484,6 +8484,25 @@
      "chance": 0.233,
      "ev": null
     }
+   },
+   {
+    "hora": "2026-12-26T16:52:44",
+    "min": 94,
+    "resta": 1,
+    "seg_da_placa": 208,
+    "previsto": null,
+    "gol": {
+     "ate": 0,
+     "odd": 8.0,
+     "chance": 0.039,
+     "ev": -0.687
+    },
+    "canto": {
+     "ate": 4,
+     "odd": null,
+     "chance": 0.124,
+     "ev": null
+    }
    }
   ],
   "resultado": "pendente"
@@ -9227,7 +9246,7 @@
   "fora_time": "Southampton",
   "inicio": "2026-12-26T15:01:00Z",
   "tempo": "FT",
-  "placa": null,
+  "placa": 5,
   "leituras": [
    {
     "hora": "2026-12-26T16:39:32",
@@ -9416,6 +9435,44 @@
      "ate": 10,
      "odd": null,
      "chance": 0.451,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T16:53:17",
+    "min": 92,
+    "resta": 2,
+    "seg_da_placa": 1,
+    "previsto": null,
+    "gol": {
+     "ate": 3,
+     "odd": 6.5,
+     "chance": 0.077,
+     "ev": -0.501
+    },
+    "canto": {
+     "ate": 10,
+     "odd": null,
+     "chance": 0.233,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T16:54:22",
+    "min": 93,
+    "resta": 1,
+    "seg_da_placa": 67,
+    "previsto": null,
+    "gol": {
+     "ate": 3,
+     "odd": 8.0,
+     "chance": 0.039,
+     "ev": -0.687
+    },
+    "canto": {
+     "ate": 10,
+     "odd": null,
+     "chance": 0.124,
      "ev": null
     }
    }
