@@ -2642,7 +2642,7 @@
     "p_modelo": 0.5019,
     "series": 1,
     "melhor_de": 3,
-    "ate": "2026-12-26T19:44Z"
+    "ate": "2026-12-26T20:44Z"
    }
   ],
   "valor": [],
@@ -2666,7 +2666,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-26T19:44Z"
+    "ate": "2026-12-26T20:44Z"
    }
   ],
   "valor": [],
@@ -2758,7 +2758,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-26T19:44Z"
+    "ate": "2026-12-26T20:44Z"
    }
   ],
   "valor": [],
@@ -2803,9 +2803,42 @@
     "series": 11,
     "melhor_de": 3,
     "ate": "2026-12-26T19:44Z"
+   },
+   {
+    "hora": "2026-12-26T20:44Z",
+    "uni": [
+     2.55,
+     1.47
+    ],
+    "pin": [
+     2.28,
+     1.599
+    ],
+    "idade_pin": 871.0,
+    "p_pin": 0.4066,
+    "p_modelo": 0.4839,
+    "series": 11,
+    "melhor_de": 3
    }
   ],
-  "valor": [],
+  "valor": [
+   {
+    "metodo": "pinnacle",
+    "lado": 0,
+    "odd": 2.55,
+    "p": 0.4066,
+    "ev": 0.0368,
+    "hora": "2026-12-26T20:44Z"
+   },
+   {
+    "metodo": "mistura",
+    "lado": 0,
+    "odd": 2.55,
+    "p": 0.4298,
+    "ev": 0.096,
+    "hora": "2026-12-26T20:44Z"
+   }
+  ],
   "resultado": null
  }
 }
