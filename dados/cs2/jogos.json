@@ -2142,7 +2142,24 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-26T03:01Z",
+   "odds": [
+    1.14,
+    5.1
+   ],
+   "dados": {
+    "eventId": 1030343549,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798253918941
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030346973": {
   "liga": "CyberClash",
@@ -2228,7 +2245,8 @@
     "p_pin": 0.2718,
     "p_modelo": 0.454,
     "series": 64,
-    "melhor_de": 3
+    "melhor_de": 3,
+    "ate": "2026-12-26T03:01Z"
    }
   ],
   "valor": [
@@ -2269,7 +2287,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-26T02:56Z"
+    "ate": "2026-12-26T03:01Z"
    }
   ],
   "valor": [],
