@@ -1,19 +1,47 @@
 name: Varredura do pré-jogo
+run-name: ${{ inputs.horario && format('Relógio [{0}] {1}', inputs.horario, inputs.vez) || github.event.schedule && format('Agendada [{0}]', github.event.schedule) || 'Varredura do pré-jogo' }}   # relogio.py lê este título
 
 on:
   schedule:
     - cron: "7,37 11-23 * * *"   # 08:07 às 20:37 (Brasília), a cada 30 min; igual a HORAS_UTC em varredura.py
   workflow_dispatch:
+    inputs:
+      horario:
+        description: "Uso do relógio (relogio.py): cron desta rodada; vazio = rodada manual"
+        default: ""
+      vez:
+        description: "Uso do relógio: horário marcado em UTC"
+        default: ""
 
 permissions:
   contents: write
+  actions: read     # relogio.py confere se a vez já foi feita
 
 concurrency:
   group: varredura
   cancel-in-progress: false
 
 jobs:
+  vez:   # cron atrasado: não repete a vez que o relógio do monitor já fez
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ligado: ${{ steps.r.outputs.ligado }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: r
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HORARIO: ${{ github.event.schedule }}
+        run: python3 relogio.py varredura.yml "$HORARIO" >> "$GITHUB_OUTPUT"
+
   varrer:
+    needs: vez
+    if: ${{ !cancelled() && needs.vez.outputs.ligado != 'false' }}   # checagem falhou = roda
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -27,7 +55,7 @@ jobs:
       - name: Comparar Pinnacle de agora x Unibet (só anota)
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-        run: python varredura.py ${{ github.event_name == 'workflow_dispatch' && '--manual' || '' }}
+        run: python varredura.py ${{ github.event_name == 'workflow_dispatch' && !inputs.horario && '--manual' || '' }}
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"

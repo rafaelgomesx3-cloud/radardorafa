@@ -1,4 +1,5 @@
 name: Bot de value bets
+run-name: ${{ inputs.horario && format('Relógio [{0}] {1}', inputs.horario, inputs.vez) || github.event.schedule && format('Agendada [{0}]', github.event.schedule) || 'Bot de value bets' }}   # relogio.py lê este título
 
 on:
   schedule:
@@ -19,13 +20,23 @@ on:
         description: "20 min antes do jogo: IA revê as apostas pendentes com a escalação (sem coleta de odds)"
         type: boolean
         default: false
+      horario:
+        description: "Uso do relógio (relogio.py): cron desta rodada; vazio = rodada comum"
+        default: ""
+      vez:
+        description: "Uso do relógio: horário marcado em UTC"
+        default: ""
   push:
     branches: [main]
     paths: ["web/**", "functions/**", "bot.py", "analista.py", "coletor.py", "relatorio.py", "historico_ia.py", "clv.py", "contexto.py", "nba_perfil.py", "futebol_perfil.py", "tenis.py", "config.json", ".github/workflows/bot.yml"]
 
 permissions:
   contents: write
+  actions: read     # relogio.py confere se a vez já foi feita
   models: read      # IA grátis do GitHub (1ª opção; Gemini é a reserva)
+
+env:
+  HORARIO: ${{ inputs.horario || github.event.schedule }}   # rodada marcada: pedida pelo monitor na hora certa ou, de reserva, pelo cron
 
 concurrency:
   group: bot
@@ -36,13 +47,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 130
     outputs:
-      ligado: ${{ steps.p.outputs.ligado }}
+      ligado: ${{ steps.r.outputs.ligado == 'false' && 'false' || steps.p.outputs.ligado }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - id: p
         run: python3 pausa.py 0 0 >> "$GITHUB_OUTPUT"
+      - id: r   # cron atrasado: não repete a vez que o relógio já fez
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 relogio.py bot.yml "$HORARIO" >> "$GITHUB_OUTPUT"
 
   rodar:
     needs: pausa
@@ -95,8 +112,8 @@ jobs:
           if [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds --so-publicar"
           elif [ "${{ inputs.escalacao }}" = "true" ]; then FLAGS="--sem-odds --so-publicar --escalacao"
           elif [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
-          elif [ "${{ github.event.schedule }}" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
-          elif [ "${{ github.event.schedule }}" = "0 15 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
+          elif [ "$HORARIO" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
+          elif [ "$HORARIO" = "0 15 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
           else FLAGS="--alertar --analisar"; fi
           if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
           # tênis (odds grátis: Pinnacle + Kambi): busca pré-jogo em toda rodada agendada; no push só confere resultados
@@ -104,7 +121,7 @@ jobs:
           else python tenis.py --pre --alertar || true; fi
           python bot.py --auto $FLAGS --publicar web
           # relatório do dia guardado em dados/relatorios (não vai ao Telegram), uma vez por dia (rodada das 23:15 de Brasília = 02:15 UTC)
-          if [ "$(date -u +%H)" = "02" ] || [ "$(date -u +%H)" = "03" ] && [ "${{ github.event_name }}" = "schedule" ]; then python relatorio.py --guardar; fi
+          if [ "$(date -u +%H)" = "02" ] || [ "$(date -u +%H)" = "03" ] && [ -n "$HORARIO" ]; then python relatorio.py --guardar; fi
 
       - name: Guardar planilha e apostas já avisadas
         run: |
@@ -127,7 +144,7 @@ jobs:
           python usuarios_site.py --gerar-modulo
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare ainda não configurada"; exit 0; fi
           # só publica se a página, o login ou os usuários mudaram, e 1 vez por dia (6h) para renovar a cópia de reserva das planilhas
-          if [ "${{ github.event.schedule }}" != "0 9 * * *" ] && ! python conferir_site.py --precisa; then echo "Cloudflare: nada novo na página, publicação poupada"; exit 0; fi
+          if [ "$HORARIO" != "0 9 * * *" ] && ! python conferir_site.py --precisa; then echo "Cloudflare: nada novo na página, publicação poupada"; exit 0; fi
           python conferir_site.py --precisa || true   # grava web/versao.txt
           npx --yes wrangler@4 pages project create radardorafa --production-branch main || true   # só cria na 1ª vez
           # KV que lembra quem já entrou (e-mail só no primeiro acesso); precisa de "Workers KV Storage: Edit" no token
@@ -144,4 +161,4 @@ jobs:
         env:
           NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
           USUARIOS_SITE: ${{ secrets.USUARIOS_SITE }}
-        run: python conferir_site.py ${{ (github.event.schedule == '0 9 * * *' || github.event.schedule == '0 15 * * *') && '--avisar' || '' }}
+        run: python conferir_site.py ${{ (env.HORARIO == '0 9 * * *' || env.HORARIO == '0 15 * * *') && '--avisar' || '' }}
