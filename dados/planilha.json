@@ -2765,7 +2765,7 @@
   "teste_firme": false,
   "odd_fech": 1.768,
   "clv": 0.1312,
-  "fech_min_antes": 10,
+  "fech_min_antes": 5,
   "clv_estimado": true
  },
  {
@@ -2852,6 +2852,13 @@
   "preco_pin": "copia",
   "stake_kelly": 65.68,
   "stake_pct": 0.0066,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.856,
+  "clv": 0.0237,
+  "fech_min_antes": 5,
+  "clv_estimado": false,
+  "odd_5min": 1.8,
+  "disp_5min": false,
+  "min_conf_5": 6
  }
 ]
