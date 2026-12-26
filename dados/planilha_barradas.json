@@ -7591,5 +7591,57 @@
   "aceita_antiga": false,
   "aceita_nova": true,
   "regra_proj": "nova"
+ },
+ {
+  "detectada": "2026-12-26T20:08:59.765845+00:00",
+  "inicio": "2026-12-26T19:45:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157157",
+  "jogo": "RAAL La Louvière x SK Beveren",
+  "casa_time": "RAAL La Louvière",
+  "fora_time": "SK Beveren",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.87,
+  "odd_justa": 1.744,
+  "ev": 0.0725,
+  "stake": 200.0,
+  "stake_pct": 0.02,
+  "minuto": 23,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 612,
+  "momento": "Momento (últimos 10 min): RAAL La Louvière: 3 chutes, 0 no gol | SK Beveren: 4 chutes, 1 no gol",
+  "pressao": {
+   "chutes": 7.0,
+   "gol": 1.0,
+   "cantos": null
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    35.5,
+    64.5
+   ],
+   "gol": [
+    0,
+    1.0
+   ],
+   "chutes": [
+    3.0,
+    4.0
+   ],
+   "posse_jogo": [
+    36.2,
+    63.8
+   ]
+  }
  }
 ]
