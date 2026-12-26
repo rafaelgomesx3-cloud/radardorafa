@@ -2314,6 +2314,22 @@
     "series": 64,
     "melhor_de": 3,
     "ate": "2026-12-26T14:33Z"
+   },
+   {
+    "hora": "2026-12-26T14:43Z",
+    "uni": [
+     3.7,
+     1.25
+    ],
+    "pin": [
+     3.67,
+     1.242
+    ],
+    "idade_pin": 48.0,
+    "p_pin": 0.2337,
+    "p_modelo": 0.454,
+    "series": 64,
+    "melhor_de": 3
    }
   ],
   "valor": [
@@ -2586,5 +2602,28 @@
     "liveStatistics": []
    }
   }
+ },
+ "1030352826": {
+  "liga": "VOID Autumn Cup",
+  "inicio": "2026-12-27T03:00:00Z",
+  "casa": "Morningstar",
+  "fora": "Kaleido Gaming",
+  "fotos": [
+   {
+    "hora": "2026-12-26T14:43Z",
+    "uni": [
+     2.2,
+     1.64
+    ],
+    "pin": null,
+    "idade_pin": null,
+    "p_pin": null,
+    "p_modelo": 0.5019,
+    "series": 1,
+    "melhor_de": 3
+   }
+  ],
+  "valor": [],
+  "resultado": null
  }
 }
