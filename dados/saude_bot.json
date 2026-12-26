@@ -93,21 +93,25 @@
  },
  "2026-12-25": {
   "Pinnacle": {
-   "ok": 323,
-   "recusas": 0,
+   "ok": 356,
+   "recusas": 1,
    "falhas": 0,
-   "poupadas": 0
+   "poupadas": 0,
+   "ultima": "25/12 22:13 HTTP 401",
+   "quais": {
+    "/leagues/1817/matchups (sem cópia no cache)": 1
+   }
   },
   "Unibet (Kambi)": {
-   "ok": 564,
+   "ok": 599,
    "recusas": 0,
-   "falhas": 32,
+   "falhas": 34,
    "poupadas": 0,
    "tipos": {
-    "agenda futebol": 155,
-    "agenda basquete": 14,
-    "odds basquete": 13,
-    "lista tênis": 2
+    "agenda futebol": 186,
+    "agenda basquete": 16,
+    "odds basquete": 14,
+    "lista tênis": 3
    }
   }
  }
