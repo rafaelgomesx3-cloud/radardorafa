@@ -135,6 +135,22 @@ class Escanteio(unittest.TestCase):
             self.assertAlmostEqual(et.forca("x", "Arsenal", "Chelsea", "fora"), -20 / 15 - 5 / 10)
             self.assertIsNone(et.forca("x", "Arsenal", "Fulham", "casa"))
 
+    def test_regra_antiga_sai_da_planilha(self):
+        import tempfile
+        from pathlib import Path
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        d = Path(t.name)
+        ap = lambda i, just, tipo=et.TIPO, det="2026-12-26T15:30:00+00:00": {"detectada": det, "inicio": "2026-12-26T15:00:00Z", "esporte": "Futebol", "liga": LIGA, "sport_key": "soccer_epl", "evento_id": f"k{i}",
+            "jogo": f"A{i} x B{i}", "casa_time": f"A{i}", "fora_time": f"B{i}", "tipo": tipo, "mercado": "escanteios_time", "selecao": "A Over 5.5", "casa": "Unibet (Kambi)", "odd": 2.2, "odd_justa": just,
+            "ev": 0.06, "stake": 50, "stake_pct": 0.005, "minuto": 33, "placar_alerta": "0 x 1", "momento": "", "placar": "", "resultado": "perdeu", "lucro": -50, "lucro_unidade": -1}
+        plan = [ap(1, 2.1), ap(2, 1.7), ap(3, 2.1, "Gols"), ap(4, 2.1, det="2026-12-27T15:30:00+00:00")]
+        with mock.patch.multiple(aovivo, PLAN_AV=d / "a.json", PLAN_AV_CSV=d / "a.csv", PLAN_QUASE=d / "q.json"), mock.patch.object(aovivo.bot, "ler_planilha", lambda: []):
+            aovivo.PLAN_AV.write_text(json.dumps(plan), encoding="utf-8")
+            self.assertEqual([aovivo.tirar_cantos_regra_antiga(), aovivo.tirar_cantos_regra_antiga()], [1, 0])
+            le = lambda f: [p["evento_id"] for p in json.loads(f.read_text(encoding="utf-8"))]
+            self.assertEqual((le(aovivo.PLAN_AV), le(aovivo.PLAN_QUASE)), (["k2", "k3", "k4"], ["k1"]))
+
     def test_resultado(self):
         self.assertIn("escanteios", analista.ESTAT)
         self.assertTrue(CFG["escanteios_total_sombra"])

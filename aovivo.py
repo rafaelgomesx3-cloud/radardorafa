@@ -1786,6 +1786,22 @@ def despachar(cfg, al, avisados):
     return enviadas
 
 
+def tirar_cantos_regra_antiga():
+    """Escanteios do time alertados em 26/12/2026 antes da chance mínima de 55%: saem da planilha (pedido do usuário) e ficam nas quase entradas,
+    com resultado, para medir. Roda ao ligar o monitor; depois da primeira vez não acha mais nada."""
+    plan = _ler(PLAN_AV, [])
+    sai = [p for p in plan if p.get("tipo") == escanteio_time.TIPO and p["detectada"] < "2026-12-26T17:30" and 1 / p["odd_justa"] < 0.549]
+    if not sai:
+        return 0
+    qe = _ler(PLAN_QUASE, [])
+    ja = {(p.get("evento_id"), p.get("selecao"), p.get("detectada")) for p in qe}
+    qe += [dict(p, filtro="escanteios do time: regra antiga, chance abaixo de 55%") for p in sai if (p["evento_id"], p["selecao"], p["detectada"]) not in ja]
+    PLAN_QUASE.write_text(json.dumps(qe, ensure_ascii=False, indent=1), encoding="utf-8")
+    salvar_av([p for p in plan if p not in sai])
+    print(f"escanteios do time da regra antiga: {len(sai)} fora da planilha", flush=True)
+    return len(sai)
+
+
 def main(minutos):
     sys.stdout.reconfigure(encoding="utf-8")
     if pausa_robos.resta(15):
@@ -1798,6 +1814,10 @@ def main(minutos):
     por_jogo_nba = {}
     comeco = time.monotonic()
     fim = comeco + minutos * 60
+    try:
+        tirar_cantos_regra_antiga()
+    except Exception as ex:
+        print(f"tirar cantos da regra antiga: {type(ex).__name__} {ex}", flush=True)
     ult_fav = ult_liq = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
     ritmo_ant, pressa, dur, ult_tenis = None, False, 30.0, -1e9  # pressa: a Pinnacle acabou de renovar, a volta vai direto comparar (sincronia.py)
     while time.monotonic() < fim:
