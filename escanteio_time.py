@@ -14,7 +14,12 @@ A conta já nasce de jogos assim; o peso a mais do 2º gol (4%) não se confirmo
 
 Precisão (pedido do usuário, 26/12/2026: "os reds não podem ser maiores que os greens"; backtest/cantos_time_risco.py, 901 jogos): sem chance mínima
 a regra daria 149 greens x 204 reds, porque escolhia odds altas. Para quem perde a conta era otimista (dizia 60%, saiu 55%): desconta 5 pontos.
-Só alerta com 55% de chance ou mais depois do desconto; abaixo disso, só anota."""
+Só alerta com 55% de chance ou mais depois do desconto; abaixo disso, só anota.
+
+Só o FAVORITO ou super favorito (odd de antes até 1.80) sem vencer, em jogo de disputa: título, vaga em copas, rebaixamento, ou jogo de copa
+(pedido do usuário, 26/12/2026; backtest/cantos_favorito.py, 1.078 jogos, 540 com odd). Perdendo por 1 ou 2, alerta: previsto 63%, saiu 63%.
+Empatando, só anota (escanteio_time_empate): previsto 63%, saiu 60%, e na simulação de apostas 18 greens x 29 reds. A importância do jogo não
+aumentou os cantos (-3% ±6% entre favoritos): é filtro, não entra na conta. Quem ganha atacando sozinho saiu da regra (escanteio_time_quem_ganha)."""
 import math
 
 import coletor
@@ -24,6 +29,7 @@ FILTRO_ANTIGA = "regra antiga de escanteios (sombra)"
 # base, tempo, força, casa, só ele ataca, só o outro ataca, dispersão
 PERDE = (-2.5707, 0.9227, 0.2508, 0.1915, 0.1122, -0.0785, 8.0)
 GANHA = (-4.186, 1.2297, 0.1213, 0.2081, 0.1474, -0.1004, 5.0)
+EMPATA = (-3.2673, 1.0479, 0.1716, 0.2485, 0.0922, -0.1017, 8.0)
 
 
 def ataque(meu, dele):
@@ -33,9 +39,9 @@ def ataque(meu, dele):
     return 1 if meu >= 3 and dele <= 1 else -1 if dele >= 3 and meu <= 1 else 0
 
 
-def chance(faltam, minuto, forca, casa, atq=0, ganha=False):
+def chance(faltam, minuto, forca, casa, atq=0, ganha=False, empata=False):
     """Chance de o time bater `faltam` cantos ou mais até o fim (binomial negativa)."""
-    base, tempo, fo, ca, ele, outro, r = GANHA if ganha else PERDE
+    base, tempo, fo, ca, ele, outro, r = GANHA if ganha else EMPATA if empata else PERDE
     mu = math.exp(base + tempo * math.log(97 - minuto) + fo * forca + ca * bool(casa) + (ele if atq > 0 else outro if atq < 0 else 0))
     p = r / (r + mu)
     termo = p ** r
@@ -63,20 +69,27 @@ def forca(lg, casa, fora, atras):
     return saldo[0] - saldo[1] if atras == "casa" else saldo[1] - saldo[0]
 
 
-def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False):
+def disputa(sk, nec):
+    """O jogo vale algo para o time? Título, vaga em copas ou rebaixamento na tabela (contexto.necessidade), ou é jogo de copa."""
+    if nec and nec["precisa"]:
+        return True
+    return not (nec and nec["sem_objetivo"]) and any(x in sk for x in ("_cup", "copa", "coppa", "coupe", "pokal", "taca", "beker", "uefa", "conmebol"))
+
+
+def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False, empata=False):
     """(linha, odd, ev, chance, motivo para só anotar ou None) do melhor Over do time, ou None. `linhas`: {linha: {Over, Under}} da Unibet."""
     melhor = None
     for linha, k in linhas.items():
         odd = k.get("Over", 0)
         if len(k) != 2 or linha % 1 != 0.5 or linha < batidos or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
             continue
-        p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha) - (0 if ganha else cfg.get("escanteio_time_desconto_perde", 0.05))
+        p = chance(int(linha + 0.5) - batidos, minuto, f, casa, atq, ganha, empata) - (0 if ganha or empata else cfg.get("escanteio_time_desconto_perde", 0.05))
         ev = p * odd - 1
         if ev < cfg.get("escanteio_time_ev_minimo", 0.05):
             continue
         # conta muito longe da casa: quase sempre é canto que uma das leituras ainda não contou
         longe = ev > cfg.get("desajuste_ev_maximo", 0.25) or abs(p - coletor._shin(k)["Over"]) > cfg.get("escanteio_time_divergencia_max", 0.15)
-        motivo = "chance muito longe da casa" if longe else "quem perde é o mais fraco" if not ganha and f <= 0 else "chance abaixo do mínimo" if p < cfg.get("escanteio_time_chance_min", 0.55) else None
+        motivo = "chance muito longe da casa" if longe else "chance abaixo do mínimo" if p < cfg.get("escanteio_time_chance_min", 0.55) else None
         if melhor is None or (motivo is None, ev) > (melhor[4] is None, melhor[2]):
             melhor = (linha, odd, ev, p, motivo)
     return melhor

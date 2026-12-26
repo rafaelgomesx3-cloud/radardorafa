@@ -16,9 +16,12 @@ MOM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 2, "c
 class Escanteio(unittest.TestCase):
     def setUp(self):
         self.q, self.f = [], 1.0
+        self.nec = {"txt": "Arsenal: 1º", "precisa": True, "sem_objetivo": False}
+        self.fav = {"x": {"casa": "Arsenal", "fora": "Chelsea", "odd_casa": 1.6, "odd_fora": 5.5}}
         self.linhas = {6.5: {"Over": 2.0, "Under": 1.72}}
         self.st = {"cantos_c": 4, "cantos_f": 2, "verm_c": 0, "verm_f": 0}
         for a, n, v in ((aovivo, "HIST", {1: [(60, self.st)]}), (aovivo, "quase", lambda av, ch, l, m: self.q.append((l["selecao"], m))), (et, "forca", lambda *a: self.f),
+                        (aovivo.contexto, "necessidade", lambda sk, t: self.nec),
                         (aovivo, "kambi_totais_ao_vivo", lambda i: {"escanteios_time": {"Arsenal": self.linhas}})):
             p = mock.patch.object(a, n, v)
             p.start()
@@ -26,7 +29,7 @@ class Escanteio(unittest.TestCase):
 
     def rodar(self, gc=0, gf=1, minuto=60, av=None):
         e = {"event": {"id": 1, "homeName": "Arsenal", "awayName": "Chelsea", "start": "2026-12-26T14:30:00Z"}}
-        return aovivo._escanteio_time(CFG, e, LIGA, "Arsenal", "Chelsea", gc, gf, minuto, MOM, [] if av is None else av)
+        return aovivo._escanteio_time(CFG, e, LIGA, "Arsenal", "Chelsea", gc, gf, minuto, MOM, [] if av is None else av, self.fav)
 
     def test_chance(self):
         self.assertGreater(et.chance(3, 45, 1, True), et.chance(3, 60, 1, True))
@@ -49,7 +52,7 @@ class Escanteio(unittest.TestCase):
         self.assertLess(et.chance(3, 60, 1, True, -1), et.chance(3, 60, 1, True))          # só o outro ataca: cai
         self.assertGreater(et.chance(3, 60, 0, True, 1, True), et.chance(3, 60, 0, True, 0, True))
         lin = {l: {"Over": 1.9, "Under": 1.85} for l in (3.5, 4.5)}
-        with mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: {"escanteios_time": {"Arsenal": lin}}), mock.patch.dict(CFG, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9), mock.patch.dict(MOM, chutes_f=1):
+        with mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: {"escanteios_time": {"Arsenal": lin}}), mock.patch.dict(CFG, escanteio_time_quem_ganha=True, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9), mock.patch.dict(MOM, chutes_f=1):
             self.st["cantos_c"] = 3
             ganha = self.rodar(1, 0)                                       # Arsenal ganha e ataca sozinho (3 a 1)
             self.assertEqual([(x[0]["selecao"].split(" Over")[0], x[0]["time_ganha"]) for x in ganha], [("Arsenal", True)])
@@ -80,10 +83,32 @@ class Escanteio(unittest.TestCase):
         self.assertAlmostEqual(av(2)[3], et.chance(2, 60, 1.0, True) - 0.05)             # quem perde: 5 pontos a menos
         self.assertAlmostEqual(av(2, True)[3], et.chance(2, 60, 1.0, True, 0, True))      # quem ganha: a conta como é
         self.assertEqual([av(2)[4], av(3, f=0.3)[4]], [None, "chance abaixo do mínimo"])         # 55% ou mais alerta; menos só anota
-        self.assertEqual(av(2, f=-0.5)[4], "quem perde é o mais fraco")
         self.f, self.linhas = 0.3, {6.5: {"Over": 2.42, "Under": 1.55}}
         self.assertEqual(self.rodar(), [])
         self.assertEqual([m for _, m in self.q], ["escanteios do time: chance abaixo do mínimo"])
+
+    def test_favorito_sem_vencer(self):
+        self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
+        reg, msg = self.rodar()[0]
+        self.assertEqual((reg["favorito"], reg["odd_pre"]), (True, 1.6))
+        self.assertTrue(any("é o favorito (odd 1.60 antes do jogo) e está perdendo" in t for t, _ in msg))
+        with mock.patch.dict(self.fav["x"], odd_casa=1.35):
+            self.assertTrue(any("super favorito" in t for t, _ in self.rodar()[0][1]))
+        self.assertEqual(self.rodar(1, 0), [])                            # favorito ganhando: fora
+        self.assertEqual(self.q, [])
+        p = et.chance(2, 60, 1.0, True, 0, False, True)
+        self.linhas = {5.5: {"Over": max(1.57, round(1.09 / p, 2)), "Under": 2.3}}
+        self.assertEqual(self.rodar(1, 1), [])                            # empatando: só anota, até a medição aprovar
+        self.assertEqual([m for _, m in self.q], ["escanteios do time: favorito empatando (em medição)"])
+        with mock.patch.dict(CFG, escanteio_time_empate=True):
+            self.assertTrue(any("está empatando" in t for t, _ in self.rodar(1, 1)[0][1]))
+        self.fav = {}
+        self.assertEqual(self.rodar(1, 1), [])                            # sem a odd de antes não dá para saber quem é o favorito
+
+    def test_disputa(self):
+        nec = lambda p, s: {"txt": "", "precisa": p, "sem_objetivo": s}
+        self.assertEqual([et.disputa(*x) for x in (("soccer_epl", nec(True, False)), ("soccer_epl", nec(False, False)), ("soccer_epl", None), ("soccer_fa_cup", None),
+                                                   ("soccer_uefa_champs_league", nec(False, False)), ("soccer_uefa_champs_league", nec(False, True)))], [True, False, False, True, True, False])
 
     def test_valor_baixo_meia_aposta(self):
         for ev, reais in ((0.05, 50), (0.079, 50), (0.08, 100), (0.12, 100)):
@@ -105,7 +130,7 @@ class Escanteio(unittest.TestCase):
 
     def test_quando_nao(self):
         self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
-        self.assertEqual([self.rodar(*x) for x in ((0, 0), (1, 0), (0, 3), (0, 1, 85), (0, 1, 15), (0, 1, 70))], [[]] * 6)   # 70': foto velha
+        self.assertEqual([self.rodar(*x) for x in ((1, 0), (0, 3), (0, 1, 85), (0, 1, 15), (0, 1, 70))], [[]] * 5)   # 70': foto velha
         self.st["verm_f"] = 1
         self.assertEqual(self.rodar(), [])
         self.st["verm_f"] = 0
@@ -114,11 +139,14 @@ class Escanteio(unittest.TestCase):
         self.assertEqual(self.q, [])
 
     def test_so_anota(self):
-        self.f, self.linhas = -0.3, {5.5: {"Over": 1.75, "Under": 2.01}}
-        self.assertEqual(self.rodar(), [])
+        self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
+        with mock.patch.dict(self.fav["x"], odd_casa=1.81):
+            self.assertEqual(self.rodar(), [])
+        with mock.patch.dict(self.nec, precisa=False):
+            self.assertEqual(self.rodar(), [])
         self.f, self.linhas = 1.0, {5.5: {"Over": 3.2, "Under": 1.3}}
         self.assertEqual(self.rodar(), [])
-        self.assertEqual([m.split(": ")[1] for _, m in self.q], ["quem perde é o mais fraco", "chance muito longe da casa"])
+        self.assertEqual([m.split(": ")[1] for _, m in self.q], ["não é o favorito", "jogo sem disputa de título, copas ou rebaixamento", "chance muito longe da casa"])
 
     def test_le_a_unibet(self):
         of = lambda rot, l, a, b, s=False: {"criterion": {"label": rot}, "suspended": s, "outcomes": [{"type": t, "line": l, "odds": o, "status": "OPEN"} for t, o in (("OT_OVER", a), ("OT_UNDER", b))]}

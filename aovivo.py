@@ -662,7 +662,7 @@ def checar(cfg, fav, avisados):
             except Exception as ex:
                 print(f"over limite (teste): {type(ex).__name__} {ex}", flush=True)
             try:
-                reais[1].extend(_escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, reais[0]))
+                reais[1].extend(_escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, reais[0], fav))
             except Exception as ex:
                 print(f"escanteios do time: {type(ex).__name__} {ex}", flush=True)
         if reto:  # jogo acompanhado de perto (chave paga): total de gols com preço atual
@@ -1103,46 +1103,59 @@ def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         quase(avisados, k, linha, "over limite pela pressão, sem Pinnacle (teste)")
 
 
-def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados):
-    """Over de escanteios do time que perde por 1 ou 2 e é o mais forte, ou de quem ganha e ataca sozinho (escanteio_time.py). Um alerta em cada tempo e
-    nunca a mesma linha duas vezes, com aposta de até 1%: o do 1º tempo não impede outro no 2º (pedido do usuário, 26/12/2026)."""
+def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav=None):
+    """Over de escanteios do favorito ou super favorito que está perdendo por 1 ou 2, em jogo de disputa (escanteio_time.py). Empatando, só anota.
+    Os outros times que perdem também só são anotados, para medir. Um alerta em cada tempo e nunca a mesma linha duas vezes, com aposta de até 1%:
+    o do 1º tempo não impede outro no 2º (pedidos do usuário, 26/12/2026)."""
     ev = e["event"]
     base = f"{ev['id']}|escanteios_time"
     chave = base + ("|2t" if minuto >= 45 else "")
-    if not cfg.get("escanteio_time", True) or not 1 <= abs(gc - gf) <= 2 or not 20 <= minuto <= 80 or chave in avisados:
+    if not cfg.get("escanteio_time", True) or abs(gc - gf) > 2 or not 20 <= minuto <= 80 or chave in avisados:
         return []
     m_foto, st = (HIST.get(ev["id"]) or [(None, {})])[-1]
     if m_foto is None or abs(m_foto - minuto) > 1 or st.get("verm_c") or st.get("verm_f"):
         return []
-    atras = "casa" if gc < gf else "fora"
-    f = escanteio_time.forca(__import__("analista").ESPN.get(SPORT.get(liga, "")), casa, fora, atras)
+    sk = SPORT.get(liga, "")
+    lado_fav, odd_fav = _odd_pre(fav, casa, fora)
+    if not lado_fav or odd_fav > cfg.get("aovivo_favorito_max", 1.80):
+        lado_fav = None
+    atras = "casa" if gc < gf else "fora" if gf < gc else None
+    ref = atras or lado_fav
+    if not ref:
+        return []  # empate sem favorito
+    f = escanteio_time.forca(__import__("analista").ESPN.get(sk), casa, fora, ref)
     if f is None:
         return []
     cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.05), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
     linhas, boas = kambi_totais_ao_vivo(ev["id"]).get("escanteios_time", {}), []
-    for ganha in (False, True):
-        lado = atras if not ganha else "fora" if atras == "casa" else "casa"
+    for ganha in (False, True) if atras and cfg.get("escanteio_time_quem_ganha", False) else (False,):
+        lado = ref if not ganha else "fora" if atras == "casa" else "casa"
         x, y, time_ = ("c", "f", casa) if lado == "casa" else ("f", "c", fora)
         batidos, atq = st.get(f"cantos_{x}"), escanteio_time.ataque((mom or {}).get(f"chutes_{x}"), (mom or {}).get(f"chutes_{y}"))
-        if batidos is None or (ganha and (atq != 1 or not cfg.get("escanteio_time_quem_ganha", True))):
+        if batidos is None or (ganha and atq != 1):
             continue  # quem ganha só entra se for ele que está propondo o jogo
-        m = escanteio_time.avaliar(cfg, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha)
+        m = escanteio_time.avaliar(cfg, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha, not atras)
         if not m:
             continue
         linha, odd, evp, p, motivo = m
         repetida = f"{base}|{time_} {linha:g}"
         if repetida in avisados:
             continue
+        nec = contexto.necessidade(sk, time_)
+        if not motivo and not ganha:
+            motivo = ("não é o favorito" if lado != lado_fav else "jogo sem disputa de título, copas ou rebaixamento" if not escanteio_time.disputa(sk, nec)
+                      else "favorito empatando (em medição)" if not atras and not cfg.get("escanteio_time_empate", False) else None)
         # valor de 5 a 8% é do tamanho do erro da conta: metade da aposta (pedido do usuário, 26/12/2026)
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if evp < cfg.get("escanteio_time_ev_cheio", 0.08) else cfg
         reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
-        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq)
+        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, odd_pre=odd_fav, necessidade=(nec or {}).get("txt"))
         if motivo:
             quase(avisados, f"{chave}|{'ganha|' if ganha else ''}{motivo}", reg, f"escanteios do time: {motivo}")
             continue
-        porque = "está ganhando e segue atacando sozinho" if ganha else "é o mais forte e está perdendo"
+        quem = "super favorito" if odd_fav and odd_fav <= cfg.get("aovivo_super_max", 1.40) else "favorito"
+        porque = "está ganhando e segue atacando sozinho" if ganha else f"é o {quem} (odd {odd_fav:.2f} antes do jogo) e está {'perdendo' if atras else 'empatando'}"
         boas.append((evp, repetida, (reg, _msg(c2, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
-                                               f"{time_} {porque}; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)"))))
+                                               f"{time_} {porque}; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)" + (f"; {nec['txt']}" if nec else "")))))
     if not boas:
         return []
     _, repetida, alerta = max(boas, key=lambda b: b[0])
