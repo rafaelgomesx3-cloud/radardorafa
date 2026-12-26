@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-26T15:01:54.904556+00:00",
  "demo": false,
- "eventos_analisados": 19,
+ "eventos_analisados": 33,
  "esportes": [],
  "apostas": [
   {
@@ -19,197 +19,24 @@
    "fora_time": "Indiana Pacers",
    "origem": "coletor",
    "mercado": "pontos_1t",
-   "selecao": "Over 112.5",
-   "odd": 1.85,
-   "odd_justa": 1.748,
-   "prob": 0.572,
-   "ev": 0.0582,
-   "stake": 171.03,
-   "stake_pct": 0.0171,
-   "unidades": 1.71,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 112.5": 1.781,
-     "Under 112.5": 2.1
-    },
-    "prob_justa": {
-     "Over 112.5": 0.572,
-     "Under 112.5": 0.428
-    },
-    "melhores": {
-     "Over 112.5": {
-      "odd": 1.85,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 112.5": {
-      "odd": 1.89,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 117.0,
-     "prob_over_perfil": 0.6404
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0039,
-   "analise": {
-    "p_mercado": 0.5426,
-    "p_modelo": null,
-    "p_final": 0.5426,
-    "ev_ajustado": 0.0039,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
-     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
-    ],
-    "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?",
-     "Utah: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
-     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
-     "Utah Jazz: Josh Green - Out (Ankle)",
-     "Utah Jazz: Darryn Peterson - Out (Groin)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
-     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
-    ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
-     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
-     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
-     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
-     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
-     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
-     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
-     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
-     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
-      "Indiana Pacers vem em excelente momento com 7 vitórias nos últimos 10 jogos e busca consolidar vaga no play-in [ESPN]",
-      "Desfalques de Tyrese Haliburton (Pacers) e Darryn Peterson (Jazz) confirmados por lesão [ESPN]"
-     ],
-     "analise": "O confronto apresenta ritmo acelerado (101.4 posses projetadas) entre a frágil defesa do Utah Jazz e o ataque eficiente do Indiana Pacers. O Pacers mantém forte momento (7V-3D nos últimos 10) e necessita da vitória na briga pelos playoffs do Leste. Apesar da tendência de pontuação nos períodos iniciais, as cotações atuais da Unibet estão ajustadas ao mercado e não oferecem EV positivo mínimo de +2%.",
-     "desfalques": {
-      "Utah Jazz": [
-       "Darryn Peterson",
-       "Josh Green"
-      ],
-      "Indiana Pacers": [
-       "Tyrese Haliburton",
-       "Quenton Jackson",
-       "Ben Sheppard"
-      ]
-     },
-     "desfalques_principais": {
-      "Utah Jazz": [
-       "Darryn Peterson"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "pequena",
-      "superior": "indiana pacers",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.85,
-     "prob_final": 0.543,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.88",
-     "odd_minima": 1.88,
-     "resumo": "Linha com probabilidade Sem valor (54.3%), sem valor nesta odd.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-26T15:03:36.696349+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Utah Jazz x Indiana Pacers",
-   "inicio": "2026-12-26T22:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754253",
-   "sport_key": "basketball_nba",
-   "casa_time": "Utah Jazz",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
    "selecao": "Over 114.5",
    "odd": 2.1,
-   "odd_justa": 1.986,
-   "prob": 0.5036,
-   "ev": 0.0576,
-   "stake": 130.9,
-   "stake_pct": 0.0131,
-   "unidades": 1.31,
+   "odd_justa": 1.982,
+   "prob": 0.5045,
+   "ev": 0.0594,
+   "stake": 134.93,
+   "stake_pct": 0.0135,
+   "unidades": 1.35,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 114.5": 2.04,
+     "Over 114.5": 2.03,
      "Under 114.5": 1.826
     },
     "prob_justa": {
-     "Over 114.5": 0.5036,
-     "Under 114.5": 0.4964
+     "Over 114.5": 0.5045,
+     "Under 114.5": 0.4955
     },
     "melhores": {
      "Over 114.5": {
@@ -230,84 +57,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0103,
+   "ev_copia": -0.0078,
    "analise": {
-    "p_mercado": 0.4713,
+    "p_mercado": 0.4725,
     "p_modelo": null,
-    "p_final": 0.4713,
-    "ev_ajustado": -0.0103,
+    "p_final": 0.4725,
+    "ev_ajustado": -0.0078,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
-     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
-    ],
-    "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?",
-     "Utah: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
-     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
-     "Utah Jazz: Josh Green - Out (Ankle)",
-     "Utah Jazz: Darryn Peterson - Out (Groin)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
-     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
-    ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
-     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
-     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
-     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
-     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
-     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
-     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
-     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
-     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
-    ],
     "parecer": {
      "fatos_chave": [
       "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
@@ -347,70 +103,7 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-26T15:03:36.696373+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Utah Jazz x Indiana Pacers",
-   "inicio": "2026-12-26T22:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754253",
-   "sport_key": "basketball_nba",
-   "casa_time": "Utah Jazz",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 115.5",
-   "odd": 2.23,
-   "odd_justa": 2.114,
-   "prob": 0.4731,
-   "ev": 0.0551,
-   "stake": 111.97,
-   "stake_pct": 0.0112,
-   "unidades": 1.12,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 115.5": 2.17,
-     "Under 115.5": 1.729
-    },
-    "prob_justa": {
-     "Over 115.5": 0.4731,
-     "Under 115.5": 0.5269
-    },
-    "melhores": {
-     "Over 115.5": {
-      "odd": 2.23,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 115.5": {
-      "odd": 1.6,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 117.0,
-     "prob_over_perfil": 0.5476
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0157,
-   "analise": {
-    "p_mercado": 0.4412,
-    "p_modelo": null,
-    "p_final": 0.4412,
-    "ev_ajustado": -0.0161,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
      "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
      "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
@@ -432,14 +125,28 @@
      "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
      "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
     ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
+     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
+     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
+     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
+     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
+     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
+     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
+     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
+     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
     ],
     "basq_eficiencia": [
      "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
      "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
      "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
     ],
     "basq_descanso": [
      "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
@@ -449,15 +156,15 @@
      "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
      "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
     ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
     "basq_bpi": [
      "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
     ],
     "basq_h2h": [
      "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
     ],
     "basq_quartos": [
      "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
@@ -466,6 +173,129 @@
     "base_stats": [
      "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
      "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Utah Jazz x Indiana Pacers",
+   "inicio": "2026-12-26T22:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754253",
+   "sport_key": "basketball_nba",
+   "casa_time": "Utah Jazz",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 112.5",
+   "odd": 1.85,
+   "odd_justa": 1.746,
+   "prob": 0.5726,
+   "ev": 0.0594,
+   "stake": 174.65,
+   "stake_pct": 0.0175,
+   "unidades": 1.75,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 112.5": 1.775,
+     "Under 112.5": 2.1
+    },
+    "prob_justa": {
+     "Over 112.5": 0.5726,
+     "Under 112.5": 0.4274
+    },
+    "melhores": {
+     "Over 112.5": {
+      "odd": 1.85,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 112.5": {
+      "odd": 1.89,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 117.0,
+     "prob_over_perfil": 0.6404
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.0057,
+   "analise": {
+    "p_mercado": 0.5436,
+    "p_modelo": null,
+    "p_final": 0.5436,
+    "ev_ajustado": 0.0057,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
+      "Indiana Pacers vem em excelente momento com 7 vitórias nos últimos 10 jogos e busca consolidar vaga no play-in [ESPN]",
+      "Desfalques de Tyrese Haliburton (Pacers) e Darryn Peterson (Jazz) confirmados por lesão [ESPN]"
+     ],
+     "analise": "O confronto apresenta ritmo acelerado (101.4 posses projetadas) entre a frágil defesa do Utah Jazz e o ataque eficiente do Indiana Pacers. O Pacers mantém forte momento (7V-3D nos últimos 10) e necessita da vitória na briga pelos playoffs do Leste. Apesar da tendência de pontuação nos períodos iniciais, as cotações atuais da Unibet estão ajustadas ao mercado e não oferecem EV positivo mínimo de +2%.",
+     "desfalques": {
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green"
+      ],
+      "Indiana Pacers": [
+       "Tyrese Haliburton",
+       "Quenton Jackson",
+       "Ben Sheppard"
+      ]
+     },
+     "desfalques_principais": {
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "pequena",
+      "superior": "indiana pacers",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.85,
+     "prob_final": 0.543,
+     "veredito": "APOSTAR SE A ODD FOR >= 1.88",
+     "odd_minima": 1.88,
+     "resumo": "Linha com probabilidade Sem valor (54.3%), sem valor nesta odd.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-26T15:03:36.696349+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
+     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Utah: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
+     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
+     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
     ],
     "xg": [],
     "elo": [],
@@ -481,6 +311,103 @@
      "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
      "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
     ],
+    "basq_eficiencia": [
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
+     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Utah Jazz x Indiana Pacers",
+   "inicio": "2026-12-26T22:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754253",
+   "sport_key": "basketball_nba",
+   "casa_time": "Utah Jazz",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 115.5",
+   "odd": 2.23,
+   "odd_justa": 2.107,
+   "prob": 0.4746,
+   "ev": 0.0583,
+   "stake": 118.53,
+   "stake_pct": 0.0119,
+   "unidades": 1.19,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 115.5": 2.16,
+     "Under 115.5": 1.735
+    },
+    "prob_justa": {
+     "Over 115.5": 0.4746,
+     "Under 115.5": 0.5254
+    },
+    "melhores": {
+     "Over 115.5": {
+      "odd": 2.23,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 115.5": {
+      "odd": 1.6,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 117.0,
+     "prob_over_perfil": 0.5476
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0114,
+   "analise": {
+    "p_mercado": 0.4433,
+    "p_modelo": null,
+    "p_final": 0.4433,
+    "ev_ajustado": -0.0114,
+    "selo": "descartada",
     "parecer": {
      "fatos_chave": [
       "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
@@ -520,70 +447,7 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-26T15:03:36.696384+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Utah Jazz x Indiana Pacers",
-   "inicio": "2026-12-26T22:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754253",
-   "sport_key": "basketball_nba",
-   "casa_time": "Utah Jazz",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 111.5",
-   "odd": 1.74,
-   "odd_justa": 1.65,
-   "prob": 0.6062,
-   "ev": 0.0548,
-   "stake": 185.27,
-   "stake_pct": 0.0185,
-   "unidades": 1.85,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 111.5": 1.671,
-     "Under 111.5": 2.27
-    },
-    "prob_justa": {
-     "Over 111.5": 0.6062,
-     "Under 111.5": 0.3938
-    },
-    "melhores": {
-     "Over 111.5": {
-      "odd": 1.74,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 111.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 117.0,
-     "prob_over_perfil": 0.6699
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0074,
-   "analise": {
-    "p_mercado": 0.579,
-    "p_modelo": null,
-    "p_final": 0.579,
-    "ev_ajustado": 0.0074,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
      "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
      "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
@@ -605,41 +469,6 @@
      "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
      "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
     ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
@@ -654,6 +483,103 @@
      "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
      "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
     ],
+    "basq_eficiencia": [
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
+     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Utah Jazz x Indiana Pacers",
+   "inicio": "2026-12-26T22:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754253",
+   "sport_key": "basketball_nba",
+   "casa_time": "Utah Jazz",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 111.5",
+   "odd": 1.74,
+   "odd_justa": 1.648,
+   "prob": 0.6069,
+   "ev": 0.0559,
+   "stake": 188.97,
+   "stake_pct": 0.0189,
+   "unidades": 1.89,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 111.5": 1.666,
+     "Under 111.5": 2.27
+    },
+    "prob_justa": {
+     "Over 111.5": 0.6069,
+     "Under 111.5": 0.3931
+    },
+    "melhores": {
+     "Over 111.5": {
+      "odd": 1.74,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 111.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 117.0,
+     "prob_over_perfil": 0.6699
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.0086,
+   "analise": {
+    "p_mercado": 0.5799,
+    "p_modelo": null,
+    "p_final": 0.5799,
+    "ev_ajustado": 0.0089,
+    "selo": "descartada",
     "parecer": {
      "fatos_chave": [
       "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
@@ -693,70 +619,7 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-26T15:03:36.696327+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Utah Jazz x Indiana Pacers",
-   "inicio": "2026-12-26T22:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754253",
-   "sport_key": "basketball_nba",
-   "casa_time": "Utah Jazz",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 113.5",
-   "odd": 1.96,
-   "odd_justa": 1.862,
-   "prob": 0.5371,
-   "ev": 0.0526,
-   "stake": 137.1,
-   "stake_pct": 0.0137,
-   "unidades": 1.37,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 113.5": 1.909,
-     "Under 113.5": 1.952
-    },
-    "prob_justa": {
-     "Over 113.5": 0.5371,
-     "Under 113.5": 0.4629
-    },
-    "melhores": {
-     "Over 113.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 113.5": {
-      "odd": 1.78,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 117.0,
-     "prob_over_perfil": 0.6101
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0087,
-   "analise": {
-    "p_mercado": 0.5058,
-    "p_modelo": null,
-    "p_final": 0.5058,
-    "ev_ajustado": -0.0087,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
      "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
      "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
@@ -778,41 +641,6 @@
      "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
      "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
     ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
@@ -827,6 +655,103 @@
      "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
      "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
     ],
+    "basq_eficiencia": [
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
+     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Utah Jazz x Indiana Pacers",
+   "inicio": "2026-12-26T22:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754253",
+   "sport_key": "basketball_nba",
+   "casa_time": "Utah Jazz",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 113.5",
+   "odd": 1.96,
+   "odd_justa": 1.859,
+   "prob": 0.5379,
+   "ev": 0.0543,
+   "stake": 141.3,
+   "stake_pct": 0.0141,
+   "unidades": 1.41,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 113.5": 1.909,
+     "Under 113.5": 1.961
+    },
+    "prob_justa": {
+     "Over 113.5": 0.5379,
+     "Under 113.5": 0.4621
+    },
+    "melhores": {
+     "Over 113.5": {
+      "odd": 1.96,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 113.5": {
+      "odd": 1.78,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 117.0,
+     "prob_over_perfil": 0.6101
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0061,
+   "analise": {
+    "p_mercado": 0.5069,
+    "p_modelo": null,
+    "p_final": 0.5069,
+    "ev_ajustado": -0.0064,
+    "selo": "descartada",
     "parecer": {
      "fatos_chave": [
       "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
@@ -866,7 +791,77 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-26T15:03:36.696361+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
+     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Utah: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
+     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
+     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
+     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
+     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
+     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
+     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
+     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
+     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
+     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
+     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
+    ],
+    "basq_eficiencia": [
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
+     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
    }
   },
   {
@@ -886,22 +881,22 @@
    "mercado": "pontos_1t",
    "selecao": "Under 116.5",
    "odd": 1.87,
-   "odd_justa": 1.79,
-   "prob": 0.5588,
-   "ev": 0.045,
-   "stake": 129.19,
-   "stake_pct": 0.0129,
-   "unidades": 1.29,
+   "odd_justa": 1.795,
+   "prob": 0.5572,
+   "ev": 0.042,
+   "stake": 120.68,
+   "stake_pct": 0.0121,
+   "unidades": 1.21,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 116.5": 2.02,
-     "Under 116.5": 1.84
+     "Over 116.5": 2.01,
+     "Under 116.5": 1.847
     },
     "prob_justa": {
-     "Over 116.5": 0.4412,
-     "Under 116.5": 0.5588
+     "Over 116.5": 0.4428,
+     "Under 116.5": 0.5572
     },
     "melhores": {
      "Over 116.5": {
@@ -922,82 +917,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0197,
+   "ev_copia": -0.0239,
    "analise": {
-    "p_mercado": 0.5242,
+    "p_mercado": 0.522,
     "p_modelo": null,
-    "p_final": 0.5242,
-    "ev_ajustado": -0.0197,
+    "p_final": 0.522,
+    "ev_ajustado": -0.0239,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
-     "[alta] [24/12 | NBA.com] Photos: Jarrett Jack | 25 Seasons of Pelicans Basketball",
-     "[média] [26/12 | Sports Illustrated] Bryce McGowens' Emergence Presents an Opportunity for the Pelicans"
-    ],
     "parecer": {
      "fatos_chave": [
       "Brooklyn Nets e New Orleans Pelicans possuem médias combinadas de ~110.4 pontos no 1º tempo [alta]",
@@ -1031,7 +957,75 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-26T15:04:30.780428+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
+     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
+    ],
+    "tabela": [
+     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
+     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
+     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
+     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
+     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
+     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
+     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
+     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
+     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
+     "[alta] [24/12 | NBA.com] Photos: Jarrett Jack | 25 Seasons of Pelicans Basketball",
+     "[média] [26/12 | Sports Illustrated] Bryce McGowens' Emergence Presents an Opportunity for the Pelicans"
+    ],
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
+     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
+     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
+     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
+     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
+     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
+     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
+     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
+     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
+    ]
    }
   },
   {
@@ -1050,23 +1044,23 @@
    "origem": "coletor",
    "mercado": "pontos_1t",
    "selecao": "Under 117.5",
-   "odd": 1.75,
-   "odd_justa": 1.686,
-   "prob": 0.5932,
-   "ev": 0.038,
-   "stake": 126.78,
-   "stake_pct": 0.0127,
-   "unidades": 1.27,
+   "odd": 1.76,
+   "odd_justa": 1.69,
+   "prob": 0.5918,
+   "ev": 0.0416,
+   "stake": 136.94,
+   "stake_pct": 0.0137,
+   "unidades": 1.37,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 117.5": 2.18,
-     "Under 117.5": 1.724
+     "Over 117.5": 2.17,
+     "Under 117.5": 1.729
     },
     "prob_justa": {
-     "Over 117.5": 0.4068,
-     "Under 117.5": 0.5932
+     "Over 117.5": 0.4082,
+     "Under 117.5": 0.5918
     },
     "melhores": {
      "Over 117.5": {
@@ -1074,7 +1068,7 @@
       "casa": "Unibet (Kambi)"
      },
      "Under 117.5": {
-      "odd": 1.75,
+      "odd": 1.76,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -1087,82 +1081,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0191,
+   "ev_copia": -0.0169,
    "analise": {
-    "p_mercado": 0.5607,
+    "p_mercado": 0.5588,
     "p_modelo": null,
-    "p_final": 0.5607,
-    "ev_ajustado": -0.0188,
+    "p_final": 0.5588,
+    "ev_ajustado": -0.0166,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
-     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
-     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
-     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
-    ],
-    "contexto_tabela": [
-     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
-     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
-     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
-     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
-     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
-     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
-    ],
-    "basq_quartos": [
-     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
-     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
-     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
-     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
-     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
-     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
-     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
-     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
-     "[alta] [24/12 | NBA.com] Photos: Jarrett Jack | 25 Seasons of Pelicans Basketball",
-     "[média] [26/12 | Sports Illustrated] Bryce McGowens' Emergence Presents an Opportunity for the Pelicans"
-    ],
     "parecer": {
      "fatos_chave": [
       "Brooklyn Nets e New Orleans Pelicans possuem médias combinadas de ~110.4 pontos no 1º tempo [alta]",
@@ -1196,180 +1121,75 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-26T15:04:30.780405+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Utah Jazz x Indiana Pacers",
-   "inicio": "2026-12-26T22:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754253",
-   "sport_key": "basketball_nba",
-   "casa_time": "Utah Jazz",
-   "fora_time": "Indiana Pacers",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Over 55.5",
-   "odd": 1.72,
-   "odd_justa": 1.664,
-   "prob": 0.6011,
-   "ev": 0.0339,
-   "stake": 117.59,
-   "stake_pct": 0.0118,
-   "unidades": 1.18,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 55.5": 1.694,
-     "Under 55.5": 2.18
-    },
-    "prob_justa": {
-     "Over 55.5": 0.6011,
-     "Under 55.5": 0.3989
-    },
-    "melhores": {
-     "Over 55.5": {
-      "odd": 1.72,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 55.5": {
-      "odd": 2.02,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 59.8,
-     "prob_over_perfil": 0.6834
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0268,
-   "analise": {
-    "p_mercado": 0.5658,
-    "p_modelo": null,
-    "p_final": 0.5658,
-    "ev_ajustado": -0.0268,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
-     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
-     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
+     "Brooklyn Nets: 2026-12-17 L 124-118 casa vs Dallas Mavericks; 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs",
+     "New Orleans Pelicans: 2026-12-17 L 114-113 casa vs New York Knicks; 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder"
     ],
     "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?",
-     "Utah: ?º, ? pts em ? jogos, saldo ?"
+     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
-     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
-     "Utah Jazz: Josh Green - Out (Ankle)",
-     "Utah Jazz: Darryn Peterson - Out (Groin)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)",
+     "New Orleans Pelicans: Karlo Matkovic - Out (Achilles)",
+     "New Orleans Pelicans: Bennedict Mathurin - Out (Foot)"
     ],
     "escalacoes": [
-     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
-     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
-    ],
-    "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe",
+     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, Yves Missi"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
-     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
-     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
-     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
-     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
-     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
-     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
-     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
-     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
+     "[média] [25/12 | Yahoo Sports] Pelicans vs. Nets Injury Report: 1 Player Ruled Out",
+     "[média] [23/12 | Yahoo Sports] San Antonio Spurs Release Injury Report vs. Brooklyn Nets (Dec. 23)",
+     "[média] [23/12 | Yahoo Sports] Spurs vs. Nets GAMEDAY: Betting Lines, Injuries, and How to Watch",
+     "[média] [23/12 | Yahoo Sports] Nets vs. Spurs game preview: How to watch, injuries, starting lineups",
+     "[alta] [26/12 | The New York Times] Nets’ Trey Murphy III says his ‘heart sank’ when Pelicans traded him away in one call",
+     "[média] [23/12 | Yahoo Sports] Full injury report for Wednesday's Thunder vs. Pelicans matchup",
+     "[alta] [26/12 | NBA.com] Photos: Gayle Benson gives back to New Orleans area | 2026 Month of Giving",
+     "[alta] [25/12 | ESPN] New Orleans Pelicans 2026-27 NBA Regular Season Stats",
+     "[alta] [24/12 | NBA.com] Photos: Jarrett Jack | 25 Seasons of Pelicans Basketball",
+     "[média] [26/12 | Sports Illustrated] Bryce McGowens' Emergence Presents an Opportunity for the Pelicans"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
-      "Indiana Pacers vem em excelente momento com 7 vitórias nos últimos 10 jogos e busca consolidar vaga no play-in [ESPN]",
-      "Desfalques de Tyrese Haliburton (Pacers) e Darryn Peterson (Jazz) confirmados por lesão [ESPN]"
-     ],
-     "analise": "O confronto apresenta ritmo acelerado (101.4 posses projetadas) entre a frágil defesa do Utah Jazz e o ataque eficiente do Indiana Pacers. O Pacers mantém forte momento (7V-3D nos últimos 10) e necessita da vitória na briga pelos playoffs do Leste. Apesar da tendência de pontuação nos períodos iniciais, as cotações atuais da Unibet estão ajustadas ao mercado e não oferecem EV positivo mínimo de +2%.",
-     "desfalques": {
-      "Utah Jazz": [
-       "Darryn Peterson",
-       "Josh Green"
-      ],
-      "Indiana Pacers": [
-       "Tyrese Haliburton",
-       "Quenton Jackson",
-       "Ben Sheppard"
-      ]
-     },
-     "desfalques_principais": {
-      "Utah Jazz": [
-       "Darryn Peterson"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "pequena",
-      "superior": "indiana pacers",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.72,
-     "prob_final": 0.566,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.81",
-     "odd_minima": 1.81,
-     "resumo": "Linha com probabilidade Marginal (56.6%), sem valor nesta odd.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-26T15:03:36.696394+00:00",
-    "com_escalacao": false
+    "basq_eficiencia": [
+     "Brooklyn Nets: ritmo ~99.9 posses/jogo | ataque 109.9 pts/100 posses | defesa 114.3 sofridos/100 | saldo -4.4/100 | eFG 53.9% | TS 57.9% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.3 | lances livres tentados 25.0/jogo",
+     "New Orleans Pelicans: ritmo ~103.3 posses/jogo | ataque 108.7 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.1/100 | eFG 50.5% | TS 55.6% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 12.0 | lances livres tentados 29.6/jogo",
+     "PACE do jogo: ~101.6 posses projetadas (Brooklyn Nets 99.9 x New Orleans Pelicans 103.3; jogo rápido) -> projeção Brooklyn Nets 114 x 113 New Orleans Pelicans = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Brooklyn Nets: Julius Randle (22.1 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)",
+     "New Orleans Pelicans: Zion Williamson (22.5 pontos), Jeremiah Fears (15.2 pontos; 5.3 assistências), Yves Missi (7.6 rebotes)"
+    ],
+    "basq_descanso": [
+     "Brooklyn Nets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "New Orleans Pelicans: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Brooklyn Nets (mandante): 11-19 | em casa 4-11 | fora 7-8 | últimos 10 6-4 | sequência L1 | 109.8 feitos x 114.2 sofridos | posição para playoffs 13",
+     "New Orleans Pelicans (visitante): 8-24 | em casa 4-15 | fora 4-9 | últimos 10 1-9 | sequência L6 | 112.3 feitos x 118.6 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 58.5% x visitante 41.5% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: BKN leads series 2-0 (3 jogos previstos)",
+     "2026-11-12: New Orleans Pelicans 111 x Brooklyn Nets 145",
+     "2026-12-11: Brooklyn Nets 121 x New Orleans Pelicans 116"
+    ],
+    "contexto_tabela": [
+     "Brooklyn Nets: 13º no Eastern Conf. (11-19, 30/82 jogos) - brigando pelo play-in (2 jogo(s) do 10º)",
+     "New Orleans Pelicans: 13º no Western Conf. (8-24, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Brooklyn Nets (em casa, 15 jogos): marca Q1 25.8 Q2 28.3 Q3 25.7 Q4 26.6 | sofre Q1 26.9 Q2 29.8 Q3 30.3 Q4 25.9 | melhor quarto Q4 (+0.7 de saldo), pior Q3 (-4.5) | 1º tempo 54.1 x 2º tempo 52.3 pts (liga: 56.3 x 55.7)",
+     "New Orleans Pelicans (fora, 13 jogos): marca Q1 29.3 Q2 27.0 Q3 29.5 Q4 25.8 | sofre Q1 28.4 Q2 28.8 Q3 29.2 Q4 31.8 | melhor quarto Q1 (+0.9 de saldo), pior Q4 (-6.1) | 1º tempo 56.3 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Brooklyn Nets, últimos 10: 6V, ritmo 98.3 (temporada 99.8), ataque 110.1 (109.3), defesa 106.2 (113.6) por 100 posses, eFG 53.1% (sofre 51.5%), total médio 214.8 pts",
+     "New Orleans Pelicans, últimos 10: 1V, ritmo 101.8 (temporada 102.3), ataque 106.3 (108.1), defesa 111.6 (114.1) por 100 posses, eFG 49.8% (sofre 54.4%), total médio 223.9 pts"
+    ]
    }
   },
   {
@@ -1386,51 +1206,51 @@
    "casa_time": "LA Clippers",
    "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "pontos_q1_time",
-   "selecao": "Memphis Grizzlies Under 29.5",
-   "odd": 2.02,
-   "odd_justa": 1.958,
-   "prob": 0.5107,
-   "ev": 0.0317,
-   "stake": 77.66,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
+   "mercado": "totals",
+   "selecao": "Over 219.5",
+   "odd": 1.92,
+   "odd_justa": 1.848,
+   "prob": 0.5411,
+   "ev": 0.0389,
+   "stake": 105.63,
+   "stake_pct": 0.0106,
+   "unidades": 1.06,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Memphis Grizzlies Over 29.5": 1.892,
-     "Memphis Grizzlies Under 29.5": 1.943
+     "Over 219.5": 1.869,
+     "Under 219.5": 2.0
     },
     "prob_justa": {
-     "Memphis Grizzlies Over 29.5": 0.4893,
-     "Memphis Grizzlies Under 29.5": 0.5107
+     "Over 219.5": 0.5175,
+     "Under 219.5": 0.4825
     },
     "melhores": {
-     "Memphis Grizzlies Over 29.5": {
-      "odd": 1.72,
+     "Over 219.5": {
+      "odd": 1.92,
       "casa": "Unibet (Kambi)"
      },
-     "Memphis Grizzlies Under 29.5": {
-      "odd": 2.02,
+     "Under 219.5": {
+      "odd": 1.89,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 28.7,
-     "prob_over_perfil": 0.448
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.596
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0037,
+   "ev_copia": -0.0066,
    "analise": {
-    "p_mercado": 0.4931,
+    "p_mercado": 0.5175,
     "p_modelo": null,
-    "p_final": 0.4931,
-    "ev_ajustado": -0.004,
+    "p_final": 0.5175,
+    "ev_ajustado": -0.0064,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -1500,7 +1320,7 @@
      "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
      "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
      "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
-     "[alta] [25/12 | ESPN] LA Clippers 2026-27 NBA Depth Chart",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
      "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
      "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
      "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
@@ -1509,16 +1329,16 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Memphis Grizzlies média Q1: 28.5 pontos (ESPN)",
-      "LA Clippers sem Darius Garland (principal) (ESPN)",
-      "Memphis eficiência ofensiva 115.2 pts/100 posses vs Clippers 107.4 (ESPN)"
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
      ],
-     "analise": "Memphis tem média de 28.5 pontos no primeiro quarto, ligeiramente abaixo da linha de 29.5. O ritmo projetado (~100.5 posses) e a superior eficiência ofensiva dos Grizzlies não elevam significativamente sua produção no Q1. As ausências de Garland e Beal nos Clippers reduzem o ritmo, mas não aumentam a probabilidade de Memphis superar 29.5. O EV da aposta é negativo (-0.3%) e não há fato concreto que justifique ajuste, portanto a linha não tem valor.",
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
      "desfalques": {
       "LA Clippers": [
        "Darius Garland",
-       "Isaiah Jackson",
        "Bradley Beal",
+       "Isaiah Jackson",
        "Jordan Miller"
       ],
       "Memphis Grizzlies": [
@@ -1534,202 +1354,1093 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "leve",
+      "desfalques": "medio",
       "diferenca_tecnica": "grande",
       "superior": "memphis grizzlies",
-      "importancia": "alta"
+      "importancia": "media"
      },
-     "odd_analisada": 2.02,
-     "prob_final": 0.493,
+     "odd_analisada": 1.92,
+     "prob_final": 0.517,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.07,
-     "resumo": "sem valor nesta odd",
+     "odd_minima": 1.98,
+     "resumo": "Sem valor nesta odd (Marginal, EV -0.6%).",
      "fato_contra": "",
-     "confianca": "media"
+     "confianca": "alta"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-26T15:03:55.647280+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493638+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Atlanta Hawks x Charlotte Hornets",
-   "inicio": "2026-12-26T20:30:00Z",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754251",
+   "evento_id": "k1028754331",
    "sport_key": "basketball_nba",
-   "casa_time": "Atlanta Hawks",
-   "fora_time": "Charlotte Hornets",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Under 55.5",
-   "odd": 1.9,
-   "odd_justa": 1.857,
-   "prob": 0.5384,
-   "ev": 0.023,
-   "stake": 63.88,
-   "stake_pct": 0.0064,
-   "unidades": 0.64,
+   "mercado": "totals",
+   "selecao": "Over 218.5",
+   "odd": 1.84,
+   "odd_justa": 1.773,
+   "prob": 0.5641,
+   "ev": 0.038,
+   "stake": 113.1,
+   "stake_pct": 0.0113,
+   "unidades": 1.13,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 55.5": 1.943,
-     "Under 55.5": 1.892
+     "Over 218.5": 1.793,
+     "Under 218.5": 2.1
     },
     "prob_justa": {
-     "Over 55.5": 0.4616,
-     "Under 55.5": 0.5384
+     "Over 218.5": 0.5408,
+     "Under 218.5": 0.4592
     },
     "melhores": {
-     "Over 55.5": {
-      "odd": 1.85,
+     "Over 218.5": {
+      "odd": 1.84,
       "casa": "Unibet (Kambi)"
      },
-     "Under 55.5": {
-      "odd": 1.9,
+     "Under 218.5": {
+      "odd": 1.97,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 52.9,
-     "prob_over_perfil": 0.3881
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.6187
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0371,
+   "ev_copia": -0.0053,
    "analise": {
-    "p_mercado": 0.5069,
+    "p_mercado": 0.5408,
     "p_modelo": null,
-    "p_final": 0.5069,
-    "ev_ajustado": -0.0368,
+    "p_final": 0.5408,
+    "ev_ajustado": -0.005,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Atlanta Hawks: 2026-12-15 L 124-106 fora vs Phoenix Suns; 2026-12-18 W 122-115 fora vs Denver Nuggets; 2026-12-20 W 99-91 casa vs Orlando Magic; 2026-12-21 L 120-110 casa vs Oklahoma City Thunder; 2026-12-24 W 129-102 casa vs Detroit Pistons",
-     "Charlotte Hornets: 2026-12-17 W 109-86 casa vs LA Clippers; 2026-12-19 W 121-109 casa vs Oklahoma City Thunder; 2026-12-19 L 119-108 OT casa vs Portland Trail Blazers; 2026-12-22 W 107-96 casa vs Philadelphia 76ers; 2026-12-24 W 129-114 fora vs Orlando Magic"
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
     ],
     "tabela": [
-     "Atlanta: ?º, ? pts em ? jogos, saldo ?",
-     "Charlotte: ?º, ? pts em ? jogos, saldo ?"
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Atlanta Hawks: Aaron Wiggins - Out (Achilles)",
-     "Atlanta Hawks: Mouhamed Gueye - Out (Foot)",
-     "Atlanta Hawks: CJ McCollum - Out (Calf)",
-     "Atlanta Hawks: Jalen Johnson - Out (Ankle)",
-     "Atlanta Hawks: Asa Newell - Out (Toe)",
-     "Charlotte Hornets: Coby White - Out (Groin)",
-     "Charlotte Hornets: Moussa Diabate - Out (Concussion)",
-     "Charlotte Hornets: Grayson Allen - Day-To-Day (Knee)",
-     "Charlotte Hornets: Kon Knueppel - Out (Hamstring)"
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
     ],
     "escalacoes": [
-     "Atlanta Hawks (titulares prováveis, NBA): Nickeil Alexander-Walker, Dyson Daniels, Kingston Flemings, Luguentz Dort, Onyeka Okongwu",
-     "Charlotte Hornets (titulares prováveis, NBA): Grayson Allen, Brandon Miller, Christian Anderson, Naz Reid, Ryan Kalkbrenner"
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
     ],
     "contexto_tabela": [
-     "Atlanta Hawks: 4º no Eastern Conf. (18-11, 29/82 jogos)",
-     "Charlotte Hornets: 12º no Eastern Conf. (11-18, 29/82 jogos) - brigando pelo play-in (1.5 jogo(s) do 10º)"
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
     ],
     "basq_eficiencia": [
-     "Atlanta Hawks: ritmo ~103.2 posses/jogo | ataque 110.7 pts/100 posses | defesa 108.0 sofridos/100 | saldo +2.7/100 | eFG 52.6% | TS 55.9% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 13.2 | lances livres tentados 21.3/jogo",
-     "Charlotte Hornets: ritmo ~96.5 posses/jogo | ataque 108.6 pts/100 posses | defesa 112.6 sofridos/100 | saldo -4.0/100 | eFG 51.2% | TS 55.1% | 3PT 34.3% | perdas 16.6% das posses | reb. ofensivos 14.6 | lances livres tentados 20.3/jogo",
-     "PACE do jogo: ~99.9 posses projetadas (Atlanta Hawks 103.2 x Charlotte Hornets 96.5; ritmo médio) -> projeção Atlanta Hawks 111 x 108 Charlotte Hornets = 220 pts (ataque de um x defesa do outro, por posse)"
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Atlanta Hawks: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Charlotte Hornets: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Atlanta Hawks (mandante): 18-11 | em casa 8-6 | fora 10-5 | últimos 10 5-5 | sequência W1 | 114.2 feitos x 111.4 sofridos | posição para playoffs 4",
-     "Charlotte Hornets (visitante): 11-18 | em casa 8-9 | fora 3-9 | últimos 10 6-4 | sequência W2 | 104.8 feitos x 108.7 sofridos | posição para playoffs 12"
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
     ],
     "basq_principais": [
-     "Atlanta Hawks: Nickeil Alexander-Walker (20.8 pontos), Jalen Johnson (19.7 pontos; 6.2 assistências; 8.9 rebotes)",
-     "Charlotte Hornets: Brandon Miller (19.5 pontos), Coby White (18.1 pontos; 4.2 assistências), Moussa Diabate (10.2 rebotes)"
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 74.1% x visitante 25.9% de vitória"
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: ATL leads series 2-0 (4 jogos previstos)",
-     "2026-10-23: Charlotte Hornets 81 x Atlanta Hawks 128",
-     "2026-11-21: Atlanta Hawks 111 x Charlotte Hornets 97"
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
     ],
     "basq_quartos": [
-     "Atlanta Hawks (em casa, 14 jogos): marca Q1 25.9 Q2 30.8 Q3 30.4 Q4 27.3 | sofre Q1 30.9 Q2 28.8 Q3 28.6 Q4 24.6 | melhor quarto Q4 (+2.6 de saldo), pior Q1 (-4.9) | 1º tempo 56.7 x 2º tempo 57.6 pts (liga: 56.3 x 55.7)",
-     "Charlotte Hornets (fora, 12 jogos): marca Q1 25.4 Q2 27.5 Q3 26.2 Q4 23.0 | sofre Q1 25.2 Q2 28.1 Q3 26.8 Q4 25.8 | melhor quarto Q1 (+0.2 de saldo), pior Q4 (-2.8) | 1º tempo 52.9 x 2º tempo 49.2 pts (liga: 56.3 x 55.7)"
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
     ],
     "base_stats": [
-     "Atlanta Hawks, últimos 10: 5V, ritmo 100.4 (temporada 102.9), ataque 110.6 (110.6), defesa 110.3 (107.9) por 100 posses, eFG 52.7% (sofre 53.6%), total médio 221.7 pts",
-     "Charlotte Hornets, últimos 10: 6V, ritmo 94.3 (temporada 96.3), ataque 114.7 (108.0), defesa 110.1 (112.0) por 100 posses, eFG 54.9% (sofre 52.2%), total médio 214.2 pts"
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [26/12 | Yahoo Sports] Hornets vs. Hawks: How to watch, projected lineups and more",
-     "[média] [26/12 | Sports Illustrated] Hawks - Hornets Preview: Injuries, Score Prediction & Projected Starters For Wednesday's Game",
-     "[média] [25/12 | Yahoo Sports] Hornets vs. Hawks Injury Report: 9 Players Ruled Out",
-     "[média] [24/12 | Yahoo Sports] The Atlanta Hawks Aren’t Letting Injuries Ruin Their Season",
-     "[média] [23/12 | Yahoo Sports] Detroit Pistons Release Another Jalen Duren Injury Update Ahead of Hawks Game",
-     "[alta] [24/12 | NBA.com] Hornets Postgame | Coach Charles Lee ‑ 12/23/26",
-     "[média] [23/12 | Sports Illustrated] Richardson, Diabate & Knueppel's status for Magic-Hornets: Injuries, Odds & How to Watch",
-     "[alta] [25/12 | ESPN] Hornets vs. Heat (27 Dec, 2026) Live Score",
-     "[alta] [25/12 | NBA.com] Charlotte Hornets vs Denver Nuggets Jan 16, 2027 Game Summary",
-     "[alta] [24/12 | ESPN] Charlotte Hornets 2026-27 NBA Regular Season Stats"
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
     ],
     "parecer": {
      "fatos_chave": [
-      "Média de pontos no 1º quarto: Hawks em casa 25.9, Hornets fora 25.4 (ESPN, alta)",
-      "Desfalques de titulares: Jalen Johnson e CJ McCollum (Hawks); Coby White, Moussa Diabate e Kon Knueppel (Hornets) (NBA.com, alta)",
-      "Hawks tem vantagem de mando e melhor registro (18-11, 4º na Conferência) enquanto Hornets luta por vaga no play‑in (ESPN, alta)"
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
      ],
-     "analise": "O total esperado para o 1º quarto é cerca de 51 pontos, bem abaixo da linha de 55,5. As ausências de principais pontuadores de ambos os lados reduzem ainda mais a probabilidade de um over, e o Hawks tem ainda a vantagem de jogar em casa.",
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
      "desfalques": {
-      "Atlanta Hawks": [
-       "Jalen Johnson",
-       "CJ McCollum"
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
       ],
-      "Charlotte Hornets": [
-       "Coby White",
-       "Moussa Diabate",
-       "Kon Knueppel"
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
       ]
      },
      "desfalques_principais": {
-      "Atlanta Hawks": [
-       "Jalen Johnson"
-      ],
-      "Charlotte Hornets": [
-       "Coby White",
-       "Moussa Diabate"
+      "LA Clippers": [
+       "Darius Garland"
       ]
      },
      "peso_elenco": {
       "desfalques": "medio",
       "diferenca_tecnica": "grande",
-      "superior": "atlanta hawks",
-      "importancia": "alta"
+      "superior": "memphis grizzlies",
+      "importancia": "media"
      },
-     "odd_analisada": 1.9,
-     "prob_final": 0.565,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 55.5 Q1 com EV +7,3% – boa chance de ficar abaixo da linha.",
+     "odd_analisada": 1.84,
+     "prob_final": 0.541,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.89,
+     "resumo": "Sem valor nesta odd (Marginal, EV -0.5%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493620+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 221.5",
+   "odd": 2.1,
+   "odd_justa": 2.024,
+   "prob": 0.494,
+   "ev": 0.0375,
+   "stake": 85.16,
+   "stake_pct": 0.0085,
+   "unidades": 0.85,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 221.5": 2.05,
+     "Under 221.5": 1.826
+    },
+    "prob_justa": {
+     "Over 221.5": 0.4701,
+     "Under 221.5": 0.5299
+    },
+    "melhores": {
+     "Over 221.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 221.5": {
+      "odd": 1.73,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.5499
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0128,
+   "analise": {
+    "p_mercado": 0.4701,
+    "p_modelo": null,
+    "p_final": 0.4701,
+    "ev_ajustado": -0.0128,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.47,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.17,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -1.3%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493647+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 222.5",
+   "odd": 2.2,
+   "odd_justa": 2.127,
+   "prob": 0.4701,
+   "ev": 0.0343,
+   "stake": 71.39,
+   "stake_pct": 0.0071,
+   "unidades": 0.71,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 222.5": 2.16,
+     "Under 222.5": 1.751
+    },
+    "prob_justa": {
+     "Over 222.5": 0.4459,
+     "Under 222.5": 0.5541
+    },
+    "melhores": {
+     "Over 222.5": {
+      "odd": 2.2,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 222.5": {
+      "odd": 1.68,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.5266
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0186,
+   "analise": {
+    "p_mercado": 0.4459,
+    "p_modelo": null,
+    "p_final": 0.4459,
+    "ev_ajustado": -0.019,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.2,
+     "prob_final": 0.446,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.29,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -1.9%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493657+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 220.5",
+   "odd": 2.0,
+   "odd_justa": 1.934,
+   "prob": 0.517,
+   "ev": 0.034,
+   "stake": 85.1,
+   "stake_pct": 0.0085,
+   "unidades": 0.85,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 220.5": 1.97,
+     "Under 220.5": 1.917
+    },
+    "prob_justa": {
+     "Over 220.5": 0.493,
+     "Under 220.5": 0.507
+    },
+    "melhores": {
+     "Over 220.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 220.5": {
+      "odd": 1.82,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 223.6,
+     "prob_over_perfil": 0.5731
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0143,
+   "analise": {
+    "p_mercado": 0.493,
+    "p_modelo": null,
+    "p_final": 0.493,
+    "ev_ajustado": -0.014,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.0,
+     "prob_final": 0.493,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.07,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -1.4%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493652+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Utah Jazz x Indiana Pacers",
+   "inicio": "2026-12-26T22:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754253",
+   "sport_key": "basketball_nba",
+   "casa_time": "Utah Jazz",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Over 55.5",
+   "odd": 1.72,
+   "odd_justa": 1.664,
+   "prob": 0.6011,
+   "ev": 0.0339,
+   "stake": 117.59,
+   "stake_pct": 0.0118,
+   "unidades": 1.18,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 55.5": 1.694,
+     "Under 55.5": 2.18
+    },
+    "prob_justa": {
+     "Over 55.5": 0.6011,
+     "Under 55.5": 0.3989
+    },
+    "melhores": {
+     "Over 55.5": {
+      "odd": 1.72,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 55.5": {
+      "odd": 2.02,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 59.8,
+     "prob_over_perfil": 0.6834
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0268,
+   "analise": {
+    "p_mercado": 0.5658,
+    "p_modelo": null,
+    "p_final": 0.5658,
+    "ev_ajustado": -0.0268,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
+      "Indiana Pacers vem em excelente momento com 7 vitórias nos últimos 10 jogos e busca consolidar vaga no play-in [ESPN]",
+      "Desfalques de Tyrese Haliburton (Pacers) e Darryn Peterson (Jazz) confirmados por lesão [ESPN]"
+     ],
+     "analise": "O confronto apresenta ritmo acelerado (101.4 posses projetadas) entre a frágil defesa do Utah Jazz e o ataque eficiente do Indiana Pacers. O Pacers mantém forte momento (7V-3D nos últimos 10) e necessita da vitória na briga pelos playoffs do Leste. Apesar da tendência de pontuação nos períodos iniciais, as cotações atuais da Unibet estão ajustadas ao mercado e não oferecem EV positivo mínimo de +2%.",
+     "desfalques": {
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green"
+      ],
+      "Indiana Pacers": [
+       "Tyrese Haliburton",
+       "Quenton Jackson",
+       "Ben Sheppard"
+      ]
+     },
+     "desfalques_principais": {
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "pequena",
+      "superior": "indiana pacers",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.72,
+     "prob_final": 0.566,
+     "veredito": "APOSTAR SE A ODD FOR >= 1.81",
+     "odd_minima": 1.81,
+     "resumo": "Linha com probabilidade Marginal (56.6%), sem valor nesta odd.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-26T15:02:43.777133+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-26T15:03:36.696394+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
+     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Utah: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
+     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
+     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
+     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
+     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
+     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
+     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
+     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
+     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
+     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
+     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
+    ],
+    "basq_eficiencia": [
+     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
+     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
+     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754331",
+   "sport_key": "basketball_nba",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "pontos_q1_time",
+   "selecao": "LA Clippers Over 27.5",
+   "odd": 2.02,
+   "odd_justa": 1.966,
+   "prob": 0.5087,
+   "ev": 0.0276,
+   "stake": 67.67,
+   "stake_pct": 0.0068,
+   "unidades": 0.68,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "LA Clippers Over 27.5": 2.0,
+     "LA Clippers Under 27.5": 1.84
+    },
+    "prob_justa": {
+     "LA Clippers Over 27.5": 0.5087,
+     "LA Clippers Under 27.5": 0.4913
+    },
+    "melhores": {
+     "LA Clippers Over 27.5": {
+      "odd": 2.02,
+      "casa": "Unibet (Kambi)"
+     },
+     "LA Clippers Under 27.5": {
+      "odd": 1.73,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 28.8,
+     "prob_over_perfil": 0.5798
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0339,
+   "analise": {
+    "p_mercado": 0.4783,
+    "p_modelo": null,
+    "p_final": 0.4783,
+    "ev_ajustado": -0.0339,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "contexto_tabela": [
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
+    ],
+    "basq_eficiencia": [
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
+    ],
+    "basq_principais": [
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
+    ],
+    "basq_quartos": [
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
+     ],
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
+     "desfalques": {
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
+      ],
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {
+      "LA Clippers": [
+       "Darius Garland"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.02,
+     "prob_final": 0.478,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.14,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -3.4%).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493661+00:00",
     "com_escalacao": false
    }
   },
@@ -1793,82 +2504,6 @@
     "p_final": 0.4156,
     "ev_ajustado": -0.0442,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Orlando Magic: 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks; 2026-12-22 W 136-103 casa vs Sacramento Kings; 2026-12-24 L 129-114 casa vs Charlotte Hornets",
-     "Toronto Raptors: 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets; 2026-12-23 L 109-102 fora vs Washington Wizards; 2026-12-24 L 141-104 fora vs Memphis Grizzlies"
-    ],
-    "tabela": [
-     "Toronto: ?º, ? pts em ? jogos, saldo ?",
-     "Orlando: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Orlando Magic: Jase Richardson - Day-To-Day (Concussion)",
-     "Orlando Magic: Franz Wagner - Out (Ankle)",
-     "Orlando Magic: Paolo Banchero - Out (Ankle)",
-     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
-     "Orlando Magic: Noah Penda - Out (Hamstring)",
-     "Toronto Raptors: Jamison Battle - Day-To-Day (Ankle)",
-     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
-     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Orlando Magic (titulares prováveis, NBA): Desmond Bane, Tristan da Silva, Jalen Suggs, Wendell Carter Jr., Nikola Vučević",
-     "Toronto Raptors (titulares prováveis, NBA): Jamal Shead, RJ Barrett, Immanuel Quickley, Allen Graves, Jakob Poeltl"
-    ],
-    "contexto_tabela": [
-     "Orlando Magic: 6º no Eastern Conf. (15-14, 29/82 jogos) - defendendo vaga direta nos playoffs (1 jogo(s) sobre o 7º)",
-     "Toronto Raptors: 11º no Eastern Conf. (12-18, 30/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "Orlando Magic: ritmo ~97.7 posses/jogo | ataque 112.1 pts/100 posses | defesa 111.7 sofridos/100 | saldo +0.4/100 | eFG 54.2% | TS 57.8% | 3PT 36.7% | perdas 15.2% das posses | reb. ofensivos 11.9 | lances livres tentados 22.6/jogo",
-     "Toronto Raptors: ritmo ~99.5 posses/jogo | ataque 111.9 pts/100 posses | defesa 113.0 sofridos/100 | saldo -1.1/100 | eFG 51.8% | TS 55.6% | 3PT 33.8% | perdas 12.8% das posses | reb. ofensivos 13.2 | lances livres tentados 25.7/jogo",
-     "PACE do jogo: ~98.6 posses projetadas (Orlando Magic 97.7 x Toronto Raptors 99.5; ritmo médio) -> projeção Orlando Magic 111 x 110 Toronto Raptors = 221 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Orlando Magic: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Toronto Raptors: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Orlando Magic (mandante): 15-14 | em casa 3-9 | fora 12-5 | últimos 10 6-4 | sequência L1 | 109.6 feitos x 109.2 sofridos | posição para playoffs 6",
-     "Toronto Raptors (visitante): 12-18 | em casa 7-8 | fora 5-10 | últimos 10 4-6 | sequência L2 | 111.3 feitos x 112.4 sofridos | posição para playoffs 11"
-    ],
-    "basq_principais": [
-     "Orlando Magic: Franz Wagner (24.7 pontos; 7.7 assistências), Desmond Bane (19.5 pontos), Wendell Carter Jr. (8.5 rebotes)",
-     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.3 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.2 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 59% x visitante 41% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
-     "2026-10-28: Toronto Raptors 129 x Orlando Magic 99",
-     "2026-10-30: Toronto Raptors 114 x Orlando Magic 121"
-    ],
-    "basq_quartos": [
-     "Orlando Magic (em casa, 12 jogos): marca Q1 28.3 Q2 27.0 Q3 27.1 Q4 27.1 | sofre Q1 25.6 Q2 30.3 Q3 28.4 Q4 28.2 | melhor quarto Q1 (+2.8 de saldo), pior Q2 (-3.3) | 1º tempo 55.3 x 2º tempo 54.2 pts (liga: 56.3 x 55.7)",
-     "Toronto Raptors (fora, 15 jogos): marca Q1 27.2 Q2 27.7 Q3 26.9 Q4 29.6 | sofre Q1 29.1 Q2 29.1 Q3 31.2 Q4 28.1 | melhor quarto Q4 (+1.5 de saldo), pior Q3 (-4.3) | 1º tempo 54.9 x 2º tempo 56.5 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Orlando Magic, últimos 10: 6V, ritmo 97.9 (temporada 98.4), ataque 115.3 (111.0), defesa 108.9 (110.6) por 100 posses, eFG 54.4% (sofre 51.6%), total médio 219.4 pts",
-     "Toronto Raptors, últimos 10: 4V, ritmo 99.3 (temporada 99.4), ataque 109.4 (111.6), defesa 115.8 (112.7) por 100 posses, eFG 49.2% (sofre 57.6%), total médio 223.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [24/12 | Yahoo Sports] Possible Magic Targets to Bolster Frontcourt Amid Goga Bitadze's Injury",
-     "[média] [23/12 | Sports Illustrated] Richardson, Diabate & Knueppel's status for Magic-Hornets: Injuries, Odds & How to Watch",
-     "[alta] [25/12 | ESPN] Orlando Magic 2026-27 NBA Regular Season Stats",
-     "[média] [26/12 | Sports Illustrated] Raptors Should Consider One Rotation Change Ahead of Magic Matchup",
-     "[média] [26/12 | Sports Illustrated] This Trade Idea Sends Magic Guard Anthony Black to Divison Rival Hornets",
-     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
-     "[alta] [26/12 | NBA.com] Toronto Raptors vs Cleveland Cavaliers Feb 9, 2027 Game Summary",
-     "[alta] [24/12 | NBA.com] Memphis Grizzlies vs. Toronto Raptors - 2nd Half Highlights",
-     "[alta] [24/12 | NBA.com] Toronto Raptors Full Media Availability | Post Game at Grizzlies| December 23, 2026",
-     "[alta] [24/12 | NBA.com] Toronto Raptors vs Memphis Grizzlies Dec 23, 2026 NBA Blueprint"
-    ],
     "parecer": {
      "fatos_chave": [
       "Média de pontos no 1º quarto: Magic 28.3, Raptors 27.2 (total ~55.5) [alta]",
@@ -1913,179 +2548,433 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-26T15:04:50.503133+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Orlando Magic: 2026-12-17 L 130-112 casa vs Cleveland Cavaliers; 2026-12-19 W 101-97 fora vs Brooklyn Nets; 2026-12-20 L 99-91 fora vs Atlanta Hawks; 2026-12-22 W 136-103 casa vs Sacramento Kings; 2026-12-24 L 129-114 casa vs Charlotte Hornets",
+     "Toronto Raptors: 2026-12-17 L 106-93 casa vs San Antonio Spurs; 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets; 2026-12-23 L 109-102 fora vs Washington Wizards; 2026-12-24 L 141-104 fora vs Memphis Grizzlies"
+    ],
+    "tabela": [
+     "Toronto: ?º, ? pts em ? jogos, saldo ?",
+     "Orlando: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Orlando Magic: Jase Richardson - Day-To-Day (Concussion)",
+     "Orlando Magic: Franz Wagner - Out (Ankle)",
+     "Orlando Magic: Paolo Banchero - Out (Ankle)",
+     "Orlando Magic: Goga Bitadze - Out (Pectoral)",
+     "Orlando Magic: Noah Penda - Out (Hamstring)",
+     "Toronto Raptors: Jamison Battle - Day-To-Day (Ankle)",
+     "Toronto Raptors: Jakob Poeltl - Out (Oblique)",
+     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
+     "Toronto Raptors: Scottie Barnes - Out (Knee)",
+     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Orlando Magic (titulares prováveis, NBA): Desmond Bane, Tristan da Silva, Jalen Suggs, Wendell Carter Jr., Nikola Vučević",
+     "Toronto Raptors (titulares prováveis, NBA): Jamal Shead, RJ Barrett, Immanuel Quickley, Allen Graves, Jakob Poeltl"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [24/12 | Yahoo Sports] Possible Magic Targets to Bolster Frontcourt Amid Goga Bitadze's Injury",
+     "[média] [23/12 | Sports Illustrated] Richardson, Diabate & Knueppel's status for Magic-Hornets: Injuries, Odds & How to Watch",
+     "[alta] [25/12 | ESPN] Orlando Magic 2026-27 NBA Regular Season Stats",
+     "[média] [26/12 | Sports Illustrated] Raptors Should Consider One Rotation Change Ahead of Magic Matchup",
+     "[média] [26/12 | Sports Illustrated] This Trade Idea Sends Magic Guard Anthony Black to Divison Rival Hornets",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[alta] [26/12 | NBA.com] Toronto Raptors vs Cleveland Cavaliers Feb 9, 2027 Game Summary",
+     "[alta] [24/12 | NBA.com] Memphis Grizzlies vs. Toronto Raptors - 2nd Half Highlights",
+     "[alta] [24/12 | NBA.com] Toronto Raptors Full Media Availability | Post Game at Grizzlies| December 23, 2026",
+     "[alta] [24/12 | NBA.com] Toronto Raptors vs Memphis Grizzlies Dec 23, 2026 NBA Blueprint"
+    ],
+    "basq_eficiencia": [
+     "Orlando Magic: ritmo ~97.7 posses/jogo | ataque 112.1 pts/100 posses | defesa 111.7 sofridos/100 | saldo +0.4/100 | eFG 54.2% | TS 57.8% | 3PT 36.7% | perdas 15.2% das posses | reb. ofensivos 11.9 | lances livres tentados 22.6/jogo",
+     "Toronto Raptors: ritmo ~99.5 posses/jogo | ataque 111.9 pts/100 posses | defesa 113.0 sofridos/100 | saldo -1.1/100 | eFG 51.8% | TS 55.6% | 3PT 33.8% | perdas 12.8% das posses | reb. ofensivos 13.2 | lances livres tentados 25.7/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (Orlando Magic 97.7 x Toronto Raptors 99.5; ritmo médio) -> projeção Orlando Magic 111 x 110 Toronto Raptors = 221 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Orlando Magic: Franz Wagner (24.7 pontos; 7.7 assistências), Desmond Bane (19.5 pontos), Wendell Carter Jr. (8.5 rebotes)",
+     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.3 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.2 rebotes)"
+    ],
+    "basq_descanso": [
+     "Orlando Magic: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Toronto Raptors: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Orlando Magic (mandante): 15-14 | em casa 3-9 | fora 12-5 | últimos 10 6-4 | sequência L1 | 109.6 feitos x 109.2 sofridos | posição para playoffs 6",
+     "Toronto Raptors (visitante): 12-18 | em casa 7-8 | fora 5-10 | últimos 10 4-6 | sequência L2 | 111.3 feitos x 112.4 sofridos | posição para playoffs 11"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 59% x visitante 41% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-28: Toronto Raptors 129 x Orlando Magic 99",
+     "2026-10-30: Toronto Raptors 114 x Orlando Magic 121"
+    ],
+    "contexto_tabela": [
+     "Orlando Magic: 6º no Eastern Conf. (15-14, 29/82 jogos) - defendendo vaga direta nos playoffs (1 jogo(s) sobre o 7º)",
+     "Toronto Raptors: 11º no Eastern Conf. (12-18, 30/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_quartos": [
+     "Orlando Magic (em casa, 12 jogos): marca Q1 28.3 Q2 27.0 Q3 27.1 Q4 27.1 | sofre Q1 25.6 Q2 30.3 Q3 28.4 Q4 28.2 | melhor quarto Q1 (+2.8 de saldo), pior Q2 (-3.3) | 1º tempo 55.3 x 2º tempo 54.2 pts (liga: 56.3 x 55.7)",
+     "Toronto Raptors (fora, 15 jogos): marca Q1 27.2 Q2 27.7 Q3 26.9 Q4 29.6 | sofre Q1 29.1 Q2 29.1 Q3 31.2 Q4 28.1 | melhor quarto Q4 (+1.5 de saldo), pior Q3 (-4.3) | 1º tempo 54.9 x 2º tempo 56.5 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Orlando Magic, últimos 10: 6V, ritmo 97.9 (temporada 98.4), ataque 115.3 (111.0), defesa 108.9 (110.6) por 100 posses, eFG 54.4% (sofre 51.6%), total médio 219.4 pts",
+     "Toronto Raptors, últimos 10: 4V, ritmo 99.3 (temporada 99.4), ataque 109.4 (111.6), defesa 115.8 (112.7) por 100 posses, eFG 49.2% (sofre 57.6%), total médio 223.7 pts"
+    ]
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Utah Jazz x Indiana Pacers",
-   "inicio": "2026-12-26T22:00:00Z",
+   "jogo": "LA Clippers x Memphis Grizzlies",
+   "inicio": "2026-12-27T03:30:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754253",
+   "evento_id": "k1028754331",
    "sport_key": "basketball_nba",
-   "casa_time": "Utah Jazz",
-   "fora_time": "Indiana Pacers",
+   "casa_time": "LA Clippers",
+   "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "pontos_q1_time",
-   "selecao": "Indiana Pacers Over 28.5",
-   "odd": 1.88,
-   "odd_justa": 1.84,
-   "prob": 0.5434,
-   "ev": 0.0217,
-   "stake": 61.57,
-   "stake_pct": 0.0062,
-   "unidades": 0.62,
+   "mercado": "pontos_1t_time",
+   "selecao": "LA Clippers Over 54.5",
+   "odd": 1.98,
+   "odd_justa": 1.937,
+   "prob": 0.5162,
+   "ev": 0.0221,
+   "stake": 56.31,
+   "stake_pct": 0.0056,
+   "unidades": 0.56,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Indiana Pacers Over 28.5": 1.862,
-     "Indiana Pacers Under 28.5": 1.98
+     "LA Clippers Over 54.5": 1.97,
+     "LA Clippers Under 54.5": 1.877
     },
     "prob_justa": {
-     "Indiana Pacers Over 28.5": 0.5434,
-     "Indiana Pacers Under 28.5": 0.4566
+     "LA Clippers Over 54.5": 0.5162,
+     "LA Clippers Under 54.5": 0.4838
     },
     "melhores": {
-     "Indiana Pacers Over 28.5": {
-      "odd": 1.88,
+     "LA Clippers Over 54.5": {
+      "odd": 1.98,
       "casa": "Unibet (Kambi)"
      },
-     "Indiana Pacers Under 28.5": {
-      "odd": 1.84,
+     "LA Clippers Under 54.5": {
+      "odd": 1.74,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 30.3,
-     "prob_over_perfil": 0.6075
+     "pontos_esperados": 56.4,
+     "prob_over_perfil": 0.5833
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0299,
+   "ev_copia": -0.0258,
    "analise": {
-    "p_mercado": 0.516,
+    "p_mercado": 0.4874,
     "p_modelo": null,
-    "p_final": 0.516,
-    "ev_ajustado": -0.0299,
+    "p_final": 0.4874,
+    "ev_ajustado": -0.0349,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Utah Jazz: 2026-12-15 L 119-115 casa vs Minnesota Timberwolves; 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks",
-     "Indiana Pacers: 2026-12-17 W 129-106 casa vs Golden State Warriors; 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns"
+     "LA Clippers: 2026-12-17 L 109-86 fora vs Charlotte Hornets; 2026-12-19 L 117-106 fora vs Miami Heat; 2026-12-21 L 132-124 casa vs Indiana Pacers; 2026-12-22 L 126-88 casa vs Denver Nuggets; 2026-12-24 W 114-109 casa vs Golden State Warriors",
+     "Memphis Grizzlies: 2026-12-17 W 113-106 casa vs Miami Heat; 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors"
     ],
     "tabela": [
-     "Indiana: ?º, ? pts em ? jogos, saldo ?",
-     "Utah: ?º, ? pts em ? jogos, saldo ?"
+     "Memphis: ?º, ? pts em ? jogos, saldo ?",
+     "LA Lakers: ?º, ? pts em ? jogos, saldo ?",
+     "LA Clippers: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Utah Jazz: Lauri Markkanen - Day-To-Day (Calf)",
-     "Utah Jazz: Jusuf Nurkic - Day-To-Day (Foot)",
-     "Utah Jazz: Josh Green - Out (Ankle)",
-     "Utah Jazz: Darryn Peterson - Out (Groin)",
-     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
-     "Indiana Pacers: Quenton Jackson - Out (Foot)",
-     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+     "LA Clippers: Darius Garland - Out (Ankle)",
+     "LA Clippers: Isaiah Jackson - Out (Illness)",
+     "LA Clippers: Bradley Beal - Out (Knee)",
+     "LA Clippers: Jordan Miller - Out (Shoulder)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
     ],
     "escalacoes": [
-     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Lauri Markkanen, Keyonte George, Jaren Jackson Jr., Jusuf Nurkić",
-     "Indiana Pacers (titulares prováveis, NBA): Aaron Nesmith, Jalen Slawson, Andrew Nembhard, Pascal Siakam, Ivica Zubac"
+     "LA Clippers (titulares prováveis, NBA): Brandon Ingram, Kobe Sanders, Keaton Wagler, Aaron Gordon, Brook Lopez",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
     ],
     "contexto_tabela": [
-     "Utah Jazz: 12º no Western Conf. (8-23, 31/82 jogos)",
-     "Indiana Pacers: 10º no Eastern Conf. (13-17, 30/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1 jogo(s) sobre o 11º)"
+     "LA Clippers: 14º no Western Conf. (6-23, 29/82 jogos)",
+     "Memphis Grizzlies: 5º no Western Conf. (21-11, 32/82 jogos)"
     ],
     "basq_eficiencia": [
-     "Utah Jazz: ritmo ~102.3 posses/jogo | ataque 108.9 pts/100 posses | defesa 114.7 sofridos/100 | saldo -5.8/100 | eFG 54.1% | TS 57.7% | 3PT 35.5% | perdas 16.3% das posses | reb. ofensivos 10.9 | lances livres tentados 24.9/jogo",
-     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Utah Jazz 102.3 x Indiana Pacers 100.6; jogo rápido) -> projeção Utah Jazz 112 x 116 Indiana Pacers = 228 pts (ataque de um x defesa do outro, por posse)"
+     "LA Clippers: ritmo ~100.8 posses/jogo | ataque 107.4 pts/100 posses | defesa 114.8 sofridos/100 | saldo -7.4/100 | eFG 53.0% | TS 56.8% | 3PT 37.1% | perdas 15.6% das posses | reb. ofensivos 10.2 | lances livres tentados 22.6/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.2 pts/100 posses | defesa 108.5 sofridos/100 | saldo +6.7/100 | eFG 55.4% | TS 59.3% | 3PT 37.4% | perdas 15.3% das posses | reb. ofensivos 12.4 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~100.5 posses projetadas (LA Clippers 100.8 x Memphis Grizzlies 100.3; ritmo médio) -> projeção LA Clippers 109 x 116 Memphis Grizzlies = 224 pts (ataque de um x defesa do outro, por posse)"
     ],
     "basq_descanso": [
-     "Utah Jazz: último jogo há 2.9 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Indiana Pacers: último jogo há 2.8 dia(s) | 3 jogo(s) nos últimos 7 dias"
+     "LA Clippers: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 3.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
     ],
     "basq_contexto": [
-     "Utah Jazz (mandante): 8-23 | em casa 3-12 | fora 5-11 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12",
-     "Indiana Pacers (visitante): 13-17 | em casa 6-7 | fora 7-9 | últimos 10 7-3 | sequência W1 | 113.8 feitos x 112.7 sofridos | posição para playoffs 10"
+     "LA Clippers (mandante): 6-23 | em casa 5-9 | fora 1-14 | últimos 10 2-8 | sequência W1 | 108.3 feitos x 115.8 sofridos | posição para playoffs 14",
+     "Memphis Grizzlies (visitante): 21-11 | em casa 9-8 | fora 12-3 | últimos 10 6-4 | sequência W2 | 115.5 feitos x 108.8 sofridos | posição para playoffs 5"
     ],
     "basq_principais": [
-     "Utah Jazz: Keyonte George (20.3 pontos; 7.0 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)",
-     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)",
+     "Memphis Grizzlies: Cedric Coward (17.9 pontos; 7.8 rebotes), Cam Spencer (14.0 pontos; 6.1 assistências)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 48.3% x visitante 51.7% de vitória"
+     "Modelo BPI da ESPN: mandante 28.4% x visitante 71.6% de vitória"
     ],
     "basq_h2h": [
-     "Série da temporada: Series starts 12/26 (2 jogos previstos)"
+     "Série da temporada: MEM leads series 1-0 (4 jogos previstos)",
+     "2026-11-26: Memphis Grizzlies 115 x LA Clippers 97"
     ],
     "basq_quartos": [
-     "Utah Jazz (em casa, 15 jogos): marca Q1 29.1 Q2 26.3 Q3 26.6 Q4 29.3 | sofre Q1 29.5 Q2 30.5 Q3 29.1 Q4 27.1 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-4.2) | 1º tempo 55.4 x 2º tempo 55.9 pts (liga: 56.3 x 55.7)",
-     "Indiana Pacers (fora, 16 jogos): marca Q1 30.0 Q2 28.8 Q3 29.9 Q4 28.8 | sofre Q1 29.3 Q2 28.4 Q3 30.4 Q4 26.8 | melhor quarto Q4 (+1.9 de saldo), pior Q3 (-0.5) | 1º tempo 58.8 x 2º tempo 58.6 pts (liga: 56.3 x 55.7)"
+     "LA Clippers (em casa, 14 jogos): marca Q1 29.2 Q2 29.0 Q3 27.4 Q4 26.6 | sofre Q1 28.6 Q2 26.9 Q3 30.1 Q4 30.6 | melhor quarto Q2 (+2.1 de saldo), pior Q4 (-4.1) | 1º tempo 58.2 x 2º tempo 53.9 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 15 jogos): marca Q1 28.5 Q2 29.9 Q3 27.2 Q4 28.0 | sofre Q1 28.1 Q2 26.5 Q3 25.7 Q4 25.4 | melhor quarto Q2 (+3.5 de saldo), pior Q1 (+0.4) | 1º tempo 58.4 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
     ],
     "base_stats": [
-     "Utah Jazz, últimos 10: 4V, ritmo 105.2 (temporada 102.4), ataque 112.5 (108.1), defesa 115.9 (113.9) por 100 posses, eFG 56.9% (sofre 57.0%), total médio 240.4 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+     "LA Clippers, últimos 10: 2V, ritmo 101.2 (temporada 100.9), ataque 104.4 (106.6), defesa 112.9 (114.0) por 100 posses, eFG 51.7% (sofre 54.4%), total médio 222.1 pts",
+     "Memphis Grizzlies, últimos 10: 6V, ritmo 99.6 (temporada 100.3), ataque 111.3 (114.8), defesa 106.6 (108.1) por 100 posses, eFG 54.8% (sofre 51.8%), total médio 217.1 pts"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [25/12 | NBA.com] Preview: Utah Jazz Return Home to Host Indiana Pacers",
-     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
-     "[média] [23/12 | Sports Illustrated] Jazz Injury Report vs. Knicks: Updates on Darryn Peterson, Jalen Brunson",
-     "[alta] [25/12 | NBA.com] Full Game Highlights: Utah Jazz @ New York Knicks",
-     "[alta] [25/12 | ESPN] Utah Jazz 2026-27 NBA Regular Season Stats",
-     "[média] [24/12 | Sports Illustrated] Pacers continue road trip looking to cool off Devin Booker, surging Suns: Preview, Starters, Injuries, How to Watch",
-     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
-     "[alta] [26/12 | ESPN] Pacers vs. Nuggets (28 Dec, 2026) Live Score",
-     "[alta] [25/12 | NBA.com] The Indiana Pacers dominate inside and transition to victory",
-     "[média] [26/12 | Sports Illustrated] When the Pacers need a spark, Obi Toppin is lighting the match"
+     "[alta] [24/12 | ESPN] Stephen Curry plays through elbow injury as Warriors lose to Clippers",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[média] [24/12 | Yahoo Sports] Clippers Announce Major Bad Injury News About Darius Garland",
+     "[média] [24/12 | Yahoo Sports] Golden State Warriors Injury Report vs. LA Clippers (Dec. 23)",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do LA Clippers 2026-27",
+     "[média] [24/12 | Sports Illustrated] News on Coward, Wells before Grizzlies face Raptors: Preview, Starters, Injuries, How to Watch",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: Three Out, Two Questionable",
+     "[média] [23/12 | Yahoo Sports] Raptors vs. Grizzlies Injury Report: 10 Players Ruled Out",
+     "[média] [23/12 | Yahoo] Cameron Boozer Returns From Injury for Memphis Grizzlies",
+     "[alta] [25/12 | ESPN] Memphis Grizzlies 2026-27 NBA Regular Season Stats"
     ],
     "parecer": {
      "fatos_chave": [
-      "Pace projetado alto de 101.4 posses favorece volume ofensivo elevado, com Jazz sofrendo 114.7 pts/100 posses [ESPN]",
-      "Indiana Pacers vem em excelente momento com 7 vitórias nos últimos 10 jogos e busca consolidar vaga no play-in [ESPN]",
-      "Desfalques de Tyrese Haliburton (Pacers) e Darryn Peterson (Jazz) confirmados por lesão [ESPN]"
+      "Darius Garland (líder em pontos e assistências do LA Clippers) confirmado fora por lesão no tornozelo [alta]",
+      "Memphis Grizzlies ostenta campanha substancialmente superior (21-11 vs 6-23) e saldo de +6.7 por 100 posses [alta]",
+      "Ritmo projetado de ~100.5 posses indica jogo em velocidade média, mas ausência do armador titular do LAC reduz a eficiência ofensiva esperada [alta]"
      ],
-     "analise": "O confronto apresenta ritmo acelerado (101.4 posses projetadas) entre a frágil defesa do Utah Jazz e o ataque eficiente do Indiana Pacers. O Pacers mantém forte momento (7V-3D nos últimos 10) e necessita da vitória na briga pelos playoffs do Leste. Apesar da tendência de pontuação nos períodos iniciais, as cotações atuais da Unibet estão ajustadas ao mercado e não oferecem EV positivo mínimo de +2%.",
+     "analise": "O confronto apresenta um Memphis Grizzlies tecnicamente superior enfrentando um LA Clippers fragilizado pela ausência de seu principal pontuador e organizador, Darius Garland. Embora o cruzamento de eficiências teóricas aponte pontuação em torno de 224 pontos, a baixa eficiência recente do ataque dos Clippers sem seu armador titular limita o potencial de pontuação. Todas as linhas de Over analisadas apresentam EV negativo a partir da probabilidade do mercado, tornando o mercado sem valor nas odds vigentes.",
      "desfalques": {
-      "Utah Jazz": [
-       "Darryn Peterson",
-       "Josh Green"
+      "LA Clippers": [
+       "Darius Garland",
+       "Bradley Beal",
+       "Isaiah Jackson",
+       "Jordan Miller"
       ],
-      "Indiana Pacers": [
-       "Tyrese Haliburton",
-       "Quenton Jackson",
-       "Ben Sheppard"
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
       ]
      },
      "desfalques_principais": {
-      "Utah Jazz": [
-       "Darryn Peterson"
+      "LA Clippers": [
+       "Darius Garland"
       ]
      },
      "peso_elenco": {
       "desfalques": "medio",
-      "diferenca_tecnica": "pequena",
-      "superior": "indiana pacers",
+      "diferenca_tecnica": "grande",
+      "superior": "memphis grizzlies",
       "importancia": "media"
      },
-     "odd_analisada": 1.88,
-     "prob_final": 0.516,
-     "veredito": "APOSTAR SE A ODD FOR >= 1.98",
-     "odd_minima": 1.98,
-     "resumo": "Linha com probabilidade Sem valor (51.6%), sem valor nesta odd.",
+     "odd_analisada": 1.98,
+     "prob_final": 0.487,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.1,
+     "resumo": "Sem valor nesta odd (Sem valor, EV -3.5%).",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-26T15:03:36.696409+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-26T15:43:37.493665+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Dallas Mavericks x Phoenix Suns",
+   "inicio": "2026-12-27T01:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754329",
+   "sport_key": "basketball_nba",
+   "casa_time": "Dallas Mavericks",
+   "fora_time": "Phoenix Suns",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Phoenix Suns +4.5",
+   "odd": 1.77,
+   "odd_justa": 1.734,
+   "prob": 0.5766,
+   "ev": 0.0207,
+   "stake": 67.1,
+   "stake_pct": 0.0067,
+   "unidades": 0.67,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Dallas Mavericks -4.5": 2.27,
+     "Phoenix Suns +4.5": 1.684
+    },
+    "prob_justa": {
+     "Dallas Mavericks -4.5": 0.4234,
+     "Phoenix Suns +4.5": 0.5766
+    },
+    "melhores": {
+     "Dallas Mavericks -4.5": {
+      "odd": 2.06,
+      "casa": "Unibet (Kambi)"
+     },
+     "Phoenix Suns +4.5": {
+      "odd": 1.77,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.006,
+   "analise": {
+    "p_mercado": 0.5766,
+    "p_modelo": null,
+    "p_final": 0.5766,
+    "ev_ajustado": 0.0207,
+    "selo": "confirmada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Dallas Mavericks: 2026-12-17 W 124-118 fora vs Brooklyn Nets; 2026-12-18 L 111-108 fora vs Philadelphia 76ers; 2026-12-20 W 128-107 casa vs Chicago Bulls; 2026-12-23 W 128-118 fora vs Golden State Warriors; 2026-12-24 W 117-111 fora vs Sacramento Kings",
+     "Phoenix Suns: 2026-12-17 W 120-108 fora vs Detroit Pistons; 2026-12-19 W 119-113 fora vs Milwaukee Bucks; 2026-12-20 W 105-96 fora vs Memphis Grizzlies; 2026-12-22 W 119-113 fora vs Minnesota Timberwolves; 2026-12-24 L 111-82 casa vs Indiana Pacers"
+    ],
+    "tabela": [
+     "Phoenix: ?º, ? pts em ? jogos, saldo ?",
+     "Dallas: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Dallas Mavericks: Tobi Lawal - Day-To-Day (Ankle)",
+     "Dallas Mavericks: Tarik Biberovic - Out (Heel)",
+     "Dallas Mavericks: Naji Marshall - Day-To-Day (Shoulder)",
+     "Dallas Mavericks: Kyrie Irving - Out (Knee)",
+     "Dallas Mavericks: Jett Howard - Out (Knee)",
+     "Phoenix Suns: Collin Gillespie - Out (Ankle)",
+     "Phoenix Suns: Dillon Brooks - Out (Knee)",
+     "Phoenix Suns: Koa Peat - Out (Ankle)",
+     "Phoenix Suns: Mark Williams - Out (Shoulder)"
+    ],
+    "escalacoes": [
+     "Dallas Mavericks (titulares prováveis, NBA): Caleb Martin, Zaccharie Risacher, Cooper Flagg, Morez Johnson Jr., Daniel Gafford",
+     "Phoenix Suns (titulares prováveis, NBA): Devin Booker, Ryan Dunn, Dejounte Murray, Miles Bridges, Khaman Maluach"
+    ],
+    "contexto_tabela": [
+     "Dallas Mavericks: 6º no Western Conf. (18-11, 29/82 jogos) - defendendo vaga direta nos playoffs (1 jogo(s) sobre o 7º)",
+     "Phoenix Suns: 10º no Western Conf. (15-15, 30/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Dallas Mavericks: ritmo ~99.7 posses/jogo | ataque 114.6 pts/100 posses | defesa 112.2 sofridos/100 | saldo +2.4/100 | eFG 54.3% | TS 58.3% | 3PT 33.9% | perdas 14.5% das posses | reb. ofensivos 12.8 | lances livres tentados 24.2/jogo",
+     "Phoenix Suns: ritmo ~99.2 posses/jogo | ataque 113.0 pts/100 posses | defesa 114.6 sofridos/100 | saldo -1.6/100 | eFG 54.1% | TS 57.5% | 3PT 36.1% | perdas 13.4% das posses | reb. ofensivos 11.5 | lances livres tentados 22.4/jogo",
+     "PACE do jogo: ~99.5 posses projetadas (Dallas Mavericks 99.7 x Phoenix Suns 99.2; ritmo médio) -> projeção Dallas Mavericks 114 x 112 Phoenix Suns = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Dallas Mavericks: último jogo há 2.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Phoenix Suns: último jogo há 3.0 dia(s) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Dallas Mavericks (mandante): 18-11 | em casa 10-5 | fora 8-6 | últimos 10 6-4 | sequência W3 | 114.3 feitos x 111.9 sofridos | posição para playoffs 6",
+     "Phoenix Suns (visitante): 15-15 | em casa 7-9 | fora 8-6 | últimos 10 6-4 | sequência L1 | 112.0 feitos x 113.6 sofridos | posição para playoffs 10"
+    ],
+    "basq_principais": [
+     "Dallas Mavericks: Cooper Flagg (27.1 pontos; 7.9 assistências; 6.9 rebotes), Kyrie Irving (19.4 pontos)",
+     "Phoenix Suns: Devin Booker (26.5 pontos; 5.0 assistências), Dillon Brooks (17.3 pontos), Miles Bridges (6.5 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 55.6% x visitante 44.4% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: DAL leads series 1-0 (3 jogos previstos)",
+     "2026-11-28: Phoenix Suns 109 x Dallas Mavericks 113"
+    ],
+    "basq_quartos": [
+     "Dallas Mavericks (em casa, 15 jogos): marca Q1 28.9 Q2 27.5 Q3 29.9 Q4 29.1 | sofre Q1 26.9 Q2 27.5 Q3 27.2 Q4 26.1 | melhor quarto Q4 (+2.9 de saldo), pior Q2 (-0.1) | 1º tempo 56.3 x 2º tempo 59.0 pts (liga: 56.3 x 55.7)",
+     "Phoenix Suns (fora, 14 jogos): marca Q1 27.1 Q2 28.9 Q3 29.6 Q4 25.7 | sofre Q1 28.4 Q2 28.6 Q3 29.2 Q4 25.7 | melhor quarto Q3 (+0.4 de saldo), pior Q1 (-1.3) | 1º tempo 55.9 x 2º tempo 55.3 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Dallas Mavericks, últimos 10: 6V, ritmo 99.3 (temporada 100.8), ataque 118.0 (113.4), defesa 113.0 (110.9) por 100 posses, eFG 56.0% (sofre 54.5%), total médio 229.4 pts",
+     "Phoenix Suns, últimos 10: 6V, ritmo 99.0 (temporada 100.0), ataque 112.9 (111.7), defesa 113.4 (113.2) por 100 posses, eFG 53.3% (sofre 54.4%), total médio 224.1 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [26/12 | Sports Illustrated] Will Mavericks Guard Kyrie Irving Return Against the Phoenix Suns?",
+     "[média] [26/12 | Yahoo Sports] Dallas gets updates as 8 players remain on injury report",
+     "[média] [23/12 | Sports Illustrated] Kyrie Irving's Injury Status as Mavericks Look to Avenge Embarrassing Loss to Kings",
+     "[alta] [26/12 | NBA.com] Mavericks-Suns preview: Caleb Martin settling into a nice little groove this season",
+     "[alta] [25/12 | NBA.com] Sacramento Kings Best Plays vs. Dallas Mavericks",
+     "[alta] [24/12 | ESPN] Phoenix Suns Injury Status",
+     "[média] [23/12 | Yahoo Sports] Phoenix Suns Announce Injury Report vs. Indiana Pacers (Dec. 23)",
+     "[média] [23/12 | Yahoo] Suns vs. Pacers Injury Report: 3 Key Contributors Could Be Sidelined for Phoenix",
+     "[média] [26/12 | Diario AS] Phoenix Suns vs Golden State Warriors: previous stats | NBA 2026/2027",
+     "[alta] [25/12 | ESPN] Phoenix Suns NBA Roster"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Mavericks tem vantagem de mando de casa (10-5) e registro ligeiramente melhor que Suns (15-15) – fonte ESPN",
+      "Phoenix está sem o ala defensivo Dillon Brooks, titular principal – fonte ESPN",
+      "Kyrie Irving está fora dos Mavericks, mas a Pinnacle já precificou isso – fonte ESPN"
+     ],
+     "analise": "Os Mavericks são ligeiramente superiores e jogam em casa, enquanto os Suns perdem um dos principais defensores. Esses fatores reduzem a probabilidade de cobertura do spread +4.5 pelos Suns.",
+     "desfalques": {
+      "Dallas Mavericks": [
+       "Kyrie Irving"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
+      ]
+     },
+     "desfalques_principais": {
+      "Dallas Mavericks": [
+       "Kyrie Irving"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "dallas mavericks",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.77,
+     "prob_final": 0.55,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Sem valor nesta odd; Mavericks favoritos em casa e Suns com falta de Brooks",
+     "fato_contra": "Mavericks tem vantagem de mando de casa e registro melhor; Suns sem Dillon Brooks; Kyrie Irving fora – ESPN (alta)",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-26T15:40:13.699355+00:00",
     "com_escalacao": false
    }
   }
@@ -2094,10 +2983,10 @@
  "cota_usada": "230",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-26T15:01:55.318461+00:00",
-  "revisao": false,
-  "analisadas": 12,
-  "confirmadas": 0,
-  "descartadas": 12
+  "rodou": "2026-12-26T15:39:33.862891+00:00",
+  "revisao": true,
+  "analisadas": 17,
+  "confirmadas": 1,
+  "descartadas": 16
  }
 }
