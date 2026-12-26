@@ -1104,9 +1104,9 @@ def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
 
 
 def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav=None):
-    """Over de escanteios do favorito ou super favorito que está perdendo por 1 ou 2, em jogo de disputa (escanteio_time.py). Empatando, só anota.
-    Os outros times que perdem também só são anotados, para medir. Um alerta em cada tempo e nunca a mesma linha duas vezes, com aposta de até 1%:
-    o do 1º tempo não impede outro no 2º (pedidos do usuário, 26/12/2026)."""
+    """Over de escanteios de quem perde por 1 ou 2, ou do favorito empatando (escanteio_time.py). Aposta de até 1% com contexto (é o favorito, ou o
+    jogo vale título, copas ou rebaixamento); sem contexto ou no empate, até 0,5%. Um alerta em cada tempo e nunca a mesma linha duas vezes: o do 1º
+    tempo não impede outro no 2º (pedidos do usuário, 26/12/2026)."""
     ev = e["event"]
     base = f"{ev['id']}|escanteios_time"
     chave = base + ("|2t" if minuto >= 45 else "")
@@ -1143,17 +1143,18 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
             continue
         nec = contexto.necessidade(sk, time_)
         if not motivo and not ganha:
-            motivo = ("não é o favorito" if lado != lado_fav else "jogo sem disputa de título, copas ou rebaixamento" if not escanteio_time.disputa(sk, nec)
-                      else "favorito empatando (em medição)" if not atras and not cfg.get("escanteio_time_empate", False) else None)
+            motivo = "favorito empatando" if not atras and not cfg.get("escanteio_time_empate", True) else None
+        disputa = escanteio_time.disputa(sk, nec)
+        cheia = evp >= cfg.get("escanteio_time_ev_cheio", 0.08) and bool(atras) and (lado == lado_fav or disputa)
         # valor de 5 a 8% é do tamanho do erro da conta: metade da aposta (pedido do usuário, 26/12/2026)
-        c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if evp < cfg.get("escanteio_time_ev_cheio", 0.08) else cfg
+        c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if not cheia else cfg
         reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
-        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, odd_pre=odd_fav, necessidade=(nec or {}).get("txt"))
+        reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, necessidade=(nec or {}).get("txt"))
         if motivo:
             quase(avisados, f"{chave}|{'ganha|' if ganha else ''}{motivo}", reg, f"escanteios do time: {motivo}")
             continue
         quem = "super favorito" if odd_fav and odd_fav <= cfg.get("aovivo_super_max", 1.40) else "favorito"
-        porque = "está ganhando e segue atacando sozinho" if ganha else f"é o {quem} (odd {odd_fav:.2f} antes do jogo) e está {'perdendo' if atras else 'empatando'}"
+        porque = "está ganhando e segue atacando sozinho" if ganha else (f"é o {quem} (odd {odd_fav:.2f} antes do jogo) e está " if lado == lado_fav else "está ") + ("perdendo" if atras else "empatando")
         boas.append((evp, repetida, (reg, _msg(c2, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
                                                f"{time_} {porque}; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)" + (f"; {nec['txt']}" if nec else "")))))
     if not boas:

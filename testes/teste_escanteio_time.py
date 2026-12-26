@@ -98,12 +98,27 @@ class Escanteio(unittest.TestCase):
         self.assertEqual(self.q, [])
         p = et.chance(2, 60, 1.0, True, 0, False, True)
         self.linhas = {5.5: {"Over": max(1.57, round(1.09 / p, 2)), "Under": 2.3}}
-        self.assertEqual(self.rodar(1, 1), [])                            # empatando: só anota, até a medição aprovar
-        self.assertEqual([m for _, m in self.q], ["escanteios do time: favorito empatando (em medição)"])
-        with mock.patch.dict(CFG, escanteio_time_empate=True):
-            self.assertTrue(any("está empatando" in t for t, _ in self.rodar(1, 1)[0][1]))
+        linha, msg = self.rodar(1, 1)[0]                                  # empatando: sai, com metade da aposta
+        self.assertTrue(any("está empatando" in t for t, _ in msg))
+        self.assertEqual(linha["stake"], 50)
+        with mock.patch.dict(CFG, escanteio_time_empate=False):
+            self.assertEqual(self.rodar(1, 1), [])
+        self.assertEqual([m for _, m in self.q], ["escanteios do time: favorito empatando"])
         self.fav = {}
         self.assertEqual(self.rodar(1, 1), [])                            # sem a odd de antes não dá para saber quem é o favorito
+
+    def test_vale_para_todos_e_contexto_pesa_mais(self):
+        self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
+        sem, com = dict(self.nec, precisa=False), self.nec
+        for odd, nec, reais in ((1.6, com, 100), (1.6, sem, 100), (3.0, com, 100), (3.0, sem, 50)):
+            self.nec = nec
+            with mock.patch.dict(self.fav["x"], odd_casa=odd):
+                linha, _ = self.rodar()[0]
+            self.assertEqual((linha["stake"], linha["favorito"], linha["disputa"]), (reais, odd == 1.6, nec is com), (odd, nec))
+        self.nec, self.fav = None, {}
+        self.assertEqual(self.rodar()[0][0]["stake"], 50)                 # sem odd e sem tabela: vale, com metade
+        self.f, self.linhas = -0.2, {5.5: {"Over": 1.78, "Under": 2.01}}
+        self.assertEqual(len(self.rodar()), 1)                            # o mais fraco perdendo também entra
 
     def test_disputa(self):
         nec = lambda p, s: {"txt": "", "precisa": p, "sem_objetivo": s}
@@ -139,14 +154,9 @@ class Escanteio(unittest.TestCase):
         self.assertEqual(self.q, [])
 
     def test_so_anota(self):
-        self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
-        with mock.patch.dict(self.fav["x"], odd_casa=1.81):
-            self.assertEqual(self.rodar(), [])
-        with mock.patch.dict(self.nec, precisa=False):
-            self.assertEqual(self.rodar(), [])
         self.f, self.linhas = 1.0, {5.5: {"Over": 3.2, "Under": 1.3}}
         self.assertEqual(self.rodar(), [])
-        self.assertEqual([m.split(": ")[1] for _, m in self.q], ["não é o favorito", "jogo sem disputa de título, copas ou rebaixamento", "chance muito longe da casa"])
+        self.assertEqual([m.split(": ")[1] for _, m in self.q], ["chance muito longe da casa"])
 
     def test_le_a_unibet(self):
         of = lambda rot, l, a, b, s=False: {"criterion": {"label": rot}, "suspended": s, "outcomes": [{"type": t, "line": l, "odds": o, "status": "OPEN"} for t, o in (("OT_OVER", a), ("OT_UNDER", b))]}

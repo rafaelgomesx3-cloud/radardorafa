@@ -249,3 +249,10 @@ lin('favorito PERDENDO e disputando algo', apostas(Pd, P2, tem & fav & ~emp & (i
 lin('favorito EMPATANDO e disputando algo', apostas(Pd, P2, tem & fav & emp & (imp != 'nada')))
 lin('todos PERDENDO e disputando algo', apostas(Pd, P2, tem & ~emp & (imp != 'nada')))
 lin('todos PERDENDO sem disputar nada', apostas(Pd, P2, tem & ~emp & (imp == 'nada')))
+print('\nG) QUALQUER TIME PERDENDO por 1 ou 2, com 5 pontos de desconto e chance de 55%+')
+per_ = ~emp
+for n, q in (('todos', per_), ('mais forte (força > 0)', per_ & (fo > 0)), ('mais fraco (força <= 0)', per_ & (fo <= 0)), ('bem mais fraco (<= -0.6)', per_ & (fo <= -.6)), ('1º tempo', per_ & (T < 45)), ('2º tempo', per_ & (T >= 45))):
+    lin(n, apostas(Pd, P2, q))
+    v = np.array([(J[k], y[k] >= n_, Pd[k, n_]) for k in np.where(q)[0] for n_ in range(1, 10) if .55 <= Pd[k, n_] < .70], float)
+    cl = np.bincount(v[:, 0].astype(int), v[:, 1] - v[:, 2])
+    print(f"      sem escolher pelo preço: {len(set(v[:, 0]))} jogos, previsto {v[:, 2].mean():.0%}, saiu {v[:, 1].mean():.0%} ±{math.sqrt((cl ** 2).sum()) / len(v):.0%}")

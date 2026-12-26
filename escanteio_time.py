@@ -16,10 +16,10 @@ Precisão (pedido do usuário, 26/12/2026: "os reds não podem ser maiores que o
 a regra daria 149 greens x 204 reds, porque escolhia odds altas. Para quem perde a conta era otimista (dizia 60%, saiu 55%): desconta 5 pontos.
 Só alerta com 55% de chance ou mais depois do desconto; abaixo disso, só anota.
 
-Só o FAVORITO ou super favorito (odd de antes até 1.80) sem vencer, em jogo de disputa: título, vaga em copas, rebaixamento, ou jogo de copa
-(pedido do usuário, 26/12/2026; backtest/cantos_favorito.py, 1.078 jogos, 540 com odd). Perdendo por 1 ou 2, alerta: previsto 63%, saiu 63%.
-Empatando, só anota (escanteio_time_empate): previsto 63%, saiu 60%, e na simulação de apostas 18 greens x 29 reds. A importância do jogo não
-aumentou os cantos (-3% ±6% entre favoritos): é filtro, não entra na conta. Quem ganha atacando sozinho saiu da regra (escanteio_time_quem_ganha)."""
+Vale em todos os jogos para quem perde por 1 ou 2 (previsto 63%, saiu 67% em 879 jogos; simulação 30 greens x 18 reds) e para o favorito ou super
+favorito (odd de antes até 1.80) empatando. Contexto pesa mais (pedidos do usuário, 26/12/2026; backtest/cantos_favorito.py): ser o favorito, ou o
+jogo valer título, vaga em copas, rebaixamento, ou ser de copa. Como o contexto não aumentou os cantos (-3% ±6% entre favoritos), ele não entra na
+chance: pesa no valor da aposta (sem contexto, metade). Favorito empatando também fica na metade: previsto 63%, saiu 60%, simulação 18 x 29. Quem ganha atacando sozinho saiu da regra (escanteio_time_quem_ganha)."""
 import math
 
 import coletor
