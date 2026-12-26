@@ -24819,5 +24819,58 @@
   "aceita_nova": false,
   "regra_proj": "nova",
   "filtro": "projeção de ritmo contra a aposta"
+ },
+ {
+  "detectada": "2026-12-26T12:56:14.347291+00:00",
+  "inicio": "2026-12-26T12:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142887",
+  "jogo": "Bolton x Burnley",
+  "casa_time": "Bolton",
+  "fora_time": "Burnley",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Under 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.9,
+  "odd_justa": 2.797,
+  "ev": 0.0368,
+  "stake": 48.38,
+  "stake_pct": 0.0048,
+  "minuto": 26,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 5,
+  "momento": "Momento (últimos 8 min): Bolton: 1 chutes, 0 no gol, 0 escanteios | Burnley: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 1.0,
+   "gol": 0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 8,
+   "posse": [
+    68.0,
+    32.0
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    1.0,
+    0
+   ],
+   "posse_jogo": [
+    67.3,
+    32.7
+   ]
+  },
+  "filtro": "momento do jogo"
  }
 ]
