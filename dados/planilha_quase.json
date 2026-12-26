@@ -24959,5 +24959,61 @@
    ]
   },
   "filtro": "over limite pela pressão, sem Pinnacle (teste)"
+ },
+ {
+  "detectada": "2026-12-26T14:08:05.815664+00:00",
+  "inicio": "2026-12-26T12:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072752",
+  "jogo": "Aston Villa x Leeds United",
+  "casa_time": "Aston Villa",
+  "fora_time": "Leeds United",
+  "tipo": "Escanteios do time",
+  "mercado": "escanteios_time",
+  "selecao": "Leeds United Over 5.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 3.5,
+  "odd_justa": 3.203,
+  "ev": 0.0927,
+  "stake": 92.74,
+  "stake_pct": 0.0093,
+  "minuto": 79,
+  "placar_alerta": "2 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Aston Villa: 1 chutes, 1 no gol, 1 escanteios | Leeds United: 3 chutes, 1 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 2.0,
+   "cantos": 2
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    45.5,
+    54.5
+   ],
+   "gol": [
+    1.0,
+    1.0
+   ],
+   "chutes": [
+    1.0,
+    3.0
+   ],
+   "posse_jogo": [
+    59.3,
+    40.7
+   ]
+  },
+  "cantos_alerta": 4,
+  "forca": 0.19,
+  "chutes_atras": 3.0,
+  "filtro": "odd alta sem contexto"
  }
 ]
