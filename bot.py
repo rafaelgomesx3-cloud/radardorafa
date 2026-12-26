@@ -726,6 +726,16 @@ def resolver_conflitos(apostas, plan=()):
     return out
 
 
+def limite_com_under(a, p):
+    """Over limite que convive com o Under 2.5 aberto (pedido do usuário, 26/12/2026): dos 70' em diante com só 1 gol, o Over 1.5 não
+    contradiz o Under 2.5: com o jogo em 2 gols ganham os dois, e em qualquer outro placar final ganha um deles."""
+    try:
+        return (a.get("esporte") == "Futebol" and a["mercado"] == p["mercado"] == "totals" and a["selecao"] == "Over 1.5" and p["selecao"] == "Under 2.5"
+                and int(a["minuto"]) >= 70 and sum(int(x) for x in a["placar_alerta"].split(" x ")) == 1)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
 def contra_aberta(a, abertas):
     """Aposta pendente do mesmo jogo e grupo que aponta para o lado OPOSTO de a (ou None). Usada no ao vivo: o método
     não se contradiz no meio do jogo (vitória/handicap de um time x do outro, Over x Under)."""
@@ -737,7 +747,7 @@ def contra_aberta(a, abertas):
         if p.get("resultado") != "pendente" or p is a:
             continue
         try:
-            if (chave_jogo(p), grupo_conflito(p)) == k and direcao(p) != d:
+            if (chave_jogo(p), grupo_conflito(p)) == k and direcao(p) != d and not limite_com_under(a, p):
                 return p
         except Exception:
             continue

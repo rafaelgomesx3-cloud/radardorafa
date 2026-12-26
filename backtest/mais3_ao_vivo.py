@@ -1,7 +1,7 @@
 """Mais 3 gols (e mais 2) com o jogo rolando, dos 20 aos 60 min, até 2 de diferença, pela chance de Over 2.5 antes do jogo e pelo ataque de agora.
 Uso: python backtest/mais3_ao_vivo.py <pasta football-data> <pasta futebol/jogos> <pasta de narrações>"""
 import collections, csv, glob, io, json, math, re, sys
-from datetime import datetime, timedelta
+from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 import numpy as np

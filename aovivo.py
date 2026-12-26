@@ -1766,6 +1766,10 @@ def despachar(cfg, al, avisados):
             linha["contra_pre"] = f"{contra['mercado']} {contra['selecao']}"
             if linhas:
                 linhas = list(linhas) + [(bot.aviso_contra_pre(linha, contra), False)]
+        if any(p.get("resultado") == "pendente" and bot.limite_com_under(linha, p) and bot.chave_jogo(p) == bot.chave_jogo(linha) for p in pre + plan):
+            linha["com_under"] = True  # para medir à parte
+            if linhas:
+                linhas = list(linhas) + [("Junto com o Under 2.5 já recomendado: se sair só mais 1 gol, ganham os dois", False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
             bot.enviar(cfg, linhas, push=4)
         if linha.get("esporte") == "Futebol":

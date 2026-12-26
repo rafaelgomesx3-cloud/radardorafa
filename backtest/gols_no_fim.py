@@ -1,7 +1,7 @@
 """Gols no fim, campeonato por campeonato: algum tem mais gol tarde do que a odd de antes do jogo já previa? E a conta de mais 3 vale nas odds altas?
 Uso: python backtest/gols_no_fim.py <pasta football-data> <pasta futebol/jogos>"""
 import collections, csv, glob, io, json, math, re, sys
-from datetime import datetime, timedelta
+from datetime import datetime
 from difflib import SequenceMatcher
 from pathlib import Path
 import numpy as np
