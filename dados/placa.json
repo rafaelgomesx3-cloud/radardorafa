@@ -11564,5 +11564,58 @@
    }
   ],
   "resultado": "pendente"
+ },
+ {
+  "evento_id": "k1028072763",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "jogo": "Newcastle United x Manchester City",
+  "casa_time": "Newcastle United",
+  "fora_time": "Manchester City",
+  "inicio": "2026-12-26T20:00:00Z",
+  "tempo": "FT",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-26T21:37:53",
+    "min": 78,
+    "resta": 19.4,
+    "seg_da_placa": null,
+    "previsto": 7.4,
+    "gol": {
+     "ate": 3,
+     "odd": 1.93,
+     "chance": 0.506,
+     "ev": -0.024
+    },
+    "canto": {
+     "ate": 7,
+     "odd": 1.08,
+     "chance": 0.882,
+     "ev": -0.048
+    }
+   },
+   {
+    "hora": "2026-12-26T21:38:57",
+    "min": 79,
+    "resta": 18.4,
+    "seg_da_placa": null,
+    "previsto": 7.4,
+    "gol": {
+     "ate": 3,
+     "odd": 1.91,
+     "chance": 0.488,
+     "ev": -0.067
+    },
+    "canto": {
+     "ate": 7,
+     "odd": 1.08,
+     "chance": 0.87,
+     "ev": -0.06
+    }
+   }
+  ],
+  "resultado": "pendente"
  }
 ]

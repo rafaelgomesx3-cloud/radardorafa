@@ -1,6 +1,6 @@
 {
  "dia": "2026-12-26",
- "usadas": 37,
+ "usadas": 38,
  "futebol": 6,
  "jogos": {
   "k1028142887": 1,
@@ -10,7 +10,7 @@
   "k1028754279": 1,
   "k1028072757": 1,
   "k1028072763": 1,
-  "k1028754251": 2
+  "k1028754251": 3
  },
  "log": [
   {
@@ -1065,6 +1065,19 @@
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-26T21:36:13",
+   "esporte": "Basquete",
+   "jogo": "Atlanta Hawks x Charlotte Hornets",
+   "mercado": "spreads",
+   "selecao": "Charlotte Hornets +6.5",
+   "odd": 1.82,
+   "ev_velho": 0.0768,
+   "idade_velha": 538,
+   "ev_novo": 0.0882,
+   "idade_nova": 8,
+   "alertou": true
   }
  ],
  "acomp": {
