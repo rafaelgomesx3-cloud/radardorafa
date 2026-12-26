@@ -25523,5 +25523,111 @@
   "odd_alta": "critérios dos cantos batidos: placar, força, quem ataca e valor",
   "extra": false,
   "filtro": "escanteios do time: regra antiga, chance abaixo de 55%"
+ },
+ {
+  "detectada": "2026-12-26T16:12:28.470931+00:00",
+  "inicio": "2026-12-26T14:59:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142907",
+  "jogo": "Queens Park Rangers x Bristol City",
+  "casa_time": "Queens Park Rangers",
+  "fora_time": "Bristol City",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Under 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.6,
+  "odd_justa": 1.543,
+  "ev": 0.0369,
+  "stake": 153.68,
+  "stake_pct": 0.0154,
+  "minuto": 56,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 0,
+  "momento": "Momento (últimos 10 min): Queens Park Rangers: 0 chutes, 0 no gol, 1 escanteios | Bristol City: 3 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 0,
+   "cantos": 2
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    54.4,
+    45.6
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    0,
+    3.0
+   ],
+   "posse_jogo": [
+    48.4,
+    51.6
+   ]
+  },
+  "filtro": "momento do jogo"
+ },
+ {
+  "detectada": "2026-12-26T16:12:46.634285+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072769",
+  "jogo": "Tottenham x Bournemouth",
+  "casa_time": "Tottenham",
+  "fora_time": "Bournemouth",
+  "tipo": "Equilibrado perdendo",
+  "mercado": "h2h",
+  "selecao": "Draw",
+  "casa": "Unibet (Kambi)",
+  "odd": 4.7,
+  "odd_justa": 4.433,
+  "ev": 0.0603,
+  "stake": 40.74,
+  "stake_pct": 0.0041,
+  "minuto": 55,
+  "placar_alerta": "1 x 0",
+  "idade_justa": 18,
+  "momento": "Momento (últimos 10 min): Tottenham: 1 chutes, 0 no gol, 1 escanteios | Bournemouth: 2 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 0,
+   "cantos": 2
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    53.2,
+    46.8
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    1.0,
+    2.0
+   ],
+   "posse_jogo": [
+    53.7,
+    46.3
+   ]
+  },
+  "filtro": "momento do favorito (posse/pressão/goleiro)"
  }
 ]
