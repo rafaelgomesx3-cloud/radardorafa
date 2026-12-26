@@ -135,6 +135,18 @@ class Futebol(unittest.TestCase):
                       ("soccer_conmebol_copa_libertadores", "Barcelona"), ("soccer_conmebol_copa_libertadores", "Independiente del Valle"), ("soccer_uefa_champs_league", "Santos")):
             self.assertFalse(c(sk, n), n)
 
+    def test_dois_gols_libera_so_o_over(self):
+        d = aovivo.placar_decidido
+        self.assertEqual([d(2, 0, False, True), d(0, 2, False, True), d(3, 0, True, True), d(1, 0, False, True)], [False, False, True, False])
+        self.assertEqual([d(2, 0, False), d(2, 0, True), d(1, 0, False), d(0, 3, True)], [True, False, False, True])   # Under e escanteios como antes
+        # intervalo 2 x 0 sem favorito nem necessidade: sai o Over, nunca vitória
+        aovivo.HIST[1] = [(45, VIVO)]
+        self.olhar(45, 2, 0, "HALF_TIME", False, None)
+        self.gols = {3.5: {"Over": 1.95, "Under": 1.85}}
+        P = {"gols": {3.5: {"over": 1.8, "under": 2.05}}, "h2h": {"home": 1.05, "draw": 12, "away": 40}}
+        a = aovivo._intervalo(CFG, self.e, LIGA, "Arsenal", "Chelsea", 2, 0, P, {"casa": False, "fora": False}, False, "fora", None, None, [])
+        self.assertEqual([(x[0]["mercado"], x[0]["selecao"]) for x in a], [("totals", "Over 3.5")])
+
     def test_intervalo_sem_motivo(self):
         aovivo.HIST[1] = [(45, dict(VIVO, verm_c=1))]
         self.assertEqual(self.intervalo()[1], 0)            # expulsão
@@ -171,7 +183,8 @@ class Futebol(unittest.TestCase):
         self.assertEqual(self.olhar(60, 0, 2)[1], 1)         # quem perde precisa
         self.precisa = set()
         with mock.patch.object(aovivo.futebol_perfil, "reacao", lambda *a: (False, "")):
-            self.assertEqual(self.olhar(60, 0, 2)[1], 0)     # 2 x 0 sem motivo para reagir: as regras não alertariam
+            self.assertEqual(self.olhar(60, 0, 2)[1], 1)     # 2 gols: o Over segue com qualquer time (26/12/2026)
+            self.assertEqual(self.olhar(60, 0, 3)[1], 0)     # 3 gols: decidido
 
     def test_perfil_calcula_o_confronto(self):
         lg = __import__("analista").ESPN["soccer_epl"]

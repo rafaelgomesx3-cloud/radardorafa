@@ -428,6 +428,14 @@ def jogo_aberto_ok(m, atras):
     return ca_ >= 3 and cb_ >= 1 and (ca_ + cb_ >= 5 or (m.get(f"gol_{a}") or 0) >= 1)
 
 
+def placar_decidido(gc, gf, reage, over=False):
+    """3+ gols de diferença = decidido. Com 2: Under e escanteios só seguem se quem perde precisa do resultado ou é favorito; o Over de gols
+    segue com qualquer time (pedido do usuário, 26/12/2026): aos 70' sai mais um em 57% dos jogos com 2 de diferença e em 54% com 1
+    (backtest/trocacao_perdendo.py). Pressão do momento e preço da Pinnacle continuam obrigatórios."""
+    d = abs(gc - gf)
+    return d >= 3 or (d == 2 and not reage and not over)
+
+
 def trocacao_ok(m):
     """Os dois times estão atacando agora (últimos ~10 min) e ninguém foi expulso."""
     if not m or m["verm_c"] or m["verm_f"]:
@@ -683,15 +691,15 @@ def checar(cfg, fav, avisados):
         # reação sozinha só vale perdendo por 1 (com 2 gols exige necessidade ou favoritismo)
         reage = bool(atras and (precisa[atras] or lado_fav_pre == atras or (bom_reacao and abs(gc - gf) == 1)))
         # motivação: 3+ gols de diferença = jogo decidido (perdedor desanima, vencedor administra);
-        # 2 gols só segue se quem perde precisa do resultado ou é favorito/super favorito
-        decidido = abs(gc - gf) >= 3 or (abs(gc - gf) == 2 and not reage)  # não alerta; só registra quase entrada
+        # com 2 gols, o Over segue com qualquer time; o resto, só se quem perde precisa do resultado ou é favorito/super favorito
+        decidido, over_decidido = placar_decidido(gc, gf, reage), placar_decidido(gc, gf, reage, True)  # não alerta; só registra quase entrada
 
         # ---- INTERVALO: relógio parado no fim do 1º tempo -> lê o 1º tempo inteiro (rendimento, expulsões),
         #      tabela, mando e favorito; alerta se houver EV+ (ou odd desajustada) contra a Pinnacle
         clock = live.get("matchClock") or {}
         pid = str(clock.get("periodId", "")).upper()
         if pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False):
-            if cfg.get("aovivo_intervalo", True) and not decidido:
+            if cfg.get("aovivo_intervalo", True) and not over_decidido:  # com 2 gols, lá dentro só sai Over
                 alertas += _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav_pre, nec_c, nec_f, avisados, txt_reacao)
             continue
 
@@ -703,7 +711,7 @@ def checar(cfg, fav, avisados):
             except Exception:
                 coletor.RITMO["falha"] = True
                 K = {"gols": {}, "escanteios": {}, "gols_1t": {}}
-            if not decidido:
+            if not over_decidido:
                 alertas += _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados)
             # ---- JOGO DE TROCAÇÃO: empate + perfil ofensivo + os dois atacando agora -> over de gols com valor
             m_tr = cfg.get("trocacao_minuto_min", 15) <= minuto <= cfg.get("trocacao_minuto_max", 70)
@@ -786,7 +794,7 @@ def checar(cfg, fav, avisados):
                             motivos.append("momento do jogo")  # chutes/defesas/posse/cruzamentos não confirmam
                         if lado == "Under" and pressao_tabela:
                             motivos.append("tabela (alguém precisa do resultado)")
-                        if decidido:
+                        if over_decidido if campo == "gols" and lado == "Over" else decidido:
                             motivos.append("placar decidido")
                         if not motivos and odd_alta.barrada(cfg, {"esporte": "Futebol", "tipo": nome_m.capitalize(), "mercado": "totals" if campo == "gols" else "escanteios",
                                                                   "selecao": f"{lado} {linha:g}", "odd": odd, "pressao": _pressao(mom)}):
@@ -1054,7 +1062,7 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
         lado, odd_pre = _odd_pre(fav, casa, fora)
         era = lado == atras and odd_pre <= cfg.get("aovivo_favorito_max", 1.80)
         reage = bool(atras in precisa or era or (abs(gc - gf) == 1 and futebol_perfil.reacao(__import__("analista").ESPN.get(sk), casa if atras == "casa" else fora, atras)[0]))
-    if (abs(gc - gf) == 2 and not reage) or (intervalo and not ((perf and perf["over"]) or reage)):
+    if intervalo and not ((perf and perf["over"]) or reage):
         return None
     try:
         gols = kambi_totais_ao_vivo(e["event"]["id"])["gols"]  # fica guardada para esta volta: a mesma leitura serve às regras
