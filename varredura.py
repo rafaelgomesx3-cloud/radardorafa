@@ -3,10 +3,13 @@
 A cada 30 min (varredura.yml) compara o preço de AGORA da Pinnacle (OddsPapi) com o da Unibet nos jogos das próximas horas e anota
 as odds com valor, dizendo se já estavam na planilha: mede o que o radar deixa passar entre uma busca e outra. SÓ ANOTA
 (dados/varredura.json): sem alerta, fora da planilha e do lucro. Não consulta a Pinnacle direto.
+Desde 26/12/2026, valor novo que o radar não tem pede na hora uma revisão completa do bot (pedir_revisao): quem decide a aposta é o
+bot, com os mesmos critérios, limites e IA. Desligar: "revisao_imediata": false.
 A cota que resta é dividida pelas varreduras que faltam até zerar (dia 1º, 00:00 UTC): o que uma não usa passa às seguintes."""
 import json
 import math
 import random
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -157,6 +160,8 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
                 comparadas += 1
                 ev, o = pr * odd - 1, por_chave.get(k)
                 if o:  # já anotada: guarda como o valor andou até o jogo
+                    if o.get("ev_ultima", o["ev"]) < cfg["ev_minimo"] <= ev:
+                        o.pop("revisao", None)  # o valor tinha sumido e voltou: pode pedir outra revisão
                     o.update(vezes=o["vezes"] + 1, ultima=agora.isoformat(timespec="seconds"), odd_ultima=odd, ev_ultima=round(ev, 4), clv=round(o["odd"] * pr - 1, 4))
                     vistas += 1
                 elif cfg["odd_minima"] <= odd <= cfg["odd_maxima"] and cfg["ev_minimo"] <= ev <= cfg.get("ev_maximo", 0.15):
@@ -167,6 +172,57 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
                     novas += 1
         _gravar(d)
     return f"{gastas} consulta(s), {lidos} jogo(s) de {len(ligas)} liga(s), {comparadas} odd(s) comparada(s), {novas} nova(s) com valor, {vistas} revista(s); restavam {resta} no mês, faltam {faltam(agora)[0] - 1} varreduras"
+
+
+def para_revisar(cfg, plan, agora):
+    """Odds com valor NESTA varredura que o radar não tem e ainda não pediram revisão. Fora: jogo além do dia do bot (ele não olharia)
+    e odd alta com EV abaixo do que o bot exige."""
+    import bot
+    em, fim, d = agora.isoformat(timespec="seconds"), bot.fim_do_dia(cfg, agora), ler()
+    ja = {(p["evento_id"], p["mercado"], p["selecao"]) for p in plan}
+
+    def serve(o):
+        vista = o.get("ultima") or o["detectada"]
+        odd, ev = (o["odd_ultima"], o["ev_ultima"]) if o.get("ultima") else (o["odd"], o["ev"])
+        minimo = cfg.get("odd_alta_ev_pre", 0.04) if odd >= cfg.get("odd_teto", 2.3) else cfg["ev_minimo"]
+        return (vista == em and not o.get("revisao") and agora < _ini(o["inicio"]) <= fim and (o["evento_id"], o["mercado"], o["selecao"]) not in ja
+                and cfg["odd_minima"] <= odd <= cfg["odd_maxima"] and minimo <= ev <= cfg.get("ev_maximo", 0.15))
+    return d, [o for o in d["odds"] if serve(o)]
+
+
+def _sh(*a):
+    return subprocess.run(a, cwd=Path(__file__).parent, capture_output=True, text=True, timeout=60)
+
+
+def pedir_revisao(cfg, plan, agora, sh=_sh, espera=time.sleep):
+    """Pede ao bot uma revisão completa agora. O GitHub guarda 1 rodada na fila e pedir outra cancelaria a que espera (pode ser a da
+    escalação): espera a fila esvaziar; se quem espera já é uma busca ou revisão, ela mesma vai olhar essas odds."""
+    import relogio
+    if not cfg.get("revisao_imediata", True):
+        return "desligada"
+    d, odds = para_revisar(cfg, plan, agora)
+    if not odds:
+        return "nada novo para o radar olhar"
+    txt = f"{len(odds)} odd(s) em {len({o['evento_id'] for o in odds})} jogo(s)"
+    for _ in range(18):  # até ~3 min
+        lista = relogio.rodadas("bot.yml", sh)
+        fila = [x for x in lista or [] if x["status"] in relogio.NA_FILA]
+        if any(x["displayTitle"].startswith(("Relógio", "Agendada", "Revisão")) for x in fila):
+            como = "a rodada que está na fila já vai olhar"
+            break
+        if lista is not None and not fila:
+            r = sh("gh", "workflow", "run", "bot.yml", "-f", "imediata=true")
+            if r.returncode:
+                return f"{txt}; pedido recusado: {r.stderr.strip()[:200]}"
+            como = "pedida"
+            break
+        espera(10)
+    else:
+        return f"{txt}; fila do bot ocupada, tenta na próxima varredura"
+    for o in odds:
+        o["revisao"] = agora.isoformat(timespec="seconds")
+    _gravar(d)
+    return f"{txt}; {como}"
 
 
 def dar_resultado(odds, agora):
@@ -215,7 +271,9 @@ def resumo():
     fora = [o for o in odds if not o["na_planilha"] and not o.get("entrou_depois")]
     for rot, q in (("o radar já tinha", [o for o in odds if o["na_planilha"]]), ("o radar pegou depois", [o for o in odds if o.get("entrou_depois")]),
                    ("o radar NÃO pegou", fora), ("  futebol", [o for o in fora if o["esporte"] == "Futebol"]), ("  basquete", [o for o in fora if o["esporte"] == "Basquete"]),
-                   ("  vistas 2 vezes ou mais", [o for o in fora if o["vezes"] > 1])):
+                   ("  vistas 2 vezes ou mais", [o for o in fora if o["vezes"] > 1]),
+                   ("pediu revisão imediata e ENTROU", [o for o in odds if o.get("revisao") and o.get("entrou_depois")]),
+                   ("pediu revisão imediata e não entrou", [o for o in fora if o.get("revisao")])):
         out.append((f"  {rot} ({len(q)} em {len({o['evento_id'] for o in q})} jogo(s)): {relatorio.resumo(q, 100)} | {relatorio.clv(q)}", False))
     return out
 
@@ -233,7 +291,11 @@ def main():
         print("Varredura: desligada")
         return
     plan = bot.ler_planilha()
-    print(f"Varredura (OddsPapi): {varrer(cfg, plan, janela=24 if '--manual' in sys.argv else JANELA_H)}", flush=True)
+    print(f"Varredura (OddsPapi): {varrer(cfg, plan, agora, janela=24 if '--manual' in sys.argv else JANELA_H)}", flush=True)
+    try:
+        print(f"Revisão imediata: {pedir_revisao(cfg, plan, agora)}", flush=True)
+    except Exception as e:
+        print(f"ERRO revisão imediata: {type(e).__name__} {e}", flush=True)
     print(f"Varredura: {liquidar(plan)} anotação(ões) atualizada(s)", flush=True)
 
 

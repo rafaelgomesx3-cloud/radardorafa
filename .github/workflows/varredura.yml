@@ -15,7 +15,7 @@ on:
 
 permissions:
   contents: write
-  actions: read     # relogio.py confere se a vez já foi feita
+  actions: write    # relogio.py confere se a vez já foi feita; valor novo pede a revisão do bot
 
 concurrency:
   group: varredura
@@ -55,6 +55,7 @@ jobs:
       - name: Comparar Pinnacle de agora x Unibet (só anota)
         env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: python varredura.py ${{ github.event_name == 'workflow_dispatch' && !inputs.horario && '--manual' || '' }}
       - name: Guardar
         run: |

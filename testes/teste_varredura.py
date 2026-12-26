@@ -41,3 +41,8 @@ r,dd=mes(datetime(2027,1,1,11,7,tzinfo=timezone.utc),250,lambda t:3); print("jan
 assert v.parte(0,A)==0
 import analista; analista.resultado_espn=lambda p:("2 x 1","ganhou"); assert v.liquidar([{"evento_id":"k1","mercado":"totals","selecao":"Under 2.5"}],A+timedelta(days=1))==5
 [print(l[0]) for l in v.resumo()]; print("TUDO OK")
+# valor que sumiu e voltou pode pedir outra revisão; valor que continua, não
+def marca(ev):
+    d=v.ler(); x=next(x for x in d["odds"] if x["mercado"]=="totals"); x.update(revisao="x",ev_ultima=ev); v._gravar(d); RESTA[0]=215
+    v.varrer(cfg,[],A+timedelta(minutes=40),lambda:0.99); return "revisao" in next(x for x in v.ler()["odds"] if x["mercado"]=="totals")
+assert marca(0.04) and not marca(-0.01); print("VOLTOU OK")

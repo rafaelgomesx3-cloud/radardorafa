@@ -1,5 +1,5 @@
 name: Bot de value bets
-run-name: ${{ inputs.horario && format('Relógio [{0}] {1}', inputs.horario, inputs.vez) || github.event.schedule && format('Agendada [{0}]', github.event.schedule) || 'Bot de value bets' }}   # relogio.py lê este título
+run-name: ${{ inputs.horario && format('Relógio [{0}] {1}', inputs.horario, inputs.vez) || github.event.schedule && format('Agendada [{0}]', github.event.schedule) || inputs.imediata && 'Revisão imediata (varredura)' || 'Bot de value bets' }}   # relogio.py e varredura.py leem este título
 
 on:
   schedule:
@@ -18,6 +18,10 @@ on:
         default: false
       escalacao:
         description: "20 min antes do jogo: IA revê as apostas pendentes com a escalação (sem coleta de odds)"
+        type: boolean
+        default: false
+      imediata:
+        description: "Revisão completa agora: a varredura achou valor que o radar não tem"
         type: boolean
         default: false
       horario:
@@ -112,12 +116,13 @@ jobs:
           if [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds --so-publicar"
           elif [ "${{ inputs.escalacao }}" = "true" ]; then FLAGS="--sem-odds --so-publicar --escalacao"
           elif [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
+          elif [ "${{ inputs.imediata }}" = "true" ]; then FLAGS="--sem-odds --alertar --analisar"   # igual à revisão de 2 em 2 h
           elif [ "$HORARIO" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
           elif [ "$HORARIO" = "0 15 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
           else FLAGS="--alertar --analisar"; fi
           if [ "${{ inputs.teste_alerta }}" = "true" ]; then FLAGS="$FLAGS --reenviar"; fi
           # tênis (odds grátis: Pinnacle + Kambi): busca pré-jogo em toda rodada agendada; no push só confere resultados
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ] || [ "${{ inputs.escalacao }}" = "true" ]; then python tenis.py --liquidar || true
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ] || [ "${{ inputs.escalacao }}" = "true" ] || [ "${{ inputs.imediata }}" = "true" ]; then python tenis.py --liquidar || true
           else python tenis.py --pre --alertar || true; fi
           python bot.py --auto $FLAGS --publicar web
           # relatório do dia guardado em dados/relatorios (não vai ao Telegram), uma vez por dia (rodada das 23:15 de Brasília = 02:15 UTC)
