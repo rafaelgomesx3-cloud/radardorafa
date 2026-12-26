@@ -26,6 +26,7 @@ import linha_pre
 import projecao as proj_sombra
 import economia
 import sincronia
+import turno
 
 LIGA_PIN = 487
 KAMBI_NBA = f"{coletor.KAMBI}/listView/basketball/nba/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true"
@@ -236,6 +237,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue
         if dec > 0 and reto:
             coletor.RITMO["jogos"] += 1
+            turno.basquete(e["id"], dec, clock.get("running"), TOT)
             PLACARES.setdefault(e["id"], []).append((dec, pc - pf))
         restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
         # PAUSA = relógio parado (fim de quarto, intervalo, tempo técnico): odd estável, dá tempo de entrar -> prioridade.

@@ -36,6 +36,7 @@ import pausa as pausa_robos
 import placa
 import posse
 import sincronia
+import turno
 import futebol_perfil
 from analista import casar
 
@@ -602,6 +603,7 @@ def checar(cfg, fav, avisados):
             continue
         if reto:
             coletor.RITMO["jogos"] += 1
+            turno.futebol(ev["id"], minuto, (live.get("matchClock") or {}).get("running"))
             registrar_momento(e, liga, minuto)
             try:
                 fotos_cantos.ver(e, liga, minuto, gc, gf, HIST[ev["id"]][-1][1])
@@ -1445,12 +1447,14 @@ def main(minutos):
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     canto_limite.FAV, canto_limite.PERFIL[0] = fav, perfil_times
     por_jogo_nba = {}
-    fim = time.monotonic() + minutos * 60
+    comeco = time.monotonic()
+    fim = comeco + minutos * 60
     ult_fav = ult_liq = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
     ritmo_ant, pressa, dur, ult_tenis = None, False, 30.0, -1e9  # pressa: a Pinnacle acabou de renovar, a volta vai direto comparar (sincronia.py)
     while time.monotonic() < fim:
         coletor.RITMO.update(jogos=0, falha=False)
         sincronia.nova_volta()
+        turno.comecar()
         if not pressa and time.monotonic() - ult_liq > 15 * 60:
             try:
                 n = liquidar_av()
@@ -1523,6 +1527,7 @@ def main(minutos):
                     acompanhar.marcar(al)
                 except Exception as ex:
                     print(f"nba ao vivo: {ex}", flush=True)
+                    turno.falhou()
             try:  # preço velho: as melhores ganham uma segunda chance com o preço de agora (até N por dia)
                 planilha = _ler(PLAN_AV, []) if al or barradas.CANDS else []
                 al = [x for x in al if not confirmar.repetida(x[0], [p for p in planilha if p.get("confirmada")])]
@@ -1561,6 +1566,7 @@ def main(minutos):
                     print(f"tênis ao vivo: {ex}", flush=True)
         except Exception as e:
             print(f"erro: {e}", flush=True)
+            turno.falhou()
         try:
             push_resultados(cfg)
         except Exception as e:  # não marca como enviado: tenta de novo na próxima volta
@@ -1597,7 +1603,11 @@ def main(minutos):
         pressa = False
         if cfg.get("sincronia", True) and coletor.RITMO["jogos"] and not coletor.RITMO["falha"]:
             espera, pressa = sincronia.espera(cfg, espera, dur)
+        if turno.trocar(cfg, (time.monotonic() - comeco) / 60):  # hora boa para passar o lugar ao próximo turno (turno.py)
+            break
         time.sleep(espera)
+    else:
+        turno.no_limite(cfg)
     salvar_saude()  # o fim do turno também entra no commit do workflow
 
 
