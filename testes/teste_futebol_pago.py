@@ -29,7 +29,8 @@ class Futebol(unittest.TestCase):
         for a, n, v in ((bot, "BTTS_USO", Path(t.name) / "b.json"), (confirmar, "ARQ", Path(t.name) / "c.json"), (confirmar, "_COTA", {"ate": 0.0, "pago": None, "gratis": None}),
                         (confirmar, "_PAUSA", {"ate": 0.0}), (confirmar, "_EVENTOS", {}), (acompanhar, "JOGOS", {}), (acompanhar, "VAZIO", {}), (acompanhar, "VAZIO_ATE", {}),
                         (aovivo, "HIST", {1: [(45, VIVO)]}), (bot, "_get", self.api), (lote, "ultimo_dia", lambda a: False),
-                        (aovivo.contexto, "necessidade", lambda sk, n: {"precisa": n in self.precisa}), (aovivo, "perfil_times", lambda *a: {"over": self.over, "over_txt": "campeonato over", "cenario": self.cen, "confronto": self.conf}),
+                        (aovivo.futebol_perfil, "reacao", lambda *a: (False, "")),
+                        (aovivo.contexto, "necessidade", lambda sk, n: {"precisa": n in self.precisa}), (aovivo, "perfil_times", lambda *a: {"over": self.over, "over_txt": "campeonato over", "cenario": self.cen, "confronto": self.conf, "gols_liga": 2.9}),
                         (aovivo, "kambi_totais_ao_vivo", lambda i: {"gols": self.gols, "escanteios": {}, "gols_1t": {}})):
             p = mock.patch.object(a, n, v)
             p.start()
@@ -80,19 +81,31 @@ class Futebol(unittest.TestCase):
     def test_quente(self):
         P, n = self.olhar(60, 1, 0)
         self.assertEqual((n, set(P["gols"])), (1, {1.5, 2.5}))
-        for m in (30, 50, 75):
+        for m in (30, 50, 78):
             self.assertEqual(self.olhar(m)[1], 0)
         self.assertEqual(self.olhar(60, mom=dict(QUENTE, chutes_c=1, chutes_f=0, gol_c=0, gol_f=0))[1], 0)  # sem pressão
-        self.precisa = set()
-        self.assertEqual(self.olhar(60)[1], 0)              # ninguém precisa do resultado
-        self.precisa, self.over = {"Chelsea"}, False
-        self.assertEqual(self.olhar(60)[1], 0)              # times e campeonato de poucos gols
 
-    def test_ataques_e_defesas(self):
-        self.conf = 0.85                                    # campeonato over, mas ataques fracos e defesas fortes
-        self.assertEqual((self.olhar(60)[1], self.intervalo()[1]), (0, 0))
-        self.conf, self.over, self.cen = 1.5, False, "ataque forte x defesa fraca"
+    def test_equacao(self):
+        c = aovivo.chance_over
+        self.assertAlmostEqual(c(1, 60), 0.70, delta=0.02)   # medido: 70% dos jogos têm mais um gol depois dos 60'
+        self.assertAlmostEqual(c(2, 60), 0.35, delta=0.02)
+        self.assertAlmostEqual(c(1, 45), 0.82, delta=0.02)
+        self.assertGreater(c(1, 60, {"confronto": 1.3}), c(1, 60, {"confronto": 0.8}))
+
+    def test_quem_escolhe_e_a_conta(self):
+        """Nenhum fator sozinho corta: jogo de ataque fraco entra se a odd compensar, e jogo forte não entra com odd ruim."""
+        self.precisa, self.over, self.conf = set(), False, 0.8
+        self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
         self.assertEqual(self.olhar(60)[1], 1)
+        self.precisa, self.over, self.conf = {"Arsenal"}, True, 1.3
+        self.gols = {1.5: {"Over": 1.9, "Under": 1.85}}
+        self.assertEqual(self.olhar(60)[1], 0)
+        self.assertEqual(self.olhar(60, 0, 2)[1], 0)         # perdendo por 2: mesma odd, faltaria só a linha 2.5
+        self.gols = {2.5: {"Over": 1.6, "Under": 2.3}}
+        self.assertEqual(self.olhar(60, 0, 2)[1], 1)         # quem perde precisa
+        self.precisa = set()
+        with mock.patch.object(aovivo.futebol_perfil, "reacao", lambda *a: (False, "")):
+            self.assertEqual(self.olhar(60, 0, 2)[1], 0)     # 2 x 0 sem motivo para reagir: as regras não alertariam
 
     def test_perfil_calcula_o_confronto(self):
         lg = __import__("analista").ESPN["soccer_epl"]
@@ -104,6 +117,7 @@ class Futebol(unittest.TestCase):
         self.assertLess(fraco["confronto"], 0.5)
 
     def test_limite_por_jogo(self):
+        self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
         self.assertEqual(sum(self.olhar(60)[1] for _ in range(8)), CFG.get("futebol_pago_jogo", 4))
 
     def test_confirmacao_no_intervalo(self):
