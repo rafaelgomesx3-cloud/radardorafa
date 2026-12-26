@@ -135,12 +135,14 @@ def pinnacle_ao_vivo():
     return {k: j for k, j in out.items() if j["h2h"] or j["gols"] or j["escanteios"]}
 
 
+CFG_SOMBRA = {}  # a configuração do turno, para a sombra da economia
 _K_VOLTA = {}  # evento -> totais da Kambi desta volta (as duas passadas do jogo acompanhado usam a mesma consulta)
 
 
-def kambi_totais_ao_vivo(evento_id):
+def kambi_totais_ao_vivo(evento_id, foto=False):
     if evento_id in _K_VOLTA:
         return _K_VOLTA[evento_id]
+    economia.odds_fut(CFG_SOMBRA, evento_id, foto)  # modo sombra: só anota se esta consulta seria dispensável
     _K_VOLTA[evento_id] = _kambi_totais_ao_vivo(evento_id)
     return _K_VOLTA[evento_id]
 
@@ -545,6 +547,19 @@ def _adiantar_futebol(cfg, d):
     sincronia.adiantar([sincronia.url_jogo(i) for i in ids])
 
 
+def jogos_da_lista(d):
+    """{id: está nos minutos do canto limite?} dos jogos das ligas em andamento (para a sombra da economia)."""
+    out = {}
+    try:
+        for e in d.get("events", []):
+            rel = (e.get("liveData") or {}).get("matchClock") or {}
+            if rel.get("minute") is not None and _liga_de(e.get("event", {})):
+                out[e["event"]["id"]] = canto_limite.na_janela({"id": e["event"]["id"], "per": rel.get("periodId"), "min": rel["minute"], "corre": rel.get("running")})
+    except Exception as ex:
+        print(f"economia (sombra): {type(ex).__name__} {ex}", flush=True)
+    return out
+
+
 def _liga_de(ev):
     """Nome da liga acompanhada a que o jogo da Unibet pertence, ou None."""
     caminho = "/".join(p.get("termKey", "") for p in ev.get("path", []))
@@ -555,7 +570,10 @@ def checar(cfg, fav, avisados):
     _K_VOLTA.clear()
     if agenda.pular_futebol(cfg):  # nenhum jogo das ligas perto de começar: a lista é lida só de tempos em tempos
         return []
+    CFG_SOMBRA.update(cfg)
+    economia.antes_fut(cfg)
     d = coletor._json(KAMBI_LIVE)
+    economia.depois_fut(jogos_da_lista(d))
     agenda.anotar("futebol", any(_liga_de(e.get("event", {})) for e in d.get("events", [])))
     fotos_cantos.comecar()
     pin = None
@@ -1548,11 +1566,13 @@ def main(minutos):
         except Exception as e:
             print(f"resultados no Telegram: {e}", flush=True)
         try:  # depois dos outros alertas, para não atrasar nenhum
-            fotos_cantos.gravar(cfg, _K_VOLTA, kambi_totais_ao_vivo, momento)
+            fotos_cantos.gravar(cfg, _K_VOLTA, lambda i: kambi_totais_ao_vivo(i, foto=True), momento)
         except Exception as ex:
             print(f"foto dos cantos: {ex}", flush=True)
         try:
-            canto_limite.marcar(despachar(cfg, canto_limite.alertas(cfg, _msg), avisados))
+            cantos = canto_limite.alertas(cfg, _msg)
+            economia.conferir([x[0] for x in cantos])
+            canto_limite.marcar(despachar(cfg, cantos, avisados))
         except Exception as ex:
             print(f"canto limite (alerta): {ex}", flush=True)
         cs2.em_paralelo(cfg)  # modo oculto: só anota

@@ -10,6 +10,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
+import aovivo
+import canto_limite
 import coletor
 import confirmar
 import economia
@@ -26,7 +28,7 @@ def evento(i, dec):
 
 class Economia(unittest.TestCase):
     def setUp(self):
-        for d in (economia._VISTO, economia._VOLTA, economia._DIAS, sincronia._PIN, coletor.CHEIOS):
+        for d in (economia._VISTO, economia._VOLTA, economia._DIAS, economia._ODDS, economia._JOGOS_FUT, sincronia._PIN, coletor.CHEIOS):
             d.clear()
         REL[0] = 0.0
         self.pasta = tempfile.TemporaryDirectory()
@@ -115,9 +117,82 @@ class Economia(unittest.TestCase):
         economia.conferir([{"esporte": "Basquete", "sport_key": "basketball_nba", "selecao": "X"}, {"esporte": "Futebol", "sport_key": "soccer"}])
         economia.gravar()
         economia.gravar()  # sem nada novo: não soma de novo
-        d = next(iter(json.loads(economia.ARQ.read_text(encoding="utf-8")).values()))
+        d = next(iter(json.loads(economia.ARQ.read_text(encoding="utf-8")).values()))["basquete: lista ao vivo"]
         self.assertEqual((d["lidas"], len(d["perdidos"]), sum(d["segura"].values())), (2, 2, 1))
         self.assertIn("RISCO", economia.resumo())
+
+    # ---- futebol
+    def pin_fut(self, idade):
+        sincronia._PIN[sincronia.VIVO["Futebol"]] = {"d": [], "gerado": 1e6 + REL[0] - idade, "vence": 1e6 + REL[0] - idade + 907}
+
+    def fut(self, jogos, seg=0, odds=(), fotos=()):
+        REL[0] += seg
+        economia.antes_fut(CFG)
+        economia.depois_fut(jogos)
+        for i in odds:
+            economia.odds_fut(CFG, i)
+        for i in fotos:
+            economia.odds_fut(CFG, i, True)
+        return dict(economia._VOLTA["futebol"]), {k: dict(v) for k, v in economia._ODDS.items()}
+
+    def test_futebol_preco_novo_e_canto_limite_sempre_leem(self):
+        nada = ({"segura": None, "minuto": None}, {"1": {"segura": None, "minuto": None}})
+        self.gasto(20)
+        self.pin_fut(10)
+        self.fut({1: None}, odds=[1])
+        self.assertEqual(self.fut({1: None}, 15, [1]), nada)
+        self.pin_fut(400)
+        self.fut({1: "FT"}, 60, [1], [1])
+        self.assertEqual(self.fut({1: "FT"}, 15, [1], [1]), nada)
+        g = economia._DIAS[economia._dia()]["futebol: foto dos cantos"]
+        self.assertEqual((g["lidas"], g["segura"]), (2, {}))
+
+    def test_futebol_preco_velho(self):
+        self.gasto(20)  # confirmação do dia acabou
+        self.pin_fut(400)
+        self.fut({1: None}, odds=[1])
+        lista, odds = self.fut({1: None}, 30, [1])
+        self.assertTrue(lista["segura"] and lista["minuto"] and odds["1"]["segura"])
+        lista, odds = self.fut({1: None}, 30, [1])
+        self.assertIsNone(lista["segura"])  # a lista é lida ao menos 1 vez por minuto (momento do jogo)
+        self.assertTrue(odds["1"]["segura"])  # as odds continuam sem utilidade
+        self.gasto(2)  # confirmação possível: a segura lê tudo
+        lista, odds = self.fut({1: None}, 30, [1])
+        self.assertEqual((lista["segura"], odds["1"]["segura"]), (None, None))
+        self.assertTrue(lista["minuto"])
+
+    def test_futebol_parte_da_cota(self):
+        dia = (economia.datetime.now(economia.timezone.utc) - economia.timedelta(hours=9)).date().isoformat()
+        self.uso.write_text(json.dumps({"dia": dia, "usadas": 12, "futebol": 12, "jogos": {}}), encoding="utf-8")
+        self.assertFalse(economia.pode_confirmar(CFG, ["1"], True))  # 60% de 20
+        self.assertTrue(economia.pode_confirmar(CFG, ["1"]))
+
+    def test_futebol_foto_e_alerta_em_risco(self):
+        self.gasto(20)
+        self.pin_fut(200)
+        for _ in range(6):
+            self.fut({1: None}, 60, [1], [1])
+        g = economia._DIAS[economia._dia()]["futebol: foto dos cantos"]
+        self.assertEqual((g["lidas"], sum(g["segura"].values())), (6, 4))
+        economia.conferir([{"esporte": "Futebol", "evento_id": "k1", "jogo": "A x B", "selecao": "Over 2.5"}])
+        self.assertEqual(len(economia._DIAS[economia._dia()]["futebol: lista ao vivo"]["perdidos"]), 2)
+
+    def test_ligado_no_monitor(self):
+        caminho = next(iter(aovivo.CAMINHOS)).split("/")
+        ev = lambda i, m, per: {"event": {"id": i, "path": [{"termKey": x} for x in caminho]}, "liveData": {"matchClock": {"minute": m, "periodId": per, "running": True}}}
+        per = next(k for k, v in canto_limite.PERIODO.items() if v == "FT")
+        j = aovivo.jogos_da_lista({"events": [ev(1, 60, per), ev(2, max(canto_limite.BASE["FT"]) - 1, per), {"event": {"id": 3, "path": []}}]})
+        self.assertEqual((set(j), bool(j[1]), bool(j[2])), ({1, 2}, False, True))
+        self.pin_fut(400)
+        self.gasto(20)
+        with mock.patch.object(aovivo, "_kambi_totais_ao_vivo", lambda i: {"gols": {}}), mock.patch.dict(aovivo._K_VOLTA, clear=True), mock.patch.dict(aovivo.CFG_SOMBRA, CFG):
+            economia.antes_fut(CFG)
+            economia.depois_fut(j)
+            self.assertEqual(aovivo.kambi_totais_ao_vivo(1), {"gols": {}})  # a leitura real acontece igual
+            aovivo.kambi_totais_ao_vivo(1)
+            aovivo.kambi_totais_ao_vivo(2, foto=True)
+        g = economia._DIAS[economia._dia()]
+        self.assertEqual((g["futebol: odds dos jogos"]["lidas"], g["futebol: foto dos cantos"]["lidas"]), (1, 1))
 
     def test_erro_na_sombra_nao_sobe(self):
         with redirect_stdout(io.StringIO()) as s, mock.patch.object(economia, "motivo", side_effect=ValueError("x")):
