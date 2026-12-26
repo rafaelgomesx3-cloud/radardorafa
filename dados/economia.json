@@ -19,14 +19,16 @@
  },
  "2026-12-26": {
   "futebol: lista ao vivo": {
-   "lidas": 22,
+   "lidas": 44,
    "perdidos": [],
    "segura": {},
-   "minuto": {},
+   "minuto": {
+    "preço velho, leu há menos de 1 min": 9
+   },
    "alertas": 0
   },
   "basquete: lista ao vivo": {
-   "lidas": 406,
+   "lidas": 408,
    "perdidos": [],
    "segura": {
     "antes dos 6 min": 24,
@@ -38,6 +40,17 @@
     "vagas cheias": 82
    },
    "alertas": 3
+  },
+  "futebol: foto dos cantos": {
+   "lidas": 44,
+   "perdidos": [],
+   "segura": {
+    "foto de estudo, bastaria 1 a cada 3 min": 28
+   },
+   "minuto": {
+    "foto de estudo, bastaria 1 a cada 3 min": 28
+   },
+   "alertas": 0
   }
  }
 }
