@@ -26032,5 +26032,51 @@
   "odd_pre": 1.68,
   "necessidade": "Hull City: 9º com 24 pts (rodada 16/38) - brigando por vaga (Europa League): 4 pts do 5º",
   "filtro": "escanteios do time: chance abaixo do mínimo"
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2026-12-26T18:56:25.556705+00:00",
+  "inicio": "2026-12-26T18:11:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k1028754279",
+  "jogo": "Washington Wizards x Portland Trail Blazers",
+  "casa_time": "Washington Wizards",
+  "fora_time": "Portland Trail Blazers",
+  "tipo": "Pontos do time",
+  "mercado": "pontos_time",
+  "selecao": "Washington Wizards Over 110.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.92,
+  "odd_justa": 1.886,
+  "ev": 0.0181,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": "falta/tempo técnico · Q2 7:04",
+  "placar_alerta": "43 x 38",
+  "idade_justa": 3,
+  "placar_pin": "igual",
+  "momento": "Ritmo: 230 pts/48min no jogo | projeção final Washington Wizards 112 x 110 Portland Trail Blazers = 222 (pontos feitos + perfil por quarto) | Washington Wizards costuma fazer 28 no Q2; Portland Trail Blazers costuma fazer 31 no Q2 | últimos 3 min: Washington Wizards 3 x 13 Portland Trail Blazers",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "folga": 1.1,
+  "quartos": 1.41,
+  "proj_atual": [
+   116.8,
+   109.0
+  ],
+  "proj_nova": [
+   111.6,
+   110.2
+  ],
+  "folga_atual": 6.3,
+  "folga_nova": 1.1,
+  "passa_ev": true,
+  "aceita_antiga": true,
+  "aceita_nova": false,
+  "regra_proj": "nova",
+  "filtro": "projeção antiga aceitaria (linha desajustada)"
  }
 ]

@@ -6897,5 +6897,57 @@
   "regra_proj": "nova",
   "linha_pre": -7.5,
   "linha_pre_fonte": "handicap pré-jogo"
+ },
+ {
+  "detectada": "2026-12-26T18:57:00.334979+00:00",
+  "inicio": "2026-12-26T17:45:00Z",
+  "esporte": "Futebol",
+  "liga": "Premiership (Escócia)",
+  "sport_key": "soccer_spl",
+  "evento_id": "k1028061390",
+  "jogo": "Kilmarnock x Rangers FC",
+  "casa_time": "Kilmarnock",
+  "fora_time": "Rangers FC",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 3.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.8,
+  "odd_justa": 1.738,
+  "ev": 0.0357,
+  "stake": 111.61,
+  "stake_pct": 0.0112,
+  "minuto": 53,
+  "placar_alerta": "0 x 2",
+  "idade_justa": 819,
+  "momento": "Momento (últimos 8 min): Kilmarnock: 4 chutes, 0 no gol, 2 escanteios | Rangers FC: 4 chutes, 1 no gol, 2 escanteios",
+  "pressao": {
+   "chutes": 8.0,
+   "gol": 1.0,
+   "cantos": 4
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 8,
+   "posse": [
+    44.4,
+    55.6
+   ],
+   "gol": [
+    0,
+    1.0
+   ],
+   "chutes": [
+    4.0,
+    4.0
+   ],
+   "posse_jogo": [
+    26.4,
+    73.6
+   ]
+  }
  }
 ]
