@@ -19,6 +19,7 @@ import coletor
 import contexto
 import nba_perfil
 import odd_alta
+import economia
 import sincronia
 
 LIGA_PIN = 487
@@ -193,8 +194,10 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     TOT = 4 * QM
     if sincronia.lista_vazia(kambi_url) or agenda.pular_basquete(cfg, f"basketball/{liga}"):
         return []
+    economia.antes(cfg, liga)  # modo sombra: só anota se esta leitura seria dispensável
     try:
         evs = coletor._json(kambi_url).get("events", [])
+        economia.depois(liga, evs)
         sincronia.anotar_lista(kambi_url, bool(evs))
         agenda.anotar(f"basketball/{liga}", bool(evs))
     except Exception:
