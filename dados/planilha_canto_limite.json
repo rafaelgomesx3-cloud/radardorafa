@@ -99,5 +99,38 @@
   ],
   "alertada": true,
   "cantos": 9
+ },
+ {
+  "detectada": "2026-12-26T16:45:55+00:00",
+  "inicio": "2026-12-26T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142882",
+  "jogo": "Portsmouth x Watford",
+  "casa_time": "Portsmouth",
+  "fora_time": "Watford",
+  "mercado": "canto_limite",
+  "tempo": "FT",
+  "selecao": "Over 8.5",
+  "linha": 8.5,
+  "odd": 1.82,
+  "odd_justa": 1.66,
+  "prob": 0.603,
+  "ev": 0.0966,
+  "motivo": "tempo que falta",
+  "minuto": 87,
+  "acrescimo": 5.4,
+  "acrescimo_tipo": "previsto",
+  "acrescimo_estimado": null,
+  "boa": true,
+  "ev_alto": false,
+  "placar_alerta": "4 x 3",
+  "resultado": "pendente",
+  "lucro_unidade": 0.0,
+  "contexto": [
+   "briga contra o rebaixamento"
+  ],
+  "alertada": true
  }
 ]
