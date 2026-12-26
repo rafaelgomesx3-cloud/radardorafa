@@ -2456,7 +2456,11 @@
   "min_conf_5": 6,
   "odd_15min": 2.07,
   "disp_15min": true,
-  "min_conf_15": 15
+  "min_conf_15": 15,
+  "odd_fech": 2.252,
+  "clv": -0.0808,
+  "fech_min_antes": 7,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028157144",
@@ -2502,7 +2506,11 @@
   "min_conf_5": 7,
   "odd_15min": 2.1,
   "disp_15min": false,
-  "min_conf_15": 15
+  "min_conf_15": 15,
+  "odd_fech": 2.078,
+  "clv": 0.0202,
+  "fech_min_antes": 7,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028061389",
@@ -2547,7 +2555,11 @@
   "ia_fato": "Média combinada de gols (Celtic 2.7 + Motherwell 1.33 ≈ 4.0) indica probabilidade de Under abaixo da do mercado (ESPN)",
   "odd_15min": 2.06,
   "disp_15min": true,
-  "min_conf_15": 15
+  "min_conf_15": 15,
+  "odd_fech": 2.029,
+  "clv": 0.0153,
+  "fech_min_antes": 7,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028142897",
@@ -2592,7 +2604,11 @@
   "ia_fato": "",
   "odd_15min": 1.84,
   "disp_15min": false,
-  "min_conf_15": 15
+  "min_conf_15": 15,
+  "odd_fech": 1.874,
+  "clv": 0.0299,
+  "fech_min_antes": 7,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1028142908",
@@ -2632,6 +2648,13 @@
   "ev_copia": 0.0462,
   "stake_kelly": 124.14,
   "stake_pct": 0.0124,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.845,
+  "clv": 0.0461,
+  "fech_min_antes": 7,
+  "clv_estimado": false,
+  "odd_5min": 1.75,
+  "disp_5min": false,
+  "min_conf_5": 6
  }
 ]
