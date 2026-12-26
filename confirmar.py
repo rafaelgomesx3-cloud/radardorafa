@@ -174,6 +174,9 @@ def tentar(cfg, cands, plan, pre=()):
             continue
         if not merc_de(p) or not vale_gastar(cfg, p) or repetida(p, plan) or bot.contra_aberta(p, list(pre) + plan + [o[0] for o in out]):
             continue
+        if fut and p.get("tipo") == "Intervalo" and p["selecao"] != "Over 1.5":
+            p["confirmacao"] = "intervalo: crédito só para Over 1.5"  # pedido do usuário, 26/12/2026
+            continue
         if not bot.contra_pontos_pre(cfg, p, pre)[1]:
             continue  # pontos contra o pré-jogo com pouca folga na projeção: não alertaria, não gasta crédito
         if bot.cheio_basquete(cfg, p, plan + [o[0] for o in out]) or bot.mesmo_tipo_basquete(p, plan + [o[0] for o in out]):

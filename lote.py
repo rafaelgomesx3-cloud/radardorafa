@@ -17,10 +17,8 @@ import confirmar
 
 MERCADOS = {"Futebol": ("totals",), "Basquete": ("totals", "spreads")}  # os que deram lucro ao vivo com preço recente (até 24/12/2026)
 DURA = {"Futebol": 2.0, "Basquete": 2.6}  # horas de jogo, com intervalos
-# plano grátis: as principais e as que têm jogo entre o Natal e o Ano-Novo
-LIGAS_GRATIS = ["basketball_nba", "basketball_euroleague", "soccer_epl", "soccer_efl_champ", "soccer_spl", "soccer_belgium_first_div",
-                "soccer_portugal_primeira_liga", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga",
-                "soccer_france_ligue_one", "soccer_uefa_champs_league"]
+# plano grátis: a consulta por liga é só do basquete; no futebol o crédito sai por jogo, em dois casos (aovivo._vale_consulta)
+LIGAS_GRATIS = ["basketball_nba", "basketball_euroleague"]
 PARADO = 0.25  # plano grátis: só cerca de 1/4 do tempo é intervalo ou fim de quarto, então o ritmo nessas horas é maior
 LOTES = {}   # sport_key -> {"ult", "buscado", "jogos", "vazias", "pausa"}
 _RITMO = {"ate": -1e9, "v": None}
@@ -49,7 +47,7 @@ def reserva(cfg, uso, agora):
         return int(cfg.get("acompanhar_reserva", 100))
     if ultimo_dia(agora):
         return 0
-    return max(0, int(cfg.get("lote_gratis_reserva", 12)) - (uso["usadas"] - sum((uso.get("lote") or {}).values())))
+    return max(0, int(cfg.get("lote_gratis_reserva", 12)) - (uso["usadas"] - sum((uso.get("lote") or {}).values()) - sum(v["n"] for v in (uso.get("acomp") or {}).values())))
 
 
 def calcular(cfg, uso, teto, agenda, agora):

@@ -128,10 +128,52 @@ def marcar(alertas):
             p["preco_perto"] = True
 
 
-def futebol(cfg, sport_key, ev, gc, gf, calmo):
-    """Preço no formato de aovivo.pinnacle_ao_vivo, só com gols do jogo inteiro."""
+def _futebol_gratis(cfg, sport_key, ev, estado, quer):
+    """Plano grátis: 1 crédito traz todas as linhas de gols do jogo. quer() diz se vale: "intervalo" (só a linha 1.5), "quente" ou None."""
+    motivo = quer() if quer and cfg.get("lote_gratis", False) else None
+    if not motivo:
+        return None
+    import coletor
+    t, eid = time.monotonic(), str(ev["id"])
+    j = JOGOS.setdefault(eid, {"estado": estado, "mudou": None, "mudou_t": None, "ult": None, "linhas": {}, "gerado": None})
+    if j["estado"] != estado:
+        j.update(estado=estado, mudou=datetime.now(timezone.utc), mudou_t=t)
+    uso = confirmar._uso()
+    ac, teto = uso.get("acomp") or {}, confirmar.tetos(cfg, uso)[0]
+    livre = min(teto - uso["usadas"] - lote.reserva(cfg, uso, datetime.now(timezone.utc)),
+                int(teto * cfg.get("futebol_pago_parte", 0.4)) - sum(v["n"] for v in ac.values()))
+    if (livre >= 1 and sport_key not in coletor.SEM_ODDS_API and t >= confirmar._PAUSA["ate"] and t >= VAZIO_ATE.get("Futebol", 0)
+            and (ac.get(eid) or {}).get("n", 0) < int(cfg.get("futebol_pago_jogo", 4)) and (j["ult"] is None or t - j["ult"] >= cfg.get("futebol_pago_seg", 240))
+            and (j["mudou_t"] is None or t >= j["mudou_t"] + 15)):  # gol: dá 15 s para a Pinnacle reabrir
+        j["ult"] = t
+        _consultar(cfg, uso, j, eid, "Futebol", {"sport_key": sport_key, "casa_time": ev["homeName"], "fora_time": ev["awayName"], "inicio": ev["start"],
+                                                 "jogo": f"{ev['homeName']} x {ev['awayName']}"})
+        print(f"consulta paga ({motivo}): {ev['homeName']} {estado} {ev['awayName']}, {len(j['linhas'])} linha(s)", flush=True)
+    if not j["linhas"] or not j["gerado"] or (j["mudou"] and j["gerado"] < j["mudou"]):
+        return None
+    agora = datetime.now(timezone.utc)
+    idade = max(0.0, min((agora - j["gerado"]).total_seconds(), (agora - j["buscado"]).total_seconds() + 10))  # mesma conta de precos()
+    linhas = {l: x for l, x in j["linhas"].items() if motivo != "intervalo" or l == 1.5}
+    return (linhas, idade) if linhas and idade <= cfg.get("aovivo_idade_max_seg", 60) else None
+
+
+def futebol(cfg, sport_key, ev, gc, gf, calmo, quer=None):
+    """Preço no formato de aovivo.pinnacle_ao_vivo, só com gols do jogo inteiro. quer: ver _futebol_gratis."""
+    if not cfg.get("api_key"):
+        return None
+    try:
+        confirmar.tetos(cfg, confirmar._uso())  # de 30 em 30 min lê a cota (grátis) e descobre o plano
+        if not confirmar._COTA["pago"]:
+            r = _futebol_gratis(cfg, sport_key, ev, f"{gc}-{gf}", quer)
+            if not r:
+                return None
+            USADO[str(ev["id"])] = time.monotonic()
+            return {"h2h": {}, "gols": r[0], "escanteios": {}, "cantos": None, "gols_1t": {}, "idade": r[1], "placar": (gc, gf)}
+    except Exception as e:  # nunca imprime a URL: ela leva a chave
+        print(f"futebol, cota: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
+        return None
     r = precos(cfg, "Futebol", sport_key, ev["id"], ev["homeName"], ev["awayName"], ev["start"], f"{gc}-{gf}", calmo)
-    l = lote.jogo(cfg, "Futebol", sport_key, ev["homeName"], ev["awayName"], ev["start"], calmo)
+    l = lote.jogo(cfg, "Futebol", sport_key, ev["homeName"], ev["awayName"], ev["start"])
     mudou = JOGOS.get(str(ev["id"]), {}).get("mudou")
     if l and mudou and l["gerado"] < mudou:
         l = None  # preço de antes do gol

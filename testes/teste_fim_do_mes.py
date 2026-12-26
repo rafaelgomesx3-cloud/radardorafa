@@ -95,7 +95,7 @@ class OddsApi(Base):
 
     def test_dezembro_acaba(self):
         """Simula os 6 dias, volta a volta: confirmações pelo que se viu até aqui e lote nos intervalos e fins de quarto."""
-        agenda, sobras = {"basketball_nba": ("Basquete", inis(NBA)), "soccer_epl": ("Futebol", inis(EPL))}, []
+        agenda, sobras = {"basketball_nba": ("Basquete", inis(NBA))}, []  # sem contar o futebol, que gasta só em jogo escolhido
         for s in range(3):
             random.seed(s)
             cota, uso, ult, t, por_dia, seg = 278, {"dia": "", "usadas": 0}, {}, U(2026, 12, 26, 15), {}, {}

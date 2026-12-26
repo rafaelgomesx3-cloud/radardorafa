@@ -1,0 +1,119 @@
+"""Crédito da The Odds API no futebol (plano grátis): só Over 1.5 no intervalo ou jogo quente perto dos 60'."""
+import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import acompanhar
+import aovivo
+import bot
+import confirmar
+import lote
+
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "api_key": "x", "lote_gratis_reserva": 0}
+LIGA = next(n for n, k in aovivo.SPORT.items() if k == "soccer_epl")
+QUENTE = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 4, "chutes_f": 2, "gol_c": 2, "gol_f": 1, "cantos_c": 2, "cantos_f": 0}
+PERFIL = aovivo.perfil_times
+VIVO = {"chutes_c": 7, "chutes_f": 5, "gol_c": 3, "gol_f": 2, "cantos_c": 4, "cantos_f": 3}
+
+
+class Futebol(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.q, self.gols, self.precisa, self.over = [], {1.5: {"Over": 2.0, "Under": 1.8}, 2.5: {"Over": 3.2, "Under": 1.3}}, {"Arsenal"}, True
+        self.conf, self.cen = 1.2, None
+        for a, n, v in ((bot, "BTTS_USO", Path(t.name) / "b.json"), (confirmar, "ARQ", Path(t.name) / "c.json"), (confirmar, "_COTA", {"ate": 0.0, "pago": None, "gratis": None}),
+                        (confirmar, "_PAUSA", {"ate": 0.0}), (confirmar, "_EVENTOS", {}), (acompanhar, "JOGOS", {}), (acompanhar, "VAZIO", {}), (acompanhar, "VAZIO_ATE", {}),
+                        (aovivo, "HIST", {1: [(45, VIVO)]}), (bot, "_get", self.api), (lote, "ultimo_dia", lambda a: False),
+                        (aovivo.contexto, "necessidade", lambda sk, n: {"precisa": n in self.precisa}), (aovivo, "perfil_times", lambda *a: {"over": self.over, "over_txt": "campeonato over", "cenario": self.cen, "confronto": self.conf}),
+                        (aovivo, "kambi_totais_ao_vivo", lambda i: {"gols": self.gols, "escanteios": {}, "gols_1t": {}})):
+            p = mock.patch.object(a, n, v)
+            p.start()
+            self.addCleanup(p.stop)
+        self.ini = lote.z(datetime.now(timezone.utc) - timedelta(minutes=50))
+
+    def api(self, c, p):
+        self.q.append(c)
+        if c == "/sports":
+            return [], "400", "100"
+        if c.endswith("/events"):
+            return [{"id": "e1", "home_team": "Arsenal", "away_team": "Chelsea", "commence_time": self.ini}], None, None
+        self.assertEqual(p["markets"], "alternate_totals")
+        return {"bookmakers": [{"key": "pinnacle", "markets": [{"key": "alternate_totals", "last_update": lote.z(datetime.now(timezone.utc)),
+                "outcomes": [{"name": n, "point": l, "price": o} for l, a, b in ((1.5, 1.8, 2.05), (2.5, 3.0, 1.38)) for n, o in (("Over", a), ("Under", b))]}]}]}, "399", "101"
+
+    def olhar(self, minuto, gc=0, gf=0, pid="SECOND_HALF", corre=True, mom=QUENTE, novo=True):
+        """(preço devolvido, créditos gastos)"""
+        if novo:
+            acompanhar.JOGOS.clear()
+        ev = {"id": 1, "homeName": "Arsenal", "awayName": "Chelsea", "start": self.ini}
+        self.e = {"event": ev, "liveData": {"matchClock": {"minute": minuto, "periodId": pid, "running": corre}}}
+        n = len(self.q)
+        P = acompanhar.futebol(CFG, "soccer_epl", ev, gc, gf, not corre, lambda: aovivo._vale_consulta(CFG, self.e, LIGA, "Arsenal", "Chelsea", gc, gf, minuto, mom))
+        return P, sum(c.endswith("/odds") for c in self.q[n:])
+
+    def intervalo(self, gc=0, gf=0, **k):
+        return self.olhar(45, gc, gf, "HALF_TIME", False, None, **k)
+
+    def test_intervalo_so_over_15(self):
+        P, n = self.intervalo()
+        self.assertEqual((n, set(P["gols"])), (1, {1.5}))
+        a = aovivo._intervalo(CFG, self.e, LIGA, "Arsenal", "Chelsea", 0, 0, P, {"casa": True, "fora": False}, False, None, None, None, [])
+        self.assertEqual([x[0]["selecao"] for x in a], ["Over 1.5"])
+        self.assertGreaterEqual(a[0][0]["ev"], CFG["intervalo_ev_minimo"] if "intervalo_ev_minimo" in CFG else 0.0)
+        self.assertEqual(self.intervalo(novo=False)[1], 0)  # não repete logo depois
+        self.assertEqual(self.intervalo(1, 1)[1], 0)        # Over 1.5 já bateu
+        self.gols = {1.5: {"Over": 1.35, "Under": 3.0}, 2.5: {"Over": 2.0, "Under": 1.8}}
+        self.assertEqual(self.intervalo(1, 0)[1], 0)        # odd abaixo de 1.50
+
+    def test_intervalo_sem_motivo(self):
+        aovivo.HIST[1] = [(45, dict(VIVO, chutes_c=2, chutes_f=1))]
+        self.assertEqual(self.intervalo()[1], 0)            # 1º tempo parado
+        aovivo.HIST[1] = [(45, VIVO)]
+        self.over = False
+        self.assertEqual(self.intervalo()[1], 0)            # nem times nem campeonato over, 0 x 0
+
+    def test_quente(self):
+        P, n = self.olhar(60, 1, 0)
+        self.assertEqual((n, set(P["gols"])), (1, {1.5, 2.5}))
+        for m in (30, 50, 75):
+            self.assertEqual(self.olhar(m)[1], 0)
+        self.assertEqual(self.olhar(60, mom=dict(QUENTE, chutes_c=1, chutes_f=0, gol_c=0, gol_f=0))[1], 0)  # sem pressão
+        self.precisa = set()
+        self.assertEqual(self.olhar(60)[1], 0)              # ninguém precisa do resultado
+        self.precisa, self.over = {"Chelsea"}, False
+        self.assertEqual(self.olhar(60)[1], 0)              # times e campeonato de poucos gols
+
+    def test_ataques_e_defesas(self):
+        self.conf = 0.85                                    # campeonato over, mas ataques fracos e defesas fortes
+        self.assertEqual((self.olhar(60)[1], self.intervalo()[1]), (0, 0))
+        self.conf, self.over, self.cen = 1.5, False, "ataque forte x defesa fraca"
+        self.assertEqual(self.olhar(60)[1], 1)
+
+    def test_perfil_calcula_o_confronto(self):
+        lg = __import__("analista").ESPN["soccer_epl"]
+        tab = {"Arsenal": (10, 20, 8), "Chelsea": (10, 18, 20), "Everton": (10, 7, 8), "Fulham": (10, 7, 9)}  # jogos, gols feitos, sofridos
+        nada = mock.Mock(mando=lambda *a: None, media_liga=lambda *a: None, mando_txt=lambda *a: None)
+        with mock.patch.object(aovivo, "_PERFIL", {lg: (__import__("time").monotonic(), tab, 1.3)}), mock.patch.object(aovivo, "futebol_perfil", nada):
+            forte, fraco = PERFIL(LIGA, "Arsenal", "Chelsea"), PERFIL(LIGA, "Everton", "Fulham")
+        self.assertGreater(forte["confronto"], 1.2)
+        self.assertLess(fraco["confronto"], 0.5)
+
+    def test_limite_por_jogo(self):
+        self.assertEqual(sum(self.olhar(60)[1] for _ in range(8)), CFG.get("futebol_pago_jogo", 4))
+
+    def test_confirmacao_no_intervalo(self):
+        p = {"evento_id": "k1", "esporte": "Futebol", "tipo": "Intervalo", "mercado": "totals", "selecao": "Over 2.5", "sport_key": "soccer_epl", "ev": .05, "idade_justa": 300,
+             "jogo": "Arsenal x Chelsea", "casa_time": "Arsenal", "fora_time": "Chelsea", "inicio": self.ini, "odd": 2.0, "stake": 50, "minuto": 45, "placar_alerta": "0 x 0"}
+        with mock.patch.object(confirmar.bot, "contra_aberta", lambda *a: None):
+            self.assertEqual(confirmar.tentar(CFG, [(p, [("x", False)])], []), [])
+        self.assertIn("só para Over 1.5", p["confirmacao"])
+        self.assertFalse([c for c in self.q if c.endswith("/odds")])
+
+
+if __name__ == "__main__":
+    unittest.main()

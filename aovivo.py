@@ -391,7 +391,8 @@ def perfil_times(liga_nome, casa, fora):
     times_over = [n for n, v in tot.items() if v >= 3.0]
     over_txt = ((f"campeonato over ({2 * media:.2f} gols/jogo)" if liga_over else "")
                 + (("; " if liga_over and times_over else "") + "times over: " + ", ".join(f"{n} ({tot[n]:.2f} gols/jogo nos seus jogos)" for n in times_over) if times_over else ""))
-    return {"cenario": cen, "txt": txt, "over": bool(liga_over or times_over), "over_txt": over_txt}
+    # gols esperados do confronto (ataque de um x defesa do outro, nos dois lados); 1,0 = média da liga
+    return {"cenario": cen, "txt": txt, "over": bool(liga_over or times_over), "over_txt": over_txt, "confronto": round((atq(tc) * dfr(tf) + atq(tf) * dfr(tc)) / 2, 3)}
 
 
 def _melhor_over(K, P, gc, gf, cfg, ev_min, ev_max=None):
@@ -612,7 +613,8 @@ def checar(cfg, fav, avisados):
         mom = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
         if reto:  # jogo acompanhado de perto (chave paga): total de gols com preço atual
             relogio = live.get("matchClock") or {}
-            P = acompanhar.futebol(cfg, SPORT.get(liga, ""), ev, gc, gf, minuto >= 45 and relogio.get("running") is False) if 8 <= minuto <= 80 and abs(gc - gf) < 3 else None
+            P = acompanhar.futebol(cfg, SPORT.get(liga, ""), ev, gc, gf, minuto >= 45 and relogio.get("running") is False,
+                                   lambda: _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom)) if 8 <= minuto <= 80 and abs(gc - gf) < 3 else None
             acompanhado = P is not None
             perto_gols = P["gols"] if P else {}
             if not P:
@@ -949,6 +951,47 @@ def _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados)
                        odd, pj, evp, _motivo_mom(mom, "Over")))]
 
 
+def _movimentado(st):
+    """1º tempo com chances dos dois lados (sem chutes da ESPN: pelos escanteios)."""
+    ch_c, ch_f, sg_c, sg_f = (st.get(x) for x in ("chutes_c", "chutes_f", "gol_c", "gol_f"))
+    return ch_c + ch_f >= 10 and sg_c + sg_f >= 4 if None not in (ch_c, ch_f, sg_c, sg_f) else (st.get("cantos_c") or 0) + (st.get("cantos_f") or 0) >= 7
+
+
+def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom):
+    """Plano grátis: este jogo merece 1 crédito da The Odds API agora? (pedido do usuário, 26/12/2026)
+    "intervalo" = só para Over 1.5, com odd jogável na Unibet; "quente" = perto dos 60' (a odd do Over já subiu), alguém precisa do
+    resultado, times ou campeonato over e pressão agora. Nos dois, ataques x defesas acima da média da liga. None = não gasta. Só decide o gasto: quem decide a aposta são as regras de sempre."""
+    clock = (e.get("liveData") or {}).get("matchClock") or {}
+    pid = str(clock.get("periodId", "")).upper()
+    intervalo = pid in ("HALF_TIME", "HALFTIME", "PAUSE") or (pid == "FIRST_HALF" and minuto >= 45 and clock.get("running") is False)
+    if not intervalo and not cfg.get("quente_minuto_min", 55) <= minuto <= cfg.get("quente_minuto_max", 67):
+        return None
+    if intervalo and gc + gf > 1:
+        return None  # Over 1.5 já bateu
+    if not intervalo and (abs(gc - gf) > 2 or not momento_ok(mom, "gols", "Over")):
+        return None
+    st = (HIST.get(e["event"]["id"]) or [(0, {})])[-1][1]
+    if st.get("verm_c") or st.get("verm_f") or (intervalo and not _movimentado(st)):
+        return None
+    sk = SPORT.get(liga, "")
+    nec = {"casa": contexto.necessidade(sk, casa), "fora": contexto.necessidade(sk, fora)}
+    precisa = {l for l, n in nec.items() if n and n["precisa"]}
+    perf = perfil_times(liga, casa, fora)
+    if not perf or perf["confronto"] < cfg.get("quente_confronto_min", 1.0):
+        return None  # ataques fracos ou defesas fortes: não é jogo de gol, mesmo em campeonato over
+    over = bool(perf["over"] or (perf["cenario"] and not intervalo))
+    atras = "casa" if gc < gf else "fora" if gf < gc else None
+    if not (over or atras in precisa if intervalo else over and precisa):
+        return None
+    try:
+        gols = kambi_totais_ao_vivo(e["event"]["id"])["gols"]  # fica guardada para esta volta: a mesma leitura serve às regras
+    except Exception:
+        return None
+    joga = lambda l: cfg.get("aovivo_odd_minima", 1.5) <= gols[l].get("Over", 0) <= cfg.get("odd_maxima", 3.5)
+    linhas = [1.5] if intervalo else [l for l in gols if gc + gf < l <= gc + gf + cfg.get("aovivo_over_max_gols", 1.5)]
+    return ("intervalo" if intervalo else "quente") if any(l in gols and joga(l) for l in linhas) else None
+
+
 def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, nec_c, nec_f, avisados, txt_reacao=""):
     ev = e["event"]
     k_iv = f"{ev['id']}|intervalo"
@@ -970,8 +1013,7 @@ def _intervalo(cfg, e, liga, casa, fora, gc, gf, P, precisa, reage, lado_fav, ne
     except Exception:
         K = {"gols": {}, "escanteios": {}}
     # A) 2º tempo com gols: 1º tempo movimentado + liga/times over (ou quem perde precisa reagir)
-    movimentado = (ch_c + ch_f >= 10 and sg_c + sg_f >= 4) if tem_chutes else ca_c + ca_f >= 7
-    if movimentado and abs(gc - gf) <= 2:
+    if _movimentado(st) and abs(gc - gf) <= 2:
         perf = perfil_times(liga, casa, fora)
         if (perf and perf["over"]) or reage:
             m = _melhor_over(K, P, gc, gf, cfg, ev_min, desaj_max)
