@@ -898,5 +898,202 @@
    }
   ],
   "resultado": "pendente"
+ },
+ {
+  "evento_id": "k1028142887",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "jogo": "Bolton x Burnley",
+  "casa_time": "Bolton",
+  "fora_time": "Burnley",
+  "inicio": "2026-12-26T12:30:00Z",
+  "tempo": "FT",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-26T14:04:44",
+    "min": 78,
+    "resta": 17.7,
+    "seg_da_placa": null,
+    "previsto": 5.7,
+    "gol": {
+     "ate": 3,
+     "odd": null,
+     "chance": 0.471,
+     "ev": null
+    },
+    "canto": {
+     "ate": 7,
+     "odd": null,
+     "chance": 0.849,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T14:05:49",
+    "min": 79,
+    "resta": 16.6,
+    "seg_da_placa": null,
+    "previsto": 5.6,
+    "gol": {
+     "ate": 3,
+     "odd": 2.05,
+     "chance": 0.45,
+     "ev": -0.077
+    },
+    "canto": {
+     "ate": 7,
+     "odd": 1.18,
+     "chance": 0.832,
+     "ev": -0.019
+    }
+   },
+   {
+    "hora": "2026-12-26T14:06:55",
+    "min": 80,
+    "resta": 15.8,
+    "seg_da_placa": null,
+    "previsto": 5.8,
+    "gol": {
+     "ate": 3,
+     "odd": 2.05,
+     "chance": 0.436,
+     "ev": -0.107
+    },
+    "canto": {
+     "ate": 7,
+     "odd": 1.19,
+     "chance": 0.821,
+     "ev": -0.023
+    }
+   }
+  ],
+  "resultado": "pendente"
+ },
+ {
+  "evento_id": "k1028142905",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "jogo": "Sheffield United x Middlesbrough",
+  "casa_time": "Sheffield United",
+  "fora_time": "Middlesbrough",
+  "inicio": "2026-12-26T12:30:00Z",
+  "tempo": "FT",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-26T14:05:16",
+    "min": 78,
+    "resta": 16.0,
+    "seg_da_placa": null,
+    "previsto": 4.0,
+    "gol": {
+     "ate": 1,
+     "odd": 2.0,
+     "chance": 0.434,
+     "ev": -0.132
+    },
+    "canto": {
+     "ate": 6,
+     "odd": 1.13,
+     "chance": 0.807,
+     "ev": -0.089
+    }
+   },
+   {
+    "hora": "2026-12-26T14:06:22",
+    "min": 79,
+    "resta": 14.9,
+    "seg_da_placa": null,
+    "previsto": 3.9,
+    "gol": {
+     "ate": 1,
+     "odd": 2.08,
+     "chance": 0.412,
+     "ev": -0.143
+    },
+    "canto": {
+     "ate": 6,
+     "odd": 1.16,
+     "chance": 0.785,
+     "ev": -0.09
+    }
+   },
+   {
+    "hora": "2026-12-26T14:07:30",
+    "min": 80,
+    "resta": 13.9,
+    "seg_da_placa": null,
+    "previsto": 3.9,
+    "gol": {
+     "ate": 1,
+     "odd": 2.2,
+     "chance": 0.391,
+     "ev": -0.139
+    },
+    "canto": {
+     "ate": 6,
+     "odd": 1.17,
+     "chance": 0.764,
+     "ev": -0.106
+    }
+   }
+  ],
+  "resultado": "pendente"
+ },
+ {
+  "evento_id": "k1028072752",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "jogo": "Aston Villa x Leeds United",
+  "casa_time": "Aston Villa",
+  "fora_time": "Leeds United",
+  "inicio": "2026-12-26T12:30:00Z",
+  "tempo": "FT",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-26T14:06:22",
+    "min": 78,
+    "resta": 16.3,
+    "seg_da_placa": null,
+    "previsto": 4.3,
+    "gol": {
+     "ate": 2,
+     "odd": 2.1,
+     "chance": 0.441,
+     "ev": -0.075
+    },
+    "canto": {
+     "ate": 7,
+     "odd": 1.18,
+     "chance": 0.815,
+     "ev": -0.039
+    }
+   },
+   {
+    "hora": "2026-12-26T14:07:30",
+    "min": 79,
+    "resta": 15.4,
+    "seg_da_placa": null,
+    "previsto": 4.4,
+    "gol": {
+     "ate": 2,
+     "odd": 2.12,
+     "chance": 0.423,
+     "ev": -0.102
+    },
+    "canto": {
+     "ate": 8,
+     "odd": null,
+     "chance": 0.8,
+     "ev": null
+    }
+   }
+  ],
+  "resultado": "pendente"
  }
 ]

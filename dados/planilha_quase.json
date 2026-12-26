@@ -24872,5 +24872,92 @@
    ]
   },
   "filtro": "momento do jogo"
+ },
+ {
+  "detectada": "2026-12-26T14:00:20.850451+00:00",
+  "inicio": "2026-12-26T12:32:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157148",
+  "jogo": "Club Brugge x Sporting de Charleroi",
+  "casa_time": "Club Brugge",
+  "fora_time": "Sporting de Charleroi",
+  "tipo": "Escanteios do time",
+  "mercado": "escanteios_time",
+  "selecao": "Sporting de Charleroi Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.88,
+  "odd_justa": 2.639,
+  "ev": 0.0912,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 70,
+  "placar_alerta": "2 x 1",
+  "idade_justa": null,
+  "momento": "",
+  "pressao": null,
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": null,
+  "cantos_alerta": 0,
+  "forca": -0.6,
+  "chutes_atras": null,
+  "filtro": "escanteios do time: quem perde é o mais fraco"
+ },
+ {
+  "detectada": "2026-12-26T14:07:28.574717+00:00",
+  "inicio": "2026-12-26T12:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1028142887",
+  "jogo": "Bolton x Burnley",
+  "casa_time": "Bolton",
+  "fora_time": "Burnley",
+  "tipo": "Over limite",
+  "mercado": "totals",
+  "selecao": "Over 3.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.2,
+  "odd_justa": 2.12,
+  "ev": 0.0377,
+  "stake": 78.49,
+  "stake_pct": 0.0078,
+  "minuto": 80,
+  "placar_alerta": "2 x 1",
+  "idade_justa": null,
+  "momento": "Momento (últimos 9 min): Bolton: 2 chutes, 1 no gol, 0 escanteios | Burnley: 2 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 9,
+   "posse": [
+    42.5,
+    57.5
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    2.0
+   ],
+   "posse_jogo": [
+    52.0,
+    48.0
+   ]
+  },
+  "filtro": "over limite pela pressão, sem Pinnacle (teste)"
  }
 ]
