@@ -14,13 +14,13 @@ MORNO = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 1, "chutes_f": 0, 
 
 
 class FavoritoAtras(unittest.TestCase):
-    def rodar(self, odd=1.6, placar=(0, 1), mom=MORNO, cfg=CFG, pin=(1.75, 2.12), kambi=1.92, minuto=58, idade=10):
+    def rodar(self, odd=1.6, placar=(0, 1), mom=MORNO, cfg=CFG, pin=(1.75, 2.12), kambi=1.92, minuto=58, idade=10, mais={}):
         gc, gf = placar
         l = gc + gf + 0.5
         fav = {"x": {"casa": CASA, "fora": FORA, "odd_casa": odd, "odd_fora": 6.0, "over25": 0.55}}
         ev = {"event": {"id": 7, "homeName": CASA, "awayName": FORA, "start": ST}, "liveData": {"matchClock": {"minute": minuto, "periodId": "SECOND_HALF", "running": True}, "score": {"home": str(gc), "away": str(gf)}}}
         P = {"placar": placar, "idade": idade, "gols": {l: {"over": pin[0], "under": pin[1]}} if pin else {}, "escanteios": {}, "gols_1t": {}, "h2h": {}, "cantos": (3, 0)}
-        K = {"gols": {l: {"Over": kambi, "Under": 1.88}}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}}
+        K = {"gols": {l: {"Over": kambi, "Under": 1.88}, **mais}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}}
         self.q, nada = [], lambda *a, **k: None
         with mock.patch.object(coletor, "_json", lambda *a, **k: {"events": [ev]}), mock.patch.object(aovivo, "_liga_de", lambda e: "Premier League"), mock.patch.dict(aovivo.HIST, {7: [(48, S(3, 3)), (58, S(4, 3))]}, clear=True), \
                 mock.patch.object(aovivo.agenda, "pular_futebol", lambda c: False), mock.patch.object(aovivo.agenda, "anotar", nada), mock.patch.object(aovivo, "economia"), mock.patch.object(aovivo, "fotos_cantos"), \
@@ -70,7 +70,15 @@ class FavoritoAtras(unittest.TestCase):
         self.assertEqual(ver(), [("Over 1.5", "Gols", None, True)])                              # 1 gol, sem favorito: vale pelos critérios do Over 1.5
         self.assertEqual(len(ver(mom=dict(quente, chutes_c=2, gol_f=1))), 1)                     # 3 no gol também é muito forte
         for k in ({"mom": MORNO}, {"mom": dict(quente, chutes_c=3)}, {"minuto": 45}, {"minuto": 66}, {"kambi": 1.50}, {"mom": dict(quente, verm_f=1)}, {"placar": (1, 1)}):
-            self.assertEqual(ver(**k), [], k)                                                    # sem stats, fora da janela, odd que não paga, expulsão, já com 2 gols
+            self.assertEqual(ver(**k), [], k)                                                    # pouca intensidade, fora da janela, odd que não paga, expulsão, já com 2 gols
+
+    def test_zero_a_zero_guarda_a_vez(self):
+        forte = dict(MORNO, chutes_c=4, chutes_f=2, gol_c=3)
+        sair = lambda **k: [x["selecao"] for x, _ in self.rodar(odd=2.4, pin=None, mom=forte, placar=(0, 0), **k)]
+        odd = round(1.10 / aovivo.chance_over15(58, 0, 0.55, None), 2)                             # a odd paga a nossa conta: só o 0 x 0 segura
+        with mock.patch.dict(CFG, aovivo_trocacao=False):
+            self.assertEqual(sair(minuto=58, mais={1.5: {"Over": odd, "Under": 1.35}}), [])
+        self.assertEqual(sair(minuto=75, kambi=2.25), ["Over 0.5"])
 
     def test_over_limite_sem_a_pinnacle(self):
         forte = dict(MORNO, chutes_c=4, chutes_f=2)

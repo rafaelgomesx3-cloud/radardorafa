@@ -1258,7 +1258,8 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             motivo = _motivo_trocacao(liga, casa, fora, {l: bool(n and n["precisa"]) for l, n in nec.items()}, lado)[1]
             if motivo:
                 casos.append(("Trocação", motivo, gols + 0.5, True))
-        if (gols <= 1 and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65) and not any(c[2] == 1.5 for c in casos)
+        # Over 1.5 só com 1 gol: bate em 70%, contra 31% no 0 x 0, e um Over 1.5 dado no 0 x 0 tiraria a vez do over limite (pedido do usuário, 26/12/2026)
+        if (gols == 1 and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65) and not any(c[2] == 1.5 for c in casos)
                 and intensidade_forte(cfg, mom)):  # Over 1.5 dentro dos critérios dele: janela, intensidade muito forte e a nossa conta
             casos.append(("Gols", "Over 1.5 com intensidade muito forte; " + _motivo_mom(mom, "Over"), 1.5, bool(lado and not igual and atras in (None, lado))))
         if (cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80) and abs(gc - gf) <= 2 and not casos and intensidade_forte(cfg, mom)):
