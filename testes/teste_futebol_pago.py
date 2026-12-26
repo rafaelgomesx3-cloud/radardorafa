@@ -86,9 +86,35 @@ class Futebol(unittest.TestCase):
             self.assertEqual(self.intervalo()[1], 0)             # e nem gasta crédito
         self.assertEqual(q, ["Over 1.5 com menos de 50% de chance"])
 
+    def test_stats_do_1t_sao_apoio(self):
+        parado, faz = dict(VIVO, chutes_c=4, chutes_f=2, gol_c=1, gol_f=0), lambda o, u, st: (aovivo.HIST.update({1: [(45, st)]}), aovivo._intervalo(
+            CFG, self.e, LIGA, "Arsenal", "Chelsea", 0, 0, {"gols": {1.5: {"over": o, "under": u}, 0.5: {"over": 1.2, "under": 5}}, "h2h": {}}, {"casa": True, "fora": False}, False, None, None, None, []))[1]
+        self.intervalo()
+        with mock.patch.object(aovivo, "quase", lambda *a: None):
+            self.assertEqual(len(faz(1.7, 2.2, parado)), 1)     # 1º tempo parado não barra: a chance é alta
+            self.gols = {1.5: {"Over": 2.1, "Under": 1.75}}
+            self.assertEqual(faz(1.88, 1.96, parado), [])       # ~51%: com 1 chute no gol a régua sobe para 53%
+            self.assertEqual(len(faz(1.88, 1.96, VIVO)), 1)     # e com 5 no gol, 50% basta
+
+    def test_limite_pela_pressao_so_anota(self):
+        q, forte = [], dict(QUENTE, chutes_c=4, chutes_f=2)
+        self.gols = {1.5: {"Over": 2.2, "Under": 1.65}}
+        self.olhar(74, 1, 0)
+        n = len(self.q)
+        faz = lambda m, mom, av: aovivo._limite_pressao(CFG, self.e, LIGA, "Arsenal", "Chelsea", 1, 0, m, mom, av)
+        with mock.patch.object(aovivo, "quase", lambda av, ch, l, f: (av.append("q|" + ch), q.append((l["selecao"], f)))):
+            av = []
+            faz(74, forte, av)
+            faz(75, forte, av)                                   # uma vez por placar
+            faz(60, forte, [])
+            faz(74, dict(forte, chutes_c=1, chutes_f=0), [])
+            faz(74, None, [])
+        self.assertEqual(q, [("Over 1.5", "over limite pela pressão, sem Pinnacle (teste)")])
+        self.assertEqual(len(self.q), n)                         # sem gastar crédito
+
     def test_intervalo_sem_motivo(self):
-        aovivo.HIST[1] = [(45, dict(VIVO, chutes_c=2, chutes_f=1))]
-        self.assertEqual(self.intervalo()[1], 0)            # 1º tempo parado
+        aovivo.HIST[1] = [(45, dict(VIVO, verm_c=1))]
+        self.assertEqual(self.intervalo()[1], 0)            # expulsão
         aovivo.HIST[1] = [(45, VIVO)]
         self.over = False
         self.assertEqual(self.intervalo()[1], 0)            # nem times nem campeonato over, 0 x 0
