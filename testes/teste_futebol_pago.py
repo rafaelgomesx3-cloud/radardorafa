@@ -21,6 +21,9 @@ PERFIL = aovivo.perfil_times
 VIVO = {"chutes_c": 7, "chutes_f": 5, "gol_c": 3, "gol_f": 2, "cantos_c": 4, "cantos_f": 3}
 
 
+SEM_ESPERA = mock.patch.dict(CFG, over15_espera_de=99)  # regra do intervalo, hoje desligada pela espera dos 55' (teste_over15_espera.py)
+
+
 class Futebol(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
@@ -61,6 +64,7 @@ class Futebol(unittest.TestCase):
     def intervalo(self, gc=0, gf=0, **k):
         return self.olhar(45, gc, gf, "HALF_TIME", False, None, **k)
 
+    @SEM_ESPERA
     def test_intervalo_so_over_15(self):
         P, n = self.intervalo()
         self.assertEqual((n, set(P["gols"])), (1, {1.5}))
@@ -72,6 +76,7 @@ class Futebol(unittest.TestCase):
         self.gols = {1.5: {"Over": 1.35, "Under": 3.0}, 2.5: {"Over": 2.0, "Under": 1.8}}
         self.assertEqual(self.intervalo(1, 0)[1], 0)        # odd abaixo de 1.50
 
+    @SEM_ESPERA
     def test_over_15_na_medida(self):
         """Só com 50% ou mais pela Pinnacle; abaixo disso anota em silêncio e a vaga fica para o over limite."""
         q = []
@@ -86,6 +91,7 @@ class Futebol(unittest.TestCase):
             self.assertEqual(self.intervalo()[1], 0)             # e nem gasta crédito
         self.assertEqual(q, ["Over 1.5 com menos de 50% de chance"])
 
+    @SEM_ESPERA
     def test_stats_do_1t_sao_apoio(self):
         parado, faz = dict(VIVO, chutes_c=4, chutes_f=2, gol_c=1, gol_f=0), lambda o, u, st: (aovivo.HIST.update({1: [(45, st)]}), aovivo._intervalo(
             CFG, self.e, LIGA, "Arsenal", "Chelsea", 0, 0, {"gols": {1.5: {"over": o, "under": u}, 0.5: {"over": 1.2, "under": 5}}, "h2h": {}}, {"casa": True, "fora": False}, False, None, None, None, []))[1]
@@ -146,6 +152,13 @@ class Futebol(unittest.TestCase):
         P = {"gols": {3.5: {"over": 1.8, "under": 2.05}}, "h2h": {"home": 1.05, "draw": 12, "away": 40}}
         a = aovivo._intervalo(CFG, self.e, LIGA, "Arsenal", "Chelsea", 2, 0, P, {"casa": False, "fora": False}, False, "fora", None, None, [])
         self.assertEqual([(x[0]["mercado"], x[0]["selecao"]) for x in a], [("totals", "Over 3.5")])
+
+    def test_espera_nao_gasta_credito(self):
+        self.assertEqual(self.intervalo()[1], 0)
+        self.gols = {1.5: {"Over": 2.1, "Under": 1.7}}
+        self.assertEqual([self.olhar(m, 1, 0)[1] for m in (54, 55, 60)], [0, 1, 1])
+        self.gols = {1.5: {"Over": 3.4, "Under": 1.3}}
+        self.assertEqual(self.olhar(60)[1], 0)               # 0 x 0: a odd não paga a nossa conta
 
     def test_intervalo_sem_motivo(self):
         aovivo.HIST[1] = [(45, dict(VIVO, verm_c=1))]
@@ -237,6 +250,7 @@ class Futebol(unittest.TestCase):
         self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
         self.assertEqual(sum(self.olhar(60)[1] for _ in range(8)), CFG.get("futebol_pago_jogo", 4))
 
+    @SEM_ESPERA
     def test_intervalo_guarda_credito_para_o_2o_tempo(self):
         self.assertEqual(sum(self.intervalo()[1] for _ in range(6)), CFG["futebol_pago_intervalo"])
         self.gols = {0.5: {"Over": 1.65, "Under": 2.2}}
