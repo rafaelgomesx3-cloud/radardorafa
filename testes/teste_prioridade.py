@@ -71,6 +71,12 @@ class Prioridade(unittest.TestCase):
         under, m = ap("totals", 0.05, sel="Under 2.5", minuto=None), [("x", True), ("EV 5.0% · R$ 100", False)]
         contra = lambda aberta=under, sel="Over 1.5", **k: bot.contra_aberta(ap("totals", 0.05, sel=sel, **{"minuto": 70, "placar_alerta": "1 x 0", **k}), [aberta])
         self.assertIsNone(contra())
+        u35 = ap("totals", 0.05, sel="Under 3.5")
+        self.assertIsNone(contra(u35, "Over 2.5", placar_alerta="1 x 1"))
+        self.assertIsNone(contra(u35, "Over 2.5", placar_alerta="2 x 0"))
+        for k in ({"minuto": 69, "placar_alerta": "1 x 1"}, {"placar_alerta": "1 x 0"}, {"placar_alerta": "2 x 1"}):
+            self.assertIsNotNone(contra(u35, "Over 2.5", **k), k)
+        self.assertIsNotNone(contra(u35, "Over 3.5", placar_alerta="2 x 1"))
         for k in ({"minuto": 69}, {"placar_alerta": "0 x 0"}, {"placar_alerta": "1 x 1", "sel": "Over 2.5"}, {"sel": "Over 2.5"}, {"aberta": ap("totals", 0.05, sel="Under 1.5")}):
             self.assertIsNotNone(contra(**k), k)                       # fora do caso pedido a trava continua
         with unittest.mock.patch.object(bot, "ler_planilha", lambda: [under]):
