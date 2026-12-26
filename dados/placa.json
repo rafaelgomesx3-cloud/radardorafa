@@ -1395,7 +1395,7 @@
   "fora_time": "Leeds United",
   "inicio": "2026-12-26T12:30:00Z",
   "tempo": "FT",
-  "placa": null,
+  "placa": 3,
   "leituras": [
    {
     "hora": "2026-12-26T14:06:22",
@@ -1622,6 +1622,25 @@
      "ate": 9,
      "odd": null,
      "chance": 0.374,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-26T14:20:02",
+    "min": 91,
+    "resta": 1,
+    "seg_da_placa": 2,
+    "previsto": null,
+    "gol": {
+     "ate": 2,
+     "odd": 8.5,
+     "chance": 0.039,
+     "ev": -0.668
+    },
+    "canto": {
+     "ate": 10,
+     "odd": null,
+     "chance": 0.124,
      "ev": null
     }
    }
