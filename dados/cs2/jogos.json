@@ -2831,7 +2831,10 @@
    }
   ],
   "valor": [],
-  "resultado": null,
+  "resultado": {
+   "lado": 0,
+   "fonte": "provavel"
+  },
   "vivo": {
    "hora": "2026-12-27T07:31Z",
    "odds": [
@@ -3026,6 +3029,23 @@
     "hora": "2026-12-26T20:44Z"
    }
   ],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-27T14:04Z",
+   "odds": [
+    1.98,
+    1.78
+   ],
+   "dados": {
+    "eventId": 1030357459,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798376405204
+    },
+    "liveStatistics": []
+   }
+  }
  }
 }
