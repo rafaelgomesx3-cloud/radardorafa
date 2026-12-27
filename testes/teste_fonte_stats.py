@@ -170,6 +170,56 @@ class Fonte(unittest.TestCase):
             self.volta(minuto=90, uni={"cantos_c": 3, "cantos_f": 1, "gols": 1, "dif": 1, "verm": 1})
         self.assertEqual(len(self.espn), antes)                            # com expulsão o canto limite não entra
 
+    def com_placa(self, soma=None, narr=()):
+        return dict(det(), info={"playTime": {"announcedAddedTime": f"{soma:02d}:00"} if soma is not None else {}},
+                    commentary=[{"chapter": c, "minute": "46'", "content": f"Fourth official has announced {n} minutes of added time."} for c, n in narr])
+
+    def placas(self):
+        return {t: x[0] for t, x in canto_limite.NARRACAO.get(7, {}).get("placa", {}).items()}
+
+    def test_placa_somada(self):
+        self.resp = self.com_placa()
+        self.volta(minuto=44), self.volta(minuto=44)
+        self.assertEqual(self.placas(), {})
+        self.resp = self.com_placa(2)
+        self.volta(minuto=45), self.volta(minuto=45)
+        self.assertEqual(self.placas(), {"1T": 2})
+        for m in (60, 79, 88, 89, 90, 90):
+            self.volta(minuto=m)
+        self.assertEqual(self.placas(), {"1T": 2})                         # a soma ainda é só a do 1º tempo: não há placa do fim
+        self.resp = self.com_placa(7)
+        self.volta(minuto=90), self.volta(minuto=90)
+        self.assertEqual(self.placas(), {"1T": 2, "FT": 5})
+
+    def test_placa_sem_o_primeiro_tempo(self):
+        self.resp = self.com_placa(7)
+        self.volta(minuto=90), self.volta(minuto=90)
+        self.assertEqual(self.placas(), {})                                # não sabe separar: não adivinha
+        self.resp = self.com_placa(7, [(2, 5)])
+        self.volta(minuto=90), self.volta(minuto=90)
+        self.assertEqual(self.placas(), {"FT": 5})                         # a narração diz de que tempo é
+
+    def test_placa_da_espn_nao_e_trocada(self):
+        canto_limite.NARRACAO[7] = {"lances": [], "placa": {"FT": (4, 1.0)}}
+        self.resp = self.com_placa(9, [(1, 1), (2, 8)])
+        self.volta(minuto=90), self.volta(minuto=90)
+        self.assertEqual(self.placas(), {"FT": 4})
+
+    def test_placa_mesmo_sem_estatistica(self):
+        self.resp = dict(self.com_placa(3), statistics=[])
+        self.volta(minuto=45), self.volta(minuto=45)
+        self.assertEqual(self.placas(), {"1T": 3})
+
+    def test_placa_que_nao_chega_pergunta_a_espn(self):
+        self.volta(minuto=89), self.volta(minuto=89), self.volta(minuto=89)
+        antes = len(self.espn)
+        for m in (90, 90, 91, 91):
+            self.volta(minuto=m)
+        self.assertEqual(len(self.espn), antes)
+        for m in (92, 92, 93, 93):
+            self.volta(minuto=m)
+        self.assertIn(len(self.espn) - antes, (1, 2))
+
     def test_monitor(self):
         e = dict(E, liveData={"score": {"home": "1", "away": "0"}, "statistics": {"football": {"home": {"corners": 6}, "away": {"corners": 1}}}})
         with mock.patch.object(aovivo, "HIST", {}), mock.patch.object(aovivo, "CFG_SOMBRA", CFG), mock.patch.object(aovivo, "_espn_stats", lambda *a: self.ficha()):

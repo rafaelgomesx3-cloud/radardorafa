@@ -37,7 +37,7 @@ def _mais(campo, n=1):
 
 def _jogo(i):
     return JOGOS.setdefault(str(i), {"id": None, "procura": 0.0, "tent": 0, "tarefa": None, "pedido": -1e9, "bom": None, "t_bom": -1e9, "menor": False,
-                                     "atras": None, "duvida": -1e9, "espn": -1e9, "n_duvida": 0, "narr": -1e9, "visto": time.monotonic(), "reserva": None, "ler_espn": None})
+                                     "atras": None, "duvida": -1e9, "espn": -1e9, "n_duvida": 0, "narr": -1e9, "visto": time.monotonic(), "reserva": None, "ler_espn": None, "acr1": None})
 
 
 def _buscar(j, ev):
@@ -51,7 +51,27 @@ def _buscar(j, ev):
             j["tent"] += 1
             j["procura"] = time.monotonic() + (120 if j["tent"] < 3 else 1800)  # nome ou jogo que ela não tem: não insiste
             return None
-    return sportsapi.stats(sportsapi.pegar(f"/games/{j['id']}/details?sport=football"))
+    d = sportsapi.pegar(f"/games/{j['id']}/details?sport=football")
+    return sportsapi.stats(d), sportsapi.acrescimos(d), time.monotonic()
+
+
+def _placa(j, i, minuto, acr, visto):
+    """A placa vista pela SportsAPI vale como a da ESPN: fica a que chegar primeiro. O acréscimo dela vem somado: o do fim desconta o do 1º tempo."""
+    import canto_limite
+    narrados, soma = acr
+    if soma is not None and minuto < 80:
+        j["acr1"] = soma                       # até aqui só pode ser o do 1º tempo
+    placas = canto_limite.NARRACAO.setdefault(i, {"lances": [], "placa": {}})["placa"]
+    um = narrados.get("1T") or j["acr1"] or placas.get("1T", (None,))[0]
+    t = "1T" if 44 <= minuto <= 50 else "FT" if minuto >= 89 else None
+    if not t or t in placas:
+        return
+    n = narrados.get(t)
+    if n is None and soma is not None:
+        n = soma if t == "1T" else soma - um if um is not None else None   # sem saber o do 1º tempo, não adivinha
+    if n and 0 < n <= 20:
+        placas[t] = (min(n, 12), visto)
+        _mais("placa vista pela SportsAPI")
 
 
 def _aceitar(cfg, j, r, uni, agora):
@@ -87,7 +107,12 @@ def _fim_de_tempo(cfg, i, j, minuto, uni, agora):
     t = "1T" if 30 <= minuto <= 46 else "FT" if 78 <= minuto <= 96 else None
     if not t or t in canto_limite.NARRACAO.get(i, {}).get("placa", {}):
         return False  # placa vista: não precisa mais
-    perto = minuto >= canto_limite.MIN_FIM[t] - 2
+    fim = canto_limite.MIN_FIM[t]
+    perto = minuto >= fim - 2
+    if agora - j["t_bom"] <= 90:  # SportsAPI em dia: a placa vem dela, e da ESPN só interessam as paradas, que contam até o minuto 44/89
+        if fim <= minuto < fim + (1 if t == "1T" else 2):
+            return False          # espera a placa pela SportsAPI; passou disso sem ela, pergunta à ESPN
+        return agora - j["narr"] >= (cfg.get("stats_narracao_perto_seg", 90) if perto else cfg.get("stats_narracao_seg", 300))
     return agora - j["narr"] >= cfg.get("stats_narracao_fim_seg" if perto else "stats_narracao_seg", 45 if perto else 300)
 
 
@@ -98,7 +123,10 @@ def ler(cfg, e, minuto, uni, ler_espn):
     j["ler_espn"] = ler_espn
     if j["tarefa"] and j["tarefa"].done():
         t, j["tarefa"] = j["tarefa"], None
-        _aceitar(cfg, j, t.result(), uni, agora)
+        r = t.result()
+        if r:
+            _placa(j, i, minuto, r[1], r[2])
+        _aceitar(cfg, j, r and r[0], uni, agora)
     if not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= cfg.get("stats_passo_seg", 28):
         j["pedido"] = agora
         j["tarefa"] = _EXEC.submit(_buscar, j, dict(ev))

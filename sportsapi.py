@@ -4,6 +4,7 @@ Mesma proteção do monitor contra bloqueio: 429, ou 3 recusas seguidas, param t
 se volta. 402 (assinatura vencida ou cota do mês no fim) encerra o uso no turno: ACABOU. A chave nunca aparece no log."""
 import json
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -119,6 +120,18 @@ def _num(v, total=False):
         return float(v)
     except ValueError:
         return None
+
+
+def acrescimos(d):
+    """(narrados, somado): {"1T": n, "FT": n} da narração, que vem em 1 de cada 3 leituras, e os minutos anunciados do jogo inteiro, SOMADOS
+    (conferido em 27/12/2026: 1 + 7 = 8 e 1 + 5 = 6), ou None."""
+    fora = {}
+    for c in (d or {}).get("commentary") or []:
+        m = re.search(r"announced (\d+) minutes?", str(c.get("content")).lower())
+        if m and c.get("chapter") in (1, 2):
+            fora["1T" if c["chapter"] == 1 else "FT"] = int(m[1])
+    t = str((((d or {}).get("info") or {}).get("playTime") or {}).get("announcedAddedTime") or "").split(":")[0]
+    return fora, int(t) if t.isdigit() else None
 
 
 CAMPOS = {"chutes": "total_shots", "gol": "shots_on_target", "posse": "possession", "cantos": "corners", "faltas": "fouls", "defesas": "saves",
