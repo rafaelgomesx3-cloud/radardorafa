@@ -113,6 +113,7 @@ jobs:
           STATS_PASTA: ${{ github.workspace }}/.stats/dados
         run: |
           mkdir -p dados
+          [ -d .stats/ao_vivo ] && export VIVO_PASTA="$PWD/.stats/ao_vivo"   # placares vistos pelo monitor (reserva dos resultados do futebol)
           python -c "import base_stats as b; print('base de stats lida:', len(b._ler(next(iter(sorted(b.PASTA.glob('nba/jogos_*.json'), reverse=True)), b.PASTA / 'x'), [])), 'jogos da NBA e', sum(map(len, b.jogos_fut().values())), 'de futebol')" || true
           if [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds --so-publicar"
           elif [ "${{ inputs.escalacao }}" = "true" ]; then FLAGS="--sem-odds --so-publicar --escalacao"

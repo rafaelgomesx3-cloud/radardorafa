@@ -46,6 +46,7 @@ import sincronia
 import sombra_espn
 import turno
 import futebol_perfil
+import gatilho
 from analista import casar
 
 RAIZ = Path(__file__).resolve().parent
@@ -163,6 +164,8 @@ def kambi_totais_ao_vivo(evento_id, foto=False):
     if evento_id in _K_VOLTA:
         return _K_VOLTA[evento_id]
     economia.odds_fut(CFG_SOMBRA, evento_id, foto)  # modo sombra: só anota se esta consulta seria dispensável
+    if not foto:
+        gatilho.odds(evento_id, economia._JOGOS_FUT.get(str(evento_id), True))  # idem, com a The Odds API como gatilho
     _K_VOLTA[evento_id] = _kambi_totais_ao_vivo(evento_id)
     return _K_VOLTA[evento_id]
 
@@ -696,6 +699,7 @@ def checar(cfg, fav, avisados):
     economia.antes_fut(cfg)
     d = coletor._json(KAMBI_LIVE)
     economia.depois_fut(jogos_da_lista(d))
+    gatilho.lista(cfg, d.get("events", []))
     agenda.anotar("futebol", any(_liga_de(e.get("event", {})) for e in d.get("events", [])))
     fotos_cantos.comecar()
     pin = None
@@ -745,6 +749,7 @@ def checar(cfg, fav, avisados):
             perto_gols = P["gols"] if P else {}
             if not P:
                 continue
+            gatilho.pinnacle(ev["id"], "perto", P["gols"])
         else:
             if pin is None:
                 try:
@@ -763,6 +768,7 @@ def checar(cfg, fav, avisados):
                 continue
             pk = cands[0]
             P = pin[pk]
+            gatilho.pinnacle(ev["id"], "copia", P["gols"], P["escanteios"])
             try:
                 fotos_cantos.pinnacle(ev["id"], P)
             except Exception as ex:
@@ -1716,7 +1722,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, placa.ARQ, fotos_cantos.PASTA, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1952,6 +1958,7 @@ def salvar_saude():
     try:
         economia.gravar()
         sombra_espn.gravar()
+        gatilho.gravar()
     except Exception as e:
         print(f"economia (sombra): {e}", flush=True)
 
@@ -2200,6 +2207,7 @@ def main(minutos):
                 al += novas
                 economia.conferir([x[0] for x in al])
                 sombra_espn.conferir([x[0] for x in al])
+                gatilho.conferir([x[0] for x in al])
             except Exception as ex:
                 print(f"confirmação ao vivo: {type(ex).__name__}", flush=True)
             try:
@@ -2248,6 +2256,7 @@ def main(minutos):
                 posse.anotar(cfg, x[0], next((h for i, h in HIST.items() if f"k{i}" == x[0].get("evento_id")), None))
             economia.conferir([x[0] for x in cantos])
             sombra_espn.conferir([x[0] for x in cantos])
+            gatilho.conferir([x[0] for x in cantos])
             canto_limite.marcar(despachar(cfg, cantos, avisados))
         except Exception as ex:
             print(f"canto limite (alerta): {ex}", flush=True)

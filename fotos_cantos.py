@@ -1,17 +1,17 @@
 """Foto por minuto dos cantos ao vivo (futebol das ligas do monitor): cantos, placar, chutes, linhas e odds da Unibet e da
 Pinnacle. Só guarda, não gera nem muda alerta: serve para testar um modelo de cantos contra preços de verdade.
 
-Um arquivo por hora de Brasília (dados/cantos/AAAA-MM-DD/HH.jsonl), 1 linha por jogo e minuto. Quando o jogo acaba, a última
+Um arquivo por hora de Brasília (cantos/AAAA-MM-DD/HH.jsonl, no repositório privado: vivo.py), 1 linha por jogo e minuto. Quando o jogo acaba, a última
 leitura entra de novo com "fim": true (cantos finais). Odds = {linha: [Over, Under]}; null = não consultada nesse minuto."""
 import json
 import time
 from datetime import datetime
-from pathlib import Path
 
 import canto_limite
 import coletor
+import vivo
 
-PASTA = Path(__file__).resolve().parent / "dados" / "cantos"
+PASTA = vivo.PASTA / "cantos"  # repositório privado (vivo.py)
 VISTOS = {}   # evento -> leitura desta volta
 PIN = {}      # evento -> (linhas, idade em segundos, cantos segundo a Pinnacle) desta volta
 ULTIMA = {}   # evento -> última leitura (para a linha final)

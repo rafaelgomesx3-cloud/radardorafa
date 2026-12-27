@@ -10,7 +10,6 @@ Basquete: leria só com aposta de algum valor à vista (ou virada vista no placa
 Resumo: python sombra_espn.py"""
 import json
 import sys
-import time
 from pathlib import Path
 
 import economia

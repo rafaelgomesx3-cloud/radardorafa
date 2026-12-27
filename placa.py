@@ -12,12 +12,12 @@ import math
 import sys
 import time
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 
 import canto_limite
 import espn
+import vivo
 
-ARQ = Path(__file__).resolve().parent / "dados" / "placa.json"
+ARQ = vivo.PASTA / "placa.json"  # repositório privado (vivo.py)
 TAXA = {"gol": {"1T": .0325, "FT": .0399}, "canto": canto_limite.TAXA_ACR}  # por minuto anunciado
 NORMAL = {"1T": .0296, "FT": .0341}  # gols por minuto nos 15 min antes do acréscimo
 PREV_ALTA = canto_limite.ACR_BOM  # previsão alta: 3+ no 1º tempo, 5+ no fim
@@ -32,7 +32,7 @@ def ler():
 
 
 def _salvar(plan):
-    ARQ.parent.mkdir(exist_ok=True)
+    ARQ.parent.mkdir(parents=True, exist_ok=True)
     ARQ.write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
@@ -100,7 +100,7 @@ def rodar(cfg, vistos, prontas, consultar):
         p["leituras"].append(x)
         n += 1
         if nova:
-            print(f"placa (sombra): {p['jogo']} {t} +{p['placa']} | gol @ {x['gol']['odd']} chance {x['gol']['chance']:.0%} | canto @ {x['canto']['odd']} chance {x['canto']['chance']:.0%}", flush=True)
+            print(f"placa (sombra): {p['jogo']} {t} +{p['placa']}", flush=True)  # sem odds: o log é público
     if n:
         _salvar(plan)
     return n
