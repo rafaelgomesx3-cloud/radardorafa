@@ -1,89 +1,5 @@
 {
  "nomes": {
-  "id1100013273720062": [
-   "Utah Jazz",
-   "Indiana Pacers",
-   "2026-12-26T22:00:00.000Z",
-   132
-  ],
-  "id1100013273720064": [
-   "Brooklyn Nets",
-   "New Orleans Pelicans",
-   "2026-12-26T23:00:00.000Z",
-   132
-  ],
-  "id1100013273720066": [
-   "Orlando Magic",
-   "Toronto Raptors",
-   "2026-12-27T00:00:00.000Z",
-   132
-  ],
-  "id1100013273720068": [
-   "Chicago Bulls",
-   "Detroit Pistons",
-   "2026-12-27T01:00:00.000Z",
-   132
-  ],
-  "id1100013273720070": [
-   "Dallas Mavericks",
-   "Phoenix Suns",
-   "2026-12-27T01:00:00.000Z",
-   132
-  ],
-  "id1100013273720072": [
-   "LA Clippers",
-   "Memphis Grizzlies",
-   "2026-12-27T03:30:00.000Z",
-   132
-  ],
-  "id1000003672201796": [
-   "Heart of Midlothian FC",
-   "Hibernian FC",
-   "2026-12-27T12:00:00.000Z",
-   36
-  ],
-  "id1000003872366532": [
-   "RSC Anderlecht",
-   "St. Truidense VV",
-   "2026-12-27T12:30:00.000Z",
-   38
-  ],
-  "id1000001772221518": [
-   "Coventry City",
-   "Chelsea FC",
-   "2026-12-27T14:00:00.000Z",
-   17
-  ],
-  "id1000003872366534": [
-   "KRC Genk",
-   "Lommel SK",
-   "2026-12-27T15:00:00.000Z",
-   38
-  ],
-  "id1000023872531102": [
-   "Santa Clara Azores",
-   "Estrela Amadora",
-   "2026-12-27T15:30:00.000Z",
-   238
-  ],
-  "id1000001772221530": [
-   "Manchester United",
-   "Nottingham Forest",
-   "2026-12-27T16:30:00.000Z",
-   17
-  ],
-  "id1000003872366542": [
-   "KAA Gent",
-   "Royal Antwerp FC",
-   "2026-12-27T17:30:00.000Z",
-   38
-  ],
-  "id1000003872366528": [
-   "Yellow-Red KV Mechelen",
-   "SV Zulte Waregem",
-   "2026-12-27T18:15:00.000Z",
-   38
-  ],
   "id1000001772221520": [
    "Crystal Palace",
    "Arsenal FC",
@@ -161,11 +77,53 @@
    "Memphis Grizzlies",
    "2026-12-28T02:00:00.000Z",
    132
+  ],
+  "id1000023872531096": [
+   "Maritimo Madeira",
+   "SC Braga",
+   "2026-12-28T18:00:00.000Z",
+   238
+  ],
+  "id1000023872531094": [
+   "Gil Vicente Barcelos",
+   "FC Arouca",
+   "2026-12-28T18:45:00.000Z",
+   238
+  ],
+  "id1000023872531100": [
+   "FC Porto",
+   "Nacional da Madeira",
+   "2026-12-28T20:45:00.000Z",
+   238
+  ],
+  "id1100013273720100": [
+   "Toronto Raptors",
+   "New Orleans Pelicans",
+   "2026-12-29T00:30:00.000Z",
+   132
+  ],
+  "id1100013273720102": [
+   "Boston Celtics",
+   "Cleveland Cavaliers",
+   "2026-12-29T01:00:00.000Z",
+   132
+  ],
+  "id1100013273720104": [
+   "Phoenix Suns",
+   "Golden State Warriors",
+   "2026-12-29T02:00:00.000Z",
+   132
+  ],
+  "id1100013273720106": [
+   "Denver Nuggets",
+   "Minnesota Timberwolves",
+   "2026-12-29T03:30:00.000Z",
+   132
   ]
  },
  "nomes_ate": {
-  "10": "2026-12-28T08:37:58Z",
-  "11": "2026-12-28T08:37:58Z"
+  "10": "2026-12-29T06:38:30Z",
+  "11": "2026-12-29T06:38:30Z"
  },
  "odds": [
   {
@@ -1395,16 +1353,16 @@
    "stake": 100,
    "detectada": "2026-12-27T15:08:20+00:00",
    "na_planilha": false,
-   "vezes": 6,
+   "vezes": 7,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
    "revisao": "2026-12-27T15:08:20+00:00",
-   "ultima": "2026-12-27T18:08:49+00:00",
-   "odd_ultima": 1.68,
-   "ev_ultima": -0.023,
-   "clv": 0.041
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 1.67,
+   "ev_ultima": -0.0497,
+   "clv": 0.0186
   },
   {
    "evento_id": "k1028754318",
@@ -1424,16 +1382,16 @@
    "stake": 100,
    "detectada": "2026-12-27T15:08:20+00:00",
    "na_planilha": false,
-   "vezes": 6,
+   "vezes": 7,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
    "revisao": "2026-12-27T15:08:20+00:00",
-   "ultima": "2026-12-27T18:08:49+00:00",
-   "odd_ultima": 1.78,
-   "ev_ultima": -0.0287,
-   "clv": 0.0368
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 1.77,
+   "ev_ultima": -0.0586,
+   "clv": 0.0106
   },
   {
    "evento_id": "k1028754308",
@@ -1453,16 +1411,16 @@
    "stake": 100,
    "detectada": "2026-12-27T15:08:20+00:00",
    "na_planilha": false,
-   "vezes": 6,
+   "vezes": 7,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
    "revisao": "2026-12-27T15:08:20+00:00",
-   "ultima": "2026-12-27T18:08:49+00:00",
-   "odd_ultima": 1.98,
-   "ev_ultima": -0.1046,
-   "clv": -0.1543
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 1.97,
+   "ev_ultima": -0.1031,
+   "clv": -0.1486
   },
   {
    "evento_id": "k1028754308",
@@ -1512,15 +1470,15 @@
    "stake": 100,
    "detectada": "2026-12-27T15:38:29+00:00",
    "na_planilha": true,
-   "vezes": 5,
+   "vezes": 6,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
-   "ultima": "2026-12-27T18:08:49+00:00",
-   "odd_ultima": 1.9,
-   "ev_ultima": -0.05,
-   "clv": -0.05
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 1.89,
+   "ev_ultima": -0.0461,
+   "clv": -0.041
   },
   {
    "evento_id": "k1028754328",
@@ -1540,16 +1498,16 @@
    "stake": 100,
    "detectada": "2026-12-27T15:38:29+00:00",
    "na_planilha": false,
-   "vezes": 5,
+   "vezes": 6,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
    "revisao": "2026-12-27T15:38:29+00:00",
-   "ultima": "2026-12-27T18:08:49+00:00",
+   "ultima": "2026-12-27T18:38:30+00:00",
    "odd_ultima": 2.02,
-   "ev_ultima": -0.0723,
-   "clv": -0.0723
+   "ev_ultima": -0.0638,
+   "clv": -0.0638
   },
   {
    "evento_id": "k1028754328",
@@ -1569,16 +1527,16 @@
    "stake": 100,
    "detectada": "2026-12-27T15:38:29+00:00",
    "na_planilha": false,
-   "vezes": 5,
+   "vezes": 6,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
    "revisao": "2026-12-27T15:38:29+00:00",
-   "ultima": "2026-12-27T18:08:49+00:00",
-   "odd_ultima": 1.79,
-   "ev_ultima": -0.0283,
-   "clv": -0.0283
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 1.77,
+   "ev_ultima": -0.0336,
+   "clv": -0.0227
   },
   {
    "evento_id": "k1028754339",
@@ -1656,16 +1614,16 @@
    "stake": 100,
    "detectada": "2026-12-27T15:38:29+00:00",
    "na_planilha": false,
-   "vezes": 5,
+   "vezes": 6,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
    "revisao": "2026-12-27T15:38:29+00:00",
-   "ultima": "2026-12-27T18:08:49+00:00",
-   "odd_ultima": 1.82,
-   "ev_ultima": -0.0648,
-   "clv": 0.1459
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 1.83,
+   "ev_ultima": -0.0763,
+   "clv": 0.1256
   },
   {
    "evento_id": "k1028754332",
@@ -1685,15 +1643,15 @@
    "stake": 100,
    "detectada": "2026-12-27T16:08:05+00:00",
    "na_planilha": false,
-   "vezes": 4,
+   "vezes": 5,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
    "revisao": "2026-12-27T16:08:05+00:00",
-   "ultima": "2026-12-27T18:08:49+00:00",
-   "odd_ultima": 1.72,
-   "ev_ultima": -0.0254,
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 1.73,
+   "ev_ultima": -0.0197,
    "clv": 0.037
   },
   {
@@ -1719,7 +1677,8 @@
    "resultado": "pendente",
    "lucro": 0,
    "lucro_unidade": 0,
-   "revisao": "2026-12-27T18:08:49+00:00"
+   "revisao": "2026-12-27T18:08:49+00:00",
+   "entrou_depois": true
   },
   {
    "evento_id": "k1028754323",
@@ -1739,11 +1698,15 @@
    "stake": 100,
    "detectada": "2026-12-27T18:08:49+00:00",
    "na_planilha": false,
-   "vezes": 1,
+   "vezes": 2,
    "placar": "",
    "resultado": "pendente",
    "lucro": 0,
-   "lucro_unidade": 0
+   "lucro_unidade": 0,
+   "ultima": "2026-12-27T18:38:30+00:00",
+   "odd_ultima": 2.6,
+   "ev_ultima": -0.0293,
+   "clv": 0.0454
   }
  ]
 }
