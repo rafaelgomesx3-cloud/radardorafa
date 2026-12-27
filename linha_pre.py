@@ -37,6 +37,12 @@ def guardar(evento, inicio, spreads):
         print(f"linha pré-jogo: {type(e).__name__} {e}", flush=True)
 
 
+def pinnacle(evento):
+    """Vantagem do mandante no handicap da Pinnacle guardado antes do jogo, ou None. Na NBA vale quando a ESPN não é lida (fonte_nba.py)."""
+    v = _ler().get(str(evento))
+    return v["linha"] if v and abs(v.get("linha", 99)) <= 25 else None
+
+
 def calcular(jogos):
     """(mando, {time: (força, jogos)}): diferença do placar = mando + força da casa - força de fora, puxada para zero com poucos jogos."""
     difs = [(j[1], j[2], sum(j[3]) - sum(j[4])) for j in jogos]

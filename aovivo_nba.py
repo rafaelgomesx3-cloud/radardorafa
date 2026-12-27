@@ -22,6 +22,7 @@ import contexto
 import nba_perfil
 import linhas_nba
 import odd_alta
+import fonte_nba
 import linha_pre
 import projecao as proj_sombra
 import economia
@@ -345,7 +346,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if e["id"] not in PRE_TOTAL and tot_pin:
             PRE_TOTAL[e["id"]] = tot_pin  # linha do 1º momento visto = expectativa de pontos
         try:
-            esp = _espn(e) if liga == "nba" else None
+            esp = None if liga != "nba" else fonte_nba.ler(cfg, e, dec, pc, pf) if fonte_nba.ligado(cfg) else _espn(e)
         except Exception:
             esp = None
         if esp and esp.get("linha_pre"):
@@ -421,7 +422,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 pass
         # ---- REMONTADA: handicap (ou vencedor), sem o filtro da projeção (ela sempre fica contra quem está atrás); stake mínimo
         rem = remontada(cfg, e["id"], dec, pc - pf, TOT, esp)
-        if liga == "nba":
+        if liga == "nba" and not fonte_nba.ligado(cfg):
             _sombra(cfg, e["id"], dec, pc - pf, TOT, esp, rem, cands)
         n_rem = nec.get(rem[0]) if rem else None
         chave_rem = f"nba|{e['id']}|remontada"
