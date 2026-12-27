@@ -1,12 +1,13 @@
 {
  "dia": "2026-12-27",
- "usadas": 29,
+ "usadas": 32,
  "futebol": 1,
  "jogos": {
   "k1028072765": 1,
   "k1028754332": 3,
   "k1028754317": 2,
-  "k1028754335": 1
+  "k1028754335": 1,
+  "k1028754339": 1
  },
  "log": [
   {
@@ -1191,6 +1192,19 @@
    "ev_novo": -0.0366,
    "idade_nova": 12,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-27T23:39:48",
+   "esporte": "Basquete",
+   "jogo": "Miami Heat x Charlotte Hornets",
+   "mercado": "spreads",
+   "selecao": "Miami Heat -12.5",
+   "odd": 1.83,
+   "ev_velho": 0.0718,
+   "idade_velha": 217,
+   "ev_novo": -0.1731,
+   "idade_nova": 3,
+   "alertou": false
   }
  ],
  "acomp": {
@@ -1231,6 +1245,6 @@
   }
  },
  "lote": {
-  "basketball_nba": 6
+  "basketball_nba": 8
  }
 }
