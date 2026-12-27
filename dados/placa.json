@@ -12276,5 +12276,115 @@
    }
   ],
   "resultado": "pendente"
+ },
+ {
+  "evento_id": "k1028072751",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "jogo": "Coventry City x Chelsea",
+  "casa_time": "Coventry City",
+  "fora_time": "Chelsea",
+  "inicio": "2026-12-27T14:00:00Z",
+  "tempo": "FT",
+  "placa": null,
+  "leituras": [
+   {
+    "hora": "2026-12-27T15:35:21",
+    "min": 78,
+    "resta": 17.5,
+    "seg_da_placa": null,
+    "previsto": 5.5,
+    "gol": {
+     "ate": 4,
+     "odd": null,
+     "chance": 0.467,
+     "ev": null
+    },
+    "canto": {
+     "ate": 3,
+     "odd": null,
+     "chance": 0.844,
+     "ev": null
+    }
+   },
+   {
+    "hora": "2026-12-27T15:36:28",
+    "min": 79,
+    "resta": 17.8,
+    "seg_da_placa": null,
+    "previsto": 6.8,
+    "gol": {
+     "ate": 4,
+     "odd": 2.17,
+     "chance": 0.476,
+     "ev": 0.033
+    },
+    "canto": {
+     "ate": 3,
+     "odd": 1.15,
+     "chance": 0.859,
+     "ev": -0.013
+    }
+   },
+   {
+    "hora": "2026-12-27T15:37:37",
+    "min": 80,
+    "resta": 16.7,
+    "seg_da_placa": null,
+    "previsto": 6.7,
+    "gol": {
+     "ate": 4,
+     "odd": 2.3,
+     "chance": 0.456,
+     "ev": 0.048
+    },
+    "canto": {
+     "ate": 3,
+     "odd": 1.18,
+     "chance": 0.843,
+     "ev": -0.005
+    }
+   },
+   {
+    "hora": "2026-12-27T15:38:41",
+    "min": 81,
+    "resta": 15.8,
+    "seg_da_placa": null,
+    "previsto": 6.8,
+    "gol": {
+     "ate": 4,
+     "odd": 2.43,
+     "chance": 0.439,
+     "ev": 0.067
+    },
+    "canto": {
+     "ate": 3,
+     "odd": 1.22,
+     "chance": 0.827,
+     "ev": 0.009
+    }
+   },
+   {
+    "hora": "2026-12-27T15:39:46",
+    "min": 82,
+    "resta": 14.7,
+    "seg_da_placa": null,
+    "previsto": 6.7,
+    "gol": {
+     "ate": 4,
+     "odd": 2.5,
+     "chance": 0.417,
+     "ev": 0.043
+    },
+    "canto": {
+     "ate": 3,
+     "odd": 1.26,
+     "chance": 0.799,
+     "ev": 0.007
+    }
+   }
+  ],
+  "resultado": "pendente"
  }
 ]
