@@ -146,7 +146,12 @@ class NBA(unittest.TestCase):
         self.assertEqual(self.ler()["fonte"], "placar")
 
     def test_botao_desligado(self):
-        self.assertFalse(fn.ligado(json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))))
+        self.assertTrue(fn.ligado(CFG))
+        self.assertFalse(fn.ligado(dict(CFG, stats_fonte="espn")))
+        with mock.patch.object(sportsapi, "chave", lambda: ""):
+            self.assertFalse(fn.ligado(CFG))          # sem a chave: ESPN, como antes
+        with mock.patch.object(sportsapi, "ACABOU", [True]):
+            self.assertFalse(fn.ligado(CFG))          # assinatura vencida: idem
 
 
 if __name__ == "__main__":

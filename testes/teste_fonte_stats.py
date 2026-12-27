@@ -60,9 +60,10 @@ class Fonte(unittest.TestCase):
         p = dict({"esporte": "Futebol", "evento_id": "k7", "tipo": "Gols", "mercado": "totals", "selecao": "Over 2.5"}, **k)
         return fs.confirmar(CFG, [(p, ["m"])], lambda i, e: self.corr.append((i, e)))
 
-    def test_desligado_por_padrao(self):
+    def test_botao_desligado_volta_a_espn(self):
         real = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(real["stats_fonte"], "espn")
+        self.assertEqual(real["stats_fonte"], "sportsapi")   # ligada em 27/12/2026 a pedido do usuário
+        real["stats_fonte"] = "espn"
         self.assertFalse(fs.ligado(real))
         al = [({"esporte": "Futebol"}, [])]
         self.assertEqual(fs.confirmar(real, al, None), (al, []))
