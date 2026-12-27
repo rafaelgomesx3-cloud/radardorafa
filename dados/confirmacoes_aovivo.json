@@ -1,6 +1,6 @@
 {
  "dia": "2026-12-26",
- "usadas": 39,
+ "usadas": 40,
  "futebol": 6,
  "jogos": {
   "k1028142887": 1,
@@ -10,7 +10,8 @@
   "k1028754279": 1,
   "k1028072757": 1,
   "k1028072763": 1,
-  "k1028754251": 4
+  "k1028754251": 4,
+  "k1028754258": 1
  },
  "log": [
   {
@@ -1090,6 +1091,19 @@
    "idade_velha": 205,
    "ev_novo": -0.1303,
    "idade_nova": 8,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-27T00:26:51",
+   "esporte": "Basquete",
+   "jogo": "Orlando Magic x Toronto Raptors",
+   "mercado": "totals",
+   "selecao": "Over 211.5",
+   "odd": 1.9,
+   "ev_velho": 0.0657,
+   "idade_velha": 821,
+   "ev_novo": null,
+   "idade_nova": null,
    "alertou": false
   }
  ],
