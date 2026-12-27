@@ -131,6 +131,7 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
 .senha{position:relative}.senha input{padding-right:84px}
 .olho{position:absolute;right:4px;top:4px;bottom:4px;width:auto;margin:0;padding:0 10px;background:none;color:#1f4f9e;font-size:.8rem}
 .erro{color:#ffb4a8;font-size:.88rem;min-height:1.2em;margin-top:10px;text-align:center}
+.rodape{margin:18px 0 0;font-size:.75rem;color:rgba(255,255,255,.6)}
 </style></head><body><main class="card">
 <h1>📡 Radar do Rafa</h1>
 <form id="f" autocomplete="on">
@@ -139,7 +140,7 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
 <label class="lembrar"><input type="checkbox" id="lem" checked> Manter conectado neste aparelho</label>
 <p class="nota">Desmarcado, a sessão termina após 30 minutos sem uso.</p>
 <button id="b" type="submit">Entrar</button><div class="erro" id="e" role="alert"></div></form>
-</main>
+<p class="rodape">Página sem fins lucrativos</p></main>
 <script>
 (()=>{const q=i=>document.getElementById(i),te=new TextEncoder(),b=q("b"),e=q("e"),p=q("p");
 q("olho").onclick=()=>{const v=p.type==="password";p.type=v?"text":"password";q("olho").textContent=v?"Esconder":"Mostrar";q("olho").setAttribute("aria-pressed",v)};

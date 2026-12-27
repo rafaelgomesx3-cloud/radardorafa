@@ -66,6 +66,7 @@
   .cel td[data-l="Início"], .cel td[data-l="Alerta"], .cel td[data-l="Liga"] { font-size:12px; color:var(--mut) }
   .cel td[data-l="Liga"] { grid-column:span 2; text-align:right } .cel td.jg, .cel td.ap, .cel td[colspan] { grid-column:1/-1 }
   .cel td.jg { font-weight:600; font-size:15px } .cel td.jg .pill { font-weight:400 }
+  footer { padding:6px 20px 22px; text-align:center; font-size:12px; color:var(--mut) } footer p { margin:0 }
 </style>
 </head>
 <body>
@@ -110,6 +111,7 @@
   <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. A página abre com os jogos de hoje; para ver dias anteriores, use o filtro de dias. O total no topo soma todos os dias. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
   </div>
 </main>
+<footer><p>Página sem fins lucrativos</p></footer>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct = (x, d=1) => (x*100).toFixed(d).replace(".", ",") + "%", brl = x => "R$ " + Number(x).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
