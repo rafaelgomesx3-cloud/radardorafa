@@ -25,5 +25,6 @@ jobs:
           python-version: "3.12"
       - env:
           MINUTOS: ${{ inputs.minutos }}
-          NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}   # aviso na hora do bloqueio
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}         # e-mail só ao dono (aviso_dono.py)
+          AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
         run: python medir_espn.py "$MINUTOS"

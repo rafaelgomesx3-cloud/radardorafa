@@ -5,7 +5,7 @@ disfarçar a origem (outro IP, proxy ou navegador trocado).
   1. cópia: a mesma página não é pedida de novo enquanto vale (a liquidação pedia o placar uma vez por APOSTA, não por jogo);
   2. ritmo: intervalo mínimo entre consultas, mesmo com várias tarefas ao mesmo tempo;
   3. descanso: 429 na hora, ou 3 recusas seguidas, param tudo por 10, 20, 40 e até 60 min; depois, uma consulta só decide se volta;
-  4. contagem: entra na saúde das fontes, junto com a Pinnacle e a Unibet (com quantos bloqueios e quantos minutos), e gera um aviso (push).
+  4. contagem: entra na saúde das fontes, junto com a Pinnacle e a Unibet (com quantos bloqueios e quantos minutos), e gera um aviso por e-mail.
 No PC (fora do GitHub) o limite é mais duro: 1 consulta por segundo, 300 por dia e 24 h de descanso na 1ª recusa."""
 import json
 import os

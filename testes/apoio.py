@@ -12,7 +12,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(RAIZ))
 os.chdir(RAIZ)
-for _k in ("ODDS_API_KEY", "ODDSPAPI_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY", "GROQ_API_KEY", "GITHUB_TOKEN", "NTFY_TOPICO", "STATS_PASTA", "BALLDONTLIE_KEY"):
+for _k in ("ODDS_API_KEY", "ODDSPAPI_KEY", "TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID", "GEMINI_API_KEY", "GROQ_API_KEY", "GITHUB_TOKEN", "NTFY_TOPICO", "STATS_PASTA", "BALLDONTLIE_KEY", "RESEND_KEY", "AVISO_EMAIL"):
     os.environ.pop(_k, None)  # um teste nunca usa chave de verdade
 
 try:

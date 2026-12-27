@@ -50,6 +50,8 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}         # e-mail só ao dono (aviso_dono.py)
+          AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}   # resultados da NBA
           GH_TOKEN: ${{ github.token }}
