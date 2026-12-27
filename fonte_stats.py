@@ -1,0 +1,186 @@
+"""De onde vêm as estatísticas do futebol ao vivo (pedidos do usuário, 27/12/2026): 1º SportsAPI; 2º as stats da Unibet (não as odds), que já vêm
+de graça na lista ao vivo; 3º a ESPN, só em último caso e o mínimo possível. Só jogo das nossas ligas entra aqui (aovivo.checar já filtra).
+
+Botão: "stats_fonte" em config.json. "espn" (padrão) = tudo como antes; "sportsapi" = esta ordem. Sem chave ou com a assinatura vencida, volta à ESPN.
+
+  - leitura vazia: vale a última boa por até stats_validade_seg; nada é consultado a mais;
+  - escanteios, placar e expulsão: mandam os da Unibet. A SportsAPI atrás deles por mais de stats_atraso_max_seg = dado parado, em dúvida;
+  - chutes ou chutes no gol que diminuem: espera a leitura seguinte com o número anterior; se continuar menor, aceita e marca a dúvida;
+  - a ESPN só é lida: (a) para tirar a dúvida quando um alerta depende dela (confirmar), com intervalo e teto por jogo e por dia; (b) com a
+    SportsAPI fora do ar ou sem o jogo, em ritmo lento; (c) no fim de cada tempo, para o canto limite: só ela traz as paradas do jogo."""
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+import coletor
+import sportsapi
+
+ARQ = Path(__file__).parent / "dados" / "fonte_stats.json"
+_EXEC = ThreadPoolExecutor(8)      # a SportsAPI leva até 5 s por jogo: lê ao lado, sem segurar a volta
+JOGOS = {}
+_DIAS = {}
+_CONTA = {"dia": None, "n": 0}     # consultas à ESPN para tirar dúvida, no dia
+FILTRO = "stats em dúvida"
+COMPARA = ("chutes_c", "chutes_f", "gol_c", "gol_f")
+
+
+def ligado(cfg):
+    return cfg.get("stats_fonte", "espn") == "sportsapi" and sportsapi.disponivel()
+
+
+def _mais(campo, n=1):
+    g = _DIAS.setdefault(f"{datetime.now(coletor.TZ_BR):%Y-%m-%d}", {})
+    g[campo] = g.get(campo, 0) + n
+
+
+def _jogo(i):
+    return JOGOS.setdefault(str(i), {"id": None, "procura": 0.0, "tent": 0, "tarefa": None, "pedido": -1e9, "bom": None, "t_bom": -1e9, "menor": False,
+                                     "atras": None, "duvida": -1e9, "espn": -1e9, "n_duvida": 0, "narr": -1e9, "visto": time.monotonic(), "reserva": None, "ler_espn": None})
+
+
+def _buscar(j, ev):
+    if not j["id"]:
+        if time.monotonic() < j["procura"]:
+            return None
+        j["id"] = sportsapi.achar(ev["homeName"], ev["awayName"], ev["start"])
+        if not j["id"]:
+            if sportsapi.em_descanso():
+                return None
+            j["tent"] += 1
+            j["procura"] = time.monotonic() + (120 if j["tent"] < 3 else 1800)  # nome ou jogo que ela não tem: não insiste
+            return None
+    return sportsapi.stats(sportsapi.pegar(f"/games/{j['id']}/details?sport=football"))
+
+
+def _aceitar(cfg, j, r, uni, agora):
+    """Leitura nova da SportsAPI contra a anterior e contra a Unibet."""
+    if not r:
+        return _mais("leituras vazias")
+    _mais("leituras")
+    b = j["bom"]
+    if b and any(r[k] < b[k] for k in COMPARA):
+        if not j["menor"]:
+            j["menor"] = True
+            return _mais("número voltou atrás: esperou a leitura seguinte")
+        j["duvida"] = agora
+        _mais("número voltou atrás e ficou: em dúvida")
+    j["menor"] = False
+    # atraso existe nas duas: só é dúvida se a SportsAPI ficar para trás da Unibet por muito tempo
+    pares = [(uni.get(k), r.get(k)) for k in ("cantos_c", "cantos_f", "gols", "verm")]
+    if any(u is not None and s is not None and s < u for u, s in pares):
+        j["atras"] = j["atras"] or agora
+        if agora - j["atras"] > cfg.get("stats_atraso_max_seg", 150):
+            j["duvida"] = agora
+            _mais("atrás da Unibet por muito tempo: em dúvida")
+    else:
+        j["atras"] = None
+    j.update(bom=r, t_bom=agora)
+
+
+def _fim_de_tempo(cfg, i, j, minuto, uni, agora):
+    """Hora de ler a narração da ESPN para o canto limite? Uma leitura traz todas as paradas do tempo: poucas bastam."""
+    import canto_limite
+    if not cfg.get("canto_limite", True) or uni.get("verm") or (uni.get("dif") or 0) >= 3:
+        return False  # expulsão ou jogo decidido: o canto limite não entra
+    t = "1T" if 30 <= minuto <= 46 else "FT" if 78 <= minuto <= 96 else None
+    if not t or t in canto_limite.NARRACAO.get(i, {}).get("placa", {}):
+        return False  # placa vista: não precisa mais
+    perto = minuto >= canto_limite.MIN_FIM[t] - 2
+    return agora - j["narr"] >= cfg.get("stats_narracao_fim_seg" if perto else "stats_narracao_seg", 45 if perto else 300)
+
+
+def ler(cfg, e, minuto, uni, ler_espn):
+    """As estatísticas do jogo no formato de aovivo._espn_stats, ou None. uni: cantos, gols, diferença do placar e vermelhos da Unibet. ler_espn(): a ficha da ESPN."""
+    ev, agora = e["event"], time.monotonic()
+    i, j = ev["id"], _jogo(ev["id"])
+    j["ler_espn"] = ler_espn
+    if j["tarefa"] and j["tarefa"].done():
+        t, j["tarefa"] = j["tarefa"], None
+        _aceitar(cfg, j, t.result(), uni, agora)
+    if not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= cfg.get("stats_passo_seg", 28):
+        j["pedido"] = agora
+        j["tarefa"] = _EXEC.submit(_buscar, j, dict(ev))
+    esp = None
+    if _fim_de_tempo(cfg, i, j, minuto, uni, agora):
+        j["narr"] = agora
+        _mais("ESPN: fim de tempo (canto limite)")
+        esp = j["reserva"] = _espn(j, agora)
+    if agora - j["t_bom"] <= cfg.get("stats_validade_seg", 180):
+        return {k: v for k, v in j["bom"].items() if k not in ("gols", "verm", "cantos_c", "cantos_f")}  # esses são sempre os da Unibet
+    if esp:
+        return esp
+    fora = sportsapi.em_descanso() or j["tent"] >= 2 or agora - max(j["t_bom"], j["visto"]) > cfg.get("stats_validade_seg", 180)
+    if fora and agora - j["espn"] >= cfg.get("stats_reserva_seg", 90):
+        _mais("ESPN: SportsAPI fora do ar ou sem o jogo")
+        j["reserva"] = _espn(j, agora)
+    return j["reserva"] if agora - j["espn"] < 180 else None
+
+
+def _espn(j, agora):
+    j["espn"] = agora
+    try:
+        return j["ler_espn"]()
+    except Exception as ex:
+        print(f"ESPN (último caso): {type(ex).__name__}", flush=True)
+        return None
+
+
+def _pode_duvida(cfg, j, agora):
+    dia = f"{datetime.now(coletor.TZ_BR):%Y-%m-%d}"
+    if _CONTA["dia"] != dia:
+        _CONTA.update(dia=dia, n=0)
+    return j["n_duvida"] < cfg.get("stats_duvida_max_jogo", 4) and _CONTA["n"] < cfg.get("stats_duvida_max_dia", 60) and agora - j["espn"] >= cfg.get("stats_duvida_seg", 120)
+
+
+def confirmar(cfg, al, corrigir):
+    """Antes do envio: alerta de futebol com as stats em dúvida pergunta à ESPN, uma vez. Bateu (diferença de até 1): sai. Não bateu: segura, corrige
+    os números e a próxima volta refaz a conta. Sem resposta da ESPN: segura. Devolve (alertas, segurados)."""
+    if not ligado(cfg):
+        return al, []
+    sai, segura, vistos = [], [], {}
+    for p, msg in al:
+        i, agora = str(p["evento_id"]).lstrip("k"), time.monotonic()
+        j = JOGOS.get(i)
+        if p.get("esporte") != "Futebol" or p.get("tipo") == "Canto limite" or not j or agora - j["duvida"] > cfg.get("stats_duvida_dura_seg", 300):
+            sai.append((p, msg))
+            continue
+        if i not in vistos:
+            esp = None
+            if _pode_duvida(cfg, j, agora):
+                j["n_duvida"] += 1
+                _CONTA["n"] += 1
+                _mais("ESPN: tirar dúvida de um alerta")
+                esp = _espn(j, agora)
+            vistos[i] = bool(esp) and all(abs(esp[k] - j["bom"][k]) <= 1 for k in COMPARA)
+            if esp:
+                j["duvida"] = -1e9
+                if not vistos[i]:
+                    j.update(bom={**j["bom"], **esp}, t_bom=agora, menor=False)
+                    corrigir(i, esp)
+        if vistos[i]:
+            sai.append((dict(p, stats_conferidas="ESPN"), msg))
+        else:
+            _mais("alerta segurado por dúvida nas stats")
+            segura.append((p, msg))
+    return sai, segura
+
+
+def gravar():
+    if not _DIAS:
+        return
+    try:
+        d = json.loads(ARQ.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        d = {}
+    for dia, g in _DIAS.items():
+        for k, n in g.items():
+            d.setdefault(dia, {})[k] = d.get(dia, {}).get(k, 0) + n
+    ARQ.write_text(json.dumps({k: d[k] for k in sorted(d)[-30:]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    _DIAS.clear()
+
+
+if __name__ == "__main__":
+    for dia_, g_ in json.loads(ARQ.read_text(encoding="utf-8")).items() if ARQ.exists() else ():
+        print(dia_, *(f"  {k}: {n}" for k, n in sorted(g_.items())), sep="\n")

@@ -44,6 +44,7 @@ import placa
 import posse
 import sincronia
 import sombra_espn
+import fonte_stats
 import turno
 import futebol_perfil
 import gatilho
@@ -258,7 +259,15 @@ def registrar_momento(e, liga_nome, minuto):
     h, a = st.get("home") or {}, st.get("away") or {}
     snap = {"cantos_c": h.get("corners"), "cantos_f": a.get("corners"), "verm_c": h.get("redCards", 0), "verm_f": a.get("redCards", 0)}
     try:
-        esp = _espn_stats(e, liga_nome)
+        if fonte_stats.ligado(CFG_SOMBRA):  # SportsAPI primeiro, stats da Unibet para conferir, ESPN em último caso
+            sc = (e.get("liveData") or {}).get("score") or {}
+            gols = [int(sc[k]) for k in ("home", "away") if str(sc.get(k, "")).isdigit()]
+            uni = {"cantos_c": snap["cantos_c"], "cantos_f": snap["cantos_f"], "gols": sum(gols) if len(gols) == 2 else None,
+                   "dif": abs(gols[0] - gols[1]) if len(gols) == 2 else None, "verm": (snap["verm_c"] or 0) + (snap["verm_f"] or 0)}
+            snap.update(fonte_stats.ler(CFG_SOMBRA, e, minuto, uni, lambda: _espn_stats(e, liga_nome)) or {})
+            esp = None
+        else:
+            esp = _espn_stats(e, liga_nome)
         if esp:
             snap.update(esp)
             rel, (lg, eid) = (e.get("liveData") or {}).get("matchClock") or {}, ESPN_ID.get(e["event"]["id"]) or (None, None)
@@ -271,6 +280,14 @@ def registrar_momento(e, liga_nome, minuto):
     else:
         h.append((minuto, snap))
     HIST[e["event"]["id"]] = h[-40:]
+
+
+def corrigir_stats(evento_id, esp):
+    """A ESPN desmentiu a SportsAPI: o histórico do jogo passa a valer com os números dela (os antigos nunca acima dos de agora)."""
+    h = next((v for k, v in HIST.items() if str(k) == str(evento_id)), None)
+    if h:
+        so = {k: v for k, v in esp.items() if k.split("_")[0] in ("chutes", "gol")}
+        h[:] = [(m, {**s, **{k: min(s[k], v) for k, v in so.items() if s.get(k) is not None}}) for m, s in h[:-1]] + [(h[-1][0], {**h[-1][1], **esp})]
 
 
 def momento(evento_id, janela=10):
@@ -1755,7 +1772,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1992,6 +2009,7 @@ def salvar_saude():
         economia.gravar()
         sombra_espn.gravar()
         gatilho.gravar()
+        fonte_stats.gravar()
     except Exception as e:
         print(f"economia (sombra): {e}", flush=True)
 
@@ -2256,6 +2274,14 @@ def main(minutos):
                         sincronia.anotar_seguradas(avisados, segura, quase)
                 except Exception as ex:
                     print(f"reconferência Unibet: {type(ex).__name__} {ex}", flush=True)
+                try:
+                    al, duvida = fonte_stats.confirmar(cfg, al, corrigir_stats)
+                    if duvida:
+                        sincronia.liberar(avisados, n_avisados, duvida)
+                        for p, _ in duvida:
+                            quase(avisados, f"stats|{p['evento_id']}|{p['mercado']}|{p['selecao']}|{p.get('placar_alerta')}", p, fonte_stats.FILTRO)
+                except Exception as ex:
+                    print(f"dúvida nas stats: {type(ex).__name__} {ex}", flush=True)
             despachar(cfg, al, avisados)
             if cfg.get("tenis_ativo", True) and time.monotonic() - ult_tenis > 25:  # ritmo de sempre, mesmo nas olhadas rápidas
                 ult_tenis = time.monotonic()
