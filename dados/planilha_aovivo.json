@@ -3952,5 +3952,53 @@
   "idade_velha": 615,
   "confirmada": true,
   "extra": false
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2026-12-27T22:51:46.377732+00:00",
+  "inicio": "2026-12-27T20:40:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k1028754332",
+  "jogo": "Houston Rockets x Oklahoma City Thunder",
+  "casa_time": "Houston Rockets",
+  "fora_time": "Oklahoma City Thunder",
+  "tipo": "Handicap",
+  "mercado": "spreads",
+  "selecao": "Oklahoma City Thunder -10.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.5,
+  "odd_justa": 1.439,
+  "ev": 0.0425,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": "falta/tempo técnico · Q4 2:45",
+  "placar_alerta": "97 x 111",
+  "idade_justa": 51,
+  "placar_pin": "igual",
+  "momento": "Ritmo: 221 pts/48min no jogo | projeção final Houston Rockets 104 x 116 Oklahoma City Thunder = 221 (placar + handicap pré-jogo) | Houston Rockets costuma fazer 27 no Q4; Oklahoma City Thunder costuma fazer 28 no Q4 | últimos 3 min: Houston Rockets 6 x 6 Oklahoma City Thunder | faltas: Amen Thompson (Houston Rockets) 4 faltas, Aday Mara (Oklahoma City Thunder) 5 faltas",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "folga_placar": 1.5,
+  "quartos": 3.77,
+  "proj_atual": [
+   103.1,
+   117.6
+  ],
+  "proj_nova": [
+   104.3,
+   116.3
+  ],
+  "folga_atual": 4.0,
+  "folga_nova": 1.5,
+  "passa_ev": true,
+  "aceita_antiga": true,
+  "aceita_nova": true,
+  "regra_proj": "nova",
+  "linha_pre": 17.5,
+  "linha_pre_fonte": "handicap pré-jogo",
+  "extra": false
  }
 ]
