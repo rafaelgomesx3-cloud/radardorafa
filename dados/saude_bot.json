@@ -157,37 +157,40 @@
  },
  "2026-12-27": {
   "balldontlie": {
-   "ok": 6,
+   "ok": 7,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "ESPN": {
-   "ok": 12,
+   "ok": 47,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
     "placar do dia": 1,
     "ficha do jogo": 1,
-    "tabela": 1,
+    "tabela": 5,
     "times": 6,
-    "calendário do mês": 3
+    "calendário do mês": 34
    },
    "repetidas": 3
   },
   "Unibet (Kambi)": {
-   "ok": 3,
+   "ok": 30,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "agenda basquete": 2,
-    "odds basquete": 1
+    "agenda basquete": 3,
+    "odds basquete": 13,
+    "lista tênis": 1,
+    "agenda futebol": 4,
+    "odds futebol": 9
    }
   },
   "Pinnacle": {
-   "ok": 12,
+   "ok": 51,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
