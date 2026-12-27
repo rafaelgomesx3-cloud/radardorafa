@@ -1,4 +1,4 @@
-"""Medidor do atraso da ESPN: acha o jogo, para no fim e acaba na 1ª recusa."""
+"""Medidor do atraso da ESPN: acha o jogo, para no fim e descansa quando a ESPN recusa."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import os
@@ -53,14 +53,16 @@ class Atraso(unittest.TestCase):
         self.assertEqual((self.pedidos, len(self.linhas)), (5, 3))
         self.assertEqual((self.linhas[0]["stats"]["c"]["shotsOnTarget"], self.linhas[0]["placar"]), ("3", {"c": "1", "f": "0"}))
 
-    def test_primeira_recusa_acaba(self):
-        for codigo in (403, 429):
-            with self.assertRaises(m.Recusa):
-                self.rodar([PLACAR, _ficha(False), codigo, _ficha(True)])
-            self.assertEqual(self.pedidos, 3)
-        with self.assertRaises(m.Recusa):
-            self.rodar([403, PLACAR])
-        self.assertEqual(self.pedidos, 1)
+    def test_recusa_descansa_como_o_monitor(self):
+        """403 solto segue; 429 (ou 3 recusas seguidas) para de pedir enquanto dura o descanso."""
+        self.rodar([PLACAR, _ficha(False), 403, _ficha(True)])
+        self.assertEqual((self.pedidos, len(self.linhas)), (4, 2))
+        for respostas, pedidos in (([PLACAR, _ficha(False), 429, _ficha(True)], 3), ([PLACAR, 403, 403, 403, _ficha(True)], 4)):
+            relogio = iter(range(10 ** 6))
+            with mock.patch.object(m.time, "time", lambda: m_ini + next(relogio) * 30):
+                m_ini = datetime.now(timezone.utc).timestamp()
+                self.rodar(respostas)
+            self.assertEqual(self.pedidos, pedidos)                        # em descanso, nenhuma consulta sai
 
     def test_nao_roda_no_pc(self):
         with mock.patch.object(espn, "PC", [True]), self.assertRaises(SystemExit):

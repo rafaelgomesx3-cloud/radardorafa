@@ -1,7 +1,7 @@
 name: Teste do atraso da ESPN
 
 on:
-  workflow_dispatch:   # só no botão; 27/12/2026, dois jogos da Premier. Uma recusa da ESPN suspende tudo
+  workflow_dispatch:   # só no botão; 27/12/2026, dois jogos da Premier. Recusa da ESPN: descansa como o monitor
 
 permissions:
   contents: read
@@ -31,7 +31,8 @@ jobs:
           path: atraso_espn.jsonl
           if-no-files-found: ignore
   jogo2:
-    needs: jogo1       # recusa no primeiro: o segundo não começa
+    needs: jogo1
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:

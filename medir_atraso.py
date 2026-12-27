@@ -1,8 +1,8 @@
 """Quanto a ESPN demora para mostrar um lance: lê a ficha de UM jogo a cada 30 s e anota a hora de cada leitura (27/12/2026).
 
 Uso (só no GitHub, workflow teste_atraso.yml): python medir_atraso.py "Manchester United" 2026-12-27T16:30:00Z
-O PC lê a SportsAPI no mesmo ritmo; depois se compara quem mostrou primeiro. Na 1ª recusa da ESPN o teste acaba (pedido do
-usuário) e o jogo seguinte nem começa. Não grava nada em dados/ e não mexe no monitor."""
+O PC lê a SportsAPI no mesmo ritmo; depois se compara quem mostrou primeiro. Se a ESPN recusar, vale o método do monitor
+(pedido do usuário): espn.py descansa 10, 20, 40 e até 60 min e uma consulta só decide se volta. Não grava nada em dados/ e não mexe no monitor."""
 import json
 import sys
 import time
@@ -17,22 +17,15 @@ PASSO, DURACAO, ARQ = 30, 150 * 60, "atraso_espn.jsonl"
 CAMPOS = ("totalShots", "shotsOnTarget", "wonCorners", "possessionPct")
 
 
-class Recusa(Exception):
-    pass
-
-
 def ler(url):
-    """Uma leitura nova da ESPN; None = falha de rede. Qualquer recusa ou descanso acaba com o teste."""
+    """Uma leitura nova da ESPN; None = falha, recusa ou descanso (a proteção é a do monitor, em espn.py)."""
     espn._COPIA.pop(url, None)
     try:
         corpo = analista._get(url)
     except Exception as e:
-        if espn._contas()["recusas"] or isinstance(e, coletor.EmDescanso) or getattr(e, "code", None) in espn.RECUSAS:
-            raise Recusa(f"{type(e).__name__} {getattr(e, 'code', '')}") from e
-        print(f"falha: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
+        if not isinstance(e, coletor.EmDescanso):  # em descanso nada é pedido: não repete a linha a cada 30 s
+            print(f"{datetime.now(coletor.TZ_BR):%H:%M:%S} falha: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
         return None
-    if espn._contas()["recusas"]:
-        raise Recusa("recusa contada")
     return json.loads(corpo)
 
 
@@ -49,11 +42,21 @@ def resumo(d, t0, t1):
                          for c in (d.get("commentary") or [])[-6:]]}
 
 
+def avisar(titulo, texto):
+    import aviso_dono
+    aviso_dono.enviar(f"Teste do atraso: {titulo}", texto)
+
+
 def main(time_casa, inicio, dormir=time.sleep):
     if espn.PC[0]:
         raise SystemExit("só no GitHub: este PC tem limite próprio")
     ini = datetime.fromisoformat(inicio.replace("Z", "+00:00"))
-    dia = ler(f"{API}scoreboard?dates={ini.astimezone(timezone.utc):%Y%m%d}") or {"events": []}
+    dia = None
+    while not dia and time.time() < ini.timestamp() + DURACAO:
+        dia = ler(f"{API}scoreboard?dates={ini.astimezone(timezone.utc):%Y%m%d}")
+        if not dia:
+            dormir(60)
+    dia = dia or {"events": []}
     eid = next((e["id"] for e in dia["events"] if any(c["homeAway"] == "home" and c["team"]["displayName"] == time_casa for c in e["competitions"][0]["competitors"])), None)
     if not eid:
         raise SystemExit(f"jogo não achado: {time_casa}")
@@ -73,18 +76,13 @@ def main(time_casa, inicio, dormir=time.sleep):
                 print(f"{datetime.now(coletor.TZ_BR):%H:%M:%S} {r['relogio']} {r['placar']} {r['stats']}", flush=True)
             if r["acabou"]:
                 break
+        try:
+            espn.avisar(avisar)  # e-mail ao dono quando bloqueia ou volta, como no monitor
+        except Exception as e:
+            print(f"aviso: {type(e).__name__}", flush=True)
         dormir(max(1, PASSO - (time.time() - t0)))
     print(f"fim: {n} leituras, {espn._contas()}", flush=True)
 
 
 if __name__ == "__main__":
-    try:
-        main(sys.argv[1], sys.argv[2])
-    except Recusa as e:
-        print(f"TESTE SUSPENSO: a ESPN recusou ({e})", flush=True)
-        try:
-            import aviso_dono
-            aviso_dono.enviar("Teste do atraso suspenso", "A ESPN recusou uma consulta e o teste parou na hora. O monitor segue com a proteção dele.")
-        except Exception as ex:
-            print(f"aviso: {type(ex).__name__}", flush=True)
-        raise SystemExit(1) from None
+    main(sys.argv[1], sys.argv[2])
