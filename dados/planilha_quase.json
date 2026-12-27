@@ -32264,5 +32264,58 @@
   "chutes_jogo": null,
   "necessidade": "Heart of Midlothian: 3º com 35 pts (rodada 18/22) - confortável na zona de vaga (Conference League qualifying)",
   "filtro": "escanteios do time: chance abaixo do mínimo"
+ },
+ {
+  "detectada": "2026-12-27T13:52:26.004677+00:00",
+  "inicio": "2026-12-27T12:31:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157155",
+  "jogo": "Anderlecht x Sint-Truiden",
+  "casa_time": "Anderlecht",
+  "fora_time": "Sint-Truiden",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 4.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 2.45,
+  "odd_justa": 2.361,
+  "ev": 0.0379,
+  "stake": 65.29,
+  "stake_pct": 0.0065,
+  "minuto": 61,
+  "placar_alerta": "2 x 1",
+  "idade_justa": 5,
+  "momento": "Momento (últimos 10 min): Anderlecht: 2 chutes, 1 no gol, 2 escanteios | Sint-Truiden: 2 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 1.0,
+   "cantos": 3
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    68.5,
+    31.5
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    2.0
+   ],
+   "posse_jogo": [
+    53.2,
+    46.8
+   ]
+  },
+  "filtro": "odd alta sem contexto"
  }
 ]
