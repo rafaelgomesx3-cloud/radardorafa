@@ -1,131 +1,508 @@
 {
- "atualizado": "2026-12-27T02:21:31.027368+00:00",
+ "atualizado": "2026-12-27T09:01:59.735810+00:00",
  "demo": false,
- "eventos_analisados": 42,
+ "eventos_analisados": 21,
  "esportes": [],
  "apostas": [
   {
-   "esporte": "Futebol",
-   "liga": "Premier League",
-   "jogo": "Coventry City x Chelsea",
-   "inicio": "2026-12-27T14:00:00Z",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Denver Nuggets x Indiana Pacers",
+   "inicio": "2026-12-28T01:00:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028072751",
-   "sport_key": "soccer_epl",
-   "casa_time": "Coventry City",
-   "fora_time": "Chelsea",
+   "evento_id": "k1028754316",
+   "sport_key": "basketball_nba",
+   "casa_time": "Denver Nuggets",
+   "fora_time": "Indiana Pacers",
    "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 10.5",
-   "odd": 2.3,
-   "odd_justa": 2.239,
-   "prob": 0.4467,
-   "ev": 0.0273,
-   "stake": 52.55,
-   "stake_pct": 0.0053,
-   "unidades": 0.53,
+   "mercado": "totals",
+   "selecao": "Over 233.5",
+   "odd": 2.12,
+   "odd_justa": 2.067,
+   "prob": 0.4839,
+   "ev": 0.0258,
+   "stake": 57.55,
+   "stake_pct": 0.0058,
+   "unidades": 0.58,
    "mercado_info": {
-    "referencia": "Pinnacle",
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 10.5": 2.12,
-     "Under 10.5": 1.729
+     "Over 233.5": 2.04,
+     "Under 233.5": 1.819
     },
     "prob_justa": {
-     "Over 10.5": 0.4467,
-     "Under 10.5": 0.5533
+     "Over 233.5": 0.4702,
+     "Under 233.5": 0.5298
     },
     "melhores": {
-     "Under 10.5": {
-      "odd": 1.53,
+     "Over 233.5": {
+      "odd": 2.12,
       "casa": "Unibet (Kambi)"
      },
-     "Over 10.5": {
-      "odd": 2.3,
+     "Under 233.5": {
+      "odd": 1.73,
       "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 234.2,
+     "prob_over_perfil": 0.5157
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.0277,
+   "ev_copia": -0.0028,
    "analise": {
-    "p_mercado": 0.4467,
+    "p_mercado": 0.4702,
     "p_modelo": null,
-    "p_final": 0.4467,
-    "ev_ajustado": 0.0273,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Coventry tem média de 5.4 escanteios em casa nas últimas 9 partidas (alta)",
-      "Chelsea registra 5.1 escanteios fora nas últimas 7 partidas (alta)",
-      "Coventry luta contra o rebaixamento, o que pode aumentar a agressividade e número de escanteios (alta)"
-     ],
-     "analise": "Ambas as equipes apresentam números de escanteios acima da média histórica, especialmente o Coventry em casa. O Chelsea, ainda que fora, mantém produção de escanteios semelhante. A necessidade de pontos do Coventry eleva a probabilidade de jogo aberto e, consequentemente, de mais escanteios.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.32,
-     "prob_final": 0.48,
-     "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Over 10.5 escanteios tem EV positivo (~11%) – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T06:17:31.553719+00:00",
-    "com_escalacao": false,
+    "p_final": 0.4702,
+    "ev_ajustado": -0.0031,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
-     "Coventry City: 2026-11-28 L 3-0 fora vs Leeds United; 2026-12-01 W 2-0 casa vs Ipswich Town; 2026-12-05 L 3-1 fora vs Manchester United; 2026-12-13 L 6-0 casa vs Aston Villa; 2026-12-19 D 1-1 fora vs AFC Bournemouth",
-     "Chelsea: 2026-11-27 L 3-2 fora vs Nottingham Forest; 2026-12-02 W 2-1 casa vs Crystal Palace; 2026-12-05 W 3-0 casa vs Liverpool; 2026-12-12 D 3-3 fora vs Manchester City; 2026-12-21 L 2-0 casa vs Aston Villa"
+     "Denver Nuggets: 2026-12-18 L 122-115 casa vs Atlanta Hawks; 2026-12-20 L 114-106 casa vs Los Angeles Lakers; 2026-12-22 W 126-88 fora vs LA Clippers; 2026-12-24 W 132-110 fora vs Los Angeles Lakers; 2026-12-26 W 116-108 fora vs Golden State Warriors",
+     "Indiana Pacers: 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns; 2026-12-26 W 118-114 fora vs Utah Jazz"
     ],
     "tabela": [
-     "Chelsea: 10º, 23 pts em 16 jogos, saldo +1",
-     "Coventry City: 16º, 16 pts em 16 jogos, saldo -17"
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Denver: ?º, ? pts em ? jogos, saldo ?"
     ],
-    "lesoes": [],
+    "lesoes": [
+     "Denver Nuggets: Trevon Brazile - Out (Thumb)",
+     "Denver Nuggets: Rui Hachimura - Day-To-Day (Illness)",
+     "Denver Nuggets: Spencer Jones - Out (Thumb)",
+     "Denver Nuggets: DeMar DeRozan - Out (Personal)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
     "escalacoes": [],
-    "xg": [
-     "Coventry (últimos 6 jogos): 1.17 gols pró e 2.50 contra por jogo; xG 1.34 pró e 2.17 contra",
-     "Chelsea (últimos 6 jogos): 1.83 gols pró e 2.17 contra por jogo; xG 1.51 pró e 1.77 contra"
+    "contexto_tabela": [
+     "Denver Nuggets: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Indiana Pacers: 9º no Eastern Conf. (14-17, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1.5 jogo(s) sobre o 11º)"
     ],
+    "basq_eficiencia": [
+     "Denver Nuggets: ritmo ~100.9 posses/jogo | ataque 115.1 pts/100 posses | defesa 113.6 sofridos/100 | saldo +1.5/100 | eFG 55.3% | TS 59.5% | 3PT 35.2% | perdas 13.0% das posses | reb. ofensivos 9.7 | lances livres tentados 25.2/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~100.7 posses projetadas (Denver Nuggets 100.9 x Indiana Pacers 100.6; ritmo médio) -> projeção Denver Nuggets 114 x 114 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Denver Nuggets: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Denver Nuggets (mandante): 17-12 | em casa 5-6 | fora 11-6 | últimos 10 6-4 | sequência W3 | 116.1 feitos x 114.6 sofridos | posição para playoffs 7",
+     "Indiana Pacers (visitante): 14-17 | em casa 6-7 | fora 8-9 | últimos 10 7-3 | sequência W2 | 113.9 feitos x 112.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_principais": [
+     "Denver Nuggets: Jamal Murray (26.1 pontos), Nikola Jokic (23.2 pontos; 9.1 assistências; 10.1 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 69% x visitante 31% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: DEN leads series 1-0 (2 jogos previstos)",
+     "2026-11-07: Indiana Pacers 102 x Denver Nuggets 114"
+    ],
+    "basq_quartos": [
+     "Denver Nuggets (em casa, 11 jogos): marca Q1 29.1 Q2 28.2 Q3 30.5 Q4 26.6 | sofre Q1 26.9 Q2 32.0 Q3 30.1 Q4 28.0 | melhor quarto Q1 (+2.2 de saldo), pior Q2 (-3.8) | 1º tempo 57.3 x 2º tempo 57.1 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 17 jogos): marca Q1 29.8 Q2 29.1 Q3 30.2 Q4 28.3 | sofre Q1 28.6 Q2 28.6 Q3 30.6 Q4 27.1 | melhor quarto Q1 (+1.2 de saldo), pior Q3 (-0.4) | 1º tempo 58.9 x 2º tempo 58.5 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Denver Nuggets, últimos 10: 6V, ritmo 103.0 (temporada 101.2), ataque 115.3 (113.9), defesa 110.6 (112.4) por 100 posses, eFG 57.4% (sofre 52.3%), total médio 232.6 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.9 (temporada 101.7), ataque 119.1 (112.0), defesa 108.7 (110.8) por 100 posses, eFG 58.1% (sofre 52.8%), total médio 227.6 pts"
+    ],
+    "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [27/12 | BBC] Coventry City vs Chelsea: Premier League preview, team news, stats & head-to-head",
-     "[alta] [24/12 | ESPN Brasil] Coventry x Chelsea: onde assistir ao vivo, horário, palpite e prováveis escalações de jogo da Premier League",
-     "[média] [26/12 | Yahoo Sports] Chelsea star returns to training ahead of Coventry City clash",
-     "[média] [25/12 | Yahoo Sports] PREVIEW | Coventry City vs Chelsea: team news, lineups, predictions (Premier League 27/12)",
-     "[baixa] [26/12 | Football London] Joao Pedro agreement reached and brutal Estevao decision - Chelsea line-ups for Coventry clash",
-     "[alta] [26/12 | Sky Sports] Frank Lampard lends support to Xabi Alonso and says Chelsea will return to top in future",
-     "[média] [26/12 | Sports Illustrated] Coventry vs. Chelsea Predicted Lineups: Pedro, Palmer Back for Post-Xmas Showdown",
-     "[alta] [26/12 | The New York Times] Chelsea January Transfer DealSheet: Latest on Scott and Kone ahead of window - The Athletic",
-     "[média] [26/12 | The Independent] Made In Chelsea star shares thyroid cancer diagnosis",
-     "[baixa] [26/12 | Football London] Xabi Alonso makes honest Frank Lampard claim and shares Chelsea top-four prediction"
+     "[média] [25/12 | Sports Illustrated] DeMar DeRozan, Steph Curry Listed on Nuggets vs. Warriors Injury Report",
+     "[média] [25/12 | Yahoo Sports] Golden State Warriors Announce Injury Report vs. Denver Nuggets (Dec. 25)",
+     "[média] [24/12 | Sports Illustrated] DeMar DeRozan's Future With Nuggets in Doubt After Lakers Game",
+     "[alta] [27/12 | NBA.com] Full Game Highlights: Denver Nuggets @ Golden State Warriors",
+     "[alta] [26/12 | Reuters] Nikola Jokic's triple-double powers Nuggets to victory over Warriors",
+     "[média] [26/12 | Sports Illustrated] Pacers aim to clinch winning month at Jazz: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
+     "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues",
+     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
+     "[alta] [27/12 | Reuters] Pacers prevail despite Jazz's furious fourth-quarter rally"
     ],
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado ~100.7 posses gera expectativa de total ~229 pts (fonte: ESPN eficiência da temporada)",
+      "Pacers jogam em back-to-back, o que pode reduzir ligeiramente a produção ofensiva (fonte: ESPN calendário)",
+      "Nuggets têm média de pontos total 232.6 nos últimos 10 jogos, indicando tendência a jogos acima de 229 (fonte: ESPN base própria)"
+     ],
+     "analise": "O ritmo de jogo está equilibrado, projetando cerca de 229 pontos totais. Os Nuggets vêm de uma sequência ofensiva forte, enquanto os Pacers podem sofrer com fadiga por jogarem em back-to-back. As probabilidades de mercado estão muito próximas das projeções, resultando em EV abaixo de 2% para todas as linhas.",
+     "desfalques": {
+      "Denver Nuggets": [
+       "Trevon Brazile",
+       "Spencer Jones"
+      ],
+      "Indiana Pacers": [
+       "Tyrese Haliburton",
+       "Quenton Jackson",
+       "Ben Sheppard"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "denver nuggets",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.12,
+     "prob_final": 0.47,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.17,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T09:02:29.847443+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Denver Nuggets x Indiana Pacers",
+   "inicio": "2026-12-28T01:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754316",
+   "sport_key": "basketball_nba",
+   "casa_time": "Denver Nuggets",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 229.5",
+   "odd": 1.78,
+   "odd_justa": 1.735,
+   "prob": 0.5762,
+   "ev": 0.0257,
+   "stake": 82.44,
+   "stake_pct": 0.0082,
+   "unidades": 0.82,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 229.5": 1.719,
+     "Under 229.5": 2.19
+    },
+    "prob_justa": {
+     "Over 229.5": 0.5626,
+     "Under 229.5": 0.4374
+    },
+    "melhores": {
+     "Over 229.5": {
+      "odd": 1.78,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 229.5": {
+      "odd": 2.04,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 234.2,
+     "prob_over_perfil": 0.6082
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.0014,
+   "analise": {
+    "p_mercado": 0.5626,
+    "p_modelo": null,
+    "p_final": 0.5626,
+    "ev_ajustado": 0.0014,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Denver Nuggets: 2026-12-18 L 122-115 casa vs Atlanta Hawks; 2026-12-20 L 114-106 casa vs Los Angeles Lakers; 2026-12-22 W 126-88 fora vs LA Clippers; 2026-12-24 W 132-110 fora vs Los Angeles Lakers; 2026-12-26 W 116-108 fora vs Golden State Warriors",
+     "Indiana Pacers: 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns; 2026-12-26 W 118-114 fora vs Utah Jazz"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Denver: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Denver Nuggets: Trevon Brazile - Out (Thumb)",
+     "Denver Nuggets: Rui Hachimura - Day-To-Day (Illness)",
+     "Denver Nuggets: Spencer Jones - Out (Thumb)",
+     "Denver Nuggets: DeMar DeRozan - Out (Personal)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [],
     "contexto_tabela": [
-     "Coventry City: 16º com 16 pts (rodada 16/38) - ameaçado pelo rebaixamento: só 3 pts acima da zona",
-     "Chelsea: 10º com 23 pts (rodada 16/38) - meio de tabela"
+     "Denver Nuggets: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Indiana Pacers: 9º no Eastern Conf. (14-17, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1.5 jogo(s) sobre o 11º)"
     ],
-    "mando": [
-     "Coventry City em casa (8 jogos): 1.50 gols feitos e 2.12 sofridos por jogo (no geral 1.06 x 2.12) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 88% dos jogos (marcou em 38%) | 33% dos gols feitos e 41% dos sofridos depois dos 75' (com acréscimos) | público médio em casa 31.053",
-     "Chelsea fora de casa (7 jogos): 1.57 gols feitos e 2.00 sofridos por jogo (no geral 1.88 x 1.81) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 57% dos jogos (marcou em 43%) | 27% dos gols feitos e 21% dos sofridos depois dos 75' (com acréscimos)"
+    "basq_eficiencia": [
+     "Denver Nuggets: ritmo ~100.9 posses/jogo | ataque 115.1 pts/100 posses | defesa 113.6 sofridos/100 | saldo +1.5/100 | eFG 55.3% | TS 59.5% | 3PT 35.2% | perdas 13.0% das posses | reb. ofensivos 9.7 | lances livres tentados 25.2/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~100.7 posses projetadas (Denver Nuggets 100.9 x Indiana Pacers 100.6; ritmo médio) -> projeção Denver Nuggets 114 x 114 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
     ],
-    "arbitro": [],
+    "basq_descanso": [
+     "Denver Nuggets: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Denver Nuggets (mandante): 17-12 | em casa 5-6 | fora 11-6 | últimos 10 6-4 | sequência W3 | 116.1 feitos x 114.6 sofridos | posição para playoffs 7",
+     "Indiana Pacers (visitante): 14-17 | em casa 6-7 | fora 8-9 | últimos 10 7-3 | sequência W2 | 113.9 feitos x 112.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_principais": [
+     "Denver Nuggets: Jamal Murray (26.1 pontos), Nikola Jokic (23.2 pontos; 9.1 assistências; 10.1 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 69% x visitante 31% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: DEN leads series 1-0 (2 jogos previstos)",
+     "2026-11-07: Indiana Pacers 102 x Denver Nuggets 114"
+    ],
+    "basq_quartos": [
+     "Denver Nuggets (em casa, 11 jogos): marca Q1 29.1 Q2 28.2 Q3 30.5 Q4 26.6 | sofre Q1 26.9 Q2 32.0 Q3 30.1 Q4 28.0 | melhor quarto Q1 (+2.2 de saldo), pior Q2 (-3.8) | 1º tempo 57.3 x 2º tempo 57.1 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 17 jogos): marca Q1 29.8 Q2 29.1 Q3 30.2 Q4 28.3 | sofre Q1 28.6 Q2 28.6 Q3 30.6 Q4 27.1 | melhor quarto Q1 (+1.2 de saldo), pior Q3 (-0.4) | 1º tempo 58.9 x 2º tempo 58.5 pts (liga: 56.3 x 55.7)"
+    ],
     "base_stats": [
-     "Coventry City em casa, últimos 9 (liga e copas): gols 1.44x2.22, chutes 13.3x15.3, no gol 4.6x4.9, escanteios 3.9x5.4, faltas 10.7x11.3, posse 44%",
-     "Chelsea fora, últimos 7 (liga e copas): gols 1.57x2.0, chutes 12.4x11.9, no gol 4.3x5.9, escanteios 5.0x5.1, faltas 10.4x12.7, posse 52%"
-    ]
+     "Denver Nuggets, últimos 10: 6V, ritmo 103.0 (temporada 101.2), ataque 115.3 (113.9), defesa 110.6 (112.4) por 100 posses, eFG 57.4% (sofre 52.3%), total médio 232.6 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.9 (temporada 101.7), ataque 119.1 (112.0), defesa 108.7 (110.8) por 100 posses, eFG 58.1% (sofre 52.8%), total médio 227.6 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [25/12 | Sports Illustrated] DeMar DeRozan, Steph Curry Listed on Nuggets vs. Warriors Injury Report",
+     "[média] [25/12 | Yahoo Sports] Golden State Warriors Announce Injury Report vs. Denver Nuggets (Dec. 25)",
+     "[média] [24/12 | Sports Illustrated] DeMar DeRozan's Future With Nuggets in Doubt After Lakers Game",
+     "[alta] [27/12 | NBA.com] Full Game Highlights: Denver Nuggets @ Golden State Warriors",
+     "[alta] [26/12 | Reuters] Nikola Jokic's triple-double powers Nuggets to victory over Warriors",
+     "[média] [26/12 | Sports Illustrated] Pacers aim to clinch winning month at Jazz: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
+     "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues",
+     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
+     "[alta] [27/12 | Reuters] Pacers prevail despite Jazz's furious fourth-quarter rally"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado ~100.7 posses gera expectativa de total ~229 pts (fonte: ESPN eficiência da temporada)",
+      "Pacers jogam em back-to-back, o que pode reduzir ligeiramente a produção ofensiva (fonte: ESPN calendário)",
+      "Nuggets têm média de pontos total 232.6 nos últimos 10 jogos, indicando tendência a jogos acima de 229 (fonte: ESPN base própria)"
+     ],
+     "analise": "O ritmo de jogo está equilibrado, projetando cerca de 229 pontos totais. Os Nuggets vêm de uma sequência ofensiva forte, enquanto os Pacers podem sofrer com fadiga por jogarem em back-to-back. As probabilidades de mercado estão muito próximas das projeções, resultando em EV abaixo de 2% para todas as linhas.",
+     "desfalques": {
+      "Denver Nuggets": [
+       "Trevon Brazile",
+       "Spencer Jones"
+      ],
+      "Indiana Pacers": [
+       "Tyrese Haliburton",
+       "Quenton Jackson",
+       "Ben Sheppard"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "denver nuggets",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.78,
+     "prob_final": 0.563,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.81,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T09:02:29.847419+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Denver Nuggets x Indiana Pacers",
+   "inicio": "2026-12-28T01:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754316",
+   "sport_key": "basketball_nba",
+   "casa_time": "Denver Nuggets",
+   "fora_time": "Indiana Pacers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 230.5",
+   "odd": 1.85,
+   "odd_justa": 1.808,
+   "prob": 0.5532,
+   "ev": 0.0235,
+   "stake": 68.98,
+   "stake_pct": 0.0069,
+   "unidades": 0.69,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 230.5": 1.787,
+     "Under 230.5": 2.08
+    },
+    "prob_justa": {
+     "Over 230.5": 0.5394,
+     "Under 230.5": 0.4606
+    },
+    "melhores": {
+     "Over 230.5": {
+      "odd": 1.85,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 230.5": {
+      "odd": 1.96,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 234.2,
+     "prob_over_perfil": 0.5854
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0021,
+   "analise": {
+    "p_mercado": 0.5394,
+    "p_modelo": null,
+    "p_final": 0.5394,
+    "ev_ajustado": -0.0021,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Denver Nuggets: 2026-12-18 L 122-115 casa vs Atlanta Hawks; 2026-12-20 L 114-106 casa vs Los Angeles Lakers; 2026-12-22 W 126-88 fora vs LA Clippers; 2026-12-24 W 132-110 fora vs Los Angeles Lakers; 2026-12-26 W 116-108 fora vs Golden State Warriors",
+     "Indiana Pacers: 2026-12-18 L 108-100 casa vs Portland Trail Blazers; 2026-12-21 W 132-124 fora vs LA Clippers; 2026-12-22 L 109-108 fora vs Los Angeles Lakers; 2026-12-24 W 111-82 fora vs Phoenix Suns; 2026-12-26 W 118-114 fora vs Utah Jazz"
+    ],
+    "tabela": [
+     "Indiana: ?º, ? pts em ? jogos, saldo ?",
+     "Denver: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Denver Nuggets: Trevon Brazile - Out (Thumb)",
+     "Denver Nuggets: Rui Hachimura - Day-To-Day (Illness)",
+     "Denver Nuggets: Spencer Jones - Out (Thumb)",
+     "Denver Nuggets: DeMar DeRozan - Out (Personal)",
+     "Indiana Pacers: Tyrese Haliburton - Out (Hamstring)",
+     "Indiana Pacers: Quenton Jackson - Out (Foot)",
+     "Indiana Pacers: Ben Sheppard - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Denver Nuggets: 7º no Western Conf. (17-12, 29/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Indiana Pacers: 9º no Eastern Conf. (14-17, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (1.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Denver Nuggets: ritmo ~100.9 posses/jogo | ataque 115.1 pts/100 posses | defesa 113.6 sofridos/100 | saldo +1.5/100 | eFG 55.3% | TS 59.5% | 3PT 35.2% | perdas 13.0% das posses | reb. ofensivos 9.7 | lances livres tentados 25.2/jogo",
+     "Indiana Pacers: ritmo ~100.6 posses/jogo | ataque 113.1 pts/100 posses | defesa 112.0 sofridos/100 | saldo +1.1/100 | eFG 54.6% | TS 58.1% | 3PT 35.5% | perdas 13.1% das posses | reb. ofensivos 10.5 | lances livres tentados 23.4/jogo",
+     "PACE do jogo: ~100.7 posses projetadas (Denver Nuggets 100.9 x Indiana Pacers 100.6; ritmo médio) -> projeção Denver Nuggets 114 x 114 Indiana Pacers = 229 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Denver Nuggets: último jogo há 1.9 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Indiana Pacers: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Denver Nuggets (mandante): 17-12 | em casa 5-6 | fora 11-6 | últimos 10 6-4 | sequência W3 | 116.1 feitos x 114.6 sofridos | posição para playoffs 7",
+     "Indiana Pacers (visitante): 14-17 | em casa 6-7 | fora 8-9 | últimos 10 7-3 | sequência W2 | 113.9 feitos x 112.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_principais": [
+     "Denver Nuggets: Jamal Murray (26.1 pontos), Nikola Jokic (23.2 pontos; 9.1 assistências; 10.1 rebotes)",
+     "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 69% x visitante 31% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: DEN leads series 1-0 (2 jogos previstos)",
+     "2026-11-07: Indiana Pacers 102 x Denver Nuggets 114"
+    ],
+    "basq_quartos": [
+     "Denver Nuggets (em casa, 11 jogos): marca Q1 29.1 Q2 28.2 Q3 30.5 Q4 26.6 | sofre Q1 26.9 Q2 32.0 Q3 30.1 Q4 28.0 | melhor quarto Q1 (+2.2 de saldo), pior Q2 (-3.8) | 1º tempo 57.3 x 2º tempo 57.1 pts (liga: 56.3 x 55.7)",
+     "Indiana Pacers (fora, 17 jogos): marca Q1 29.8 Q2 29.1 Q3 30.2 Q4 28.3 | sofre Q1 28.6 Q2 28.6 Q3 30.6 Q4 27.1 | melhor quarto Q1 (+1.2 de saldo), pior Q3 (-0.4) | 1º tempo 58.9 x 2º tempo 58.5 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Denver Nuggets, últimos 10: 6V, ritmo 103.0 (temporada 101.2), ataque 115.3 (113.9), defesa 110.6 (112.4) por 100 posses, eFG 57.4% (sofre 52.3%), total médio 232.6 pts",
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.9 (temporada 101.7), ataque 119.1 (112.0), defesa 108.7 (110.8) por 100 posses, eFG 58.1% (sofre 52.8%), total médio 227.6 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [25/12 | Sports Illustrated] DeMar DeRozan, Steph Curry Listed on Nuggets vs. Warriors Injury Report",
+     "[média] [25/12 | Yahoo Sports] Golden State Warriors Announce Injury Report vs. Denver Nuggets (Dec. 25)",
+     "[média] [24/12 | Sports Illustrated] DeMar DeRozan's Future With Nuggets in Doubt After Lakers Game",
+     "[alta] [27/12 | NBA.com] Full Game Highlights: Denver Nuggets @ Golden State Warriors",
+     "[alta] [26/12 | Reuters] Nikola Jokic's triple-double powers Nuggets to victory over Warriors",
+     "[média] [26/12 | Sports Illustrated] Pacers aim to clinch winning month at Jazz: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
+     "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues",
+     "[média] [26/12 | Yahoo Sports] Preview: The Utah Jazz return home to take on the Pacers",
+     "[alta] [27/12 | Reuters] Pacers prevail despite Jazz's furious fourth-quarter rally"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Pace projetado ~100.7 posses gera expectativa de total ~229 pts (fonte: ESPN eficiência da temporada)",
+      "Pacers jogam em back-to-back, o que pode reduzir ligeiramente a produção ofensiva (fonte: ESPN calendário)",
+      "Nuggets têm média de pontos total 232.6 nos últimos 10 jogos, indicando tendência a jogos acima de 229 (fonte: ESPN base própria)"
+     ],
+     "analise": "O ritmo de jogo está equilibrado, projetando cerca de 229 pontos totais. Os Nuggets vêm de uma sequência ofensiva forte, enquanto os Pacers podem sofrer com fadiga por jogarem em back-to-back. As probabilidades de mercado estão muito próximas das projeções, resultando em EV abaixo de 2% para todas as linhas.",
+     "desfalques": {
+      "Denver Nuggets": [
+       "Trevon Brazile",
+       "Spencer Jones"
+      ],
+      "Indiana Pacers": [
+       "Tyrese Haliburton",
+       "Quenton Jackson",
+       "Ben Sheppard"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "denver nuggets",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.85,
+     "prob_final": 0.539,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.89,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T09:02:29.847437+00:00",
+    "com_escalacao": false
    }
   },
   {
@@ -229,7 +606,7 @@
      "Indiana Pacers: Pascal Siakam (21.9 pontos), Aaron Nesmith (13.5 pontos), Andrew Nembhard (7.6 assistências), Ivica Zubac (10.2 rebotes)"
     ],
     "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 69.6% x visitante 30.4% de vitória"
+     "Modelo BPI da ESPN: mandante 69% x visitante 31% de vitória"
     ],
     "basq_h2h": [
      "Série da temporada: DEN leads series 1-0 (2 jogos previstos)",
@@ -241,7 +618,7 @@
     ],
     "base_stats": [
      "Denver Nuggets, últimos 10: 6V, ritmo 103.0 (temporada 101.2), ataque 115.3 (113.9), defesa 110.6 (112.4) por 100 posses, eFG 57.4% (sofre 52.3%), total médio 232.6 pts",
-     "Indiana Pacers, últimos 10: 7V, ritmo 99.8 (temporada 101.7), ataque 119.9 (111.9), defesa 108.1 (110.8) por 100 posses, eFG 58.7% (sofre 52.9%), total médio 227.5 pts"
+     "Indiana Pacers, últimos 10: 7V, ritmo 99.9 (temporada 101.7), ataque 119.1 (112.0), defesa 108.7 (110.8) por 100 posses, eFG 58.1% (sofre 52.8%), total médio 227.6 pts"
     ],
     "xg": [],
     "elo": [],
@@ -249,8 +626,8 @@
      "[média] [25/12 | Sports Illustrated] DeMar DeRozan, Steph Curry Listed on Nuggets vs. Warriors Injury Report",
      "[média] [25/12 | Yahoo Sports] Golden State Warriors Announce Injury Report vs. Denver Nuggets (Dec. 25)",
      "[média] [24/12 | Sports Illustrated] DeMar DeRozan's Future With Nuggets in Doubt After Lakers Game",
+     "[alta] [27/12 | NBA.com] Full Game Highlights: Denver Nuggets @ Golden State Warriors",
      "[alta] [26/12 | Reuters] Nikola Jokic's triple-double powers Nuggets to victory over Warriors",
-     "[alta] [26/12 | ESPN Brasil] Nuggets 112-99 Lakers (8 de abr, 1994) - Lance a lance",
      "[média] [26/12 | Sports Illustrated] Pacers aim to clinch winning month at Jazz: Preview, Starters, Injuries, How to Watch",
      "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
      "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues",
@@ -259,16 +636,15 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Pacers sem Tyrese Haliburton (principal armador) [alta]",
-      "Projeção de total 229 pts baseada em ritmo e eficiências, abaixo da linha de 231.5 [alta]",
-      "Pacers em back‑to‑back (1.1 dias de descanso) pode reduzir eficiência ofensiva [alta]"
+      "Pace projetado ~100.7 posses gera expectativa de total ~229 pts (fonte: ESPN eficiência da temporada)",
+      "Pacers jogam em back-to-back, o que pode reduzir ligeiramente a produção ofensiva (fonte: ESPN calendário)",
+      "Nuggets têm média de pontos total 232.6 nos últimos 10 jogos, indicando tendência a jogos acima de 229 (fonte: ESPN base própria)"
      ],
-     "analise": "A linha Over 231.5 tem EV ligeiramente negativo. Ajustando pela falta do principal armador do Pacers e pelo cansaço do time, a probabilidade real fica abaixo da do mercado, tornando a aposta sem valor.",
+     "analise": "O ritmo de jogo está equilibrado, projetando cerca de 229 pontos totais. Os Nuggets vêm de uma sequência ofensiva forte, enquanto os Pacers podem sofrer com fadiga por jogarem em back-to-back. As probabilidades de mercado estão muito próximas das projeções, resultando em EV abaixo de 2% para todas as linhas.",
      "desfalques": {
       "Denver Nuggets": [
        "Trevon Brazile",
-       "Spencer Jones",
-       "DeMar DeRozan"
+       "Spencer Jones"
       ],
       "Indiana Pacers": [
        "Tyrese Haliburton",
@@ -284,15 +660,15 @@
       "importancia": "media"
      },
      "odd_analisada": 1.93,
-     "prob_final": 0.49,
+     "prob_final": 0.516,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
+     "odd_minima": 1.98,
      "resumo": "sem valor nesta odd",
-     "fato_contra": "Tyrese Haliburton fora (Reuters) e Pacers em back‑to‑back (ESPN) reduzem a probabilidade de total acima de 231.5",
-     "confianca": "media"
+     "fato_contra": "",
+     "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T08:17:14.480767+00:00",
+    "analisado_em": "2026-12-27T09:02:29.847448+00:00",
     "com_escalacao": false
    }
   }
@@ -301,10 +677,10 @@
  "cota_usada": "259",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-27T08:16:35.512137+00:00",
-  "revisao": true,
-  "analisadas": 2,
-  "confirmadas": 1,
-  "descartadas": 1
+  "rodou": "2026-12-27T09:01:59.986362+00:00",
+  "revisao": false,
+  "analisadas": 4,
+  "confirmadas": 0,
+  "descartadas": 4
  }
 }
