@@ -441,7 +441,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                  "momento": rem[1], "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0},
                                 [("", False), (f"🔴 🏀 Remontada · {bot.com_bandeira(NOME, SK)}", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
-                                 (f"➡️ {rot}{' vence' if merc == 'h2h' else ''} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
+                                 (f"➡️ {rot}{' vence' if merc == 'h2h' else ''} @ {odd:.2f} · mín {1 / pj * (1 + ev_min):.2f}", True),
                                  (f"EV {evp * 100:.1f}% · 0.5 un = R$ {stake:.0f}", False),
                                  (f"📌 {rem[1]}", False)]))
         # ---- Q4 FORTE: fim do 3º / começo do 4º quarto, time perdendo por pouco (até 8) que no mando de hoje costuma
@@ -487,7 +487,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                  "lucro": 0.0, "lucro_unidade": 0.0},
                                 [("", False), ("🔴 🏀 " + ("Q4 forte" if q4_bom else "Clutch") + f" · {bot.com_bandeira(NOME, SK)}", True),
                                  (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
-                                 (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
+                                 (f"➡️ {rot} @ {odd:.2f} · mín {1 / pj * (1 + ev_min):.2f}", True),
                                  (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                                  (f"📌 {q4_txt}", False)]))
         for merc, tipo, rot, odd, pj, pk, lado in cands:
@@ -569,7 +569,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
             alertas.append((linha_plan, [("", False), (f"🔴 🏀 {tipo} · {bot.com_bandeira(NOME, SK)}", True),
                                          (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
-                                         (f"➡️ {rot} @ {odd:.2f} (Unibet) · mín {1 / pj * (1 + ev_min):.2f}", True),
+                                         (f"➡️ {rot} @ {odd:.2f} · mín {1 / pj * (1 + ev_min):.2f}", True),
                                          (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                                          (f"📌 projeção {e['homeName']} {ph:.0f} x {pa:.0f} {e['awayName']} = {ph + pa:.0f}"
                                           + (f" (folga de {folga:.0f} pts sobre a linha)" if folga is not None else "")

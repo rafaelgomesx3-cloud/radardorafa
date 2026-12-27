@@ -726,7 +726,7 @@ def msg_pre(cfg, a):
     sup = {"Hard": "dura", "Clay": "saibro", "Grass": "grama"}.get(a["superficie"], a["superficie"])
     return [("", False), (f"🎾 Tênis pré-jogo · {a['liga'].split(' · ')[-1]} ({sup})" + (" · ⚡ desajustada" if a["desajustada"] else ""), True),
             (f"{nome_a} x {nome_b} · {hora}", False),
-            (f"➡️ {a['selecao'] if a['mercado'] != 'h2h' else a['selecao'] + ' vence'} @ {a['odd']:.2f} (Unibet) · justa {a['odd_justa']:.2f}", True),
+            (f"➡️ {a['selecao'] if a['mercado'] != 'h2h' else a['selecao'] + ' vence'} @ {a['odd']:.2f} · justa {a['odd_justa']:.2f}", True),
             (f"EV {a['ev'] * 100:.1f}% · {a['faixa']} ({a['prob'] * 100:.0f}%) · {a['stake_pct'] * 100:.1f}% = R$ {a['stake']:.0f}", False),
             (f"📌 Elo {m['elo'][0]}x{m['elo'][1]} · saque {m['saque'][0] * 100:.0f}/{m['saque'][1] * 100:.0f}% · {m['estilo'][0]} x {m['estilo'][1]}"
              + (f" · cansaço {m['min_7d'][0]}x{m['min_7d'][1]} min/7d" if max(m["min_7d"]) >= 200 else ""), False)]
@@ -989,7 +989,7 @@ def checar_aovivo(cfg, avisados):
                      "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0}
             msg = [("", False), (f"🔴🎾 {tipo} · {ev['torneio'].split(' · ')[-1]}", True),
                    (f"{info['casa']} x {info['fora']} · {placar}", False),
-                   (f"➡️ {nome} vence @ {odd:.2f} (Unibet) · mín {1 / p * (1 + minimo):.2f}", True),
+                   (f"➡️ {nome} vence @ {odd:.2f} · mín {1 / p * (1 + minimo):.2f}", True),
                    (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                    (f"📌 chance {p * 100:.0f}% pelo placar (pré-jogo {(info['p_a'] if lado == 'OT_ONE' else 1 - info['p_a']) * 100:.0f}%)", False)]
             out.append((linha, msg))

@@ -661,7 +661,7 @@ def _msg(cfg, tipo, liga, casa, gc, gf, fora, minuto, aposta, odd, pj, evp, moti
     minima = 1 / pj * (1 + cfg.get("aovivo_ev_minimo", 0.03))
     return [("", False), (f"🔴 {tipo} · {bot.com_bandeira(liga, SPORT.get(liga))}", True),
             (f"{casa} {gc}x{gf} {fora} · " + ("intervalo" if minuto == "Int" else f"{minuto}'"), False),
-            (f"➡️ {aposta} @ {odd:.2f} (Unibet) · mín {minima:.2f}", True),
+            (f"➡️ {aposta} @ {odd:.2f} · mín {minima:.2f}", True),
             (f"EV {evp * 100:.1f}% · {_stake(cfg, evp, odd)}", False),
             (f"📌 {motivo}", False)]
 

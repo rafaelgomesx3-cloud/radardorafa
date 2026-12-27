@@ -1379,7 +1379,7 @@ def alertar(cfg, res):
         ev = an.get("ev_ajustado", a["ev"])
         linhas += [("", False), (f"{emoji.get(a['esporte'], '🏅')} {com_bandeira(a['liga'], a.get('sport_key'))} · {ini:%d/%m %H:%M}" + (" · ⚡ desajustada" if a.get("desajustada") else ""), False),
                    (a["jogo"], False),
-                   (f"➡️ {MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f} ({a['casa']})", True),
+                   (f"➡️ {MERCADOS_PT.get(a['mercado'], a['mercado'])}: {sel} @ {a['odd']:.2f}" + ("" if "unibet" in a['casa'].lower() else f" ({a['casa']})"), True),
                    (f"EV {ev * 100:.1f}% · {a['stake_pct'] * 100:.1f}% da banca = R$ {a['stake']:.0f}", False)]
         if p:
             conf = {"alta": "alta", "media": "média", "baixa": "baixa"}.get(p.get("confianca"))
