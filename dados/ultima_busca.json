@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-27T09:01:59.735810+00:00",
  "demo": false,
- "eventos_analisados": 83,
+ "eventos_analisados": 101,
  "esportes": [],
  "apostas": [
   {
@@ -19,696 +19,32 @@
    "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
    "mercado": "totals",
-   "selecao": "Over 220.5",
-   "odd": 1.9,
-   "odd_justa": 1.808,
-   "prob": 0.5532,
-   "ev": 0.0511,
-   "stake": 141.94,
-   "stake_pct": 0.0142,
-   "unidades": 1.42,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 220.5": 1.847,
-     "Under 220.5": 2.01
-    },
-    "prob_justa": {
-     "Over 220.5": 0.522,
-     "Under 220.5": 0.478
-    },
-    "melhores": {
-     "Over 220.5": {
-      "odd": 1.9,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 220.5": {
-      "odd": 1.9,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 226.0,
-     "prob_over_perfil": 0.6261
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": null,
-   "analise": {
-    "p_mercado": 0.522,
-    "p_modelo": null,
-    "p_final": 0.522,
-    "ev_ajustado": -0.0083,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
-     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
-     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
-     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
-     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
-     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
-     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
-     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
-     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
-     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
-     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
-     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
-     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
-     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
-     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
-      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
-      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
-     ],
-     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
-     "desfalques": {
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "los angeles lakers",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.9,
-     "prob_final": 0.55,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 220.5 tem EV +4.5% – aposta recomendada",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T12:21:39.947964+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
-   "inicio": "2026-12-28T02:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754311",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 221.5",
-   "odd": 1.96,
-   "odd_justa": 1.883,
-   "prob": 0.5311,
-   "ev": 0.041,
-   "stake": 106.64,
-   "stake_pct": 0.0107,
-   "unidades": 1.07,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 221.5": 1.934,
-     "Under 221.5": 1.934
-    },
-    "prob_justa": {
-     "Over 221.5": 0.5,
-     "Under 221.5": 0.5
-    },
-    "melhores": {
-     "Over 221.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 221.5": {
-      "odd": 1.8,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 226.0,
-     "prob_over_perfil": 0.6037
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": null,
-   "analise": {
-    "p_mercado": 0.5,
-    "p_modelo": null,
-    "p_final": 0.5,
-    "ev_ajustado": -0.02,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
-     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
-     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
-     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
-     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
-     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
-     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
-     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
-     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
-     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
-     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
-     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
-     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
-     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
-     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
-      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
-      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
-     ],
-     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
-     "desfalques": {
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "los angeles lakers",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.96,
-     "prob_final": 0.53,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 221.5 tem EV +3.9% – aposta recomendada",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T12:21:39.947989+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
-   "inicio": "2026-12-28T02:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754311",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 222.5",
-   "odd": 2.05,
-   "odd_justa": 1.971,
-   "prob": 0.5073,
-   "ev": 0.04,
-   "stake": 95.14,
-   "stake_pct": 0.0095,
-   "unidades": 0.95,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 222.5": 2.02,
-     "Under 222.5": 1.84
-    },
-    "prob_justa": {
-     "Over 222.5": 0.4758,
-     "Under 222.5": 0.5242
-    },
-    "melhores": {
-     "Over 222.5": {
-      "odd": 2.05,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 222.5": {
-      "odd": 1.73,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 226.0,
-     "prob_over_perfil": 0.5808
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": null,
-   "analise": {
-    "p_mercado": 0.4758,
-    "p_modelo": null,
-    "p_final": 0.4758,
-    "ev_ajustado": -0.0246,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
-     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
-     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
-     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
-     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
-     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
-     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
-     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
-     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
-     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
-     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
-     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
-     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
-     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
-     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
-      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
-      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
-     ],
-     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
-     "desfalques": {
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "los angeles lakers",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.05,
-     "prob_final": 0.5,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 222.5 tem EV +2.5% – aposta recomendada",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T12:21:39.947995+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
-   "inicio": "2026-12-28T02:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754311",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 219.5",
-   "odd": 1.8,
-   "odd_justa": 1.735,
-   "prob": 0.5764,
-   "ev": 0.0376,
-   "stake": 117.45,
-   "stake_pct": 0.0117,
-   "unidades": 1.17,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 219.5": 1.769,
-     "Under 219.5": 2.11
-    },
-    "prob_justa": {
-     "Over 219.5": 0.5457,
-     "Under 219.5": 0.4543
-    },
-    "melhores": {
-     "Over 219.5": {
-      "odd": 1.8,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 219.5": {
-      "odd": 1.95,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 226.0,
-     "prob_over_perfil": 0.6482
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": null,
-   "analise": {
-    "p_mercado": 0.5457,
-    "p_modelo": null,
-    "p_final": 0.5457,
-    "ev_ajustado": -0.0178,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
-     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
-     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
-     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
-     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
-     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
-     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
-     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
-     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
-     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
-     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
-     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
-     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
-     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
-     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
-      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
-      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
-     ],
-     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
-     "desfalques": {
-      "Memphis Grizzlies": [
-       "Quinten Post",
-       "Karim Lopez",
-       "Ty Jerome",
-       "GG Jackson"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "los angeles lakers",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.8,
-     "prob_final": 0.57,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 219.5 tem EV +2.6% – aposta recomendada",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T12:21:39.947982+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
-   "inicio": "2026-12-28T02:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754311",
-   "sport_key": "basketball_nba",
-   "casa_time": "Los Angeles Lakers",
-   "fora_time": "Memphis Grizzlies",
-   "origem": "coletor",
-   "mercado": "totals",
    "selecao": "Over 223.5",
-   "odd": 2.14,
-   "odd_justa": 2.067,
-   "prob": 0.4839,
-   "ev": 0.0355,
-   "stake": 77.88,
-   "stake_pct": 0.0078,
-   "unidades": 0.78,
+   "odd": 2.17,
+   "odd_justa": 2.058,
+   "prob": 0.4859,
+   "ev": 0.0544,
+   "stake": 116.2,
+   "stake_pct": 0.0116,
+   "unidades": 1.16,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
      "Over 223.5": 2.12,
-     "Under 223.5": 1.763
+     "Under 223.5": 1.781
     },
     "prob_justa": {
-     "Over 223.5": 0.4522,
-     "Under 223.5": 0.5478
+     "Over 223.5": 0.4551,
+     "Under 223.5": 0.5449
     },
     "melhores": {
      "Over 223.5": {
-      "odd": 2.14,
+      "odd": 2.17,
       "casa": "Unibet (Kambi)"
      },
      "Under 223.5": {
-      "odd": 1.67,
+      "odd": 1.68,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -721,84 +57,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": null,
+   "ev_copia": -0.0124,
    "analise": {
-    "p_mercado": 0.4522,
+    "p_mercado": 0.4551,
     "p_modelo": null,
-    "p_final": 0.4522,
-    "ev_ajustado": -0.0322,
+    "p_final": 0.4551,
+    "ev_ajustado": -0.0124,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
-     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
-    ],
-    "tabela": [
-     "Memphis: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
-     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
-     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
-     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
-     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
-     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
-     "Memphis Grizzlies: GG Jackson - Out (Foot)"
-    ],
-    "escalacoes": [
-     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
-     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
-    ],
-    "contexto_tabela": [
-     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
-     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
-     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
-     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
-    ],
-    "basq_principais": [
-     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
-     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
-     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
-    ],
-    "basq_quartos": [
-     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
-     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
-     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
-     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
-     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
-     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
-     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
-     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
-     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
-     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
-     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
-     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
-    ],
     "parecer": {
      "fatos_chave": [
       "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
@@ -831,386 +96,291 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-27T12:21:39.948001+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
+     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
+     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
+     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
+     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
+     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
+     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
+     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
+     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
+     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
+     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
+     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
+     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
+     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
+    ],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
+     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
+     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
+    ]
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "New York Knicks x Brooklyn Nets",
-   "inicio": "2026-12-27T23:00:00Z",
+   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
+   "inicio": "2026-12-28T02:00:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754328",
+   "evento_id": "k1028754311",
    "sport_key": "basketball_nba",
-   "casa_time": "New York Knicks",
-   "fora_time": "Brooklyn Nets",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "New York Knicks -10.5",
-   "odd": 1.9,
-   "odd_justa": 1.839,
-   "prob": 0.5438,
-   "ev": 0.0332,
-   "stake": 92.14,
-   "stake_pct": 0.0092,
-   "unidades": 0.92,
+   "mercado": "totals",
+   "selecao": "Over 222.5",
+   "odd": 2.07,
+   "odd_justa": 1.966,
+   "prob": 0.5087,
+   "ev": 0.0531,
+   "stake": 124.02,
+   "stake_pct": 0.0124,
+   "unidades": 1.24,
    "mercado_info": {
-    "referencia": "Pinnacle",
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Brooklyn Nets +10.5": 2.11,
-     "New York Knicks -10.5": 1.781
+     "Over 222.5": 2.02,
+     "Under 222.5": 1.854
     },
     "prob_justa": {
-     "Brooklyn Nets +10.5": 0.4562,
-     "New York Knicks -10.5": 0.5438
+     "Over 222.5": 0.4778,
+     "Under 222.5": 0.5222
     },
     "melhores": {
-     "New York Knicks -10.5": {
-      "odd": 1.9,
+     "Over 222.5": {
+      "odd": 2.07,
       "casa": "Unibet (Kambi)"
      },
-     "Brooklyn Nets +10.5": {
-      "odd": 1.9,
+     "Under 222.5": {
+      "odd": 1.76,
       "casa": "Unibet (Kambi)"
      }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 226.0,
+     "prob_over_perfil": 0.5808
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.0371,
+   "ev_copia": -0.0106,
    "analise": {
-    "p_mercado": 0.5438,
+    "p_mercado": 0.4778,
     "p_modelo": null,
-    "p_final": 0.5438,
-    "ev_ajustado": 0.0332,
-    "selo": "confirmada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
-     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
-    ],
-    "tabela": [
-     "New York: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "New York Knicks: Mohamed Diawara - Out (Calf)",
-     "New York Knicks: Landry Shamet - Out (Calf)",
-     "New York Knicks: Miles McBride - Out (Groin)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
-    ],
-    "escalacoes": [
-     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
-    ],
-    "contexto_tabela": [
-     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
-     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
-     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
-     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
-     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
-     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
-     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
-    ],
-    "basq_quartos": [
-     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
-     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
-     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
-     "[alta] [27/12 | NBA.com] Toronto Raptors vs New York Knicks Feb 4, 2027 Game Summary",
-     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
-     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
-     "[média] [27/12 | Yahoo Sports] New York Knicks Change Landry Shamet’s Injury Status vs Nets",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 4th Quarter Highlights",
-     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
-     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights"
-    ],
+    "p_final": 0.4778,
+    "ev_ajustado": -0.0109,
+    "selo": "descartada",
     "parecer": {
      "fatos_chave": [
-      "Eficiência ofensiva/defensiva indica vantagem de ~4 pts para os Nets (ESPN)",
-      "Knicks vêm de 4 derrotas nos últimos 5, Nets de 3 vitórias (ESPN)",
-      "Desfalques são apenas jogadores de rotação, sem impacto significativo (ESPN)"
+      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
+      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
+      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
      ],
-     "analise": "Os Knicks têm leve vantagem de descanso e jogam em casa, mas a diferença de eficiência mostra os Nets ligeiramente superiores, especialmente defensivamente. O recente declínio dos Knicks e a boa forma dos Nets reduzem ainda mais a probabilidade de cobrir -10.5. Desfalques são mínimos e não alteram o cenário.",
+     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
      "desfalques": {
-      "New York Knicks": [
-       "Mohamed Diawara",
-       "Landry Shamet",
-       "Miles McBride"
-      ],
-      "Brooklyn Nets": [
-       "Nolan Traore"
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
       ]
      },
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "brooklyn nets",
+      "diferenca_tecnica": "pequena",
+      "superior": "los angeles lakers",
       "importancia": "media"
      },
-     "odd_analisada": 1.9,
-     "prob_final": 0.45,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Sem valor nesta odd, Knicks improvável cobrir -10.5.",
-     "fato_contra": "Eficiência ofensiva/defensiva desfavorável aos Knicks; Nets em melhor forma recente; Knicks em queda de desempenho (ESPN)",
-     "confianca": "media"
+     "odd_analisada": 2.05,
+     "prob_final": 0.5,
+     "veredito": "APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Over 222.5 tem EV +2.5% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T12:17:17.458151+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Detroit Pistons x Portland Trail Blazers",
-   "inicio": "2026-12-28T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754320",
-   "sport_key": "basketball_nba",
-   "casa_time": "Detroit Pistons",
-   "fora_time": "Portland Trail Blazers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Portland Trail Blazers Over 106.5",
-   "odd": 1.86,
-   "odd_justa": 1.802,
-   "prob": 0.5548,
-   "ev": 0.032,
-   "stake": 92.9,
-   "stake_pct": 0.0093,
-   "unidades": 0.93,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Portland Trail Blazers Over 106.5": 1.775,
-     "Portland Trail Blazers Under 106.5": 2.08
-    },
-    "prob_justa": {
-     "Portland Trail Blazers Over 106.5": 0.5548,
-     "Portland Trail Blazers Under 106.5": 0.4452
-    },
-    "melhores": {
-     "Portland Trail Blazers Over 106.5": {
-      "odd": 1.86,
-      "casa": "Unibet (Kambi)"
-     },
-     "Portland Trail Blazers Under 106.5": {
-      "odd": 1.89,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 109.0,
-     "prob_over_perfil": 0.5863
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0031,
-   "analise": {
-    "p_mercado": 0.5413,
-    "p_modelo": null,
-    "p_final": 0.5413,
-    "ev_ajustado": 0.0068,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "analisado_em": "2026-12-27T12:21:39.947995+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
-     "Detroit Pistons: 2026-12-19 W 118-109 casa vs Cleveland Cavaliers; 2026-12-21 L 118-115 fora vs Boston Celtics; 2026-12-23 W 127-117 fora vs Oklahoma City Thunder; 2026-12-24 L 129-102 fora vs Atlanta Hawks; 2026-12-27 W 115-106 fora vs Chicago Bulls",
-     "Portland Trail Blazers: 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets; 2026-12-24 L 107-104 OT fora vs Boston Celtics; 2026-12-26 L 123-113 fora vs Washington Wizards"
+     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
+     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
     ],
     "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Detroit: ?º, ? pts em ? jogos, saldo ?"
+     "Memphis: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Detroit Pistons: John Collins - Day-To-Day (Ankle)",
-     "Detroit Pistons: Cade Cunningham - Out (Knee)",
-     "Detroit Pistons: Jalen Duren - Out (Hamstring)",
-     "Detroit Pistons: Taurean Prince - Out (Knee)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
+     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
+     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
     ],
     "escalacoes": [
-     "Detroit Pistons (titulares prováveis, NBA): Duncan Robinson, Ausar Thompson, Daniss Jenkins, John Collins, Jalen Duren",
-     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Scoot Henderson, Deni Avdija, Donovan Clingan"
-    ],
-    "contexto_tabela": [
-     "Detroit Pistons: 5º no Eastern Conf. (18-13, 31/82 jogos)",
-     "Portland Trail Blazers: 8º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º)"
-    ],
-    "basq_eficiencia": [
-     "Detroit Pistons: ritmo ~98.4 posses/jogo | ataque 113.2 pts/100 posses | defesa 110.0 sofridos/100 | saldo +3.1/100 | eFG 54.3% | TS 57.9% | 3PT 36.9% | perdas 13.4% das posses | reb. ofensivos 10.9 | lances livres tentados 22.8/jogo",
-     "Portland Trail Blazers: ritmo ~102.4 posses/jogo | ataque 110.3 pts/100 posses | defesa 108.2 sofridos/100 | saldo +2.1/100 | eFG 52.4% | TS 56.3% | 3PT 33.9% | perdas 15.3% das posses | reb. ofensivos 13.5 | lances livres tentados 25.9/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Detroit Pistons 98.4 x Portland Trail Blazers 102.4; ritmo médio) -> projeção Detroit Pistons 111 x 111 Portland Trail Blazers = 222 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Detroit Pistons: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Detroit Pistons (mandante): 18-13 | em casa 7-7 | fora 11-6 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 108.3 sofridos | posição para playoffs 5",
-     "Portland Trail Blazers (visitante): 17-14 | em casa 7-6 | fora 10-8 | últimos 10 3-7 | sequência L3 | 112.9 feitos x 110.8 sofridos | posição para playoffs 8"
-    ],
-    "basq_principais": [
-     "Detroit Pistons: Duncan Robinson (15.4 pontos), Daniss Jenkins (15.1 pontos), Ausar Thompson (5.7 assistências; 8.3 rebotes)",
-     "Portland Trail Blazers: Deni Avdija (22.9 pontos; 6.3 assistências), Toumani Camara (13.8 pontos), Donovan Clingan (10.8 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 60.2% x visitante 39.8% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/27 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Detroit Pistons (em casa, 14 jogos): marca Q1 24.8 Q2 25.9 Q3 30.4 Q4 27.6 | sofre Q1 27.6 Q2 26.0 Q3 27.6 Q4 25.8 | melhor quarto Q3 (+2.8 de saldo), pior Q1 (-2.9) | 1º tempo 50.6 x 2º tempo 58.1 pts (liga: 56.3 x 55.7)",
-     "Portland Trail Blazers (fora, 18 jogos): marca Q1 27.1 Q2 30.3 Q3 28.0 Q4 26.9 | sofre Q1 28.9 Q2 29.4 Q3 27.2 Q4 25.2 | melhor quarto Q4 (+1.8 de saldo), pior Q1 (-1.8) | 1º tempo 57.4 x 2º tempo 54.9 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Detroit Pistons, últimos 10: 4V, ritmo 97.5 (temporada 98.7), ataque 114.0 (112.1), defesa 116.8 (109.0) por 100 posses, eFG 55.3% (sofre 56.6%), total médio 225.1 pts",
-     "Portland Trail Blazers, últimos 10: 3V, ritmo 101.7 (temporada 102.1), ataque 102.7 (109.9), defesa 109.1 (107.8) por 100 posses, eFG 49.3% (sofre 51.8%), total médio 219.6 pts"
+     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [27/12 | Sports Illustrated] Pistons Power Through Another Injury In 115-106 Over Bulls",
-     "[média] [27/12 | Yahoo] Cade Cunningham injury update: Pistons share status of leading scorer",
-     "[média] [27/12 | Yahoo Sports] Detroit Pistons Release Major Cade Cunningham Injury Update",
-     "[média] [27/12 | Sports Illustrated] Bulls vs. Pistons (7:00 PM CT): 3 Keys to Victory, Stats, Starting Lineups, More",
-     "[média] [26/12 | Sports Illustrated] Detroit Pistons Injury Report: Cade Cunningham Cleared for Basketball Activity",
-     "[média] [26/12 | Yahoo Sports] Portland Trail Blazers Injury Report vs. Washington Wizards (Dec. 26)",
-     "[média] [26/12 | Yahoo Sports] Are Anthony Davis, Kyshawn George playing today? Wizards vs. Trail Blazers injury report",
-     "[alta] [26/12 | AP News] Gary Trent Jr. takes the court for Portland after a messy finish to his time in Milwaukee",
-     "[alta] [27/12 | The New York Times] Deni Avdija became a star in Portland. We’re still debating why it didn’t happen in D.C. - The Athletic",
-     "[alta] [27/12 | NBA.com] Washington Wizards vs. Portland Trail Blazers - 2nd Quarter Highlights"
+     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
+     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
+     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
+     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
+     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
+     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
+     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
+     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Portland joga em back-to-back fora de casa e vem de 3 derrotas seguidas",
-      "Portland tem desfalques importantes como Damian Lillard e Shaedon Sharpe confirmados fora",
-      "Detroit também joga em back-to-back e tem desfalques como Cade Cunningham e Jalen Duren"
-     ],
-     "analise": "O confronto coloca frente a frente duas equipes em situação de back-to-back, com ritmo projetado em torno de 100.4 posses. A linha de pontos do Portland Trail Blazers para o Over 106.5 apresenta pequeno valor teórico baseado no preço da Pinnacle, mas os desfalques e o desgaste físico reduzem a confiança na pontuação dos visitantes.",
-     "desfalques": {
-      "Detroit Pistons": [
-       "Cade Cunningham",
-       "Jalen Duren"
-      ],
-      "Portland Trail Blazers": [
-       "Damian Lillard",
-       "Shaedon Sharpe"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "pequena",
-      "superior": "detroit pistons",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.86,
-     "prob_final": 0.521,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.86,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "Desfalques confirmados de Damian Lillard e Shaedon Sharpe somados ao back-to-back de Portland (ESPN)",
-     "confianca": "baixa"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-27T12:21:20.624650+00:00",
-    "com_escalacao": false
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
+     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
+     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
+     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
+     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
+    ],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
+     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
+     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
+    ]
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Detroit Pistons x Portland Trail Blazers",
-   "inicio": "2026-12-28T00:00:00Z",
+   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
+   "inicio": "2026-12-28T02:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754320",
+   "evento_id": "k1028754311",
    "sport_key": "basketball_nba",
-   "casa_time": "Detroit Pistons",
-   "fora_time": "Portland Trail Blazers",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Portland Trail Blazers Over 107.5",
+   "mercado": "totals",
+   "selecao": "Over 221.5",
    "odd": 1.98,
-   "odd_justa": 1.927,
-   "prob": 0.5189,
-   "ev": 0.0273,
-   "stake": 69.77,
-   "stake_pct": 0.007,
-   "unidades": 0.7,
+   "odd_justa": 1.883,
+   "prob": 0.5311,
+   "ev": 0.0516,
+   "stake": 131.56,
+   "stake_pct": 0.0132,
+   "unidades": 1.32,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Portland Trail Blazers Over 107.5": 1.909,
-     "Portland Trail Blazers Under 107.5": 1.943
+     "Over 221.5": 1.943,
+     "Under 221.5": 1.943
     },
     "prob_justa": {
-     "Portland Trail Blazers Over 107.5": 0.5189,
-     "Portland Trail Blazers Under 107.5": 0.4811
+     "Over 221.5": 0.5,
+     "Under 221.5": 0.5
     },
     "melhores": {
-     "Portland Trail Blazers Over 107.5": {
+     "Over 221.5": {
       "odd": 1.98,
       "casa": "Unibet (Kambi)"
      },
-     "Portland Trail Blazers Under 107.5": {
-      "odd": 1.75,
+     "Under 221.5": {
+      "odd": 1.83,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 109.0,
-     "prob_over_perfil": 0.5522
+     "pontos_esperados": 226.0,
+     "prob_over_perfil": 0.6037
     }
    },
    "desajustada": false,
@@ -1219,495 +389,486 @@
    "preco_pin": "agora",
    "ev_copia": -0.01,
    "analise": {
-    "p_mercado": 0.5046,
+    "p_mercado": 0.5,
     "p_modelo": null,
-    "p_final": 0.5046,
-    "ev_ajustado": -0.0009,
+    "p_final": 0.5,
+    "ev_ajustado": -0.01,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Detroit Pistons: 2026-12-19 W 118-109 casa vs Cleveland Cavaliers; 2026-12-21 L 118-115 fora vs Boston Celtics; 2026-12-23 W 127-117 fora vs Oklahoma City Thunder; 2026-12-24 L 129-102 fora vs Atlanta Hawks; 2026-12-27 W 115-106 fora vs Chicago Bulls",
-     "Portland Trail Blazers: 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets; 2026-12-24 L 107-104 OT fora vs Boston Celtics; 2026-12-26 L 123-113 fora vs Washington Wizards"
-    ],
-    "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Detroit: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Detroit Pistons: John Collins - Day-To-Day (Ankle)",
-     "Detroit Pistons: Cade Cunningham - Out (Knee)",
-     "Detroit Pistons: Jalen Duren - Out (Hamstring)",
-     "Detroit Pistons: Taurean Prince - Out (Knee)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Detroit Pistons (titulares prováveis, NBA): Duncan Robinson, Ausar Thompson, Daniss Jenkins, John Collins, Jalen Duren",
-     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Scoot Henderson, Deni Avdija, Donovan Clingan"
-    ],
-    "contexto_tabela": [
-     "Detroit Pistons: 5º no Eastern Conf. (18-13, 31/82 jogos)",
-     "Portland Trail Blazers: 8º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º)"
-    ],
-    "basq_eficiencia": [
-     "Detroit Pistons: ritmo ~98.4 posses/jogo | ataque 113.2 pts/100 posses | defesa 110.0 sofridos/100 | saldo +3.1/100 | eFG 54.3% | TS 57.9% | 3PT 36.9% | perdas 13.4% das posses | reb. ofensivos 10.9 | lances livres tentados 22.8/jogo",
-     "Portland Trail Blazers: ritmo ~102.4 posses/jogo | ataque 110.3 pts/100 posses | defesa 108.2 sofridos/100 | saldo +2.1/100 | eFG 52.4% | TS 56.3% | 3PT 33.9% | perdas 15.3% das posses | reb. ofensivos 13.5 | lances livres tentados 25.9/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Detroit Pistons 98.4 x Portland Trail Blazers 102.4; ritmo médio) -> projeção Detroit Pistons 111 x 111 Portland Trail Blazers = 222 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Detroit Pistons: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Detroit Pistons (mandante): 18-13 | em casa 7-7 | fora 11-6 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 108.3 sofridos | posição para playoffs 5",
-     "Portland Trail Blazers (visitante): 17-14 | em casa 7-6 | fora 10-8 | últimos 10 3-7 | sequência L3 | 112.9 feitos x 110.8 sofridos | posição para playoffs 8"
-    ],
-    "basq_principais": [
-     "Detroit Pistons: Duncan Robinson (15.4 pontos), Daniss Jenkins (15.1 pontos), Ausar Thompson (5.7 assistências; 8.3 rebotes)",
-     "Portland Trail Blazers: Deni Avdija (22.9 pontos; 6.3 assistências), Toumani Camara (13.8 pontos), Donovan Clingan (10.8 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 60.2% x visitante 39.8% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/27 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Detroit Pistons (em casa, 14 jogos): marca Q1 24.8 Q2 25.9 Q3 30.4 Q4 27.6 | sofre Q1 27.6 Q2 26.0 Q3 27.6 Q4 25.8 | melhor quarto Q3 (+2.8 de saldo), pior Q1 (-2.9) | 1º tempo 50.6 x 2º tempo 58.1 pts (liga: 56.3 x 55.7)",
-     "Portland Trail Blazers (fora, 18 jogos): marca Q1 27.1 Q2 30.3 Q3 28.0 Q4 26.9 | sofre Q1 28.9 Q2 29.4 Q3 27.2 Q4 25.2 | melhor quarto Q4 (+1.8 de saldo), pior Q1 (-1.8) | 1º tempo 57.4 x 2º tempo 54.9 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Detroit Pistons, últimos 10: 4V, ritmo 97.5 (temporada 98.7), ataque 114.0 (112.1), defesa 116.8 (109.0) por 100 posses, eFG 55.3% (sofre 56.6%), total médio 225.1 pts",
-     "Portland Trail Blazers, últimos 10: 3V, ritmo 101.7 (temporada 102.1), ataque 102.7 (109.9), defesa 109.1 (107.8) por 100 posses, eFG 49.3% (sofre 51.8%), total médio 219.6 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Sports Illustrated] Pistons Power Through Another Injury In 115-106 Over Bulls",
-     "[média] [27/12 | Yahoo] Cade Cunningham injury update: Pistons share status of leading scorer",
-     "[média] [27/12 | Yahoo Sports] Detroit Pistons Release Major Cade Cunningham Injury Update",
-     "[média] [27/12 | Sports Illustrated] Bulls vs. Pistons (7:00 PM CT): 3 Keys to Victory, Stats, Starting Lineups, More",
-     "[média] [26/12 | Sports Illustrated] Detroit Pistons Injury Report: Cade Cunningham Cleared for Basketball Activity",
-     "[média] [26/12 | Yahoo Sports] Portland Trail Blazers Injury Report vs. Washington Wizards (Dec. 26)",
-     "[média] [26/12 | Yahoo Sports] Are Anthony Davis, Kyshawn George playing today? Wizards vs. Trail Blazers injury report",
-     "[alta] [26/12 | AP News] Gary Trent Jr. takes the court for Portland after a messy finish to his time in Milwaukee",
-     "[alta] [27/12 | The New York Times] Deni Avdija became a star in Portland. We’re still debating why it didn’t happen in D.C. - The Athletic",
-     "[alta] [27/12 | NBA.com] Washington Wizards vs. Portland Trail Blazers - 2nd Quarter Highlights"
-    ],
     "parecer": {
      "fatos_chave": [
-      "Portland joga em back-to-back fora de casa e vem de 3 derrotas seguidas",
-      "Portland tem desfalques importantes como Damian Lillard e Shaedon Sharpe confirmados fora",
-      "Detroit também joga em back-to-back e tem desfalques como Cade Cunningham e Jalen Duren"
+      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
+      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
+      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
      ],
-     "analise": "O confronto coloca frente a frente duas equipes em situação de back-to-back, com ritmo projetado em torno de 100.4 posses. A linha de pontos do Portland Trail Blazers para o Over 106.5 apresenta pequeno valor teórico baseado no preço da Pinnacle, mas os desfalques e o desgaste físico reduzem a confiança na pontuação dos visitantes.",
+     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
      "desfalques": {
-      "Detroit Pistons": [
-       "Cade Cunningham",
-       "Jalen Duren"
-      ],
-      "Portland Trail Blazers": [
-       "Damian Lillard",
-       "Shaedon Sharpe"
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
       ]
      },
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "pesado",
+      "desfalques": "leve",
       "diferenca_tecnica": "pequena",
-      "superior": "detroit pistons",
+      "superior": "los angeles lakers",
       "importancia": "media"
      },
-     "odd_analisada": 1.98,
-     "prob_final": 0.485,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.98,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "Desfalques confirmados de Damian Lillard e Shaedon Sharpe somados ao back-to-back de Portland (ESPN)",
-     "confianca": "baixa"
+     "odd_analisada": 1.96,
+     "prob_final": 0.53,
+     "veredito": "APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Over 221.5 tem EV +3.9% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-27T12:21:20.624675+00:00",
-    "com_escalacao": false
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T12:21:39.947989+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
+     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
+     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
+     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
+     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
+     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
+     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
+     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
+     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
+     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
+     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
+     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
+     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
+     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
+    ],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
+     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
+     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
+    ]
    }
   },
   {
    "esporte": "Basquete",
    "liga": "NBA",
-   "jogo": "Detroit Pistons x Portland Trail Blazers",
-   "inicio": "2026-12-28T00:00:00Z",
+   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
+   "inicio": "2026-12-28T02:00:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle 70% + perfil por quarto 30%",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754320",
+   "evento_id": "k1028754311",
    "sport_key": "basketball_nba",
-   "casa_time": "Detroit Pistons",
-   "fora_time": "Portland Trail Blazers",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Memphis Grizzlies",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Portland Trail Blazers Over 105.5",
-   "odd": 1.74,
-   "odd_justa": 1.695,
-   "prob": 0.5899,
-   "ev": 0.0263,
-   "stake": 89.02,
-   "stake_pct": 0.0089,
-   "unidades": 0.89,
+   "mercado": "totals",
+   "selecao": "Over 220.5",
+   "odd": 1.89,
+   "odd_justa": 1.802,
+   "prob": 0.5549,
+   "ev": 0.0488,
+   "stake": 137.1,
+   "stake_pct": 0.0137,
+   "unidades": 1.37,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Portland Trail Blazers Over 105.5": 1.671,
-     "Portland Trail Blazers Under 105.5": 2.25
+     "Over 220.5": 1.847,
+     "Under 220.5": 2.03
     },
     "prob_justa": {
-     "Portland Trail Blazers Over 105.5": 0.5899,
-     "Portland Trail Blazers Under 105.5": 0.4101
+     "Over 220.5": 0.5244,
+     "Under 220.5": 0.4756
     },
     "melhores": {
-     "Portland Trail Blazers Over 105.5": {
-      "odd": 1.74,
+     "Over 220.5": {
+      "odd": 1.89,
       "casa": "Unibet (Kambi)"
      },
-     "Portland Trail Blazers Under 105.5": {
+     "Under 220.5": {
+      "odd": 1.92,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 226.0,
+     "prob_over_perfil": 0.6261
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0089,
+   "analise": {
+    "p_mercado": 0.5244,
+    "p_modelo": null,
+    "p_final": 0.5244,
+    "ev_ajustado": -0.0089,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
+      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
+      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
+     ],
+     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
+     "desfalques": {
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "los angeles lakers",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.9,
+     "prob_final": 0.55,
+     "veredito": "APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Over 220.5 tem EV +4.5% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T12:21:39.947964+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
+     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
+    ],
+    "tabela": [
+     "Memphis: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
+     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
+    ],
+    "escalacoes": [
+     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
+     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
+     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
+     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
+     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
+     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
+     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
+     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
+    ],
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
+     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
+     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
+     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
+     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
+    ],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
+     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
+     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Los Angeles Lakers x Memphis Grizzlies",
+   "inicio": "2026-12-28T02:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754311",
+   "sport_key": "basketball_nba",
+   "casa_time": "Los Angeles Lakers",
+   "fora_time": "Memphis Grizzlies",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 219.5",
+   "odd": 1.81,
+   "odd_justa": 1.73,
+   "prob": 0.578,
+   "ev": 0.0462,
+   "stake": 142.5,
+   "stake_pct": 0.0142,
+   "unidades": 1.42,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 219.5": 1.769,
+     "Under 219.5": 2.13
+    },
+    "prob_justa": {
+     "Over 219.5": 0.5479,
+     "Under 219.5": 0.4521
+    },
+    "melhores": {
+     "Over 219.5": {
+      "odd": 1.81,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 219.5": {
       "odd": 2.0,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
-     "pontos_esperados": 109.0,
-     "prob_over_perfil": 0.6199
+     "pontos_esperados": 226.0,
+     "prob_over_perfil": 0.6482
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0056,
+   "ev_copia": -0.0083,
    "analise": {
-    "p_mercado": 0.577,
+    "p_mercado": 0.5479,
     "p_modelo": null,
-    "p_final": 0.577,
-    "ev_ajustado": 0.004,
+    "p_final": 0.5479,
+    "ev_ajustado": -0.0083,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Detroit Pistons: 2026-12-19 W 118-109 casa vs Cleveland Cavaliers; 2026-12-21 L 118-115 fora vs Boston Celtics; 2026-12-23 W 127-117 fora vs Oklahoma City Thunder; 2026-12-24 L 129-102 fora vs Atlanta Hawks; 2026-12-27 W 115-106 fora vs Chicago Bulls",
-     "Portland Trail Blazers: 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets; 2026-12-24 L 107-104 OT fora vs Boston Celtics; 2026-12-26 L 123-113 fora vs Washington Wizards"
-    ],
-    "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Detroit: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Detroit Pistons: John Collins - Day-To-Day (Ankle)",
-     "Detroit Pistons: Cade Cunningham - Out (Knee)",
-     "Detroit Pistons: Jalen Duren - Out (Hamstring)",
-     "Detroit Pistons: Taurean Prince - Out (Knee)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Detroit Pistons (titulares prováveis, NBA): Duncan Robinson, Ausar Thompson, Daniss Jenkins, John Collins, Jalen Duren",
-     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Scoot Henderson, Deni Avdija, Donovan Clingan"
-    ],
-    "contexto_tabela": [
-     "Detroit Pistons: 5º no Eastern Conf. (18-13, 31/82 jogos)",
-     "Portland Trail Blazers: 8º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º)"
-    ],
-    "basq_eficiencia": [
-     "Detroit Pistons: ritmo ~98.4 posses/jogo | ataque 113.2 pts/100 posses | defesa 110.0 sofridos/100 | saldo +3.1/100 | eFG 54.3% | TS 57.9% | 3PT 36.9% | perdas 13.4% das posses | reb. ofensivos 10.9 | lances livres tentados 22.8/jogo",
-     "Portland Trail Blazers: ritmo ~102.4 posses/jogo | ataque 110.3 pts/100 posses | defesa 108.2 sofridos/100 | saldo +2.1/100 | eFG 52.4% | TS 56.3% | 3PT 33.9% | perdas 15.3% das posses | reb. ofensivos 13.5 | lances livres tentados 25.9/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Detroit Pistons 98.4 x Portland Trail Blazers 102.4; ritmo médio) -> projeção Detroit Pistons 111 x 111 Portland Trail Blazers = 222 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Detroit Pistons: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Detroit Pistons (mandante): 18-13 | em casa 7-7 | fora 11-6 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 108.3 sofridos | posição para playoffs 5",
-     "Portland Trail Blazers (visitante): 17-14 | em casa 7-6 | fora 10-8 | últimos 10 3-7 | sequência L3 | 112.9 feitos x 110.8 sofridos | posição para playoffs 8"
-    ],
-    "basq_principais": [
-     "Detroit Pistons: Duncan Robinson (15.4 pontos), Daniss Jenkins (15.1 pontos), Ausar Thompson (5.7 assistências; 8.3 rebotes)",
-     "Portland Trail Blazers: Deni Avdija (22.9 pontos; 6.3 assistências), Toumani Camara (13.8 pontos), Donovan Clingan (10.8 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 60.2% x visitante 39.8% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/27 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Detroit Pistons (em casa, 14 jogos): marca Q1 24.8 Q2 25.9 Q3 30.4 Q4 27.6 | sofre Q1 27.6 Q2 26.0 Q3 27.6 Q4 25.8 | melhor quarto Q3 (+2.8 de saldo), pior Q1 (-2.9) | 1º tempo 50.6 x 2º tempo 58.1 pts (liga: 56.3 x 55.7)",
-     "Portland Trail Blazers (fora, 18 jogos): marca Q1 27.1 Q2 30.3 Q3 28.0 Q4 26.9 | sofre Q1 28.9 Q2 29.4 Q3 27.2 Q4 25.2 | melhor quarto Q4 (+1.8 de saldo), pior Q1 (-1.8) | 1º tempo 57.4 x 2º tempo 54.9 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Detroit Pistons, últimos 10: 4V, ritmo 97.5 (temporada 98.7), ataque 114.0 (112.1), defesa 116.8 (109.0) por 100 posses, eFG 55.3% (sofre 56.6%), total médio 225.1 pts",
-     "Portland Trail Blazers, últimos 10: 3V, ritmo 101.7 (temporada 102.1), ataque 102.7 (109.9), defesa 109.1 (107.8) por 100 posses, eFG 49.3% (sofre 51.8%), total médio 219.6 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Sports Illustrated] Pistons Power Through Another Injury In 115-106 Over Bulls",
-     "[média] [27/12 | Yahoo] Cade Cunningham injury update: Pistons share status of leading scorer",
-     "[média] [27/12 | Yahoo Sports] Detroit Pistons Release Major Cade Cunningham Injury Update",
-     "[média] [27/12 | Sports Illustrated] Bulls vs. Pistons (7:00 PM CT): 3 Keys to Victory, Stats, Starting Lineups, More",
-     "[média] [26/12 | Sports Illustrated] Detroit Pistons Injury Report: Cade Cunningham Cleared for Basketball Activity",
-     "[média] [26/12 | Yahoo Sports] Portland Trail Blazers Injury Report vs. Washington Wizards (Dec. 26)",
-     "[média] [26/12 | Yahoo Sports] Are Anthony Davis, Kyshawn George playing today? Wizards vs. Trail Blazers injury report",
-     "[alta] [26/12 | AP News] Gary Trent Jr. takes the court for Portland after a messy finish to his time in Milwaukee",
-     "[alta] [27/12 | The New York Times] Deni Avdija became a star in Portland. We’re still debating why it didn’t happen in D.C. - The Athletic",
-     "[alta] [27/12 | NBA.com] Washington Wizards vs. Portland Trail Blazers - 2nd Quarter Highlights"
-    ],
     "parecer": {
      "fatos_chave": [
-      "Portland joga em back-to-back fora de casa e vem de 3 derrotas seguidas",
-      "Portland tem desfalques importantes como Damian Lillard e Shaedon Sharpe confirmados fora",
-      "Detroit também joga em back-to-back e tem desfalques como Cade Cunningham e Jalen Duren"
+      "Projeção de total de 227 pontos baseada no ritmo (~100.4 posses) e eficiência ofensiva/defensiva (ESPN)",
+      "Médias recentes de pontuação alta: Lakers 122 ppg, Grizzlies 122 ppg nos últimos 5 jogos (ESPN)",
+      "Grizzlies em back-to-back com apenas 0.9 dia de descanso, pode reduzir ligeiramente a produção (ESPN)"
      ],
-     "analise": "O confronto coloca frente a frente duas equipes em situação de back-to-back, com ritmo projetado em torno de 100.4 posses. A linha de pontos do Portland Trail Blazers para o Over 106.5 apresenta pequeno valor teórico baseado no preço da Pinnacle, mas os desfalques e o desgaste físico reduzem a confiança na pontuação dos visitantes.",
+     "analise": "Lakers e Grizzlies apresentam ritmo e eficiência semelhantes, projetando um jogo acima de 225 pontos. Ambos vêm de vitórias recentes e têm necessidade de vitórias para melhorar o posicionamento nos playoffs. O cansaço do Grizzlies pode moderar um pouco o total, mas não é suficiente para anular a alta projeção. As ausências confirmadas são de jogadores de rotação, não dos principais pontuadores.",
      "desfalques": {
-      "Detroit Pistons": [
-       "Cade Cunningham",
-       "Jalen Duren"
-      ],
-      "Portland Trail Blazers": [
-       "Damian Lillard",
-       "Shaedon Sharpe"
+      "Memphis Grizzlies": [
+       "Quinten Post",
+       "Karim Lopez",
+       "Ty Jerome",
+       "GG Jackson"
       ]
      },
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "pesado",
+      "desfalques": "leve",
       "diferenca_tecnica": "pequena",
-      "superior": "detroit pistons",
+      "superior": "los angeles lakers",
       "importancia": "media"
      },
-     "odd_analisada": 1.74,
-     "prob_final": 0.557,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.74,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "Desfalques confirmados de Damian Lillard e Shaedon Sharpe somados ao back-to-back de Portland (ESPN)",
-     "confianca": "baixa"
+     "odd_analisada": 1.8,
+     "prob_final": 0.57,
+     "veredito": "APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Over 219.5 tem EV +2.6% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "alta"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-27T12:21:20.624668+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Detroit Pistons x Portland Trail Blazers",
-   "inicio": "2026-12-28T00:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754320",
-   "sport_key": "basketball_nba",
-   "casa_time": "Detroit Pistons",
-   "fora_time": "Portland Trail Blazers",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Portland Trail Blazers Over 108.5",
-   "odd": 2.12,
-   "odd_justa": 2.07,
-   "prob": 0.4831,
-   "ev": 0.0241,
-   "stake": 53.77,
-   "stake_pct": 0.0054,
-   "unidades": 0.54,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Portland Trail Blazers Over 108.5": 2.04,
-     "Portland Trail Blazers Under 108.5": 1.806
-    },
-    "prob_justa": {
-     "Portland Trail Blazers Over 108.5": 0.4831,
-     "Portland Trail Blazers Under 108.5": 0.5169
-    },
-    "melhores": {
-     "Portland Trail Blazers Over 108.5": {
-      "odd": 2.12,
-      "casa": "Unibet (Kambi)"
-     },
-     "Portland Trail Blazers Under 108.5": {
-      "odd": 1.66,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 109.0,
-     "prob_over_perfil": 0.5176
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0163,
-   "analise": {
-    "p_mercado": 0.4682,
-    "p_modelo": null,
-    "p_final": 0.4682,
-    "ev_ajustado": -0.0073,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T12:21:39.947982+00:00",
+    "com_escalacao": false,
     "ultimos_5": [
-     "Detroit Pistons: 2026-12-19 W 118-109 casa vs Cleveland Cavaliers; 2026-12-21 L 118-115 fora vs Boston Celtics; 2026-12-23 W 127-117 fora vs Oklahoma City Thunder; 2026-12-24 L 129-102 fora vs Atlanta Hawks; 2026-12-27 W 115-106 fora vs Chicago Bulls",
-     "Portland Trail Blazers: 2026-12-18 W 108-100 fora vs Indiana Pacers; 2026-12-19 W 119-108 OT fora vs Charlotte Hornets; 2026-12-22 L 112-95 fora vs Brooklyn Nets; 2026-12-24 L 107-104 OT fora vs Boston Celtics; 2026-12-26 L 123-113 fora vs Washington Wizards"
+     "Los Angeles Lakers: 2026-12-19 W 131-116 fora vs Minnesota Timberwolves; 2026-12-20 W 114-106 fora vs Denver Nuggets; 2026-12-22 W 109-108 casa vs Indiana Pacers; 2026-12-24 L 132-110 casa vs Denver Nuggets; 2026-12-25 L 126-104 casa vs Philadelphia 76ers",
+     "Memphis Grizzlies: 2026-12-19 L 131-104 casa vs Houston Rockets; 2026-12-20 L 105-96 casa vs Phoenix Suns; 2026-12-22 W 102-90 fora vs New Orleans Pelicans; 2026-12-24 W 141-104 casa vs Toronto Raptors; 2026-12-27 W 122-100 fora vs LA Clippers"
     ],
     "tabela": [
-     "Portland: ?º, ? pts em ? jogos, saldo ?",
-     "Detroit: ?º, ? pts em ? jogos, saldo ?"
+     "Memphis: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Detroit Pistons: John Collins - Day-To-Day (Ankle)",
-     "Detroit Pistons: Cade Cunningham - Out (Knee)",
-     "Detroit Pistons: Jalen Duren - Out (Hamstring)",
-     "Detroit Pistons: Taurean Prince - Out (Knee)",
-     "Portland Trail Blazers: Damian Lillard - Out (Calf)",
-     "Portland Trail Blazers: Vit Krejci - Out (Ankle)",
-     "Portland Trail Blazers: Shaedon Sharpe - Out (Knee)"
+     "Los Angeles Lakers: Cameron Carr - Day-To-Day (Hip)",
+     "Los Angeles Lakers: Luka Doncic - Day-To-Day (Quadriceps)",
+     "Memphis Grizzlies: Quinten Post - Out (Ankle)",
+     "Memphis Grizzlies: Karim Lopez - Out (Hamstring)",
+     "Memphis Grizzlies: Lawson Lovering - Day-To-Day (Toe)",
+     "Memphis Grizzlies: Ty Jerome - Out (Hamstring)",
+     "Memphis Grizzlies: GG Jackson - Out (Foot)"
     ],
     "escalacoes": [
-     "Detroit Pistons (titulares prováveis, NBA): Duncan Robinson, Ausar Thompson, Daniss Jenkins, John Collins, Jalen Duren",
-     "Portland Trail Blazers (titulares prováveis, NBA): Jayson Kent, Toumani Camara, Scoot Henderson, Deni Avdija, Donovan Clingan"
-    ],
-    "contexto_tabela": [
-     "Detroit Pistons: 5º no Eastern Conf. (18-13, 31/82 jogos)",
-     "Portland Trail Blazers: 8º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º)"
-    ],
-    "basq_eficiencia": [
-     "Detroit Pistons: ritmo ~98.4 posses/jogo | ataque 113.2 pts/100 posses | defesa 110.0 sofridos/100 | saldo +3.1/100 | eFG 54.3% | TS 57.9% | 3PT 36.9% | perdas 13.4% das posses | reb. ofensivos 10.9 | lances livres tentados 22.8/jogo",
-     "Portland Trail Blazers: ritmo ~102.4 posses/jogo | ataque 110.3 pts/100 posses | defesa 108.2 sofridos/100 | saldo +2.1/100 | eFG 52.4% | TS 56.3% | 3PT 33.9% | perdas 15.3% das posses | reb. ofensivos 13.5 | lances livres tentados 25.9/jogo",
-     "PACE do jogo: ~100.4 posses projetadas (Detroit Pistons 98.4 x Portland Trail Blazers 102.4; ritmo médio) -> projeção Detroit Pistons 111 x 111 Portland Trail Blazers = 222 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Detroit Pistons: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Portland Trail Blazers: último jogo há 1.2 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Detroit Pistons (mandante): 18-13 | em casa 7-7 | fora 11-6 | últimos 10 4-6 | sequência W1 | 111.4 feitos x 108.3 sofridos | posição para playoffs 5",
-     "Portland Trail Blazers (visitante): 17-14 | em casa 7-6 | fora 10-8 | últimos 10 3-7 | sequência L3 | 112.9 feitos x 110.8 sofridos | posição para playoffs 8"
-    ],
-    "basq_principais": [
-     "Detroit Pistons: Duncan Robinson (15.4 pontos), Daniss Jenkins (15.1 pontos), Ausar Thompson (5.7 assistências; 8.3 rebotes)",
-     "Portland Trail Blazers: Deni Avdija (22.9 pontos; 6.3 assistências), Toumani Camara (13.8 pontos), Donovan Clingan (10.8 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 60.2% x visitante 39.8% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/27 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Detroit Pistons (em casa, 14 jogos): marca Q1 24.8 Q2 25.9 Q3 30.4 Q4 27.6 | sofre Q1 27.6 Q2 26.0 Q3 27.6 Q4 25.8 | melhor quarto Q3 (+2.8 de saldo), pior Q1 (-2.9) | 1º tempo 50.6 x 2º tempo 58.1 pts (liga: 56.3 x 55.7)",
-     "Portland Trail Blazers (fora, 18 jogos): marca Q1 27.1 Q2 30.3 Q3 28.0 Q4 26.9 | sofre Q1 28.9 Q2 29.4 Q3 27.2 Q4 25.2 | melhor quarto Q4 (+1.8 de saldo), pior Q1 (-1.8) | 1º tempo 57.4 x 2º tempo 54.9 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Detroit Pistons, últimos 10: 4V, ritmo 97.5 (temporada 98.7), ataque 114.0 (112.1), defesa 116.8 (109.0) por 100 posses, eFG 55.3% (sofre 56.6%), total médio 225.1 pts",
-     "Portland Trail Blazers, últimos 10: 3V, ritmo 101.7 (temporada 102.1), ataque 102.7 (109.9), defesa 109.1 (107.8) por 100 posses, eFG 49.3% (sofre 51.8%), total médio 219.6 pts"
+     "Los Angeles Lakers (titulares prováveis, NBA): Austin Reaves, Matisse Thybulle, Luka Dončić, Jake LaRavia, Walker Kessler",
+     "Memphis Grizzlies (titulares prováveis, NBA): Cedric Coward, Jaylen Wells, Cam Spencer, Kris Murray, Zach Edey"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [27/12 | Sports Illustrated] Pistons Power Through Another Injury In 115-106 Over Bulls",
-     "[média] [27/12 | Yahoo] Cade Cunningham injury update: Pistons share status of leading scorer",
-     "[média] [27/12 | Yahoo Sports] Detroit Pistons Release Major Cade Cunningham Injury Update",
-     "[média] [27/12 | Sports Illustrated] Bulls vs. Pistons (7:00 PM CT): 3 Keys to Victory, Stats, Starting Lineups, More",
-     "[média] [26/12 | Sports Illustrated] Detroit Pistons Injury Report: Cade Cunningham Cleared for Basketball Activity",
-     "[média] [26/12 | Yahoo Sports] Portland Trail Blazers Injury Report vs. Washington Wizards (Dec. 26)",
-     "[média] [26/12 | Yahoo Sports] Are Anthony Davis, Kyshawn George playing today? Wizards vs. Trail Blazers injury report",
-     "[alta] [26/12 | AP News] Gary Trent Jr. takes the court for Portland after a messy finish to his time in Milwaukee",
-     "[alta] [27/12 | The New York Times] Deni Avdija became a star in Portland. We’re still debating why it didn’t happen in D.C. - The Athletic",
-     "[alta] [27/12 | NBA.com] Washington Wizards vs. Portland Trail Blazers - 2nd Quarter Highlights"
+     "[alta] [26/12 | Reuters] LeBron James powers Sixers past Luka-less Lakers in LA return",
+     "[alta] [26/12 | ESPN] Los Angeles Lakers Injury Status",
+     "[alta] [25/12 | AP News] LeBron James returns to Los Angeles to spend Christmas with son Bronny during Sixers-Lakers matchup",
+     "[alta] [26/12 | The New York Times] LeBron James cheered and booed before silencing Lakers fans in return to Los Angeles - The Athletic",
+     "[alta] [25/12 | ESPN Brasil] Luka Doncic sofre lesão e desfalca os Lakers contra os 76ers na rodada de Natal da NBA",
+     "[média] [27/12 | Sports Illustrated] Boozer, Grizzlies open big weekend in L.A. vs. Clippers: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Grizzlies Game",
+     "[alta] [27/12 | NBA.com] LA Clippers vs. Memphis Grizzlies - 4th Quarter Highlights",
+     "[alta] [27/12 | ESPN Brasil] Grizzlies 122-100 Clippers (27 de dez, 2026) Placar final",
+     "[alta] [27/12 | NBA.com] The Memphis Grizzlies pull away with dominant interior presence"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Portland joga em back-to-back fora de casa e vem de 3 derrotas seguidas",
-      "Portland tem desfalques importantes como Damian Lillard e Shaedon Sharpe confirmados fora",
-      "Detroit também joga em back-to-back e tem desfalques como Cade Cunningham e Jalen Duren"
-     ],
-     "analise": "O confronto coloca frente a frente duas equipes em situação de back-to-back, com ritmo projetado em torno de 100.4 posses. A linha de pontos do Portland Trail Blazers para o Over 106.5 apresenta pequeno valor teórico baseado no preço da Pinnacle, mas os desfalques e o desgaste físico reduzem a confiança na pontuação dos visitantes.",
-     "desfalques": {
-      "Detroit Pistons": [
-       "Cade Cunningham",
-       "Jalen Duren"
-      ],
-      "Portland Trail Blazers": [
-       "Damian Lillard",
-       "Shaedon Sharpe"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "pequena",
-      "superior": "detroit pistons",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.12,
-     "prob_final": 0.448,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 2.12,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "Desfalques confirmados de Damian Lillard e Shaedon Sharpe somados ao back-to-back de Portland (ESPN)",
-     "confianca": "baixa"
-    },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-27T12:21:20.624681+00:00",
-    "com_escalacao": false
+    "basq_eficiencia": [
+     "Los Angeles Lakers: ritmo ~100.6 posses/jogo | ataque 116.1 pts/100 posses | defesa 112.2 sofridos/100 | saldo +3.9/100 | eFG 55.9% | TS 59.9% | 3PT 36.1% | perdas 15.2% das posses | reb. ofensivos 12.1 | lances livres tentados 28.3/jogo",
+     "Memphis Grizzlies: ritmo ~100.3 posses/jogo | ataque 115.3 pts/100 posses | defesa 108.1 sofridos/100 | saldo +7.2/100 | eFG 55.4% | TS 59.4% | 3PT 37.1% | perdas 15.0% das posses | reb. ofensivos 12.2 | lances livres tentados 22.6/jogo",
+     "PACE do jogo: ~100.4 posses projetadas (Los Angeles Lakers 100.6 x Memphis Grizzlies 100.3; ritmo médio) -> projeção Los Angeles Lakers 113 x 114 Memphis Grizzlies = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)",
+     "Memphis Grizzlies: Cedric Coward (17.8 pontos; 7.8 rebotes), Cam Spencer (14.2 pontos; 6.2 assistências)"
+    ],
+    "basq_descanso": [
+     "Los Angeles Lakers: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Memphis Grizzlies: último jogo há 0.9 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Los Angeles Lakers (mandante): 23-8 | em casa 10-5 | fora 13-3 | últimos 10 7-3 | sequência L2 | 116.7 feitos x 112.8 sofridos | posição para playoffs 2",
+     "Memphis Grizzlies (visitante): 22-11 | em casa 9-8 | fora 13-3 | últimos 10 7-3 | sequência W3 | 115.7 feitos x 108.5 sofridos | posição para playoffs 4"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 54.9% x visitante 45.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: LAL lead series 1-0 (3 jogos previstos)",
+     "2026-11-29: Memphis Grizzlies 95 x Los Angeles Lakers 103"
+    ],
+    "contexto_tabela": [
+     "Los Angeles Lakers: 2º no Western Conf. (23-8, 31/82 jogos)",
+     "Memphis Grizzlies: 4º no Western Conf. (22-11, 33/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Los Angeles Lakers (em casa, 15 jogos): marca Q1 32.6 Q2 28.3 Q3 29.8 Q4 25.9 | sofre Q1 29.4 Q2 30.9 Q3 26.0 Q4 28.7 | melhor quarto Q3 (+3.8 de saldo), pior Q4 (-2.8) | 1º tempo 60.9 x 2º tempo 55.7 pts (liga: 56.3 x 55.7)",
+     "Memphis Grizzlies (fora, 16 jogos): marca Q1 28.7 Q2 30.3 Q3 27.4 Q4 27.7 | sofre Q1 27.5 Q2 26.6 Q3 26.0 Q4 25.2 | melhor quarto Q2 (+3.8 de saldo), pior Q1 (+1.2) | 1º tempo 59.0 x 2º tempo 55.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 102.1 (temporada 101.4), ataque 114.1 (114.8), defesa 114.1 (110.9) por 100 posses, eFG 55.7% (sofre 55.3%), total médio 233.0 pts",
+     "Memphis Grizzlies, últimos 10: 7V, ritmo 100.3 (temporada 100.4), ataque 113.9 (114.9), defesa 106.2 (107.8) por 100 posses, eFG 55.5% (sofre 51.4%), total médio 220.7 pts"
+    ]
    }
   },
   {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "San Antonio Spurs x Atlanta Hawks",
-   "inicio": "2026-12-28T00:00:00Z",
+   "esporte": "Futebol",
+   "liga": "Pro League (Bélgica)",
+   "jogo": "KAA Gent x Royal Antwerp FC",
+   "inicio": "2026-12-27T17:30:00Z",
    "casa": "Unibet (Kambi)",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754323",
-   "sport_key": "basketball_nba",
-   "casa_time": "San Antonio Spurs",
-   "fora_time": "Atlanta Hawks",
+   "evento_id": "k1028157145",
+   "sport_key": "soccer_belgium_first_div",
+   "casa_time": "KAA Gent",
+   "fora_time": "Royal Antwerp FC",
    "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "Atlanta Hawks +8.5",
-   "odd": 1.68,
-   "odd_justa": 1.643,
-   "prob": 0.6086,
-   "ev": 0.0224,
-   "stake": 82.29,
-   "stake_pct": 0.0082,
-   "unidades": 0.82,
+   "mercado": "escanteios",
+   "selecao": "Under 9.5",
+   "odd": 2.02,
+   "odd_justa": 1.961,
+   "prob": 0.51,
+   "ev": 0.0302,
+   "stake": 74.0,
+   "stake_pct": 0.0074,
+   "unidades": 0.74,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "San Antonio Spurs -8.5": 2.44,
-     "Atlanta Hawks +8.5": 1.595
+     "Over 9.5": 1.934,
+     "Under 9.5": 1.862
     },
     "prob_justa": {
-     "San Antonio Spurs -8.5": 0.3914,
-     "Atlanta Hawks +8.5": 0.6086
+     "Over 9.5": 0.49,
+     "Under 9.5": 0.51
     },
     "melhores": {
-     "San Antonio Spurs -8.5": {
-      "odd": 2.2,
+     "Under 9.5": {
+      "odd": 2.02,
       "casa": "Unibet (Kambi)"
      },
-     "Atlanta Hawks +8.5": {
+     "Over 9.5": {
       "odd": 1.68,
       "casa": "Unibet (Kambi)"
      }
@@ -1717,137 +878,80 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.0224,
+   "ev_copia": 0.0305,
    "analise": {
-    "p_mercado": 0.6086,
+    "p_mercado": 0.51,
     "p_modelo": null,
-    "p_final": 0.6086,
-    "ev_ajustado": 0.0224,
+    "p_final": 0.51,
+    "ev_ajustado": 0.0302,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Spurs sem De'Aaron Fox e Keldon Johnson (titulares principais) – alta confiança",
-      "Hawks sem CJ McCollum e Jalen Johnson (principais pontuadores) – alta confiança",
-      "Hawks jogam em back‑to‑back, risco de fadiga – alta confiança"
-     ],
-     "analise": "Spurs chegam com duas ausências de titulares (Fox e Johnson) que reduzem a capacidade de gerar margem. Hawks também perdem dois principais pontuadores, mas jogam em sequência e podem sofrer com a fadiga. O diferencial técnico dos Spurs ainda favorece o favorito, porém a margem esperada diminui, aumentando a probabilidade de cobertura +8.5 pelos Hawks.",
-     "desfalques": {
-      "San Antonio Spurs": [
-       "De'Aaron Fox",
-       "Keldon Johnson",
-       "Jayden Quaintance"
-      ],
-      "Atlanta Hawks": [
-       "CJ McCollum",
-       "Jalen Johnson",
-       "Aaron Wiggins",
-       "Mouhamed Gueye",
-       "Asa Newell"
-      ]
-     },
-     "desfalques_principais": {
-      "Atlanta Hawks": [
-       "Jalen Johnson"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "san antonio spurs",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.68,
-     "prob_final": 0.64,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.68,
-     "resumo": "Boa (EV +7,5%) – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T10:18:07.367669+00:00",
-    "com_escalacao": false,
+    "fonte": "ESPN (soccer/bel.1)",
     "ultimos_5": [
-     "San Antonio Spurs: 2026-12-19 L 111-107 casa vs Chicago Bulls; 2026-12-21 W 109-96 fora vs New Orleans Pelicans; 2026-12-22 W 118-103 casa vs Milwaukee Bucks; 2026-12-24 W 94-90 fora vs Brooklyn Nets; 2026-12-25 W 93-91 fora vs New York Knicks",
-     "Atlanta Hawks: 2026-12-18 W 122-115 fora vs Denver Nuggets; 2026-12-20 W 99-91 casa vs Orlando Magic; 2026-12-21 L 120-110 casa vs Oklahoma City Thunder; 2026-12-24 W 129-102 casa vs Detroit Pistons; 2026-12-26 L 111-107 casa vs Charlotte Hornets"
+     "KAA Gent: 2026-11-29 L 3-1 fora vs Union St.-Gilloise; 2026-12-10 W 3-2 fora vs FC Thun; 2026-12-13 D 2-2 casa vs Sint-Truidense; 2026-12-17 W 2-0 casa vs SK Brann; 2026-12-20 L 3-2 fora vs KVC Westerlo",
+     "Antwerp: 2026-11-07 D 2-2 casa vs Lommel SK; 2026-11-21 D 2-2 fora vs Zulte-Waregem; 2026-11-29 L 1-0 casa vs Anderlecht; 2026-12-12 D 2-2 fora vs RAAL La Louvière; 2026-12-18 W 1-0 casa vs Oud-Heverlee Leuven"
     ],
     "tabela": [
-     "Atlanta: ?º, ? pts em ? jogos, saldo ?",
-     "San Antonio: ?º, ? pts em ? jogos, saldo ?"
+     "KAA Gent: 5º, 29 pts em 15 jogos, saldo +10",
+     "Antwerp: 15º, 16 pts em 15 jogos, saldo -6"
     ],
-    "lesoes": [
-     "San Antonio Spurs: Victor Wembanyama - Day-To-Day (Ankle)",
-     "San Antonio Spurs: Maliq Brown - Day-To-Day (Lower Leg)",
-     "San Antonio Spurs: Jayden Quaintance - Out (Knee)",
-     "San Antonio Spurs: De'Aaron Fox - Out (Hamstring)",
-     "San Antonio Spurs: Keldon Johnson - Out (Hamstring)",
-     "Atlanta Hawks: Aaron Wiggins - Out (Achilles)",
-     "Atlanta Hawks: Mouhamed Gueye - Out (Foot)",
-     "Atlanta Hawks: CJ McCollum - Out (Calf)",
-     "Atlanta Hawks: Jalen Johnson - Out (Ankle)",
-     "Atlanta Hawks: Asa Newell - Out (Toe)"
-    ],
+    "lesoes": [],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Yahoo Sports] Spurs’ Victor Wembanyama Lands on Injury Report Ahead of Hawks Game",
-     "[média] [26/12 | Yahoo Sports] Spurs’ Victor Wembanyama Shares Concerning Update After Injury Scare",
-     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
-     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
-     "[alta] [25/12 | Reuters] Spurs hold off Knicks to win NBA Finals rematch",
-     "[média] [27/12 | Yahoo Sports] Spurs' Victor Wembanyama doubtful against Hawks with left ankle sprain after Christmas performance",
-     "[média] [26/12 | Yahoo Sports] Hornets vs. Hawks: How to watch, projected lineups and more",
-     "[média] [26/12 | Sports Illustrated] Hawks - Hornets Preview: Injuries, Score Prediction & Projected Starters For Wednesday's Game",
-     "[alta] [27/12 | NBA.com] Atlanta Hawks vs. Charlotte Hornets - 4th Quarter Highlights",
-     "[alta] [27/12 | ge] NBA: Hornets vencem os Hawks e chegam à 7ª vitória nos últimos 8 jogos"
-    ],
-    "basq_eficiencia": [
-     "San Antonio Spurs: ritmo ~100.6 posses/jogo | ataque 114.3 pts/100 posses | defesa 104.6 sofridos/100 | saldo +9.6/100 | eFG 52.9% | TS 57.1% | 3PT 33.7% | perdas 12.2% das posses | reb. ofensivos 12.3 | lances livres tentados 25.8/jogo",
-     "Atlanta Hawks: ritmo ~103.2 posses/jogo | ataque 110.7 pts/100 posses | defesa 108.0 sofridos/100 | saldo +2.7/100 | eFG 52.6% | TS 55.9% | 3PT 33.5% | perdas 13.9% das posses | reb. ofensivos 13.2 | lances livres tentados 21.3/jogo",
-     "PACE do jogo: ~101.9 posses projetadas (San Antonio Spurs 100.6 x Atlanta Hawks 103.2; jogo rápido) -> projeção San Antonio Spurs 113 x 110 Atlanta Hawks = 223 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_principais": [
-     "San Antonio Spurs: Victor Wembanyama (31.9 pontos; 12.7 rebotes), Dylan Harper (18.8 pontos), Stephon Castle (6.9 assistências)",
-     "Atlanta Hawks: Nickeil Alexander-Walker (20.8 pontos), Jalen Johnson (19.7 pontos; 6.2 assistências; 8.9 rebotes)"
-    ],
-    "basq_descanso": [
-     "San Antonio Spurs: último jogo há 2.3 dia(s) | 4 jogo(s) nos últimos 7 dias",
-     "Atlanta Hawks: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "San Antonio Spurs (mandante): 27-6 | em casa 12-4 | fora 15-2 | últimos 10 9-1 | sequência W4 | 114.9 feitos x 105.2 sofridos | posição para playoffs 1",
-     "Atlanta Hawks (visitante): 18-12 | em casa 8-7 | fora 10-5 | últimos 10 5-5 | sequência L1 | 114.0 feitos x 111.4 sofridos | posição para playoffs 4"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 70% x visitante 30% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/27 (2 jogos previstos)"
-    ],
     "contexto_tabela": [
-     "San Antonio Spurs: 1º no Western Conf. (27-6, 33/82 jogos)",
-     "Atlanta Hawks: 4º no Eastern Conf. (18-12, 30/82 jogos)"
+     "KAA Gent: 5º com 29 pts (rodada 15/34) - confortável na zona de vaga (Championship playoffs)",
+     "Antwerp: 15º com 16 pts (rodada 15/34) - brigando por vaga (European playoffs): 2 pts do 12º; na zona de rebaixamento, 2 pts para sair"
     ],
-    "basq_quartos": [
-     "San Antonio Spurs (em casa, 16 jogos): marca Q1 27.9 Q2 28.3 Q3 29.5 Q4 27.8 | sofre Q1 25.6 Q2 27.2 Q3 25.4 Q4 25.9 | melhor quarto Q3 (+4.1 de saldo), pior Q2 (+1.1) | 1º tempo 56.2 x 2º tempo 57.3 pts (liga: 56.3 x 55.7)",
-     "Atlanta Hawks (fora, 15 jogos): marca Q1 27.3 Q2 32.9 Q3 27.1 Q4 26.4 | sofre Q1 31.1 Q2 26.3 Q3 26.3 Q4 25.3 | melhor quarto Q2 (+6.5 de saldo), pior Q1 (-3.7) | 1º tempo 60.2 x 2º tempo 53.5 pts (liga: 56.3 x 55.7)"
+    "mando": [
+     "KAA Gent em casa (7 jogos): 2.00 gols feitos e 0.57 sofridos por jogo (no geral 1.67 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 57% dos jogos (marcou em 43%) | 29% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "Antwerp fora de casa (7 jogos): 1.43 gols feitos e 2.14 sofridos por jogo (no geral 1.53 x 1.93) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 86% dos jogos (marcou em 43%) | 40% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
     ],
+    "arbitro": [],
     "base_stats": [
-     "San Antonio Spurs, últimos 10: 8V, ritmo 98.3 (temporada 100.1), ataque 105.5 (113.1), defesa 99.5 (104.1) por 100 posses, eFG 49.1% (sofre 48.1%), total médio 203.6 pts",
-     "Atlanta Hawks, últimos 10: 5V, ritmo 99.6 (temporada 102.6), ataque 112.2 (110.7), defesa 111.8 (108.2) por 100 posses, eFG 53.2% (sofre 54.7%), total médio 223.0 pts"
-    ]
+     "KAA Gent em casa, últimos 10 (liga e copas): gols 1.8x0.5, chutes 13.6x12.5, no gol 5.4x4.1, escanteios 5.0x4.3, faltas 10.2x11.7, posse 44%",
+     "Antwerp fora, últimos 7 (liga e copas): gols 1.43x2.14, chutes 14.6x17.1, no gol 4.3x6.4, escanteios 4.9x6.3, faltas 14.1x8.0, posse 51%"
+    ],
+    "xg": [
+     "Gent (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.48 pró e 1.50 contra",
+     "Antwerp (últimos 6 jogos): 1.33 gols pró e 1.50 contra por jogo; xG 1.61 pró e 1.71 contra"
+    ],
+    "elo": [],
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Gent tem média de 5.0 escanteios por jogo em casa (ESPN)",
+      "Antwerp tem média de 4.9 escanteios por jogo fora (ESPN)",
+      "Combinação média de escanteios dos dois times ≈9.9, ligeiramente acima de 9.5 (cálculo próprio)"
+     ],
+     "analise": "Gent apresenta boa produção ofensiva em casa, mas gera poucos escanteios (5 por partida). Antwerp, mesmo jogando fora, costuma gerar quase 5 escanteios. A soma das médias indica que o total tende a ficar próximo ao limite de 9.5, favorecendo o Under. Não há desfalques relevantes nem fatores externos que alterem a expectativa.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "media",
+      "superior": "kaa gent",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.02,
+     "prob_final": 0.51,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.02,
+     "resumo": "Under 9.5 escanteios parece +EV (EV +3%) – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T14:16:55.085614+00:00",
+    "com_escalacao": false
    }
   }
  ],
- "cota_restante": "241",
- "cota_usada": "259",
+ "cota_restante": "239",
+ "cota_usada": "261",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-27T12:16:45.169805+00:00",
+  "rodou": "2026-12-27T14:16:15.404768+00:00",
   "revisao": true,
-  "analisadas": 11,
-  "confirmadas": 2,
-  "descartadas": 9
+  "analisadas": 6,
+  "confirmadas": 1,
+  "descartadas": 5
  }
 }
