@@ -1,8 +1,10 @@
 {
  "dia": "2026-12-27",
- "usadas": 9,
- "futebol": 0,
- "jogos": {},
+ "usadas": 12,
+ "futebol": 1,
+ "jogos": {
+  "k1028072765": 1
+ },
  "log": [
   {
    "hora": "2026-12-21T21:08:11",
@@ -1095,6 +1097,19 @@
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-27T17:57:04",
+   "esporte": "Futebol",
+   "jogo": "Manchester United x Nottingham Forest",
+   "mercado": "totals",
+   "selecao": "Over 2.5",
+   "odd": 1.55,
+   "ev_velho": 0.0452,
+   "idade_velha": 343,
+   "ev_novo": 0.1142,
+   "idade_nova": 14,
+   "alertou": true
   }
  ],
  "acomp": {
@@ -1121,7 +1136,7 @@
   "1028072765": {
    "esporte": "Futebol",
    "jogo": "Manchester United x Nottingham Forest",
-   "n": 2
+   "n": 4
   }
  }
 }

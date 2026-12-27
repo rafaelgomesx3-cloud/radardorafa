@@ -19,10 +19,22 @@
    "alertas": 3
   },
   "futebol": {
-   "lidas": 998,
-   "dispensaria: preço velho, leu há menos de 1 min": 332,
-   "regra dos 45 s dispensaria": 496,
-   "dispensaria: intervalo": 143
+   "lidas": 1036,
+   "dispensaria: preço velho, leu há menos de 1 min": 350,
+   "regra dos 45 s dispensaria": 514,
+   "dispensaria: intervalo": 143,
+   "alertas": 1,
+   "em risco": [
+    {
+     "motivo": "preço velho, leu há menos de 1 min",
+     "jogo": "Manchester United x Nottingham Forest",
+     "tipo": "Gols",
+     "selecao": "Over 2.5",
+     "odd": 1.55,
+     "minuto": 68,
+     "detectada": "2026-12-27T17:57:03.710423+00:00"
+    }
+   ]
   }
  }
 }

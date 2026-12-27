@@ -107,31 +107,45 @@
    "alertas": 3
   },
   "futebol: lista ao vivo": {
-   "lidas": 718,
-   "perdidos": [],
+   "lidas": 739,
+   "perdidos": [
+    {
+     "regra": "minuto",
+     "motivo": "preço velho, leu há menos de 1 min",
+     "jogo": "Manchester United x Nottingham Forest",
+     "tipo": "Gols",
+     "mercado": "totals",
+     "selecao": "Over 2.5",
+     "odd": 1.55,
+     "minuto": 68,
+     "confirmada": true,
+     "detectada": "2026-12-27T17:57:03.710423+00:00",
+     "evento_id": "k1028072765"
+    }
+   ],
    "segura": {},
    "minuto": {
-    "preço velho, leu há menos de 1 min": 191
+    "preço velho, leu há menos de 1 min": 200
    },
-   "alertas": 0
+   "alertas": 1
   },
   "futebol: foto dos cantos": {
-   "lidas": 190,
+   "lidas": 192,
    "perdidos": [],
    "segura": {
-    "foto de estudo, bastaria 1 a cada 3 min": 80
+    "foto de estudo, bastaria 1 a cada 3 min": 81
    },
    "minuto": {
-    "foto de estudo, bastaria 1 a cada 3 min": 80
+    "foto de estudo, bastaria 1 a cada 3 min": 81
    },
    "alertas": 0
   },
   "futebol: odds dos jogos": {
-   "lidas": 923,
+   "lidas": 958,
    "perdidos": [],
    "segura": {},
    "minuto": {
-    "a lista seria dispensada": 256,
+    "a lista seria dispensada": 272,
     "preço velho, leu há menos de 1 min": 81
    },
    "alertas": 0

@@ -9177,5 +9177,109 @@
    ]
   },
   "criterio": 2
+ },
+ {
+  "detectada": "2026-12-27T17:56:00.419611+00:00",
+  "inicio": "2026-12-27T17:32:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157145",
+  "jogo": "KAA Gent x Royal Antwerp FC",
+  "casa_time": "KAA Gent",
+  "fora_time": "Royal Antwerp FC",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.82,
+  "odd_justa": 1.757,
+  "ev": 0.0357,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 23,
+  "placar_alerta": "1 x 0",
+  "idade_justa": 279,
+  "momento": "Momento (últimos 10 min): KAA Gent: 5 chutes, 1 no gol | Royal Antwerp FC: 0 chutes, 0 no gol",
+  "pressao": {
+   "chutes": 5.0,
+   "gol": 1.0,
+   "cantos": null
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    86.4,
+    13.6
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    5.0,
+    0
+   ],
+   "posse_jogo": [
+    66.2,
+    33.8
+   ]
+  }
+ },
+ {
+  "detectada": "2026-12-27T18:00:19.308376+00:00",
+  "inicio": "2026-12-27T17:32:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157145",
+  "jogo": "KAA Gent x Royal Antwerp FC",
+  "casa_time": "KAA Gent",
+  "fora_time": "Royal Antwerp FC",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.5,
+  "odd_justa": 1.449,
+  "ev": 0.0352,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 27,
+  "placar_alerta": "1 x 0",
+  "idade_justa": 538,
+  "momento": "Momento (últimos 10 min): KAA Gent: 4 chutes, 1 no gol | Royal Antwerp FC: 0 chutes, 0 no gol",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 1.0,
+   "cantos": null
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    62.3,
+    37.7
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    4.0,
+    0
+   ],
+   "posse_jogo": [
+    64.5,
+    35.5
+   ]
+  }
  }
 ]
