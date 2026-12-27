@@ -43,6 +43,7 @@ import pausa as pausa_robos
 import placa
 import posse
 import sincronia
+import sombra_espn
 import turno
 import futebol_perfil
 from analista import casar
@@ -255,6 +256,8 @@ def registrar_momento(e, liga_nome, minuto):
         esp = _espn_stats(e, liga_nome)
         if esp:
             snap.update(esp)
+            rel, (lg, eid) = (e.get("liveData") or {}).get("matchClock") or {}, ESPN_ID.get(e["event"]["id"]) or (None, None)
+            sombra_espn.futebol(CFG_SOMBRA, e["event"]["id"], rel.get("periodId"), minuto, rel.get("running"), esp, sombra_espn.quando(eid, lg))  # só anota
     except Exception:
         pass
     h = HIST.setdefault(e["event"]["id"], [])
@@ -1713,7 +1716,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, placa.ARQ, fotos_cantos.PASTA, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, placa.ARQ, fotos_cantos.PASTA, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -1948,6 +1951,7 @@ def salvar_saude():
         print(f"saúde das fontes: {e}", flush=True)
     try:
         economia.gravar()
+        sombra_espn.gravar()
     except Exception as e:
         print(f"economia (sombra): {e}", flush=True)
 
@@ -2195,6 +2199,7 @@ def main(minutos):
                         por_jogo_nba[i] = por_jogo_nba.get(i, 0) + 1
                 al += novas
                 economia.conferir([x[0] for x in al])
+                sombra_espn.conferir([x[0] for x in al])
             except Exception as ex:
                 print(f"confirmação ao vivo: {type(ex).__name__}", flush=True)
             try:
@@ -2242,6 +2247,7 @@ def main(minutos):
             for x in cantos:
                 posse.anotar(cfg, x[0], next((h for i, h in HIST.items() if f"k{i}" == x[0].get("evento_id")), None))
             economia.conferir([x[0] for x in cantos])
+            sombra_espn.conferir([x[0] for x in cantos])
             canto_limite.marcar(despachar(cfg, cantos, avisados))
         except Exception as ex:
             print(f"canto limite (alerta): {ex}", flush=True)

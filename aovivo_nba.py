@@ -27,6 +27,7 @@ import projecao as proj_sombra
 import economia
 import espn
 import sincronia
+import sombra_espn
 import turno
 
 LIGA_PIN = 487
@@ -171,6 +172,20 @@ def _pelo_placar(eid, dec):
 
 
 PLACARES = {}  # evento Kambi -> [(minutos jogados, vantagem do mandante)], visto por este monitor
+
+
+def _sombra(cfg, eid, dec, dif, tot, esp, rem, cands):
+    """Modo sombra da economia da ESPN: só anota (sombra_espn.py)."""
+    try:
+        placar = _pelo_placar(eid, dec)
+        contra = lambda x: abs(x["ult3_casa"] - x["ult3_fora"]) >= 10 and (x["ult3_casa"] > x["ult3_fora"])
+        lados = lambda x: (contra(x), contra({"ult3_casa": x["ult3_fora"], "ult3_fora": x["ult3_casa"]}))
+        rem_p = remontada(cfg, eid, dec, dif, tot, placar) if placar else None
+        igual = not (placar and esp) or (lados(placar) == lados(esp) and (rem_p or [None])[0] == (rem or [None])[0])
+        valor = bool(rem_p) or any(c[4] * c[3] - 1 >= 0.01 and cfg.get("aovivo_odd_minima", 1.5) <= c[3] <= cfg.get("odd_maxima", 3.5) for c in cands)
+        sombra_espn.basquete(eid, dec, esp, placar, valor, igual, sombra_espn.quando(ESPN_ID.get(eid), "basketball/nba"))
+    except Exception as ex:
+        print(f"economia da ESPN (sombra): {type(ex).__name__} {ex}", flush=True)
 
 
 def remontada(cfg, eid, dec, dif, tot, esp):
@@ -387,6 +402,8 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 pass
         # ---- REMONTADA: handicap (ou vencedor), sem o filtro da projeção (ela sempre fica contra quem está atrás); stake mínimo
         rem = remontada(cfg, e["id"], dec, pc - pf, TOT, esp)
+        if liga == "nba":
+            _sombra(cfg, e["id"], dec, pc - pf, TOT, esp, rem, cands)
         n_rem = nec.get(rem[0]) if rem else None
         chave_rem = f"nba|{e['id']}|remontada"
         if rem and chave_rem not in avisados and not (n_rem and n_rem["sem_objetivo"]):
