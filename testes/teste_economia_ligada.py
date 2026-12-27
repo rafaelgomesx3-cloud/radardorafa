@@ -87,6 +87,7 @@ class Ligada(unittest.TestCase):
         self.assertFalse(economia.pula_basquete(CFG, "nba"))
         economia.leu_basquete("nba", [ev(1, 5.5)])
         T[0] += 15
+        self.pin(5)
         self.assertFalse(economia.pula_basquete(CFG, "nba"))              # pode ter chegado aos 6 min
         coletor.CHEIOS.add("1")
         economia.leu_basquete("nba", [ev(1, 20)])
