@@ -150,6 +150,7 @@ def stats(d):
     if not all(f"{k}_{x}" in out for k in ("chutes", "gol") for x in "cf"):
         return None
     tipos = [str(x.get("type")) for x in d.get("incidents") or []]
-    out["gols"] = sum(t in ("goal", "own_goal", "penalty_goal") for t in tipos)
-    out["verm"] = sum("red" in t for t in tipos)
+    # em 84 de 655 fichas de 27/12 a lista de lances não veio: sem ela é "não sei", e não zero (zero pareceria atraso da SportsAPI)
+    out["gols"] = sum(t in ("goal", "own_goal", "penalty_goal") for t in tipos) if tipos else None
+    out["verm"] = sum("red" in t for t in tipos) if tipos else None
     return out

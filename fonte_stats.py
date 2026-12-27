@@ -16,6 +16,7 @@ from datetime import datetime
 from pathlib import Path
 
 import coletor
+import gols_fontes
 import sportsapi
 
 ARQ = Path(__file__).parent / "dados" / "fonte_stats.json"
@@ -54,6 +55,13 @@ def _buscar(j, ev):
             return None
     d = sportsapi.pegar(f"/games/{j['id']}/details?sport=football")
     return sportsapi.stats(d), sportsapi.acrescimos(d), time.monotonic()
+
+
+def _gols(*a):
+    try:                                      # medição: nunca pode custar a leitura
+        gols_fontes.ver(*a)
+    except Exception as ex:
+        print(f"gols (medição): {type(ex).__name__} {ex}", flush=True)
 
 
 def _placa(j, i, minuto, acr, visto):
@@ -120,11 +128,13 @@ def ler(cfg, e, minuto, uni, ler_espn, parado=False):
     ev, agora = e["event"], time.monotonic()
     i, j = ev["id"], _jogo(ev["id"])
     j["ler_espn"] = ler_espn
+    _gols(ev, "unibet", uni.get("gols"), minuto, agora)
     if j["tarefa"] and j["tarefa"].done():
         t, j["tarefa"] = j["tarefa"], None
         r = t.result()
         if r:
             _placa(j, i, minuto, r[1], r[2])
+            _gols(ev, "api", (r[0] or {}).get("gols"), minuto, r[2])
         _aceitar(cfg, j, r and r[0], uni, agora)
     passo = cfg.get("stats_passo_seg", 28)
     if parado and minuto == 45 and j["bom"]:  # intervalo: 90 s para a API fechar o 1º tempo; depois nada muda, e consultar seria à toa
