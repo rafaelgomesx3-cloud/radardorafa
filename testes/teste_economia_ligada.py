@@ -1,4 +1,4 @@
-"""Menos consultas à Unibet e à Pinnacle, de verdade (27/12/2026): só o que não vira alerta, e desligado por padrão."""
+"""Menos consultas à Unibet e à Pinnacle, de verdade (27/12/2026): só o que não vira alerta; o botão economia_ligada volta ao ritmo antigo."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import unittest
@@ -50,9 +50,8 @@ class Ligada(unittest.TestCase):
                 maior, ult, lidas = max(maior, T[0] - ult), T[0], lidas + 1
         return maior, lidas
 
-    def test_desligada_por_padrao(self):
-        real = json.loads((Path(apoio.RAIZ) / "config.json").read_text(encoding="utf-8"))
-        self.assertIs(real["economia_ligada"], False)
+    def test_botao_desliga_tudo(self):
+        real = dict(json.loads((Path(apoio.RAIZ) / "config.json").read_text(encoding="utf-8")), economia_ligada=False)
         economia.leu_basquete("nba", [ev(1, 3)])
         self.assertFalse(economia.pula_basquete(real, "nba"))
         self.assertFalse(economia.pula_foto(real, None, T[0]))
