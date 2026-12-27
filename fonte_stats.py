@@ -7,7 +7,8 @@ Botão: "stats_fonte" em config.json. "espn" (padrão) = tudo como antes; "sport
   - escanteios, placar e expulsão: mandam os da Unibet. A SportsAPI atrás deles por mais de stats_atraso_max_seg = dado parado, em dúvida;
   - chutes ou chutes no gol que diminuem: espera a leitura seguinte com o número anterior; se continuar menor, aceita e marca a dúvida;
   - a ESPN só é lida: (a) para tirar a dúvida quando um alerta depende dela (confirmar), com intervalo e teto por jogo e por dia; (b) com a
-    SportsAPI fora do ar ou sem o jogo, em ritmo lento; (c) no fim de cada tempo, para o canto limite: só ela traz as paradas do jogo."""
+    SportsAPI fora do ar ou sem o jogo, em ritmo lento; (c) para o canto limite, no fim
+    de cada tempo, e só se a odd da Unibet puder pagar (paradas): só ela traz as paradas do jogo."""
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -37,7 +38,7 @@ def _mais(campo, n=1):
 
 def _jogo(i):
     return JOGOS.setdefault(str(i), {"id": None, "procura": 0.0, "tent": 0, "tarefa": None, "pedido": -1e9, "bom": None, "t_bom": -1e9, "menor": False,
-                                     "atras": None, "duvida": -1e9, "espn": -1e9, "n_duvida": 0, "narr": -1e9, "visto": time.monotonic(), "reserva": None, "ler_espn": None, "acr1": None})
+                                     "atras": None, "duvida": -1e9, "espn": -1e9, "n_duvida": 0, "narr": -1e9, "visto": time.monotonic(), "reserva": None, "ler_espn": None, "acr1": None, "sem_narr": False})
 
 
 def _buscar(j, ev):
@@ -99,21 +100,19 @@ def _aceitar(cfg, j, r, uni, agora):
     j.update(bom=r, t_bom=agora)
 
 
-def _fim_de_tempo(cfg, i, j, minuto, uni, agora):
-    """Hora de ler a narração da ESPN para o canto limite? Uma leitura traz todas as paradas do tempo: poucas bastam."""
+def paradas(cfg, fotos, plan):
+    """Canto limite: só a ESPN traz as paradas do jogo. Lê a ficha na hora da decisão, e só do jogo em que a odd da Unibet pode pagar."""
     import canto_limite
-    if not cfg.get("canto_limite", True) or uni.get("verm") or (uni.get("dif") or 0) >= 3:
-        return False  # expulsão ou jogo decidido: o canto limite não entra
-    t = "1T" if 30 <= minuto <= 46 else "FT" if 78 <= minuto <= 96 else None
-    if not t or t in canto_limite.NARRACAO.get(i, {}).get("placa", {}):
-        return False  # placa vista: não precisa mais
-    fim = canto_limite.MIN_FIM[t]
-    perto = minuto >= fim - 2
-    if agora - j["t_bom"] <= 90:  # SportsAPI em dia: a placa vem dela, e da ESPN só interessam as paradas, que contam até o minuto 44/89
-        if fim <= minuto < fim + (1 if t == "1T" else 2):
-            return False          # espera a placa pela SportsAPI; passou disso sem ela, pergunta à ESPN
-        return agora - j["narr"] >= (cfg.get("stats_narracao_perto_seg", 90) if perto else cfg.get("stats_narracao_seg", 300))
-    return agora - j["narr"] >= cfg.get("stats_narracao_fim_seg" if perto else "stats_narracao_seg", 45 if perto else 300)
+    for v, K in fotos:
+        j, agora = JOGOS.get(str(v["id"])), time.monotonic()
+        if not j or not j["ler_espn"] or not canto_limite.pode_pagar(cfg, v, K, plan):
+            continue
+        if agora - j["narr"] < (600 if j["sem_narr"] else cfg.get("stats_narracao_seg", 60)):
+            continue                 # liga em que a ESPN só dá o resumo: não insiste
+        j["narr"] = agora
+        _mais("ESPN: canto limite com odd que pode pagar")
+        j["reserva"] = _espn(j, agora)
+        j["sem_narr"] = bool(j["reserva"]) and not canto_limite.NARRACAO.get(v["id"], {}).get("lida")
 
 
 def ler(cfg, e, minuto, uni, ler_espn):
@@ -130,15 +129,8 @@ def ler(cfg, e, minuto, uni, ler_espn):
     if not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= cfg.get("stats_passo_seg", 28):
         j["pedido"] = agora
         j["tarefa"] = _EXEC.submit(_buscar, j, dict(ev))
-    esp = None
-    if _fim_de_tempo(cfg, i, j, minuto, uni, agora):
-        j["narr"] = agora
-        _mais("ESPN: fim de tempo (canto limite)")
-        esp = j["reserva"] = _espn(j, agora)
     if agora - j["t_bom"] <= cfg.get("stats_validade_seg", 180):
         return {k: v for k, v in j["bom"].items() if k not in ("gols", "verm", "cantos_c", "cantos_f")}  # esses são sempre os da Unibet
-    if esp:
-        return esp
     fora = sportsapi.em_descanso() or j["tent"] >= 2 or agora - max(j["t_bom"], j["visto"]) > cfg.get("stats_validade_seg", 180)
     if fora and agora - j["espn"] >= cfg.get("stats_reserva_seg", 90):
         _mais("ESPN: SportsAPI fora do ar ou sem o jogo")

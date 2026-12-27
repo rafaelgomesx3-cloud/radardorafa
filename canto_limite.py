@@ -223,6 +223,27 @@ def chance(v, tempo, mom):
     return p, "tempo que falta"
 
 
+def pode_pagar(cfg, v, K, plan):
+    """A narração da ESPN (paradas e placa) pode virar aposta agora? Só se a odd da Unibet pagaria com o MAIOR acréscimo possível: abaixo disso
+    avaliar() recusa de qualquer jeito. Vale também aos 45/90 à espera da placa. Devolve o tempo ("1T"/"FT") ou None."""
+    t = PERIODO.get(v.get("per"))
+    if not t or v.get("corre") is False or t in NARRACAO.get(v["id"], {}).get("placa", {}) or not K or not v.get("cantos") or None in v["cantos"]:
+        return None
+    if v["min"] + 1 not in BASE[t] and not MIN_FIM[t] <= v["min"] <= MIN_FIM[t] + 6:
+        return None
+    if any(v.get("verm") or []) or abs(v["placar"][0] - v["placar"][1]) >= 3:
+        return None
+    odd = ((K.get("escanteios_1t" if t == "1T" else "escanteios") or {}).get(sum(v["cantos"]) + 0.5) or {}).get("Over")
+    if not odd or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
+        return None
+    if any(x["evento_id"] == f"k{v['id']}" and x["tempo"] == t and x.get("boa") for x in plan):
+        return None  # já entrou neste tempo
+    p = 1 - math.exp(-TAXA_ACR[t] * 12)      # placa máxima
+    if v["min"] + 1 in BASE[t]:
+        p = max(p, 1 - math.exp(math.log(1 - BASE[t][v["min"] + 1]) - EFEITO[t] * (12 - ACR_MEDIA[t])) + max(BONUS, BONUS_FORTE))
+    return t if p * odd - 1 >= cfg.get("canto_limite_ev_minimo", 0.05) else None
+
+
 def avaliar(cfg, v, K, mom, plan):
     """Aposta anotada, ou None. Uma por jogo e tempo (a primeira em que a odd paga), mais uma se depois surgir bom acréscimo."""
     tempo = na_janela(v)
@@ -259,6 +280,9 @@ def rodar(cfg, fotos, momento):
     """`fotos`: [(leitura, odds da Unibet)] desta volta."""
     if not cfg.get("canto_limite", True):
         return 0
+    import fonte_stats
+    if fonte_stats.ligado(cfg):  # a ESPN só é lida na hora, e só se a odd puder pagar
+        fonte_stats.paradas(cfg, fotos, ler())
     fotos = [(v, K) for v, K in fotos if K and na_janela(v)]
     if not fotos:
         return 0

@@ -154,21 +154,65 @@ class Fonte(unittest.TestCase):
         self.volta()
         self.assertFalse(fs.ligado(CFG))                                   # venceu: a ESPN volta a ser a fonte
 
-    def test_canto_limite_tem_narracao(self):
-        self.volta(minuto=20)
-        for m in range(20, 98):
-            self.volta(minuto=m), self.volta(minuto=m)
-        self.assertLessEqual(len(self.espn), 25)
-        self.assertGreaterEqual(len(self.espn), 8)
-        antes = len(self.espn)
-        canto_limite.NARRACAO[7] = {"placa": {"FT": (5, 0)}}
-        for _ in range(10):
-            self.volta(minuto=90)
-        self.assertEqual(len(self.espn), antes)                            # placa vista: não lê mais
-        canto_limite.NARRACAO.clear()
-        for _ in range(10):
-            self.volta(minuto=90, uni={"cantos_c": 3, "cantos_f": 1, "gols": 1, "dif": 1, "verm": 1})
-        self.assertEqual(len(self.espn), antes)                            # com expulsão o canto limite não entra
+    def foto(self, minuto, odd, per="SECOND_HALF", **k):
+        v = dict({"id": 7, "jogo": "Casa x Fora", "liga": "Premier League", "inicio": "x", "per": per, "min": minuto, "corre": True,
+                  "placar": [1, 0], "cantos": [5, 3], "verm": [0, 0]}, **k)
+        campo = "escanteios" if per == "SECOND_HALF" else "escanteios_1t"
+        return v, {campo: {8.5: {"Over": odd}}} if odd else {}
+
+    def test_canto_limite_so_pergunta_se_a_odd_pode_pagar(self):
+        self.volta(minuto=80)
+        for m in range(80, 90):                                            # odd baixa, linha fechada, expulsão, goleada, jogo parado
+            for f in (self.foto(m, 1.4), self.foto(m, None), self.foto(m, 1.8, verm=[1, 0]), self.foto(m, 1.8, placar=[3, 0]), self.foto(m, 1.8, corre=False)):
+                self.t += 60
+                fs.paradas(CFG, [f], [])
+        self.assertEqual(self.espn, [])
+        fs.paradas(CFG, [self.foto(86, 1.8)], [])
+        self.assertEqual(len(self.espn), 1)                                # pode pagar: lê na hora
+        self.t += 20
+        fs.paradas(CFG, [self.foto(86, 1.8)], [])
+        self.assertEqual(len(self.espn), 1)                                # leitura fresca: não repete
+
+    def test_canto_limite_liga_sem_narracao_nao_insiste(self):
+        self.volta(minuto=80)
+        for m in (84, 85, 86, 87):
+            self.t += 65
+            fs.paradas(CFG, [self.foto(m, 1.9)], [])
+        self.assertEqual(len(self.espn), 1)
+
+    def test_canto_limite_ja_entrou_ou_ja_tem_placa(self):
+        self.volta(minuto=80)
+        fs.paradas(CFG, [self.foto(86, 1.8)], [{"evento_id": "k7", "tempo": "FT", "boa": True}])
+        canto_limite.NARRACAO[7] = {"lances": [], "placa": {"FT": (5, self.t)}}
+        fs.paradas(CFG, [self.foto(90, 1.8)], [])
+        self.assertEqual(self.espn, [])
+
+    def test_nunca_deixa_de_perguntar_onde_entraria(self):
+        """Todo caso que avaliar() aceitaria com alguma narração precisa passar em pode_pagar()."""
+        entrou = 0
+        for t, per in (("1T", "FIRST_HALF"), ("FT", "SECOND_HALF")):
+            for mi in canto_limite.BASE[t]:
+                for odd in [1.5 + i / 20 for i in range(42)]:
+                    for mom in (None, {"chutes_c": 0, "chutes_f": 9, "cantos_c": 0, "cantos_f": 3}):
+                        v, K = self.foto(mi - 1, odd, per)
+                        canto_limite.NARRACAO.clear()
+                        pode = canto_limite.pode_pagar(CFG, v, K, [])
+                        for acr in ((12, "previsto"), (5, "previsto"), None):
+                            with mock.patch.object(canto_limite, "acrescimo", lambda *a: acr), mock.patch.object(canto_limite, "estimado", lambda *a: None):
+                                if canto_limite.avaliar(CFG, dict(v, fav=("c", .7)), K, mom, []):
+                                    entrou += 1
+                                    self.assertTrue(pode, (t, mi, odd, acr))
+        self.assertGreater(entrou, 300)
+
+    def test_rodar_le_antes_de_decidir(self):
+        self.volta(minuto=80)
+        with mock.patch.object(canto_limite, "ler", lambda: []), mock.patch.object(canto_limite, "avaliar", lambda *a: self.assertEqual(len(self.espn), 1)):
+            canto_limite.rodar(CFG, [self.foto(86, 1.8)], lambda i: None)
+        self.assertEqual(len(self.espn), 1)
+        with mock.patch.object(canto_limite, "ler", lambda: []), mock.patch.object(canto_limite, "avaliar", lambda *a: None):
+            self.t += 300
+            canto_limite.rodar(dict(CFG, stats_fonte="espn"), [self.foto(86, 1.8)], lambda i: None)
+        self.assertEqual(len(self.espn), 1)                                # botão desligado: como antes
 
     def com_placa(self, soma=None, narr=()):
         return dict(det(), info={"playTime": {"announcedAddedTime": f"{soma:02d}:00"} if soma is not None else {}},
@@ -211,14 +255,11 @@ class Fonte(unittest.TestCase):
         self.assertEqual(self.placas(), {"1T": 3})
 
     def test_placa_que_nao_chega_pergunta_a_espn(self):
-        self.volta(minuto=89), self.volta(minuto=89), self.volta(minuto=89)
-        antes = len(self.espn)
-        for m in (90, 90, 91, 91):
-            self.volta(minuto=m)
-        self.assertEqual(len(self.espn), antes)
-        for m in (92, 92, 93, 93):
-            self.volta(minuto=m)
-        self.assertIn(len(self.espn) - antes, (1, 2))
+        self.volta(minuto=89)
+        fs.paradas(CFG, [self.foto(90, 1.4)], [])
+        self.assertEqual(self.espn, [])
+        fs.paradas(CFG, [self.foto(90, 1.9)], [])
+        self.assertEqual(len(self.espn), 1)
 
     def test_monitor(self):
         e = dict(E, liveData={"score": {"home": "1", "away": "0"}, "statistics": {"football": {"home": {"corners": 6}, "away": {"corners": 1}}}})
