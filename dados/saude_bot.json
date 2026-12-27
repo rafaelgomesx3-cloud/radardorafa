@@ -163,40 +163,41 @@
    "poupadas": 0
   },
   "ESPN": {
-   "ok": 426,
+   "ok": 477,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "placar do dia": 16,
-    "ficha do jogo": 12,
-    "tabela": 44,
-    "times": 48,
-    "calendário do mês": 306
+    "placar do dia": 18,
+    "ficha do jogo": 15,
+    "tabela": 48,
+    "times": 66,
+    "calendário do mês": 330
    },
-   "repetidas": 35
+   "repetidas": 47
   },
   "Unibet (Kambi)": {
-   "ok": 272,
+   "ok": 306,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "agenda basquete": 15,
-    "odds basquete": 121,
-    "lista tênis": 7,
-    "agenda futebol": 46,
-    "odds futebol": 83
+    "agenda basquete": 17,
+    "odds basquete": 133,
+    "lista tênis": 8,
+    "agenda futebol": 59,
+    "odds futebol": 89
    }
   },
   "Pinnacle": {
-   "ok": 299,
-   "recusas": 1,
+   "ok": 327,
+   "recusas": 2,
    "falhas": 0,
    "poupadas": 0,
-   "ultima": "27/12 03:16 HTTP 401",
+   "ultima": "27/12 12:01 HTTP 401",
    "quais": {
-    "/leagues/238320/matchups (sem cópia no cache)": 1
+    "/leagues/238320/matchups (sem cópia no cache)": 1,
+    "/leagues/198248/markets/straight (sem cópia no cache)": 1
    }
   }
  }
