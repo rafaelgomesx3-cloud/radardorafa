@@ -8,7 +8,8 @@ import nomes
 
 LIGAS = (("Anderlecht", "Antwerp", "Cercle Brugge KSV", "Club Brugge", "KV Kortrijk", "Racing Genk", "Royal Charleroi SC", "Standard Liege", "Waasland-Beveren"),
          ("Athletic Club", "Atlético Madrid", "Racing Santander", "Real Madrid"), ("FC Cologne", "Bayern Munich", "SC Freiburg"), ("Stade Rennais", "Brest", "Lens"),
-         ("C.D. Nacional", "Sporting CP", "Santa Clara"))
+         ("C.D. Nacional", "Sporting CP", "Santa Clara"),
+         ("Heart of Midlothian", "Hibernian", "Celtic", "Rangers", "Dundee United"), ("Olympiacos", "Panathinaikos", "Olympique Lyonnais"))
 
 
 class Nomes(unittest.TestCase):

@@ -12,7 +12,8 @@ MINUTOS, DIF_CHANCE = 15, 0.08
 # Unibet -> ESPN: nomes que nenhuma regra de semelhança casa, conferidos com a agenda das ligas em 26/12/2026 (sem eles o time ficava sem
 # perfil, sem tabela e fora dos escanteios do time)
 FIXOS = (("Athletic Bilbao", "Athletic Club"), ("1. FC Köln", "FC Cologne"), ("Rennes", "Stade Rennais"), ("Nacional Madeira", "C.D. Nacional"),
-         ("KRC Genk", "Racing Genk"), ("SK Beveren", "Waasland-Beveren"), ("Sporting de Charleroi", "Royal Charleroi SC"))
+         ("KRC Genk", "Racing Genk"), ("SK Beveren", "Waasland-Beveren"), ("Sporting de Charleroi", "Royal Charleroi SC"),
+         ("Hearts", "Heart of Midlothian"), ("Olympiakos Piraeus", "Olympiacos"))  # 27/12/2026
 CATEGORIAS = ("(W)", "U19", "U20", "U21", "U23", "II", "Reserves", "Women")
 
 
