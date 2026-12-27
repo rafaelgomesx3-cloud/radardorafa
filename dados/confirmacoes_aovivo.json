@@ -1,10 +1,12 @@
 {
  "dia": "2026-12-27",
- "usadas": 26,
+ "usadas": 29,
  "futebol": 1,
  "jogos": {
   "k1028072765": 1,
-  "k1028754332": 3
+  "k1028754332": 3,
+  "k1028754317": 2,
+  "k1028754335": 1
  },
  "log": [
   {
@@ -1150,6 +1152,45 @@
    "ev_novo": 0.1272,
    "idade_nova": 12,
    "alertou": true
+  },
+  {
+   "hora": "2026-12-27T23:24:37",
+   "esporte": "Basquete",
+   "jogo": "Orlando Magic x Milwaukee Bucks",
+   "mercado": "totals",
+   "selecao": "Over 226.5",
+   "odd": 2.2,
+   "ev_velho": 0.1389,
+   "idade_velha": 211,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-27T23:24:37",
+   "esporte": "Basquete",
+   "jogo": "Orlando Magic x Milwaukee Bucks",
+   "mercado": "totals",
+   "selecao": "Over 224.5",
+   "odd": 1.98,
+   "ev_velho": 0.1252,
+   "idade_velha": 211,
+   "ev_novo": -0.0787,
+   "idade_nova": 586,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-27T23:26:15",
+   "esporte": "Basquete",
+   "jogo": "Cleveland Cavaliers x Washington Wizards",
+   "mercado": "spreads",
+   "selecao": "Cleveland Cavaliers -9.5",
+   "odd": 1.89,
+   "ev_velho": 0.1037,
+   "idade_velha": 309,
+   "ev_novo": -0.0366,
+   "idade_nova": 12,
+   "alertou": false
   }
  ],
  "acomp": {
