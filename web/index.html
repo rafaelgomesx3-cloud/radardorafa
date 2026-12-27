@@ -35,7 +35,6 @@
   .geral { font-size:13px; font-variant-numeric:tabular-nums } .geral b:not(.ok):not(.bad) { color:var(--tx) }
   dialog { border:1px solid var(--bd); border-radius:10px; background:var(--card); color:var(--tx); width:min(860px,94vw); padding:16px }
   dialog::backdrop { background:#0008 } dialog textarea { width:100%; height:48vh; font:12px/1.4 ui-monospace,Consolas,monospace; background:var(--bg); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:8px }
-  footer { padding:6px 20px 22px; text-align:center; font-size:12px; color:var(--mut) } footer p { margin:0 } footer a { color:inherit }
   /* dashboard: lucro em unidades; positivo e negativo saem de lados opostos do zero, e o sinal vem escrito */
   :root { --pos:#1f6feb; --neg:#c2362b } @media (prefers-color-scheme: dark) { :root { --pos:#4c8dff; --neg:#f0625a } }
   #dash .tile small { color:var(--mut) }
@@ -111,7 +110,6 @@
   <p class="mut">Futebol, basquete e tênis têm planilhas separadas, cada uma com pré-jogo e ao vivo. A página abre com os jogos de hoje; para ver dias anteriores, use o filtro de dias. O total no topo soma todos os dias. Sincronizada com o bot: toda aposta que ele encontra (e manda no Telegram) entra aqui sozinha, e o resultado é preenchido pela ESPN depois do jogo. A página se atualiza a cada 5 minutos. Teste no papel: nenhum dinheiro é apostado.</p>
   </div>
 </main>
-<footer><p class="copyright-notice">&copy; 2026 radar do rafa. Todos os direitos reservados.</p></footer>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct = (x, d=1) => (x*100).toFixed(d).replace(".", ",") + "%", brl = x => "R$ " + Number(x).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2});
