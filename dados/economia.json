@@ -94,20 +94,21 @@
  },
  "2026-12-27": {
   "basquete: lista ao vivo": {
-   "lidas": 464,
+   "lidas": 487,
    "perdidos": [],
    "segura": {
     "preço velho, sem confirmação possível": 285,
-    "antes dos 6 min": 58
+    "antes dos 6 min": 65
    },
    "minuto": {
     "preço velho, sem confirmação possível": 285,
-    "antes dos 6 min": 58
+    "antes dos 6 min": 65,
+    "preço velho, leu há menos de 1 min": 5
    },
    "alertas": 3
   },
   "futebol: lista ao vivo": {
-   "lidas": 1067,
+   "lidas": 1089,
    "perdidos": [
     {
      "regra": "minuto",
@@ -125,18 +126,18 @@
    ],
    "segura": {},
    "minuto": {
-    "preço velho, leu há menos de 1 min": 277
+    "preço velho, leu há menos de 1 min": 282
    },
    "alertas": 1
   },
   "futebol: foto dos cantos": {
-   "lidas": 279,
+   "lidas": 288,
    "perdidos": [],
    "segura": {
-    "foto de estudo, bastaria 1 a cada 3 min": 114
+    "foto de estudo, bastaria 1 a cada 3 min": 119
    },
    "minuto": {
-    "foto de estudo, bastaria 1 a cada 3 min": 114
+    "foto de estudo, bastaria 1 a cada 3 min": 119
    },
    "alertas": 0
   },
