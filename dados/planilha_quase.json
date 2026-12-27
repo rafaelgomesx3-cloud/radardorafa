@@ -32486,5 +32486,68 @@
    ]
   },
   "filtro": "odd alta sem contexto"
+ },
+ {
+  "detectada": "2026-12-27T18:08:57.993490+00:00",
+  "inicio": "2026-12-27T16:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072765",
+  "jogo": "Manchester United x Nottingham Forest",
+  "casa_time": "Manchester United",
+  "fora_time": "Nottingham Forest",
+  "tipo": "Escanteios do time",
+  "mercado": "escanteios_time",
+  "selecao": "Nottingham Forest Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.85,
+  "odd_justa": 1.69,
+  "ev": 0.095,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 80,
+  "placar_alerta": "2 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Manchester United: 2 chutes, 0 no gol, 0 escanteios | Nottingham Forest: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    63.9,
+    36.1
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    1.0
+   ],
+   "posse_jogo": [
+    60.4,
+    39.6
+   ]
+  },
+  "cantos_alerta": 1,
+  "forca": 0.48,
+  "time_ganha": false,
+  "ataque": 0,
+  "favorito": false,
+  "disputa": false,
+  "odd_pre": 1.98,
+  "odd_time": 3.81,
+  "chutes_jogo": 10.0,
+  "necessidade": "Nottingham Forest: 13º com 18 pts (rodada 16/38) - meio de tabela",
+  "filtro": "escanteios do time: modo sombra (passou na regra)"
  }
 ]
