@@ -97,6 +97,15 @@ jobs:
           key: tenis-${{ github.run_id }}
           restore-keys: tenis-
 
+      - name: Cópia temporária da ESPN (24 h, só meses encerrados)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .cache_espn
+          key: espn-${{ github.run_id }}
+          restore-keys: espn-
+      - run: 'find .cache_espn -type f -printf "%f %T@\n" 2>/dev/null | sort > "$RUNNER_TEMP/espn_antes"; true'
+
       - name: Buscar odds, alertar (Telegram/WhatsApp) e gerar o site
         timeout-minutes: 30
         env:
@@ -136,6 +145,20 @@ jobs:
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
           for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json dados/favoritos.json dados/btts_odds_api.json dados/planilha_tenis.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/ia_historico.jsonl dados/ia_resultados.json dados/saude_bot.json dados/uso_ia.json dados/nomes.json dados/pre_cortadas.json dados/agenda_ligas.json dados/linha_pre.json dados/odds_altas_pre.json dados/conferencia_pinnacle.json dados/relatorios/*.txt; do [ -f "$f" ] && git add -f "$f"; done; true
           bash guardar.sh "Atualiza planilha automática [skip ci]"
+
+      - name: Cópia da ESPN, há página nova?
+        id: espn
+        if: always()
+        run: |
+          python espn.py || true
+          [ -n "$(find .cache_espn -type f -printf "%f %T@\n" 2>/dev/null | sort | comm -13 "$RUNNER_TEMP/espn_antes" - 2>/dev/null)" ] && echo "nova=sim" >> "$GITHUB_OUTPUT"; true
+      - name: Guardar a cópia da ESPN para a próxima rodada
+        if: always() && steps.espn.outputs.nova == 'sim'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .cache_espn
+          key: espn-${{ github.run_id }}
 
       # site: só Cloudflare Pages, com login (o GitHub Pages, aberto, foi desligado em 22/12/2026 a pedido do usuário)
       - name: Publicar na Cloudflare Pages

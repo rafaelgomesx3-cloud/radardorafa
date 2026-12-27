@@ -3,16 +3,19 @@
 A ESPN passou a responder 403 a este PC e o robô não percebia. O mecanismo é consultar menos e parar quando ela recusa; nunca
 disfarçar a origem (outro IP, proxy ou navegador trocado).
   1. cópia: a mesma página não é pedida de novo enquanto vale (a liquidação pedia o placar uma vez por APOSTA, não por jogo);
+     Calendário de mês ENCERRADO fica 24 h em disco e serve às rodadas seguintes: era a página mais pedida, e não muda mais (27/12/2026);
   2. ritmo: intervalo mínimo entre consultas, mesmo com várias tarefas ao mesmo tempo;
   3. descanso: 429 na hora, ou 3 recusas seguidas, param tudo por 10, 20, 40 e até 60 min; depois, uma consulta só decide se volta;
   4. contagem: entra na saúde das fontes, junto com a Pinnacle e a Unibet (com quantos bloqueios e quantos minutos), e gera um aviso por e-mail.
 No PC (fora do GitHub) o limite é mais duro: 1 consulta por segundo, 300 por dia e 24 h de descanso na 1ª recusa."""
+import hashlib
 import json
 import os
 import re
 import threading
 import time
 import urllib.error
+import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -25,6 +28,9 @@ LIMITE_PC, DESCANSO_PC = 300, 24 * 3600
 INTERVALO = [0.1]      # segundos entre consultas no GitHub; base_stats.py, que baixa muito de uma vez, usa mais
 MAX_COPIAS, MAX_BYTES = 200, 60_000_000
 
+DISCO = [Path(__file__).resolve().parent / ".cache_espn"]  # fora do git; entre as rodadas do GitHub vai pelo actions/cache. None = desligado
+VALE_DISCO = 24 * 3600
+FIM_DO_MES = timedelta(days=2)  # folga: jogo adiado por horas ou que atravessa a meia-noite ainda conta no mês
 _COPIA = {}            # url -> (vence, corpo)
 _EST = {"seguidas": 0, "nivel": 0, "ate": 0.0, "proxima": 0.0, "avisado": False}
 _TRAVA = threading.Lock()
@@ -54,6 +60,62 @@ def _vale(url, corpo):
             fim = False
         return 600 if fim else 10
     return {"placar do dia": 60, "calendário do mês": 600}.get(t, 1800)
+
+
+# ---------------------------------------------------------------- cópia em disco: só calendário de mês encerrado
+def _encerrado(url, agora):
+    m = re.search(r"/scoreboard\?dates=(\d{4})(\d\d)(&|$)", url)
+    if not m or not 1 <= int(m[2]) <= 12:
+        return False
+    ano, mes = int(m[1]), int(m[2])
+    return agora >= datetime(ano + mes // 12, mes % 12 + 1, 1, tzinfo=timezone.utc) + FIM_DO_MES
+
+
+def _arquivo(url):
+    return DISCO[0] / f"{hashlib.sha256(url.encode()).hexdigest()[:32]}.z"
+
+
+def _do_disco(url):
+    """Corpo guardado há menos de 24 h, ou None. Arquivo estragado ou vencido é como se não existisse."""
+    agora = datetime.now(timezone.utc)
+    if not DISCO[0] or not _encerrado(url, agora):
+        return None
+    try:
+        quando, corpo = zlib.decompress(_arquivo(url).read_bytes()).split(b"\n", 1)
+        idade = agora.timestamp() - float(quando)
+    except (OSError, ValueError, zlib.error):
+        return None
+    return corpo if 0 <= idade < VALE_DISCO else None
+
+
+def _para_o_disco(url, corpo):
+    """A hora vai dentro do arquivo: a data do arquivo muda quando o GitHub traz a cópia de uma rodada para outra."""
+    agora = datetime.now(timezone.utc)
+    if not DISCO[0] or not _encerrado(url, agora):
+        return
+    try:
+        if not isinstance(json.loads(corpo)["events"], list):
+            return
+        DISCO[0].mkdir(exist_ok=True)
+        novo = _arquivo(url).with_suffix(f".{os.getpid()}-{threading.get_ident()}")
+        novo.write_bytes(zlib.compress(b"%d\n" % agora.timestamp() + corpo, 6))
+        novo.replace(_arquivo(url))  # troca de uma vez: ninguém lê pela metade
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"cópia da ESPN em disco: {type(e).__name__}", flush=True)
+
+
+def limpar_disco():
+    """Apaga o que passou de 24 h: a cópia é temporária, não uma base de dados."""
+    n = 0
+    for f in DISCO[0].glob("*") if DISCO[0] and DISCO[0].is_dir() else []:
+        try:
+            velho = not 0 <= datetime.now(timezone.utc).timestamp() - float(zlib.decompress(f.read_bytes()).split(b"\n", 1)[0]) < VALE_DISCO
+        except (OSError, ValueError, zlib.error):
+            velho = True
+        if velho:
+            f.unlink(missing_ok=True)
+            n += 1
+    return n
 
 
 def _guardar(url, corpo):
@@ -173,6 +235,12 @@ def pegar(url, abrir):
             if c and time.monotonic() < c[0]:
                 _mais("repetidas")
                 return c[1]
+            corpo = _do_disco(url)
+            if corpo is not None:
+                with _TRAVA:
+                    _mais("do_disco")
+                    _guardar(url, corpo)
+                return corpo
             return _consultar(url, abrir)
     finally:
         with _TRAVA:
@@ -213,6 +281,7 @@ def _consultar(url, abrir):
         c["ok"] += 1
         c.setdefault("tipos", {})[tipo(url)] = c.get("tipos", {}).get(tipo(url), 0) + 1
         _guardar(url, corpo)
+    _para_o_disco(url, corpo)
     return corpo
 
 
@@ -243,3 +312,7 @@ def avisar(enviar):
     elif _EST["avisado"] and not falhando():
         enviar("ESPN voltou a responder", "Resultados e estatísticas ao vivo normalizados.")
         _EST["avisado"] = False
+
+
+if __name__ == "__main__":  # python espn.py: limpa a cópia vencida antes de guardar para a próxima rodada
+    print(f"cópia da ESPN em disco: {limpar_disco()} página(s) vencida(s) apagada(s)")

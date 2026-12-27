@@ -57,6 +57,14 @@ jobs:
       - name: Trazer cantos e placa
         continue-on-error: true
         run: bash trazer_vivo.sh .stats "$RUNNER_TEMP/vivo" && rm -rf .stats
+      - name: Cópia temporária da ESPN (24 h, só meses encerrados)
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .cache_espn
+          key: espn-${{ github.run_id }}
+          restore-keys: espn-
+      - run: 'find .cache_espn -type f -printf "%f %T@\n" 2>/dev/null | sort > "$RUNNER_TEMP/espn_antes"; true'
       - name: Favorito perdendo ao vivo -> Telegram
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -80,6 +88,20 @@ jobs:
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
           for f in dados/favoritos.json dados/aovivo_avisados.json dados/planilha_aovivo.json dados/planilha_aovivo.csv dados/planilha_quase.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/fechamento.json dados/disponibilidade.json dados/push_estado.json dados/saude_aovivo.json dados/planilha_barradas.json dados/barradas_avisados.json dados/confirmacoes_aovivo.json dados/economia.json dados/economia_espn.json dados/gatilho.json dados/fonte_stats.json dados/gols_fontes.json dados/cota_semana.json dados/ferias_ligas.json dados/planilha_canto_limite.json dados/cs2/jogos.json dados/cs2/forca.json; do [ -f "$f" ] && git add -f "$f"; done; true
           bash guardar.sh "Monitor ao vivo [skip ci]" || true
+
+      - name: Cópia da ESPN, há página nova?
+        id: espn
+        if: always()
+        run: |
+          python espn.py || true
+          [ -n "$(find .cache_espn -type f -printf "%f %T@\n" 2>/dev/null | sort | comm -13 "$RUNNER_TEMP/espn_antes" - 2>/dev/null)" ] && echo "nova=sim" >> "$GITHUB_OUTPUT"; true
+      - name: Guardar a cópia da ESPN para a próxima rodada
+        if: always() && steps.espn.outputs.nova == 'sim'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: .cache_espn
+          key: espn-${{ github.run_id }}
 
       # Linhas do basquete, cantos e placa -> repositório PRIVADO radar-stats. A chave de escrita só entra aqui, depois do monitor. Falha não derruba nada.
       - name: Tem o que guardar no privado?
