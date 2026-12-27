@@ -151,6 +151,25 @@ def _espn(e):
     return {"ult3_casa": pc, "ult3_fora": pf, "faltas": faltas, "pior": pior, "linha_pre": proj_sombra.linha_pre(s, e.get("homeName", ""), analista.casar), "amostra_min": round(min(agora, 180) / 60, 1) if jogadas else 0}
 
 
+PONTOS = {}     # evento Kambi -> [(minutos jogados, pontos do mandante, do visitante)], lido da Unibet
+LINHA_PRE = {}  # evento Kambi -> última linha pré-jogo que a ESPN informou
+
+
+def _pelo_placar(eid, dec):
+    """Reserva de _espn (26/12/2026): últimos 3 min pela diferença entre os placares da Unibet que este monitor já leu, sem consulta
+    nova. Sem leitura de 3 min atrás (tolerância de 20 s), None, como antes. Problemas de falta só a ESPN informa."""
+    h = PONTOS.get(eid, [])
+    antes = min((x for x in h if abs(dec - 3 - x[0]) <= 1 / 3), key=lambda x: abs(dec - 3 - x[0]), default=None)
+    if not antes or not h or h[-1][0] != dec:
+        return None
+    casa, fora = h[-1][1] - antes[1], h[-1][2] - antes[2]
+    if casa < 0 or fora < 0 or casa + fora > 40:
+        return None  # placar corrigido ou leitura errada
+    difs = [c - f for _, c, f in h] + [0]
+    return {"ult3_casa": casa, "ult3_fora": fora, "faltas": [], "pior": {"home": min(difs), "away": -max(difs)}, "linha_pre": LINHA_PRE.get(eid),
+            "amostra_min": 3, "fonte": "placar"}
+
+
 PLACARES = {}  # evento Kambi -> [(minutos jogados, vantagem do mandante)], visto por este monitor
 
 
@@ -234,6 +253,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             coletor.RITMO["jogos"] += 1
             turno.basquete(e["id"], dec, clock.get("running"), TOT)
             PLACARES.setdefault(e["id"], []).append((dec, pc - pf))
+            PONTOS.setdefault(e["id"], []).append((dec, pc, pf))
         restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
         # PAUSA = relógio parado (fim de quarto, intervalo, tempo técnico): odd estável, dá tempo de entrar -> prioridade.
         # Bola rolando: odds mudam muito rápido, só passa valor grande (nba_ev_rolando)
@@ -294,6 +314,10 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             esp = _espn(e) if liga == "nba" else None
         except Exception:
             esp = None
+        if esp and esp.get("linha_pre"):
+            LINHA_PRE[e["id"]] = esp["linha_pre"]
+        if not esp and liga == "nba":
+            esp = _pelo_placar(e["id"], dec)
         fn_nec = contexto.necessidade_nba if liga == "nba" else contexto.necessidade_euroleague
         nec = {"home": fn_nec(e["homeName"]), "away": fn_nec(e["awayName"])}
         cands = []  # (mercado, tipo, rotulo, odd, p_justa, p_kambi, lado)
