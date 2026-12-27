@@ -1,0 +1,48 @@
+name: Teste do atraso da ESPN
+
+on:
+  workflow_dispatch:   # só no botão; 27/12/2026, dois jogos da Premier. Uma recusa da ESPN suspende tudo
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-atraso
+  cancel-in-progress: false
+
+env:
+  RESEND_KEY: ${{ secrets.RESEND_KEY }}         # e-mail só ao dono (aviso_dono.py)
+  AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
+
+jobs:
+  jogo1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python medir_atraso.py "Manchester United" 2026-12-27T16:30:00Z
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jogo1
+          path: atraso_espn.jsonl
+          if-no-files-found: ignore
+  jogo2:
+    needs: jogo1       # recusa no primeiro: o segundo não começa
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python medir_atraso.py "Crystal Palace" 2026-12-27T19:00:00Z
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jogo2
+          path: atraso_espn.jsonl
+          if-no-files-found: ignore
