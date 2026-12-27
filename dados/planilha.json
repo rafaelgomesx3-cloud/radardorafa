@@ -3150,7 +3150,14 @@
   "ev_copia": 0.0699,
   "stake_kelly": 76.03,
   "stake_pct": 0.0065,
-  "extra": true
+  "extra": true,
+  "odd_fech": 2.664,
+  "clv": 0.0698,
+  "fech_min_antes": 12,
+  "clv_estimado": false,
+  "odd_5min": 2.55,
+  "disp_5min": false,
+  "min_conf_5": 5
  },
  {
   "evento_id": "k1028072765",
@@ -3190,7 +3197,14 @@
   "ev_copia": 0.0973,
   "stake_kelly": 181.62,
   "stake_pct": 0.0155,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.978,
+  "clv": 0.0971,
+  "fech_min_antes": 12,
+  "clv_estimado": false,
+  "odd_5min": 1.96,
+  "disp_5min": false,
+  "min_conf_5": 5
  },
  {
   "evento_id": "k1028072765",
@@ -3230,6 +3244,13 @@
   "ev_copia": 0.0711,
   "stake_kelly": 210.3,
   "stake_pct": 0.018,
-  "extra": true
+  "extra": true,
+  "odd_fech": 1.625,
+  "clv": 0.0708,
+  "fech_min_antes": 12,
+  "clv_estimado": false,
+  "odd_5min": 1.6,
+  "disp_5min": false,
+  "min_conf_5": 5
  }
 ]
