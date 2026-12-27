@@ -3393,7 +3393,10 @@
   "preco_pin": "agora",
   "stake_kelly": 93.02,
   "stake_pct": 0.0093,
-  "extra": false
+  "extra": false,
+  "odd_5min": 2.1,
+  "disp_5min": false,
+  "min_conf_5": 6
  },
  {
   "evento_id": "k1028754316",
@@ -3434,6 +3437,9 @@
   "ev_copia": 0.0264,
   "stake_kelly": 92.89,
   "stake_pct": 0.0093,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.71,
+  "disp_5min": true,
+  "min_conf_5": 6
  }
 ]
