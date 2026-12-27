@@ -503,12 +503,12 @@ def kambi_tenis(ao_vivo=False):
         coletor.RITMO["falha"] = True
         return []
     if ao_vivo:
-        agenda.anotar_tenis([(e["event"].get("state"), e["event"]["start"]) for e in d.get("events", []) if " / " not in e["event"].get("name", "")
+        agenda.anotar_tenis([(e["event"].get("state"), e["event"]["start"]) for e in d.get("events", []) if " / " not in e["event"].get("name", "") and e["event"].get("homeName")
                              and not fora_do_banco(" · ".join(p.get("englishName", "") for p in e["event"].get("path", [])[1:]))])
     out = []
     for e in d.get("events", []):
         ev = e["event"]
-        if (ev.get("state") == "STARTED") != ao_vivo or " / " in ev.get("name", ""):  # duplas fora
+        if (ev.get("state") == "STARTED") != ao_vivo or " / " in ev.get("name", "") or not ev.get("homeName") or not ev.get("awayName"):  # duplas e apostas de campeão fora
             continue
         path = [p.get("englishName", "") for p in ev.get("path", [])]
         ev["torneio"] = " · ".join(path[1:])

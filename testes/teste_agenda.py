@@ -135,8 +135,8 @@ class Tenis(Base):
 
     def test_ritmos(self):
         h = lambda x: T0 + timedelta(hours=x)
-        casos = {"só ITF e exibição": ([("A - B", "STARTED", h(-1), "ITF Men"), ("A - B", "NOT_STARTED", h(0), "Exhibition")], 1800), "torneio hoje": ([("A - B", "NOT_STARTED", h(5), "ATP Miami")], 300),
-                 "daqui a dias": ([("A - B", "NOT_STARTED", h(60), "ATP Miami")], 1800), "atrasado": ([("A - B", "NOT_STARTED", h(-3), "ATP Miami")], 0), "duplas": ([("A / C - B / D", "STARTED", h(-1), "ATP Miami")], 1800)}
+        casos = {"só ITF e exibição": ([("A - B", "STARTED", h(-1), "ITF Men"), ("A - B", "NOT_STARTED", h(0), "Exhibition")], 10800), "torneio hoje": ([("A - B", "NOT_STARTED", h(5), "ATP Miami")], 300),
+                 "daqui a dias": ([("A - B", "NOT_STARTED", h(60), "ATP Miami")], 10800), "atrasado": ([("A - B", "NOT_STARTED", h(-3), "ATP Miami")], 0), "duplas": ([("A / C - B / D", "STARTED", h(-1), "ATP Miami")], 10800)}
         for nome, (evs, quer) in casos.items():
             self.passo(self.lista(*evs))
             self.assertEqual(agenda.intervalo(CFG, "tênis", agenda._TENIS, True, T0), quer, nome)
@@ -144,6 +144,25 @@ class Tenis(Base):
         self.passo(self.lista(("A - B", "STARTED", h(-1), "ATP Miami")))
         REL[0] = 19 * 60
         self.assertFalse(agenda.pular_tenis(CFG))
+
+    def test_volta_1_dia_antes_do_torneio(self):
+        """Dez dias de monitor: o jogo aparece na lista 3 dias antes. Até 24 h antes, só a olhada leve; daí em diante, a cada 5 min."""
+        inicio, lidas = T0 + timedelta(days=9), []
+
+        def lista(u):
+            lidas.append(REL[0] / 3600)
+            agora = T0 + timedelta(seconds=REL[0])
+            evs = [("A - B", "NOT_STARTED", inicio, "ATP Miami")] if agora >= inicio - timedelta(days=3) else []
+            return self.lista(*evs, ("C - D", "NOT_STARTED", agora + timedelta(hours=2), "ATP Brisbane"))
+        with mock.patch.object(coletor, "_json", lista):
+            for m in range(0, 9 * 24 * 60 - 30, 5):
+                REL[0] = m * 60.0
+                if not agenda.pular_tenis(CFG):
+                    tenis.kambi_tenis(ao_vivo=True)
+        volta = 8 * 24
+        self.assertLessEqual(len([x for x in lidas if x < volta]), 8 * 8 + 1)      # no máximo 8 por dia
+        self.assertLessEqual(min(x for x in lidas if x >= volta) - volta, 0.2)     # voltou na hora, 1 dia antes
+        self.assertGreater(len([x for x in lidas if x >= volta]), 200)
 
     def test_falha_nao_conta_como_lida(self):
         with mock.patch.object(coletor, "_json", mock.Mock(side_effect=OSError("rede"))):

@@ -22,6 +22,11 @@ class Torneios(unittest.TestCase):
         self.assertEqual([t for t in NAO if tenis.coberto(t)], [])
         self.assertTrue(tenis.fora_do_banco("ATP · Brisbane"))
 
+    def test_aposta_de_campeao_nao_e_jogo(self):
+        d = {"events": [{"event": {"id": 1, "name": "Australian Open 2027", "state": "NOT_STARTED", "start": "2027-01-17T00:00:00Z", "path": [{"englishName": "Tennis"}, {"englishName": "Grand Slam"}, {"englishName": "Australian Open"}]}}]}
+        with mock.patch.object(coletor, "_json", lambda u: d):
+            self.assertEqual((tenis.kambi_tenis(), tenis.kambi_tenis(ao_vivo=True), tenis.agenda._TENIS), ([], [], []))
+
     def test_pinnacle_so_le_os_cobertos(self):
         lidas = []
         ligas = [{"id": 1, "name": "ATP Australian Open", "matchupCount": 9}, {"id": 2, "name": "United Cup", "matchupCount": 9}, {"id": 3, "name": "WTA Miami", "matchupCount": 0}]

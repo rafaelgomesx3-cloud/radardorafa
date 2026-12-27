@@ -44,6 +44,8 @@ def intervalo(cfg, esporte, inicios, completa, agora=None):
         return 0
     if not completa or any(i <= agora <= i + talvez for i in vistos) or (esporte == "tênis" and any(agora < i <= agora + timedelta(hours=24) for i in vistos)):
         return cfg.get("agenda_duvida_seg", 300)
+    if esporte == "tênis":  # volta sozinho 1 dia antes do 1º jogo dos torneios cobertos; até lá só esta olhada na lista (27/12/2026)
+        return cfg.get("tenis_vigia_seg", 10800)
     # nunca dorme além do momento de voltar ao ritmo normal: o monitor acorda a cada minuto e refaz esta conta
     return cfg.get("agenda_longe_seg", 1800)
 
