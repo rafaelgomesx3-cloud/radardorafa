@@ -224,9 +224,9 @@ class Escanteio(unittest.TestCase):
     def test_quando_nao(self):
         self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}
         self.assertEqual([self.rodar(*x) for x in ((1, 0), (0, 3), (0, 1, 85), (0, 1, 15), (0, 1, 70))], [[]] * 5)   # 70': foto velha
-        self.st["verm_f"] = 1
+        self.st["verm_c"] = 1  # o favorito com um a menos; o adversário desfalcado só anota (teste_so_no_metodo.py)
         self.assertEqual(self.rodar(), [])
-        self.st["verm_f"] = 0
+        self.st["verm_c"] = 0
         self.f = None                                  # sem dados da temporada
         self.assertEqual(self.rodar(), [])
         self.assertEqual(self.q, [])

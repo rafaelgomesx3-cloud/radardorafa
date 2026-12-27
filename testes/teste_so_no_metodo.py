@@ -4,6 +4,7 @@ from unittest import mock
 
 import apoio  # noqa: F401
 import aovivo
+import teste_escanteio_time as esc
 import teste_favorito_atras as base
 
 CFG = dict(base.CFG, economia_ligada=True)
@@ -51,6 +52,34 @@ class Metodo(unittest.TestCase):
                 a = t.rodar(placar=placar, idade=600, cfg=dict(CFG, sem_pinnacle=False))
             self.assertEqual((len(lidas) >= 1, a), (bool(minimo), []), placar)
 
+class JogadorAMais(esc.Escanteio):
+    """Escanteios do favorito com o adversário desfalcado: só anota."""
+    def ver(self, verm, placar=(0, 1), sombra=False, **k):
+        self.q.clear()
+        self.linhas = {5.5: {"Over": 1.9, "Under": 1.85}}
+        self.st.update(verm_c=verm[0], verm_f=verm[1])
+        with mock.patch.dict(esc.CFG, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9, escanteio_time_sombra=sombra):
+            return len(self.rodar(*placar, **k)), [m for _, m in self.q]
+
+    def test_so_anota_e_nunca_alerta(self):
+        certo = (0, [esc.et.FILTRO_A_MAIS])
+        for sombra in (True, False):                                       # nem quando os escanteios do time saírem da sombra
+            for verm in ((0, 1), (0, 2), (1, 2)):
+                self.assertEqual(self.ver(verm, sombra=sombra), certo, verm)
+        self.assertEqual(self.ver((0, 1), (0, 0)), certo)                  # favorito empatando
+        self.assertEqual(self.ver((0, 1), av=["q|1|escanteios_time|2t|a_mais"]), (0, []))   # uma por tempo
+
+    def test_outras_expulsoes_seguem_fora(self):
+        for verm, placar in (((1, 0), (0, 1)), ((1, 1), (0, 1)), ((0, 1), (1, 0)), ((0, 1), (0, 3))):
+            self.assertEqual(self.ver(verm, placar), (0, []), (verm, placar))
+
+    def test_sem_expulsao_nada_muda(self):
+        n, q = self.ver((0, 0))
+        self.assertEqual((n, q), (1, []))
+
+
+for _n in [x for x in dir(esc.Escanteio) if x.startswith("test_")]:
+    setattr(JogadorAMais, _n, None)                                        # os testes herdados já rodam no arquivo deles
 
 if __name__ == "__main__":
     unittest.main()

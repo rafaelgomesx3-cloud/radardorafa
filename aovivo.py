@@ -1378,20 +1378,28 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
     if not cfg.get("escanteio_time", True) or abs(gc - gf) > 2 or not 20 <= minuto <= 80 or chave in avisados:
         return []
     m_foto, st = (HIST.get(ev["id"]) or [(None, {})])[-1]
-    if m_foto is None or abs(m_foto - minuto) > 1 or st.get("verm_c") or st.get("verm_f"):
+    if m_foto is None or abs(m_foto - minuto) > 1:
         return []
+    verm = {"casa": st.get("verm_c") or 0, "fora": st.get("verm_f") or 0}
     sk = SPORT.get(liga, "")
     lado_fav, odd_fav = _odd_pre(fav, casa, fora)
     atras = "casa" if gc < gf else "fora" if gf < gc else None
     if not lado_fav or odd_fav > favorito_max(cfg, atras == lado_fav):
         lado_fav = None
     ref = atras or lado_fav
+    # adversário com um ou mais jogadores a menos e o favorito empatando ou perdendo: SÓ ANOTA, nunca alerta (pedido do usuário, 27/12/2026). Em 21
+    # jogos antigos os escanteios do favorito ficaram 35% (±43) acima do normal: poucos para virar regra. Qualquer outra expulsão fica de fora
+    a_mais = verm["fora" if lado_fav == "casa" else "casa"] - verm[lado_fav] if lado_fav and lado_fav == ref else 0
+    if any(verm.values()) and (a_mais <= 0 or f"q|{chave}|a_mais" in avisados):
+        return []
     if not ref:
         return []  # empate sem favorito
     f = escanteio_time.forca(__import__("analista").ESPN.get(sk), casa, fora, ref)
     if f is None:
         return []
     cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.08), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
+    if a_mais > 0:
+        cfg = dict(cfg, escanteio_time_ev_minimo=0)  # guarda também o que pagaria só o normal: o valor fica anotado para comparar
     linhas, boas = kambi_totais_ao_vivo(ev["id"]).get("escanteios_time", {}), []
     for ganha in (False, True) if atras and cfg.get("escanteio_time_quem_ganha", False) else (False,):
         lado = ref if not ganha else "fora" if atras == "casa" else "casa"
@@ -1420,6 +1428,10 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if not cheia else cfg
         reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
         reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, odd_time=odd_dele, chutes_jogo=no_jogo, necessidade=(nec or {}).get("txt"))
+        if a_mais > 0:
+            if not ganha:
+                quase(avisados, f"{chave}|a_mais", dict(reg, jogadores_a_mais=a_mais, motivo_regra=motivo), escanteio_time.FILTRO_A_MAIS)
+            continue
         if motivo:
             quase(avisados, f"{chave}|{'ganha|' if ganha else ''}{motivo}", reg, f"escanteios do time: {motivo}")
             continue
