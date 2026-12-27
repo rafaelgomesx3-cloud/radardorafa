@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-27T15:01:51.464090+00:00",
  "demo": false,
- "eventos_analisados": 97,
+ "eventos_analisados": 110,
  "esportes": [],
  "apostas": [
   {
@@ -64,77 +64,6 @@
     "p_final": 0.5116,
     "ev_ajustado": -0.0075,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
-     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
-    ],
-    "tabela": [
-     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
-     "Houston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
-     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
-     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
-     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
-     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
-    ],
-    "contexto_tabela": [
-     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
-     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
-     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
-     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
-    ],
-    "basq_principais": [
-     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
-     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
-    ],
-    "basq_quartos": [
-     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
-     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
-     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
-     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
-     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
-     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
-     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
-     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
-     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
-    ],
     "parecer": {
      "fatos_chave": [
       "Thunder com 5 titulares fora (incl. Shai Gilgeous-Alexander, Ajay Mitchell, Isaiah Hartenstein) - fonte: NBA.com (alta)",
@@ -172,7 +101,77 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-27T18:10:54.158398+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
+     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
+    ],
+    "tabela": [
+     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
+     "Houston: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
+     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
+     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
+     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
+     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
+     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
+     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
+     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
+     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
+     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
+    ],
+    "basq_eficiencia": [
+     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
+     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
+    ],
+    "basq_descanso": [
+     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
+     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
+     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
+    ],
+    "contexto_tabela": [
+     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
+     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
+     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
+     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
+    ]
    }
   },
   {
@@ -191,13 +190,13 @@
    "origem": "coletor",
    "mercado": "pontos_1t",
    "selecao": "Over 108.5",
-   "odd": 1.85,
+   "odd": 1.84,
    "odd_justa": 1.763,
    "prob": 0.5674,
-   "ev": 0.0496,
-   "stake": 145.94,
-   "stake_pct": 0.0146,
-   "unidades": 1.46,
+   "ev": 0.0439,
+   "stake": 130.79,
+   "stake_pct": 0.0131,
+   "unidades": 1.31,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
@@ -211,11 +210,11 @@
     },
     "melhores": {
      "Over 108.5": {
-      "odd": 1.85,
+      "odd": 1.84,
       "casa": "Unibet (Kambi)"
      },
      "Under 108.5": {
-      "odd": 1.9,
+      "odd": 1.91,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -228,82 +227,13 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.008,
+   "ev_copia": -0.0133,
    "analise": {
     "p_mercado": 0.5362,
     "p_modelo": null,
     "p_final": 0.5362,
-    "ev_ajustado": -0.008,
+    "ev_ajustado": -0.0133,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
-     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
-    ],
-    "tabela": [
-     "New York: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "New York Knicks: Mohamed Diawara - Out (Calf)",
-     "New York Knicks: Landry Shamet - Out (Calf)",
-     "New York Knicks: Miles McBride - Out (Groin)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
-    ],
-    "escalacoes": [
-     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
-    ],
-    "contexto_tabela": [
-     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
-     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
-     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
-     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
-     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
-     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
-     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
-    ],
-    "basq_quartos": [
-     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
-     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
-     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
-     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
-     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
-     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
-     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
-     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
-    ],
     "parecer": {
      "fatos_chave": [
       "Brooklyn Nets chega para a partida em back-to-back após jogar em 26/12 contra o New Orleans Pelicans [alta - ESPN]",
@@ -338,7 +268,75 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-27T18:13:08.907567+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
+     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
+    ],
+    "tabela": [
+     "New York: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
+    ],
+    "escalacoes": [
+     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
+     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
+     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
+     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
+     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
+     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
+     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
+    ],
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
+     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
+     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
+     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
+     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
+    ],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
+     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
+     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
+    ]
    }
   },
   {
@@ -381,7 +379,7 @@
       "casa": "Unibet (Kambi)"
      },
      "Under 109.5": {
-      "odd": 1.78,
+      "odd": 1.79,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -401,75 +399,6 @@
     "p_final": 0.5024,
     "ev_ajustado": -0.0203,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
-     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
-    ],
-    "tabela": [
-     "New York: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "New York Knicks: Mohamed Diawara - Out (Calf)",
-     "New York Knicks: Landry Shamet - Out (Calf)",
-     "New York Knicks: Miles McBride - Out (Groin)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
-    ],
-    "escalacoes": [
-     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
-    ],
-    "contexto_tabela": [
-     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
-     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
-     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
-     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
-     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
-     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
-     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
-    ],
-    "basq_quartos": [
-     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
-     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
-     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
-     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
-     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
-     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
-     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
-     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
-    ],
     "parecer": {
      "fatos_chave": [
       "Brooklyn Nets chega para a partida em back-to-back após jogar em 26/12 contra o New Orleans Pelicans [alta - ESPN]",
@@ -504,7 +433,75 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-27T18:13:08.907585+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
+     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
+    ],
+    "tabela": [
+     "New York: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
+    ],
+    "escalacoes": [
+     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
+     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
+     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
+     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
+     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
+     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
+     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
+    ],
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
+     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
+     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
+     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
+     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
+    ],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
+     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
+     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
+    ]
    }
   },
   {
@@ -567,75 +564,6 @@
     "p_final": 0.4659,
     "ev_ajustado": -0.031,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
-     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
-    ],
-    "tabela": [
-     "New York: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "New York Knicks: Mohamed Diawara - Out (Calf)",
-     "New York Knicks: Landry Shamet - Out (Calf)",
-     "New York Knicks: Miles McBride - Out (Groin)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
-    ],
-    "escalacoes": [
-     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
-    ],
-    "contexto_tabela": [
-     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
-     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
-     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
-     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
-     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
-     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
-     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
-    ],
-    "basq_quartos": [
-     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
-     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
-     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
-     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
-     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
-     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
-     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
-     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
-    ],
     "parecer": {
      "fatos_chave": [
       "Brooklyn Nets chega para a partida em back-to-back após jogar em 26/12 contra o New Orleans Pelicans [alta - ESPN]",
@@ -670,7 +598,75 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-27T18:13:08.907589+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
+     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
+    ],
+    "tabela": [
+     "New York: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
+    ],
+    "escalacoes": [
+     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
+     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
+     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
+     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
+     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
+     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
+     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
+    ],
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
+     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
+     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
+     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
+     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
+    ],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
+     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
+     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
+    ]
    }
   },
   {
@@ -713,7 +709,7 @@
       "casa": "Unibet (Kambi)"
      },
      "Under 111.5": {
-      "odd": 1.6,
+      "odd": 1.61,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -733,75 +729,6 @@
     "p_final": 0.4309,
     "ev_ajustado": -0.039,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
-     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
-    ],
-    "tabela": [
-     "New York: ?º, ? pts em ? jogos, saldo ?",
-     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "New York Knicks: Mohamed Diawara - Out (Calf)",
-     "New York Knicks: Landry Shamet - Out (Calf)",
-     "New York Knicks: Miles McBride - Out (Groin)",
-     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
-    ],
-    "escalacoes": [
-     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
-     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
-    ],
-    "contexto_tabela": [
-     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
-     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
-     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
-     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
-     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
-     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
-     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
-    ],
-    "basq_quartos": [
-     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
-     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
-     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
-     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
-     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
-     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
-     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
-     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
-     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
-    ],
     "parecer": {
      "fatos_chave": [
       "Brooklyn Nets chega para a partida em back-to-back após jogar em 26/12 contra o New Orleans Pelicans [alta - ESPN]",
@@ -836,70 +763,7 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-27T18:13:08.907592+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "New York Knicks x Brooklyn Nets",
-   "inicio": "2026-12-27T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754328",
-   "sport_key": "basketball_nba",
-   "casa_time": "New York Knicks",
-   "fora_time": "Brooklyn Nets",
-   "origem": "coletor",
-   "mercado": "pontos_1t",
-   "selecao": "Over 107.5",
-   "odd": 1.74,
-   "odd_justa": 1.676,
-   "prob": 0.5965,
-   "ev": 0.038,
-   "stake": 128.36,
-   "stake_pct": 0.0128,
-   "unidades": 1.28,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 107.5": 1.709,
-     "Under 107.5": 2.2
-    },
-    "prob_justa": {
-     "Over 107.5": 0.5965,
-     "Under 107.5": 0.4035
-    },
-    "melhores": {
-     "Over 107.5": {
-      "odd": 1.74,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 107.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 113.0,
-     "prob_over_perfil": 0.6695
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0164,
-   "analise": {
-    "p_mercado": 0.5653,
-    "p_modelo": null,
-    "p_final": 0.5653,
-    "ev_ajustado": -0.0164,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
      "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
      "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
@@ -918,42 +782,6 @@
      "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
      "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
     ],
-    "contexto_tabela": [
-     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
-     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
-    ],
-    "basq_eficiencia": [
-     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
-     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
-     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
-     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
-     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
-     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
-    ],
-    "basq_quartos": [
-     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
-     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
-     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
@@ -968,6 +796,104 @@
      "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
      "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
     ],
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
+     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
+     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
+     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
+     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
+    ],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
+     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
+     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New York Knicks x Brooklyn Nets",
+   "inicio": "2026-12-27T23:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754328",
+   "sport_key": "basketball_nba",
+   "casa_time": "New York Knicks",
+   "fora_time": "Brooklyn Nets",
+   "origem": "coletor",
+   "mercado": "pontos_1t",
+   "selecao": "Over 107.5",
+   "odd": 1.73,
+   "odd_justa": 1.674,
+   "prob": 0.5973,
+   "ev": 0.0333,
+   "stake": 113.96,
+   "stake_pct": 0.0114,
+   "unidades": 1.14,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 107.5": 1.709,
+     "Under 107.5": 2.21
+    },
+    "prob_justa": {
+     "Over 107.5": 0.5973,
+     "Under 107.5": 0.4027
+    },
+    "melhores": {
+     "Over 107.5": {
+      "odd": 1.73,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 107.5": {
+      "odd": 2.02,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 113.0,
+     "prob_over_perfil": 0.6695
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.022,
+   "analise": {
+    "p_mercado": 0.5663,
+    "p_modelo": null,
+    "p_final": 0.5663,
+    "ev_ajustado": -0.0203,
+    "selo": "descartada",
     "parecer": {
      "fatos_chave": [
       "Brooklyn Nets chega para a partida em back-to-back após jogar em 26/12 contra o New Orleans Pelicans [alta - ESPN]",
@@ -1002,129 +928,75 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2026-12-27T18:13:08.907581+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Pro League (Bélgica)",
-   "jogo": "KV Mechelen x Zulte Waregem",
-   "inicio": "2026-12-27T18:15:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028157158",
-   "sport_key": "soccer_belgium_first_div",
-   "casa_time": "KV Mechelen",
-   "fora_time": "Zulte Waregem",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 2.5",
-   "odd": 2.04,
-   "odd_justa": 1.981,
-   "prob": 0.5048,
-   "ev": 0.0297,
-   "stake": 71.46,
-   "stake_pct": 0.0071,
-   "unidades": 0.71,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 2.5": 1.961,
-     "Under 2.5": 1.925
-    },
-    "prob_justa": {
-     "Over 2.5": 0.4952,
-     "Under 2.5": 0.5048
-    },
-    "melhores": {
-     "Over 2.5": {
-      "odd": 1.75,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 2.5": {
-      "odd": 2.04,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0246,
-   "analise": {
-    "p_mercado": 0.5048,
-    "p_modelo": 0.3946,
-    "p_final": 0.4717,
-    "ev_ajustado": -0.0377,
-    "selo": "descartada",
-    "fonte": "ESPN (soccer/bel.1)",
+    "com_escalacao": false,
     "ultimos_5": [
-     "KV Mechelen: 2026-11-07 L 2-0 fora vs Oud-Heverlee Leuven; 2026-11-21 L 5-1 casa vs Club Brugge; 2026-11-28 L 3-1 fora vs Cercle Brugge KSV; 2026-12-13 L 4-0 casa vs Union St.-Gilloise; 2026-12-19 D 1-1 fora vs Waasland-Beveren",
-     "Zulte-Waregem: 2026-11-08 L 4-1 fora vs Sint-Truidense; 2026-11-21 D 2-2 casa vs Antwerp; 2026-11-28 W 1-0 fora vs Lommel SK; 2026-12-12 W 4-2 casa vs Standard Liege; 2026-12-19 D 3-3 fora vs Cercle Brugge KSV"
+     "New York Knicks: 2026-12-17 W 114-113 fora vs New Orleans Pelicans; 2026-12-19 L 108-105 fora vs Washington Wizards; 2026-12-22 L 107-100 fora vs Cleveland Cavaliers; 2026-12-24 L 127-114 casa vs Utah Jazz; 2026-12-25 L 93-91 casa vs San Antonio Spurs",
+     "Brooklyn Nets: 2026-12-19 L 101-97 casa vs Orlando Magic; 2026-12-20 W 105-102 casa vs Washington Wizards; 2026-12-22 W 112-95 casa vs Portland Trail Blazers; 2026-12-24 L 94-90 casa vs San Antonio Spurs; 2026-12-26 W 113-110 casa vs New Orleans Pelicans"
     ],
     "tabela": [
-     "Zulte-Waregem: 10º, 19 pts em 15 jogos, saldo -4",
-     "KV Mechelen: 16º, 13 pts em 15 jogos, saldo -17"
+     "New York: ?º, ? pts em ? jogos, saldo ?",
+     "Brooklyn: ?º, ? pts em ? jogos, saldo ?"
     ],
-    "lesoes": [],
+    "lesoes": [
+     "New York Knicks: Mohamed Diawara - Out (Calf)",
+     "New York Knicks: Landry Shamet - Out (Calf)",
+     "New York Knicks: Miles McBride - Out (Groin)",
+     "Brooklyn Nets: Nolan Traore - Out (Hamstring)"
+    ],
     "escalacoes": [
-     "KV Mechelen (titulares confirmados): Ortwin De Wolf, Gora Diouf, José Marsà, Luc Marijnissen, Fredrik Hammar, Dikeni-Rafid Salifou, Dennis Praet, Thérence Koudou, Simion Michez, Myron van Brederode, Malcolm Bendele Lohunanu-Mbasi",
-     "Zulte-Waregem (titulares confirmados): Brent Gabriel, Jakob Kiilerich, Laurent Lemoine, Yannick Cappelle, Youssoupha Mbodji, Enrique Lofolomo, Thomas Claes, Ousseynou Niang, Anosike Ementa, Marley Aké, Tobias Hedl"
+     "New York Knicks (titulares prováveis, NBA): Josh Hart, Mikal Bridges, Jalen Brunson, OG Anunoby, Karl-Anthony Towns",
+     "Brooklyn Nets (titulares prováveis, NBA): Trey Murphy III, Danny Wolf, Mikel Brown Jr., Julius Randle, Day'Ron Sharpe"
     ],
-    "contexto_tabela": [
-     "KV Mechelen: 16º com 13 pts (rodada 15/34) - na zona de rebaixamento, 5 pts para sair",
-     "Zulte-Waregem: 10º com 19 pts (rodada 15/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona"
-    ],
-    "mando": [
-     "KV Mechelen em casa (7 jogos): 1.29 gols feitos e 2.86 sofridos por jogo (no geral 1.07 x 2.20) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 29%) | 33% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)",
-     "Zulte-Waregem fora de casa (8 jogos): 1.12 gols feitos e 1.88 sofridos por jogo (no geral 1.53 x 1.80) | saiu atrás 5x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 22% dos gols feitos e 13% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "KV Mechelen em casa, últimos 7 (liga e copas): gols 1.29x2.86, chutes 10.9x17.6, no gol 3.0x6.0, escanteios 4.7x5.7, faltas 11.9x15.4, posse 42%",
-     "Zulte-Waregem fora, últimos 8 (liga e copas): gols 1.12x1.88, chutes 12.9x13.4, no gol 5.4x6.2, escanteios 3.5x6.6, faltas 12.1x13.4, posse 41%"
-    ],
-    "xg": [
-     "Mechelen (últimos 6 jogos): 1.00 gols pró e 2.67 contra por jogo; xG 0.85 pró e 1.84 contra",
-     "Waregem (últimos 6 jogos): 2.17 gols pró e 2.50 contra por jogo; xG 1.99 pró e 1.31 contra"
-    ],
+    "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [27/12 | The New York Times] SV Zulte Waregem vs Yellow-Red KV Mechelen Box Score - December 27, 2026 - The Athletic",
-     "[alta] [24/12 | ESPN] KV Mechelen 2027 Club Friendly Squad",
-     "[alta] [27/12 | BBC] Mechelen vs Zulte Waregem: Belgian Pro League stats & head-to-head",
-     "[alta] [24/12 | ESPN] Zulte-Waregem 2026-27 Squad"
+     "[média] [25/12 | Yahoo Sports] Knicks vs. Spurs Injury Report: Multiple Rotation Players Out For New York",
+     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs New York Knicks Dec 27, 2026 Game Summary",
+     "[alta] [26/12 | Reuters] NBA roundup: Victor Wembanyama, Spurs edge Knicks in Finals rematch",
+     "[alta] [27/12 | NBA.com] Knicks sign Karl-Anthony Towns to 4-year contract extension",
+     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
+     "[alta] [27/12 | NBA.com] Brooklyn Nets vs. New Orleans Pelicans - 1st Half Highlights",
+     "[alta] [27/12 | ESPN] Nets 113-110 Pelicans (Dec 26, 2026) Game Recap",
+     "[alta] [27/12 | NBA.com] New Orleans Pelicans vs Brooklyn Nets Dec 26, 2026 Game - Scores, Stats & Highlights",
+     "[alta] [27/12 | NBA.com] Zion Williamson Highlights vs. Brooklyn Nets 12/26/2026"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Mechelen tem média de 1.29 gols marcados e 2.86 sofridos em casa; Waregem tem 1.12 marcados e 1.88 sofridos fora – ESPN",
-      "Ambos os times estão na zona de rebaixamento, buscando pontos e tendendo a atacar – ESPN",
-      "Mechelen marca 33% dos seus gols após os 75' – ESPN"
-     ],
-     "analise": "Os dois clubes apresentam alta vulnerabilidade defensiva e necessidade de pontuar, o que eleva a expectativa de gols. As estatísticas recentes de xG (0.85 + 1.99) indicam cerca de 2.8 gols esperados, acima de 2.5. O mercado subestima esse cenário, tornando o Under 2.5 desfavorável.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.04,
-     "prob_final": 0.44,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Under 2.5 não tem valor; probabilidade de mais de 2.5 gols alta",
-     "fato_contra": "Alta média de gols combinados (Mechelen 1.29/2.86, Waregem 1.12/1.88) e necessidade de pontos aumentam a chance de mais de 2.5 gols – ESPN",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T18:14:01.010594+00:00",
-    "com_escalacao": true
+    "basq_eficiencia": [
+     "New York Knicks: ritmo ~97.6 posses/jogo | ataque 111.3 pts/100 posses | defesa 109.4 sofridos/100 | saldo +1.8/100 | eFG 53.0% | TS 56.4% | 3PT 35.9% | perdas 13.1% das posses | reb. ofensivos 11.5 | lances livres tentados 20.2/jogo",
+     "Brooklyn Nets: ritmo ~99.6 posses/jogo | ataque 110.4 pts/100 posses | defesa 114.5 sofridos/100 | saldo -4.1/100 | eFG 53.8% | TS 58.0% | 3PT 36.8% | perdas 16.4% das posses | reb. ofensivos 11.5 | lances livres tentados 25.2/jogo",
+     "PACE do jogo: ~98.6 posses projetadas (New York Knicks 97.6 x Brooklyn Nets 99.6; ritmo médio) -> projeção New York Knicks 111 x 108 Brooklyn Nets = 220 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)",
+     "Brooklyn Nets: Julius Randle (22.5 pontos; 4.3 assistências), Day'Ron Sharpe (7.9 rebotes)"
+    ],
+    "basq_descanso": [
+     "New York Knicks: último jogo há 2.2 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Brooklyn Nets: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "New York Knicks (mandante): 15-16 | em casa 7-8 | fora 8-8 | últimos 10 3-7 | sequência L4 | 108.6 feitos x 106.8 sofridos | posição para playoffs 7",
+     "Brooklyn Nets (visitante): 12-19 | em casa 5-11 | fora 7-8 | últimos 10 6-4 | sequência W1 | 109.9 feitos x 114.0 sofridos | posição para playoffs 13"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 79.9% x visitante 20.1% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: NY leads series 1-0 (4 jogos previstos)",
+     "2026-11-03: New York Knicks 103 x Brooklyn Nets 90"
+    ],
+    "contexto_tabela": [
+     "New York Knicks: 7º no Eastern Conf. (15-16, 31/82 jogos) - brigando por vaga direta (1.5 jogo(s) do 6º)",
+     "Brooklyn Nets: 13º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)"
+    ],
+    "basq_quartos": [
+     "New York Knicks (em casa, 15 jogos): marca Q1 26.3 Q2 29.5 Q3 26.1 Q4 27.2 | sofre Q1 27.3 Q2 26.1 Q3 27.3 Q4 25.1 | melhor quarto Q2 (+3.3 de saldo), pior Q3 (-1.3) | 1º tempo 55.8 x 2º tempo 53.3 pts (liga: 56.3 x 55.7)",
+     "Brooklyn Nets (fora, 15 jogos): marca Q1 28.9 Q2 29.1 Q3 26.7 Q4 27.1 | sofre Q1 28.8 Q2 29.7 Q3 28.1 Q4 27.7 | melhor quarto Q1 (+0.1 de saldo), pior Q3 (-1.5) | 1º tempo 58.1 x 2º tempo 53.8 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "New York Knicks, últimos 10: 3V, ritmo 98.1 (temporada 98.3), ataque 108.5 (110.2), defesa 111.2 (108.3) por 100 posses, eFG 52.6% (sofre 52.6%), total médio 215.5 pts",
+     "Brooklyn Nets, últimos 10: 6V, ritmo 97.8 (temporada 99.7), ataque 110.1 (109.6), defesa 106.7 (113.7) por 100 posses, eFG 52.7% (sofre 51.4%), total médio 214.1 pts"
+    ]
    }
   },
   {
@@ -1187,77 +1059,6 @@
     "p_final": 0.5217,
     "ev_ajustado": -0.0191,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
-     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
-    ],
-    "tabela": [
-     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
-     "Houston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
-     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
-     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
-     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
-     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
-    ],
-    "contexto_tabela": [
-     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
-     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
-     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
-     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
-    ],
-    "basq_principais": [
-     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
-     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
-    ],
-    "basq_quartos": [
-     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
-     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
-     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
-     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
-     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
-     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
-     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
-     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
-     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
-    ],
     "parecer": {
      "fatos_chave": [
       "Thunder com 5 titulares fora (incl. Shai Gilgeous-Alexander, Ajay Mitchell, Isaiah Hartenstein) - fonte: NBA.com (alta)",
@@ -1295,7 +1096,77 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-27T18:10:54.158414+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
+     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
+    ],
+    "tabela": [
+     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
+     "Houston: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
+     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
+     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
+     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
+     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
+     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
+     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
+     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
+     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
+     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
+    ],
+    "basq_eficiencia": [
+     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
+     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
+    ],
+    "basq_descanso": [
+     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
+     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
+     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
+    ],
+    "contexto_tabela": [
+     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
+     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
+     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
+     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
+    ]
    }
   },
   {
@@ -1688,77 +1559,6 @@
     "p_final": 0.4445,
     "ev_ajustado": -0.0355,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
-     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
-    ],
-    "tabela": [
-     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
-     "Houston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
-     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
-     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
-     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
-     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
-    ],
-    "contexto_tabela": [
-     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
-     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
-     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
-     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
-    ],
-    "basq_principais": [
-     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
-     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
-    ],
-    "basq_quartos": [
-     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
-     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
-     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
-     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
-     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
-     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
-     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
-     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
-     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
-    ],
     "parecer": {
      "fatos_chave": [
       "Thunder com 5 titulares fora (incl. Shai Gilgeous-Alexander, Ajay Mitchell, Isaiah Hartenstein) - fonte: NBA.com (alta)",
@@ -1796,7 +1596,77 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-27T18:10:54.158425+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
+     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
+    ],
+    "tabela": [
+     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
+     "Houston: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
+     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
+     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
+     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
+     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
+     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
+     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
+     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
+     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
+     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
+    ],
+    "basq_eficiencia": [
+     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
+     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
+    ],
+    "basq_descanso": [
+     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
+     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
+     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
+    ],
+    "contexto_tabela": [
+     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
+     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
+     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
+     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
+    ]
    }
   },
   {
@@ -1966,8 +1836,7 @@
     "base_stats": [
      "Sacramento Kings, últimos 10: 2V, ritmo 101.8 (temporada 101.9), ataque 105.4 (104.8), defesa 114.8 (116.5) por 100 posses, eFG 51.0% (sofre 54.0%), total médio 224.2 pts",
      "Utah Jazz, últimos 10: 3V, ritmo 104.8 (temporada 102.3), ataque 113.0 (108.2), defesa 117.2 (113.9) por 100 posses, eFG 56.2% (sofre 57.6%), total médio 241.2 pts"
-    ],
-    "fonte": "ESPN (basketball/nba)"
+    ]
    }
   },
   {
@@ -2030,77 +1899,6 @@
     "p_final": 0.4069,
     "ev_ajustado": -0.0438,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
-     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
-    ],
-    "tabela": [
-     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
-     "Houston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
-     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
-     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
-     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
-     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
-    ],
-    "contexto_tabela": [
-     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
-     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
-     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
-     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
-    ],
-    "basq_principais": [
-     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
-     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
-    ],
-    "basq_quartos": [
-     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
-     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
-     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
-     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
-     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
-     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
-     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
-     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
-     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
-    ],
     "parecer": {
      "fatos_chave": [
       "Thunder com 5 titulares fora (incl. Shai Gilgeous-Alexander, Ajay Mitchell, Isaiah Hartenstein) - fonte: NBA.com (alta)",
@@ -2138,178 +1936,77 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-27T18:10:54.158429+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Sacramento Kings x Utah Jazz",
-   "inicio": "2026-12-27T23:00:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754318",
-   "sport_key": "basketball_nba",
-   "casa_time": "Sacramento Kings",
-   "fora_time": "Utah Jazz",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Under 56.5",
-   "odd": 2.14,
-   "odd_justa": 2.09,
-   "prob": 0.4785,
-   "ev": 0.024,
-   "stake": 52.55,
-   "stake_pct": 0.0053,
-   "unidades": 0.53,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 56.5": 1.74,
-     "Under 56.5": 2.11
-    },
-    "prob_justa": {
-     "Over 56.5": 0.5215,
-     "Under 56.5": 0.4785
-    },
-    "melhores": {
-     "Over 56.5": {
-      "odd": 1.65,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 56.5": {
-      "odd": 2.14,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 55.5,
-     "prob_over_perfil": 0.4541
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0375,
-   "analise": {
-    "p_mercado": 0.4496,
-    "p_modelo": null,
-    "p_final": 0.4496,
-    "ev_ajustado": -0.0378,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "com_escalacao": false,
     "ultimos_5": [
-     "Sacramento Kings: 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat; 2026-12-22 L 136-103 fora vs Orlando Magic; 2026-12-24 L 117-111 casa vs Dallas Mavericks",
-     "Utah Jazz: 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks; 2026-12-26 L 118-114 casa vs Indiana Pacers"
+     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
+     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
     ],
     "tabela": [
-     "Utah: ?º, ? pts em ? jogos, saldo ?",
-     "Sacramento: ?º, ? pts em ? jogos, saldo ?"
+     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
+     "Houston: ?º, ? pts em ? jogos, saldo ?"
     ],
     "lesoes": [
-     "Sacramento Kings: Leaky Black - Out (Ankle)",
-     "Sacramento Kings: Keegan Murray - Out (Ankle)",
-     "Sacramento Kings: Ben Simmons - Out (Achilles)",
-     "Utah Jazz: Jusuf Nurkic - Out (Foot)",
-     "Utah Jazz: Josh Green - Out (Ankle)",
-     "Utah Jazz: Darryn Peterson - Out (Groin)"
+     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
+     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
+     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
     ],
     "escalacoes": [
-     "Sacramento Kings (titulares prováveis, NBA): Zach LaVine, De'Andre Hunter, Darius Acuff Jr., Precious Achiuwa, Domantas Sabonis",
-     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Brice Sensabaugh, Keyonte George, Lauri Markkanen, Jaren Jackson Jr."
-    ],
-    "contexto_tabela": [
-     "Sacramento Kings: 15º no Western Conf. (4-25, 29/82 jogos)",
-     "Utah Jazz: 12º no Western Conf. (8-24, 32/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Sacramento Kings: ritmo ~101.1 posses/jogo | ataque 105.6 pts/100 posses | defesa 117.4 sofridos/100 | saldo -11.8/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.4 | lances livres tentados 21.8/jogo",
-     "Utah Jazz: ritmo ~102.4 posses/jogo | ataque 108.8 pts/100 posses | defesa 114.5 sofridos/100 | saldo -5.8/100 | eFG 54.0% | TS 57.6% | 3PT 35.4% | perdas 16.1% das posses | reb. ofensivos 10.8 | lances livres tentados 24.8/jogo",
-     "PACE do jogo: ~101.8 posses projetadas (Sacramento Kings 101.1 x Utah Jazz 102.4; jogo rápido) -> projeção Sacramento Kings 112 x 115 Utah Jazz = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Sacramento Kings: último jogo há 3.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "Utah Jazz: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Sacramento Kings (mandante): 4-25 | em casa 2-14 | fora 2-11 | últimos 10 2-8 | sequência L3 | 106.8 feitos x 118.7 sofridos | posição para playoffs 15",
-     "Utah Jazz (visitante): 8-24 | em casa 3-13 | fora 5-11 | últimos 10 3-7 | sequência L1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12"
-    ],
-    "basq_principais": [
-     "Sacramento Kings: Darius Acuff Jr. (24.6 pontos; 7.3 assistências), Zach LaVine (19.7 pontos), Domantas Sabonis (12.7 rebotes)",
-     "Utah Jazz: Keyonte George (20.2 pontos; 7.1 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 33.7% x visitante 66.3% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (3 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Sacramento Kings (em casa, 16 jogos): marca Q1 26.8 Q2 26.4 Q3 25.8 Q4 27.6 | sofre Q1 29.3 Q2 32.4 Q3 27.9 Q4 27.8 | melhor quarto Q4 (-0.1 de saldo), pior Q2 (-5.9) | 1º tempo 53.2 x 2º tempo 53.4 pts (liga: 56.3 x 55.7)",
-     "Utah Jazz (fora, 16 jogos): marca Q1 26.7 Q2 26.2 Q3 28.4 Q4 29.2 | sofre Q1 28.4 Q2 31.1 Q3 29.5 Q4 27.6 | melhor quarto Q4 (+1.6 de saldo), pior Q2 (-4.9) | 1º tempo 52.9 x 2º tempo 57.6 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Sacramento Kings, últimos 10: 2V, ritmo 101.8 (temporada 101.9), ataque 105.4 (104.8), defesa 114.8 (116.5) por 100 posses, eFG 51.0% (sofre 54.0%), total médio 224.2 pts",
-     "Utah Jazz, últimos 10: 3V, ritmo 104.8 (temporada 102.3), ataque 113.0 (108.2), defesa 117.2 (113.9) por 100 posses, eFG 56.2% (sofre 57.6%), total médio 241.2 pts"
+     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
+     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
-     "[média] [24/12 | Sports Illustrated] Kings Announce New Injury Update for Keegan Murray After 4-Game Absence",
-     "[média] [23/12 | Sports Illustrated] Kings vs. Mavericks Injury Report: Domantas Sabonis Among 4 Starters Listed",
-     "[média] [23/12 | Yahoo Sports] Mavericks vs. Kings Injury Report: 10 Players Ruled Out",
-     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
-     "[alta] [27/12 | NBA.com] Preview: Utah Jazz End Weekend Against Sacramento Kings",
-     "[média] [27/12 | Yahoo Sports] Jazz rookie Darryn Peterson to miss 1 additional week due to injury",
-     "[média] [26/12 | Sports Illustrated] Utah Jazz Offer Update on When Darryn Peterson Could Return",
-     "[média] [26/12 | Sports Illustrated] Pacers aim to clinch winning month at Jazz: Preview, Starters, Injuries, How to Watch",
-     "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
-     "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues"
+     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
+     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
+     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
+     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
+     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
+     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
+     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Lesões de jogadores principais (Keegan Murray, Jusuf Nurkic) – fonte alta (ESPN)",
-      "Médias de pontos no 1º quarto: Kings 26.8, Jazz 26.7 – fonte alta (ESPN)",
-      "Jazz jogando back‑to‑back (cansaço) – fonte alta (ESPN)"
-     ],
-     "analise": "Ambas as equipes têm médias de pontuação no primeiro quarto bem abaixo dos limites analisados, e ainda chegam ao jogo com ausências de jogadores chave. O ritmo projetado (≈101,8 posses) não indica explosão de pontos. O cansaço do Jazz e as lesões do Kings reforçam a tendência de um início de partida com poucos pontos.",
-     "desfalques": {
-      "Sacramento Kings": [
-       "Keegan Murray",
-       "Ben Simmons"
-      ],
-      "Utah Jazz": [
-       "Jusuf Nurkic",
-       "Darryn Peterson"
-      ]
-     },
-     "desfalques_principais": {
-      "Utah Jazz": [
-       "Darryn Peterson"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
-      "superior": "utah jazz",
-      "importancia": "baixa"
-     },
-     "odd_analisada": 2.14,
-     "prob_final": 0.6,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.14,
-     "resumo": "Under 56.5 Q1 – EV +28.4% – aposta recomendada",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-27T18:13:28.693409+00:00",
-    "com_escalacao": false
+    "basq_eficiencia": [
+     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
+     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
+    ],
+    "basq_descanso": [
+     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
+     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
+     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
+    ],
+    "contexto_tabela": [
+     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
+     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
+     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
+     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
+    ]
    }
   },
   {
@@ -2645,6 +2342,176 @@
   {
    "esporte": "Basquete",
    "liga": "NBA",
+   "jogo": "Sacramento Kings x Utah Jazz",
+   "inicio": "2026-12-27T23:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754318",
+   "sport_key": "basketball_nba",
+   "casa_time": "Sacramento Kings",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "pontos_q1",
+   "selecao": "Under 56.5",
+   "odd": 2.14,
+   "odd_justa": 2.096,
+   "prob": 0.4771,
+   "ev": 0.021,
+   "stake": 46.16,
+   "stake_pct": 0.0046,
+   "unidades": 0.46,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 56.5": 1.735,
+     "Under 56.5": 2.12
+    },
+    "prob_justa": {
+     "Over 56.5": 0.5229,
+     "Under 56.5": 0.4771
+    },
+    "melhores": {
+     "Over 56.5": {
+      "odd": 1.65,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 56.5": {
+      "odd": 2.14,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 55.5,
+     "prob_over_perfil": 0.4541
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0375,
+   "analise": {
+    "p_mercado": 0.4477,
+    "p_modelo": null,
+    "p_final": 0.4477,
+    "ev_ajustado": -0.042,
+    "selo": "descartada",
+    "parecer": {
+     "fatos_chave": [
+      "Lesões de jogadores principais (Keegan Murray, Jusuf Nurkic) – fonte alta (ESPN)",
+      "Médias de pontos no 1º quarto: Kings 26.8, Jazz 26.7 – fonte alta (ESPN)",
+      "Jazz jogando back‑to‑back (cansaço) – fonte alta (ESPN)"
+     ],
+     "analise": "Ambas as equipes têm médias de pontuação no primeiro quarto bem abaixo dos limites analisados, e ainda chegam ao jogo com ausências de jogadores chave. O ritmo projetado (≈101,8 posses) não indica explosão de pontos. O cansaço do Jazz e as lesões do Kings reforçam a tendência de um início de partida com poucos pontos.",
+     "desfalques": {
+      "Sacramento Kings": [
+       "Keegan Murray",
+       "Ben Simmons"
+      ],
+      "Utah Jazz": [
+       "Jusuf Nurkic",
+       "Darryn Peterson"
+      ]
+     },
+     "desfalques_principais": {
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "utah jazz",
+      "importancia": "baixa"
+     },
+     "odd_analisada": 2.14,
+     "prob_final": 0.6,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.14,
+     "resumo": "Under 56.5 Q1 – EV +28.4% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-27T18:13:28.693409+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Sacramento Kings: 2026-12-17 L 113-102 fora vs Oklahoma City Thunder; 2026-12-19 W 123-112 fora vs New Orleans Pelicans; 2026-12-20 L 119-107 fora vs Miami Heat; 2026-12-22 L 136-103 fora vs Orlando Magic; 2026-12-24 L 117-111 casa vs Dallas Mavericks",
+     "Utah Jazz: 2026-12-17 L 131-96 fora vs Chicago Bulls; 2026-12-19 L 144-129 fora vs Boston Celtics; 2026-12-20 L 119-115 fora vs Cleveland Cavaliers; 2026-12-24 W 127-114 fora vs New York Knicks; 2026-12-26 L 118-114 casa vs Indiana Pacers"
+    ],
+    "tabela": [
+     "Utah: ?º, ? pts em ? jogos, saldo ?",
+     "Sacramento: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Sacramento Kings: Leaky Black - Out (Ankle)",
+     "Sacramento Kings: Keegan Murray - Out (Ankle)",
+     "Sacramento Kings: Ben Simmons - Out (Achilles)",
+     "Utah Jazz: Jusuf Nurkic - Out (Foot)",
+     "Utah Jazz: Josh Green - Out (Ankle)",
+     "Utah Jazz: Darryn Peterson - Out (Groin)"
+    ],
+    "escalacoes": [
+     "Sacramento Kings (titulares prováveis, NBA): Zach LaVine, De'Andre Hunter, Darius Acuff Jr., Precious Achiuwa, Domantas Sabonis",
+     "Utah Jazz (titulares prováveis, NBA): Ace Bailey, Brice Sensabaugh, Keyonte George, Lauri Markkanen, Jaren Jackson Jr."
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [24/12 | Sports Illustrated] Kings Announce New Injury Update for Keegan Murray After 4-Game Absence",
+     "[média] [23/12 | Sports Illustrated] Kings vs. Mavericks Injury Report: Domantas Sabonis Among 4 Starters Listed",
+     "[média] [23/12 | Yahoo Sports] Mavericks vs. Kings Injury Report: 10 Players Ruled Out",
+     "[alta] [27/12 | NBA.com] New York Knicks vs Sacramento Kings Jan 8, 2027 Game Summary",
+     "[alta] [27/12 | NBA.com] Preview: Utah Jazz End Weekend Against Sacramento Kings",
+     "[média] [27/12 | Yahoo Sports] Jazz rookie Darryn Peterson to miss 1 additional week due to injury",
+     "[média] [26/12 | Sports Illustrated] Utah Jazz Offer Update on When Darryn Peterson Could Return",
+     "[média] [26/12 | Sports Illustrated] Pacers aim to clinch winning month at Jazz: Preview, Starters, Injuries, How to Watch",
+     "[média] [26/12 | Yahoo Sports] Jazz Injury Report vs. Pacers Features Lauri Markkanen, Jusuf Nurkic",
+     "[média] [26/12 | Sports Illustrated] Jazz Injury Report vs. Pacers: Markkanen, Nurkic Listed With New Issues"
+    ],
+    "basq_eficiencia": [
+     "Sacramento Kings: ritmo ~101.1 posses/jogo | ataque 105.6 pts/100 posses | defesa 117.4 sofridos/100 | saldo -11.8/100 | eFG 51.5% | TS 55.1% | 3PT 34.1% | perdas 15.3% das posses | reb. ofensivos 11.4 | lances livres tentados 21.8/jogo",
+     "Utah Jazz: ritmo ~102.4 posses/jogo | ataque 108.8 pts/100 posses | defesa 114.5 sofridos/100 | saldo -5.8/100 | eFG 54.0% | TS 57.6% | 3PT 35.4% | perdas 16.1% das posses | reb. ofensivos 10.8 | lances livres tentados 24.8/jogo",
+     "PACE do jogo: ~101.8 posses projetadas (Sacramento Kings 101.1 x Utah Jazz 102.4; jogo rápido) -> projeção Sacramento Kings 112 x 115 Utah Jazz = 227 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Sacramento Kings: Darius Acuff Jr. (24.6 pontos; 7.3 assistências), Zach LaVine (19.7 pontos), Domantas Sabonis (12.7 rebotes)",
+     "Utah Jazz: Keyonte George (20.2 pontos; 7.1 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
+    ],
+    "basq_descanso": [
+     "Sacramento Kings: último jogo há 3.8 dia(s) | 3 jogo(s) nos últimos 7 dias",
+     "Utah Jazz: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Sacramento Kings (mandante): 4-25 | em casa 2-14 | fora 2-11 | últimos 10 2-8 | sequência L3 | 106.8 feitos x 118.7 sofridos | posição para playoffs 15",
+     "Utah Jazz (visitante): 8-24 | em casa 3-13 | fora 5-11 | últimos 10 3-7 | sequência L1 | 111.4 feitos x 117.3 sofridos | posição para playoffs 12"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 33.7% x visitante 66.3% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: 0-0 (3 jogos previstos)"
+    ],
+    "contexto_tabela": [
+     "Sacramento Kings: 15º no Western Conf. (4-25, 29/82 jogos)",
+     "Utah Jazz: 12º no Western Conf. (8-24, 32/82 jogos)"
+    ],
+    "basq_quartos": [
+     "Sacramento Kings (em casa, 16 jogos): marca Q1 26.8 Q2 26.4 Q3 25.8 Q4 27.6 | sofre Q1 29.3 Q2 32.4 Q3 27.9 Q4 27.8 | melhor quarto Q4 (-0.1 de saldo), pior Q2 (-5.9) | 1º tempo 53.2 x 2º tempo 53.4 pts (liga: 56.3 x 55.7)",
+     "Utah Jazz (fora, 16 jogos): marca Q1 26.7 Q2 26.2 Q3 28.4 Q4 29.2 | sofre Q1 28.4 Q2 31.1 Q3 29.5 Q4 27.6 | melhor quarto Q4 (+1.6 de saldo), pior Q2 (-4.9) | 1º tempo 52.9 x 2º tempo 57.6 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Sacramento Kings, últimos 10: 2V, ritmo 101.8 (temporada 101.9), ataque 105.4 (104.8), defesa 114.8 (116.5) por 100 posses, eFG 51.0% (sofre 54.0%), total médio 224.2 pts",
+     "Utah Jazz, últimos 10: 3V, ritmo 104.8 (temporada 102.3), ataque 113.0 (108.2), defesa 117.2 (113.9) por 100 posses, eFG 56.2% (sofre 57.6%), total médio 241.2 pts"
+    ]
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
    "jogo": "Houston Rockets x Oklahoma City Thunder",
    "inicio": "2026-12-27T20:30:00Z",
    "casa": "Unibet (Kambi)",
@@ -2702,77 +2569,6 @@
     "p_final": 0.5594,
     "ev_ajustado": -0.0211,
     "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
-     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
-    ],
-    "tabela": [
-     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
-     "Houston: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
-     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
-     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
-     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
-     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
-     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
-    ],
-    "contexto_tabela": [
-     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
-     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
-    ],
-    "basq_eficiencia": [
-     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
-     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
-     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
-     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
-    ],
-    "basq_principais": [
-     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
-     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
-     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
-    ],
-    "basq_quartos": [
-     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
-     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
-     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
-     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
-     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
-     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
-     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
-     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
-     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
-     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
-    ],
     "parecer": {
      "fatos_chave": [
       "Thunder com 5 titulares fora (incl. Shai Gilgeous-Alexander, Ajay Mitchell, Isaiah Hartenstein) - fonte: NBA.com (alta)",
@@ -2810,7 +2606,77 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-27T18:10:54.158420+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [
+     "Houston Rockets: 2026-12-15 L 113-107 casa vs New York Knicks; 2026-12-17 W 122-111 casa vs Milwaukee Bucks; 2026-12-19 W 131-104 fora vs Memphis Grizzlies; 2026-12-20 L 108-106 fora vs Toronto Raptors; 2026-12-24 W 124-97 fora vs Philadelphia 76ers",
+     "Oklahoma City Thunder: 2026-12-19 L 121-109 fora vs Charlotte Hornets; 2026-12-21 W 120-110 fora vs Atlanta Hawks; 2026-12-23 L 127-117 casa vs Detroit Pistons; 2026-12-24 W 108-98 fora vs New Orleans Pelicans; 2026-12-26 W 114-107 fora vs Minnesota Timberwolves"
+    ],
+    "tabela": [
+     "Oklahoma City: ?º, ? pts em ? jogos, saldo ?",
+     "Houston: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Houston Rockets: Jabari Smith Jr. - Day-To-Day (Ankle)",
+     "Oklahoma City Thunder: Isaiah Hartenstein - Out (Back)",
+     "Oklahoma City Thunder: Jaylin Williams - Out (Illness)",
+     "Oklahoma City Thunder: Alex Caruso - Out (Ankle)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander - Out (Ankle)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (Knee)"
+    ],
+    "escalacoes": [
+     "Houston Rockets (titulares prováveis, NBA): Amen Thompson, Kevin Durant, Fred VanVleet, Jabari Smith Jr., Alperen Sengun",
+     "Oklahoma City Thunder (titulares prováveis, NBA): Jared McCain, Kenrich Williams, Bennett Stirtz, Micah Peavy, Aday Mara"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [27/12 | Yahoo Sports] Thunder Hit With Sobering Injury Report Ahead of Rockets Game",
+     "[média] [23/12 | Sports Illustrated] Durant-LeBron showdown on pause until next season: Rockets-76ers Preview, Starters, Injuries, How to Watch",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs Houston Rockets Dec 27, 2026 Box Scores",
+     "[alta] [27/12 | NBA.com] Cleveland Cavaliers vs Houston Rockets Jan 3, 2027 Game Summary",
+     "[média] [27/12 | Diario AS] Los Angeles Lakers vs Houston Rockets: previous stats | NBA 2026/2027",
+     "[média] [27/12 | Yahoo Sports] What channel is Thunder vs Rockets on TV today? Time, NBA schedule, injury report",
+     "[alta] [24/12 | The Guardian] How an injury plague laid low the Oklahoma City Thunder’s would-be NBA dynasty",
+     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary",
+     "[alta] [26/12 | Reuters] Shai Gilgeous-Alexander (38), Thunder keep rolling vs. Wolves",
+     "[alta] [26/12 | NBA.com] Oklahoma City Thunder Best Plays vs. Minnesota Timberwolves"
+    ],
+    "basq_eficiencia": [
+     "Houston Rockets: ritmo ~98.8 posses/jogo | ataque 119.6 pts/100 posses | defesa 110.3 sofridos/100 | saldo +9.3/100 | eFG 56.6% | TS 60.2% | 3PT 37.4% | perdas 13.9% das posses | reb. ofensivos 13.0 | lances livres tentados 25.7/jogo",
+     "Oklahoma City Thunder: ritmo ~99.4 posses/jogo | ataque 114.0 pts/100 posses | defesa 111.4 sofridos/100 | saldo +2.6/100 | eFG 53.3% | TS 56.8% | 3PT 35.9% | perdas 11.8% das posses | reb. ofensivos 12.1 | lances livres tentados 21.6/jogo",
+     "PACE do jogo: ~99.1 posses projetadas (Houston Rockets 98.8 x Oklahoma City Thunder 99.4; ritmo médio) -> projeção Houston Rockets 114 x 111 Oklahoma City Thunder = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_principais": [
+     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)"
+    ],
+    "basq_descanso": [
+     "Houston Rockets: último jogo há 3.8 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Oklahoma City Thunder: último jogo há 1.8 dia(s) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Houston Rockets (mandante): 22-8 | em casa 14-2 | fora 8-6 | últimos 10 7-3 | sequência W1 | 118.2 feitos x 109.0 sofridos | posição para playoffs 3",
+     "Oklahoma City Thunder (visitante): 17-14 | em casa 8-5 | fora 9-9 | últimos 10 6-4 | sequência W2 | 113.3 feitos x 110.7 sofridos | posição para playoffs 9"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 93% x visitante 7% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: HOU leads series 1-0 (3 jogos previstos)",
+     "2026-11-01: Houston Rockets 119 x Oklahoma City Thunder 98"
+    ],
+    "contexto_tabela": [
+     "Houston Rockets: 3º no Western Conf. (22-8, 30/82 jogos)",
+     "Oklahoma City Thunder: 9º no Western Conf. (17-14, 31/82 jogos) - brigando por vaga direta (2.5 jogo(s) do 6º); defendendo o play-in (2 jogo(s) sobre o 11º)"
+    ],
+    "basq_quartos": [
+     "Houston Rockets (em casa, 16 jogos): marca Q1 30.6 Q2 29.6 Q3 28.3 Q4 28.7 | sofre Q1 26.7 Q2 24.4 Q3 27.2 Q4 28.4 | melhor quarto Q2 (+5.1 de saldo), pior Q4 (+0.2) | 1º tempo 60.2 x 2º tempo 57.0 pts (liga: 56.3 x 55.7)",
+     "Oklahoma City Thunder (fora, 18 jogos): marca Q1 28.9 Q2 27.7 Q3 29.4 Q4 26.7 | sofre Q1 29.7 Q2 26.4 Q3 30.1 Q4 25.8 | melhor quarto Q2 (+1.3 de saldo), pior Q1 (-0.7) | 1º tempo 56.7 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Houston Rockets, últimos 10: 7V, ritmo 100.9 (temporada 100.0), ataque 116.4 (118.2), defesa 108.0 (109.0) por 100 posses, eFG 56.3% (sofre 51.8%), total médio 226.4 pts",
+     "Oklahoma City Thunder, últimos 10: 6V, ritmo 98.0 (temporada 100.2), ataque 116.8 (113.0), defesa 113.8 (110.5) por 100 posses, eFG 54.6% (sofre 54.2%), total médio 225.9 pts"
+    ]
    }
   },
   {
@@ -2983,10 +2849,10 @@
  "cota_usada": "271",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-27T18:10:20.128118+00:00",
+  "rodou": "2026-12-27T18:16:37.481428+00:00",
   "revisao": true,
-  "analisadas": 18,
+  "analisadas": 17,
   "confirmadas": 0,
-  "descartadas": 18
+  "descartadas": 17
  }
 }
