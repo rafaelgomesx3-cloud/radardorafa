@@ -127,6 +127,51 @@ def depois(liga, eventos):
             _VISTO[(r, liga)] = {"t": time.monotonic(), "jogos": jogos}
 
 
+# ---------------------------------------------------------------- DE VERDADE (27/12/2026): só com "economia_ligada": true em config.json
+# Só entra o que não tem como virar alerta. Ficou de fora a regra "minuto" do futebol: em 3 dias teria deixado 3 de 12 alertas em risco.
+def pula_basquete(cfg, liga):
+    """Dispensa a lista ao vivo do basquete agora? Diferente da regra "segura" da sombra, lê pelo menos 1 vez por minuto com o jogo valendo:
+    a remontada e o ritmo dos últimos minutos dependem do histórico de placares, que sai desta lista."""
+    if not cfg.get("economia_ligada", False):
+        return False
+    try:
+        m = motivo(cfg, "real", liga)
+        if not m:
+            return False
+        return time.monotonic() - _VISTO[("real", liga)]["t"] < (120 if m in ("vagas cheias", "antes dos 6 min") else 55)
+    except Exception as e:  # na dúvida, lê
+        print(f"economia: {type(e).__name__} {e}", flush=True)
+        return False
+
+
+def leu_basquete(liga, eventos):
+    jogos = {}
+    for x in eventos:
+        rel = (x.get("liveData") or {}).get("matchClock") or {}
+        jogos[str(x["event"]["id"])] = float(rel.get("minute") or 0) + float(rel.get("second") or 0) / 60
+    _VISTO[("real", liga)] = {"t": time.monotonic(), "jogos": jogos}
+
+
+def pula_foto(cfg, janela, ultima):
+    """Foto dos cantos fora dos minutos do canto limite é só estudo: basta 1 leitura das odds a cada 3 min. `ultima` = relógio da anterior."""
+    return bool(cfg.get("economia_ligada", False) and not janela and ultima and time.monotonic() - ultima < 150)
+
+
+_LIGA_PIN = {}  # liga -> relógio da última consulta dela à Pinnacle (favoritos do monitor)
+
+
+def pula_liga(cfg, kpath):
+    """Odds de antes do jogo (favoritos): o que vale é a última leitura antes do apito. Liga com jogo em 2 h segue a cada 15 min, como
+    sempre; as outras, a cada 3 h. Se a agenda da Unibet falhar, lê."""
+    if not cfg.get("economia_ligada", False):
+        return False
+    agora = time.monotonic()
+    if not coletor.jogo_perto(kpath, 2, na_duvida=True) and agora - _LIGA_PIN.get(kpath, -1e9) < 3 * 3600:
+        return True
+    _LIGA_PIN[kpath] = agora
+    return False
+
+
 # ---------------------------------------------------------------- futebol
 def motivo_fut(cfg, regra):
     """Por que esta regra dispensaria a lista do futebol agora (None = leria)."""

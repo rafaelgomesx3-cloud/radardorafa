@@ -76,7 +76,7 @@ def _over25(j):
         return None
 
 
-def atualizar_favoritos(fav):
+def atualizar_favoritos(fav, cfg=None):
     """Guarda a odd pré-jogo da Pinnacle de cada jogo das 20 ligas (antes de começar)."""
     agora = datetime.now(timezone.utc)
     for nome, pin_id, kpath, sk, _ in coletor.LIGAS:
@@ -85,6 +85,8 @@ def atualizar_favoritos(fav):
             continue
         if coletor.liga_vazia(pin_id):
             continue  # liga parada: volta a ser consultada em 3 h
+        if economia.pula_liga(cfg or {}, kpath):
+            continue  # sem jogo nas próximas 2 h: basta 1 leitura a cada 3 h
         try:
             jogos = coletor.pinnacle(pin_id)
         except Exception as e:
@@ -2140,7 +2142,7 @@ def main(minutos):
                 print(f"liquidar ao vivo: {e}", flush=True)
             ult_liq = time.monotonic()
         if not pressa and time.monotonic() - ult_fav > 15 * 60:
-            atualizar_favoritos(fav)
+            atualizar_favoritos(fav, cfg)
             for x in coletor.LIGAS_BASQ:  # agenda da NBA e da EuroLeague (1 consulta a cada 3 h por liga)
                 coletor.jogo_perto(x[2])
             ult_fav = time.monotonic()

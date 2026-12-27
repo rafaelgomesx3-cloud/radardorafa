@@ -222,6 +222,20 @@ def _stake_un(evp):
     return 0.5 if evp < 0.06 else 1.0 if evp < 0.10 else 1.5
 
 
+_ULTIMA = {}  # liga -> última lista ao vivo lida (economia.pula_basquete)
+
+
+def _sem_ler(liga, tot):
+    """Volta em que a lista foi dispensada: o ritmo do monitor, a troca de turno e a renovação da Pinnacle seguem contando os jogos da última."""
+    for x in _ULTIMA.get(liga, []):
+        clock = (x.get("liveData") or {}).get("matchClock") or {}
+        dec = float(clock.get("minute") or 0) + float(clock.get("second") or 0) / 60
+        if 0 < dec <= tot and not str(clock.get("periodId", "")).upper().startswith("OVERTIME"):
+            coletor.RITMO["jogos"] += 1
+            turno.basquete(x["event"]["id"], dec, clock.get("running"), tot)
+    sincronia.USADAS.add(sincronia.VIVO["Basquete"])
+
+
 def checar(cfg, avisados, por_jogo, liga="nba"):
     pin_id, kambi_url, QM, NOME, SK = LIGAS_AV[liga]
     if liga == "nba":
@@ -229,10 +243,15 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     TOT = 4 * QM
     if sincronia.lista_vazia(kambi_url) or agenda.pular_basquete(cfg, f"basketball/{liga}"):
         return []
+    if economia.pula_basquete(cfg, liga):
+        _sem_ler(liga, TOT)
+        return []
     economia.antes(cfg, liga)  # modo sombra: só anota se esta leitura seria dispensável
     try:
         evs = coletor._json(kambi_url).get("events", [])
         economia.depois(liga, evs)
+        economia.leu_basquete(liga, evs)
+        _ULTIMA[liga] = evs
         sincronia.anotar_lista(kambi_url, bool(evs))
         agenda.anotar(f"basketball/{liga}", bool(evs))
     except Exception:

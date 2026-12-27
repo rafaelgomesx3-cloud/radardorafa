@@ -9,6 +9,7 @@ from datetime import datetime
 
 import canto_limite
 import coletor
+import economia
 import vivo
 
 PASTA = vivo.PASTA / "cantos"  # repositório privado (vivo.py)
@@ -159,7 +160,7 @@ def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
     fotos = []
     for i in novos:
         K = prontas.get(i)
-        if K is None and resta > 0 and time.monotonic() - inicio < 10:
+        if K is None and resta > 0 and time.monotonic() - inicio < 10 and not economia.pula_foto(cfg, canto_limite.na_janela(VISTOS[i]), COM_ODD.get(i)):
             resta -= 1
             try:
                 K = consultar(i)
