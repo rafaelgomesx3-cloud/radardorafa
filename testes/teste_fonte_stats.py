@@ -52,9 +52,9 @@ class Fonte(unittest.TestCase):
         self.espn.append(self.t)
         return self.esp
 
-    def volta(self, minuto=60, uni=None, passo=30):
+    def volta(self, minuto=60, uni=None, passo=30, parado=False):
         self.t += passo
-        return fs.ler(CFG, E, minuto, uni or {"cantos_c": 3, "cantos_f": 1, "gols": 1, "dif": 1, "verm": 0}, self.ficha)
+        return fs.ler(CFG, E, minuto, uni or {"cantos_c": 3, "cantos_f": 1, "gols": 1, "dif": 1, "verm": 0}, self.ficha, parado)
 
     def alerta(self, **k):
         p = dict({"esporte": "Futebol", "evento_id": "k7", "tipo": "Gols", "mercado": "totals", "selecao": "Over 2.5"}, **k)
@@ -69,6 +69,28 @@ class Fonte(unittest.TestCase):
         self.assertEqual(fs.confirmar(real, al, None), (al, []))
         with mock.patch.object(sportsapi, "chave", lambda: ""):
             self.assertFalse(fs.ligado(CFG))                               # sem chave: ESPN como antes
+
+    def test_intervalo_nao_consulta_a_toa(self):
+        rotas = []
+        with mock.patch.object(sportsapi, "_abrir", lambda r: rotas.append(r) or self.resp):
+            for _ in range(4):
+                self.volta(44)
+            antes = len(rotas)
+            for _ in range(30):                                           # 15 min de intervalo
+                self.assertEqual(self.volta(45, parado=True)["chutes_c"], 5)
+            meio = len(rotas) - antes
+            self.assertLessEqual(meio, 6)                                 # antes: 30
+            self.assertIsNotNone(self.volta(46))
+            self.volta(46)
+            self.assertGreaterEqual(len(rotas) - antes - meio, 1)         # o 2º tempo volta ao ritmo normal
+        self.assertEqual(self.espn, [])
+
+    def test_acrescimo_do_1o_tempo_segue_lendo(self):
+        rotas = []
+        with mock.patch.object(sportsapi, "_abrir", lambda r: rotas.append(r) or self.resp):
+            for _ in range(10):
+                self.volta(45)                                            # relógio andando: a placa sai aqui
+        self.assertGreaterEqual(len(rotas), 9)
 
     def test_jogo_normal_nao_chama_a_espn(self):
         self.assertIsNone(self.volta())

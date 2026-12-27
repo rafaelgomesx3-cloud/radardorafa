@@ -96,12 +96,45 @@ class NBA(unittest.TestCase):
         self.assertEqual([self.ler()[k] for k in ("ult3_casa", "ult3_fora")], [6, 4])
         self.assertEqual(self.espn, 0)
 
-    def test_uma_consulta_por_minuto(self):
-        self.ler(), self.ler()
+    def test_so_consulta_quando_falta(self):
+        self.ler()
         self.assertEqual(len(self.rotas), 2)          # a lista e a ficha
-        self.t += 61
-        self.ler(30.5, 61, 40)
-        self.assertEqual(len(self.rotas), 3)          # a lista não se repete
+        for x in range(1, 5):                         # 4 min com o dado em mãos: nenhuma consulta
+            self.t += 55
+            nba.PONTOS.setdefault(9, []).append((30 + x / 2, 60 + x, 40))
+            self.assertIsNotNone(self.ler(30 + x / 2, 60 + x, 40))
+        self.assertEqual((len(self.rotas), self.espn), (2, 0))
+        self.t += 30
+        self.ler(32.6, 65, 40)
+        self.assertEqual(len(self.rotas), 3)          # 4 min depois: faltas e reserva; a lista não se repete
+
+    def test_faltando_dado_espera_cada_vez_mais(self):
+        self.resp = {}
+        n = []
+        for _ in range(20):
+            self.ler()
+            n.append(sum("details" in r for r in self.rotas))
+            self.t += 15
+        self.assertEqual(n[-1], 3)                    # em quase 5 min: aos 0, 60 e 180 s, e não uma por volta
+
+    def test_intervalo_e_comeco_nao_consultam(self):
+        self.assertIsNone(fn._espera(CFG, {"pedido": -1e9, "vazias": 0}, 2.5, None))
+        self.assertIsNone(fn._espera(CFG, {"pedido": 1, "vazias": 0}, 24, {"x": 1}))
+        self.assertEqual(fn._espera(CFG, {"pedido": 1, "vazias": 0}, 24, None), 30)
+
+    def test_cestas_por_minuto_quando_faltam_os_lances(self):
+        """O outro formato da ficha: cada cesta com o minuto inteiro."""
+        c = [{"type": "goal", "minute": f"{m}'", "homeScore": m * 2, "awayScore": m} for m in range(1, 31)][::-1]
+        self.resp = {"incidents": c + [{"type": "period", "minute": "24'"}]}
+        r = self.ler(30.4, 61, 30)
+        self.assertEqual((r["ult3_casa"], r["ult3_fora"], r["fonte"], self.espn), (7, 3, "SportsAPI", 0))
+        self.assertEqual(fn.cestas({"incidents": [{"type": "goal", "minute": "5'", "homeScore": 9, "awayScore": 2}, {"type": "goal", "minute": "3'", "homeScore": 9, "awayScore": 4}]}), [])
+
+    def test_formatos_alternados_se_completam(self):
+        self.ler()
+        self.t, self.resp = self.t + 250, {"incidents": [{"type": "goal", "minute": f"{m}'", "homeScore": m * 2, "awayScore": m} for m in range(1, 36)]}
+        self.assertEqual(self.ler(35.2, 71, 35)["ult3_casa"], 7)
+        self.assertEqual((len(fn.JOGOS[9]["lances"]) > 0, len(fn.JOGOS[9]["cestas"]), self.espn), (True, 36, 0))
 
     def test_ficha_sem_lances_vale_a_anterior(self):
         self.ler()
@@ -112,7 +145,7 @@ class NBA(unittest.TestCase):
     def test_faltas(self):
         self.resp = ficha(pf=4)
         self.assertEqual(self.ler()["faltas"], ["Ivica Zubac (LA Clippers) 4 faltas"])
-        self.t, self.resp = self.t + 61, ficha(pf=3)
+        self.t, self.resp = self.t + 241, ficha(pf=3)
         self.assertEqual(self.ler()["faltas"], [])
 
     def test_ordem_unibet_depois_espn(self):

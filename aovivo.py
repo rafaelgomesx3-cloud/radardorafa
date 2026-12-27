@@ -264,7 +264,8 @@ def registrar_momento(e, liga_nome, minuto):
             gols = [int(sc[k]) for k in ("home", "away") if str(sc.get(k, "")).isdigit()]
             uni = {"cantos_c": snap["cantos_c"], "cantos_f": snap["cantos_f"], "gols": sum(gols) if len(gols) == 2 else None,
                    "dif": abs(gols[0] - gols[1]) if len(gols) == 2 else None, "verm": (snap["verm_c"] or 0) + (snap["verm_f"] or 0)}
-            snap.update(fonte_stats.ler(CFG_SOMBRA, e, minuto, uni, lambda: _espn_stats(e, liga_nome)) or {})
+            snap.update(fonte_stats.ler(CFG_SOMBRA, e, minuto, uni, lambda: _espn_stats(e, liga_nome),
+                                         ((e.get("liveData") or {}).get("matchClock") or {}).get("running") is False) or {})
             esp = None
         else:
             esp = _espn_stats(e, liga_nome)

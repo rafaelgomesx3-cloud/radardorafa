@@ -5,6 +5,7 @@
 O relógio dos jogos na lista da SportsAPI trava (visto parado 2 min e meio com cesta saindo). Por isso o relógio e o placar de AGORA são sempre os
 da Unibet; da SportsAPI vêm os lances da ficha, cada um com o relógio em segundos e o placar daquele momento. Últimos 3 min = placar de agora menos o
 placar dos lances 3 min atrás: a ficha pode estar atrasada até quase 3 min de jogo que a conta não muda.
+A ficha alterna de formato: ora os lances com relógio, ora só as cestas por minuto (visto em 27/12); os dois são lidos e guardados em separado.
 A linha de antes do jogo é o handicap da Pinnacle guardado pelo robô; sem ela, uma única leitura da ESPN por jogo."""
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -76,24 +77,37 @@ def _buscar(j, e):
     return sportsapi.pegar(f"/games/{j['id']}/details?sport=basketball") if j["id"] else None
 
 
-def _guardar(j, d, e, agora):
-    ls = lances(d)
-    if ls and (not j["lances"] or ls[-1][0] >= j["lances"][-1][0]):
-        j["lances"] = ls
-    elif d:
-        _mais("ficha sem os lances: valeu a anterior")
-    if ((d or {}).get("lineups") or {}).get("home"):
+def cestas(d):
+    """[(minuto, casa, fora)] no outro formato da ficha, que vem quando faltam os lances: cada cesta com o minuto inteiro (arredondado para cima)."""
+    out = [(0, 0, 0)]
+    for x in (d or {}).get("incidents") or []:
+        try:
+            if x.get("type") == "goal":
+                out.append((int(str(x.get("minute")).strip("'")), int(x["homeScore"]), int(x["awayScore"])))
+        except (KeyError, TypeError, ValueError):
+            continue
+    out.sort(key=lambda z: z[1] + z[2])
+    return out if len(out) > 1 and all(a[0] <= b[0] and a[1] <= b[1] and a[2] <= b[2] for a, b in zip(out, out[1:])) else []
+
+
+def _guardar(j, d, e):
+    """Guarda cada formato no seu lugar: uma ficha traz os lances, a seguinte pode trazer só as cestas."""
+    if not d:
+        return
+    novos = {"lances": lances(d), "cestas": cestas(d)}
+    for k, v in novos.items():
+        if v and (not j[k] or v[-1][0] >= j[k][-1][0]):
+            j[k] = v
+    if (d.get("lineups") or {}).get("home"):
         j["faltas"] = faltas(d, e["homeName"], e["awayName"])
-    if d:
-        _mais("leituras")
+    _mais("fichas " + ("com lances e cestas" if all(novos.values()) else "só com lances" if novos["lances"] else "só com cestas" if novos["cestas"] else "vazias"))
 
 
-def _conta(j, dec, pc, pf):
-    """Os últimos 3 min pelo placar da Unibet de agora e os lances de 3 min atrás, ou None se os lances não alcançam ou não batem com a Unibet."""
-    ls = j["lances"]
-    if dec < 3 or not ls or ls[-1][0] < dec - 3 or ls[-1][0] > dec + 3:
+def _conta(ls, dec, pc, pf, folga=0.0):
+    """Os últimos 3 min pelo placar da Unibet de agora e o da SportsAPI de 3 min atrás, ou None se ela não alcança esse ponto ou não bate com a Unibet."""
+    if dec < 3 or not ls or ls[-1][0] < dec - 3 - folga or ls[-1][0] > dec + 3:
         return None
-    antes = [x for x in ls if x[0] <= dec - 3]
+    antes = [x for x in ls if x[0] <= dec - 3 + folga]
     if not antes:
         return None
     casa, fora = pc - antes[-1][1], pf - antes[-1][2]
@@ -103,27 +117,44 @@ def _conta(j, dec, pc, pf):
     return {"ult3_casa": casa, "ult3_fora": fora, "pior": {"home": min(difs), "away": -max(difs)}, "amostra_min": 3, "fonte": "SportsAPI"}
 
 
+def _tres_min(i, j, dec, pc, pf):
+    """O melhor dado que já está em mãos, sem consultar nada: lances com relógio, placares da Unibet, cestas por minuto."""
+    import aovivo_nba as nba
+    return _conta(j["lances"], dec, pc, pf) or nba._pelo_placar(i, dec) or _conta(j["cestas"], dec, pc, pf, 0.5)
+
+
+def _espera(cfg, j, dec, r):
+    """Segundos entre fichas (pedido do usuário, 27/12/2026: não consultar à toa). Com os 3 min em mãos, a ficha só atualiza as faltas e a reserva;
+    sem eles, pede já e, se vier sem o que falta, espera cada vez mais (a cópia deles dura 30 s)."""
+    if dec < 3:
+        return None
+    if r:
+        return None if dec == 24 and j["pedido"] > 0 else cfg.get("stats_nba_passo_seg", 240)
+    return min(30 * 2 ** j["vazias"], 120)
+
+
 def ler(cfg, e, dec, pc, pf):
     """No formato de aovivo_nba._espn, ou None. Chamada só com a odd da Unibet e o preço da Pinnacle do jogo já em mãos."""
     import aovivo_nba as nba
     i, agora = e["id"], time.monotonic()
-    j = JOGOS.setdefault(i, {"id": None, "pedido": -1e9, "tarefa": None, "lances": [], "faltas": [], "espn": -1e9, "resp": None, "n_espn": 0})
-    if not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= cfg.get("stats_nba_passo_seg", 60):
+    j = JOGOS.setdefault(i, {"id": None, "pedido": -1e9, "tarefa": None, "lances": [], "cestas": [], "faltas": [], "espn": -1e9, "resp": None, "n_espn": 0, "vazias": 0})
+    r = _tres_min(i, j, dec, pc, pf)
+    espera = _espera(cfg, j, dec, r)
+    if espera is not None and not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= espera:
         j["pedido"], j["tarefa"] = agora, _EXEC.submit(_buscar, j, dict(e))
     if j["tarefa"]:
         try:  # espera pouco: se demorar, a resposta fica para a próxima volta
             d, j["tarefa"] = j["tarefa"].result(cfg.get("stats_nba_espera_seg", 6)), None
-            _guardar(j, d, e, agora)
+            _guardar(j, d, e)
+            faltava, r = not r, r or _tres_min(i, j, dec, pc, pf)
+            j["vazias"] = j["vazias"] + 1 if faltava and not r else 0
         except Demorou:
             _mais("ficha demorou: ficou para a volta seguinte")
         except Exception as ex:
             j["tarefa"] = None
             print(f"SportsAPI (NBA): {type(ex).__name__} {ex}", flush=True)
-    r = _conta(j, dec, pc, pf)
-    if not r:
-        r = nba._pelo_placar(i, dec)
-        if r:
-            _mais("últimos 3 min pelo placar da Unibet")
+    if r:
+        _mais("últimos 3 min: " + {"SportsAPI": "SportsAPI", "placar": "placar da Unibet"}[r["fonte"]])
     linha = nba.LINHA_PRE.get(i)
     if linha is None:
         linha = linha_pre.pinnacle(i)

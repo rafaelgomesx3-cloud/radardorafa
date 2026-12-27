@@ -115,7 +115,7 @@ def paradas(cfg, fotos, plan):
         j["sem_narr"] = bool(j["reserva"]) and not canto_limite.NARRACAO.get(v["id"], {}).get("lida")
 
 
-def ler(cfg, e, minuto, uni, ler_espn):
+def ler(cfg, e, minuto, uni, ler_espn, parado=False):
     """As estatísticas do jogo no formato de aovivo._espn_stats, ou None. uni: cantos, gols, diferença do placar e vermelhos da Unibet. ler_espn(): a ficha da ESPN."""
     ev, agora = e["event"], time.monotonic()
     i, j = ev["id"], _jogo(ev["id"])
@@ -126,7 +126,12 @@ def ler(cfg, e, minuto, uni, ler_espn):
         if r:
             _placa(j, i, minuto, r[1], r[2])
         _aceitar(cfg, j, r and r[0], uni, agora)
-    if not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= cfg.get("stats_passo_seg", 28):
+    passo = cfg.get("stats_passo_seg", 28)
+    if parado and minuto == 45 and j["bom"]:  # intervalo: 90 s para a API fechar o 1º tempo; depois nada muda, e consultar seria à toa
+        j["meio"] = j.get("meio") or agora
+        if agora - j["meio"] > 90:
+            passo, j["t_bom"] = 600, agora    # os números seguem valendo (sem isto, a ESPN seria chamada na volta do intervalo)
+    if not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= passo:
         j["pedido"] = agora
         j["tarefa"] = _EXEC.submit(_buscar, j, dict(ev))
     if agora - j["t_bom"] <= cfg.get("stats_validade_seg", 180):
