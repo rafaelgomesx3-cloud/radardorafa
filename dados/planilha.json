@@ -3014,9 +3014,9 @@
   "ev_15min": 0.0332,
   "valor_durou": true,
   "teste_firme": true,
-  "odd_fech": 2.0,
-  "clv": -0.05,
-  "fech_min_antes": 7,
+  "odd_fech": 1.907,
+  "clv": -0.0037,
+  "fech_min_antes": 2,
   "clv_estimado": false
  },
  {
@@ -3341,12 +3341,18 @@
   "stake_kelly": 117.46,
   "stake_pct": 0.0117,
   "extra": false,
-  "odd_fech": 1.848,
-  "clv": 0.0335,
-  "fech_min_antes": 7,
+  "odd_fech": 1.851,
+  "clv": 0.0319,
+  "fech_min_antes": 2,
   "clv_estimado": false,
   "odd_5min": 1.89,
   "disp_5min": false,
-  "min_conf_5": 5
+  "min_conf_5": 5,
+  "odd_15min": 1.89,
+  "disp_15min": false,
+  "min_conf_15": 15,
+  "ev_15min": 0.0208,
+  "valor_durou": true,
+  "teste_firme": true
  }
 ]
