@@ -9437,5 +9437,57 @@
   },
   "trocacao_via": "contexto",
   "criterio": 1
+ },
+ {
+  "detectada": "2026-12-27T19:44:56.827811+00:00",
+  "inicio": "2026-12-27T18:16:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157158",
+  "jogo": "KV Mechelen x Zulte Waregem",
+  "casa_time": "KV Mechelen",
+  "fora_time": "Zulte Waregem",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.61,
+  "odd_justa": 1.558,
+  "ev": 0.0333,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 72,
+  "placar_alerta": "1 x 0",
+  "idade_justa": 479,
+  "momento": "Momento (últimos 10 min): KV Mechelen: 4 chutes, 1 no gol, 0 escanteios | Zulte Waregem: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 5.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    50.0,
+    50.0
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    4.0,
+    1.0
+   ],
+   "posse_jogo": [
+    45.0,
+    55.0
+   ]
+  }
  }
 ]
