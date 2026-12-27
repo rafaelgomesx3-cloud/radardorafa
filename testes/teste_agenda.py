@@ -135,13 +135,13 @@ class Tenis(Base):
 
     def test_ritmos(self):
         h = lambda x: T0 + timedelta(hours=x)
-        casos = {"só ITF e exibição": ([("A - B", "STARTED", h(-1), "ITF Men"), ("A - B", "NOT_STARTED", h(0), "Exhibition")], 1800), "torneio hoje": ([("A - B", "NOT_STARTED", h(5), "ATP Doha")], 300),
-                 "daqui a dias": ([("A - B", "NOT_STARTED", h(60), "United Cup")], 1800), "atrasado": ([("A - B", "NOT_STARTED", h(-3), "ATP Doha")], 0), "duplas": ([("A / C - B / D", "STARTED", h(-1), "ATP Doha")], 1800)}
+        casos = {"só ITF e exibição": ([("A - B", "STARTED", h(-1), "ITF Men"), ("A - B", "NOT_STARTED", h(0), "Exhibition")], 1800), "torneio hoje": ([("A - B", "NOT_STARTED", h(5), "ATP Miami")], 300),
+                 "daqui a dias": ([("A - B", "NOT_STARTED", h(60), "ATP Miami")], 1800), "atrasado": ([("A - B", "NOT_STARTED", h(-3), "ATP Miami")], 0), "duplas": ([("A / C - B / D", "STARTED", h(-1), "ATP Miami")], 1800)}
         for nome, (evs, quer) in casos.items():
             self.passo(self.lista(*evs))
             self.assertEqual(agenda.intervalo(CFG, "tênis", agenda._TENIS, True, T0), quer, nome)
             self.assertEqual(agenda.pular_tenis(CFG), quer > 0, nome)
-        self.passo(self.lista(("A - B", "STARTED", h(-1), "ATP Doha")))
+        self.passo(self.lista(("A - B", "STARTED", h(-1), "ATP Miami")))
         REL[0] = 19 * 60
         self.assertFalse(agenda.pular_tenis(CFG))
 

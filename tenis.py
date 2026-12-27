@@ -447,10 +447,27 @@ def analisar(base, casa, fora, torneio, bo=3, agora=None):
             "amostra_ok": min(pa_["amostra_pts"], pb_["amostra_pts"]) >= 400}
 
 
+# Torneios cobertos (pedido do usuário, 27/12/2026): Grand Slams, ATP 1000, WTA 1000, ATP Finals e WTA Finals; só a chave principal de simples.
+SLAMS = r"\b(australian open|french open|roland garros|wimbledon|us open)\b"
+DOS_DOIS = r"indian wells|miami|madrid|rome|italian open|internazionali|canad(a|ian)|toronto|montreal|national bank open|cincinnati"
+MIL = {"atp": rf"\b({DOS_DOIS}|monte ?carlo|shanghai|paris)\b", "wta": rf"\b({DOS_DOIS}|doha|qatar|dubai|beijing|china open|wuhan)\b"}
+FORA = r"\b(itf|utr|exhibition|juniors?|boys|girls|doubles|legends|challenger|125|qual\w*|next gen|wheelchair|bets|special\w*)\b"
+
+
+def coberto(torneio):
+    """Torneio da lista do usuário? Serve para os nomes da Unibet ("Grand Slam · US Open Women") e da Pinnacle ("WTA Australian Open")."""
+    t = unicodedata.normalize("NFKD", torneio).encode("ascii", "ignore").decode().lower().replace("-", " ").replace("roland garros", "french open")
+    if re.search(FORA, t):
+        return False
+    if re.search(SLAMS, t):
+        return True
+    circ = "wta" if re.search(r"\b(wta|women\w*)\b", t) else "atp" if re.search(r"\batp\b", t) else None
+    return bool(circ and (re.search(MIL[circ], t) or re.search(r"\b(atp|wta|tour) finals\b", t)))
+
+
 def fora_do_banco(torneio):
-    """ITF, UTR, exibições e juvenis: sem estatística confiável no TennisMyLife."""
-    t = torneio.upper()
-    return any(x in t for x in ("ITF", "UTR", "EXHIBITION", "JUNIOR", "BOYS", "GIRLS", "DOUBLES", "LEGENDS"))
+    """Torneio que o radar não acompanha."""
+    return not coberto(torneio)
 
 
 def faixa(p):
@@ -468,7 +485,7 @@ def pinnacle_tenis():
         print(f"tenis pinnacle: {e}", flush=True)
         return jogos
     for lg in ligas:
-        if not lg.get("matchupCount") or "double" in lg.get("name", "").lower():
+        if not lg.get("matchupCount") or not coberto(lg.get("name", "")):
             continue
         try:
             for j in coletor.pinnacle(lg["id"]).values():
