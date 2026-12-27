@@ -1,7 +1,7 @@
 {
  "uso": {
   "dia": "2026-12-27",
-  "usadas": 1
+  "usadas": 2
  },
  "apostas": {},
  "trocas": [
@@ -396,10 +396,10 @@
    "ev_agora": 0.0142,
    "stake": 100,
    "em": "2026-12-26T17:10:10+00:00",
-   "placar": "",
-   "resultado": "pendente",
-   "lucro": 0,
-   "lucro_unidade": 0
+   "placar": "114 x 118",
+   "resultado": "perdeu",
+   "lucro": -100.0,
+   "lucro_unidade": -1.0
   },
   {
    "evento_id": "k1028754253",
@@ -418,10 +418,10 @@
    "ev_agora": null,
    "stake": 100,
    "em": "2026-12-26T17:10:10+00:00",
-   "placar": "",
-   "resultado": "pendente",
-   "lucro": 0,
-   "lucro_unidade": 0
+   "placar": "114 x 118 | 1t: 110",
+   "resultado": "perdeu",
+   "lucro": -100.0,
+   "lucro_unidade": -1.0
   },
   {
    "evento_id": "k1028754255",
@@ -440,10 +440,10 @@
    "ev_agora": 0.023,
    "stake": 100,
    "em": "2026-12-26T17:10:10+00:00",
-   "placar": "",
-   "resultado": "pendente",
-   "lucro": 0,
-   "lucro_unidade": 0
+   "placar": "113 x 110 | 1t: 112",
+   "resultado": "ganhou",
+   "lucro": 77.0,
+   "lucro_unidade": 0.77
   }
  ]
 }
