@@ -464,6 +464,24 @@ def placar_decidido(gc, gf, reage, over=False):
     return d >= 3 or (d == 2 and not reage and not over)
 
 
+def fora_do_metodo(cfg, evento_id, gc, gf, lado_fav, equilibrado=False):
+    """As odds de gols e escanteios deste jogo não têm como virar alerta agora? (pedido do usuário, 27/12/2026: consultar só dentro do método)
+    Só 3+ gols de diferença ou expulsão, que as regras já recusam. NÃO corta (pedido dele): adversário do favorito com um a menos e o favorito ou
+    superfavorito empatando ou perdendo por até 2. As regras que usam a odd da lista geral (favorito vence ou empata) seguem sempre."""
+    if not cfg.get("economia_ligada", False):
+        return False
+    if abs(gc - gf) >= 3:
+        return True
+    st = (HIST.get(evento_id) or [(0, {})])[-1][1]
+    verm = {"casa": st.get("verm_c") or 0, "fora": st.get("verm_f") or 0}
+    if not any(verm.values()):
+        return False
+    if not lado_fav or equilibrado:
+        return True
+    ganhando = "casa" if gc > gf else "fora" if gf > gc else None
+    return not (verm["fora" if lado_fav == "casa" else "casa"] > verm[lado_fav] and ganhando != lado_fav)
+
+
 def trocacao_ok(m):
     """Os dois times estão atacando agora (últimos ~10 min) e ninguém foi expulso."""
     if not m or m["verm_c"] or m["verm_f"]:
@@ -826,11 +844,12 @@ def checar(cfg, fav, avisados):
         # ---- gols e escanteios ao vivo (qualquer jogo das 20 ligas)
         if cfg.get("aovivo_totais", True) and cfg.get("aovivo_totais_minuto_min", 10) <= minuto <= cfg.get("aovivo_totais_minuto_max", 80):
             try:
-                K = kambi_totais_ao_vivo(ev["id"])
-                time.sleep(0.1)
+                K = None if ev["id"] not in _K_VOLTA and fora_do_metodo(cfg, ev["id"], gc, gf, lado_fav_pre, equilibrado) else kambi_totais_ao_vivo(ev["id"])
+                time.sleep(0.1 if K else 0)
             except Exception:
                 coletor.RITMO["falha"] = True
-                K = {"gols": {}, "escanteios": {}, "gols_1t": {}}
+                K = None
+            K = K or {"gols": {}, "escanteios": {}, "gols_1t": {}}
             o25, n15 = (fav.get(ch_fav) or {}).get("over25"), len(alertas)
             K15 = _sem_over15(cfg, e, liga, gc, gf, minuto, K, P, mom, avisados, o25)  # só para os Overs: o Under 1.5 segue em K
             if not over_decidido:
