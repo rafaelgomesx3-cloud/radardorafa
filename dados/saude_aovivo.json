@@ -157,16 +157,16 @@
  },
  "2026-12-27": {
   "Unibet (Kambi)": {
-   "ok": 3877,
+   "ok": 3906,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "lista ao vivo basquete": 630,
-    "lista ao vivo futebol": 1126,
-    "cs2 (oculto, fora do total)": 84,
-    "odds basquete": 109,
-    "lista tênis": 39,
+    "lista ao vivo basquete": 652,
+    "lista ao vivo futebol": 1127,
+    "cs2 (oculto, fora do total)": 85,
+    "odds basquete": 114,
+    "lista tênis": 40,
     "odds basquete (vagas cheias)": 4,
     "agenda futebol": 115,
     "agenda basquete": 18,
@@ -174,11 +174,12 @@
    },
    "alertas": {
     "Basquete, preço novo": 3,
-    "Futebol, confirmação paga": 1
+    "Futebol, confirmação paga": 1,
+    "Basquete, confirmação paga": 1
    }
   },
   "Pinnacle": {
-   "ok": 720,
+   "ok": 725,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -190,17 +191,23 @@
    "poupadas": 0
   },
   "ESPN": {
-   "ok": 1961,
+   "ok": 1966,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "calendário do mês": 144,
+    "calendário do mês": 147,
     "placar do dia": 78,
-    "ficha do jogo": 1726,
-    "tabela": 13
+    "ficha do jogo": 1727,
+    "tabela": 14
    },
-   "repetidas": 42
+   "repetidas": 43
+  },
+  "SportsAPI": {
+   "ok": 3,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
   }
  }
 }

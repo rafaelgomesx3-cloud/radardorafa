@@ -1,10 +1,10 @@
 {
  "dia": "2026-12-27",
- "usadas": 23,
+ "usadas": 24,
  "futebol": 1,
  "jogos": {
   "k1028072765": 1,
-  "k1028754332": 2
+  "k1028754332": 3
  },
  "log": [
   {
@@ -1137,6 +1137,19 @@
    "ev_novo": 0.007,
    "idade_nova": 12,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-27T22:00:50",
+   "esporte": "Basquete",
+   "jogo": "Houston Rockets x Oklahoma City Thunder",
+   "mercado": "totals",
+   "selecao": "Over 221.5",
+   "odd": 2.02,
+   "ev_velho": 0.0984,
+   "idade_velha": 615,
+   "ev_novo": 0.1272,
+   "idade_nova": 12,
+   "alertou": true
   }
  ],
  "acomp": {

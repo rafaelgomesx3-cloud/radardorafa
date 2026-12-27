@@ -94,8 +94,22 @@
  },
  "2026-12-27": {
   "basquete: lista ao vivo": {
-   "lidas": 606,
-   "perdidos": [],
+   "lidas": 628,
+   "perdidos": [
+    {
+     "regra": "minuto",
+     "motivo": "preço velho, leu há menos de 1 min",
+     "jogo": "Houston Rockets x Oklahoma City Thunder",
+     "tipo": "⚡ Linha desajustada",
+     "mercado": "totals",
+     "selecao": "Over 221.5",
+     "odd": 2.02,
+     "minuto": "Q3 9:10",
+     "confirmada": true,
+     "detectada": "2026-12-27T22:00:50.152861+00:00",
+     "evento_id": "k1028754332"
+    }
+   ],
    "segura": {
     "preço velho, sem confirmação possível": 285,
     "antes dos 6 min": 65
@@ -103,12 +117,12 @@
    "minuto": {
     "preço velho, sem confirmação possível": 285,
     "antes dos 6 min": 65,
-    "preço velho, leu há menos de 1 min": 58
+    "preço velho, leu há menos de 1 min": 67
    },
-   "alertas": 3
+   "alertas": 4
   },
   "futebol: lista ao vivo": {
-   "lidas": 1125,
+   "lidas": 1126,
    "perdidos": [
     {
      "regra": "minuto",
