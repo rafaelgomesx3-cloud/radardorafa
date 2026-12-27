@@ -119,7 +119,7 @@ const TELA = `<!DOCTYPE html>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at top,#17335f 0%,#0f1216 70%);color:#fff;padding:16px}
 .card{width:100%;max-width:400px;text-align:center}
-h1{font-size:1.7rem;margin:0 0 6px}.sub{color:rgba(255,255,255,.8);font-size:.92rem;margin:0 0 18px}
+h1{font-size:1.7rem;margin:0 0 18px}
 form{text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(76,141,255,.45);border-radius:14px;padding:20px 22px 18px}
 label{display:block;font-size:.85rem;font-weight:600;color:#9cc1ff;margin:12px 0 4px}label:first-child{margin-top:0}
 input[type=text],input[type=password]{width:100%;padding:11px 12px;border:1px solid transparent;border-radius:8px;font-size:1rem;background:#fff;color:#1a1a1a}
@@ -133,7 +133,7 @@ button:hover{filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
 .erro{color:#ffb4a8;font-size:.88rem;min-height:1.2em;margin-top:10px;text-align:center}
 .copyright-notice{margin:18px 0 0;font-size:.75rem;color:rgba(255,255,255,.6)}.copyright-notice a{color:inherit}
 </style></head><body><main class="card">
-<h1>📡 Radar do Rafa</h1><p class="sub">Acesso restrito. Entre com o usuário e a senha que você recebeu.</p>
+<h1>📡 Radar do Rafa</h1>
 <form id="f" autocomplete="on">
 <label for="u">Usuário</label><input type="text" id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
 <label for="p">Senha</label><div class="senha"><input type="password" id="p" name="password" autocomplete="current-password" required><button type="button" id="olho" class="olho" aria-pressed="false">Mostrar</button></div>
