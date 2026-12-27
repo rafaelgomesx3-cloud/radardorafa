@@ -8968,5 +8968,57 @@
   "aceita_antiga": true,
   "aceita_nova": true,
   "regra_proj": "nova"
+ },
+ {
+  "detectada": "2026-12-27T12:54:12.770261+00:00",
+  "inicio": "2026-12-27T12:31:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157155",
+  "jogo": "Anderlecht x Sint-Truiden",
+  "casa_time": "Anderlecht",
+  "fora_time": "Sint-Truiden",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.66,
+  "odd_justa": 1.607,
+  "ev": 0.033,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 22,
+  "placar_alerta": "1 x 0",
+  "idade_justa": 278,
+  "momento": "Momento (últimos 10 min): Anderlecht: 3 chutes, 2 no gol, 0 escanteios | Sint-Truiden: 2 chutes, 2 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 5.0,
+   "gol": 4.0,
+   "cantos": 1
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    48.9,
+    51.1
+   ],
+   "gol": [
+    2.0,
+    2.0
+   ],
+   "chutes": [
+    3.0,
+    2.0
+   ],
+   "posse_jogo": [
+    57.4,
+    42.6
+   ]
+  }
  }
 ]
