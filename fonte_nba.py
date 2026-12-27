@@ -27,7 +27,7 @@ def _mais(campo):
 
 def lances(d):
     """[(minutos jogados, casa, fora)] da ficha. O quarto não vem escrito: vira quando o relógio sobe de volta. Lista vazia se não der para confiar
-    (não começa no início do jogo, ou o placar anda para trás)."""
+    (não começa no início do jogo)."""
     q, ant, out = 1, None, []
     for x in (d or {}).get("commentary") or []:
         try:
@@ -38,13 +38,13 @@ def lances(d):
             continue
         if ant is None and (seg < 660 or c + f > 8):
             return []
+        if out and c + f < out[-1][1] + out[-1][2]:
+            continue  # lance antigo que chegou atrasado, no fim da lista (visto em 27/12): não é quarto novo
         if ant is not None and seg > ant + 120:
             q += 1
         ant = seg
         dur = 720 if q <= 4 else 300
         out.append((((min(q, 5) - 1) * 720 + max(q - 5, 0) * 300 + dur - seg) / 60, c, f))
-    if any(y[1] + y[2] < x[1] + x[2] - 3 for x, y in zip(out, out[1:])):
-        return []
     return out
 
 

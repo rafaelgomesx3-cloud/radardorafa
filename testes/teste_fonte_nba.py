@@ -78,6 +78,19 @@ class NBA(unittest.TestCase):
         self.assertAlmostEqual(ls[-1][0], 47.5, places=2)
         self.assertEqual([round(x[0], 1) for x in ls], [round(k * 0.5, 1) for k in range(len(ls))])
 
+    def test_lance_antigo_no_fim_da_lista(self):
+        """Visto em Rockets x Thunder: um lance do 2º quarto reapareceu depois dos últimos; não é quarto novo nem derruba a ficha."""
+        self.resp["commentary"].append({"minute": "06:03", "scoreLine": "35-22"})
+        self.assertEqual(fn.lances(self.resp)[-1], (30.0, 60, 40))
+        self.assertEqual((self.ler()["fonte"], self.espn), ("SportsAPI", 0))
+
+    def test_intervalo_sem_lances(self):
+        self.resp = ficha(23.5)
+        self.ler(23.5, 47, 30)
+        self.t, self.resp = self.t + 61, {"commentary": [{"minute": "24'", "content": "x"}], "statistics": []}
+        r = self.ler(24, 48, 32)
+        self.assertEqual((r["fonte"], r["ult3_casa"], self.espn), ("SportsAPI", 6, 0))
+
     def test_ficha_atrasada_da_o_mesmo(self):
         self.resp = ficha(27.5)
         self.assertEqual([self.ler()[k] for k in ("ult3_casa", "ult3_fora")], [6, 4])
