@@ -25,4 +25,5 @@ jobs:
           python-version: "3.12"
       - env:
           MINUTOS: ${{ inputs.minutos }}
+          NTFY_TOPICO: ${{ secrets.NTFY_TOPICO }}   # aviso na hora do bloqueio
         run: python medir_espn.py "$MINUTOS"

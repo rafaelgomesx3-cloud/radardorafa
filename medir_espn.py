@@ -21,6 +21,15 @@ def jogos(liga, dia):
     return [(liga, e["id"]) for e in evs]
 
 
+def avisar(titulo, texto):
+    """Push no celular na hora em que a ESPN bloqueia ou volta (pedido do usuário)."""
+    import bot
+    cfg = bot.carregar_config()
+    if (cfg.get("ntfy_topico") or "").strip():
+        bot.enviar_ntfy(cfg, [(f"Teste da ESPN: {titulo}", True), (texto, False)], 4)
+        print(f"push enviado: {titulo}", flush=True)
+
+
 def main(minutos):
     if espn.PC[0]:
         raise SystemExit("só no GitHub: este PC tem limite próprio")
@@ -42,6 +51,10 @@ def main(minutos):
             except Exception as e:
                 erros[type(e).__name__] = erros.get(type(e).__name__, 0) + 1
         espn.medir()
+        try:
+            espn.avisar(avisar)
+        except Exception as e:
+            print(f"push: {type(e).__name__}", flush=True)
         if time.monotonic() - ult >= 300:
             ult = time.monotonic()
             print(f"{datetime.now(coletor.TZ_BR):%H:%M} parcial: {json.dumps(espn._contas(), ensure_ascii=False)}", flush=True)
