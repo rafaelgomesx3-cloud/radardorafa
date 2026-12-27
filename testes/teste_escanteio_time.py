@@ -137,10 +137,32 @@ class Escanteio(unittest.TestCase):
         av = lambda falta, ganha=False, f=1.0: et.avaliar(livre, {3.5 + falta: {"Over": 1.9, "Under": 1.9}}, 4, 60, f, True, 0, ganha)
         self.assertAlmostEqual(av(2)[3], et.chance(2, 60, 1.0, True) - 0.05)             # quem perde: 5 pontos a menos
         self.assertAlmostEqual(av(2, True)[3], et.chance(2, 60, 1.0, True, 0, True))      # quem ganha: a conta como é
-        self.assertEqual([av(2)[4], av(3, f=0.3)[4]], [None, "chance abaixo do mínimo"])         # 55% ou mais alerta; menos só anota
-        self.f, self.linhas = 0.3, {6.5: {"Over": 2.42, "Under": 1.55}}
+        self.assertEqual([av(2)[4], av(3, f=0.3)[4]], [None, "chance abaixo do mínimo"])         # 55% ou mais alerta; menos, sem 10% de valor, só anota
+        self.f, self.linhas = 0.3, {6.5: {"Over": round(1.07 / (et.chance(3, 60, 0.3, True, 0, False, False, 1.6) - 0.05), 2), "Under": 1.55}}   # valor de 7%
         self.assertEqual(self.rodar(), [])
         self.assertEqual([m for _, m in self.q], ["escanteios do time: chance abaixo do mínimo"])
+
+    def test_exigencia_acompanha_a_odd(self):
+        """Quem perde: 35% ou mais com valor de 10% ou mais (pedido do usuário, 27/12/2026). Favorito empatando segue nos 55%."""
+        ok = lambda p, ev, perde=True: et.chance_ok(REAL, p, ev, perde)
+        self.assertEqual([ok(.37, .11), ok(.37, .09), ok(.34, .20), ok(.55, .08), ok(.37, .11, False), ok(.55, .08, False)], [True, False, False, True, False, True])
+        livre = dict(REAL, escanteio_time_divergencia_max=1)
+        p = lambda falta: et.chance(falta, 60, 0.5, True) - 0.05
+        odd = lambda falta, ev: (1 + ev) / p(falta)
+        baixa = {6.5: {"Over": odd(3, .15), "Under": 1.5}}
+        self.assertLess(p(3), 0.55)
+        self.assertIsNone(et.avaliar(livre, baixa, 4, 60, 0.5, True)[4])
+        pe = et.chance(3, 60, 0.5, True, 0, False, True)                   # empatando: a mesma chance baixa só anota
+        self.assertEqual(et.avaliar(livre, {6.5: {"Over": 1.15 / pe, "Under": 1.5}}, 4, 60, 0.5, True, 0, False, True)[4], "chance abaixo do mínimo")
+        duas = {**baixa, 5.5: {"Over": max(1.8, odd(2, .09)), "Under": 1.9}}
+        self.assertEqual(et.avaliar(dict(livre, desajuste_ev_maximo=9), duas, 4, 60, 0.5, True)[0], 5.5)   # a de 55% ou mais tem preferência
+
+    def test_chance_baixa_aposta_metade(self):
+        self.linhas = {7.5: {"Over": 2.8, "Under": 1.4}}
+        for chance, teto in ((0.43, 0.005), (0.60, 0.01)):
+            with mock.patch.object(et, "avaliar", lambda *a: (7.5, 2.8, 0.2, chance, None)):
+                self.assertLessEqual(self.rodar()[0][0]["stake_pct"], teto)
+                self.assertEqual(self.rodar()[0][0]["stake_pct"] > 0.005, chance >= 0.55)
 
     def test_favorito_sem_vencer(self):
         self.linhas = {5.5: {"Over": 1.57, "Under": 2.36}}

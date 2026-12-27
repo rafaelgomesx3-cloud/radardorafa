@@ -1394,8 +1394,8 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         if not motivo and None in ((mom or {}).get("chutes_c"), (mom or {}).get("chutes_f")):
             motivo = "sem as stats dos últimos minutos"  # ex.: monitor recém-reiniciado (Hull x Liverpool, 26/12/2026): não alerta no escuro
         disputa = escanteio_time.disputa(sk, nec)
-        cheia = evp >= cfg.get("escanteio_time_ev_cheio", 0.08) and bool(atras) and (lado == lado_fav or disputa)
-        # valor de 5 a 8% é do tamanho do erro da conta: metade da aposta (pedido do usuário, 26/12/2026)
+        cheia = evp >= cfg.get("escanteio_time_ev_cheio", 0.08) and p >= cfg.get("escanteio_time_chance_min", 0.55) and bool(atras) and (lado == lado_fav or disputa)
+        # valor de 5 a 8% é do tamanho do erro da conta: metade da aposta (pedido do usuário, 26/12/2026); chance abaixo de 55% também (27/12/2026)
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_baixa_pct", 0.005)) if not cheia else cfg
         reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
         reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, odd_time=odd_dele, chutes_jogo=no_jogo, necessidade=(nec or {}).get("txt"))

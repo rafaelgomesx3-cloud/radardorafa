@@ -14,7 +14,12 @@ A conta já nasce de jogos assim; o peso a mais do 2º gol (4%) não se confirmo
 
 Precisão (pedido do usuário, 26/12/2026: "os reds não podem ser maiores que os greens"; backtest/cantos_time_risco.py, 901 jogos): sem chance mínima
 a regra daria 149 greens x 204 reds, porque escolhia odds altas. Para quem perde a conta era otimista (dizia 60%, saiu 55%): desconta 5 pontos.
-Só alerta com 55% de chance ou mais depois do desconto; abaixo disso, só anota.
+Favorito empatando só passa com 55% de chance ou mais; abaixo disso, só anota.
+
+Quem perde: a exigência acompanha a odd (pedido do usuário, 27/12/2026: "uma odd 3 com 37% de chance vale a pena a entrada"). Com menos de 55%,
+passa a partir de 35% se o valor for de 10% ou mais, com até 0,5% da banca. backtest/cantos_chance_x_odd.py, 1.078 jogos não vistos, odd da casa
+simulada: a chance baixa é confiável (dizia 40%, saiu 44%); quem perde deu 48 greens x 50 reds e +27% ±16 por aposta, contra 14 x 9 e +16% ±23 só com
+55%. Favorito empatando, na mesma regra, deu 17 x 38 e -21%: ficou de fora.
 
 Vale em todos os jogos para quem perde por 1 ou 2 (previsto 63%, saiu 67% em 879 jogos; simulação 30 greens x 18 reds) e para o favorito ou super
 favorito (odd de antes até 1.80) empatando. Contexto pesa mais (pedidos do usuário, 26/12/2026; backtest/cantos_favorito.py): ser o favorito, ou o
@@ -92,6 +97,13 @@ def disputa(sk, nec):
     return not (nec and nec["sem_objetivo"]) and any(x in sk for x in ("_cup", "copa", "coppa", "coupe", "pokal", "taca", "beker", "uefa", "conmebol"))
 
 
+def chance_ok(cfg, p, ev, perde):
+    """A chance basta para passar? 55% ou mais; para quem perde, também a partir de 35% quando o valor é de 10% ou mais."""
+    if p >= cfg.get("escanteio_time_chance_min", 0.55):
+        return True
+    return perde and p >= cfg.get("escanteio_time_chance_min_perde", 0.35) and ev >= cfg.get("escanteio_time_ev_chance_baixa", 0.10)
+
+
 def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False, empata=False, odd_antes=None):
     """(linha, odd, ev, chance, motivo para só anotar ou None) do melhor Over do time, ou None. `linhas`: {linha: {Over, Under}} da Unibet."""
     melhor = None
@@ -105,7 +117,8 @@ def avaliar(cfg, linhas, batidos, minuto, f, casa, atq=0, ganha=False, empata=Fa
             continue
         # conta muito longe da casa: quase sempre é canto que uma das leituras ainda não contou
         longe = ev > cfg.get("desajuste_ev_maximo", 0.25) or abs(p - coletor._shin(k)["Over"]) > cfg.get("escanteio_time_divergencia_max", 0.15)
-        motivo = "chance muito longe da casa" if longe else "chance abaixo do mínimo" if p < cfg.get("escanteio_time_chance_min", 0.55) else None
-        if melhor is None or (motivo is None, ev) > (melhor[4] is None, melhor[2]):
+        motivo = "chance muito longe da casa" if longe else "chance abaixo do mínimo" if not chance_ok(cfg, p, ev, not ganha and not empata) else None
+        nota = (motivo is None, p >= cfg.get("escanteio_time_chance_min", 0.55), ev)  # a linha de 55% ou mais tem preferência sobre a de odd alta
+        if melhor is None or nota > (melhor[4] is None, melhor[3] >= cfg.get("escanteio_time_chance_min", 0.55), melhor[2]):
             melhor = (linha, odd, ev, p, motivo)
     return melhor
