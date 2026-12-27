@@ -3396,7 +3396,13 @@
   "extra": false,
   "odd_5min": 2.1,
   "disp_5min": false,
-  "min_conf_5": 6
+  "min_conf_5": 6,
+  "odd_15min": 2.1,
+  "disp_15min": false,
+  "min_conf_15": 16,
+  "ev_15min": -0.026,
+  "valor_durou": false,
+  "teste_firme": false
  },
  {
   "evento_id": "k1028754316",
@@ -3440,6 +3446,12 @@
   "extra": false,
   "odd_5min": 1.71,
   "disp_5min": true,
-  "min_conf_5": 6
+  "min_conf_5": 6,
+  "odd_15min": 1.71,
+  "disp_15min": true,
+  "min_conf_15": 16,
+  "ev_15min": 0.0263,
+  "valor_durou": true,
+  "teste_firme": true
  }
 ]
