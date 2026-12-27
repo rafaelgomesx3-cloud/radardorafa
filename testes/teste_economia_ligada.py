@@ -151,6 +151,41 @@ class Ligada(unittest.TestCase):
             aovivo.atualizar_favoritos({})
             self.assertEqual(len(pedidas), 2 * n)                         # desligada: como antes
 
+    def test_robo_so_reserva_e_sem_repetir(self):
+        pedidas = []
+        with mock.patch.object(coletor, "jogo_perto", lambda k, horas=48, na_duvida=False: horas == 48 or k == coletor.LIGAS[0][2]), \
+                mock.patch.object(coletor, "liga_vazia", lambda i: False), mock.patch.object(coletor, "marcar_vazia", lambda *a: None), \
+                mock.patch.object(coletor, "pinnacle", lambda i: pedidas.append(i) or {}), mock.patch.object(aovivo, "FAVORITOS", mock.MagicMock()), \
+                mock.patch.object(coletor, "LIDAS_PIN", {}):
+            aovivo.atualizar_favoritos({}, CFG, robo=True)
+            self.assertEqual(pedidas, [coletor.LIGAS[0][1]])              # só a liga com jogo perto
+            ini = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
+            coletor.LIDAS_PIN[coletor.LIGAS[0][1]] = (T[0], {1: {"casa": "A", "fora": "B", "inicio": ini, "h2h": {"home": 2.0, "away": 3.0}, "totals": {}}})
+            fav = {}
+            aovivo.atualizar_favoritos(fav, CFG, robo=True)
+            self.assertEqual((len(pedidas), fav["A|B"]["odd_casa"]), (1, 2.0))   # já lida nesta rodada
+            aovivo.atualizar_favoritos({}, {}, robo=True)
+            self.assertEqual(len(pedidas), 1 + len(coletor.LIGAS))        # desligada: como antes
+
+    def test_tenis_sem_jogo_nao_le_a_pinnacle(self):
+        import tenis
+        lidas = []
+        longe = (datetime.now(timezone.utc) + timedelta(days=5)).isoformat()
+        agora = datetime.now(timezone.utc).isoformat()
+        for evs, vezes in (([], 0), ([{"start": longe, "torneio": "ATP"}], 0), ([{"start": agora, "torneio": "fora"}], 0),
+                           ([{"id": 1, "start": agora, "torneio": "ATP", "homeName": "A", "awayName": "B"}], 1)):
+            lidas.clear()
+            with mock.patch.object(tenis, "kambi_tenis", lambda: evs), mock.patch.object(tenis, "fora_do_banco", lambda t: t == "fora"), \
+                    mock.patch.object(tenis, "pinnacle_tenis", lambda: lidas.append(1) or []), mock.patch.object(tenis, "analisar", lambda *a: None), \
+                    mock.patch.object(tenis, "_salvar", lambda *a: None):
+                self.assertEqual(tenis.buscar_pre({}, SimpleNamespace(hist={})), [])
+            self.assertEqual(len(lidas), vezes)
+
+    def test_publicar_codigo_nao_busca_odds(self):
+        yml = (Path(apoio.RAIZ) / ".github" / "workflows" / "bot.yml").read_text(encoding="utf-8")
+        linha = next(x for x in yml.splitlines() if '= "push" ]; then FLAGS=' in x)
+        self.assertIn('FLAGS="--sem-odds --so-publicar"', linha)
+
 
 if __name__ == "__main__":
     unittest.main()

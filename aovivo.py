@@ -76,7 +76,7 @@ def _over25(j):
         return None
 
 
-def atualizar_favoritos(fav, cfg=None):
+def atualizar_favoritos(fav, cfg=None, robo=False):
     """Guarda a odd pré-jogo da Pinnacle de cada jogo das 20 ligas (antes de começar)."""
     agora = datetime.now(timezone.utc)
     for nome, pin_id, kpath, sk, _ in coletor.LIGAS:
@@ -85,10 +85,10 @@ def atualizar_favoritos(fav, cfg=None):
             continue
         if coletor.liga_vazia(pin_id):
             continue  # liga parada: volta a ser consultada em 3 h
-        if economia.pula_liga(cfg or {}, kpath):
+        if economia.pula_liga(cfg or {}, kpath, robo):
             continue  # sem jogo nas próximas 2 h: basta 1 leitura a cada 3 h
         try:
-            jogos = coletor.pinnacle(pin_id)
+            jogos = (economia.lida_agora(cfg or {}, pin_id) if robo else None) or coletor.pinnacle(pin_id)
         except Exception as e:
             if getattr(e, "code", None) == 401 or "401" in str(e):  # liga parada sem cópia em cache: não insiste por 3 h
                 coletor.marcar_vazia(pin_id)

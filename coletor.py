@@ -359,6 +359,9 @@ def _dec(americano):
 
 
 # ---------------------------------------------------------------- Pinnacle
+LIDAS_PIN = {}  # liga -> (relógio, jogos) da última leitura, para os favoritos da mesma rodada
+
+
 def pinnacle(liga_id):
     """{matchupId: {casa, fora, inicio, h2h:{home,draw,away}, totals:{linha:{over,under}}}} (só linhas principais)."""
     jogos, filhos = {}, {}
@@ -417,6 +420,7 @@ def pinnacle(liga_id):
             linha = mk["prices"][0].get("points")
             if linha is not None and len(lados) == 2:
                 j[campo][float(linha)] = lados
+    LIDAS_PIN[liga_id] = (time.monotonic(), jogos)
     return jogos
 
 

@@ -1915,7 +1915,7 @@ if __name__ == "__main__":
     if not r["demo"] and cfg.get("coletor_gratis") and not so_publicar:
         try:  # odds pré-jogo da Pinnacle para o monitor ao vivo saber quem é o favorito
             import aovivo
-            aovivo.atualizar_favoritos(aovivo._ler(aovivo.FAVORITOS, {}))
+            aovivo.atualizar_favoritos(aovivo._ler(aovivo.FAVORITOS, {}), cfg, robo=True)
         except Exception as e:
             print(f"favoritos: {e}")
     if not r["demo"]:

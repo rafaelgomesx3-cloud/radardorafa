@@ -160,11 +160,20 @@ def pula_foto(cfg, janela, ultima):
 _LIGA_PIN = {}  # liga -> relógio da última consulta dela à Pinnacle (favoritos do monitor)
 
 
-def pula_liga(cfg, kpath):
+def lida_agora(cfg, liga_pin):
+    """Jogos da liga já lidos nesta mesma rodada do robô (a Pinnacle devolveria a mesma cópia), ou None."""
+    t, jogos = coletor.LIDAS_PIN.get(liga_pin, (-1e9, None))
+    return jogos if cfg.get("economia_ligada", False) and time.monotonic() - t < 300 else None
+
+
+def pula_liga(cfg, kpath, robo=False):
     """Odds de antes do jogo (favoritos): o que vale é a última leitura antes do apito. Liga com jogo em 2 h segue a cada 15 min, como
-    sempre; as outras, a cada 3 h. Se a agenda da Unibet falhar, lê."""
+    sempre; as outras, a cada 3 h. Se a agenda da Unibet falhar, lê.
+    robo: o robô do pré-jogo é só a reserva do monitor (que roda o dia todo): lê a liga com jogo em 3 h, pois volta a rodar em 2 h."""
     if not cfg.get("economia_ligada", False):
         return False
+    if robo:
+        return not coletor.jogo_perto(kpath, 3, na_duvida=True)
     agora = time.monotonic()
     if not coletor.jogo_perto(kpath, 2, na_duvida=True) and agora - _LIGA_PIN.get(kpath, -1e9) < 3 * 3600:
         return True

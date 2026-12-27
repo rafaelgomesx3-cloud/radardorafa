@@ -575,21 +575,24 @@ def _stake(cfg, ev, odd, teto):
 
 def buscar_pre(cfg, base=None, so_hoje=True):
     """Value bets de tênis: Kambi contra preço justo (Pinnacle + modelo). Uma linha por posição (a de maior EV)."""
+    hoje = datetime.now(TZ_BR).date()
+    limite = hoje + timedelta(days=0 if datetime.now(TZ_BR).hour < 18 else 1)
+    evs = [ev for ev in kambi_tenis() if not fora_do_banco(ev["torneio"])
+           and not (so_hoje and datetime.fromisoformat(ev["start"].replace("Z", "+00:00")).astimezone(TZ_BR).date() > limite)]
+    if not evs:  # fora de temporada: sem jogo que o banco avalie, a Pinnacle (~20 consultas) não é lida
+        print("tenis: nenhum jogo para avaliar na Unibet", flush=True)
+        _salvar(PRE, {k: v for k, v in _ler(PRE, {}).items() if v["inicio"] >= (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()})
+        return []
     base = base or Base()
     pin = pinnacle_tenis()
     print(f"tenis: {len(base.hist)} jogadores no banco, {len(pin)} jogos na Pinnacle", flush=True)
     ev_min, ev_des = cfg.get("tenis_ev_minimo", 0.04), cfg.get("tenis_ev_desajustada", 0.10)
     omin, omax = cfg.get("odd_minima", 1.5), cfg.get("odd_maxima", 3.5)
     teto = cfg.get("tenis_aposta_maxima_pct", 0.02)
-    hoje = datetime.now(TZ_BR).date()
     pre_cache, apostas = _ler(PRE, {}), []
-    for ev in kambi_tenis():
+    for ev in evs:
         inicio = ev["start"]
-        if so_hoje and datetime.fromisoformat(inicio.replace("Z", "+00:00")).astimezone(TZ_BR).date() > hoje + timedelta(days=0 if datetime.now(TZ_BR).hour < 18 else 1):
-            continue
         casa, fora, torneio = ev["homeName"], ev["awayName"], ev["torneio"]
-        if fora_do_banco(torneio):
-            continue
         bo = 5 if any(x in torneio.lower() for x in ("australian open", "roland", "french open", "wimbledon", "us open")) and "women" not in torneio.lower() and "wta" not in torneio.lower() else 3
         an = analisar(base, casa, fora, torneio, bo)
         if not an:

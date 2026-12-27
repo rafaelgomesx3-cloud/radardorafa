@@ -117,7 +117,7 @@ jobs:
           python -c "import base_stats as b; print('base de stats lida:', len(b._ler(next(iter(sorted(b.PASTA.glob('nba/jogos_*.json'), reverse=True)), b.PASTA / 'x'), [])), 'jogos da NBA e', sum(map(len, b.jogos_fut().values())), 'de futebol')" || true
           if [ "${{ inputs.so_publicar }}" = "true" ]; then FLAGS="--sem-odds --so-publicar"
           elif [ "${{ inputs.escalacao }}" = "true" ]; then FLAGS="--sem-odds --so-publicar --escalacao"
-          elif [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds"
+          elif [ "${{ github.event_name }}" = "push" ]; then FLAGS="--sem-odds --so-publicar"   # código novo: só resultados e site; a coleta fica para as rodadas marcadas
           elif [ "${{ inputs.imediata }}" = "true" ]; then FLAGS="--sem-odds --alertar --analisar"   # igual à revisão de 2 em 2 h
           elif [ "$HORARIO" = "15 */2 * * *" ]; then FLAGS="--sem-odds --alertar --analisar"
           elif [ "$HORARIO" = "0 15 * * *" ]; then FLAGS="--alertar --analisar --busca-extra"
