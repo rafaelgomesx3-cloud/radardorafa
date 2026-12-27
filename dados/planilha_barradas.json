@@ -9124,5 +9124,58 @@
     73.8
    ]
   }
+ },
+ {
+  "detectada": "2026-12-27T15:26:41.733159+00:00",
+  "inicio": "2026-12-27T15:03:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157156",
+  "jogo": "KRC Genk x Lommel SK",
+  "casa_time": "KRC Genk",
+  "fora_time": "Lommel SK",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.6,
+  "odd_justa": 1.532,
+  "ev": 0.0446,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 23,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 374,
+  "momento": "Momento (últimos 10 min): KRC Genk: 6 chutes, 2 no gol, 3 escanteios | Lommel SK: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 6.0,
+   "gol": 2.0,
+   "cantos": 3
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    55.1,
+    44.9
+   ],
+   "gol": [
+    2.0,
+    0
+   ],
+   "chutes": [
+    6.0,
+    0
+   ],
+   "posse_jogo": [
+    55.6,
+    44.4
+   ]
+  },
+  "criterio": 2
  }
 ]
