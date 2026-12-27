@@ -9206,10 +9206,10 @@
    "gol": 1.0,
    "cantos": null
   },
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0,
+  "placar": "3 x 0 | 1t: 1 x 0",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0,
   "posse_efetiva": {
    "minutos": 10,
    "posse": [
@@ -9258,10 +9258,10 @@
    "gol": 1.0,
    "cantos": null
   },
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0,
+  "placar": "3 x 0",
+  "resultado": "ganhou",
+  "lucro": 50.0,
+  "lucro_unidade": 0.5,
   "posse_efetiva": {
    "minutos": 10,
    "posse": [
@@ -9306,10 +9306,10 @@
   "idade_justa": 833,
   "momento": "",
   "pressao": null,
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0,
+  "placar": "3 x 0",
+  "resultado": "ganhou",
+  "lucro": 98.0,
+  "lucro_unidade": 0.98,
   "posse_efetiva": {
    "minutos": 10,
    "posse": [
@@ -9379,6 +9379,60 @@
    "posse_jogo": [
     46.6,
     53.4
+   ]
+  },
+  "trocacao_via": "contexto",
+  "criterio": 1
+ },
+ {
+  "detectada": "2026-12-27T19:34:45.372992+00:00",
+  "inicio": "2026-12-27T19:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1028072755",
+  "jogo": "Crystal Palace x Arsenal",
+  "casa_time": "Crystal Palace",
+  "fora_time": "Arsenal",
+  "tipo": "Trocação",
+  "mercado": "totals",
+  "selecao": "Over 1.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.54,
+  "odd_justa": 1.405,
+  "ev": 0.0963,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 34,
+  "placar_alerta": "0 x 0",
+  "idade_justa": 773,
+  "momento": "Momento (últimos 10 min): Crystal Palace: 1 chutes, 0 no gol, 0 escanteios | Arsenal: 2 chutes, 1 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    35.9,
+    64.1
+   ],
+   "gol": [
+    0,
+    1.0
+   ],
+   "chutes": [
+    1.0,
+    2.0
+   ],
+   "posse_jogo": [
+    33.0,
+    67.0
    ]
   },
   "trocacao_via": "contexto",

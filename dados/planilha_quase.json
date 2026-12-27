@@ -32549,5 +32549,58 @@
   "chutes_jogo": 10.0,
   "necessidade": "Nottingham Forest: 13º com 18 pts (rodada 16/38) - meio de tabela",
   "filtro": "escanteios do time: modo sombra (passou na regra)"
+ },
+ {
+  "detectada": "2026-12-27T19:41:07.195801+00:00",
+  "inicio": "2026-12-27T18:16:00Z",
+  "esporte": "Futebol",
+  "liga": "Pro League (Bélgica)",
+  "sport_key": "soccer_belgium_first_div",
+  "evento_id": "k1028157158",
+  "jogo": "KV Mechelen x Zulte Waregem",
+  "casa_time": "KV Mechelen",
+  "fora_time": "Zulte Waregem",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 3.5,
+  "odd_justa": 3.27,
+  "ev": 0.0705,
+  "stake": 70.48,
+  "stake_pct": 0.007,
+  "minuto": 68,
+  "placar_alerta": "1 x 0",
+  "idade_justa": 1,
+  "momento": "Momento (últimos 10 min): KV Mechelen: 3 chutes, 1 no gol, 0 escanteios | Zulte Waregem: 2 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 5.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    36.9,
+    63.1
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    3.0,
+    2.0
+   ],
+   "posse_jogo": [
+    43.9,
+    56.1
+   ]
+  },
+  "filtro": "odd alta sem contexto"
  }
 ]
