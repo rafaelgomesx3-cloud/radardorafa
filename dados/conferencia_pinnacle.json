@@ -1,7 +1,7 @@
 {
  "uso": {
   "dia": "2026-12-27",
-  "usadas": 9,
+  "usadas": 10,
   "busca": true
  },
  "apostas": {},
@@ -445,6 +445,28 @@
    "resultado": "ganhou",
    "lucro": 77.0,
    "lucro_unidade": 0.77
+  },
+  {
+   "evento_id": "k1028754328",
+   "sport_key": "basketball_nba",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New York Knicks x Brooklyn Nets",
+   "casa_time": "New York Knicks",
+   "fora_time": "Brooklyn Nets",
+   "inicio": "2026-12-27T23:00:00Z",
+   "mercado": "spreads",
+   "selecao": "New York Knicks -9.5",
+   "odd": 1.76,
+   "tipo": "sumiu",
+   "ev_copia": 0.0224,
+   "ev_agora": 0.0194,
+   "stake": 100,
+   "em": "2026-12-27T12:16:44+00:00",
+   "placar": "",
+   "resultado": "pendente",
+   "lucro": 0,
+   "lucro_unidade": 0
   }
  ]
 }
