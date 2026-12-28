@@ -105,6 +105,36 @@ def _em_pacote(us):
     return sum(i in por for i in ids)
 
 
+def ler_junto(url, outros):
+    """Odds de um jogo agora, aproveitando a mesma consulta para até mais 2 que esta volta também deve ler (outros). É o mesmo dado, na mesma hora."""
+    if url not in coletor.LIDAS and "&type=" in url:
+        us = [url] + [u for u in dict.fromkeys(outros) if u != url and "&type=" in u and u not in coletor.LIDAS][:PACOTE - 1]
+        if len(us) > 1:
+            try:
+                _em_pacote(us)
+            except Exception as e:
+                if getattr(e, "code", None) in coletor.RECUSAS:
+                    raise  # recusou: não insiste com outra consulta em seguida
+    return coletor._json(url)
+
+
+UNICA = f"{coletor.KAMBI}/listView/all/all/all/all/in-play.json?lang=en_GB&market=GB&useCombined=true"
+
+
+def lista_unica(futebol, basquete):
+    """Futebol e basquete rolando juntos: uma consulta no lugar das listas separadas. futebol: endereço da lista; basquete: {liga: endereço}.
+    Esporte que não vier nela fica sem cópia e é lido do jeito de sempre. True se serviu."""
+    d = coletor._json(UNICA)
+    por = {futebol: [e for e in d.get("events", []) if (e.get("event") or {}).get("sport") == "FOOTBALL"]}
+    for liga, url in basquete.items():
+        por[url] = [e for e in d.get("events", []) if [p.get("termKey") for p in (e.get("event") or {}).get("path", [])][:2] == ["basketball", liga]]
+    for url, evs in por.items():
+        if evs:
+            coletor.LIDAS[url] = {"events": evs}
+            coletor.QUANDO[url] = coletor.QUANDO.get(UNICA, time.monotonic())
+    return all(por.values())
+
+
 def adiantar(urls, maximo=6):
     """Lê várias consultas da Unibet ao mesmo tempo e guarda para esta volta (coletor.LIDAS). Falha fica para a leitura normal."""
     urls = [u for u in dict.fromkeys(urls) if u not in coletor.LIDAS]

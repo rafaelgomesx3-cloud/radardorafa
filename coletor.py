@@ -200,8 +200,9 @@ def tipo_consulta(url, d=None):
         if len(_ESPORTE) > 5000:
             _ESPORTE.clear()
         for e in (d or {}).get("events", []):
-            _ESPORTE[str((e.get("event") or {}).get("id"))] = esporte
-        return "lista tênis" if caminho == "/listView/tennis.json" else f"lista ao vivo {esporte}" if "in-play" in caminho else f"agenda {esporte}"
+            v = e.get("event") or {}
+            _ESPORTE[str(v.get("id"))] = _NOMES.get(str(v.get("sport", "")).lower(), "outro") if caminho.startswith("/listView/all/") else esporte
+        return "lista tênis" if caminho == "/listView/tennis.json" else "lista ao vivo única" if caminho.startswith("/listView/all/") else f"lista ao vivo {esporte}" if "in-play" in caminho else f"agenda {esporte}"
     if RELENDO[0]:
         return "releitura antes do alerta"
     i = caminho.rsplit("/", 1)[-1].split(".")[0]

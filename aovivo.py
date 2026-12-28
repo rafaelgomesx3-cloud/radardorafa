@@ -175,9 +175,37 @@ def kambi_totais_ao_vivo(evento_id, foto=False):
     return _K_VOLTA[evento_id]
 
 
+_LIDOS_FUT = set()   # jogos de futebol com odds lidas nesta volta
+_VIZINHOS = []       # os da volta anterior: provavelmente serão lidos de novo, e cabem na mesma consulta
+
+
+def _virar_vizinhos(d):
+    """Começo da volta: quem foi lido na anterior e segue na lista ao vivo pode dividir a consulta."""
+    vivos = {e.get("event", {}).get("id") for e in d.get("events", [])}
+    _VIZINHOS[:] = [i for i in sorted(_LIDOS_FUT) if i in vivos]
+    _LIDOS_FUT.clear()
+
+
+def _listas_juntas(cfg):
+    """Futebol nosso e NBA/EuroLeague rolando ao mesmo tempo, e as duas listas seriam lidas agora: lê a lista única."""
+    if not cfg.get("vivo_lista_unica", False) or not any(_liga_de(e.get("event", {})) for e in _ULT_FUT) or agenda.pular_futebol(cfg):
+        return
+    ligas = {l: aovivo_nba.LIGAS_AV[l][1] for l, evs in aovivo_nba._ULTIMA.items() if evs and not sincronia.lista_vazia(aovivo_nba.LIGAS_AV[l][1])
+             and not agenda.pular_basquete(cfg, f"basketball/{l}") and not economia.pula_basquete(cfg, l)}
+    if ligas:
+        try:
+            sincronia.lista_unica(KAMBI_LIVE, ligas)
+        except Exception as ex:
+            print(f"lista única: {type(ex).__name__} {getattr(ex, 'code', '')}", flush=True)
+
+
+_ULT_FUT = []        # jogos da última lista de futebol
+
+
 def _kambi_totais_ao_vivo(evento_id):
     """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro) e "gols_1t"."""
-    d = coletor._json(sincronia.url_jogo(evento_id))
+    d = sincronia.ler_junto(sincronia.url_jogo(evento_id), [sincronia.url_jogo(i) for i in _VIZINHOS if i != evento_id])
+    _LIDOS_FUT.add(evento_id)
     out = {"gols": {}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}, "escanteios_time": {}}
     for b in d.get("betOffers", []):
         rot = b.get("criterion", {}).get("label") or ""
@@ -738,6 +766,8 @@ def checar(cfg, fav, avisados):
     CFG_SOMBRA.update(cfg)
     economia.antes_fut(cfg)
     d = coletor._json(KAMBI_LIVE)
+    _ULT_FUT[:] = d.get("events", [])
+    _virar_vizinhos(d)
     economia.depois_fut(jogos_da_lista(d))
     gatilho.lista(cfg, d.get("events", []))
     agenda.anotar("futebol", any(_liga_de(e.get("event", {})) for e in d.get("events", [])))
@@ -2302,6 +2332,7 @@ def main(minutos):
         t_volta, n_avisados = time.monotonic(), len(avisados)
         try:
             barradas.CANDS.clear()
+            _listas_juntas(cfg)
             al = checar(cfg, fav, avisados)
             acompanhar.marcar(al)
             if cfg.get("aovivo_nba", True):

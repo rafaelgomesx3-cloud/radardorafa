@@ -40,4 +40,52 @@ limpa()
 FALTA.clear()
 MUITAS[0] = 2000
 assert sincronia.adiantar(U(1, 2, 3)) == 0 and not coletor.LIDAS, "resposta cortada não vale"
+# leitura do futebol: divide a consulta com quem foi lido na volta anterior
+MUITAS[0] = 0
+coletor.SO_MERCADOS[0] = ("basquete", "futebol")
+coletor._ESPORTE.update({str(i): "futebol" for i in range(50, 60)})
+_guarda = coletor._json
+coletor._json = lambda u, *a, **k: coletor.LIDAS[u] if u in coletor.LIDAS else _guarda(u)
+import aovivo  # noqa: E402
+import aovivo_nba  # noqa: E402
+lista = lambda *n: {"events": [{"event": {"id": i}} for i in n]}
+limpa()
+aovivo._virar_vizinhos(lista(50, 51, 52, 53, 54))
+for i in (50, 51, 52, 53):
+    aovivo._kambi_totais_ao_vivo(i)
+assert len(pedidos) == 4, "1ª volta: ainda não se sabe quem será lido"
+limpa()
+aovivo._virar_vizinhos(lista(50, 51, 53, 54))  # o 52 saiu do ar; o 54 é novo
+for i in (50, 51, 53, 54):
+    aovivo._kambi_totais_ao_vivo(i)
+assert [p.split("/event/")[1].split(".json")[0] for p in pedidos] == ["50,51,53", "54"], pedidos
+
+
+class Recusa(Exception):
+    code = 429
+
+
+def nega(u, *a, **k):
+    pedidos.append(u)
+    raise Recusa
+
+
+limpa()
+certo, coletor._json = coletor._json, nega
+try:
+    sincronia.ler_junto(U(50)[0], U(51))
+    raise SystemExit("devia recusar")
+except Recusa:
+    assert len(pedidos) == 1, "recusa: não insiste"
+coletor._json = certo
+# lista única: cada monitor recebe só o que é dele; liga que não veio é lida do jeito de sempre
+limpa()
+ev = lambda i, esp, *p: {"event": {"id": i, "sport": esp, "path": [{"termKey": x} for x in p]}}
+coletor._json = lambda u, *a, **k: {"events": [ev(1, "BASKETBALL", "basketball", "nba"), ev(50, "FOOTBALL", "football", "portugal"), ev(60, "TENNIS", "tennis", "atp"), ev(70, "BASKETBALL", "basketball", "g_league")]}
+E = aovivo_nba.LIGAS_AV
+assert not sincronia.lista_unica(aovivo.KAMBI_LIVE, {l: E[l][1] for l in E})
+assert [e["event"]["id"] for e in coletor.LIDAS[aovivo.KAMBI_LIVE]["events"]] == [50] and [e["event"]["id"] for e in coletor.LIDAS[E["nba"][1]]["events"]] == [1]
+assert E["euroleague"][1] not in coletor.LIDAS
+coletor._ESPORTE.clear()
+assert coletor.tipo_consulta(sincronia.UNICA, coletor._json("")) == "lista ao vivo única" and coletor._ESPORTE["1"] == "basquete" and coletor._ESPORTE["50"] == "futebol"
 print("ao vivo enxuto: ok")
