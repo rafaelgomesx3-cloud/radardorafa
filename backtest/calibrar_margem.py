@@ -4,10 +4,9 @@ Uso: python backtest/calibrar_margem.py nba_2025-26.json   (feito por calibrar_e
 import collections
 import json
 import math
-import random
 import sys
 from pathlib import Path
-from statistics import fmean, pstdev
+from statistics import fmean
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import odd_propria  # noqa: E402

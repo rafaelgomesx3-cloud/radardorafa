@@ -55,7 +55,7 @@ def main():
             nt, nd = sum(projecao.nova({}, pc, pf, rest, 48, None, None, esp)), projecao.diferenca(pc - pf, pre, rest)
             for merc, real, nossa_l in (("totals", r["c"]["pts"] + r["f"]["pts"], nt), ("spreads", r["c"]["pts"] - r["f"]["pts"], nd)):
                 k, s = {"totals": "total", "spreads": "hcp"}[merc], odd_propria.margem({"totals": "total", "spreads": "hcp"}[merc], q)
-                L, u, p = x["uni"][k], None, x["pin"][k]
+                L, p = x["uni"][k], x["pin"][k]
                 alvo = L[0] if merc == "totals" else -L[0]                     # valor que o final precisa passar
                 pin_l = p[0] if merc == "totals" else -p[0]
                 if real == alvo:
