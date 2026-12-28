@@ -3,7 +3,9 @@
 A ESPN passou a responder 403 a este PC e o robô não percebia. O mecanismo é consultar menos e parar quando ela recusa; nunca
 disfarçar a origem (outro IP, proxy ou navegador trocado).
   1. cópia: a mesma página não é pedida de novo enquanto vale (a liquidação pedia o placar uma vez por APOSTA, não por jogo);
-     Calendário de mês ENCERRADO fica 24 h em disco e serve às rodadas seguintes: era a página mais pedida, e não muda mais (27/12/2026);
+     Calendário de mês ENCERRADO fica 24 h em disco e serve às rodadas seguintes: era a página mais pedida, e não muda mais (27/12/2026).
+     Médias da temporada (calendário do mês atual usado nos perfis, números e líderes dos times da NBA, tabela da NBA) ficam em disco só até
+     as 4h da manhã seguinte, depois do último jogo da noite: time não joga duas vezes no dia (28/12/2026). Lesões e elenco, nunca;
   2. ritmo: intervalo mínimo entre consultas, mesmo com várias tarefas ao mesmo tempo;
   3. descanso: 429 na hora, ou 3 recusas seguidas, param tudo por 10, 20, 40 e até 60 min; depois, uma consulta só decide se volta;
   4. contagem: entra na saúde das fontes, junto com a Pinnacle e a Unibet (com quantos bloqueios e quantos minutos), e gera um aviso por e-mail.
@@ -73,7 +75,27 @@ def _vale(url, corpo):
     return {"placar do dia": 60, "calendário do mês": 600}.get(t, 1800)
 
 
-# ---------------------------------------------------------------- cópia em disco: só calendário de mês encerrado
+# ---------------------------------------------------------------- cópia em disco: mês encerrado e médias da temporada
+VIRA = 7  # hora UTC (4h de Brasília)
+DO_DIA = re.compile(r"/basketball/(?:leagues/)?nba/(?:standings|teams/\d+/statistics|seasons/\d+/types/2/teams/\d+/leaders)(?:\?|$)")
+CHAVES_DO_DIA = {"standings": "children", "statistics": "results", "leaders": "categories"}
+
+
+def _do_dia(url, agora):
+    """Página que só muda com jogo encerrado. O calendário do mês atual conta apenas no formato dos perfis (limit=1000)."""
+    return DO_DIA.search(url) is not None or re.search(rf"/scoreboard\?dates={agora:%Y%m}&limit=1000$", url) is not None
+
+
+def _serve(url, quando, agora):
+    """A cópia feita em `quando` (segundos) ainda serve?"""
+    if not 0 <= agora.timestamp() - quando < VALE_DISCO:
+        return False
+    if _encerrado(url, agora):
+        return True
+    virada = agora.replace(hour=VIRA, minute=0, second=0, microsecond=0)
+    return quando >= (virada if agora >= virada else virada - timedelta(days=1)).timestamp()
+
+
 def _encerrado(url, agora):
     m = re.search(r"/scoreboard\?dates=(\d{4})(\d\d)(&|$)", url)
     if not m or not 1 <= int(m[2]) <= 12:
@@ -87,25 +109,26 @@ def _arquivo(url):
 
 
 def _do_disco(url):
-    """Corpo guardado há menos de 24 h, ou None. Arquivo estragado ou vencido é como se não existisse."""
+    """Corpo guardado que ainda serve, ou None. Arquivo estragado ou vencido é como se não existisse."""
     agora = datetime.now(timezone.utc)
-    if not DISCO[0] or not _encerrado(url, agora):
+    if not DISCO[0] or not (_encerrado(url, agora) or _do_dia(url, agora)):
         return None
     try:
         quando, corpo = zlib.decompress(_arquivo(url).read_bytes()).split(b"\n", 1)
-        idade = agora.timestamp() - float(quando)
+        serve = _serve(url, float(quando), agora)
     except (OSError, ValueError, zlib.error):
         return None
-    return corpo if 0 <= idade < VALE_DISCO else None
+    return corpo if serve else None
 
 
 def _para_o_disco(url, corpo):
     """A hora vai dentro do arquivo: a data do arquivo muda quando o GitHub traz a cópia de uma rodada para outra."""
     agora = datetime.now(timezone.utc)
-    if not DISCO[0] or not _encerrado(url, agora):
+    if not DISCO[0] or not (_encerrado(url, agora) or _do_dia(url, agora)):
         return
     try:
-        if not isinstance(json.loads(corpo)["events"], list):
+        d, chave = json.loads(corpo), CHAVES_DO_DIA.get(url.split("?")[0].rsplit("/", 1)[-1])
+        if not (d[chave] if chave else isinstance(d["events"], list)):
             return
         DISCO[0].mkdir(exist_ok=True)
         novo = _arquivo(url).with_suffix(f".{os.getpid()}-{threading.get_ident()}")

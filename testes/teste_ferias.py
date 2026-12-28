@@ -25,7 +25,8 @@ class Ferias(unittest.TestCase):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
         self.uni, self.espn, self.pedidas, self.datas = 404, [z(20)], [], 0
-        for alvo, nome, v in ((ferias, "ARQ", Path(t.name) / "f.json"), (ferias, "GRAVA", [True]), (ferias, "ATIVO", [True]), (ferias, "_D", {}), (ferias, "_SEM", {}), (coletor, "_COM_JOGO", {}),
+        self.perto, self.listas = [], 0  # lista única da Unibet: ligas com jogo nas próximas 47 h (None = falhou)
+        for alvo, nome, v in ((ferias, "ARQ", Path(t.name) / "f.json"), (ferias, "GRAVA", [True]), (ferias, "ATIVO", [True]), (ferias, "_D", {}), (ferias, "_SEM", {}), (ferias, "_PERTO", {}), (coletor, "_json", self.lista), (coletor, "_COM_JOGO", {}),
                               (coletor, "_LISTA_FALHOU", set()), (coletor, "kambi_eventos", self.kambi), (analista, "_get", self.get), (coletor, "AGENDA_LIGAS", Path(t.name) / "a.json")):
             p = mock.patch.object(alvo, nome, v)
             p.start()
@@ -38,6 +39,13 @@ class Ferias(unittest.TestCase):
         if self.uni is None:
             raise OSError("rede")
         return [{"id": 1, "homeName": "A", "awayName": "B", "start": s} for s in self.uni]
+
+    def lista(self, url, *a):
+        self.listas += 1
+        self.assertIn("starting-within.json", url)
+        if self.perto is None:
+            raise OSError("rede")
+        return {"events": [{"event": {"path": [{"termKey": t} for t in k.split("/")]}, "betOffers": [0] * n} for k, n in [("football/x/y", 1)] + self.perto]}
 
     def get(self, url, timeout=0, headers=None):
         self.datas += 1
@@ -60,7 +68,30 @@ class Ferias(unittest.TestCase):
         self.assertFalse(self.dorme(19.1))
         self.assertEqual(coletor._LISTA_FALHOU, set())                  # a agenda ao vivo segue confiando
 
-    def test_data_conferida_uma_vez_por_dia_e_pode_adiantar(self):
+    def test_conferencia_do_dia_e_uma_lista_da_unibet_e_zero_espn(self):
+        self.olhar()
+        n = self.datas
+        self.assertTrue(self.dorme(0))
+        self.assertEqual(self.listas, 0)
+        self.assertTrue(all(self.dorme(2) for _ in range(5)))
+        self.assertEqual((self.listas, self.datas), (1, n))
+        self.assertTrue(self.dorme(3))
+        self.assertEqual((self.listas, self.datas), (2, n))
+        self.perto = [(K, 1)]                                           # jogo adiantado: acorda e fica acordada
+        self.assertFalse(self.dorme(5) or self.dorme(5))
+        self.assertEqual((self.listas, self.datas), (3, n))
+
+    def test_lista_cortada_ou_vazia_confere_na_espn(self):
+        for perto in ([("football/a/b", 1999)], None):
+            ferias._D.clear()
+            ferias._PERTO.clear()
+            self.olhar()
+            n, self.perto = self.datas, perto
+            self.assertTrue(self.dorme(2))
+            self.assertGreater(self.datas, n)
+
+    def test_sem_lista_a_data_da_espn_pode_adiantar(self):
+        self.perto = None
         self.olhar()
         n = self.datas
         self.dorme(0.0)
@@ -92,6 +123,18 @@ class Ferias(unittest.TestCase):
         n = self.datas
         self.olhar()
         self.assertEqual((self.datas, len(self.pedidas)), (n, 2))       # a Unibet segue sendo lida
+        ferias._SEM.clear()                                             # troca de turno: a ESPN não é perguntada de novo por 3 dias
+        self.olhar()
+        self.assertEqual((self.datas, len(self.pedidas)), (n, 3))
+        d = ferias._ler()
+        d[K]["sem_data"] = f"{AGORA - timedelta(days=4):%Y-%m-%d}"
+        self.espn = [z(20)]
+        self.olhar()
+        self.assertTrue(self.dorme(0))
+        d[K] = {"sem_data": f"{AGORA:%Y-%m-%d}"}
+        self.uni = [z(2)]
+        self.olhar()
+        self.assertNotIn(K, d)                                          # voltou a ter jogo
 
     def test_pre_jogo_respeita_e_so_le(self):
         self.olhar()

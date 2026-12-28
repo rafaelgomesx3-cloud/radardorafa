@@ -1,4 +1,4 @@
-"""Cópia da ESPN em disco: só mês encerrado, no máximo 24 h, e nunca no lugar de um dado que ainda muda."""
+"""Cópia da ESPN em disco: mês encerrado (24 h) e médias da temporada (até as 4h), nunca no lugar de um dado que muda no dia."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import tempfile
@@ -14,6 +14,7 @@ import futebol_perfil
 
 B = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/"
 MES = B + "scoreboard?dates={}&limit=1000"
+NBA = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/"
 
 
 class Disco(unittest.TestCase):
@@ -49,9 +50,17 @@ class Disco(unittest.TestCase):
         self.assertEqual((espn.limpar_disco(), list(self.dir.iterdir())), (1, []))
 
     def test_o_que_ainda_muda_nunca_vai_para_o_disco(self):
-        for u in (MES.format("202701"), MES.format("202702"), MES.format("20261105"), B + "scoreboard", B + "summary?event=1", B + "teams/1/statistics", B + "standings"):
+        for u in (B + "scoreboard?dates=202701", MES.format("202702"), NBA + "teams/1/roster", NBA + "summary?event=1", NBA + "scoreboard?dates=20270105", MES.format("20261105"), B + "scoreboard", B + "summary?event=1", B + "teams/1/statistics", B + "standings"):
             self.assertEqual((self.rodada(u), self.rodada(u)), (1, 1), u)
         self.assertFalse(self.dir.exists())
+
+    def test_medias_da_temporada_valem_ate_as_4h(self):
+        lid = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/teams/1/leaders?limit=6"
+        for u, corpo in ((MES.format("202701"), b'{"events": []}'), (NBA + "teams/1/statistics", b'{"results": {"a": 1}}'), (lid, b'{"categories": [1]}'),
+                         ("https://site.api.espn.com/apis/v2/sports/basketball/nba/standings", b'{"children": [1]}')):
+            self.agora, self.corpo = datetime(2027, 1, 5, 15, tzinfo=timezone.utc), corpo
+            self.assertEqual((self.rodada(u), self.rodada(u, depois=timedelta(hours=15, minutes=59))), (1, 0), u)
+            self.assertEqual((self.rodada(u, depois=timedelta(minutes=1)), self.rodada(u)), (1, 0), u)  # 7h UTC: a noite acabou, pede de novo
 
     def test_folga_no_fim_do_mes(self):
         u = MES.format("202612")
@@ -82,7 +91,7 @@ class Disco(unittest.TestCase):
                 jogos = futebol_perfil._jogos("soccer/eng.1")
                 vezes.append((len(self.pedidas) - n, jogos))
         self.assertEqual(vezes[0][1], vezes[1][1])
-        self.assertEqual([v[0] for v in vezes], [8, 1])  # só o mês atual
+        self.assertEqual([v[0] for v in vezes], [8, 0])
 
 
 if __name__ == "__main__":
