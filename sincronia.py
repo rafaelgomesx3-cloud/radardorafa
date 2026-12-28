@@ -56,7 +56,7 @@ def recente(cfg, esporte):
 
 # ---------------------------------------------------------------- Unibet
 def url_jogo(evento_id):
-    return f"{coletor.KAMBI}/betoffer/event/{str(evento_id).lstrip('k')}.json?lang=en_GB&market=GB"
+    return coletor.url_vivo([evento_id])
 
 
 def lida(url):
@@ -70,20 +70,58 @@ def diferenca(esporte, *urls):
     return None if g is None or not ts else max(abs(t - g) for t in ts)
 
 
+_JOGO = re.compile(r"/betoffer/event/(\d+)\.json\?")
+
+
+def _grupos(urls):
+    """Odds de jogos do mesmo esporte saem em consultas de até PACOTE jogos (pedido do usuário, 27/12/2026); só com o filtro de mercados ligado,
+    porque a Unibet corta a resposta em 2.000 ofertas sem avisar. As outras consultas seguem uma a uma."""
+    por, out = {}, []
+    for u in urls:
+        m = _JOGO.search(u)
+        if m and "&type=" in u:
+            por.setdefault(coletor._ESPORTE.get(m[1]), []).append(u)
+        else:
+            out.append([u])
+    return out + [us[i:i + PACOTE] for us in por.values() for i in range(0, len(us), PACOTE)]
+
+
+PACOTE = 3
+
+
+def _em_pacote(us):
+    """Uma consulta, guardada como se cada jogo tivesse sido lido sozinho. Jogo que não veio, ou resposta cortada: a leitura normal cuida."""
+    ids = {_JOGO.search(u)[1]: u for u in us}
+    grande = coletor.url_vivo(list(ids))
+    ofertas, por = coletor._json(grande).get("betOffers", []), {}
+    if len(ofertas) >= coletor.LOTE_CORTE:
+        return 0
+    for b in ofertas:
+        por.setdefault(str(b.get("eventId")), []).append(b)
+    for i, u in ids.items():
+        if por.get(i):
+            coletor.LIDAS[u] = {"betOffers": por[i]}
+            coletor.QUANDO[u] = coletor.QUANDO.get(grande, time.monotonic())
+    return sum(i in por for i in ids)
+
+
 def adiantar(urls, maximo=6):
     """Lê várias consultas da Unibet ao mesmo tempo e guarda para esta volta (coletor.LIDAS). Falha fica para a leitura normal."""
     urls = [u for u in dict.fromkeys(urls) if u not in coletor.LIDAS]
     if not urls:
         return 0
 
-    def ler(u):
+    def ler(us):
         try:
-            coletor.LIDAS[u] = coletor._json(u)
-            return 1
+            if len(us) == 1:
+                coletor.LIDAS[us[0]] = coletor._json(us[0])
+                return 1
+            return _em_pacote(us)
         except Exception:
             return 0
-    with ThreadPoolExecutor(min(maximo, len(urls))) as ex:
-        return sum(ex.map(ler, urls))
+    grupos = _grupos(urls)
+    with ThreadPoolExecutor(min(maximo, len(grupos))) as ex:
+        return sum(ex.map(ler, grupos))
 
 
 def lista_vazia(url):
@@ -140,7 +178,7 @@ def _odd_agora(p):
     u = url_jogo(p["evento_id"])
     if u not in coletor.LIDAS:
         coletor.LIDAS[u] = coletor._json(u)
-    of = coletor.kambi_ofertas({"id": str(p["evento_id"]).lstrip("k"), "homeName": p["casa_time"], "awayName": p["fora_time"]})
+    of = coletor.kambi_ofertas({"id": str(p["evento_id"]).lstrip("k"), "homeName": p["casa_time"], "awayName": p["fora_time"]}, u)
     return coletor.odd_kambi(p, of)
 
 

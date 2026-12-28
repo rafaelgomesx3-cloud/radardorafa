@@ -495,6 +495,21 @@ _LOTE = {}  # id do jogo -> (relógio monotônico, ofertas)
 TIPOS = {"basquete": "1,2,6", "futebol": "1,2,6,7,18,21"}
 
 
+# Ao vivo (pedido do usuário, 28/12/2026: "só ler o mercado que trabalhamos"): 1 handicap, 2 vencedor, 6 mais/menos (pontos, gols, escanteios).
+# A maior parte do resto é aposta de jogador. Liga em aovivo.main ("vivo_so_mercados": lista de esportes);
+# esporte fora da lista lê tudo. O futebol entra depois de conferido com jogo ao vivo.
+TIPOS_VIVO = {"basquete": "1,2,6", "futebol": "2,6"}
+SO_MERCADOS = [()]  # esportes com o filtro ligado
+
+
+def url_vivo(ids):
+    """Endereço das odds ao vivo de um jogo, ou de vários do mesmo esporte. O de um jogo tem de ser sempre igual: as leituras são reaproveitadas por ele."""
+    ids = [str(i).lstrip("k") for i in ids]
+    esporte = _ESPORTE.get(ids[0])
+    tipos = TIPOS_VIVO.get(esporte) if esporte in SO_MERCADOS[0] else None
+    return f"{KAMBI}/betoffer/event/{','.join(ids)}.json?lang=en_GB&market=GB" + (f"&type={tipos}" if tipos else "")
+
+
 def _esporte(evento):
     return _NOMES.get(str(evento.get("sport", "")).lower())
 
@@ -549,11 +564,11 @@ def adiantar_odds(cfg, eventos):
     _LOTE.update({i: (agora, {"betOffers": por[i]}) for i in ids if por.get(i)})
 
 
-def kambi_ofertas(evento):
+def kambi_ofertas(evento, url=None):
     """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
     pronto = _no_lote(evento["id"])
     lido = _LOTE.pop(str(evento["id"]), None)
-    d = lido[1] if pronto else _json(_odds_url([str(evento["id"])], _esporte(evento)))
+    d = lido[1] if pronto else _json(url or _odds_url([str(evento["id"])], _esporte(evento)))
     casa, fora = evento.get("homeName"), evento.get("awayName")
     out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": {}, "parciais": {},
            "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}, "btts": {}, "h2h_1t": {}, "spreads_1t": {}}

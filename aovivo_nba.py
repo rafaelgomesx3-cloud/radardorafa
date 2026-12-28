@@ -325,7 +325,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             continue  # teto de entradas por jogo
         try:
             if e["id"] not in ofertas:  # uma consulta por jogo, mesmo com as duas passadas
-                ofertas[e["id"]] = coletor.kambi_ofertas(e)
+                ofertas[e["id"]] = coletor.kambi_ofertas(e, sincronia.url_jogo(e["id"]))
             of = ofertas[e["id"]]
         except Exception:
             coletor.RITMO["falha"] = True

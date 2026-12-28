@@ -55,7 +55,7 @@ class Remontada(unittest.TestCase):
         of = {"h2h": {"Boston Celtics": odd, "Miami Heat": 1.45}, "totals": {}, "spreads": {7.5: {"home": hcp, "away": 2.1}} if hcp else {}, "parciais": {}}
         with mock.patch.object(coletor, "_json", lambda *a, **k: {"events": [ev]}), mock.patch.object(sincronia, "lista_vazia", lambda u: False), mock.patch.object(n, "pinnacle_nba", lambda *a: pin), \
                 mock.patch.dict(n.IDADE_PIN, {"s": 10, "placar": 10}), mock.patch.object(n, "_espn", lambda x: e), mock.patch.object(sincronia, "diferenca", lambda *a: 10), mock.patch.object(sincronia, "adiantar", lambda *a: None), \
-                mock.patch.object(coletor, "kambi_ofertas", lambda x: of), mock.patch.object(acompanhar, "basquete", lambda *a: None), mock.patch.object(n, "quase", lambda *a: None), \
+                mock.patch.object(coletor, "kambi_ofertas", lambda x, url=None: of), mock.patch.object(acompanhar, "basquete", lambda *a: None), mock.patch.object(n, "quase", lambda *a: None), \
                 mock.patch.object(analista, "_get", mock.Mock(side_effect=OSError)), mock.patch.object(n.contexto, "necessidade_nba", lambda t: None):
             return n.checar(CFG, avisados if avisados is not None else [], {})
 

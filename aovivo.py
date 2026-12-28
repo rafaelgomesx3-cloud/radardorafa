@@ -176,7 +176,7 @@ def kambi_totais_ao_vivo(evento_id, foto=False):
 
 def _kambi_totais_ao_vivo(evento_id):
     """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro) e "gols_1t"."""
-    d = coletor._json(f"{coletor.KAMBI}/betoffer/event/{evento_id}.json?lang=en_GB&market=GB")
+    d = coletor._json(sincronia.url_jogo(evento_id))
     out = {"gols": {}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}, "escanteios_time": {}}
     for b in d.get("betOffers", []):
         rot = b.get("criterion", {}).get("label") or ""
@@ -2158,6 +2158,7 @@ def main(minutos):
     minutos = min(minutos, ate / 60) if ate else minutos  # turno que pega o começo da pausa termina nela
     cfg = bot.carregar_config()
     ferias.ATIVO[0] = ferias.GRAVA[0] = cfg.get("ferias_ligas", True)
+    coletor.SO_MERCADOS[0] = tuple(cfg.get("vivo_so_mercados", ()))
     fav, avisados = _ler(FAVORITOS, {}), _ler(AVISADOS, [])
     canto_limite.FAV, canto_limite.PERFIL[0] = fav, perfil_times
     por_jogo_nba = {}

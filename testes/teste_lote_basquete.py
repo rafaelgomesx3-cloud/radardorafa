@@ -62,7 +62,7 @@ def pn(*a): aovivo_nba.IDADE_PIN.update(s=500,placar=500); return {("Boston Celt
 aovivo_nba.quase=lambda *a,**k:None  # não grava a planilha das barradas
 analista._get=lambda *a,**k:(_ for _ in ()).throw(OSError('sem ESPN'))
 aovivo_nba.pinnacle_nba=pn; aovivo_nba._espn=lambda e:None; sincronia.diferenca=lambda *a:500
-coletor.kambi_ofertas=lambda e:{"h2h":{},"totals":{226.5:{"Over":2.05,"Under":1.8}},"spreads":{-5.5:{"home":2.05,"away":1.8}},"parciais":{}}
+coletor.kambi_ofertas=lambda e,url=None:{"h2h":{},"totals":{226.5:{"Over":2.05,"Under":1.8}},"spreads":{-5.5:{"home":2.05,"away":1.8}},"parciais":{}}
 al=aovivo_nba.checar(cfg,[],{}); acompanhar.marcar(al)
 for a,_ in al: print("ALERTA",a["mercado"],a["selecao"],a["odd"],"ev",a["ev"],"idade",a["idade_justa"],a.get("preco_perto"))
 assert al and all(a.get("preco_perto") and a["idade_justa"]<=60 for a,_ in al)

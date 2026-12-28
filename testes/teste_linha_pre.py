@@ -80,7 +80,7 @@ class LinhaPre(unittest.TestCase):
         quase = []
         with mock.patch.object(coletor, "_json", lambda *a, **k: {"events": [ev]}), mock.patch.object(sincronia, "lista_vazia", lambda u: False), mock.patch.object(n, "pinnacle_nba", lambda *a: pin), \
                 mock.patch.dict(n.IDADE_PIN, {"s": 10, "placar": 10}), mock.patch.object(sincronia, "diferenca", lambda *a: 10), mock.patch.object(sincronia, "adiantar", lambda *a: None), \
-                mock.patch.object(coletor, "kambi_ofertas", lambda x: {"h2h": {}, "totals": {}, "spreads": {8.5: {"home": 2.02, "away": 1.8}}, "parciais": {}}), mock.patch.object(acompanhar, "basquete", lambda *a: None), \
+                mock.patch.object(coletor, "kambi_ofertas", lambda x, url=None: {"h2h": {}, "totals": {}, "spreads": {8.5: {"home": 2.02, "away": 1.8}}, "parciais": {}}), mock.patch.object(acompanhar, "basquete", lambda *a: None), \
                 mock.patch.object(n, "quase", lambda av, ch, l, f: quase.append(dict(l, filtro=f))), mock.patch.object(analista, "_get", mock.Mock(side_effect=OSError)), \
                 mock.patch.object(n.contexto, "necessidade_euroleague", lambda t: None), mock.patch.object(nba_perfil, "esperado_time", lambda *a, **k: 20.0), mock.patch.object(nba_perfil, "q4_info", lambda *a: None):
             al = n.checar(cfg, [], {}, "euroleague")
