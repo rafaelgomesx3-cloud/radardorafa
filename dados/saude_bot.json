@@ -211,34 +211,38 @@
    "poupadas": 0
   },
   "Unibet (Kambi)": {
-   "ok": 18,
+   "ok": 24,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "lista tênis": 1,
-    "agenda futebol": 12,
-    "agenda basquete": 2,
-    "odds em pacote": 2,
-    "odds basquete": 1
+    "lista tênis": 2,
+    "agenda futebol": 13,
+    "agenda basquete": 3,
+    "odds em pacote": 4,
+    "odds basquete": 2
    }
   },
   "Pinnacle": {
-   "ok": 4,
+   "ok": 8,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "ESPN": {
-   "ok": 9,
+   "ok": 22,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "tabela": 1,
-    "calendário do mês": 8
+    "tabela": 3,
+    "calendário do mês": 10,
+    "placar do dia": 2,
+    "ficha do jogo": 1,
+    "times": 6
    },
-   "do_disco": 2
+   "do_disco": 10,
+   "repetidas": 4
   }
  }
 }

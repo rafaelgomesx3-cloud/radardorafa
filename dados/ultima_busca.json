@@ -1,10 +1,376 @@
 {
  "atualizado": "2026-12-28T09:01:54.978961+00:00",
  "demo": false,
- "eventos_analisados": 0,
+ "eventos_analisados": 7,
  "esportes": [],
- "apostas": [],
+ "apostas": [
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Phoenix Suns x Golden State Warriors",
+   "inicio": "2026-12-29T02:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754265",
+   "sport_key": "basketball_nba",
+   "casa_time": "Phoenix Suns",
+   "fora_time": "Golden State Warriors",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Phoenix Suns Over 113.5",
+   "odd": 1.83,
+   "odd_justa": 1.787,
+   "prob": 0.5597,
+   "ev": 0.0243,
+   "stake": 73.12,
+   "stake_pct": 0.0073,
+   "unidades": 0.73,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Phoenix Suns Over 113.5": 1.763,
+     "Phoenix Suns Under 113.5": 2.1
+    },
+    "prob_justa": {
+     "Phoenix Suns Over 113.5": 0.5597,
+     "Phoenix Suns Under 113.5": 0.4403
+    },
+    "melhores": {
+     "Phoenix Suns Over 113.5": {
+      "odd": 1.83,
+      "casa": "Unibet (Kambi)"
+     },
+     "Phoenix Suns Under 113.5": {
+      "odd": 1.91,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 116.2,
+     "prob_over_perfil": 0.5928
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0017,
+   "analise": {
+    "p_mercado": 0.5455,
+    "p_modelo": null,
+    "p_final": 0.5455,
+    "ev_ajustado": -0.0017,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Phoenix Suns: 2026-12-19 W 119-113 fora vs Milwaukee Bucks; 2026-12-20 W 105-96 fora vs Memphis Grizzlies; 2026-12-22 W 119-113 fora vs Minnesota Timberwolves; 2026-12-24 L 111-82 casa vs Indiana Pacers; 2026-12-27 L 117-109 fora vs Dallas Mavericks",
+     "Golden State Warriors: 2026-12-21 W 116-101 fora vs Milwaukee Bucks; 2026-12-23 L 128-118 casa vs Dallas Mavericks; 2026-12-24 L 114-109 fora vs LA Clippers; 2026-12-26 L 116-108 casa vs Denver Nuggets; 2026-12-28 W 105-104 casa vs Minnesota Timberwolves"
+    ],
+    "tabela": [
+     "Golden State: ?º, ? pts em ? jogos, saldo ?",
+     "Phoenix: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Phoenix Suns: Dillon Brooks - Out (Knee)",
+     "Phoenix Suns: Koa Peat - Out (Ankle)",
+     "Phoenix Suns: Mark Williams - Out (Shoulder)",
+     "Golden State Warriors: Draymond Green - Out (Rest)",
+     "Golden State Warriors: De'Anthony Melton - Out (Knee)",
+     "Golden State Warriors: Al Horford - Out (Rest)",
+     "Golden State Warriors: Stephen Curry - Out (Knee)",
+     "Golden State Warriors: Moses Moody - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Phoenix Suns: 11º no Western Conf. (15-16, 31/82 jogos) - brigando pelo play-in (0.5 jogo(s) do 10º)",
+     "Golden State Warriors: 10º no Western Conf. (16-16, 32/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Phoenix Suns: ritmo ~99.0 posses/jogo | ataque 113.1 pts/100 posses | defesa 114.9 sofridos/100 | saldo -1.8/100 | eFG 54.1% | TS 57.5% | 3PT 36.1% | perdas 13.4% das posses | reb. ofensivos 11.6 | lances livres tentados 22.2/jogo",
+     "Golden State Warriors: ritmo ~100.4 posses/jogo | ataque 112.6 pts/100 posses | defesa 113.0 sofridos/100 | saldo -0.4/100 | eFG 54.0% | TS 57.9% | 3PT 35.8% | perdas 15.8% das posses | reb. ofensivos 13.1 | lances livres tentados 23.5/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Phoenix Suns 99.0 x Golden State Warriors 100.4; ritmo médio) -> projeção Phoenix Suns 113 x 113 Golden State Warriors = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Phoenix Suns: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Golden State Warriors: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Phoenix Suns (mandante): 15-16 | em casa 7-9 | fora 8-7 | últimos 10 5-5 | sequência L2 | 111.9 feitos x 113.7 sofridos | posição para playoffs 11",
+     "Golden State Warriors (visitante): 16-16 | em casa 11-4 | fora 5-12 | últimos 10 4-6 | sequência W1 | 112.8 feitos x 113.5 sofridos | posição para playoffs 10"
+    ],
+    "basq_principais": [
+     "Phoenix Suns: Devin Booker (26.6 pontos; 4.9 assistências), Dillon Brooks (17.3 pontos), Miles Bridges (6.5 rebotes)",
+     "Golden State Warriors: Yaxel Lendeborg (18.2 pontos; 7.2 rebotes), Brandin Podziemski (17.2 pontos), Draymond Green (5.9 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 68% x visitante 32% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-25: Phoenix Suns 131 x Golden State Warriors 122",
+     "2026-11-03: Golden State Warriors 116 x Phoenix Suns 113"
+    ],
+    "basq_quartos": [
+     "Phoenix Suns (em casa, 16 jogos): marca Q1 28.5 Q2 27.8 Q3 28.9 Q4 26.7 | sofre Q1 28.1 Q2 28.9 Q3 30.1 Q4 27.4 | melhor quarto Q1 (+0.4 de saldo), pior Q3 (-1.2) | 1º tempo 56.3 x 2º tempo 55.6 pts (liga: 56.3 x 55.7)",
+     "Golden State Warriors (fora, 17 jogos): marca Q1 22.7 Q2 27.6 Q3 29.8 Q4 29.4 | sofre Q1 31.5 Q2 27.2 Q3 31.6 Q4 28.4 | melhor quarto Q4 (+1.0 de saldo), pior Q1 (-8.8) | 1º tempo 50.3 x 2º tempo 59.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Phoenix Suns, últimos 10: 5V, ritmo 98.0 (temporada 99.7), ataque 113.3 (111.9), defesa 116.2 (113.7) por 100 posses, eFG 53.4% (sofre 55.6%), total médio 225.0 pts",
+     "Golden State Warriors, últimos 10: 4V, ritmo 100.9 (temporada 100.9), ataque 115.0 (111.4), defesa 115.4 (112.1) por 100 posses, eFG 55.7% (sofre 56.7%), total médio 232.6 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [28/12 | Yahoo Sports] Injury Update: Steph Curry suffers hyperextended knee, ruled out vs. Suns",
+     "[média] [28/12 | Sports Illustrated] Dillon Brooks Headlines First Suns-Warriors Injury Report",
+     "[média] [26/12 | Sports Illustrated] Will Mavericks Guard Kyrie Irving Return Against the Phoenix Suns?",
+     "[alta] [28/12 | The New York Times] Steph Curry hyperextends knee vs. Timberwolves, to get MRI and won’t travel to Phoenix",
+     "[alta] [27/12 | Reuters] NBA roundup: Cooper Flagg rings up 41 points as Mavs rally past Suns",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do Golden State Warriors 2026-27",
+     "[média] [28/12 | A Bola] NBA: Warriors ganham na reta final mas perdem Stephen Curry",
+     "[alta] [26/12 | ESPN Brasil] Jokic anota triplo-duplo, ofusca Gui Santos, e Nuggets vencem Warriors na rodada de Natal da NBA",
+     "[alta] [25/12 | ESPN Brasil] Nuggets 116-108 Warriors (26 de dez, 2026) Placar final",
+     "[alta] [24/12 | ESPN Brasil] Nuggets x Warriors: onde assistir ao vivo, horário e palpite do encontro Jokic x Curry"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Múltiplos titulares importantes fora (Curry, Green, Brooks) – fontes alta e média",
+      "Warriors em back‑to‑back, fadiga – fonte alta",
+      "Pace do jogo ~99.7 posses, ritmo moderado – fonte alta"
+     ],
+     "analise": "Os Suns têm leve vantagem em casa, mas ambos os times perderam principais pontuadores, especialmente Curry e Green dos Warriors. O ritmo moderado e a fadiga dos Warriors reduzem a probabilidade de um total alto. Assim, as linhas de Over não apresentam valor.",
+     "desfalques": {
+      "Phoenix Suns": [
+       "Dillon Brooks",
+       "Koa Peat",
+       "Mark Williams"
+      ],
+      "Golden State Warriors": [
+       "Stephen Curry",
+       "Draymond Green",
+       "De'Anthony Melton",
+       "Al Horford",
+       "Moses Moody"
+      ]
+     },
+     "desfalques_principais": {
+      "Phoenix Suns": [
+       "Dillon Brooks"
+      ],
+      "Golden State Warriors": [
+       "Draymond Green"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "golden state warriors",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.83,
+     "prob_final": 0.545,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-28T10:16:46.319806+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Phoenix Suns x Golden State Warriors",
+   "inicio": "2026-12-29T02:00:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028754265",
+   "sport_key": "basketball_nba",
+   "casa_time": "Phoenix Suns",
+   "fora_time": "Golden State Warriors",
+   "origem": "coletor",
+   "mercado": "pontos_time",
+   "selecao": "Phoenix Suns Over 116.5",
+   "odd": 2.28,
+   "odd_justa": 2.232,
+   "prob": 0.448,
+   "ev": 0.0215,
+   "stake": 42.04,
+   "stake_pct": 0.0042,
+   "unidades": 0.42,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Phoenix Suns Over 116.5": 2.21,
+     "Phoenix Suns Under 116.5": 1.689
+    },
+    "prob_justa": {
+     "Phoenix Suns Over 116.5": 0.448,
+     "Phoenix Suns Under 116.5": 0.552
+    },
+    "melhores": {
+     "Phoenix Suns Over 116.5": {
+      "odd": 2.28,
+      "casa": "Unibet (Kambi)"
+     },
+     "Phoenix Suns Under 116.5": {
+      "odd": 1.58,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 116.2,
+     "prob_over_perfil": 0.4896
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0187,
+   "analise": {
+    "p_mercado": 0.4302,
+    "p_modelo": null,
+    "p_final": 0.4302,
+    "ev_ajustado": -0.0191,
+    "selo": "descartada",
+    "fonte": "ESPN (basketball/nba)",
+    "ultimos_5": [
+     "Phoenix Suns: 2026-12-19 W 119-113 fora vs Milwaukee Bucks; 2026-12-20 W 105-96 fora vs Memphis Grizzlies; 2026-12-22 W 119-113 fora vs Minnesota Timberwolves; 2026-12-24 L 111-82 casa vs Indiana Pacers; 2026-12-27 L 117-109 fora vs Dallas Mavericks",
+     "Golden State Warriors: 2026-12-21 W 116-101 fora vs Milwaukee Bucks; 2026-12-23 L 128-118 casa vs Dallas Mavericks; 2026-12-24 L 114-109 fora vs LA Clippers; 2026-12-26 L 116-108 casa vs Denver Nuggets; 2026-12-28 W 105-104 casa vs Minnesota Timberwolves"
+    ],
+    "tabela": [
+     "Golden State: ?º, ? pts em ? jogos, saldo ?",
+     "Phoenix: ?º, ? pts em ? jogos, saldo ?"
+    ],
+    "lesoes": [
+     "Phoenix Suns: Dillon Brooks - Out (Knee)",
+     "Phoenix Suns: Koa Peat - Out (Ankle)",
+     "Phoenix Suns: Mark Williams - Out (Shoulder)",
+     "Golden State Warriors: Draymond Green - Out (Rest)",
+     "Golden State Warriors: De'Anthony Melton - Out (Knee)",
+     "Golden State Warriors: Al Horford - Out (Rest)",
+     "Golden State Warriors: Stephen Curry - Out (Knee)",
+     "Golden State Warriors: Moses Moody - Out (Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Phoenix Suns: 11º no Western Conf. (15-16, 31/82 jogos) - brigando pelo play-in (0.5 jogo(s) do 10º)",
+     "Golden State Warriors: 10º no Western Conf. (16-16, 32/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+    ],
+    "basq_eficiencia": [
+     "Phoenix Suns: ritmo ~99.0 posses/jogo | ataque 113.1 pts/100 posses | defesa 114.9 sofridos/100 | saldo -1.8/100 | eFG 54.1% | TS 57.5% | 3PT 36.1% | perdas 13.4% das posses | reb. ofensivos 11.6 | lances livres tentados 22.2/jogo",
+     "Golden State Warriors: ritmo ~100.4 posses/jogo | ataque 112.6 pts/100 posses | defesa 113.0 sofridos/100 | saldo -0.4/100 | eFG 54.0% | TS 57.9% | 3PT 35.8% | perdas 15.8% das posses | reb. ofensivos 13.1 | lances livres tentados 23.5/jogo",
+     "PACE do jogo: ~99.7 posses projetadas (Phoenix Suns 99.0 x Golden State Warriors 100.4; ritmo médio) -> projeção Phoenix Suns 113 x 113 Golden State Warriors = 226 pts (ataque de um x defesa do outro, por posse)"
+    ],
+    "basq_descanso": [
+     "Phoenix Suns: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
+     "Golden State Warriors: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
+    ],
+    "basq_contexto": [
+     "Phoenix Suns (mandante): 15-16 | em casa 7-9 | fora 8-7 | últimos 10 5-5 | sequência L2 | 111.9 feitos x 113.7 sofridos | posição para playoffs 11",
+     "Golden State Warriors (visitante): 16-16 | em casa 11-4 | fora 5-12 | últimos 10 4-6 | sequência W1 | 112.8 feitos x 113.5 sofridos | posição para playoffs 10"
+    ],
+    "basq_principais": [
+     "Phoenix Suns: Devin Booker (26.6 pontos; 4.9 assistências), Dillon Brooks (17.3 pontos), Miles Bridges (6.5 rebotes)",
+     "Golden State Warriors: Yaxel Lendeborg (18.2 pontos; 7.2 rebotes), Brandin Podziemski (17.2 pontos), Draymond Green (5.9 assistências)"
+    ],
+    "basq_bpi": [
+     "Modelo BPI da ESPN: mandante 68% x visitante 32% de vitória"
+    ],
+    "basq_h2h": [
+     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
+     "2026-10-25: Phoenix Suns 131 x Golden State Warriors 122",
+     "2026-11-03: Golden State Warriors 116 x Phoenix Suns 113"
+    ],
+    "basq_quartos": [
+     "Phoenix Suns (em casa, 16 jogos): marca Q1 28.5 Q2 27.8 Q3 28.9 Q4 26.7 | sofre Q1 28.1 Q2 28.9 Q3 30.1 Q4 27.4 | melhor quarto Q1 (+0.4 de saldo), pior Q3 (-1.2) | 1º tempo 56.3 x 2º tempo 55.6 pts (liga: 56.3 x 55.7)",
+     "Golden State Warriors (fora, 17 jogos): marca Q1 22.7 Q2 27.6 Q3 29.8 Q4 29.4 | sofre Q1 31.5 Q2 27.2 Q3 31.6 Q4 28.4 | melhor quarto Q4 (+1.0 de saldo), pior Q1 (-8.8) | 1º tempo 50.3 x 2º tempo 59.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Phoenix Suns, últimos 10: 5V, ritmo 98.0 (temporada 99.7), ataque 113.3 (111.9), defesa 116.2 (113.7) por 100 posses, eFG 53.4% (sofre 55.6%), total médio 225.0 pts",
+     "Golden State Warriors, últimos 10: 4V, ritmo 100.9 (temporada 100.9), ataque 115.0 (111.4), defesa 115.4 (112.1) por 100 posses, eFG 55.7% (sofre 56.7%), total médio 232.6 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [28/12 | Yahoo Sports] Injury Update: Steph Curry suffers hyperextended knee, ruled out vs. Suns",
+     "[média] [28/12 | Sports Illustrated] Dillon Brooks Headlines First Suns-Warriors Injury Report",
+     "[média] [26/12 | Sports Illustrated] Will Mavericks Guard Kyrie Irving Return Against the Phoenix Suns?",
+     "[alta] [28/12 | The New York Times] Steph Curry hyperextends knee vs. Timberwolves, to get MRI and won’t travel to Phoenix",
+     "[alta] [27/12 | Reuters] NBA roundup: Cooper Flagg rings up 41 points as Mavs rally past Suns",
+     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do Golden State Warriors 2026-27",
+     "[média] [28/12 | A Bola] NBA: Warriors ganham na reta final mas perdem Stephen Curry",
+     "[alta] [26/12 | ESPN Brasil] Jokic anota triplo-duplo, ofusca Gui Santos, e Nuggets vencem Warriors na rodada de Natal da NBA",
+     "[alta] [25/12 | ESPN Brasil] Nuggets 116-108 Warriors (26 de dez, 2026) Placar final",
+     "[alta] [24/12 | ESPN Brasil] Nuggets x Warriors: onde assistir ao vivo, horário e palpite do encontro Jokic x Curry"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Múltiplos titulares importantes fora (Curry, Green, Brooks) – fontes alta e média",
+      "Warriors em back‑to‑back, fadiga – fonte alta",
+      "Pace do jogo ~99.7 posses, ritmo moderado – fonte alta"
+     ],
+     "analise": "Os Suns têm leve vantagem em casa, mas ambos os times perderam principais pontuadores, especialmente Curry e Green dos Warriors. O ritmo moderado e a fadiga dos Warriors reduzem a probabilidade de um total alto. Assim, as linhas de Over não apresentam valor.",
+     "desfalques": {
+      "Phoenix Suns": [
+       "Dillon Brooks",
+       "Koa Peat",
+       "Mark Williams"
+      ],
+      "Golden State Warriors": [
+       "Stephen Curry",
+       "Draymond Green",
+       "De'Anthony Melton",
+       "Al Horford",
+       "Moses Moody"
+      ]
+     },
+     "desfalques_principais": {
+      "Phoenix Suns": [
+       "Dillon Brooks"
+      ],
+      "Golden State Warriors": [
+       "Draymond Green"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "golden state warriors",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.28,
+     "prob_final": 0.38,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "Stephen Curry (out), Draymond Green (out), Dillon Brooks (out) – fontes alta/média",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-28T10:16:46.319828+00:00",
+    "com_escalacao": false
+   }
+  }
+ ],
  "cota_restante": "162",
  "cota_usada": "338",
- "erros": []
+ "erros": [],
+ "analista": {
+  "rodou": "2026-12-28T10:16:34.051878+00:00",
+  "revisao": true,
+  "analisadas": 2,
+  "confirmadas": 0,
+  "descartadas": 2
+ }
 }
