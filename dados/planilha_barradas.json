@@ -11557,5 +11557,57 @@
    ]
   },
   "confirmacao": "jogo fora da The Odds API"
+ },
+ {
+  "detectada": "2026-12-28T20:07:30.399239+00:00",
+  "inicio": "2026-12-28T18:46:00Z",
+  "esporte": "Futebol",
+  "liga": "Primeira Liga",
+  "sport_key": "soccer_portugal_primeira_liga",
+  "evento_id": "k1028239143",
+  "jogo": "Gil Vicente x Arouca",
+  "casa_time": "Gil Vicente",
+  "fora_time": "Arouca",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.5,
+  "odd_justa": 1.451,
+  "ev": 0.0337,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 61,
+  "placar_alerta": "1 x 1",
+  "idade_justa": 426,
+  "momento": "Momento (últimos 10 min): Gil Vicente: 3 chutes, 0 no gol, 3 escanteios | Arouca: 2 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 5.0,
+   "gol": 0,
+   "cantos": 4
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    55.2,
+    44.8
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    3.0,
+    2.0
+   ],
+   "posse_jogo": [
+    45.0,
+    55.0
+   ]
+  }
  }
 ]
