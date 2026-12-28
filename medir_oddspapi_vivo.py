@@ -78,8 +78,10 @@ def main():
         for x in sorted(ao_vivo(j, mapa, agora), key=lambda x: (x[1], x[5] if x[5] is not None else 9e9)):
             print("   {:22} {:14} {} linha(s) | menor: over {} a {} | última mudança há {} s".format(*x), flush=True)
     for t in ts:
-        fim = [j for j in ler("fixtures", tournamentId=t, statusId=2, **{"from": (agora - timedelta(days=4)).strftime("%Y-%m-%dT%H:%M:%SZ")}) if j.get("hasOdds") is not False]
-        print(f"\nTERMINADOS no campeonato {t}: {len(fim)}", flush=True)
+        fmt = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+        todos = ler("fixtures", tournamentId=t, **{"from": fmt(agora - timedelta(days=4)), "to": fmt(agora)})
+        fim = [j for j in todos if j.get("statusId") == 2]
+        print(f"\nCAMPEONATO {t}, 4 dias: {len(todos)} jogos, {len(fim)} terminados; marcados com odds: {sum(bool(j.get('hasOdds')) for j in fim)}", flush=True)
         for j in sorted(fim, key=lambda j: j["startTime"])[-2:]:
             r = ler("historical-odds", fixtureId=j["fixtureId"], bookmakers=HIST)
             h = historico(r, mapa, oddspapi._ini(j.get("trueStartTime") or j["startTime"]))
