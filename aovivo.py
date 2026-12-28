@@ -2148,7 +2148,8 @@ def despachar(cfg, al, avisados):
             print(f"pontos contra o pré-jogo ({contra['selecao']}), folga de {linha['folga']}, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
             try:
                 aovivo_nba.quase(avisados, f"contrapre|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha,
-                                 "pontos contra o pré-jogo, folga pequena")
+                                 "pontos contra o pré-jogo, folga pequena" if linha["folga"] < cfg.get("aovivo_contra_pre_folga", 5)
+                                 else "pontos contra o pré-jogo, folga boa (sombra)")
             except Exception as ex:
                 print(f"quase entrada: {ex}", flush=True)
             continue

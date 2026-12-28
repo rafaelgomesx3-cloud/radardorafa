@@ -62,6 +62,28 @@ class Conflitos(unittest.TestCase):
         for folga, forte in ((1, False), (5, True)):                       # exceção mantida pelo usuário (28/12/2026): com folga, sai com aviso
             a = x("totals", "Over 231.5", folga=folga, quartos=1)
             self.assertEqual(bot.contra_pontos_pre({}, a, [pre]), (pre, forte))
+            self.assertEqual(bot.contra_pontos_pre({"aovivo_contra_pre_sombra": True}, a, [pre]), (pre, False))
+
+    def test_basquete_contra_o_pre_em_sombra(self):
+        """Até 15/01/2027 só anota, com filtro próprio para medir (pedido do usuário, 28/12/2026)."""
+        import json
+        import tempfile
+        from pathlib import Path
+        import aovivo
+        import aovivo_nba
+        real = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
+        self.assertTrue(real["aovivo_contra_pre_sombra"])
+        x = lambda m, s, **k: dict(ap(m, s, "Toronto Raptors", "Houston Rockets", "Basquete", tipo="Total de pontos", liga="NBA", sport_key="basketball_nba", odd=1.9, odd_justa=1.8,
+                                 ev=0.055, stake=100, stake_pct=0.01, detectada="2026-12-28T20:30:00+00:00", lucro=0.0, lucro_unidade=0.0, **k), casa="x", placar="", momento="")
+        pre = x("pontos_time", "Houston Rockets Under 114.5", minuto=None)
+        for sombra, folga, aberta, sai, filtro in ((True, 12, [pre], 0, ["pontos contra o pré-jogo, folga boa (sombra)"]), (True, 2, [pre], 0, ["pontos contra o pré-jogo, folga pequena"]),
+                                                   (True, 12, [], 1, []), (False, 12, [pre], 1, [])):
+            env, notas = [], []
+            with tempfile.TemporaryDirectory() as t, mock.patch.multiple(aovivo, PLAN_AV=Path(t) / "a.json", PLAN_AV_CSV=Path(t) / "a.csv", AVISADOS=Path(t) / "v.json"), \
+                    mock.patch.object(aovivo_nba, "quase", lambda av, ch, l, f: notas.append(f)), mock.patch.object(bot, "ler_planilha", lambda: aberta), \
+                    mock.patch.object(bot, "enviar", lambda c, l, push=None: env.append(l)):
+                saiu = aovivo.despachar(dict(real, aovivo_contra_pre_sombra=sombra), [(x("totals", "Over 231.5", minuto="Q2 5:00", folga=folga, quartos=1.5), [("m", True)])], [])
+            self.assertEqual((len(saiu), len(env), notas), (sai, sai, filtro), (sombra, folga))
 
     def test_encerrada_ou_de_outro_jogo_nao_conta(self):
         a = ap("h2h", "Manchester City")

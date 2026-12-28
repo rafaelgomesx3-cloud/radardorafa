@@ -810,7 +810,8 @@ def contra_pontos_pre(cfg, a, pre):
         try:
             if (p.get("resultado") == "pendente" and p.get("esporte") == "Basquete" and tipo_basquete(p) == "pontos" and chave_jogo(p) == chave_jogo(a)
                     and direcao(p) != direcao(a) and (a.get("quartos") or 0) < fim(p["mercado"])):
-                return p, a["folga"] >= cfg.get("aovivo_contra_pre_folga", 5)
+                # em sombra até 15/01/2027 (pedido do usuário, 28/12/2026): nem com folga alerta, só anota
+                return p, a["folga"] >= cfg.get("aovivo_contra_pre_folga", 5) and not cfg.get("aovivo_contra_pre_sombra", False)
         except Exception:
             continue
     return None, True
