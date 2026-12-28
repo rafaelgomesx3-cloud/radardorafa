@@ -26,14 +26,21 @@ def _mais(campo):
     fonte_stats._mais("NBA " + campo)
 
 
+def _segundos(txt):
+    """Relógio do quarto em segundos: "10:28", ou "25.2" no último minuto (visto em 27/12/2026). "35'" é outra coisa (minuto do jogo): ValueError."""
+    a, sep, b = str(txt or "").rpartition(":")
+    if not sep and "." not in b:
+        raise ValueError(txt)
+    return (int(a) * 60 if sep else 0) + float(b)
+
+
 def lances(d):
     """[(minutos jogados, casa, fora)] da ficha. O quarto não vem escrito: vira quando o relógio sobe de volta. Lista vazia se não der para confiar
     (não começa no início do jogo)."""
     q, ant, out = 1, None, []
     for x in (d or {}).get("commentary") or []:
         try:
-            a, b = str(x.get("minute") or "").split(":")
-            seg = int(a) * 60 + float(b)
+            seg = _segundos(x.get("minute"))
             c, f = map(int, str(x.get("scoreLine") or "").split("-"))
         except ValueError:
             continue
@@ -143,13 +150,14 @@ def ler(cfg, e, dec, pc, pf):
     if espera is not None and not j["tarefa"] and not sportsapi.em_descanso() and agora - j["pedido"] >= espera:
         j["pedido"], j["tarefa"] = agora, _EXEC.submit(_buscar, j, dict(e))
     if j["tarefa"]:
-        try:  # espera pouco: se demorar, a resposta fica para a próxima volta
-            d, j["tarefa"] = j["tarefa"].result(cfg.get("stats_nba_espera_seg", 6)), None
+        try:  # com o dado em mãos não espera nada; sem ele, espera pouco. Se demorar, a resposta fica para a próxima volta
+            d, j["tarefa"] = j["tarefa"].result(0 if r else cfg.get("stats_nba_espera_seg", 6)), None
             _guardar(j, d, e)
             faltava, r = not r, r or _tres_min(i, j, dec, pc, pf)
             j["vazias"] = j["vazias"] + 1 if faltava and not r else 0
         except Demorou:
-            _mais("ficha demorou: ficou para a volta seguinte")
+            if not r:
+                _mais("ficha demorou: ficou para a volta seguinte")
         except Exception as ex:
             j["tarefa"] = None
             print(f"SportsAPI (NBA): {type(ex).__name__} {ex}", flush=True)

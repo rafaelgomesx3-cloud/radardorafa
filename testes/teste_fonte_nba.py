@@ -178,6 +178,22 @@ class NBA(unittest.TestCase):
         nba.PONTOS[9] = [(27, 54, 36), (30, 60, 40)]
         self.assertEqual(self.ler()["fonte"], "placar")
 
+    def test_ultimo_minuto_do_quarto(self):
+        """No último minuto o relógio vem "25.2", sem os dois pontos: o lance não pode se perder, nem virar quarto novo."""
+        c = [("12:00", "0-0"), ("1:05", "20-18"), ("25.2", "24-18"), ("0.0", "26-18"), ("11:40", "26-20"), ("35'", "99-99")]
+        ls = fn.lances({"commentary": [{"minute": m, "scoreLine": s} for m, s in c]})
+        self.assertEqual([x[1:] for x in ls], [(0, 0), (20, 18), (24, 18), (26, 18), (26, 20)])
+        self.assertAlmostEqual(ls[2][0], 12 - 25.2 / 60)
+        self.assertAlmostEqual(ls[-1][0], 12 + 20 / 60)
+
+    def test_com_o_dado_em_maos_nao_espera(self):
+        esperas = []
+        with mock.patch.object(fn, "_EXEC", mock.Mock(submit=lambda f, *a: mock.Mock(result=lambda s=None: esperas.append(s) or ficha()))):
+            self.ler()
+            self.t += 241
+            self.ler()
+        self.assertEqual(esperas, [6, 0])
+
     def test_botao_desligado(self):
         self.assertTrue(fn.ligado(CFG))
         self.assertFalse(fn.ligado(dict(CFG, stats_fonte="espn")))
