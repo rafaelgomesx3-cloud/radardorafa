@@ -38,7 +38,6 @@ LIGAS = [
     ("Süper Lig", 2592, "football/turkey/super_lig", "soccer_turkey_super_league", "T1"),
     ("Premiership (Escócia)", 2421, "football/scotland/scottish_premiership", "soccer_spl", "SC0"),
     ("Brasileirão Série A", 1834, "football/brazil/brasileirao_serie_a", "soccer_brazil_campeonato", None),
-    ("Brasileirão Série B", 1835, "football/brazil/brasileirao_serie_b", "soccer_brazil_serie_b", None),
     ("Liga Profesional (Argentina)", 210697, "football/argentina/liga_profesional", "soccer_argentina_primera_division", None),
     ("MLS", 2663, "football/usa/mls", "soccer_usa_mls", None),
     ("Liga MX", 2242, "football/mexico/liga_mx", "soccer_mexico_ligamx", None),
