@@ -4186,5 +4186,51 @@
   "aceita_nova": true,
   "regra_proj": "nova",
   "extra": false
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2026-12-28T00:22:07.877407+00:00",
+  "inicio": "2026-12-28T00:10:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k1028754323",
+  "jogo": "San Antonio Spurs x Atlanta Hawks",
+  "casa_time": "San Antonio Spurs",
+  "fora_time": "Atlanta Hawks",
+  "tipo": "Total de pontos",
+  "mercado": "totals",
+  "selecao": "Over 206.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.86,
+  "odd_justa": 1.783,
+  "ev": 0.0432,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": "falta/tempo técnico · Q1 4:40",
+  "placar_alerta": "15 x 9",
+  "idade_justa": 42,
+  "placar_pin": "igual",
+  "momento": "Ritmo: 157 pts/48min no jogo | projeção final San Antonio Spurs 108 x 101 Atlanta Hawks = 209 (pontos feitos + perfil por quarto) | San Antonio Spurs costuma fazer 30 no Q1; Atlanta Hawks costuma fazer 31 no Q2 | últimos 3 min: San Antonio Spurs 10 x 5 Atlanta Hawks",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "folga": 2.4,
+  "quartos": 0.61,
+  "proj_atual": [
+   103.0,
+   80.0
+  ],
+  "proj_nova": [
+   107.8,
+   101.1
+  ],
+  "folga_atual": -23.5,
+  "folga_nova": 2.4,
+  "passa_ev": true,
+  "aceita_antiga": false,
+  "aceita_nova": true,
+  "regra_proj": "nova",
+  "extra": false
  }
 ]
