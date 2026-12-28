@@ -1,0 +1,24 @@
+name: Teste do canto limite ao vivo na The Odds API
+
+on:
+  workflow_dispatch:   # só no botão: a The Odds API traz o canto limite com o jogo rolando? (até 12 créditos)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-odds-api-cantos-vivo
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python medir_cantos_vivo_api.py soccer_portugal_primeira_liga
