@@ -1,0 +1,29 @@
+name: Teste da The Odds API ao vivo
+
+on:
+  workflow_dispatch:   # só no botão: a Unibet da The Odds API está atualizada ao vivo? (2 créditos por foto)
+    inputs:
+      fotos:
+        description: "Fotos (2 créditos cada)"
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-odds-api
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          FOTOS: ${{ inputs.fotos }}
+        run: python medir_odds_api.py "$FOTOS"
