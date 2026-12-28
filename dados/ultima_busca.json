@@ -1,364 +1,611 @@
 {
  "atualizado": "2026-12-28T09:01:54.978961+00:00",
  "demo": false,
- "eventos_analisados": 7,
+ "eventos_analisados": 8,
  "esportes": [],
  "apostas": [
   {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Phoenix Suns x Golden State Warriors",
-   "inicio": "2026-12-29T02:00:00Z",
+   "esporte": "Futebol",
+   "liga": "Primeira Liga",
+   "jogo": "FC Porto x Nacional Madeira",
+   "inicio": "2026-12-28T20:45:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754265",
-   "sport_key": "basketball_nba",
-   "casa_time": "Phoenix Suns",
-   "fora_time": "Golden State Warriors",
+   "evento_id": "k1028239229",
+   "sport_key": "soccer_portugal_primeira_liga",
+   "casa_time": "FC Porto",
+   "fora_time": "Nacional Madeira",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Phoenix Suns Over 113.5",
-   "odd": 1.83,
-   "odd_justa": 1.787,
-   "prob": 0.5597,
-   "ev": 0.0243,
-   "stake": 73.12,
-   "stake_pct": 0.0073,
-   "unidades": 0.73,
+   "mercado": "spreads",
+   "selecao": "Nacional Madeira +3",
+   "odd": 1.64,
+   "odd_justa": 1.567,
+   "prob": 0.6381,
+   "ev": 0.0367,
+   "stake": 143.34,
+   "stake_pct": 0.0143,
+   "unidades": 1.43,
    "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Phoenix Suns Over 113.5": 1.763,
-     "Phoenix Suns Under 113.5": 2.1
+     "Nacional Madeira +3": 1.52,
+     "FC Porto -3": 2.62
     },
+    "fator_ev": 0.7892,
     "prob_justa": {
-     "Phoenix Suns Over 113.5": 0.5597,
-     "Phoenix Suns Under 113.5": 0.4403
+     "Nacional Madeira +3": 0.6381,
+     "FC Porto -3": 0.3619
     },
     "melhores": {
-     "Phoenix Suns Over 113.5": {
-      "odd": 1.83,
+     "FC Porto -3": {
+      "odd": 2.08,
       "casa": "Unibet (Kambi)"
      },
-     "Phoenix Suns Under 113.5": {
-      "odd": 1.91,
+     "Nacional Madeira +3": {
+      "odd": 1.64,
       "casa": "Unibet (Kambi)"
      }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 116.2,
-     "prob_over_perfil": 0.5928
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0017,
+   "ev_copia": 0.0229,
    "analise": {
-    "p_mercado": 0.5455,
+    "p_mercado": 0.6381,
     "p_modelo": null,
-    "p_final": 0.5455,
-    "ev_ajustado": -0.0017,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "p_final": 0.6381,
+    "ev_ajustado": 0.0367,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/por.1)",
     "ultimos_5": [
-     "Phoenix Suns: 2026-12-19 W 119-113 fora vs Milwaukee Bucks; 2026-12-20 W 105-96 fora vs Memphis Grizzlies; 2026-12-22 W 119-113 fora vs Minnesota Timberwolves; 2026-12-24 L 111-82 casa vs Indiana Pacers; 2026-12-27 L 117-109 fora vs Dallas Mavericks",
-     "Golden State Warriors: 2026-12-21 W 116-101 fora vs Milwaukee Bucks; 2026-12-23 L 128-118 casa vs Dallas Mavericks; 2026-12-24 L 114-109 fora vs LA Clippers; 2026-12-26 L 116-108 casa vs Denver Nuggets; 2026-12-28 W 105-104 casa vs Minnesota Timberwolves"
+     "FC Porto: 2026-12-05 D 2-2 fora vs Santa Clara; 2026-12-09 W 2-1 fora vs Liverpool; 2026-12-13 W 3-2 casa vs Estrela; 2026-12-17 W 2-0 fora vs Uniao Leiria; 2026-12-21 W 4-3 fora vs FC Famalicao",
+     "C.D. Nacional: 2026-11-08 W 1-0 casa vs Académico de Viseu; 2026-11-27 W 2-1 fora vs Maritimo; 2026-12-05 L 4-0 casa vs Benfica; 2026-12-13 W 1-0 fora vs Casa Pia; 2026-12-20 D 1-1 casa vs Moreirense"
     ],
     "tabela": [
-     "Golden State: ?º, ? pts em ? jogos, saldo ?",
-     "Phoenix: ?º, ? pts em ? jogos, saldo ?"
+     "FC Porto: 1º, 43 pts em 15 jogos, saldo +26",
+     "C.D. Nacional: 11º, 17 pts em 15 jogos, saldo -10"
     ],
-    "lesoes": [
-     "Phoenix Suns: Dillon Brooks - Out (Knee)",
-     "Phoenix Suns: Koa Peat - Out (Ankle)",
-     "Phoenix Suns: Mark Williams - Out (Shoulder)",
-     "Golden State Warriors: Draymond Green - Out (Rest)",
-     "Golden State Warriors: De'Anthony Melton - Out (Knee)",
-     "Golden State Warriors: Al Horford - Out (Rest)",
-     "Golden State Warriors: Stephen Curry - Out (Knee)",
-     "Golden State Warriors: Moses Moody - Out (Knee)"
-    ],
+    "lesoes": [],
     "escalacoes": [],
     "contexto_tabela": [
-     "Phoenix Suns: 11º no Western Conf. (15-16, 31/82 jogos) - brigando pelo play-in (0.5 jogo(s) do 10º)",
-     "Golden State Warriors: 10º no Western Conf. (16-16, 32/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+     "FC Porto: 1º com 43 pts (rodada 15/34) - líder, só 3 pts à frente do 2º",
+     "C.D. Nacional: 11º com 17 pts (rodada 15/34) - meio de tabela"
     ],
-    "basq_eficiencia": [
-     "Phoenix Suns: ritmo ~99.0 posses/jogo | ataque 113.1 pts/100 posses | defesa 114.9 sofridos/100 | saldo -1.8/100 | eFG 54.1% | TS 57.5% | 3PT 36.1% | perdas 13.4% das posses | reb. ofensivos 11.6 | lances livres tentados 22.2/jogo",
-     "Golden State Warriors: ritmo ~100.4 posses/jogo | ataque 112.6 pts/100 posses | defesa 113.0 sofridos/100 | saldo -0.4/100 | eFG 54.0% | TS 57.9% | 3PT 35.8% | perdas 15.8% das posses | reb. ofensivos 13.1 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~99.7 posses projetadas (Phoenix Suns 99.0 x Golden State Warriors 100.4; ritmo médio) -> projeção Phoenix Suns 113 x 113 Golden State Warriors = 226 pts (ataque de um x defesa do outro, por posse)"
+    "mando": [
+     "FC Porto em casa (7 jogos): 2.57 gols feitos e 0.57 sofridos por jogo (no geral 2.53 x 0.80) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 43% dos jogos (marcou em 43%) | 11% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "C.D. Nacional fora de casa (7 jogos): 1.00 gols feitos e 1.43 sofridos por jogo (no geral 1.00 x 1.67) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 0%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "basq_descanso": [
-     "Phoenix Suns: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Golden State Warriors: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Phoenix Suns (mandante): 15-16 | em casa 7-9 | fora 8-7 | últimos 10 5-5 | sequência L2 | 111.9 feitos x 113.7 sofridos | posição para playoffs 11",
-     "Golden State Warriors (visitante): 16-16 | em casa 11-4 | fora 5-12 | últimos 10 4-6 | sequência W1 | 112.8 feitos x 113.5 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Phoenix Suns: Devin Booker (26.6 pontos; 4.9 assistências), Dillon Brooks (17.3 pontos), Miles Bridges (6.5 rebotes)",
-     "Golden State Warriors: Yaxel Lendeborg (18.2 pontos; 7.2 rebotes), Brandin Podziemski (17.2 pontos), Draymond Green (5.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 68% x visitante 32% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
-     "2026-10-25: Phoenix Suns 131 x Golden State Warriors 122",
-     "2026-11-03: Golden State Warriors 116 x Phoenix Suns 113"
-    ],
-    "basq_quartos": [
-     "Phoenix Suns (em casa, 16 jogos): marca Q1 28.5 Q2 27.8 Q3 28.9 Q4 26.7 | sofre Q1 28.1 Q2 28.9 Q3 30.1 Q4 27.4 | melhor quarto Q1 (+0.4 de saldo), pior Q3 (-1.2) | 1º tempo 56.3 x 2º tempo 55.6 pts (liga: 56.3 x 55.7)",
-     "Golden State Warriors (fora, 17 jogos): marca Q1 22.7 Q2 27.6 Q3 29.8 Q4 29.4 | sofre Q1 31.5 Q2 27.2 Q3 31.6 Q4 28.4 | melhor quarto Q4 (+1.0 de saldo), pior Q1 (-8.8) | 1º tempo 50.3 x 2º tempo 59.2 pts (liga: 56.3 x 55.7)"
-    ],
+    "arbitro": [],
     "base_stats": [
-     "Phoenix Suns, últimos 10: 5V, ritmo 98.0 (temporada 99.7), ataque 113.3 (111.9), defesa 116.2 (113.7) por 100 posses, eFG 53.4% (sofre 55.6%), total médio 225.0 pts",
-     "Golden State Warriors, últimos 10: 4V, ritmo 100.9 (temporada 100.9), ataque 115.0 (111.4), defesa 115.4 (112.1) por 100 posses, eFG 55.7% (sofre 56.7%), total médio 232.6 pts"
+     "FC Porto em casa, últimos 10 (liga e copas): gols 2.2x0.8, chutes 17.4x11.1, no gol 6.7x3.6, escanteios 5.8x3.4, faltas 12.5x11.1, posse 51%",
+     "C.D. Nacional fora, últimos 8 (liga e copas): gols 0.88x1.38, chutes 7.3x15.6, no gol 2.6x5.4, escanteios 3.3x7.3, faltas 12.6x12.4, posse 42%"
     ],
-    "xg": [],
+    "xg": [
+     "Porto (últimos 6 jogos): 2.83 gols pró e 1.33 contra por jogo; xG 2.07 pró e 0.72 contra",
+     "Nacional (últimos 6 jogos): 0.83 gols pró e 1.17 contra por jogo; xG 0.73 pró e 0.99 contra"
+    ],
     "elo": [],
     "noticias": [
-     "[média] [28/12 | Yahoo Sports] Injury Update: Steph Curry suffers hyperextended knee, ruled out vs. Suns",
-     "[média] [28/12 | Sports Illustrated] Dillon Brooks Headlines First Suns-Warriors Injury Report",
-     "[média] [26/12 | Sports Illustrated] Will Mavericks Guard Kyrie Irving Return Against the Phoenix Suns?",
-     "[alta] [28/12 | The New York Times] Steph Curry hyperextends knee vs. Timberwolves, to get MRI and won’t travel to Phoenix",
-     "[alta] [27/12 | Reuters] NBA roundup: Cooper Flagg rings up 41 points as Mavs rally past Suns",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do Golden State Warriors 2026-27",
-     "[média] [28/12 | A Bola] NBA: Warriors ganham na reta final mas perdem Stephen Curry",
-     "[alta] [26/12 | ESPN Brasil] Jokic anota triplo-duplo, ofusca Gui Santos, e Nuggets vencem Warriors na rodada de Natal da NBA",
-     "[alta] [25/12 | ESPN Brasil] Nuggets 116-108 Warriors (26 de dez, 2026) Placar final",
-     "[alta] [24/12 | ESPN Brasil] Nuggets x Warriors: onde assistir ao vivo, horário e palpite do encontro Jokic x Curry"
+     "[média] [27/12 | Kicker] Spielschema | AVS Futebol SAD - FC Porto B 2:3 | 16. Spieltag | Liga Portugal 2 Meu Super 2026/27",
+     "[média] [28/12 | Record] «O homem que mudou a história do FC Porto»: dragões celebram aniversário de Pinto da Costa",
+     "[média] [27/12 | Record] AVS-FC Porto B, 2-3: dragões vencem com reviravolta e saem da zona de despromoção",
+     "[média] [27/12 | Record] «Números provam que Farioli não tem razão»: treinador do FC Porto desmentido na teoria dos amarelos",
+     "[média] [27/12 | A Bola] Liga 2: FC Porto B sobrevive a jogo acidentado e sai da zona de despromoção"
     ],
     "parecer": {
      "fatos_chave": [
-      "Múltiplos titulares importantes fora (Curry, Green, Brooks) – fontes alta e média",
-      "Warriors em back‑to‑back, fadiga – fonte alta",
-      "Pace do jogo ~99.7 posses, ritmo moderado – fonte alta"
+      "Porto tem média de 2.57 gols marcados e só 0.57 sofridos em casa (ESPN)",
+      "Nacional tem média de 1.00 gol marcado e 1.43 sofridos fora (ESPN)",
+      "Nenhum desfalque confirmado (ESPN)"
      ],
-     "analise": "Os Suns têm leve vantagem em casa, mas ambos os times perderam principais pontuadores, especialmente Curry e Green dos Warriors. O ritmo moderado e a fadiga dos Warriors reduzem a probabilidade de um total alto. Assim, as linhas de Over não apresentam valor.",
-     "desfalques": {
-      "Phoenix Suns": [
-       "Dillon Brooks",
-       "Koa Peat",
-       "Mark Williams"
-      ],
-      "Golden State Warriors": [
-       "Stephen Curry",
-       "Draymond Green",
-       "De'Anthony Melton",
-       "Al Horford",
-       "Moses Moody"
-      ]
-     },
-     "desfalques_principais": {
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ],
-      "Golden State Warriors": [
-       "Draymond Green"
-      ]
-     },
+     "analise": "Porto domina em casa e tem vantagem técnica clara; Nacional tem dificuldades ofensivas e defensivas fora. Não há ausências relevantes, logo as odds oferecem valor positivo.",
+     "desfalques": {},
+     "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
-      "superior": "golden state warriors",
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "fc porto",
       "importancia": "alta"
      },
-     "odd_analisada": 1.83,
-     "prob_final": 0.545,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "sem valor nesta odd",
+     "odd_analisada": 1.64,
+     "prob_final": 0.638,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.6,
+     "resumo": "Aposta recomendada com EV +4.6%.",
      "fato_contra": "",
-     "confianca": "media"
+     "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-28T10:16:46.319806+00:00",
+    "analisado_em": "2026-12-28T12:39:42.755002+00:00",
     "com_escalacao": false
    }
   },
   {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Phoenix Suns x Golden State Warriors",
-   "inicio": "2026-12-29T02:00:00Z",
+   "esporte": "Futebol",
+   "liga": "Primeira Liga",
+   "jogo": "FC Porto x Nacional Madeira",
+   "inicio": "2026-12-28T20:45:00Z",
    "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1028754265",
-   "sport_key": "basketball_nba",
-   "casa_time": "Phoenix Suns",
-   "fora_time": "Golden State Warriors",
+   "evento_id": "k1028239229",
+   "sport_key": "soccer_portugal_primeira_liga",
+   "casa_time": "FC Porto",
+   "fora_time": "Nacional Madeira",
    "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Phoenix Suns Over 116.5",
-   "odd": 2.28,
-   "odd_justa": 2.232,
-   "prob": 0.448,
-   "ev": 0.0215,
-   "stake": 42.04,
-   "stake_pct": 0.0042,
-   "unidades": 0.42,
+   "mercado": "spreads",
+   "selecao": "Nacional Madeira +2.75",
+   "odd": 1.84,
+   "odd_justa": 1.775,
+   "prob": 0.5634,
+   "ev": 0.0328,
+   "stake": 97.62,
+   "stake_pct": 0.0098,
+   "unidades": 0.98,
    "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Phoenix Suns Over 116.5": 2.21,
-     "Phoenix Suns Under 116.5": 1.689
+     "FC Porto -2.75": 2.19,
+     "Nacional Madeira +2.75": 1.714
     },
+    "fator_ev": 0.8946,
     "prob_justa": {
-     "Phoenix Suns Over 116.5": 0.448,
-     "Phoenix Suns Under 116.5": 0.552
+     "FC Porto -2.75": 0.4366,
+     "Nacional Madeira +2.75": 0.5634
     },
     "melhores": {
-     "Phoenix Suns Over 116.5": {
-      "odd": 2.28,
+     "FC Porto -2.75": {
+      "odd": 1.83,
       "casa": "Unibet (Kambi)"
      },
-     "Phoenix Suns Under 116.5": {
-      "odd": 1.58,
+     "Nacional Madeira +2.75": {
+      "odd": 1.84,
       "casa": "Unibet (Kambi)"
      }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 116.2,
-     "prob_over_perfil": 0.4896
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0187,
+   "ev_copia": 0.0114,
    "analise": {
-    "p_mercado": 0.4302,
+    "p_mercado": 0.5634,
     "p_modelo": null,
-    "p_final": 0.4302,
-    "ev_ajustado": -0.0191,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
+    "p_final": 0.5634,
+    "ev_ajustado": 0.0328,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/por.1)",
     "ultimos_5": [
-     "Phoenix Suns: 2026-12-19 W 119-113 fora vs Milwaukee Bucks; 2026-12-20 W 105-96 fora vs Memphis Grizzlies; 2026-12-22 W 119-113 fora vs Minnesota Timberwolves; 2026-12-24 L 111-82 casa vs Indiana Pacers; 2026-12-27 L 117-109 fora vs Dallas Mavericks",
-     "Golden State Warriors: 2026-12-21 W 116-101 fora vs Milwaukee Bucks; 2026-12-23 L 128-118 casa vs Dallas Mavericks; 2026-12-24 L 114-109 fora vs LA Clippers; 2026-12-26 L 116-108 casa vs Denver Nuggets; 2026-12-28 W 105-104 casa vs Minnesota Timberwolves"
+     "FC Porto: 2026-12-05 D 2-2 fora vs Santa Clara; 2026-12-09 W 2-1 fora vs Liverpool; 2026-12-13 W 3-2 casa vs Estrela; 2026-12-17 W 2-0 fora vs Uniao Leiria; 2026-12-21 W 4-3 fora vs FC Famalicao",
+     "C.D. Nacional: 2026-11-08 W 1-0 casa vs Académico de Viseu; 2026-11-27 W 2-1 fora vs Maritimo; 2026-12-05 L 4-0 casa vs Benfica; 2026-12-13 W 1-0 fora vs Casa Pia; 2026-12-20 D 1-1 casa vs Moreirense"
     ],
     "tabela": [
-     "Golden State: ?º, ? pts em ? jogos, saldo ?",
-     "Phoenix: ?º, ? pts em ? jogos, saldo ?"
+     "FC Porto: 1º, 43 pts em 15 jogos, saldo +26",
+     "C.D. Nacional: 11º, 17 pts em 15 jogos, saldo -10"
     ],
-    "lesoes": [
-     "Phoenix Suns: Dillon Brooks - Out (Knee)",
-     "Phoenix Suns: Koa Peat - Out (Ankle)",
-     "Phoenix Suns: Mark Williams - Out (Shoulder)",
-     "Golden State Warriors: Draymond Green - Out (Rest)",
-     "Golden State Warriors: De'Anthony Melton - Out (Knee)",
-     "Golden State Warriors: Al Horford - Out (Rest)",
-     "Golden State Warriors: Stephen Curry - Out (Knee)",
-     "Golden State Warriors: Moses Moody - Out (Knee)"
-    ],
+    "lesoes": [],
     "escalacoes": [],
     "contexto_tabela": [
-     "Phoenix Suns: 11º no Western Conf. (15-16, 31/82 jogos) - brigando pelo play-in (0.5 jogo(s) do 10º)",
-     "Golden State Warriors: 10º no Western Conf. (16-16, 32/82 jogos) - defendendo o play-in (0.5 jogo(s) sobre o 11º)"
+     "FC Porto: 1º com 43 pts (rodada 15/34) - líder, só 3 pts à frente do 2º",
+     "C.D. Nacional: 11º com 17 pts (rodada 15/34) - meio de tabela"
     ],
-    "basq_eficiencia": [
-     "Phoenix Suns: ritmo ~99.0 posses/jogo | ataque 113.1 pts/100 posses | defesa 114.9 sofridos/100 | saldo -1.8/100 | eFG 54.1% | TS 57.5% | 3PT 36.1% | perdas 13.4% das posses | reb. ofensivos 11.6 | lances livres tentados 22.2/jogo",
-     "Golden State Warriors: ritmo ~100.4 posses/jogo | ataque 112.6 pts/100 posses | defesa 113.0 sofridos/100 | saldo -0.4/100 | eFG 54.0% | TS 57.9% | 3PT 35.8% | perdas 15.8% das posses | reb. ofensivos 13.1 | lances livres tentados 23.5/jogo",
-     "PACE do jogo: ~99.7 posses projetadas (Phoenix Suns 99.0 x Golden State Warriors 100.4; ritmo médio) -> projeção Phoenix Suns 113 x 113 Golden State Warriors = 226 pts (ataque de um x defesa do outro, por posse)"
+    "mando": [
+     "FC Porto em casa (7 jogos): 2.57 gols feitos e 0.57 sofridos por jogo (no geral 2.53 x 0.80) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 43% dos jogos (marcou em 43%) | 11% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "C.D. Nacional fora de casa (7 jogos): 1.00 gols feitos e 1.43 sofridos por jogo (no geral 1.00 x 1.67) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 0%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "basq_descanso": [
-     "Phoenix Suns: último jogo há 2.0 dia(s) | 2 jogo(s) nos últimos 7 dias",
-     "Golden State Warriors: último jogo há 1.0 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Phoenix Suns (mandante): 15-16 | em casa 7-9 | fora 8-7 | últimos 10 5-5 | sequência L2 | 111.9 feitos x 113.7 sofridos | posição para playoffs 11",
-     "Golden State Warriors (visitante): 16-16 | em casa 11-4 | fora 5-12 | últimos 10 4-6 | sequência W1 | 112.8 feitos x 113.5 sofridos | posição para playoffs 10"
-    ],
-    "basq_principais": [
-     "Phoenix Suns: Devin Booker (26.6 pontos; 4.9 assistências), Dillon Brooks (17.3 pontos), Miles Bridges (6.5 rebotes)",
-     "Golden State Warriors: Yaxel Lendeborg (18.2 pontos; 7.2 rebotes), Brandin Podziemski (17.2 pontos), Draymond Green (5.9 assistências)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 68% x visitante 32% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series tied 1-1 (4 jogos previstos)",
-     "2026-10-25: Phoenix Suns 131 x Golden State Warriors 122",
-     "2026-11-03: Golden State Warriors 116 x Phoenix Suns 113"
-    ],
-    "basq_quartos": [
-     "Phoenix Suns (em casa, 16 jogos): marca Q1 28.5 Q2 27.8 Q3 28.9 Q4 26.7 | sofre Q1 28.1 Q2 28.9 Q3 30.1 Q4 27.4 | melhor quarto Q1 (+0.4 de saldo), pior Q3 (-1.2) | 1º tempo 56.3 x 2º tempo 55.6 pts (liga: 56.3 x 55.7)",
-     "Golden State Warriors (fora, 17 jogos): marca Q1 22.7 Q2 27.6 Q3 29.8 Q4 29.4 | sofre Q1 31.5 Q2 27.2 Q3 31.6 Q4 28.4 | melhor quarto Q4 (+1.0 de saldo), pior Q1 (-8.8) | 1º tempo 50.3 x 2º tempo 59.2 pts (liga: 56.3 x 55.7)"
-    ],
+    "arbitro": [],
     "base_stats": [
-     "Phoenix Suns, últimos 10: 5V, ritmo 98.0 (temporada 99.7), ataque 113.3 (111.9), defesa 116.2 (113.7) por 100 posses, eFG 53.4% (sofre 55.6%), total médio 225.0 pts",
-     "Golden State Warriors, últimos 10: 4V, ritmo 100.9 (temporada 100.9), ataque 115.0 (111.4), defesa 115.4 (112.1) por 100 posses, eFG 55.7% (sofre 56.7%), total médio 232.6 pts"
+     "FC Porto em casa, últimos 10 (liga e copas): gols 2.2x0.8, chutes 17.4x11.1, no gol 6.7x3.6, escanteios 5.8x3.4, faltas 12.5x11.1, posse 51%",
+     "C.D. Nacional fora, últimos 8 (liga e copas): gols 0.88x1.38, chutes 7.3x15.6, no gol 2.6x5.4, escanteios 3.3x7.3, faltas 12.6x12.4, posse 42%"
     ],
-    "xg": [],
+    "xg": [
+     "Porto (últimos 6 jogos): 2.83 gols pró e 1.33 contra por jogo; xG 2.07 pró e 0.72 contra",
+     "Nacional (últimos 6 jogos): 0.83 gols pró e 1.17 contra por jogo; xG 0.73 pró e 0.99 contra"
+    ],
     "elo": [],
     "noticias": [
-     "[média] [28/12 | Yahoo Sports] Injury Update: Steph Curry suffers hyperextended knee, ruled out vs. Suns",
-     "[média] [28/12 | Sports Illustrated] Dillon Brooks Headlines First Suns-Warriors Injury Report",
-     "[média] [26/12 | Sports Illustrated] Will Mavericks Guard Kyrie Irving Return Against the Phoenix Suns?",
-     "[alta] [28/12 | The New York Times] Steph Curry hyperextends knee vs. Timberwolves, to get MRI and won’t travel to Phoenix",
-     "[alta] [27/12 | Reuters] NBA roundup: Cooper Flagg rings up 41 points as Mavs rally past Suns",
-     "[alta] [26/12 | ESPN Brasil] Estatísticas da Temporada Regular da NBA do Golden State Warriors 2026-27",
-     "[média] [28/12 | A Bola] NBA: Warriors ganham na reta final mas perdem Stephen Curry",
-     "[alta] [26/12 | ESPN Brasil] Jokic anota triplo-duplo, ofusca Gui Santos, e Nuggets vencem Warriors na rodada de Natal da NBA",
-     "[alta] [25/12 | ESPN Brasil] Nuggets 116-108 Warriors (26 de dez, 2026) Placar final",
-     "[alta] [24/12 | ESPN Brasil] Nuggets x Warriors: onde assistir ao vivo, horário e palpite do encontro Jokic x Curry"
+     "[média] [27/12 | Kicker] Spielschema | AVS Futebol SAD - FC Porto B 2:3 | 16. Spieltag | Liga Portugal 2 Meu Super 2026/27",
+     "[média] [28/12 | Record] «O homem que mudou a história do FC Porto»: dragões celebram aniversário de Pinto da Costa",
+     "[média] [27/12 | Record] AVS-FC Porto B, 2-3: dragões vencem com reviravolta e saem da zona de despromoção",
+     "[média] [27/12 | Record] «Números provam que Farioli não tem razão»: treinador do FC Porto desmentido na teoria dos amarelos",
+     "[média] [27/12 | A Bola] Liga 2: FC Porto B sobrevive a jogo acidentado e sai da zona de despromoção"
     ],
     "parecer": {
      "fatos_chave": [
-      "Múltiplos titulares importantes fora (Curry, Green, Brooks) – fontes alta e média",
-      "Warriors em back‑to‑back, fadiga – fonte alta",
-      "Pace do jogo ~99.7 posses, ritmo moderado – fonte alta"
+      "Porto tem média de 2.57 gols marcados e só 0.57 sofridos em casa (ESPN)",
+      "Nacional tem média de 1.00 gol marcado e 1.43 sofridos fora (ESPN)",
+      "Nenhum desfalque confirmado (ESPN)"
      ],
-     "analise": "Os Suns têm leve vantagem em casa, mas ambos os times perderam principais pontuadores, especialmente Curry e Green dos Warriors. O ritmo moderado e a fadiga dos Warriors reduzem a probabilidade de um total alto. Assim, as linhas de Over não apresentam valor.",
-     "desfalques": {
-      "Phoenix Suns": [
-       "Dillon Brooks",
-       "Koa Peat",
-       "Mark Williams"
-      ],
-      "Golden State Warriors": [
-       "Stephen Curry",
-       "Draymond Green",
-       "De'Anthony Melton",
-       "Al Horford",
-       "Moses Moody"
-      ]
-     },
-     "desfalques_principais": {
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ],
-      "Golden State Warriors": [
-       "Draymond Green"
-      ]
-     },
+     "analise": "Porto domina em casa e tem vantagem técnica clara; Nacional tem dificuldades ofensivas e defensivas fora. Não há ausências relevantes, logo as odds oferecem valor positivo.",
+     "desfalques": {},
+     "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
-      "superior": "golden state warriors",
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "fc porto",
       "importancia": "alta"
      },
-     "odd_analisada": 2.28,
-     "prob_final": 0.38,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "Stephen Curry (out), Draymond Green (out), Dillon Brooks (out) – fontes alta/média",
+     "odd_analisada": 1.84,
+     "prob_final": 0.563,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.81,
+     "resumo": "Aposta recomendada com EV +3.6%.",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-28T12:39:42.755016+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Primeira Liga",
+   "jogo": "FC Porto x Nacional Madeira",
+   "inicio": "2026-12-28T20:45:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028239229",
+   "sport_key": "soccer_portugal_primeira_liga",
+   "casa_time": "FC Porto",
+   "fora_time": "Nacional Madeira",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Nacional Madeira +3.25",
+   "odd": 1.52,
+   "odd_justa": 1.467,
+   "prob": 0.6818,
+   "ev": 0.0325,
+   "stake": 156.26,
+   "stake_pct": 0.0156,
+   "unidades": 1.56,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Nacional Madeira +3.25": 1.421,
+     "FC Porto -3.25": 2.94
+    },
+    "fator_ev": 0.8946,
+    "prob_justa": {
+     "Nacional Madeira +3.25": 0.6818,
+     "FC Porto -3.25": 0.3182
+    },
+    "melhores": {
+     "FC Porto -3.25": {
+      "odd": 2.32,
+      "casa": "Unibet (Kambi)"
+     },
+     "Nacional Madeira +3.25": {
+      "odd": 1.52,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.018,
+   "analise": {
+    "p_mercado": 0.6818,
+    "p_modelo": null,
+    "p_final": 0.6818,
+    "ev_ajustado": 0.0325,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/por.1)",
+    "ultimos_5": [
+     "FC Porto: 2026-12-05 D 2-2 fora vs Santa Clara; 2026-12-09 W 2-1 fora vs Liverpool; 2026-12-13 W 3-2 casa vs Estrela; 2026-12-17 W 2-0 fora vs Uniao Leiria; 2026-12-21 W 4-3 fora vs FC Famalicao",
+     "C.D. Nacional: 2026-11-08 W 1-0 casa vs Académico de Viseu; 2026-11-27 W 2-1 fora vs Maritimo; 2026-12-05 L 4-0 casa vs Benfica; 2026-12-13 W 1-0 fora vs Casa Pia; 2026-12-20 D 1-1 casa vs Moreirense"
+    ],
+    "tabela": [
+     "FC Porto: 1º, 43 pts em 15 jogos, saldo +26",
+     "C.D. Nacional: 11º, 17 pts em 15 jogos, saldo -10"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "FC Porto: 1º com 43 pts (rodada 15/34) - líder, só 3 pts à frente do 2º",
+     "C.D. Nacional: 11º com 17 pts (rodada 15/34) - meio de tabela"
+    ],
+    "mando": [
+     "FC Porto em casa (7 jogos): 2.57 gols feitos e 0.57 sofridos por jogo (no geral 2.53 x 0.80) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 43% dos jogos (marcou em 43%) | 11% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "C.D. Nacional fora de casa (7 jogos): 1.00 gols feitos e 1.43 sofridos por jogo (no geral 1.00 x 1.67) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 0%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "FC Porto em casa, últimos 10 (liga e copas): gols 2.2x0.8, chutes 17.4x11.1, no gol 6.7x3.6, escanteios 5.8x3.4, faltas 12.5x11.1, posse 51%",
+     "C.D. Nacional fora, últimos 8 (liga e copas): gols 0.88x1.38, chutes 7.3x15.6, no gol 2.6x5.4, escanteios 3.3x7.3, faltas 12.6x12.4, posse 42%"
+    ],
+    "xg": [
+     "Porto (últimos 6 jogos): 2.83 gols pró e 1.33 contra por jogo; xG 2.07 pró e 0.72 contra",
+     "Nacional (últimos 6 jogos): 0.83 gols pró e 1.17 contra por jogo; xG 0.73 pró e 0.99 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [27/12 | Kicker] Spielschema | AVS Futebol SAD - FC Porto B 2:3 | 16. Spieltag | Liga Portugal 2 Meu Super 2026/27",
+     "[média] [28/12 | Record] «O homem que mudou a história do FC Porto»: dragões celebram aniversário de Pinto da Costa",
+     "[média] [27/12 | Record] AVS-FC Porto B, 2-3: dragões vencem com reviravolta e saem da zona de despromoção",
+     "[média] [27/12 | Record] «Números provam que Farioli não tem razão»: treinador do FC Porto desmentido na teoria dos amarelos",
+     "[média] [27/12 | A Bola] Liga 2: FC Porto B sobrevive a jogo acidentado e sai da zona de despromoção"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Porto tem média de 2.57 gols marcados e só 0.57 sofridos em casa (ESPN)",
+      "Nacional tem média de 1.00 gol marcado e 1.43 sofridos fora (ESPN)",
+      "Nenhum desfalque confirmado (ESPN)"
+     ],
+     "analise": "Porto domina em casa e tem vantagem técnica clara; Nacional tem dificuldades ofensivas e defensivas fora. Não há ausências relevantes, logo as odds oferecem valor positivo.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "fc porto",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.52,
+     "prob_final": 0.682,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.5,
+     "resumo": "Aposta recomendada com EV +3.7%.",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-28T12:39:42.755022+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Primeira Liga",
+   "jogo": "FC Porto x Nacional Madeira",
+   "inicio": "2026-12-28T20:45:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028239229",
+   "sport_key": "soccer_portugal_primeira_liga",
+   "casa_time": "FC Porto",
+   "fora_time": "Nacional Madeira",
+   "origem": "coletor",
+   "mercado": "gols_time",
+   "selecao": "FC Porto Under 3.5",
+   "odd": 1.62,
+   "odd_justa": 1.57,
+   "prob": 0.6368,
+   "ev": 0.0316,
+   "stake": 127.56,
+   "stake_pct": 0.0128,
+   "unidades": 1.28,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "FC Porto Over 3.5": 2.55,
+     "FC Porto Under 3.5": 1.502
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "FC Porto Over 3.5": 0.3632,
+     "FC Porto Under 3.5": 0.6368
+    },
+    "melhores": {
+     "FC Porto Over 3.5": {
+      "odd": 2.12,
+      "casa": "Unibet (Kambi)"
+     },
+     "FC Porto Under 3.5": {
+      "odd": 1.62,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": 0.0131,
+   "analise": {
+    "p_mercado": 0.6368,
+    "p_modelo": null,
+    "p_final": 0.6368,
+    "ev_ajustado": 0.0316,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/por.1)",
+    "ultimos_5": [
+     "FC Porto: 2026-12-05 D 2-2 fora vs Santa Clara; 2026-12-09 W 2-1 fora vs Liverpool; 2026-12-13 W 3-2 casa vs Estrela; 2026-12-17 W 2-0 fora vs Uniao Leiria; 2026-12-21 W 4-3 fora vs FC Famalicao",
+     "C.D. Nacional: 2026-11-08 W 1-0 casa vs Académico de Viseu; 2026-11-27 W 2-1 fora vs Maritimo; 2026-12-05 L 4-0 casa vs Benfica; 2026-12-13 W 1-0 fora vs Casa Pia; 2026-12-20 D 1-1 casa vs Moreirense"
+    ],
+    "tabela": [
+     "FC Porto: 1º, 43 pts em 15 jogos, saldo +26",
+     "C.D. Nacional: 11º, 17 pts em 15 jogos, saldo -10"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "FC Porto: 1º com 43 pts (rodada 15/34) - líder, só 3 pts à frente do 2º",
+     "C.D. Nacional: 11º com 17 pts (rodada 15/34) - meio de tabela"
+    ],
+    "mando": [
+     "FC Porto em casa (7 jogos): 2.57 gols feitos e 0.57 sofridos por jogo (no geral 2.53 x 0.80) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 43% dos jogos (marcou em 43%) | 11% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "C.D. Nacional fora de casa (7 jogos): 1.00 gols feitos e 1.43 sofridos por jogo (no geral 1.00 x 1.67) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 0%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "FC Porto em casa, últimos 10 (liga e copas): gols 2.2x0.8, chutes 17.4x11.1, no gol 6.7x3.6, escanteios 5.8x3.4, faltas 12.5x11.1, posse 51%",
+     "C.D. Nacional fora, últimos 8 (liga e copas): gols 0.88x1.38, chutes 7.3x15.6, no gol 2.6x5.4, escanteios 3.3x7.3, faltas 12.6x12.4, posse 42%"
+    ],
+    "xg": [
+     "Porto (últimos 6 jogos): 2.83 gols pró e 1.33 contra por jogo; xG 2.07 pró e 0.72 contra",
+     "Nacional (últimos 6 jogos): 0.83 gols pró e 1.17 contra por jogo; xG 0.73 pró e 0.99 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [27/12 | Kicker] Spielschema | AVS Futebol SAD - FC Porto B 2:3 | 16. Spieltag | Liga Portugal 2 Meu Super 2026/27",
+     "[média] [28/12 | Record] «O homem que mudou a história do FC Porto»: dragões celebram aniversário de Pinto da Costa",
+     "[média] [27/12 | Record] AVS-FC Porto B, 2-3: dragões vencem com reviravolta e saem da zona de despromoção",
+     "[média] [27/12 | Record] «Números provam que Farioli não tem razão»: treinador do FC Porto desmentido na teoria dos amarelos",
+     "[média] [27/12 | A Bola] Liga 2: FC Porto B sobrevive a jogo acidentado e sai da zona de despromoção"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Porto tem média de 2.57 gols marcados e só 0.57 sofridos em casa (ESPN)",
+      "Nacional tem média de 1.00 gol marcado e 1.43 sofridos fora (ESPN)",
+      "Nenhum desfalque confirmado (ESPN)"
+     ],
+     "analise": "Porto domina em casa e tem vantagem técnica clara; Nacional tem dificuldades ofensivas e defensivas fora. Não há ausências relevantes, logo as odds oferecem valor positivo.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "fc porto",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.62,
+     "prob_final": 0.637,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.6,
+     "resumo": "Aposta recomendada com EV +3.2%.",
+     "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-28T10:16:46.319828+00:00",
+    "analisado_em": "2026-12-28T12:39:42.755027+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Primeira Liga",
+   "jogo": "FC Porto x Nacional Madeira",
+   "inicio": "2026-12-28T20:45:00Z",
+   "casa": "Unibet (Kambi)",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1028239229",
+   "sport_key": "soccer_portugal_primeira_liga",
+   "casa_time": "FC Porto",
+   "fora_time": "Nacional Madeira",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Nacional Madeira +2.25",
+   "odd": 2.33,
+   "odd_justa": 2.256,
+   "prob": 0.4433,
+   "ev": 0.0293,
+   "stake": 55.1,
+   "stake_pct": 0.0055,
+   "unidades": 0.55,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Nacional Madeira +2.25": 2.16,
+     "FC Porto -2.25": 1.735
+    },
+    "fator_ev": 0.8915,
+    "prob_justa": {
+     "Nacional Madeira +2.25": 0.4433,
+     "FC Porto -2.25": 0.5567
+    },
+    "melhores": {
+     "FC Porto -2.25": {
+      "odd": 1.5,
+      "casa": "Unibet (Kambi)"
+     },
+     "Nacional Madeira +2.25": {
+      "odd": 2.33,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "agora",
+   "ev_copia": -0.0003,
+   "analise": {
+    "p_mercado": 0.4433,
+    "p_modelo": null,
+    "p_final": 0.4433,
+    "ev_ajustado": 0.0293,
+    "selo": "confirmada",
+    "fonte": "ESPN (soccer/por.1)",
+    "ultimos_5": [
+     "FC Porto: 2026-12-05 D 2-2 fora vs Santa Clara; 2026-12-09 W 2-1 fora vs Liverpool; 2026-12-13 W 3-2 casa vs Estrela; 2026-12-17 W 2-0 fora vs Uniao Leiria; 2026-12-21 W 4-3 fora vs FC Famalicao",
+     "C.D. Nacional: 2026-11-08 W 1-0 casa vs Académico de Viseu; 2026-11-27 W 2-1 fora vs Maritimo; 2026-12-05 L 4-0 casa vs Benfica; 2026-12-13 W 1-0 fora vs Casa Pia; 2026-12-20 D 1-1 casa vs Moreirense"
+    ],
+    "tabela": [
+     "FC Porto: 1º, 43 pts em 15 jogos, saldo +26",
+     "C.D. Nacional: 11º, 17 pts em 15 jogos, saldo -10"
+    ],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "FC Porto: 1º com 43 pts (rodada 15/34) - líder, só 3 pts à frente do 2º",
+     "C.D. Nacional: 11º com 17 pts (rodada 15/34) - meio de tabela"
+    ],
+    "mando": [
+     "FC Porto em casa (7 jogos): 2.57 gols feitos e 0.57 sofridos por jogo (no geral 2.53 x 0.80) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 43% dos jogos (marcou em 43%) | 11% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "C.D. Nacional fora de casa (7 jogos): 1.00 gols feitos e 1.43 sofridos por jogo (no geral 1.00 x 1.67) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 0%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "FC Porto em casa, últimos 10 (liga e copas): gols 2.2x0.8, chutes 17.4x11.1, no gol 6.7x3.6, escanteios 5.8x3.4, faltas 12.5x11.1, posse 51%",
+     "C.D. Nacional fora, últimos 8 (liga e copas): gols 0.88x1.38, chutes 7.3x15.6, no gol 2.6x5.4, escanteios 3.3x7.3, faltas 12.6x12.4, posse 42%"
+    ],
+    "xg": [
+     "Porto (últimos 6 jogos): 2.83 gols pró e 1.33 contra por jogo; xG 2.07 pró e 0.72 contra",
+     "Nacional (últimos 6 jogos): 0.83 gols pró e 1.17 contra por jogo; xG 0.73 pró e 0.99 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [27/12 | Kicker] Spielschema | AVS Futebol SAD - FC Porto B 2:3 | 16. Spieltag | Liga Portugal 2 Meu Super 2026/27",
+     "[média] [28/12 | Record] «O homem que mudou a história do FC Porto»: dragões celebram aniversário de Pinto da Costa",
+     "[média] [27/12 | Record] AVS-FC Porto B, 2-3: dragões vencem com reviravolta e saem da zona de despromoção",
+     "[média] [27/12 | Record] «Números provam que Farioli não tem razão»: treinador do FC Porto desmentido na teoria dos amarelos",
+     "[média] [27/12 | A Bola] Liga 2: FC Porto B sobrevive a jogo acidentado e sai da zona de despromoção"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Porto tem média de 2.57 gols marcados e só 0.57 sofridos em casa (ESPN)",
+      "Nacional tem média de 1.00 gol marcado e 1.43 sofridos fora (ESPN)",
+      "Nenhum desfalque confirmado (ESPN)"
+     ],
+     "analise": "Porto domina em casa e tem vantagem técnica clara; Nacional tem dificuldades ofensivas e defensivas fora. Não há ausências relevantes, logo as odds oferecem valor positivo.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "fc porto",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.33,
+     "prob_final": 0.443,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.3,
+     "resumo": "Aposta recomendada com EV +3.2%.",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-28T12:39:42.755031+00:00",
     "com_escalacao": false
    }
   }
@@ -367,10 +614,10 @@
  "cota_usada": "338",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-28T10:16:34.051878+00:00",
+  "rodou": "2026-12-28T12:39:17.149332+00:00",
   "revisao": true,
-  "analisadas": 2,
-  "confirmadas": 0,
-  "descartadas": 2
+  "analisadas": 5,
+  "confirmadas": 5,
+  "descartadas": 0
  }
 }

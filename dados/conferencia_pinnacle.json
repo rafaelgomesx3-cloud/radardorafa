@@ -1,7 +1,7 @@
 {
  "uso": {
   "dia": "2026-12-28",
-  "usadas": 6,
+  "usadas": 7,
   "busca": true
  },
  "apostas": {},
@@ -841,6 +841,28 @@
    "resultado": "perdeu",
    "lucro": -100.0,
    "lucro_unidade": -1.0
+  },
+  {
+   "evento_id": "k1028239229",
+   "sport_key": "soccer_portugal_primeira_liga",
+   "esporte": "Futebol",
+   "liga": "Primeira Liga",
+   "jogo": "FC Porto x Nacional Madeira",
+   "casa_time": "FC Porto",
+   "fora_time": "Nacional Madeira",
+   "inicio": "2026-12-28T20:45:00Z",
+   "mercado": "gols_time",
+   "selecao": "FC Porto Under 3.5",
+   "odd": 1.62,
+   "tipo": "apareceu",
+   "ev_copia": 0.0131,
+   "ev_agora": 0.0316,
+   "stake": 100,
+   "em": "2026-12-28T12:39:16+00:00",
+   "placar": "",
+   "resultado": "pendente",
+   "lucro": 0,
+   "lucro_unidade": 0
   }
  ]
 }
