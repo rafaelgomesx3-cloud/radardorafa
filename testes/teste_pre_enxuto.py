@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
+import aviso_dono
 import bot
 import coletor
 import nomes
@@ -32,9 +33,9 @@ class Pacote(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
-        self.pedidas, self.erro, self.somem, self.tam = [], None, set(), {}
+        self.pedidas, self.urls, self.erro, self.somem = [], [], None, set()
         self.listas = {KP["Premier League"]: [1, 2], KP["La Liga"]: [3], KP["NBA"]: list(range(10, 18))}
-        for alvo, nome, v in ((coletor, "_json", self.json), (coletor, "LOTE", [True]), (coletor, "_LOTE", {}), (coletor, "LOTE_ARQ", Path(t.name) / "l.json"), (coletor, "AGENDA_LIGAS", Path(t.name) / "a.json"),
+        for alvo, nome, v in ((coletor, "_json", self.json), (coletor, "LOTE", [True]), (coletor, "_LOTE", {}), (coletor, "PRE", [True]), (coletor, "PAUSA_ARQ", Path(t.name) / "l.json"), (coletor, "AGENDA_LIGAS", Path(t.name) / "a.json"),
                               (coletor, "_COM_JOGO", {}), (coletor.time, "sleep", lambda s: None), (coletor, "historico", lambda fd: None), (coletor, "modelo_chutes", lambda *a: None),
                               (coletor, "pinnacle", self.pin), (nomes, "aprender", lambda *a: None), (bot, "fim_do_dia", lambda *a: AGORA + timedelta(hours=10))):
             p = mock.patch.object(alvo, nome, v)
@@ -51,9 +52,10 @@ class Pacote(unittest.TestCase):
             k = url.split("/listView/")[1].split(".json")[0]
             if k not in self.listas:
                 raise urllib.error.HTTPError(url, 404, "", {}, None)
-            return {"events": [{"event": {"id": i, "homeName": f"Casa{i} Clube", "awayName": f"Fora{i} Time", "start": z(2), "state": "NOT_STARTED", "name": str(i), "nonLiveBoCount": self.tam.get(i, 1)}} for i in self.listas[k]]}
+            return {"events": [{"event": {"id": i, "homeName": f"Casa{i} Clube", "awayName": f"Fora{i} Time", "start": z(2), "state": "NOT_STARTED", "name": str(i), "sport": "BASKETBALL" if i >= 10 else "FOOTBALL"}} for i in self.listas[k]]}
         ids = url.split("/event/")[1].split(".json")[0].split(",")
         self.pedidas.append(ids)
+        self.urls.append(url)
         if len(ids) > 1 and self.erro:
             raise self.erro
         return {"betOffers": [oferta(int(i)) for i in ids if len(ids) == 1 or i not in self.somem]}
@@ -69,7 +71,8 @@ class Pacote(unittest.TestCase):
         antes = self.buscar(cfg=dict(CFG, lote_unibet=False))
         self.assertEqual((len(self.pedidas), len(antes[0]) >= 3), (11, True))
         self.assertEqual(self.buscar(), antes)
-        self.assertEqual([len(p) for p in self.pedidas], [6, 5])  # junta ligas diferentes
+        self.assertEqual(self.pedidas[0], ["1", "2", "3"])  # junta ligas diferentes, nunca esportes
+        self.assertEqual([len(p) for p in self.pedidas], [3, 3, 3, 2])
         self.assertEqual(len({i for p in self.pedidas for i in p}), 11)  # nenhum jogo pedido duas vezes
 
     def test_jogo_que_falta_no_pacote_e_lido_sozinho(self):
@@ -79,42 +82,37 @@ class Pacote(unittest.TestCase):
         lidos = [i for p in self.pedidas for i in p]
         self.assertEqual({i for i in lidos if lidos.count(i) > 1}, {"2", "12"})
 
-    def test_pacote_pelo_tamanho(self):
-        """NBA: ~700 ofertas por jogo, 2 por pacote. Só o tamanho informado muda: aqui o que volta incompleto é lido sozinho."""
-        antes = self.buscar(cfg=dict(CFG, lote_unibet=False))
-        self.tam = {i: 700 for i in range(10, 18)}
-        self.assertEqual(self.buscar()[0], antes[0])
-        self.assertEqual([p for p in self.pedidas if len(p) > 1][0], ["1", "2", "3", "10", "11"])
-        self.assertEqual(max(len(set(map(int, p)) & set(range(10, 18))) for p in self.pedidas), 2)
-        self.assertTrue(all([str(i)] in self.pedidas for i in range(10, 18)))
-        self.tam = {i: 0 for i in range(1, 18)}  # lista sem o tamanho: um por um
-        self.assertEqual(self.buscar()[0], antes[0])
-        self.assertEqual({len(p) for p in self.pedidas}, {1})
-
     def test_resposta_cortada_nao_vale(self):
         antes = self.buscar(cfg=dict(CFG, lote_unibet=False))
-        with mock.patch.object(coletor, "LOTE_CORTE", 6):
+        with mock.patch.object(coletor, "LOTE_CORTE", 3):
             self.assertEqual(self.buscar()[0], antes[0])
-        self.assertEqual([len(p) for p in self.pedidas], [6] + [1] * 11)
+        self.assertEqual([len(p) for p in self.pedidas], [3] + [1] * 11)
 
-    def test_recusa_volta_a_ler_um_por_um_e_descansa_24_h(self):
+    def test_erro_no_pacote_volta_a_ler_um_por_um(self):
         antes = self.buscar(cfg=dict(CFG, lote_unibet=False))
         H = lambda c: urllib.error.HTTPError("u", c, "", {}, None)
-        for erro, guarda in ((H(403), True), (H(429), True), (H(400), True), (H(404), False), (H(410), False), (TimeoutError(), False)):
-            coletor.LOTE_ARQ.unlink(missing_ok=True)
+        for erro, pausa in ((H(400), True), (H(404), False), (H(410), False), (TimeoutError(), False)):
+            coletor.PAUSA_ARQ.unlink(missing_ok=True)
             coletor.LOTE[0], self.erro = True, erro
             self.assertEqual(self.buscar()[0], antes[0], erro)
-            self.assertEqual([len(p) for p in self.pedidas], [6] + [1] * 11, erro)  # tenta o pacote uma vez só
-            self.assertEqual(coletor.LOTE_ARQ.exists(), guarda, erro)
-        coletor.LOTE[0], self.erro = True, None
-        coletor.LOTE_ARQ.write_text(json.dumps({"recusou": (AGORA - timedelta(hours=23)).isoformat()}), encoding="utf-8")
-        self.assertFalse(coletor._lote_ligado(CFG))
-        coletor.LOTE_ARQ.write_text(json.dumps({"recusou": (AGORA - timedelta(hours=25)).isoformat()}), encoding="utf-8")
-        self.assertTrue(coletor._lote_ligado(CFG))
+            self.assertEqual([len(p) for p in self.pedidas], [3] + [1] * 11, erro)  # tenta o pacote uma vez só
+            self.assertEqual(bool(coletor.pausa_unibet().get("so_pacote")), pausa, erro)
+        coletor.pausar_unibet(400, "pacote", so_pacote=True)
+        coletor.LOTE[0], self.erro = True, None  # rodada nova: sem prazo para voltar, só quando o dono decidir
+        self.assertEqual((self.buscar()[0], {len(p) for p in self.pedidas}), (antes[0], {1}))
+
+    def test_so_as_ofertas_usadas(self):
+        self.buscar()
+        for url in self.urls:
+            nba = int(url.split("/event/")[1].split(",")[0].split(".")[0]) >= 10
+            self.assertTrue(url.endswith("&type=1,2,6" if nba else "&type=1,2,6,7,18,21"), url)
+        with mock.patch.object(coletor, "PRE", [False]):  # monitor ao vivo: consulta como sempre
+            coletor.kambi_ofertas({"id": 1, "homeName": "a", "awayName": "b", "sport": "FOOTBALL"})
+        self.assertNotIn("type=", self.urls[-1])
 
     def test_odd_velha_nao_vale(self):
         with redirect_stdout(io.StringIO()):
-            coletor.adiantar_odds(CFG, [{"id": 1, "nonLiveBoCount": 1}, {"id": 2, "nonLiveBoCount": 1}])
+            coletor.adiantar_odds(CFG, [{"id": 1, "sport": "FOOTBALL"}, {"id": 2, "sport": "FOOTBALL"}])
         with mock.patch.object(coletor.time, "monotonic", lambda t=coletor.time.monotonic(): t + 61):
             coletor.kambi_ofertas({"id": 1, "homeName": "a", "awayName": "b"})
         coletor.kambi_ofertas({"id": 2, "homeName": "a", "awayName": "b"})
@@ -125,6 +123,80 @@ class Pacote(unittest.TestCase):
         ap, n, _ = self.buscar(so_jogos={"k2"}, so_ligas={"Premier League"})
         self.assertEqual((n, {a["evento_id"] for a in ap}, self.pedidas), (1, {"k2"}, [["2"]]))
         self.assertFalse(coletor.AGENDA_COMPLETA)
+
+
+class Pausa(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.saidas, self.emails, self.cod = [], [], 403
+        for alvo, nome, v in ((coletor, "PRE", [True]), (coletor, "PAUSA_ARQ", Path(t.name) / "p.json"), (coletor, "_abrir", self.abrir), (coletor, "_FONTE", {}), (coletor, "_SAUDE", {}),
+                              (coletor, "LOTE", [True]), (coletor, "_LOTE", {}), (aviso_dono, "enviar", lambda *a: self.emails.append(a))):
+            p = mock.patch.object(alvo, nome, v)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def abrir(self, url, *a):
+        self.saidas.append(url)
+        raise urllib.error.HTTPError(url, self.cod, "", {}, io.BytesIO(b""))
+
+    def ler(self, url=coletor.KAMBI + "/listView/basketball/nba.json"):
+        with redirect_stdout(io.StringIO()):
+            try:
+                coletor._json(url)
+            except Exception as e:
+                return type(e).__name__
+
+    def test_uma_recusa_para_tudo_ate_ele_decidir(self):
+        for cod in coletor.RECUSAS:
+            coletor.PAUSA_ARQ.unlink(missing_ok=True)
+            self.cod = cod
+            coletor._FONTE.clear()
+            self.saidas.clear()
+            self.emails.clear()
+            self.assertEqual(self.ler(), "HTTPError")
+            coletor._FONTE.clear()  # rodada nova, dias depois: não há prazo para voltar
+            self.assertEqual(([self.ler(), self.ler()], len(self.saidas)), (["EmDescanso"] * 2, 1))
+            for _ in range(3):
+                coletor.avisar_pausa()
+            self.assertEqual((len(self.emails), str(cod) in self.emails[0][1]), (1, True))
+        coletor.PAUSA_ARQ.unlink()  # ele decidiu voltar
+        self.ler()
+        self.assertEqual(len(self.saidas), 2)
+
+    def test_recusa_no_pacote_nao_tenta_um_por_um(self):
+        with redirect_stdout(io.StringIO()):
+            coletor.adiantar_odds(CFG, [{"id": i, "sport": "FOOTBALL"} for i in (1, 2, 3)])
+        self.assertEqual((self.ler(coletor.KAMBI + "/betoffer/event/1.json"), len(self.saidas)), ("EmDescanso", 1))
+        self.assertFalse(coletor.pausa_unibet()["so_pacote"])
+
+    def test_o_que_nao_pausa(self):
+        for cod in (404, 410, 500):
+            self.cod = cod
+            self.ler(f"{coletor.KAMBI}/betoffer/event/{cod}.json")
+        self.cod = 401
+        self.ler(coletor.PIN + "/leagues/1/matchups")  # Pinnacle sem cópia: rotina
+        self.assertEqual(coletor.pausa_unibet(), {})
+        with mock.patch.object(coletor, "PRE", [False]):  # o monitor ao vivo tem a proteção dele
+            self.ler()
+        self.assertFalse(coletor.PAUSA_ARQ.exists())
+
+    def test_email_que_falha_e_tentado_de_novo(self):
+        self.ler()
+
+        def falha(*a):
+            raise RuntimeError("sem e-mail")
+        with mock.patch.object(aviso_dono, "enviar", falha), redirect_stdout(io.StringIO()):
+            coletor.avisar_pausa()
+        self.assertFalse(coletor.pausa_unibet()["avisado"])
+        coletor.avisar_pausa()
+        self.assertTrue(coletor.pausa_unibet()["avisado"])
+
+    def test_rotinas_guardam_a_pausa_e_podem_avisar(self):
+        for f in ("bot.yml", "varredura.yml"):
+            t = Path(".github/workflows", f).read_text(encoding="utf-8")
+            self.assertIn("dados/unibet_pausa.json", t)
+            self.assertIn("RESEND_KEY", t.split("dados/unibet_pausa.json")[0])
 
 
 class Revisao(unittest.TestCase):

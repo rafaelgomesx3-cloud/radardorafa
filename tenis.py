@@ -1037,6 +1037,7 @@ def main():
         except Exception as e:
             print(f"tenis liquidar: {e}", flush=True)
     if "--pre" in args:
+        coletor.PRE[0] = True
         apostas = buscar_pre(cfg)
         novas = registrar(cfg, apostas, alertar="--alertar" in args)
         print(f"tenis: {len(apostas)} value bet(s), {len(novas)} nova(s)", flush=True)

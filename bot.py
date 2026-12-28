@@ -1772,6 +1772,7 @@ if __name__ == "__main__":
     cfg = carregar_config()
     if "--so-publicar" not in sys.argv:  # HTTP 410 da Unibet: o pré-jogo pode esperar; a revisão da escalação, não
         import coletor
+        coletor.PRE[0] = True
         coletor.ESPERAS_410[:], coletor.DESCANSO_410[0] = [20, 40, 60], 1800
     usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
     if "--busca-extra" in sys.argv and CACHE.exists() and cfg.get("busca_paga_1x2", False):
@@ -1838,10 +1839,11 @@ if __name__ == "__main__":
                 if antigas.get((a["jogo"], a["mercado"], a["selecao"])):
                     a["analise"] = antigas[(a["jogo"], a["mercado"], a["selecao"])]
             # liga que a Pinnacle recusou, ou jogo que esta revisão não olhou: as apostas já publicadas dela continuam na lista, com a odd e o horário originais
-            na_plan = {(p["evento_id"], p["mercado"], p["selecao"]) for p in ler_planilha()} if coletor.SEM_REFERENCIA or so_jogos else set()
+            parada = coletor.pausa_unibet() and not coletor.pausa_unibet().get("so_pacote")  # Unibet pausada: nada foi olhado
+            na_plan = {(p["evento_id"], p["mercado"], p["selecao"]) for p in ler_planilha()} if coletor.SEM_REFERENCIA or so_jogos or parada else set()
             novas_ = {(a["evento_id"], a["mercado"], a["selecao"]) for a in extra}
             guardadas = [a for a in r["apostas"] if a.get("origem") == "coletor"
-                         and (a.get("liga") in coletor.SEM_REFERENCIA or so_jogos and a.get("evento_id") not in so_jogos)
+                         and (a.get("liga") in coletor.SEM_REFERENCIA or parada or so_jogos and a.get("evento_id") not in so_jogos)
                          and (k := (a.get("evento_id"), a["mercado"], a["selecao"])) in na_plan and k not in novas_
                          and datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > datetime.now(timezone.utc)]
             if guardadas:
@@ -1935,6 +1937,8 @@ if __name__ == "__main__":
         try:
             import coletor
             coletor.guardar_saude(coletor.SAUDE_BOT)
+            coletor.PRE[0] = True  # também nas rodadas de só publicar: o aviso que falhou é tentado de novo
+            coletor.avisar_pausa()
         except Exception as e:
             print(f"saúde das fontes: {e}")
     if "--publicar" in sys.argv:

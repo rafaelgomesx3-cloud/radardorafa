@@ -312,8 +312,12 @@ def main():
     if not cfg.get("oddspapi_varredura") or not os.environ.get("ODDSPAPI_KEY", "").strip():
         print("Varredura: desligada")
         return
-    plan = bot.ler_planilha()
+    plan, coletor.PRE[0] = bot.ler_planilha(), True
+    parada = lambda: (p := coletor.pausa_unibet()) and not p.get("so_pacote")
     for volta in range(3):
+        if parada():
+            print("Varredura: Unibet pausada até o dono decidir, nada consultado", flush=True)
+            break
         print(f"Varredura (OddsPapi): {varrer(cfg, plan, agora, janela=24 if '--manual' in sys.argv else JANELA_H)}", flush=True)
         try:
             print(f"Revisão imediata: {pedir_revisao(cfg, plan, agora)}", flush=True)
@@ -326,6 +330,7 @@ def main():
     print(f"Varredura: {liquidar(plan)} anotação(ões) atualizada(s)", flush=True)
     try:  # as consultas da varredura entram na conta do dia (antes de 27/12/2026 ficavam de fora)
         coletor.guardar_saude(coletor.SAUDE_VARREDURA)
+        coletor.avisar_pausa()
     except Exception as e:
         print(f"saúde das fontes: {e}", flush=True)
 

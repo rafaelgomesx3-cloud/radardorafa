@@ -221,6 +221,46 @@ _SEM_JOGOS = {}           # lista de liga que respondeu 404 -> relógio monotôn
 SEM_JOGOS_SEG = 600
 
 
+# Unibet recusou no pré-jogo: PARA tudo do pré-jogo nela e avisa o dono por e-mail; só volta quando ele decidir (pedido do usuário, 27/12/2026:
+# "recusou, você me consulta e pausa até eu decidir"). Voltar = apagar dados/unibet_pausa.json do repositório. O monitor ao vivo não usa isto.
+PRE = [False]  # True no robô, na varredura e no tênis pré-jogo
+PAUSA_ARQ = Path(__file__).parent / "dados" / "unibet_pausa.json"
+
+
+def pausa_unibet():
+    """{"quando", "http", "onde", "so_pacote", "avisado"} com a Unibet pausada; {} sem pausa. Arquivo estragado = pausada."""
+    if not PRE[0] or not PAUSA_ARQ.exists():
+        return {}
+    try:
+        return json.loads(PAUSA_ARQ.read_text(encoding="utf-8")) or {"http": "?"}
+    except (OSError, ValueError):
+        return {"http": "?"}
+
+
+def pausar_unibet(http, onde, so_pacote=False):
+    antes = pausa_unibet()
+    if antes and (so_pacote or not antes.get("so_pacote")):
+        return
+    PAUSA_ARQ.write_text(json.dumps({"quando": datetime.now(TZ_BR).isoformat(timespec="seconds"), "http": http, "onde": onde, "so_pacote": so_pacote, "avisado": False},
+                                    ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"UNIBET PAUSADA no pré-jogo (HTTP {http}, {onde}): " + ("só o pacote de odds" if so_pacote else "nenhuma consulta") + " até o dono decidir", flush=True)
+
+
+def avisar_pausa():
+    """E-mail ao dono, uma vez por pausa; se o envio falhar, a próxima rodada tenta de novo."""
+    p = pausa_unibet()
+    if not p or p.get("avisado"):
+        return
+    import aviso_dono
+    try:
+        aviso_dono.enviar("Unibet recusou consulta no pré-jogo", f"HTTP {p.get('http')} em {p.get('onde')}, {p.get('quando')}. "
+                          + ("O pacote de odds parou; o robô lê um jogo por vez." if p.get("so_pacote") else "O pré-jogo parou de consultar a Unibet e não procura apostas novas.")
+                          + " Só muda quando você decidir: abra o Claude e escreva \"radar do rafa\".")
+        PAUSA_ARQ.write_text(json.dumps({**p, "avisado": True}, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:
+        print(f"aviso da pausa da Unibet não enviado: {type(e).__name__} {e}", flush=True)
+
+
 def _abrir(url, timeout, f):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         d = json.load(r)
@@ -268,6 +308,9 @@ def _json(url, timeout=25):
         raise urllib.error.HTTPError(url, 404, "liga sem jogos (já respondido há pouco)", {}, None)
     est = _FONTE.setdefault(f, {"seguidas": 0, "ate": 0.0})
     c = _SAUDE.setdefault(f, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
+    if PRE[0] and url.startswith(KAMBI) and (p := pausa_unibet()) and not p.get("so_pacote"):
+        c["poupadas"] += 1
+        raise EmDescanso("Unibet pausada no pré-jogo até o dono decidir")
     falta = est["ate"] - time.monotonic()
     if est["ate"] and falta > 0:
         c["poupadas"] += 1
@@ -299,6 +342,11 @@ def _json(url, timeout=25):
         qual = f"{url.split('?')[0].replace(PIN, '').replace(KAMBI, '')} ({motivo})"
         c.setdefault("quais", {})[qual] = c.get("quais", {}).get(qual, 0) + 1
         print(f"RECUSA {f}: HTTP {e.code} em {qual}", flush=True)
+        if PRE[0] and url.startswith(KAMBI):
+            try:
+                pausar_unibet(e.code, tipo_consulta(url))
+            except OSError as e2:
+                print(f"pausa da Unibet não gravada: {e2}", flush=True)
         if e.code == 403:  # guarda a mensagem para descobrir a causa (sem o endereço IP da máquina)
             texto = re.sub(r"\b\d{1,3}(\.\d{1,3}){3}\b", "[ip]", " ".join(re.sub(r"<[^>]*>", " ", corpo).split()))[:200]
             c["msg403"] = f"{c['ultima']} | {(e.headers or {}).get('CF-RAY', '').rpartition('-')[2]} | {texto}"
@@ -436,13 +484,24 @@ def kambi_eventos(caminho):
             if e["event"].get("state") == "NOT_STARTED" and e["event"].get("homeName") and e["event"].get("awayName")]
 
 
-# Odds de até 6 jogos numa consulta só, no pré-jogo (pedido do usuário, 27/12/2026: tirar o excesso de consultas). São as mesmas odds;
-# a Unibet corta a resposta em 2.000 ofertas SEM AVISAR (1 jogo da NBA tem ~700, de futebol ~250; medido em 27/12/2026): o pacote é montado
-# pelo tamanho que a lista informa (nonLiveBoCount) e o jogo que vier incompleto, ou faltar, é lido sozinho. Qualquer erro desliga o pacote até o fim da rodada, e recusa da Unibet, por 24 h.
+# Odds de até 3 jogos numa consulta só, no pré-jogo (pedidos do usuário, 27/12/2026: tirar o excesso de consultas; "6 por consulta é muito").
+# São as mesmas odds; o jogo que faltar é lido sozinho. A Unibet corta a resposta em 2.000 ofertas SEM AVISAR: sem o filtro TIPOS, 1 jogo da
+# NBA tem ~700; com ele, ~150. Erro no pacote: um jogo por vez até o fim da rodada. Recusa: ver pausar_unibet.
 LOTE = [True]
-LOTE_MAX, LOTE_OFERTAS, LOTE_CORTE, LOTE_VALE, LOTE_DESCANSO = 6, 1700, 2000, 60, timedelta(hours=24)
-LOTE_ARQ = Path(__file__).parent / "dados" / "lote_unibet.json"  # só existe se a Unibet recusar o pacote
+LOTE_CORTE, LOTE_VALE = 2000, 60
 _LOTE = {}  # id do jogo -> (relógio monotônico, ofertas)
+# Só os tipos de mercado que kambi_ofertas lê ("usar somente as ofertas que usamos"): 1 handicap, 2 vencedor, 6 mais/menos, 7 handicap asiático,
+# 18 ambas marcam, 21 total asiático. Mercado novo em kambi_ofertas = conferir se o tipo dele está aqui.
+TIPOS = {"basquete": "1,2,6", "futebol": "1,2,6,7,18,21"}
+
+
+def _esporte(evento):
+    return _NOMES.get(str(evento.get("sport", "")).lower())
+
+
+def _odds_url(ids, esporte):
+    tipos = TIPOS.get(esporte) if PRE[0] else None  # o monitor ao vivo segue lendo como sempre
+    return f"{KAMBI}/betoffer/event/{','.join(ids)}.json?lang=en_GB&market=GB" + (f"&type={tipos}" if tipos else "")
 
 
 def _no_lote(i):
@@ -451,56 +510,50 @@ def _no_lote(i):
 
 
 def _lote_ligado(cfg):
-    if not LOTE[0] or not cfg.get("lote_unibet", True):
-        return False
-    try:
-        return datetime.now(timezone.utc) - datetime.fromisoformat(json.loads(LOTE_ARQ.read_text(encoding="utf-8"))["recusou"]) > LOTE_DESCANSO
-    except (OSError, ValueError, KeyError, TypeError):
-        return True
+    return LOTE[0] and PRE[0] and cfg.get("lote_unibet", True) and not pausa_unibet()
 
 
 def adiantar_odds(cfg, eventos):
-    """Lê de uma vez as odds dos primeiros jogos de eventos (até 6 que caibam); kambi_ofertas usa o que veio completo."""
+    """Lê de uma vez as odds dos primeiros jogos de eventos, do mesmo esporte (até lote_unibet_max); kambi_ofertas usa o que veio."""
     if not _lote_ligado(cfg):
         return
-    ids = {}  # id -> quantas ofertas a lista diz que o jogo tem
+    ids, esporte = [], None
     for e in eventos:
         if str(e["id"]) in ids or _no_lote(e["id"]):
             continue
-        n = e.get("nonLiveBoCount")
-        if not isinstance(n, int) or n <= 0 or sum(ids.values()) + n > LOTE_OFERTAS:
-            break  # sem o tamanho, ou não cabe: fica para a próxima leitura
-        ids[str(e["id"])] = n
-        if len(ids) == LOTE_MAX:
+        if ids and _esporte(e) != esporte:
+            break
+        esporte = _esporte(e)
+        if esporte not in TIPOS:
+            return
+        ids.append(str(e["id"]))
+        if len(ids) >= cfg.get("lote_unibet_max", 3):
             break
     if len(ids) < 2:
         return
     try:
-        d, por = _json(f"{KAMBI}/betoffer/event/{','.join(ids)}.json?lang=en_GB&market=GB"), {}
-        if len(d.get("betOffers", [])) >= LOTE_CORTE:
-            print("Unibet, pacote de odds: resposta cortada, um jogo por vez", flush=True)
-            LOTE[0] = False
-            return
-        for b in d.get("betOffers", []):
-            por.setdefault(str(b.get("eventId")), []).append(b)
+        ofertas = _json(_odds_url(ids, esporte)).get("betOffers", [])
     except Exception as e:
         LOTE[0], cod = False, getattr(e, "code", None)
         print(f"Unibet, pacote de odds: {type(e).__name__} {cod or ''}; volta a ler um jogo por vez", flush=True)
-        if cod and 400 <= cod < 500 and cod not in (404, 410):  # 404 = jogo saiu do ar; 410 = falha do servidor de entrega
-            try:
-                LOTE_ARQ.write_text(json.dumps({"recusou": datetime.now(timezone.utc).isoformat(timespec="seconds"), "http": cod}), encoding="utf-8")
-            except OSError:
-                pass
+        if cod and 400 <= cod < 500 and cod not in (404, 410, *RECUSAS):  # 404 = jogo saiu do ar; 410 = falha do servidor de entrega
+            pausar_unibet(cod, "pacote de odds", so_pacote=True)
         return
-    agora = time.monotonic()
-    _LOTE.update({i: (agora, {"betOffers": por[i]}) for i, n in ids.items() if len(por.get(i, [])) >= 0.95 * n})
+    if len(ofertas) >= LOTE_CORTE:
+        print("Unibet, pacote de odds: resposta cortada, um jogo por vez", flush=True)
+        LOTE[0] = False
+        return
+    por, agora = {}, time.monotonic()
+    for b in ofertas:
+        por.setdefault(str(b.get("eventId")), []).append(b)
+    _LOTE.update({i: (agora, {"betOffers": por[i]}) for i in ids if por.get(i)})
 
 
 def kambi_ofertas(evento):
     """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
     pronto = _no_lote(evento["id"])
     lido = _LOTE.pop(str(evento["id"]), None)
-    d = lido[1] if pronto else _json(f"{KAMBI}/betoffer/event/{evento['id']}.json?lang=en_GB&market=GB")
+    d = lido[1] if pronto else _json(_odds_url([str(evento["id"])], _esporte(evento)))
     casa, fora = evento.get("homeName"), evento.get("awayName")
     out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": {}, "parciais": {},
            "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}, "btts": {}, "h2h_1t": {}, "spreads_1t": {}}
