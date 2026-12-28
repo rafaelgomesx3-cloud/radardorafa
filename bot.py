@@ -702,6 +702,15 @@ def direcao(a):
     m, sel = a["mercado"], a["selecao"]
     if m == "btts":
         return "mais" if sel == "Sim" else "menos"
+    if m in ("h2h", "h2h_1t", "spreads", "spreads_1t") and a.get("casa_time") != a.get("fora_time"):
+        time_ = sel.rsplit(" ", 1)[0] if m.startswith("spreads") else sel
+        lado = {a.get("casa_time"): "casa", a.get("fora_time"): "fora"}.get(time_)
+        if lado:  # pelo lado, e não pelo nome: City x United, Lakers x Clippers e Knicks x Pelicans começam igual (28/12/2026)
+            return lado
+        nome = lambda t: chave_jogo({"inicio": "", "casa_time": t, "fora_time": ""})[1]
+        lados = {nome(a.get("casa_time")): "casa", nome(a.get("fora_time")): "fora"}
+        if sel != "Draw" and len(lados) == 2 and nome(time_) in lados:  # nome escrito de outro jeito
+            return lados[nome(time_)]
     if m in ("h2h", "h2h_1t"):
         if sel == "Draw":
             return "empate"
@@ -744,9 +753,28 @@ def limite_com_under(a, p):
         return False
 
 
+_FAMILIA = {"totals": "pontos", "gols_1t": "pontos", "gols_time": "pontos", "pontos_time": "pontos",
+            "escanteios": "cantos", "escanteios_1t": "cantos", "escanteios_time": "cantos"}
+
+
+def contra_outro_mercado(a, p):
+    """Over de um x Under de outro mercado ligado, no mesmo jogo: total x total do time x total do 1º tempo (pedido do usuário, 28/12/2026).
+    Times diferentes não se contradizem (Over de um e Under do outro é o mesmo que vitória). Aposta de 1º tempo deixa de contar quando ele
+    acaba. Basquete contra o PRÉ-JOGO fica com contra_pontos_pre (pedido do usuário, 23/12/2026)."""
+    fam = _FAMILIA.get(a["mercado"])
+    if not fam or a["mercado"] == p["mercado"] or _FAMILIA.get(p["mercado"]) != fam or {direcao(a), direcao(p)} != {"mais", "menos"}:
+        return False
+    if a.get("esporte") == "Basquete" and p.get("minuto") is None:
+        return False
+    if p["mercado"].endswith("_1t") and (a.get("tipo") == "Intervalo" or str(a.get("minuto")).isdigit() and int(a["minuto"]) >= 46):
+        return False
+    times = {x["selecao"].rsplit(" ", 2)[0] for x in (a, p) if x["mercado"].endswith("_time")}
+    return len(times) < 2
+
+
 def contra_aberta(a, abertas):
-    """Aposta pendente do mesmo jogo e grupo que aponta para o lado OPOSTO de a (ou None). Usada no ao vivo: o método
-    não se contradiz no meio do jogo (vitória/handicap de um time x do outro, Over x Under)."""
+    """Aposta pendente do mesmo jogo que aponta para o lado OPOSTO de a (ou None), no mesmo grupo ou em mercado ligado. Usada no ao vivo:
+    o método não se contradiz no meio do jogo (vitória/handicap de um time x do outro, Over x Under)."""
     try:
         k, d = (chave_jogo(a), grupo_conflito(a)), direcao(a)
     except Exception:
@@ -756,6 +784,8 @@ def contra_aberta(a, abertas):
             continue
         try:
             if (chave_jogo(p), grupo_conflito(p)) == k and direcao(p) != d and not limite_com_under(a, p):
+                return p
+            if chave_jogo(p) == k[0] and contra_outro_mercado(a, p):
                 return p
         except Exception:
             continue

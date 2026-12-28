@@ -998,13 +998,27 @@ def checar_aovivo(cfg, avisados):
     return out
 
 
+def contra_aberta(a, abertas):
+    """Aposta pendente na vitória ou no handicap do ADVERSÁRIO, na mesma partida (pré-jogo ou ao vivo), ou None."""
+    def lado(p):
+        return "casa" if p["selecao"].startswith(p["casa_time"]) else "fora"
+    return next((p for p in abertas if p.get("resultado") == "pendente" and str(p.get("evento_id")) == str(a["evento_id"])
+                 and p.get("mercado") in ("h2h", "spreads") and lado(p) != lado(a)), None)
+
+
 def rodar_aovivo(cfg, avisados):
     """Chamado pelo aovivo.py a cada volta: alerta, anota na planilha de tênis ao vivo e confere resultados de tempos em tempos."""
     al = checar_aovivo(cfg, avisados)
     if not al:
         return 0
-    plan = _ler(PLAN_AV, [])
+    plan, pre = _ler(PLAN_AV, []), _ler(PLAN, [])
+    n = 0
     for linha, msg in al:
+        contra = contra_aberta(linha, pre + plan)
+        if contra:  # um jogador agora e o adversário depois se contradizem (pedido do usuário, 28/12/2026)
+            print(f"contra aposta aberta ({contra['selecao']}), sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
+            continue
+        n += 1
         try:
             bot.enviar(cfg, msg, push=4)
         except Exception as e:
@@ -1013,7 +1027,7 @@ def rodar_aovivo(cfg, avisados):
         coletor.somar("alertas", "Tênis, sem Pinnacle")
         print(" | ".join(t for t, _ in msg if t), flush=True)
     _salvar(PLAN_AV, plan)
-    return len(al)
+    return n
 
 
 # ------------------------------------------------------------------ linha de comando
