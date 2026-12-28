@@ -130,7 +130,7 @@ class Ligada(unittest.TestCase):
             lidas, rodou = [], []
             with tempfile.TemporaryDirectory() as t, mock.patch.multiple(fotos_cantos, LIDA=[True], VISTOS=v, FEITA={}, COM_ODD={}, ULTIMA={}, PASTA=Path(t), salvar_placares=lambda a: None), \
                     mock.patch.object(fotos_cantos.canto_limite, "na_janela", lambda x: "FT" if x["min"] >= 85 else None), mock.patch.object(fotos_cantos.canto_limite, "rodar", lambda c, f, m: rodou.extend(f)):
-                fotos_cantos.gravar(dict(CFG, cantos_foto_so_janela=so), {}, lambda i: lidas.append(i) or {})
+                fotos_cantos.gravar(dict(CFG, cantos_foto_so_janela=so, canto_limite_leitura_curta=False), {}, lambda i: lidas.append(i) or {})
             self.assertEqual(lidas, esperado)
             self.assertIn(2, [x["id"] for x, K in rodou if K is not None])   # o canto limite segue recebendo as odds
 

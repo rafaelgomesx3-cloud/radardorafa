@@ -18,6 +18,7 @@ PIN = {}      # evento -> (linhas, idade em segundos, cantos segundo a Pinnacle)
 ULTIMA = {}   # evento -> última leitura (para a linha final)
 FEITA = {}    # evento -> (período, minuto, placa de acréscimos já vista?) da última foto
 COM_ODD = {}  # evento -> relógio da última consulta à Unibet: quem espera há mais tempo passa na frente
+ABERTO = {}   # evento -> tempo em que a última leitura ainda tinha a linha do canto limite
 LIDA = [False]  # a lista de jogos ao vivo foi lida nesta volta?
 
 
@@ -157,10 +158,11 @@ def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
                    key=lambda i: (not canto_limite.na_janela(VISTOS[i]), COM_ODD.get(i, 0)))  # janela do canto limite primeiro
     resta, inicio, linhas = cfg.get("cantos_foto_consultas", 8), time.monotonic(), []
     odds = lambda K, campo: None if K is None else {f"{l:g}": [o.get("Over"), o.get("Under")] for l, o in sorted((K.get(campo) or {}).items())}
-    fotos = []
+    fotos, plano = [], canto_limite.ler() if novos else []
     for i in novos:
         K = prontas.get(i)
-        na_hora = canto_limite.na_janela(VISTOS[i]) or not cfg.get("cantos_foto_so_janela", False)  # fora da janela do canto limite era só estudo
+        curta = cfg.get("canto_limite_leitura_curta", False)
+        na_hora = canto_limite.vale_ler(cfg, VISTOS[i], ABERTO.get(i) == VISTOS[i]["per"], plano) or not (curta or cfg.get("cantos_foto_so_janela", False))  # fora da janela do canto limite era só estudo
         if K is None and na_hora and resta > 0 and time.monotonic() - inicio < 10 and not economia.pula_foto(cfg, canto_limite.na_janela(VISTOS[i]), COM_ODD.get(i)):
             resta -= 1
             try:
@@ -169,6 +171,7 @@ def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
                 resta = 0  # a Unibet falhou ou recusou: não insiste nesta volta
         if K is not None:
             COM_ODD[i] = time.monotonic()
+            ABERTO[i] = VISTOS[i]["per"] if canto_limite.tem_linha(VISTOS[i], K) else None
         pin, idade, cantos_pin = PIN.get(i, (None, None, None))
         linhas.append({"hora": hora, **VISTOS[i],
                        "uni": odds(K, "escanteios"), "uni_1t": odds(K, "escanteios_1t"),
@@ -185,6 +188,7 @@ def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
         _fechar(_placares().get(str(i)) or {})
         FEITA.pop(i, None)
         COM_ODD.pop(i, None)
+        ABERTO.pop(i, None)
         if u["min"] >= 85:
             linhas.append({"hora": hora, **u, "fim": True})
     salvar_placares(agora)

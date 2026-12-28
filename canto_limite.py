@@ -155,6 +155,36 @@ def na_janela(v):
     return t if v["min"] + 1 in BASE[t] else None
 
 
+# Leitura curta (pedido do usuário, 28/12/2026). Em 1.554 leituras de 22 a 27/12 (backtest/leituras_canto_limite.py) a odd do +0,5 canto nunca chegou ao
+# mínimo de 1,57 antes dos 38' e dos 84' do relógio, e o mercado já estava fechado em todas as leituras dos 43' e dos 88' em diante
+LER_DE, LER_ATE = {"1T": 38, "FT": 83}, {"1T": 42, "FT": 87}
+# a ESPN só dá o resumo: sem paradas não há previsão de acréscimo, e sem ela nunca alerta (só anotava)
+SEM_NARRACAO = {"soccer_belgium_first_div", "soccer_belgium_cup", "soccer_spl", "soccer_turkey_super_league", "soccer_turkey_cup", "soccer_germany_bundesliga2"}
+
+
+def vale_ler(cfg, v, aberto=False, plan=()):
+    """Consultar a Unibet para o canto limite agora? Só com o que já se sabe sem ela: relógio, placar, escanteios, expulsão e liga.
+    aberto = a última leitura deste tempo ainda tinha a linha: segue lendo depois do último minuto até fechar."""
+    t = PERIODO.get(v.get("per"))
+    if not cfg.get("canto_limite_leitura_curta", False):
+        return na_janela(v)
+    if not t or v.get("corre") is False or v["min"] < LER_DE[t] or (v["min"] > LER_ATE[t] and not aberto):
+        return None
+    if not v.get("cantos") or None in v["cantos"] or any(v.get("verm") or []) or abs(v["placar"][0] - v["placar"][1]) >= 3:
+        return None  # avaliar() recusaria de qualquer jeito
+    if SPORT.get(v["liga"]) in SEM_NARRACAO:
+        return None
+    if any(x["evento_id"] == f"k{v['id']}" and x["tempo"] == t and x.get("boa") for x in plan):
+        return None  # já entrou neste tempo
+    return t
+
+
+def tem_linha(v, K):
+    t = PERIODO.get(v.get("per"))
+    return bool(t and K and v.get("cantos") and None not in v["cantos"]
+                and ((K.get("escanteios_1t" if t == "1T" else "escanteios") or {}).get(sum(v["cantos"]) + 0.5) or {}).get("Over"))
+
+
 def favorito(v):
     """("c"|"f", chance pré-jogo aproximada) do favorito, ou None sem as odds de antes do jogo."""
     from analista import casar
