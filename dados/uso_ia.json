@@ -135,19 +135,20 @@
  },
  "2026-12-28": {
   "groq": {
-   "ok": 11,
-   "erro": 5,
+   "ok": 12,
+   "erro": 6,
    "modelos": {
-    "Groq (openai/gpt-oss-120b)": 11
+    "Groq (openai/gpt-oss-120b)": 12
    },
-   "ultimo_erro": "HTTP Error 400: Bad Request"
+   "ultimo_erro": "HTTP Error 413: Payload Too Large"
   },
   "gemini": {
-   "ok": 5,
+   "ok": 6,
    "erro": 0,
    "modelos": {
     "Gemini (gemini-3.5-flash-lite)": 1,
-    "Gemini (gemini-3.6-flash)": 4
+    "Gemini (gemini-3.6-flash)": 4,
+    "Gemini (gemini-3.8-flash)": 1
    }
   }
  }
