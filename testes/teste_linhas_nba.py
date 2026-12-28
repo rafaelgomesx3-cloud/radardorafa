@@ -70,8 +70,8 @@ class Linhas(unittest.TestCase):
         import teste_projecao
         t = teste_projecao.Projecao()
         com = t.rodar(teste_projecao.CFG)[0]
-        arqs = list(Path(self.tmp.name).rglob("*.jsonl"))
-        self.assertEqual(len(arqs), 1)
+        arqs, nossa = ([a for a in Path(self.tmp.name).rglob("*.jsonl") if ("justa" in a.parts) == x] for x in (False, True))
+        self.assertEqual((len(arqs), len(nossa)), (1, 1))                      # e a odd justa pela nossa conta (odd_propria.py), à parte
         r = json.loads(arqs[0].read_text(encoding="utf-8").splitlines()[0])
         self.assertEqual((r["placar"], r["fonte"], r["uni_igual"]["total"][0]), ([50, 46], "copia", r["pin"]["total"][0]))
         with mock.patch.dict(os.environ):

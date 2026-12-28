@@ -20,6 +20,7 @@ import bot
 import coletor
 import contexto
 import nba_perfil
+import odd_propria
 import linhas_nba
 import odd_alta
 import fonte_nba
@@ -412,6 +413,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         proj_nova = proj_sombra.nova(cfg, pc, pf, restante, TOT, rh, ra, esperado)  # vale nas apostas de pontos
         pre, fonte = ((esp or {}).get("linha_pre"), linha_pre.PINNACLE) if liga == "nba" else linha_pre.euroleague(e["id"], e["homeName"], e["awayName"])
         proj_res = proj_sombra.resultado(cfg, pc, pf, restante, TOT, pre, proj_nova or (proj_h, proj_a))  # vencedor e handicap
+        odd_propria.basquete(cfg, e, NOME, dec, (pc, pf), TOT, P, of, idade_p, proj_nova, proj_res)  # sombra: só anota
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:

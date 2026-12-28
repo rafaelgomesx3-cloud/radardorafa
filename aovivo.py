@@ -36,6 +36,7 @@ import escanteio_time
 import ferias
 import prioridade
 import fotos_cantos
+import odd_propria
 import linha_baixa
 import odd_alta
 import relogio
@@ -870,6 +871,7 @@ def checar(cfg, fav, avisados):
                 K = None
             K = K or {"gols": {}, "escanteios": {}, "gols_1t": {}}
             o25, n15 = (fav.get(ch_fav) or {}).get("over25"), len(alertas)
+            odd_propria.futebol(cfg, ev, liga, minuto, gc, gf, K, P, o25, chance_mais)  # sombra: só anota
             K15 = _sem_over15(cfg, e, liga, gc, gf, minuto, K, P, mom, avisados, o25)  # só para os Overs: o Under 1.5 segue em K
             if not over_decidido:
                 alertas += _over_1t(cfg, e, liga, casa, fora, gc, gf, minuto, pid, K, P, mom, avisados)
