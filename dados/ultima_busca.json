@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-28T09:01:54.978961+00:00",
+ "atualizado": "2026-12-28T15:01:57.668475+00:00",
  "demo": false,
- "eventos_analisados": 15,
+ "eventos_analisados": 7,
  "esportes": [],
  "apostas": [
   {
@@ -20,31 +20,31 @@
    "origem": "coletor",
    "mercado": "pontos_1t",
    "selecao": "Under 115.5",
-   "odd": 1.88,
-   "odd_justa": 1.743,
-   "prob": 0.5736,
-   "ev": 0.0784,
-   "stake": 222.87,
-   "stake_pct": 0.0223,
-   "unidades": 2.23,
+   "odd": 1.87,
+   "odd_justa": 1.746,
+   "prob": 0.5728,
+   "ev": 0.0712,
+   "stake": 204.57,
+   "stake_pct": 0.0205,
+   "unidades": 2.05,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 115.5": 2.08,
+     "Over 115.5": 2.07,
      "Under 115.5": 1.793
     },
     "prob_justa": {
-     "Over 115.5": 0.4264,
-     "Under 115.5": 0.5736
+     "Over 115.5": 0.4272,
+     "Under 115.5": 0.5728
     },
     "melhores": {
      "Over 115.5": {
-      "odd": 1.86,
+      "odd": 1.87,
       "casa": "Unibet (Kambi)"
      },
      "Under 115.5": {
-      "odd": 1.88,
+      "odd": 1.87,
       "casa": "Unibet (Kambi)"
      }
     },
@@ -57,12 +57,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": 0.012,
+   "ev_copia": 0.0045,
    "analise": {
-    "p_mercado": 0.5385,
+    "p_mercado": 0.5373,
     "p_modelo": null,
-    "p_final": 0.5385,
-    "ev_ajustado": 0.0123,
+    "p_final": 0.5373,
+    "ev_ajustado": 0.0048,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -126,24 +126,20 @@
      "[alta] [28/12 | NBA.com] Toronto Raptors vs New York Knicks Jan 20, 2027 Game Summary",
      "[alta] [27/12 | ESPN] Toronto Raptors Roster",
      "[alta] [27/12 | ESPN] Toronto Raptors 2026-27 NBA Regular Season Stats",
-     "[média] [27/12 | Yahoo Sports] New Orleans head coach praises Zion Williamson for carrying Pelicans",
-     "[média] [26/12 | Yahoo Sports] Nets Host Pelicans as Michael Porter Jr. Returns to Brooklyn",
-     "[alta] [28/12 | NBA.com] Los Angeles Lakers vs New Orleans Pelicans Dec 31, 2026 Game Summary",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary"
+     "[alta] [26/12 | ESPN Brasil] Nets 113-110 Pelicans (26 de dez, 2026) Placar final",
+     "[média] [27/12 | UOL] Nets vencem Pelicans e somam 3ª vitória em 4 jogos na NBA"
     ],
     "parecer": {
      "fatos_chave": [
-      "Raptors com Scottie Barnes fora (lesão no joelho) – ESPN [alta]",
-      "Kawhi Leonard fora (lesão no joelho) – ESPN [alta]",
-      "Raptors precisam vencer para vaga no play‑in, aumentando urgência – ESPN [alta]"
+      "Raptors com Scottie Barnes e Kawhi Leonard fora (alta)",
+      "Raptors precisa vencer para vaga no play-in (alta)",
+      "Jogo com ritmo alto (~101 posses) favorecendo menos pontos com ausências (alta)"
      ],
-     "analise": "Os Raptors chegam com três ausências, incluindo o principal pontuador Barnes, enquanto os Pelicans não têm desfalques relevantes. O ritmo do jogo (≈101 posses) e a média de pontos por quarto indicam que o total do primeiro tempo tende a ficar abaixo de 115‑116 pontos, ainda mais com a queda ofensiva dos Raptors. A necessidade de vitória dos Raptors eleva a intensidade, mas a falta dos principais artilheiros favorece o Under. O cenário favorece as apostas Under nos três mercados analisados.",
+     "analise": "Os Raptors chegam sem seus dois principais pontuadores, o que reduz o potencial de pontuação, sobretudo no primeiro tempo. O ritmo elevado do jogo ainda permite que o total de pontos seja moderado, favorecendo o Under. O Pelicans tem defesa fraca, mas também não tem ausências relevantes. O contexto de necessidade de vitória dos Raptors aumenta a intensidade, mas a falta dos líderes pesa contra o Over.",
      "desfalques": {
       "Toronto Raptors": [
        "Scottie Barnes",
-       "Kawhi Leonard",
-       "Trayce Jackson-Davis"
+       "Kawhi Leonard"
       ]
      },
      "desfalques_principais": {
@@ -152,21 +148,21 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
-      "superior": "toronto raptors",
-      "importancia": "alta"
+      "desfalques": "pesado",
+      "diferenca_tecnica": "pequena",
+      "superior": "",
+      "importancia": "media"
      },
-     "odd_analisada": 1.88,
-     "prob_final": 0.56,
+     "odd_analisada": 1.87,
+     "prob_final": 0.58,
      "veredito": "APOSTAR",
-     "odd_minima": 1.81,
-     "resumo": "Under 115.5 – Raptors sem Barnes e Leonard reduzem pontuação; EV +5.8% – aposta recomendada",
+     "odd_minima": 0.0,
+     "resumo": "Boa chance de Under 115.5, EV +8.5%",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-28T14:17:17.050170+00:00",
+    "analisado_em": "2026-12-28T15:02:14.627155+00:00",
     "com_escalacao": false
    }
   },
@@ -292,24 +288,20 @@
      "[alta] [28/12 | NBA.com] Toronto Raptors vs New York Knicks Jan 20, 2027 Game Summary",
      "[alta] [27/12 | ESPN] Toronto Raptors Roster",
      "[alta] [27/12 | ESPN] Toronto Raptors 2026-27 NBA Regular Season Stats",
-     "[média] [27/12 | Yahoo Sports] New Orleans head coach praises Zion Williamson for carrying Pelicans",
-     "[média] [26/12 | Yahoo Sports] Nets Host Pelicans as Michael Porter Jr. Returns to Brooklyn",
-     "[alta] [28/12 | NBA.com] Los Angeles Lakers vs New Orleans Pelicans Dec 31, 2026 Game Summary",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary"
+     "[alta] [26/12 | ESPN Brasil] Nets 113-110 Pelicans (26 de dez, 2026) Placar final",
+     "[média] [27/12 | UOL] Nets vencem Pelicans e somam 3ª vitória em 4 jogos na NBA"
     ],
     "parecer": {
      "fatos_chave": [
-      "Raptors com Scottie Barnes fora (lesão no joelho) – ESPN [alta]",
-      "Kawhi Leonard fora (lesão no joelho) – ESPN [alta]",
-      "Raptors precisam vencer para vaga no play‑in, aumentando urgência – ESPN [alta]"
+      "Raptors com Scottie Barnes e Kawhi Leonard fora (alta)",
+      "Raptors precisa vencer para vaga no play-in (alta)",
+      "Jogo com ritmo alto (~101 posses) favorecendo menos pontos com ausências (alta)"
      ],
-     "analise": "Os Raptors chegam com três ausências, incluindo o principal pontuador Barnes, enquanto os Pelicans não têm desfalques relevantes. O ritmo do jogo (≈101 posses) e a média de pontos por quarto indicam que o total do primeiro tempo tende a ficar abaixo de 115‑116 pontos, ainda mais com a queda ofensiva dos Raptors. A necessidade de vitória dos Raptors eleva a intensidade, mas a falta dos principais artilheiros favorece o Under. O cenário favorece as apostas Under nos três mercados analisados.",
+     "analise": "Os Raptors chegam sem seus dois principais pontuadores, o que reduz o potencial de pontuação, sobretudo no primeiro tempo. O ritmo elevado do jogo ainda permite que o total de pontos seja moderado, favorecendo o Under. O Pelicans tem defesa fraca, mas também não tem ausências relevantes. O contexto de necessidade de vitória dos Raptors aumenta a intensidade, mas a falta dos líderes pesa contra o Over.",
      "desfalques": {
       "Toronto Raptors": [
        "Scottie Barnes",
-       "Kawhi Leonard",
-       "Trayce Jackson-Davis"
+       "Kawhi Leonard"
       ]
      },
      "desfalques_principais": {
@@ -318,21 +310,21 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
-      "superior": "toronto raptors",
-      "importancia": "alta"
+      "desfalques": "pesado",
+      "diferenca_tecnica": "pequena",
+      "superior": "",
+      "importancia": "media"
      },
      "odd_analisada": 1.76,
      "prob_final": 0.6,
      "veredito": "APOSTAR",
-     "odd_minima": 1.71,
-     "resumo": "Under 116.5 – ausência de Barnes e Leonard favorece total baixo; EV +5.4% – aposta recomendada",
+     "odd_minima": 0.0,
+     "resumo": "Boa chance de Under 116.5, EV +5.6%",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-28T14:17:17.050185+00:00",
+    "analisado_em": "2026-12-28T15:02:14.627137+00:00",
     "com_escalacao": false
    }
   },
@@ -351,50 +343,50 @@
    "fora_time": "Golden State Warriors",
    "origem": "coletor",
    "mercado": "pontos_1t",
-   "selecao": "Over 106.5",
-   "odd": 1.9,
-   "odd_justa": 1.805,
-   "prob": 0.5539,
-   "ev": 0.0525,
-   "stake": 145.81,
-   "stake_pct": 0.0146,
-   "unidades": 1.46,
+   "selecao": "Over 105.5",
+   "odd": 1.78,
+   "odd_justa": 1.697,
+   "prob": 0.5894,
+   "ev": 0.0491,
+   "stake": 157.22,
+   "stake_pct": 0.0157,
+   "unidades": 1.57,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 106.5": 1.854,
-     "Under 106.5": 2.01
+     "Over 105.5": 1.729,
+     "Under 105.5": 2.17
     },
     "prob_justa": {
-     "Over 106.5": 0.5539,
-     "Under 106.5": 0.4461
+     "Over 105.5": 0.5894,
+     "Under 105.5": 0.4106
     },
     "melhores": {
-     "Over 106.5": {
-      "odd": 1.9,
+     "Over 105.5": {
+      "odd": 1.78,
       "casa": "Unibet (Kambi)"
      },
-     "Under 106.5": {
-      "odd": 1.85,
+     "Under 105.5": {
+      "odd": 1.96,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
      "pontos_esperados": 110.7,
-     "prob_over_perfil": 0.631
+     "prob_over_perfil": 0.6607
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0105,
+   "ev_copia": -0.0057,
    "analise": {
-    "p_mercado": 0.5209,
+    "p_mercado": 0.5588,
     "p_modelo": null,
-    "p_final": 0.5209,
-    "ev_ajustado": -0.0102,
+    "p_final": 0.5588,
+    "ev_ajustado": -0.0054,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -472,49 +464,44 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Golden State Warriors joga em back-to-back (jogou ontem) e tem múltiplos desfalques importantes, incluindo Stephen Curry e Draymond Green fora (ESPN)",
-      "Phoenix Suns joga em casa, mas com desfalques importantes como Dillon Brooks (ESPN)",
-      "Warrior fora tem média fraca no 1º quarto (22.7 pontos marcados e 31.5 sofridos) (ESPN)"
+      "Stephen Curry e Draymond Green estão desfalques confirmados no Golden State Warriors [alta]",
+      "Golden State Warriors atua em back-to-back (4º jogo em 7 dias) e registra apenas 50.3 pts no 1ºT fora de casa [alta]",
+      "Dillon Brooks está fora pelo Phoenix Suns [alta]"
      ],
-     "analise": "O jogo apresenta um Golden State Warriors esfacelado por lesões e descansando jogadores em um cenário de back-to-back fora de casa, enfrentando um Phoenix Suns que também possui desfalques na rotação. Os dados de primeiro tempo dos Warriors como visitantes mostram um rendimento defensivo muito fraco no Q1, mas o ritmo geral do jogo e os desfalques ofensivos reduzem o volume esperado. Com EVs negativos em todas as linhas de pontos do primeiro tempo, nenhuma opção apresenta valor matemático favorável.",
+     "analise": "O Golden State Warriors chega em situação de desgaste físico extremo (back-to-back) e sem suas principais peças ofensivas e de organização (Curry e Green). O Phoenix Suns também desfalca Dillon Brooks na rotação exterior. Como as odds da Pinnacle já incorporaram esses desfalques no preço de abertura, as linhas de Over no 1º tempo na Unibet apresentam EV negativo direto da probabilidade combinada de mercado.",
      "desfalques": {
-      "Phoenix Suns": [
-       "Dillon Brooks",
-       "Koa Peat",
-       "Mark Williams"
-      ],
       "Golden State Warriors": [
        "Stephen Curry",
-       "Draymond Green",
-       "Al Horford",
-       "De'Anthony Melton",
-       "Moses Moody"
+       "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "desfalques_principais": {
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ],
       "Golden State Warriors": [
        "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
       "diferenca_tecnica": "pequena",
       "superior": "phoenix suns",
-      "importancia": "media"
+      "importancia": "alta"
      },
-     "odd_analisada": 1.9,
-     "prob_final": 0.521,
+     "odd_analisada": 1.78,
+     "prob_final": 0.559,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.96,
-     "resumo": "sem valor nesta odd",
+     "odd_minima": 1.83,
+     "resumo": "Marginal (55.9%) - sem valor nesta odd",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-28T14:18:57.345798+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-28T15:03:06.656776+00:00",
     "com_escalacao": false
    }
   },
@@ -654,49 +641,44 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Golden State Warriors joga em back-to-back (jogou ontem) e tem múltiplos desfalques importantes, incluindo Stephen Curry e Draymond Green fora (ESPN)",
-      "Phoenix Suns joga em casa, mas com desfalques importantes como Dillon Brooks (ESPN)",
-      "Warrior fora tem média fraca no 1º quarto (22.7 pontos marcados e 31.5 sofridos) (ESPN)"
+      "Stephen Curry e Draymond Green estão desfalques confirmados no Golden State Warriors [alta]",
+      "Golden State Warriors atua em back-to-back (4º jogo em 7 dias) e registra apenas 50.3 pts no 1ºT fora de casa [alta]",
+      "Dillon Brooks está fora pelo Phoenix Suns [alta]"
      ],
-     "analise": "O jogo apresenta um Golden State Warriors esfacelado por lesões e descansando jogadores em um cenário de back-to-back fora de casa, enfrentando um Phoenix Suns que também possui desfalques na rotação. Os dados de primeiro tempo dos Warriors como visitantes mostram um rendimento defensivo muito fraco no Q1, mas o ritmo geral do jogo e os desfalques ofensivos reduzem o volume esperado. Com EVs negativos em todas as linhas de pontos do primeiro tempo, nenhuma opção apresenta valor matemático favorável.",
+     "analise": "O Golden State Warriors chega em situação de desgaste físico extremo (back-to-back) e sem suas principais peças ofensivas e de organização (Curry e Green). O Phoenix Suns também desfalca Dillon Brooks na rotação exterior. Como as odds da Pinnacle já incorporaram esses desfalques no preço de abertura, as linhas de Over no 1º tempo na Unibet apresentam EV negativo direto da probabilidade combinada de mercado.",
      "desfalques": {
-      "Phoenix Suns": [
-       "Dillon Brooks",
-       "Koa Peat",
-       "Mark Williams"
-      ],
       "Golden State Warriors": [
        "Stephen Curry",
-       "Draymond Green",
-       "Al Horford",
-       "De'Anthony Melton",
-       "Moses Moody"
+       "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "desfalques_principais": {
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ],
       "Golden State Warriors": [
        "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
       "diferenca_tecnica": "pequena",
       "superior": "phoenix suns",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.15,
      "prob_final": 0.452,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.21,
-     "resumo": "sem valor nesta odd",
+     "odd_minima": 2.26,
+     "resumo": "Sem valor (<55%) - sem valor nesta odd",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-28T14:18:57.345836+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-28T15:03:06.656800+00:00",
     "com_escalacao": false
    }
   },
@@ -715,50 +697,50 @@
    "fora_time": "Golden State Warriors",
    "origem": "coletor",
    "mercado": "pontos_1t",
-   "selecao": "Over 105.5",
-   "odd": 1.77,
-   "odd_justa": 1.697,
-   "prob": 0.5894,
-   "ev": 0.0432,
-   "stake": 140.12,
-   "stake_pct": 0.014,
-   "unidades": 1.4,
+   "selecao": "Over 106.5",
+   "odd": 1.89,
+   "odd_justa": 1.805,
+   "prob": 0.5539,
+   "ev": 0.047,
+   "stake": 131.89,
+   "stake_pct": 0.0132,
+   "unidades": 1.32,
    "mercado_info": {
     "referencia": "Pinnacle 70% + perfil por quarto 30%",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 105.5": 1.729,
-     "Under 105.5": 2.17
+     "Over 106.5": 1.854,
+     "Under 106.5": 2.01
     },
     "prob_justa": {
-     "Over 105.5": 0.5894,
-     "Under 105.5": 0.4106
+     "Over 106.5": 0.5539,
+     "Under 106.5": 0.4461
     },
     "melhores": {
-     "Over 105.5": {
-      "odd": 1.77,
+     "Over 106.5": {
+      "odd": 1.89,
       "casa": "Unibet (Kambi)"
      },
-     "Under 105.5": {
-      "odd": 1.96,
+     "Under 106.5": {
+      "odd": 1.85,
       "casa": "Unibet (Kambi)"
      }
     },
     "perfil_quartos": {
      "pontos_esperados": 110.7,
-     "prob_over_perfil": 0.6607
+     "prob_over_perfil": 0.631
     }
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "agora",
-   "ev_copia": -0.0113,
+   "ev_copia": -0.0157,
    "analise": {
-    "p_mercado": 0.5588,
+    "p_mercado": 0.5209,
     "p_modelo": null,
-    "p_final": 0.5588,
-    "ev_ajustado": -0.011,
+    "p_final": 0.5209,
+    "ev_ajustado": -0.0154,
     "selo": "descartada",
     "fonte": "ESPN (basketball/nba)",
     "ultimos_5": [
@@ -836,49 +818,44 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Golden State Warriors joga em back-to-back (jogou ontem) e tem múltiplos desfalques importantes, incluindo Stephen Curry e Draymond Green fora (ESPN)",
-      "Phoenix Suns joga em casa, mas com desfalques importantes como Dillon Brooks (ESPN)",
-      "Warrior fora tem média fraca no 1º quarto (22.7 pontos marcados e 31.5 sofridos) (ESPN)"
+      "Stephen Curry e Draymond Green estão desfalques confirmados no Golden State Warriors [alta]",
+      "Golden State Warriors atua em back-to-back (4º jogo em 7 dias) e registra apenas 50.3 pts no 1ºT fora de casa [alta]",
+      "Dillon Brooks está fora pelo Phoenix Suns [alta]"
      ],
-     "analise": "O jogo apresenta um Golden State Warriors esfacelado por lesões e descansando jogadores em um cenário de back-to-back fora de casa, enfrentando um Phoenix Suns que também possui desfalques na rotação. Os dados de primeiro tempo dos Warriors como visitantes mostram um rendimento defensivo muito fraco no Q1, mas o ritmo geral do jogo e os desfalques ofensivos reduzem o volume esperado. Com EVs negativos em todas as linhas de pontos do primeiro tempo, nenhuma opção apresenta valor matemático favorável.",
+     "analise": "O Golden State Warriors chega em situação de desgaste físico extremo (back-to-back) e sem suas principais peças ofensivas e de organização (Curry e Green). O Phoenix Suns também desfalca Dillon Brooks na rotação exterior. Como as odds da Pinnacle já incorporaram esses desfalques no preço de abertura, as linhas de Over no 1º tempo na Unibet apresentam EV negativo direto da probabilidade combinada de mercado.",
      "desfalques": {
-      "Phoenix Suns": [
-       "Dillon Brooks",
-       "Koa Peat",
-       "Mark Williams"
-      ],
       "Golden State Warriors": [
        "Stephen Curry",
-       "Draymond Green",
-       "Al Horford",
-       "De'Anthony Melton",
-       "Moses Moody"
+       "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "desfalques_principais": {
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ],
       "Golden State Warriors": [
        "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
       "diferenca_tecnica": "pequena",
       "superior": "phoenix suns",
-      "importancia": "media"
+      "importancia": "alta"
      },
-     "odd_analisada": 1.77,
-     "prob_final": 0.559,
+     "odd_analisada": 1.89,
+     "prob_final": 0.521,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 1.79,
-     "resumo": "sem valor nesta odd",
+     "odd_minima": 1.96,
+     "resumo": "Sem valor (<55%) - sem valor nesta odd",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-28T14:18:57.345828+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-28T15:03:06.656793+00:00",
     "com_escalacao": false
    }
   },
@@ -1018,389 +995,44 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Golden State Warriors joga em back-to-back (jogou ontem) e tem múltiplos desfalques importantes, incluindo Stephen Curry e Draymond Green fora (ESPN)",
-      "Phoenix Suns joga em casa, mas com desfalques importantes como Dillon Brooks (ESPN)",
-      "Warrior fora tem média fraca no 1º quarto (22.7 pontos marcados e 31.5 sofridos) (ESPN)"
+      "Stephen Curry e Draymond Green estão desfalques confirmados no Golden State Warriors [alta]",
+      "Golden State Warriors atua em back-to-back (4º jogo em 7 dias) e registra apenas 50.3 pts no 1ºT fora de casa [alta]",
+      "Dillon Brooks está fora pelo Phoenix Suns [alta]"
      ],
-     "analise": "O jogo apresenta um Golden State Warriors esfacelado por lesões e descansando jogadores em um cenário de back-to-back fora de casa, enfrentando um Phoenix Suns que também possui desfalques na rotação. Os dados de primeiro tempo dos Warriors como visitantes mostram um rendimento defensivo muito fraco no Q1, mas o ritmo geral do jogo e os desfalques ofensivos reduzem o volume esperado. Com EVs negativos em todas as linhas de pontos do primeiro tempo, nenhuma opção apresenta valor matemático favorável.",
+     "analise": "O Golden State Warriors chega em situação de desgaste físico extremo (back-to-back) e sem suas principais peças ofensivas e de organização (Curry e Green). O Phoenix Suns também desfalca Dillon Brooks na rotação exterior. Como as odds da Pinnacle já incorporaram esses desfalques no preço de abertura, as linhas de Over no 1º tempo na Unibet apresentam EV negativo direto da probabilidade combinada de mercado.",
      "desfalques": {
-      "Phoenix Suns": [
-       "Dillon Brooks",
-       "Koa Peat",
-       "Mark Williams"
-      ],
       "Golden State Warriors": [
        "Stephen Curry",
-       "Draymond Green",
-       "Al Horford",
-       "De'Anthony Melton",
-       "Moses Moody"
+       "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "desfalques_principais": {
-      "Phoenix Suns": [
-       "Dillon Brooks"
-      ],
       "Golden State Warriors": [
        "Draymond Green"
+      ],
+      "Phoenix Suns": [
+       "Dillon Brooks"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
       "diferenca_tecnica": "pequena",
       "superior": "phoenix suns",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.0,
      "prob_final": 0.485,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 2.06,
-     "resumo": "sem valor nesta odd",
+     "odd_minima": 2.11,
+     "resumo": "Sem valor (<55%) - sem valor nesta odd",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-28T14:18:57.345841+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Denver Nuggets x Minnesota Timberwolves",
-   "inicio": "2026-12-29T03:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754267",
-   "sport_key": "basketball_nba",
-   "casa_time": "Denver Nuggets",
-   "fora_time": "Minnesota Timberwolves",
-   "origem": "coletor",
-   "mercado": "pontos_time",
-   "selecao": "Minnesota Timberwolves Over 110.5",
-   "odd": 1.64,
-   "odd_justa": 1.605,
-   "prob": 0.6232,
-   "ev": 0.0221,
-   "stake": 86.19,
-   "stake_pct": 0.0086,
-   "unidades": 0.86,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Minnesota Timberwolves Over 110.5": 1.636,
-     "Minnesota Timberwolves Under 110.5": 2.3
-    },
-    "prob_justa": {
-     "Minnesota Timberwolves Over 110.5": 0.6232,
-     "Minnesota Timberwolves Under 110.5": 0.3768
-    },
-    "melhores": {
-     "Minnesota Timberwolves Over 110.5": {
-      "odd": 1.64,
-      "casa": "Unibet (Kambi)"
-     },
-     "Minnesota Timberwolves Under 110.5": {
-      "odd": 2.15,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 116.7,
-     "prob_over_perfil": 0.7048
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": -0.0356,
-   "analise": {
-    "p_mercado": 0.5882,
-    "p_modelo": null,
-    "p_final": 0.5882,
-    "ev_ajustado": -0.0353,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Denver Nuggets: 2026-12-20 L 114-106 casa vs Los Angeles Lakers; 2026-12-22 W 126-88 fora vs LA Clippers; 2026-12-24 W 132-110 fora vs Los Angeles Lakers; 2026-12-26 W 116-108 fora vs Golden State Warriors; 2026-12-28 W 125-102 casa vs Indiana Pacers",
-     "Minnesota Timberwolves: 2026-12-19 L 131-116 casa vs Los Angeles Lakers; 2026-12-22 L 119-113 casa vs Phoenix Suns; 2026-12-24 W 104-96 fora vs Milwaukee Bucks; 2026-12-26 L 114-107 casa vs Oklahoma City Thunder; 2026-12-28 L 105-104 fora vs Golden State Warriors"
-    ],
-    "tabela": [
-     "Minnesota: ?º, ? pts em ? jogos, saldo ?",
-     "Denver: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Denver Nuggets: Rui Hachimura - Out (Illness)",
-     "Denver Nuggets: Spencer Jones - Out (Thumb)",
-     "Denver Nuggets: Trevon Brazile - Out (Thumb)",
-     "Denver Nuggets: DeMar DeRozan - Out (Personal)",
-     "Minnesota Timberwolves: Jonathan Kuminga - Day-To-Day (Shoulder)",
-     "Minnesota Timberwolves: Terrence Shannon Jr. - Out (Wrist)",
-     "Minnesota Timberwolves: Bones Hyland - Out (Ankle)",
-     "Minnesota Timberwolves: Donte DiVincenzo - Out (Achilles)",
-     "Minnesota Timberwolves: Jaylen Clark - Out (Hamstring)"
-    ],
-    "escalacoes": [
-     "Denver Nuggets (titulares prováveis, NBA): Christian Braun, Cameron Johnson, Jamal Murray, Rui Hachimura, Nikola Jokić",
-     "Minnesota Timberwolves (titulares prováveis, NBA): Ayo Dosunmu, Jaylen Clark, LaMelo Ball, Jaden McDaniels, Rudy Gobert"
-    ],
-    "contexto_tabela": [
-     "Denver Nuggets: 7º no Western Conf. (18-12, 30/82 jogos) - brigando por vaga direta (1 jogo(s) do 6º)",
-     "Minnesota Timberwolves: 5º no Western Conf. (21-12, 33/82 jogos) - defendendo vaga direta nos playoffs (1.5 jogo(s) sobre o 7º)"
-    ],
-    "basq_eficiencia": [
-     "Denver Nuggets: ritmo ~101.0 posses/jogo | ataque 115.2 pts/100 posses | defesa 113.0 sofridos/100 | saldo +2.2/100 | eFG 55.1% | TS 59.5% | 3PT 35.1% | perdas 12.9% das posses | reb. ofensivos 9.8 | lances livres tentados 25.3/jogo",
-     "Minnesota Timberwolves: ritmo ~101.4 posses/jogo | ataque 113.3 pts/100 posses | defesa 107.0 sofridos/100 | saldo +6.3/100 | eFG 55.6% | TS 57.9% | 3PT 38.3% | perdas 14.8% das posses | reb. ofensivos 12.8 | lances livres tentados 24.6/jogo",
-     "PACE do jogo: ~101.2 posses projetadas (Denver Nuggets 101.0 x Minnesota Timberwolves 101.4; jogo rápido) -> projeção Denver Nuggets 112 x 115 Minnesota Timberwolves = 227 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Denver Nuggets: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 4 jogo(s) nos últimos 7 dias",
-     "Minnesota Timberwolves: último jogo há 1.1 dia(s) -> BACK-TO-BACK (jogou ontem) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Denver Nuggets (mandante): 18-12 | em casa 6-6 | fora 11-6 | últimos 10 7-3 | sequência W4 | 116.4 feitos x 114.2 sofridos | posição para playoffs 7",
-     "Minnesota Timberwolves (visitante): 21-12 | em casa 10-8 | fora 11-4 | últimos 10 4-6 | sequência L2 | 114.9 feitos x 108.5 sofridos | posição para playoffs 5"
-    ],
-    "basq_principais": [
-     "Denver Nuggets: Jamal Murray (26.6 pontos), Nikola Jokic (23.3 pontos; 9.2 assistências; 10.0 rebotes)",
-     "Minnesota Timberwolves: LaMelo Ball (19.0 pontos; 6.4 assistências), Ayo Dosunmu (17.7 pontos), Rudy Gobert (10.6 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 49.6% x visitante 50.4% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: 0-0 (4 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Denver Nuggets (em casa, 12 jogos): marca Q1 29.8 Q2 27.5 Q3 30.4 Q4 27.5 | sofre Q1 26.6 Q2 30.9 Q3 30.0 Q4 28.2 | melhor quarto Q1 (+3.2 de saldo), pior Q2 (-3.4) | 1º tempo 57.3 x 2º tempo 57.9 pts (liga: 56.3 x 55.7)",
-     "Minnesota Timberwolves (fora, 15 jogos): marca Q1 27.6 Q2 29.8 Q3 29.8 Q4 28.3 | sofre Q1 27.3 Q2 25.8 Q3 27.2 Q4 27.9 | melhor quarto Q2 (+4.0 de saldo), pior Q4 (+0.3) | 1º tempo 57.4 x 2º tempo 58.1 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Denver Nuggets, últimos 10: 7V, ritmo 102.9 (temporada 101.2), ataque 117.5 (114.2), defesa 109.0 (112.1) por 100 posses, eFG 57.4% (sofre 53.2%), total médio 233.1 pts",
-     "Minnesota Timberwolves, últimos 10: 4V, ritmo 101.2 (temporada 102.1), ataque 111.0 (112.2), defesa 112.0 (106.0) por 100 posses, eFG 54.8% (sofre 53.0%), total médio 225.6 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [28/12 | Sports Illustrated] Pacers to rest some starters at Nuggets: Preview, Injuries, Lineups, How to Watch",
-     "[média] [27/12 | Sports Illustrated] Nuggets vs. Pacers Loaded Injury Report Downgrades Four Starters",
-     "[média] [27/12 | Yahoo Sports] Denver Nuggets Announce Injury Report vs. Indiana Pacers (Dec. 27)",
-     "[alta] [28/12 | NBA.com] Indiana Pacers vs Denver Nuggets Dec 27, 2026 Game Summary",
-     "[alta] [28/12 | NBA.com] Denver Nuggets vs. Indiana Pacers - 2nd Half Highlights",
-     "[média] [28/12 | Yahoo Sports] Jonathan Kuminga Brings Bad Injury News To Timberwolves After Warriors Reunion",
-     "[média] [28/12 | Sports Illustrated] Stephen Curry Leaves Warriors-Timberwolves Game with Apparent Ankle Injury",
-     "[média] [27/12 | Yahoo Sports] 5 Things Donte DiVincenzo’s Return Revealed About the Timberwolves",
-     "[média] [27/12 | Yahoo Sports] Donte DiVincenzo Highlights Crowded Minnesota Timberwolves Injury Report vs. Warriors",
-     "[alta] [28/12 | Reuters] Timberwolves, Nuggets rekindle rivalry with some new faces"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Back-to-back para ambas as equipes (NBA.com)",
-      "Timberwolves com 4 ausentes confirmados: Terrence Shannon Jr., Bones Hyland, Donte DiVincenzo, Jaylen Clark (NBA.com)",
-      "Pace projetado alto (~101.2 posses) indica jogo rápido (ESPN)"
-     ],
-     "analise": "Timberwolves tem ataque sólido e ritmo rápido, mas a ausência de vários guardas e a fadiga de jogos consecutivos reduzem a probabilidade de ultrapassar 110.5 pontos. O mercado já subestima a probabilidade, resultando em EV negativo.",
-     "desfalques": {
-      "Minnesota Timberwolves": [
-       "Terrence Shannon Jr.",
-       "Bones Hyland",
-       "Donte DiVincenzo",
-       "Jaylen Clark"
-      ],
-      "Denver Nuggets": [
-       "Rui Hachimura",
-       "Spencer Jones",
-       "Trevon Brazile",
-       "DeMar DeRozan"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "denver nuggets",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.64,
-     "prob_final": 0.588,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-28T14:19:18.883685+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Toronto Raptors x New Orleans Pelicans",
-   "inicio": "2026-12-29T00:30:00Z",
-   "casa": "Unibet (Kambi)",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1028754260",
-   "sport_key": "basketball_nba",
-   "casa_time": "Toronto Raptors",
-   "fora_time": "New Orleans Pelicans",
-   "origem": "coletor",
-   "mercado": "pontos_q1",
-   "selecao": "Under 57.5",
-   "odd": 1.96,
-   "odd_justa": 1.919,
-   "prob": 0.5211,
-   "ev": 0.0214,
-   "stake": 55.78,
-   "stake_pct": 0.0056,
-   "unidades": 0.56,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 57.5": 1.952,
-     "Under 57.5": 1.884
-    },
-    "prob_justa": {
-     "Over 57.5": 0.4789,
-     "Under 57.5": 0.5211
-    },
-    "melhores": {
-     "Over 57.5": {
-      "odd": 1.79,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 57.5": {
-      "odd": 1.96,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 56.4,
-     "prob_over_perfil": 0.4511
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "agora",
-   "ev_copia": 0.0069,
-   "analise": {
-    "p_mercado": 0.5092,
-    "p_modelo": null,
-    "p_final": 0.5092,
-    "ev_ajustado": -0.0019,
-    "selo": "descartada",
-    "fonte": "ESPN (basketball/nba)",
-    "ultimos_5": [
-     "Toronto Raptors: 2026-12-19 W 115-112 casa vs Golden State Warriors; 2026-12-20 W 108-106 casa vs Houston Rockets; 2026-12-23 L 109-102 fora vs Washington Wizards; 2026-12-24 L 141-104 fora vs Memphis Grizzlies; 2026-12-27 L 94-84 fora vs Orlando Magic",
-     "New Orleans Pelicans: 2026-12-19 L 123-112 casa vs Sacramento Kings; 2026-12-21 L 109-96 casa vs San Antonio Spurs; 2026-12-22 L 102-90 casa vs Memphis Grizzlies; 2026-12-24 L 108-98 casa vs Oklahoma City Thunder; 2026-12-26 L 113-110 fora vs Brooklyn Nets"
-    ],
-    "tabela": [
-     "New Orleans: ?º, ? pts em ? jogos, saldo ?",
-     "Toronto: ?º, ? pts em ? jogos, saldo ?"
-    ],
-    "lesoes": [
-     "Toronto Raptors: Jamison Battle - Day-To-Day (Ankle)",
-     "Toronto Raptors: Trayce Jackson-Davis - Out (Ankle)",
-     "Toronto Raptors: Scottie Barnes - Out (Knee)",
-     "Toronto Raptors: Kawhi Leonard - Out (Knee)"
-    ],
-    "escalacoes": [
-     "Toronto Raptors (titulares prováveis, NBA): Ja'Kobe Walter, RJ Barrett, Immanuel Quickley, Collin Murray-Boyles, Jakob Poeltl",
-     "New Orleans Pelicans (titulares prováveis, NBA): Jalen Green, Michael Porter Jr., Jeremiah Fears, Zion Williamson, DeAndre Jordan"
-    ],
-    "contexto_tabela": [
-     "Toronto Raptors: 12º no Eastern Conf. (12-19, 31/82 jogos) - brigando pelo play-in (1 jogo(s) do 10º)",
-     "New Orleans Pelicans: 13º no Western Conf. (8-25, 33/82 jogos)"
-    ],
-    "basq_eficiencia": [
-     "Toronto Raptors: ritmo ~99.5 posses/jogo | ataque 110.9 pts/100 posses | defesa 112.3 sofridos/100 | saldo -1.4/100 | eFG 51.5% | TS 55.2% | 3PT 33.2% | perdas 12.9% das posses | reb. ofensivos 13.2 | lances livres tentados 25.5/jogo",
-     "New Orleans Pelicans: ritmo ~103.2 posses/jogo | ataque 108.8 pts/100 posses | defesa 114.8 sofridos/100 | saldo -6.0/100 | eFG 50.3% | TS 55.6% | 3PT 33.4% | perdas 13.9% das posses | reb. ofensivos 12.1 | lances livres tentados 30.0/jogo",
-     "PACE do jogo: ~101.4 posses projetadas (Toronto Raptors 99.5 x New Orleans Pelicans 103.2; jogo rápido) -> projeção Toronto Raptors 114 x 112 New Orleans Pelicans = 226 pts (ataque de um x defesa do outro, por posse)"
-    ],
-    "basq_descanso": [
-     "Toronto Raptors: último jogo há 2.0 dia(s) | 3 jogo(s) nos últimos 7 dias",
-     "New Orleans Pelicans: último jogo há 2.1 dia(s) | 3 jogo(s) nos últimos 7 dias"
-    ],
-    "basq_contexto": [
-     "Toronto Raptors (mandante): 12-19 | em casa 7-8 | fora 5-11 | últimos 10 4-6 | sequência L3 | 110.4 feitos x 111.8 sofridos | posição para playoffs 12",
-     "New Orleans Pelicans (visitante): 8-25 | em casa 4-15 | fora 4-10 | últimos 10 1-9 | sequência L7 | 112.3 feitos x 118.5 sofridos | posição para playoffs 13"
-    ],
-    "basq_principais": [
-     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.7 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.3 rebotes)",
-     "New Orleans Pelicans: Zion Williamson (22.7 pontos), Jeremiah Fears (15.2 pontos; 5.2 assistências), Yves Missi (7.5 rebotes)"
-    ],
-    "basq_bpi": [
-     "Modelo BPI da ESPN: mandante 62.8% x visitante 37.2% de vitória"
-    ],
-    "basq_h2h": [
-     "Série da temporada: Series starts 12/28 (2 jogos previstos)"
-    ],
-    "basq_quartos": [
-     "Toronto Raptors (em casa, 15 jogos): marca Q1 29.3 Q2 26.1 Q3 30.2 Q4 24.7 | sofre Q1 25.9 Q2 27.3 Q3 27.9 Q4 25.2 | melhor quarto Q1 (+3.5 de saldo), pior Q2 (-1.2) | 1º tempo 55.4 x 2º tempo 54.9 pts (liga: 56.3 x 55.7)",
-     "New Orleans Pelicans (fora, 14 jogos): marca Q1 29.1 Q2 27.1 Q3 28.9 Q4 26.3 | sofre Q1 28.4 Q2 28.9 Q3 28.8 Q4 31.9 | melhor quarto Q1 (+0.8 de saldo), pior Q4 (-5.6) | 1º tempo 56.2 x 2º tempo 55.2 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Toronto Raptors, últimos 10: 4V, ritmo 99.3 (temporada 99.5), ataque 106.9 (110.7), defesa 113.2 (112.1) por 100 posses, eFG 48.3% (sofre 56.2%), total médio 218.6 pts",
-     "New Orleans Pelicans, últimos 10: 1V, ritmo 100.6 (temporada 102.1), ataque 106.2 (108.3), defesa 111.3 (114.2) por 100 posses, eFG 49.3% (sofre 53.8%), total médio 221.0 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [27/12 | Yahoo Sports] Raptors Lineup Adjustment Sparks Debate for Kawhi's and Scottie's Returns",
-     "[média] [26/12 | Sports Illustrated] Richardson, Poeltl & Battle's status for Magic-Raptors: Injuries, Odds & How to Watch",
-     "[alta] [28/12 | NBA.com] Toronto Raptors vs New York Knicks Jan 20, 2027 Game Summary",
-     "[alta] [27/12 | ESPN] Toronto Raptors Roster",
-     "[alta] [27/12 | ESPN] Toronto Raptors 2026-27 NBA Regular Season Stats",
-     "[média] [27/12 | Yahoo Sports] New Orleans head coach praises Zion Williamson for carrying Pelicans",
-     "[média] [26/12 | Yahoo Sports] Nets Host Pelicans as Michael Porter Jr. Returns to Brooklyn",
-     "[alta] [28/12 | NBA.com] Los Angeles Lakers vs New Orleans Pelicans Dec 31, 2026 Game Summary",
-     "[alta] [27/12 | NBA.com] Gameday update: Pelicans at Nets (12/26/2026)",
-     "[alta] [27/12 | NBA.com] Oklahoma City Thunder vs New Orleans Pelicans Jan 20, 2027 Game Summary"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Raptors com Scottie Barnes fora (lesão no joelho) – ESPN [alta]",
-      "Kawhi Leonard fora (lesão no joelho) – ESPN [alta]",
-      "Raptors precisam vencer para vaga no play‑in, aumentando urgência – ESPN [alta]"
-     ],
-     "analise": "Os Raptors chegam com três ausências, incluindo o principal pontuador Barnes, enquanto os Pelicans não têm desfalques relevantes. O ritmo do jogo (≈101 posses) e a média de pontos por quarto indicam que o total do primeiro tempo tende a ficar abaixo de 115‑116 pontos, ainda mais com a queda ofensiva dos Raptors. A necessidade de vitória dos Raptors eleva a intensidade, mas a falta dos principais artilheiros favorece o Under. O cenário favorece as apostas Under nos três mercados analisados.",
-     "desfalques": {
-      "Toronto Raptors": [
-       "Scottie Barnes",
-       "Kawhi Leonard",
-       "Trayce Jackson-Davis"
-      ]
-     },
-     "desfalques_principais": {
-      "Toronto Raptors": [
-       "Scottie Barnes"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
-      "superior": "toronto raptors",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.96,
-     "prob_final": 0.53,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.93,
-     "resumo": "Under 57.5 no 1º quarto – Raptors com ataque enfraquecido; EV +3.9% – aposta recomendada",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-28T14:17:17.050191+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-28T15:03:06.656807+00:00",
     "com_escalacao": false
    }
   }
@@ -1409,10 +1041,10 @@
  "cota_usada": "338",
  "erros": [],
  "analista": {
-  "rodou": "2026-12-28T14:16:58.042077+00:00",
-  "revisao": true,
-  "analisadas": 8,
+  "rodou": "2026-12-28T15:01:58.012780+00:00",
+  "revisao": false,
+  "analisadas": 6,
   "confirmadas": 0,
-  "descartadas": 8
+  "descartadas": 6
  }
 }
