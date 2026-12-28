@@ -1,0 +1,29 @@
+name: Coleta do histórico de odds
+
+on:
+  workflow_dispatch:   # só no botão: histórico grátis do OddsPapi (não gasta cota; a lista de jogos gasta 11 consultas)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: coleta-historico
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python coletar_historico.py parte1.json.gz 22 && openssl cms -encrypt -binary -aes256 -in parte1.json.gz -out parte1.enc -outform DER historico_cert.pem
+      - uses: actions/upload-artifact@v4
+        with: {name: parte1, path: parte1.enc, retention-days: 1}
+      - run: python coletar_historico.py parte2.json.gz 45 && openssl cms -encrypt -binary -aes256 -in parte2.json.gz -out parte2.enc -outform DER historico_cert.pem
+      - uses: actions/upload-artifact@v4
+        with: {name: parte2, path: parte2.enc, retention-days: 1}
