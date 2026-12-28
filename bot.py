@@ -743,16 +743,6 @@ def resolver_conflitos(apostas, plan=()):
     return out
 
 
-def limite_com_under(a, p):
-    """Over limite que convive com o Under 2.5 ou 3.5 aberto (pedido do usuário, 26/12/2026): dos 70' em diante, Over 1.5 com 1 gol (Under 2.5
-    ou 3.5) ou Over 2.5 com 2 gols (Under 3.5). Se sair só mais um gol ganham os dois, e em qualquer outro placar final ganha um deles."""
-    try:
-        return (a.get("esporte") == "Futebol" and a["mercado"] == p["mercado"] == "totals" and int(a["minuto"]) >= 70
-                and (a["selecao"], p["selecao"], sum(int(x) for x in a["placar_alerta"].split(" x "))) in (("Over 1.5", "Under 2.5", 1), ("Over 1.5", "Under 3.5", 1), ("Over 2.5", "Under 3.5", 2)))
-    except (KeyError, TypeError, ValueError):
-        return False
-
-
 _FAMILIA = {"totals": "pontos", "gols_1t": "pontos", "gols_time": "pontos", "pontos_time": "pontos",
             "escanteios": "cantos", "escanteios_1t": "cantos", "escanteios_time": "cantos"}
 
@@ -783,7 +773,7 @@ def contra_aberta(a, abertas):
         if p.get("resultado") != "pendente" or p is a:
             continue
         try:
-            if (chave_jogo(p), grupo_conflito(p)) == k and direcao(p) != d and not limite_com_under(a, p):
+            if (chave_jogo(p), grupo_conflito(p)) == k and direcao(p) != d:
                 return p
             if chave_jogo(p) == k[0] and contra_outro_mercado(a, p):
                 return p

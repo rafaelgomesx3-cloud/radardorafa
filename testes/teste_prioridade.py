@@ -67,33 +67,18 @@ class Prioridade(unittest.TestCase):
         self.despacha([(ap("totals", 0.05), m), (ap("totals", 0.05, sel="Over 1.5", odd=3.0), m)], av)
         self.assertEqual([k for k in av if not k.startswith("q|")], ["1|gols|Over|0-1"])                       # um do mesmo assunto saiu: não repete
 
-    def test_over_limite_convive_com_under25(self):
-        under, m = ap("totals", 0.05, sel="Under 2.5", minuto=None), [("x", True), ("EV 5.0% · R$ 100", False)]
-        contra = lambda aberta=under, sel="Over 1.5", **k: bot.contra_aberta(ap("totals", 0.05, sel=sel, **{"minuto": 70, "placar_alerta": "1 x 0", **k}), [aberta])
-        self.assertIsNone(contra())
-        u35 = ap("totals", 0.05, sel="Under 3.5")
-        self.assertIsNone(contra(u35, "Over 2.5", placar_alerta="1 x 1"))
-        self.assertIsNone(contra(u35, "Over 1.5"))                     # 1 gol: over limite é o Over 1.5
-        self.assertIsNotNone(contra(u35, "Over 1.5", minuto=69))
-        self.assertIsNotNone(contra(u35, "Over 0.5", placar_alerta="0 x 0"))
-        self.assertIsNone(contra(u35, "Over 2.5", placar_alerta="2 x 0"))
-        for k in ({"minuto": 69, "placar_alerta": "1 x 1"}, {"placar_alerta": "1 x 0"}, {"placar_alerta": "2 x 1"}):
-            self.assertIsNotNone(contra(u35, "Over 2.5", **k), k)
-        self.assertIsNotNone(contra(u35, "Over 3.5", placar_alerta="2 x 1"))
-        for k in ({"minuto": 69}, {"placar_alerta": "0 x 0"}, {"placar_alerta": "1 x 1", "sel": "Over 2.5"}, {"sel": "Over 2.5"}, {"aberta": ap("totals", 0.05, sel="Under 1.5")}):
-            self.assertIsNotNone(contra(**k), k)                       # fora do caso pedido a trava continua
-        with unittest.mock.patch.object(bot, "ler_planilha", lambda: [under]):
-            for minuto, n in ((72, 1), (65, 0)):
-                t = tempfile.TemporaryDirectory()
-                self.addCleanup(t.cleanup)
-                env, d = [], Path(t.name)
-                with unittest.mock.patch.multiple(aovivo, PLAN_AV=d / "av.json", PLAN_AV_CSV=d / "av.csv", AVISADOS=d / "a.json"), \
-                        unittest.mock.patch.object(aovivo_nba, "PLAN_QUASE", d / "q.json"), unittest.mock.patch.object(bot, "enviar", lambda cfg, l, push=None: env.append(l)):
-                    saiu = aovivo.despachar(CFG, [(ap("totals", 0.05, sel="Over 1.5", minuto=minuto, placar_alerta="1 x 0"), m)], [])
-                self.assertEqual((len(saiu), len(env)), (n, n))
-                if n:
-                    self.assertTrue(saiu[0]["com_under"])
-                    self.assertIn("ganham os dois", env[0][-1][0])
+    def test_over_limite_nao_sai_com_under_aberto(self):
+        """Saiu a exceção de 26/12: nem o Over limite convive com um Under aberto (pedido do usuário, 28/12/2026)."""
+        m = [("x", True), ("EV 5.0% · R$ 100", False)]
+        for sel, placar, aberta, n in (("Over 1.5", "1 x 0", "Under 2.5", 0), ("Over 1.5", "1 x 0", "Under 3.5", 0), ("Over 2.5", "1 x 1", "Under 3.5", 0), ("Over 2.5", "1 x 1", None, 1)):
+            t = tempfile.TemporaryDirectory()
+            self.addCleanup(t.cleanup)
+            env, d = [], Path(t.name)
+            pre = [ap("totals", 0.05, sel=aberta, minuto=None)] if aberta else []
+            with unittest.mock.patch.multiple(aovivo, PLAN_AV=d / "av.json", PLAN_AV_CSV=d / "av.csv", AVISADOS=d / "a.json"), unittest.mock.patch.object(bot, "ler_planilha", lambda: pre), \
+                    unittest.mock.patch.object(aovivo_nba, "PLAN_QUASE", d / "q.json"), unittest.mock.patch.object(bot, "enviar", lambda cfg, l, push=None: env.append(l)):
+                saiu = aovivo.despachar(CFG, [(ap("totals", 0.05, sel=sel, minuto=72, placar_alerta=placar), m)], [])
+            self.assertEqual((len(saiu), len(env)), (n, n), (sel, aberta))
 
     def test_primeiro_tempo_nao_usa_a_cota_toda(self):
         livre = lambda minuto, *ja, **k: bot.livre_aovivo(CFG, ap("totals", 0.05, minuto=minuto, **k), [], list(ja))

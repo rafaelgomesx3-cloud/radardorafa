@@ -59,8 +59,9 @@ class Conflitos(unittest.TestCase):
         self.assertFalse(contra(x("pontos_time", "Toronto Raptors Over 110.5"), x("pontos_time", "Houston Rockets Under 114.5")))
         pre = x("pontos_time", "Houston Rockets Under 114.5", minuto=None)
         self.assertFalse(contra(x("totals", "Over 231.5"), pre))           # contra o pré-jogo quem decide é contra_pontos_pre
-        a = x("totals", "Over 231.5", folga=1, quartos=1)
-        self.assertEqual(bot.contra_pontos_pre({}, a, [pre]), (pre, False))
+        for folga, forte in ((1, False), (5, True)):                       # exceção mantida pelo usuário (28/12/2026): com folga, sai com aviso
+            a = x("totals", "Over 231.5", folga=folga, quartos=1)
+            self.assertEqual(bot.contra_pontos_pre({}, a, [pre]), (pre, forte))
 
     def test_encerrada_ou_de_outro_jogo_nao_conta(self):
         a = ap("h2h", "Manchester City")
