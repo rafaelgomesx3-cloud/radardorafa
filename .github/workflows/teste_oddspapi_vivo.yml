@@ -21,4 +21,4 @@ jobs:
           python-version: "3.12"
       - env:
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
-        run: python medir_oddspapi_vivo.py 238,17
+        run: python medir_oddspapi_vivo.py 238,17 historico

@@ -1,6 +1,7 @@
 """Teste manual (pedido do usuário, 28/12/2026): o OddsPapi traz escanteios (jogo e 1º tempo) COM O JOGO ROLANDO? E o histórico, que não gasta cota, guarda
 as odds de durante o jogo? Só mostra resumo no log. Gasta até 4 consultas do plano grátis; para no primeiro erro.
-Uso: python medir_oddspapi_vivo.py [ids de campeonato: o 1º serve ao vivo, todos servem ao histórico]"""
+28/12: ao vivo deu 403 (o plano grátis não libera); "historico" pula essa parte.
+Uso: python medir_oddspapi_vivo.py [ids de campeonato: o 1º serve ao vivo, todos servem ao histórico] [historico]"""
 import json
 import sys
 import time
@@ -66,7 +67,7 @@ def historico(r, mapa, inicio):
 
 def main():
     ts, mapa, agora = sys.argv[1].split(","), ids(), datetime.now(timezone.utc)
-    vivos = [j for j in ler("fixtures", tournamentId=ts[0], statusId=1) if isinstance(j, dict)]
+    vivos = [] if "historico" in sys.argv else [j for j in ler("fixtures", tournamentId=ts[0], statusId=1) if isinstance(j, dict)]
     print("AO VIVO:", [(j.get("participant1Name"), j.get("participant2Name"), j.get("statusName")) for j in vivos], flush=True)
     if vivos:
         j = ler("odds", fixtureId=vivos[0]["fixtureId"], verbosity=3)
