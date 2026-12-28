@@ -3,7 +3,7 @@ name: Monitor ao vivo
 on:
   schedule:
     - cron: "0 0,6,12,18 * * *"   # 4 turnos de ~6h = 24h por dia
-    - cron: "30 7 25 12 *"        # 25/12 às 04:30 (Brasília): religa depois da pausa, se o turno das 3h não vier
+    - cron: "30 10 30 12 *"       # 30/12 às 07:30 (Brasília): espera dar 9h e religa depois da pausa (o cron comum atrasa até ~1 h)
   workflow_dispatch:
 
 permissions:
