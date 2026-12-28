@@ -170,7 +170,7 @@
  },
  "2026-12-28": {
   "basquete: lista ao vivo": {
-   "lidas": 172,
+   "lidas": 174,
    "perdidos": [],
    "segura": {
     "preço velho, sem confirmação possível": 85
@@ -181,10 +181,12 @@
    "alertas": 3
   },
   "futebol: lista ao vivo": {
-   "lidas": 35,
+   "lidas": 53,
    "perdidos": [],
    "segura": {},
-   "minuto": {},
+   "minuto": {
+    "preço velho, leu há menos de 1 min": 5
+   },
    "alertas": 0
   }
  }
