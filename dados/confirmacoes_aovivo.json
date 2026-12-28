@@ -1,14 +1,9 @@
 {
- "dia": "2026-12-27",
- "usadas": 39,
+ "dia": "2026-12-28",
+ "usadas": 2,
  "futebol": 1,
  "jogos": {
-  "k1028072765": 1,
-  "k1028754332": 3,
-  "k1028754317": 2,
-  "k1028754335": 1,
-  "k1028754339": 2,
-  "k1028754320": 2
+  "k1028239229": 1
  },
  "log": [
   {
@@ -1245,46 +1240,26 @@
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
+  },
+  {
+   "hora": "2026-12-28T22:21:40",
+   "esporte": "Futebol",
+   "jogo": "FC Porto x Nacional Madeira",
+   "mercado": "totals",
+   "selecao": "Over 4.5",
+   "odd": 1.83,
+   "ev_velho": 0.0459,
+   "idade_velha": 329,
+   "ev_novo": 0.2338,
+   "idade_nova": 11,
+   "alertou": false
   }
  ],
  "acomp": {
-  "1028157155": {
+  "1028239229": {
    "esporte": "Futebol",
-   "jogo": "Anderlecht x Sint-Truiden",
-   "n": 2
-  },
-  "1028072751": {
-   "esporte": "Futebol",
-   "jogo": "Coventry City x Chelsea",
-   "n": 2
-  },
-  "1028157156": {
-   "esporte": "Futebol",
-   "jogo": "KRC Genk x Lommel SK",
-   "n": 2
-  },
-  "1028239226": {
-   "esporte": "Futebol",
-   "jogo": "Santa Clara x CF Estrela",
-   "n": 1
-  },
-  "1028072765": {
-   "esporte": "Futebol",
-   "jogo": "Manchester United x Nottingham Forest",
-   "n": 4
-  },
-  "1028157158": {
-   "esporte": "Futebol",
-   "jogo": "KV Mechelen x Zulte Waregem",
-   "n": 4
-  },
-  "1028072755": {
-   "esporte": "Futebol",
-   "jogo": "Crystal Palace x Arsenal",
+   "jogo": "FC Porto x Nacional Madeira",
    "n": 1
   }
- },
- "lote": {
-  "basketball_nba": 12
  }
 }
