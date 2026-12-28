@@ -18,6 +18,7 @@ import projecao  # noqa: E402
 NOME = {"p": "TOTAL", "s": "HANDICAP", "pt": "PONTOS DE UM TIME"}
 
 
+LADO = {}  # (jogo, minuto, casa): vantagem esperada antes do jogo e vantagem de agora, do mandante
 FAIXAS = [(6, 44), (6, 23), (24, 35), (36, 44)]   # EuroLeague: as mesmas frações do jogo (main)
 IDADE = 60  # segundos: linha sem mudança há mais tempo que isto é tratada como parada e não entra
 
@@ -106,6 +107,7 @@ def preparar(temporada, leves, idade=IDADE):
                 tipo, centro, final = {"p": ("total", sum(nv), fc + ff), "s": ("hcp", rs[0] - rs[1], fc - ff), "pc": ("time", nv[0], fc), "pf": ("time", nv[1], ff)}[m]
                 r = final + v[0] if m == "s" else final - v[0]
                 reg.append((t, casa, m, op.chance_basquete(tipo, centro, v[0], t / qm, bool(el)), *v, r))
+                LADO[i, t, casa] = (vant, pc - pv) if m == "s" else LADO.get((i, t, casa))
         out.append((i, sorted(reg)))
     return out, fora
 
@@ -114,7 +116,7 @@ def apostar(J, casa, merc, conta, vmin, vmax=.15, depois=False, faixa=None):
     faixa = faixa or FAIXAS[0]
     ap, usados = [], set()
     for i, reg in J:
-        for t, c, m, n, _, a, b, a30, b30, r in reg:
+        for t, c, m, n, lin, a, b, a30, b30, r in reg:
             if c != casa or (m if m in "ps" else "pt") != merc or (i, m) in usados or not faixa[0] <= t <= faixa[1]:
                 continue
             p = conta(n, a, b)
@@ -125,7 +127,7 @@ def apostar(J, casa, merc, conta, vmin, vmax=.15, depois=False, faixa=None):
                         if not o30 or q * o30 - 1 < 0:
                             break
                         o = o30
-                    ap.append((o, 0 if r == 0 else o - 1 if r * sinal > 0 else -1, q, sinal))
+                    ap.append((o, 0 if r == 0 else o - 1 if r * sinal > 0 else -1, q, sinal, lin * sinal, *(x * sinal for x in LADO.get((i, t, c)) or (0, 0))))
                     break
     return ap
 
@@ -178,6 +180,14 @@ def main():
                     ap = apostar(J, casa, m, conta, v, teto, faixa=(a, b))
                     for lado, z in (("Over ", 1), ("Under", -1)):
                         linha(f"{NOME[m]} {casa} {nome} {a}-{b}' {lado}", [x for x in ap if x[3] == z])
+
+    print("\n##### HANDICAP por tipo de lado (mistura 3%+)")
+    for casa in ("unibet", "pinnacle"):
+        for a, b in FAIXAS:
+            ap = apostar(J, casa, "s", op.mista, .03, faixa=(a, b))
+            for nome, f in (("dá pontos (-)", lambda x: x[4] < 0), ("recebe pontos (+)", lambda x: x[4] > 0), ("favorito do pré", lambda x: x[5] > 0), ("zebra do pré", lambda x: x[5] < 0),
+                            ("time ganhando", lambda x: x[6] > 0), ("time perdendo", lambda x: x[6] < 0), ("favorito perdendo", lambda x: x[5] > 0 > x[6])):
+                linha(f"{casa} {a}-{b}' {nome:18}", [x for x in ap if f(x)])
 
 
 if __name__ == "__main__":
