@@ -17,6 +17,7 @@ PARTES = [("NBA: a nossa conta contra Pinnacle, Unibet e placar final", "conta_p
           ("EuroLeague: margem de erro", "calibrar_margem_el.py", [DADOS]),
           ("Futebol: gols que faltam", "calibrar_futebol.py", [FD, JOGOS]),
           ("Futebol: Under", "under_temporada.py", [FD, JOGOS]),
+          ("Futebol: over limite do 1º tempo", "calibrar_1t.py", [FD, JOGOS]),
           ("Canto limite: chance", "chance_canto_limite.py", [CANTOS]),
           ("Canto limite: histórico dos times", "historico_canto_limite.py", [CANTOS, JOGOS]),
           ("Canto limite: leituras da Unibet", "leituras_canto_limite.py", [STATS / "ao_vivo" / "cantos"])]

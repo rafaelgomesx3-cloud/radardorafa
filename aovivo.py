@@ -1122,6 +1122,7 @@ def checar(cfg, fav, avisados):
     try:
         reais[1].extend(_sem_pinnacle(cfg, d, fav, pin, reais[0]))
         reais[1].extend(_under_proprio(cfg, d, fav, reais[0]))
+        reais[1].extend(_limite_1t(cfg, d, fav, reais[0]))
     except Exception as ex:
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
     barradas.FILA += [x[0] for x in sombra[1]]
@@ -1470,6 +1471,51 @@ def _under_proprio(cfg, d, fav, avisados):
         reg.update(idade_justa=None, sem_pinnacle=True, odd_propria=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(propria, 4))
         out.append((reg, _msg(c2, "⚽ Gols", liga, casa, gc, gf, fora, minuto, f"Under {linha:g} gols", odd, p, valor, _motivo_mom(mom, "Under"))
                     + [(f"🧮 Pela nossa conta ({propria:.0%}) junto com a odd da casa, chance {p:.0%}. Aposta reduzida", False)]))
+        avisados.append(chave)
+    return out
+
+
+def chance_1t(minuto, over25):
+    """Chance de sair mais um gol até o intervalo, pela chance de Over 2.5 antes do jogo. Medida dos 22 aos 33' em 1.820 jogos de 2026/27; o peso do
+    Over 2.5 vem de 49.785 jogos antigos (backtest/calibrar_1t.py). Em jogos não vistos: disse 33/38/43/47/52/57%, saiu 33/37/43/48/53/56%.
+    O placar não muda a chance (0, 1 ou 2+ gols: 46/45/46%)."""
+    return 1 - math.exp(-math.exp(-3.4641 + 0.9558 * math.log(47 - minuto) + 0.4362 * math.log(over25 / (1 - over25))))
+
+
+def _limite_1t(cfg, d, fav, avisados):
+    """Over limite do 1º tempo (pedido do usuário, 28/12/2026: "mesmos critérios do over limite do 2º tempo, do minuto 22 ao 33, com odd de valor"):
+    só mais um gol até o intervalo, intensidade_forte, sem expulsão, até 2 gols de diferença e odd que paga a nossa conta (5 a 15%). Aposta de até 0,5%.
+    A chance é calculada antes; só jogo que passa em tudo consulta a odd. Roda depois das outras regras: quem a Pinnacle confirma tem a vez.
+    Desligar: "limite_1t": false."""
+    out = []
+    if not cfg.get("limite_1t", False):
+        return out
+    for e in d.get("events", []):
+        ev, live = e.get("event", {}), e.get("liveData") or {}
+        liga, relogio, placar = _liga_de(ev), live.get("matchClock") or {}, live.get("score") or {}
+        minuto, casa, fora = relogio.get("minute"), ev.get("homeName"), ev.get("awayName")
+        try:
+            gc, gf = int(placar.get("home")), int(placar.get("away"))
+        except (TypeError, ValueError):
+            continue
+        chave = f"{ev.get('id')}|gols_1t|Over|{gc}-{gf}"  # a mesma do over do 1º tempo: um aviso por placar
+        if (not liga or minuto is None or relogio.get("running") is False or str(relogio.get("periodId", "")).upper() != "FIRST_HALF" or abs(gc - gf) > 2
+                or not cfg.get("limite_1t_minuto_min", 22) <= minuto <= cfg.get("limite_1t_minuto_max", 33) or chave in avisados):
+            continue
+        mom, o25 = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10)), (_odds_pre(fav, casa, fora) or {}).get("over25")
+        if not o25 or not 0 < o25 < 1 or not intensidade_forte(cfg, mom):
+            continue
+        p, linha, minimo = chance_1t(minuto, o25), gc + gf + 0.5, cfg.get("sem_pinnacle_ev", 0.05)
+        k = kambi_totais_ao_vivo(ev["id"])["gols_1t"].get(linha) or {}
+        odd = k.get("Over", 0)
+        if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or not minimo <= p * odd - 1 <= cfg.get("ev_maximo", 0.15):
+            continue
+        c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)
+        reg = _linha(c2, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, p, p * odd - 1, minuto, gc, gf, mom)
+        reg.update(idade_justa=None, sem_pinnacle=True, limite_1t=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(p, 4))
+        out.append((reg, _msg(c2, "⏱️ Over limite do 1º tempo", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols SÓ NO 1º TEMPO", odd, p, p * odd - 1,
+                              "intensidade muito forte; " + _motivo_mom(mom, "Over"))
+                    + [(f"🧮 Pela nossa conta: chance {p:.0%}, odd mínima {(1 + minimo) / p:.2f}. Aposta reduzida", False)]))
         avisados.append(chave)
     return out
 
