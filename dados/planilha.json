@@ -3585,10 +3585,10 @@
   "ev_ajustado": 0.0256,
   "veredito_ia": "NAO APOSTAR",
   "ia_modelo": "Groq (openai/gpt-oss-120b)",
-  "ia_em": "2026-12-28T16:10:01.846534+00:00",
+  "ia_em": "2026-12-28T16:17:21.171487+00:00",
   "ia_confianca": "media",
-  "ia_barrou": true,
-  "ia_fato": "Lesões de Curry, Green e múltiplos desfalques dos Warriors; Brooks fora dos Suns; Warriors em back‑to‑back – fonte alta",
+  "ia_barrou": false,
+  "ia_fato": "Stephen Curry (principal) e Draymond Green (principal) fora - fonte alta",
   "origem": "coletor",
   "desajustada": false,
   "ev_pinnacle": 0.0256,
@@ -3597,6 +3597,9 @@
   "ev_copia": 0.0256,
   "stake_kelly": 212.59,
   "stake_pct": 0.0213,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.89,
+  "disp_5min": true,
+  "min_conf_5": 6
  }
 ]
