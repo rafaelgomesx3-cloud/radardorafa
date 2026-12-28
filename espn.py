@@ -39,6 +39,17 @@ _DEPOIS = {}           # jogo sem resposta -> quando procurar de novo
 FALHAS = [0]
 
 
+def _disco_ligado():
+    try:
+        return json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("espn_disco", True)
+    except (OSError, ValueError):
+        return True
+
+
+if not _disco_ligado():
+    DISCO[0] = None
+
+
 def eh(url):
     return re.match(r"https?://[^/]*\bespn\.com/", url) is not None
 

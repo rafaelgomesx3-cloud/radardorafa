@@ -131,7 +131,7 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
             break
         pode, gastas = pode - 1, gastas + 1
         # Unibet primeiro e Pinnacle logo depois: a diferença entre as duas leituras fica em segundos
-        uni = []
+        uni, achados = [], []
         for tid in ligas[i:i + 5]:
             nome, _, kpath, sk, _ = config[chave_de[tid]]
             try:
@@ -139,12 +139,15 @@ def varrer(cfg, plan, agora=None, sorte=random.random, janela=JANELA_H):
             except Exception as e:
                 print(f"Unibet {nome}: {type(e).__name__} {getattr(e, 'code', '')}", flush=True)
                 continue
-            for e in evs:
-                try:
-                    uni.append((tid, nome, sk, e, coletor.kambi_ofertas(e)))
-                    time.sleep(0.1)
-                except Exception:
-                    continue
+            achados += [(tid, nome, sk, e) for e in evs]
+        for n, (tid, nome, sk, e) in enumerate(achados):
+            try:
+                if not coletor._no_lote(e["id"]):
+                    coletor.adiantar_odds(cfg, (x[3] for x in achados[n:]))
+                uni.append((tid, nome, sk, e, coletor.kambi_ofertas(e)))
+                time.sleep(0.1)
+            except Exception:
+                continue
         r = oddspapi._get("odds-by-tournaments", tournamentIds=",".join(map(str, ligas[i:i + 5])), bookmaker="pinnacle")
         time.sleep(0.6)
         if not isinstance(r, list):
@@ -205,9 +208,10 @@ def _sh(*a):
 
 
 def pedir_revisao(cfg, plan, agora, sh=_sh, espera=time.sleep):
-    """Pede ao bot uma revisão completa agora. O GitHub guarda 1 rodada na fila e pedir outra cancelaria a que espera (pode ser a da
-    escalação): espera a fila esvaziar; se quem espera já é uma busca ou revisão, ela mesma vai olhar essas odds."""
+    """Pede ao bot uma revisão agora, só dos jogos que mostraram valor (revisao_so_do_jogo; desligada = todos). O GitHub guarda 1 rodada na fila e pedir outra cancelaria a que espera (pode ser a da
+    escalação): espera a fila esvaziar; se quem espera já é uma busca ou revisão de todos os jogos, ela mesma vai olhar essas odds."""
     import relogio
+    so = cfg.get("revisao_so_do_jogo", True)
     if not cfg.get("revisao_imediata", True):
         return "desligada"
     d, odds = para_revisar(cfg, plan, agora)
@@ -217,11 +221,12 @@ def pedir_revisao(cfg, plan, agora, sh=_sh, espera=time.sleep):
     for _ in range(18):  # até ~3 min
         lista = relogio.rodadas("bot.yml", sh)
         fila = [x for x in lista or [] if x["status"] in relogio.NA_FILA]
-        if any(x["displayTitle"].startswith(("Relógio", "Agendada", "Revisão")) for x in fila):
+        if any(x["displayTitle"].startswith(("Relógio", "Agendada") if so else ("Relógio", "Agendada", "Revisão")) for x in fila):
             como = "a rodada que está na fila já vai olhar"
             break
         if lista is not None and not fila:
-            r = sh("gh", "workflow", "run", "bot.yml", "-f", "imediata=true")
+            r = sh("gh", "workflow", "run", "bot.yml", "-f", "imediata=true",
+                   *(("-f", "jogos=" + ",".join(sorted({f"{o['evento_id']}:{o['sport_key']}" for o in odds}))) if so else ()))
             if r.returncode:
                 return f"{txt}; pedido recusado: {r.stderr.strip()[:200]}"
             como = "pedida"
@@ -319,6 +324,10 @@ def main():
         time.sleep(240)  # último dia do mês com cota de sobra: olha de novo em 4 min
         agora = datetime.now(timezone.utc)
     print(f"Varredura: {liquidar(plan)} anotação(ões) atualizada(s)", flush=True)
+    try:  # as consultas da varredura entram na conta do dia (antes de 27/12/2026 ficavam de fora)
+        coletor.guardar_saude(coletor.SAUDE_VARREDURA)
+    except Exception as e:
+        print(f"saúde das fontes: {e}", flush=True)
 
 
 if __name__ == "__main__":

@@ -83,7 +83,7 @@ def _ler(nome):
 def risco_bloqueio():
     """Consultas aceitas e recusadas pela Unibet (Kambi), pela Pinnacle e pela ESPN, por dia."""
     dias = {}
-    for arq in ("saude_aovivo.json", "saude_bot.json"):
+    for arq in ("saude_aovivo.json", "saude_bot.json", "saude_varredura.json"):
         for dia, fontes in (_ler(arq) or {}).items():
             for f, c in fontes.items():
                 d = dias.setdefault(f, {}).setdefault(dia, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0, "repetidas": 0, "bloqueios": 0, "min_bloqueio": 0, "ultimas": [], "quais": {}, "tipos": {}, "alertas": {}})

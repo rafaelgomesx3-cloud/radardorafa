@@ -56,6 +56,14 @@ SEGREDOS_ENV = {"api_key": "ODDS_API_KEY", "whatsapp_numero": "WHATSAPP_NUMERO",
                 "telegram_token": "TELEGRAM_TOKEN", "telegram_chat_id": "TELEGRAM_CHAT_ID", "ntfy_topico": "NTFY_TOPICO"}
 
 
+def jogos_pedidos(args):
+    """--jogos k123:basketball_nba,... (revisão imediata) -> ({evento_id}, {sport_key}); vazio ou estranho = todos os jogos."""
+    itens = args[args.index("--jogos") + 1].split(",") if "--jogos" in args[:-1] else []
+    if not itens or not all(re.fullmatch(r"k\d+:[a-z0-9_]+", x) for x in itens):
+        return set(), set()
+    return {x.split(":")[0] for x in itens}, {x.split(":")[1] for x in itens}
+
+
 def carregar_config():
     """Lê config.json; variáveis de ambiente (segredos do GitHub) têm prioridade sobre as chaves."""
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
@@ -1808,6 +1816,7 @@ if __name__ == "__main__":
     so_publicar = "--so-publicar" in sys.argv and sem_odds
     if so_publicar:
         print("Modo só publicar: sem coleta de odds")
+    so_jogos, so_chaves = jogos_pedidos(sys.argv) if sem_odds else (set(), set())
     if cfg.get("coletor_gratis") and not r["demo"] and not so_publicar:  # nossa API grátis: Pinnacle + Kambi, 20 ligas, sem cota
         try:
             import coletor
@@ -1819,20 +1828,24 @@ if __name__ == "__main__":
                     fresco = oddspapi.Fresco(cfg, completa=not sem_odds)
                 except Exception as e:
                     print(f"ERRO preço de agora: {type(e).__name__} {e}", flush=True)
-            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True), fresco=fresco, poupar=sem_odds,
+            if so_jogos:
+                print(f"Revisão só de {len(so_jogos)} jogo(s): {', '.join(sorted(so_jogos))}", flush=True)
+            extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True), fresco=fresco, poupar=sem_odds, so_jogos=so_jogos,
+                                                      so_ligas={l[0] for l in coletor.LIGAS + coletor.LIGAS_BASQ if l[3] in so_chaves} or None,
                                                       cobrir=cobertura.criar(cfg, r) if "--analisar" in sys.argv else None)
             antigas = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") for a in r["apostas"] if a.get("origem") == "coletor"}
             for a in extra:  # guarda a análise já feita do mesmo palpite
                 if antigas.get((a["jogo"], a["mercado"], a["selecao"])):
                     a["analise"] = antigas[(a["jogo"], a["mercado"], a["selecao"])]
-            # liga que a Pinnacle recusou: as apostas já publicadas dela continuam na lista, com a odd e o horário originais
-            na_plan = {(p["evento_id"], p["mercado"], p["selecao"]) for p in ler_planilha()} if coletor.SEM_REFERENCIA else set()
+            # liga que a Pinnacle recusou, ou jogo que esta revisão não olhou: as apostas já publicadas dela continuam na lista, com a odd e o horário originais
+            na_plan = {(p["evento_id"], p["mercado"], p["selecao"]) for p in ler_planilha()} if coletor.SEM_REFERENCIA or so_jogos else set()
             novas_ = {(a["evento_id"], a["mercado"], a["selecao"]) for a in extra}
-            guardadas = [a for a in r["apostas"] if a.get("origem") == "coletor" and a.get("liga") in coletor.SEM_REFERENCIA
+            guardadas = [a for a in r["apostas"] if a.get("origem") == "coletor"
+                         and (a.get("liga") in coletor.SEM_REFERENCIA or so_jogos and a.get("evento_id") not in so_jogos)
                          and (k := (a.get("evento_id"), a["mercado"], a["selecao"])) in na_plan and k not in novas_
                          and datetime.fromisoformat(a["inicio"].replace("Z", "+00:00")) > datetime.now(timezone.utc)]
             if guardadas:
-                print(f"Pinnacle recusou {', '.join(sorted(coletor.SEM_REFERENCIA))}: {len(guardadas)} aposta(s) publicada(s) mantida(s) na lista")
+                print(f"Pinnacle recusou {', '.join(sorted(coletor.SEM_REFERENCIA)) or 'nada'}; {len(guardadas)} aposta(s) publicada(s) mantida(s) na lista")
             r["apostas"] = [a for a in r["apostas"] if a.get("origem") != "coletor"] + extra + guardadas
             r["apostas"].sort(key=lambda a: a["ev"], reverse=True)
             r["eventos_analisados"] = r.get("eventos_analisados", 0) + n_ev
@@ -1912,7 +1925,7 @@ if __name__ == "__main__":
             print(f"Histórico da IA: {historico_ia.conferir()} resultado(s) de apostas fora da planilha")
         except Exception as e:
             print(f"histórico da IA: {e}")
-    if not r["demo"] and cfg.get("coletor_gratis") and not so_publicar:
+    if not r["demo"] and cfg.get("coletor_gratis") and not so_publicar and not so_jogos:
         try:  # odds pré-jogo da Pinnacle para o monitor ao vivo saber quem é o favorito
             import aovivo
             aovivo.atualizar_favoritos(aovivo._ler(aovivo.FAVORITOS, {}), cfg, robo=True)

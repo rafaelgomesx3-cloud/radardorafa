@@ -18,6 +18,11 @@ NA_FILA = ("pending", "queued", "waiting", "requested")
 _RESOLVIDAS = set()  # vezes já pedidas ou já feitas neste turno do monitor
 
 
+def pulada(cfg, cron, vez):
+    """Revisão da madrugada (1h, 3h e 5h em Brasília): dispensada, a busca das 6h lê tudo de novo (pedido do usuário, 27/12/2026)."""
+    return cron == "15 */2 * * *" and vez.hour in cfg.get("revisao_pular_utc", [])
+
+
 def ultima_vez(cron, workflow, agora):
     """Último horário marcado deste cron até agora."""
     horas, minutos = AGENDA[workflow][1][cron]
@@ -63,7 +68,7 @@ def bater(cfg, agora=None, sh=None):
     sh, agora, pedidas = sh or _sh, agora or datetime.now(timezone.utc), []
     for wf, (validade, crons) in AGENDA.items():
         abertas = [(c, v) for c in crons if (v := ultima_vez(c, wf, agora)) and agora - v <= timedelta(minutes=validade)
-                   and (wf, c, v) not in _RESOLVIDAS]
+                   and (wf, c, v) not in _RESOLVIDAS and not pulada(cfg, c, v)]
         if not abertas:
             continue
         lista = rodadas(wf, sh)
@@ -87,6 +92,14 @@ def main():
     ligado = True
     if cron in AGENDA.get(wf, (0, {}))[1]:
         vez = ultima_vez(cron, wf, datetime.now(timezone.utc))
+        try:
+            cfg = json.loads((Path(__file__).parent / "config.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cfg = {}
+        if wf == "bot.yml" and pulada(cfg, cron, vez):
+            print(f"vez das {chave(vez)}: revisão da madrugada dispensada", file=sys.stderr)
+            print("ligado=false")
+            return
         lista = rodadas(wf)
         # só conta a rodada pedida pelo relógio (o título traz a vez); a própria rodada do cron também está na lista
         if lista is not None and feita(lista, cron, vez, cron_conta=False):

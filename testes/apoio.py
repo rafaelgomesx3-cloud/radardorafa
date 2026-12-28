@@ -79,6 +79,9 @@ import ferias  # noqa: E402  depois da troca da data
 
 import espn  # noqa: E402
 
+import coletor  # noqa: E402
+
+coletor.LOTE[0] = False  # o pacote de odds da Unibet tem teste próprio; os outros trocam kambi_ofertas
 espn.DISCO[0] = None  # idem para a cópia em disco
 espn.PC[0] = False  # o limite do PC grava arquivo; os testes que precisam dele ligam por conta própria
 ferias.ARQ = RAIZ / "dados" / "nenhuma_liga_de_ferias.json"  # os testes não dependem das férias de hoje

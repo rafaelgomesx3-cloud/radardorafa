@@ -205,6 +205,8 @@ def tipo_consulta(url, d=None):
     if RELENDO[0]:
         return "releitura antes do alerta"
     i = caminho.rsplit("/", 1)[-1].split(".")[0]
+    if "," in i:
+        return "odds em pacote"
     return f"odds {_ESPORTE.get(i, 'outro')}" + (" (vagas cheias)" if i in CHEIOS else "")
 
 
@@ -330,6 +332,7 @@ def _contar(url, f, est, c, d):
 
 
 SAUDE_BOT = Path(__file__).parent / "dados" / "saude_bot.json"  # só o bot.yml grava; o monitor ao vivo tem o dele
+SAUDE_VARREDURA = SAUDE_BOT.with_name("saude_varredura.json")  # só o varredura.yml grava
 
 
 def guardar_saude(arq):
@@ -433,9 +436,71 @@ def kambi_eventos(caminho):
             if e["event"].get("state") == "NOT_STARTED" and e["event"].get("homeName") and e["event"].get("awayName")]
 
 
+# Odds de até 6 jogos numa consulta só, no pré-jogo (pedido do usuário, 27/12/2026: tirar o excesso de consultas). São as mesmas odds;
+# a Unibet corta a resposta em 2.000 ofertas SEM AVISAR (1 jogo da NBA tem ~700, de futebol ~250; medido em 27/12/2026): o pacote é montado
+# pelo tamanho que a lista informa (nonLiveBoCount) e o jogo que vier incompleto, ou faltar, é lido sozinho. Qualquer erro desliga o pacote até o fim da rodada, e recusa da Unibet, por 24 h.
+LOTE = [True]
+LOTE_MAX, LOTE_OFERTAS, LOTE_CORTE, LOTE_VALE, LOTE_DESCANSO = 6, 1700, 2000, 60, timedelta(hours=24)
+LOTE_ARQ = Path(__file__).parent / "dados" / "lote_unibet.json"  # só existe se a Unibet recusar o pacote
+_LOTE = {}  # id do jogo -> (relógio monotônico, ofertas)
+
+
+def _no_lote(i):
+    x = _LOTE.get(str(i))
+    return bool(x) and time.monotonic() - x[0] <= LOTE_VALE
+
+
+def _lote_ligado(cfg):
+    if not LOTE[0] or not cfg.get("lote_unibet", True):
+        return False
+    try:
+        return datetime.now(timezone.utc) - datetime.fromisoformat(json.loads(LOTE_ARQ.read_text(encoding="utf-8"))["recusou"]) > LOTE_DESCANSO
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+
+
+def adiantar_odds(cfg, eventos):
+    """Lê de uma vez as odds dos primeiros jogos de eventos (até 6 que caibam); kambi_ofertas usa o que veio completo."""
+    if not _lote_ligado(cfg):
+        return
+    ids = {}  # id -> quantas ofertas a lista diz que o jogo tem
+    for e in eventos:
+        if str(e["id"]) in ids or _no_lote(e["id"]):
+            continue
+        n = e.get("nonLiveBoCount")
+        if not isinstance(n, int) or n <= 0 or sum(ids.values()) + n > LOTE_OFERTAS:
+            break  # sem o tamanho, ou não cabe: fica para a próxima leitura
+        ids[str(e["id"])] = n
+        if len(ids) == LOTE_MAX:
+            break
+    if len(ids) < 2:
+        return
+    try:
+        d, por = _json(f"{KAMBI}/betoffer/event/{','.join(ids)}.json?lang=en_GB&market=GB"), {}
+        if len(d.get("betOffers", [])) >= LOTE_CORTE:
+            print("Unibet, pacote de odds: resposta cortada, um jogo por vez", flush=True)
+            LOTE[0] = False
+            return
+        for b in d.get("betOffers", []):
+            por.setdefault(str(b.get("eventId")), []).append(b)
+    except Exception as e:
+        LOTE[0], cod = False, getattr(e, "code", None)
+        print(f"Unibet, pacote de odds: {type(e).__name__} {cod or ''}; volta a ler um jogo por vez", flush=True)
+        if cod and 400 <= cod < 500 and cod not in (404, 410):  # 404 = jogo saiu do ar; 410 = falha do servidor de entrega
+            try:
+                LOTE_ARQ.write_text(json.dumps({"recusou": datetime.now(timezone.utc).isoformat(timespec="seconds"), "http": cod}), encoding="utf-8")
+            except OSError:
+                pass
+        return
+    agora = time.monotonic()
+    _LOTE.update({i: (agora, {"betOffers": por[i]}) for i, n in ids.items() if len(por.get(i, [])) >= 0.95 * n})
+
+
 def kambi_ofertas(evento):
     """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
-    d = _json(f"{KAMBI}/betoffer/event/{evento['id']}.json?lang=en_GB&market=GB")
+    pronto = _no_lote(evento["id"])
+    lido = _LOTE.pop(str(evento["id"]), None)
+    d = lido[1] if pronto else _json(f"{KAMBI}/betoffer/event/{evento['id']}.json?lang=en_GB&market=GB")
     casa, fora = evento.get("homeName"), evento.get("awayName")
     out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": {}, "parciais": {},
            "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}, "btts": {}, "h2h_1t": {}, "spreads_1t": {}}
@@ -802,11 +867,11 @@ class Listas:
             print(f"agenda das ligas: {e}", flush=True)
 
 
-def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None, cobrir=None, fresco=None, poupar=False):
+def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None, cobrir=None, fresco=None, poupar=False, so_jogos=None):
     """Coleta todas as LIGAS e devolve (apostas, eventos, erros) no formato do bot.py. so_ligas: só essas; ate_min: só jogos que
     começam em até N minutos (usado depois da escalação da NBA); cobrir: chamada quando a Pinnacle recusa a liga (cobertura.py);
     fresco: oddspapi.Fresco, que troca o preço da cópia grátis da Pinnacle (até 15 min) pelo de agora; poupar: revisão, não pede
-    de novo a lista de liga sem jogo no dia (Listas)."""
+    de novo a lista de liga sem jogo no dia (Listas); so_jogos: evento_id ("k123") dos únicos jogos a olhar (revisão imediata)."""
     from analista import casar
     from bot import fim_do_dia
     import linha_pre
@@ -823,27 +888,41 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
     ESCANTEIOS_PIN.clear()
     AGENDA.clear()
     global AGENDA_COMPLETA
-    AGENDA_COMPLETA = True
+    AGENDA_COMPLETA = not so_jogos
     casa_nome = "Unibet (Kambi)"
     limite = agora + timedelta(minutes=ate_min) if ate_min else fim_dia if so_hoje else agora + timedelta(days=7)
-    na_janela = lambda evs: [e for e in evs if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= limite]
+    na_janela = lambda evs: [e for e in evs if agora < datetime.fromisoformat(e["start"].replace("Z", "+00:00")) <= limite
+                               and (not so_jogos or f"k{e['id']}" in so_jogos)]
     ligas = [l for l in LIGAS + LIGAS_BASQ if not so_ligas or l[0] in so_ligas]
     listas = Listas(cfg, limite, poupar)
-    adiantadas = {}  # listas da Unibet lidas antes da vez para juntar até 5 ligas numa consulta do OddsPapi; não são pedidas de novo
+    adiantadas = {}  # listas da Unibet lidas antes da vez (OddsPapi: até 5 ligas por consulta; pacote de odds: até 6 jogos); não são pedidas de novo
+    sem_lista = set()  # já tentadas antes da vez, sem lista
 
-    def proximas(i):
-        """Ligas depois da i-ésima que têm jogo na janela."""
+    def seguintes(i):
+        """(sport_key, jogos na janela) das ligas depois da i-ésima que têm jogo."""
         for _, _, k, sk, _ in ligas[i + 1:]:
+            if k in sem_lista:
+                continue
             if k not in adiantadas:
                 try:
                     evs = listas.ler(k)
                 except Exception:
-                    continue  # na vez dela a consulta é refeita e o erro tratado
+                    evs = None  # na vez dela a consulta é refeita e o erro tratado
                 if evs is None:
+                    sem_lista.add(k)
                     continue
                 adiantadas[k] = evs
-            if na_janela(adiantadas[k]):
-                yield sk
+            if evs := na_janela(adiantadas[k]):
+                yield sk, evs
+
+    def proximas(i):
+        return (sk for sk, _ in seguintes(i))
+
+    def a_ler(i, resto):
+        """Jogos que faltam da liga e, para completar o pacote, os das ligas seguintes."""
+        yield from resto
+        for _, evs in seguintes(i):
+            yield from evs
 
     for i_liga, (nome, pin_id, kpath, sport_key, fd) in enumerate(ligas):
         esporte = "Basquete" if kpath.startswith("basketball") else "Futebol"
@@ -888,7 +967,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             erros.append(f"nomes {nome}: {e}")
         pin = coberto or pin
         novos = fresco.liga(sport_key, proximas(i_liga)) if fresco and pin and not coberto else {}
-        for ke in kev:
+        for n_ke, ke in enumerate(kev):
             ini = datetime.fromisoformat(ke["start"].replace("Z", "+00:00"))
             pj = None
             for pid_, j in pin.items():
@@ -906,6 +985,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             if nome in PERFIL_BASQ and pj and not coberto:
                 linha_pre.guardar(ke["id"], ini, pj["spreads"])  # o monitor ao vivo usa na projeção do handicap
             try:
+                if not _no_lote(ke["id"]) and _lote_ligado(cfg):
+                    adiantar_odds(cfg, a_ler(i_liga, kev[n_ke:]))
                 of = kambi_ofertas(ke)
                 time.sleep(0.15)
             except Exception as e:

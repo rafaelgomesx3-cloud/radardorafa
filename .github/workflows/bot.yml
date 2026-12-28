@@ -24,6 +24,9 @@ on:
         description: "Revisão completa agora: a varredura achou valor que o radar não tem"
         type: boolean
         default: false
+      jogos:
+        description: "Com a revisão imediata: só estes jogos (k123:sport_key,...); vazio = todos"
+        default: ""
       horario:
         description: "Uso do relógio (relogio.py): cron desta rodada; vazio = rodada comum"
         default: ""
@@ -120,6 +123,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           STATS_PASTA: ${{ github.workspace }}/.stats/dados
+          JOGOS: ${{ inputs.jogos }}
         run: |
           mkdir -p dados
           [ -d .stats/ao_vivo ] && export VIVO_PASTA="$PWD/.stats/ao_vivo"   # placares vistos pelo monitor (reserva dos resultados do futebol)
@@ -135,7 +139,7 @@ jobs:
           # tênis (odds grátis: Pinnacle + Kambi): busca pré-jogo em toda rodada agendada; no push só confere resultados
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.so_publicar }}" = "true" ] || [ "${{ inputs.escalacao }}" = "true" ] || [ "${{ inputs.imediata }}" = "true" ]; then python tenis.py --liquidar || true
           else python tenis.py --pre --alertar || true; fi
-          python bot.py --auto $FLAGS --publicar web
+          python bot.py --auto $FLAGS --publicar web ${JOGOS:+--jogos "$JOGOS"}
           # relatório do dia guardado em dados/relatorios (não vai ao Telegram), uma vez por dia (rodada das 23:15 de Brasília = 02:15 UTC)
           if [ "$(date -u +%H)" = "02" ] || [ "$(date -u +%H)" = "03" ] && [ -n "$HORARIO" ]; then python relatorio.py --guardar; fi
 
@@ -143,7 +147,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
-          for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json dados/favoritos.json dados/btts_odds_api.json dados/planilha_tenis.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/ia_historico.jsonl dados/ia_resultados.json dados/saude_bot.json dados/uso_ia.json dados/nomes.json dados/pre_cortadas.json dados/agenda_ligas.json dados/linha_pre.json dados/odds_altas_pre.json dados/conferencia_pinnacle.json dados/relatorios/*.txt; do [ -f "$f" ] && git add -f "$f"; done; true
+          for f in dados/alertados.json dados/planilha.json dados/planilha.csv dados/ultima_liquidacao.txt dados/ultima_busca.json dados/favoritos.json dados/btts_odds_api.json dados/planilha_tenis.json dados/planilha_tenis_aovivo.json dados/tenis_pre.json dados/ia_historico.jsonl dados/ia_resultados.json dados/saude_bot.json dados/lote_unibet.json dados/uso_ia.json dados/nomes.json dados/pre_cortadas.json dados/agenda_ligas.json dados/linha_pre.json dados/odds_altas_pre.json dados/conferencia_pinnacle.json dados/relatorios/*.txt; do [ -f "$f" ] && git add -f "$f"; done; true
           bash guardar.sh "Atualiza planilha automática [skip ci]"
 
       - name: Cópia da ESPN, há página nova?

@@ -62,5 +62,5 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
-          [ -f dados/varredura.json ] && git add -f dados/varredura.json
+          for f in dados/varredura.json dados/saude_varredura.json dados/lote_unibet.json; do [ -f "$f" ] && git add -f "$f"; done; true
           bash guardar.sh "Varredura do pré-jogo [skip ci]"

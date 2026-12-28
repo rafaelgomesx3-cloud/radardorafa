@@ -16,7 +16,7 @@ v.ARQ = Path(tempfile.mkdtemp()) / "v.json"
 
 
 def odd(i=1, h=4, **k):
-    return {"evento_id": f"k{i}", "mercado": "totals", "selecao": "Under 224.5", "odd": 1.94, "ev": 0.026, "detectada": EM, "inicio": v.z(A + timedelta(hours=h)), "na_planilha": False, "vezes": 1, **k}
+    return {"evento_id": f"k{i}", "mercado": "totals", "selecao": "Under 224.5", "sport_key": "basketball_nba", "odd": 1.94, "ev": 0.026, "detectada": EM, "inicio": v.z(A + timedelta(hours=h)), "na_planilha": False, "vezes": 1, **k}
 
 
 class Gh:
@@ -46,7 +46,7 @@ class Revisao(unittest.TestCase):
     def test_pede_uma_vez(self):
         gh = Gh([R("Bot de value bets", "in_progress")])  # rodada em andamento não atrapalha: a nova espera a vez
         self.assertEqual(self.pedir([odd(), odd(selecao="Under 225.5")], gh)[0], 1)
-        self.assertEqual(gh.pedidos[0], ("gh", "workflow", "run", "bot.yml", "-f", "imediata=true"))
+        self.assertEqual(gh.pedidos[0], ("gh", "workflow", "run", "bot.yml", "-f", "imediata=true", "-f", "jogos=k1:basketball_nba"))
         self.assertTrue(all(o["revisao"] == EM for o in v.ler()["odds"]))
         self.assertEqual(self.pedir(v.ler()["odds"])[0], 0)  # a mesma odd não pede de novo
 
@@ -66,9 +66,15 @@ class Revisao(unittest.TestCase):
         self.assertEqual(len(self.esperas), 2)
         n, txt = self.pedir([odd()], Gh([esc]))
         self.assertEqual((n, "revisao" in v.ler()["odds"][0]), (0, False))  # ocupada até o fim: tenta na próxima
-        for t in ("Relógio [15 */2 * * *] 2026-12-26T16:15Z", "Agendada [0 15 * * *]", "Revisão imediata (varredura)"):
+        for t in ("Relógio [15 */2 * * *] 2026-12-26T16:15Z", "Agendada [0 15 * * *]"):
             n, txt = self.pedir([odd()], Gh([R(t)]))
             self.assertEqual((n, "revisao" in v.ler()["odds"][0]), (0, True), t)
+        rev = R("Revisão imediata (varredura)")  # olha só os jogos dela: a nova espera a vez
+        self.assertEqual(self.pedir([odd()], Gh([rev], []))[0], 1)
+        todos, gh = dict(CFG, revisao_so_do_jogo=False), Gh([])
+        self.assertEqual(self.pedir([odd()], Gh([rev]), cfg=todos)[0], 0)  # botão desligado: como antes
+        self.pedir([odd()], gh, cfg=todos)
+        self.assertEqual(gh.pedidos[0][-1], "imediata=true")
         self.assertEqual(self.pedir([odd()], Gh(None, []))[0], 1)  # consulta falhou uma vez
         n, txt = self.pedir([odd()], Gh([], recusa=True))
         self.assertIn("403", txt)
