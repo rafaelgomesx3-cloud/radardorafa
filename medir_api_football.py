@@ -44,7 +44,9 @@ def tabela(mercado):
 def main():
     liga, sk, fotos, cada = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
     kpath = next(x for x in coletor.LIGAS if x[3] == sk)[2]
-    vivos, resta = ler("fixtures", live=liga)
+    todos, resta = ler("fixtures", live="all")      # só aceita "all" ou duas ligas ou mais
+    vivos = [j for j in todos if str(j["league"]["id"]) == liga]
+    print(len(todos), "jogos ao vivo no mundo", flush=True)
     print("ao vivo:", [(j["fixture"]["id"], j["teams"]["home"]["name"], j["teams"]["away"]["name"], j["fixture"]["status"].get("elapsed")) for j in vivos], "| restam", resta, flush=True)
     if not vivos:
         return
