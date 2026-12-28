@@ -164,7 +164,7 @@ def main():
         print(f"   {k}: {v[0]} | {v[1]} | {v[2]} ({len(v[3])} jogos)")
     print("possíveis, liga e acréscimo:", [(xs[0]["liga"], k[1], [(x["min"], odd(x, k[1]), x.get("acrescimo")) for x in xs if x["min"] in possiveis[k]]) for k, xs in J.items() if possiveis[k]])
     tem = lambda x: x.get("uni") is not None or x.get("uni_1t") is not None
-    antes, novo, n2, sobra, perd = collections.Counter(), collections.Counter(), collections.Counter(), 0, []
+    antes, novo, n2, perd = collections.Counter(), collections.Counter(), collections.Counter(), []
     for k, xs in J.items():
         aberto, li = False, []
         for x in xs:
