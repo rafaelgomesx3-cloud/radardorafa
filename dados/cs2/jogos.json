@@ -3070,7 +3070,24 @@
    }
   ],
   "valor": [],
-  "resultado": null
+  "resultado": null,
+  "vivo": {
+   "hora": "2026-12-28T05:18Z",
+   "odds": [
+    1.17,
+    4.6
+   ],
+   "dados": {
+    "eventId": 1030368365,
+    "score": {
+     "home": "0",
+     "away": "0",
+     "who": "UNKNOWN",
+     "version": 1798434894302
+    },
+    "liveStatistics": []
+   }
+  }
  },
  "1030368366": {
   "liga": "VOID Autumn Cup",
@@ -3144,7 +3161,7 @@
     "p_modelo": null,
     "series": 0,
     "melhor_de": 3,
-    "ate": "2026-12-28T05:08Z"
+    "ate": "2026-12-28T05:18Z"
    }
   ],
   "valor": [],
