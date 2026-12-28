@@ -3507,7 +3507,10 @@
   "extra": true,
   "odd_5min": 1.76,
   "disp_5min": false,
-  "min_conf_5": 6
+  "min_conf_5": 6,
+  "odd_15min": 1.76,
+  "disp_15min": false,
+  "min_conf_15": 16
  },
  {
   "evento_id": "k1028239229",
@@ -3550,6 +3553,9 @@
   "extra": false,
   "odd_5min": 1.57,
   "disp_5min": false,
-  "min_conf_5": 6
+  "min_conf_5": 6,
+  "odd_15min": 1.57,
+  "disp_15min": false,
+  "min_conf_15": 16
  }
 ]
