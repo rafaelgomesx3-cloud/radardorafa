@@ -43,6 +43,29 @@ def da_api(e, casa_api):
     return r
 
 
+def principal(linhas, mercado):
+    """Linha mais equilibrada do mercado, ou None"""
+    return min(((l, *o) for (m, l), o in linhas.items() if m == mercado), key=lambda x: abs(x[1] - x[2]), default=None)
+
+
+def acompanha(casas, antes, jogo, da_casa, agora):
+    """Pedido de 28/12/2026: cada casa acompanha o jogo? casas[casa] = [trocas de foto, a casa mudou, a Unibet mudou, as duas, linhas comparadas, soma da
+    distância em pontos até a linha da Unibet direta no mesmo instante, pior distância]"""
+    for m in ("totals", "spreads"):
+        u = principal(agora, m)
+        for k, (x, _) in da_casa.items():
+            v = principal(x, m)
+            if not u or not v:
+                continue
+            c, q = casas.setdefault(k, [0, 0, 0, 0, 0, 0.0, 0.0]), (jogo, m, k)
+            if q in antes:
+                a, b = antes[q][0] != v, antes[q][1] != u
+                c[0], c[1], c[2], c[3] = c[0] + 1, c[1] + a, c[2] + b, c[3] + (a and b)
+            antes[q] = (v, u)
+            d = abs(v[0] - u[0])
+            c[4], c[5], c[6] = c[4] + 1, c[5] + d, max(c[6], d)
+
+
 def main():
     fotos, cfg = int(sys.argv[1]) if len(sys.argv) > 1 else 5, bot.carregar_config()
     if not cfg.get("api_key"):
@@ -53,6 +76,7 @@ def main():
     if not ev:
         raise SystemExit("nenhum jogo da NBA ao vivo com tempo pela frente")
     print("jogos:", [(e["event"]["name"], minuto(e)) for e in ev], flush=True)
+    casas, antes = {}, {}
     hist, ini, prox, feitas, iguais = [], time.monotonic(), 20.0, 0, {}  # 20 s de histórico antes da 1ª foto
     while feitas < fotos:
         t = time.monotonic() - ini
@@ -77,6 +101,7 @@ def main():
                     print(f"  {c}: fora da resposta", flush=True)
                     continue
                 agora = hist[-1][1][i]
+                acompanha(casas, antes, i, da_api(j, c), agora)
                 print(f"  {c} x {f} | direta: {len(agora)} linhas", flush=True)
                 for k, (x, idade) in da_api(j, c).items():
                     marca = []
@@ -93,6 +118,8 @@ def main():
                         print(f"    {k}: idade {idade if idade is None else round(idade)} s | " + " | ".join(marca or ["sem linha"]), flush=True)
                 print("    outras casas:", {k: (len(x), idade and round(idade)) for k, (x, idade) in da_api(j, c).items() if k != "pinnacle" and not k.startswith("unibet")}, flush=True)
         time.sleep(10)
+    for k, c in sorted(casas.items(), key=lambda x: -x[1][3]):
+        print(f"CASA {k:14} trocas {c[0]}, ela mudou {c[1]}, Unibet mudou {c[2]}, juntas {c[3]} | distância da linha: média {c[5] / c[4]:.1f}, pior {c[6]:.1f} pontos em {c[4]}", flush=True)
     print("\nRESUMO", {k: dict(zip(("linhas", "igual agora", "igual em algum momento", "linha existe na direta"), v)) for k, v in iguais.items()}, "| direta:", coletor._SAUDE.get("Unibet (Kambi)"), flush=True)
 
 

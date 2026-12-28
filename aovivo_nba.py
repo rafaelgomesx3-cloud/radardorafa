@@ -44,6 +44,16 @@ from pathlib import Path
 PLAN_QUASE = Path(__file__).resolve().parent / "dados" / "planilha_quase.json"  # EV+ barradas por UM filtro (não vão ao Telegram)
 
 
+FILTRO_JANELA = "pontos de um time fora dos 36 aos 44 min"
+
+
+def janela_forte(cfg, liga, dec):
+    """True dos 36 aos 44 min da NBA, False fora, None quando a regra não vale (outra liga ou desligada). Em 742 jogos com a odd real
+    (backtest/basquete_odd_real.py), pontos de um time só deram lucro aí; total e handicap seguem o jogo todo. Desligar: "nba_janela": null."""
+    j = cfg.get("nba_janela")
+    return None if liga != "nba" or not j else j[0] - .02 <= dec <= j[1]
+
+
 def quase(avisados, chave, linha, motivo):
     """Registra uma quase entrada (para calibrar os filtros no fim do teste)."""
     if avisados is barradas.AVISADOS:
@@ -564,6 +574,9 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 filtro = f"bola rolando: EV {evp * 100:.1f}% abaixo de {ev_rol * 100:.0f}% (odd muda rápido; esperar pausa)"
             if not filtro and odd_alta.barrada(cfg, linha_plan):
                 filtro = odd_alta.FILTRO
+            janela = janela_forte(cfg, liga, dec)
+            if not filtro and merc == "pontos_time" and janela is False:
+                filtro = FILTRO_JANELA  # segue anotada, com resultado
             if filtro:
                 quase(avisados, chave, linha_plan, filtro)
                 continue
@@ -575,7 +588,8 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                                          (f"EV {evp * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                                          (f"📌 projeção {e['homeName']} {ph:.0f} x {pa:.0f} {e['awayName']} = {ph + pa:.0f}"
                                           + (f" (folga de {folga:.0f} pts sobre a linha)" if folga is not None else "")
-                                          + (f"; {fortes[0]}" if fortes else ""), False)]))
+                                          + (f"; {fortes[0]}" if fortes else ""), False)]
+                            + ([("⭐ Início do último quarto: a melhor janela no histórico", False)] if janela else [])))
     barradas.FILA += [x[0] for x in sombra[2]]
     barradas.CANDS += sombra[2]
     return reais[2]

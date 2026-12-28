@@ -1,0 +1,24 @@
+name: Teste do OddsPapi ao vivo e histórico
+
+on:
+  workflow_dispatch:   # só no botão: escanteios ao vivo e histórico no OddsPapi (até 4 consultas do plano grátis)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-oddspapi-vivo
+  cancel-in-progress: false
+
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+        run: python medir_oddspapi_vivo.py 238,17 historico
