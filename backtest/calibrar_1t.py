@@ -1,4 +1,4 @@
-"""Over limite do 1º tempo (mais um gol até o intervalo, dos 22 aos 33'): ajusta a conta em metade dos jogos e confere na outra, nos dois sentidos.
+"""Over limite do 1º tempo (mais um gol até o intervalo, dos 15 aos 33'): ajusta a conta em metade dos jogos e confere na outra, nos dois sentidos.
 Jogos de 2026/27 com a chance de Over 2.5 antes do jogo e o minuto de cada gol. Uso: python backtest/calibrar_1t.py <pasta football-data> <radar-stats/dados/futebol/jogos>"""
 import csv
 import io
@@ -11,7 +11,7 @@ from statistics import fmean
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from calibrar_futebol import jogos
 
-MIN = range(22, 34)
+MIN = range(15, 34)
 lg = lambda p: math.log(p / (1 - p))
 
 
@@ -103,7 +103,7 @@ def main():
     print("pela chance dita"), [mostra(f"{a:.0%} a {b:.0%}", [x for x in P if a <= x[0] < b]) for a, b in ((0, .3), (.3, .35), (.35, .4), (.4, .45), (.45, .5), (.5, .55), (.55, .6), (.6, 1))]
     print("pelos gols até ali"), [mostra(n, [x for x in P if f(x[1][3])]) for n, f in (("0 gol", lambda g: g == 0), ("1 gol", lambda g: g == 1), ("2 ou mais", lambda g: g >= 2))]
     print("odd justa / mínima com 5% (Over 2.5 antes: 45%, 55%, 65%)")
-    for t in (22, 24, 26, 28, 30, 32, 33):
+    for t in (15, 18, 21, 24, 27, 30, 33):
         print(f"  {t}' " + " | ".join(f"{chance(T, t, p):.0%} {1 / chance(T, t, p):.2f} / {1.05 / chance(T, t, p):.2f}" for p in (.45, .55, .65)))
 
 

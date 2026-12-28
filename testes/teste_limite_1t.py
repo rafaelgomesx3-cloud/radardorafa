@@ -1,4 +1,4 @@
-"""Over limite do 1º tempo, dos 22 aos 33', com os critérios do over limite do 2º tempo (pedido do usuário, 28/12/2026)."""
+"""Over limite do 1º tempo, dos 15 aos 33', com os critérios do over limite do 2º tempo (pedido do usuário, 28/12/2026)."""
 import apoio
 import json
 import unittest
@@ -24,7 +24,7 @@ class Limite1T(unittest.TestCase):
             return aovivo._limite_1t(cfg, {"events": [ev]}, fav, [] if av is None else av)
 
     def test_chance_calibrada(self):
-        for t, p in ((22, .52), (26, .47), (30, .40), (33, .35)):
+        for t, p in ((15, .61), (18, .58), (21, .54), (27, .45), (30, .40), (33, .35)):
             self.assertAlmostEqual(aovivo.chance_1t(t, .55), p, delta=.006)
 
     def test_alerta(self):
@@ -34,10 +34,10 @@ class Limite1T(unittest.TestCase):
             self.assertTrue(.05 <= x["ev"] <= .15)
         self.assertIn("SÓ NO 1º TEMPO", " ".join(t for t, _ in m))
         self.assertIn("odd mínima", " ".join(t for t, _ in m))
-        self.assertEqual([len(self.rodar(minuto=t, odd=round(1.08 / aovivo.chance_1t(t, .55), 2))) for t in (22, 33)], [1, 1])
+        self.assertEqual([len(self.rodar(minuto=t, odd=round(1.08 / aovivo.chance_1t(t, .55), 2))) for t in (15, 22, 33)], [1, 1, 1])
 
     def test_nao_alerta(self):
-        for k in ({"minuto": 21}, {"minuto": 34}, {"mom": None}, {"mom": dict(FORTE, chutes_c=3)}, {"mom": dict(FORTE, verm_f=1)}, {"placar": (3, 0)}, {"periodo": "SECOND_HALF"},
+        for k in ({"minuto": 14}, {"minuto": 34}, {"mom": None}, {"mom": dict(FORTE, chutes_c=3)}, {"mom": dict(FORTE, verm_f=1)}, {"placar": (3, 0)}, {"periodo": "SECOND_HALF"},
                   {"correndo": False}, {"over25": None}, {"cfg": dict(CFG, limite_1t=False)}, {"av": ["7|gols_1t|Over|0-0"]}):
             self.assertEqual(self.rodar(**k), [], k)
             self.assertEqual(self.lidas, [], k)              # fora do método: nem consulta a odd

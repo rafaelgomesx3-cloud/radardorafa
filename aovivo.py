@@ -1476,14 +1476,14 @@ def _under_proprio(cfg, d, fav, avisados):
 
 
 def chance_1t(minuto, over25):
-    """Chance de sair mais um gol até o intervalo, pela chance de Over 2.5 antes do jogo. Medida dos 22 aos 33' em 1.820 jogos de 2026/27; o peso do
-    Over 2.5 vem de 49.785 jogos antigos (backtest/calibrar_1t.py). Em jogos não vistos: disse 33/38/43/47/52/57%, saiu 33/37/43/48/53/56%.
-    O placar não muda a chance (0, 1 ou 2+ gols: 46/45/46%)."""
-    return 1 - math.exp(-math.exp(-3.4641 + 0.9558 * math.log(47 - minuto) + 0.4362 * math.log(over25 / (1 - over25))))
+    """Chance de sair mais um gol até o intervalo, pela chance de Over 2.5 antes do jogo. Medida dos 15 aos 33' em 1.820 jogos de 2026/27; o peso do
+    Over 2.5 vem de 49.785 jogos antigos (backtest/calibrar_1t.py). Em jogos não vistos: disse 33/38/43/47/52/57/65%, saiu 33/37/43/48/53/58/63%.
+    O placar não muda a chance (0, 1 ou 2+ gols: 51/51/49%)."""
+    return 1 - math.exp(-math.exp(-3.5095 + 0.9713 * math.log(47 - minuto) + 0.4362 * math.log(over25 / (1 - over25))))
 
 
 def _limite_1t(cfg, d, fav, avisados):
-    """Over limite do 1º tempo (pedido do usuário, 28/12/2026: "mesmos critérios do over limite do 2º tempo, do minuto 22 ao 33, com odd de valor"):
+    """Over limite do 1º tempo (pedido do usuário, 28/12/2026: "mesmos critérios do over limite do 2º tempo, com odd de valor"; janela dos 15 aos 33'):
     só mais um gol até o intervalo, intensidade_forte, sem expulsão, até 2 gols de diferença e odd que paga a nossa conta (5 a 15%). Aposta de até 0,5%.
     A chance é calculada antes; só jogo que passa em tudo consulta a odd. Roda depois das outras regras: quem a Pinnacle confirma tem a vez.
     Desligar: "limite_1t": false."""
@@ -1500,7 +1500,7 @@ def _limite_1t(cfg, d, fav, avisados):
             continue
         chave = f"{ev.get('id')}|gols_1t|Over|{gc}-{gf}"  # a mesma do over do 1º tempo: um aviso por placar
         if (not liga or minuto is None or relogio.get("running") is False or str(relogio.get("periodId", "")).upper() != "FIRST_HALF" or abs(gc - gf) > 2
-                or not cfg.get("limite_1t_minuto_min", 22) <= minuto <= cfg.get("limite_1t_minuto_max", 33) or chave in avisados):
+                or not cfg.get("limite_1t_minuto_min", 15) <= minuto <= cfg.get("limite_1t_minuto_max", 33) or chave in avisados):
             continue
         mom, o25 = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10)), (_odds_pre(fav, casa, fora) or {}).get("over25")
         if not o25 or not 0 < o25 < 1 or not intensidade_forte(cfg, mom):
