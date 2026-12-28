@@ -70,6 +70,10 @@ def real(g, tempo, t):
     return t * 60 if tempo == "1T" else None if g["des"] is None else (t + g["des"]) * 60
 
 
+FRESCA = None   # --fresca N: só vale odd com alguma mudança no mercado nos últimos N segundos (descarta linha parada no histórico)
+IDADES = collections.defaultdict(list)
+
+
 def situacao(g, casa, tempo, t):
     """(odd do over canto limite agora, odd 30 s depois, chance do mercado sem margem, saiu?) ou None"""
     T = real(g, tempo, t)
@@ -82,6 +86,10 @@ def situacao(g, casa, tempo, t):
         return None      # linha fechada, ou a casa ainda não viu o último escanteio
     u = preco(o.get(f"{k}|{n + .5}|under") or [[0, 0]], T)
     a = preco(s, T)
+    muda = max((z[i][0] for q, z in o.items() if q.startswith(f"{k}|{n + .5}|") for i in [bisect.bisect_right(z, T, key=lambda x: x[0]) - 1] if i >= 0), default=-1e9)
+    IDADES[casa, tempo].append(T - muda)
+    if FRESCA and T - muda > FRESCA:
+        return None
     fim = 45 if tempo == "1T" else 90
     return a, preco(s, T + 30), (1 / a) / (1 / a + 1 / u) if u else None, any(t < m <= fim for m, _ in g["C"])
 
@@ -147,7 +155,12 @@ def asiatico(g, casa, W, faixa, evmin, trinta=False, evmax=.25):
 
 
 def main():
+    global FRESCA
     sys.stdout.reconfigure(encoding="utf-8")
+    if "--fresca" in sys.argv:
+        k = sys.argv.index("--fresca")
+        FRESCA = float(sys.argv[k + 1])
+        del sys.argv[k:k + 2]
     G, fora = carregar(sys.argv[3:], *sys.argv[1:3])
     for n in (0, 1):
         PARADAS.update(json.load(open(Path(sys.argv[1]).parent / f"paradas_{n}.json", encoding="utf-8")))
@@ -176,6 +189,10 @@ def main():
                 print(f"   {nome}: {conta([(s[0], s[3]) for s in r])}" + (f" | a conta dizia {fmean(s[4] for s in r):.0%}, a casa {fmean([s[2] for s in r if s[2]] or [0]):.0%}" if r else ""))
                 if minimo and ev == .05:
                     print("      com a odd de 30 s depois:", conta([(s[1], s[3]) for s in r if s[1]]), f"| fechou em 30 s: {sum(not s[1] for s in r)}")
+        for casa in CASAS:
+            v = sorted(IDADES[casa, tempo])
+            if v:
+                print(f"{casa}: segundos desde a última mudança da linha: mediana {v[len(v) // 2]:.0f}; até 60 s em {fmean(x <= 60 for x in v):.0%}, até 180 s em {fmean(x <= 180 for x in v):.0%}")
         X = [(regra(g, tempo, ms[2]), any(ms[2] < m <= (45 if tempo == "1T" else 90) for m, _ in g["C"])) for g in G]
         for n, f in (("acréscimo previsto longo", lambda a: a >= cl.ACR_BOM[tempo]), ("curto", lambda a: a < cl.ACR_BOM[tempo])):
             v = [(q[0], y) for q, y in X if q and f(q[1])]
