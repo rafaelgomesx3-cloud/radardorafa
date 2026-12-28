@@ -6,6 +6,9 @@ on:
       fotos:
         description: "Fotos (2 créditos cada)"
         default: "5"
+      pinnacle:
+        description: "Segundos entre fotos do teste da Pinnacle (3 créditos por foto); vazio = teste da Unibet"
+        default: ""
 
 permissions:
   contents: read
@@ -17,7 +20,7 @@ concurrency:
 jobs:
   medir:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,4 +29,5 @@ jobs:
       - env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           FOTOS: ${{ inputs.fotos }}
-        run: python medir_odds_api.py "$FOTOS"
+          CADA: ${{ inputs.pinnacle }}
+        run: if [ -n "$CADA" ]; then python medir_pinnacle_api.py "$FOTOS" "$CADA"; else python medir_odds_api.py "$FOTOS"; fi
