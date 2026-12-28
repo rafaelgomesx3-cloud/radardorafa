@@ -125,7 +125,7 @@ def apostar(J, casa, merc, conta, vmin, vmax=.15, depois=False, faixa=None):
                         if not o30 or q * o30 - 1 < 0:
                             break
                         o = o30
-                    ap.append((o, 0 if r == 0 else o - 1 if r * sinal > 0 else -1, q))
+                    ap.append((o, 0 if r == 0 else o - 1 if r * sinal > 0 else -1, q, sinal))
                     break
     return ap
 
@@ -169,6 +169,15 @@ def main():
             for a, b in FAIXAS[1:]:
                 linha(f"mistura 3%+, só dos {a:2} aos {b}'         ", apostar(J, casa, m, op.mista, .03, faixa=(a, b)))
                 linha(f"só a nossa 10%+, só dos {a:2} aos {b}'     ", apostar(J, casa, m, so, .10, 9, faixa=(a, b)))
+
+    print("\n##### OVER x UNDER (as mesmas apostas, separadas pelo lado)")
+    for m in ("p", "pt"):
+        for casa in ("unibet", "pinnacle"):
+            for nome, conta, v, teto in (("mistura 3%+", op.mista, .03, .15), ("só a nossa 10%+", so, .10, 9)):
+                for a, b in FAIXAS:
+                    ap = apostar(J, casa, m, conta, v, teto, faixa=(a, b))
+                    for lado, z in (("Over ", 1), ("Under", -1)):
+                        linha(f"{NOME[m]} {casa} {nome} {a}-{b}' {lado}", [x for x in ap if x[3] == z])
 
 
 if __name__ == "__main__":
