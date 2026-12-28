@@ -63,9 +63,10 @@ class JogadorAMais(esc.Escanteio):
 
     def test_so_anota_e_nunca_alerta(self):
         certo = (0, [esc.et.FILTRO_A_MAIS])
-        for sombra in (True, False):                                       # nem quando os escanteios do time saírem da sombra
-            for verm in ((0, 1), (0, 2), (1, 2)):
-                self.assertEqual(self.ver(verm, sombra=sombra), certo, verm)
+        for sombra, so in ((True, False), (False, False), (True, True), (False, True)):   # nem fora da sombra; e segue anotando com ela encerrada
+            with mock.patch.dict(esc.CFG, escanteio_time_so_a_mais=so):
+                for verm in ((0, 1), (0, 2), (1, 2)):
+                    self.assertEqual(self.ver(verm, sombra=sombra), certo, verm)
         self.assertEqual(self.ver((0, 1), (0, 0)), certo)                  # favorito empatando
         self.assertEqual(self.ver((0, 1), av=["q|1|escanteios_time|2t|a_mais"]), (0, []))   # uma por tempo
 

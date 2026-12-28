@@ -14,13 +14,16 @@ MORNO = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 1, "chutes_f": 0, 
 
 
 class FavoritoAtras(unittest.TestCase):
-    def rodar(self, odd=1.6, placar=(0, 1), mom=MORNO, cfg=CFG, pin=(1.75, 2.12), kambi=1.92, minuto=58, idade=10, mais={}, av=None):
+    def rodar(self, odd=1.6, placar=(0, 1), mom=MORNO, cfg=CFG, pin=(1.75, 2.12), kambi=1.92, minuto=58, idade=10, mais={}, av=None, cantos=None):
         gc, gf = placar
         l = gc + gf + 0.5
         fav = {"x": {"casa": CASA, "fora": FORA, "odd_casa": odd, "odd_fora": 6.0, "over25": 0.55}}
         ev = {"event": {"id": 7, "homeName": CASA, "awayName": FORA, "start": ST}, "liveData": {"matchClock": {"minute": minuto, "periodId": "SECOND_HALF", "running": True}, "score": {"home": str(gc), "away": str(gf)}}}
         P = {"placar": placar, "idade": idade, "gols": {l: {"over": pin[0], "under": pin[1]}} if pin else {}, "escanteios": {}, "gols_1t": {}, "h2h": {}, "cantos": (3, 0)}
         K = {"gols": {l: {"Over": kambi, "Under": 1.88}, **mais}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}}
+        if cantos:  # linha -> (Over e Under da Pinnacle, Over e Under da Unibet)
+            P["escanteios"] = {x: {"over": v[0], "under": v[1]} for x, v in cantos.items()}
+            K["escanteios"] = {x: {"Over": v[2], "Under": v[3]} for x, v in cantos.items()}
         self.q, nada = [], lambda *a, **k: None
         if len(aovivo._GOLS_VISTOS.get(7, [])) != 2:
             aovivo._GOLS_VISTOS.clear()
@@ -40,6 +43,15 @@ class FavoritoAtras(unittest.TestCase):
         texto = " ".join(t for t, _ in a[0][1])
         self.assertIn("Arsenal era o favorito e está perdendo", texto)
         self.assertIn("stats nos últimos 10 min", texto)
+
+    def test_total_de_escanteios_encerrado(self):
+        """Pedido do usuário, 28/12/2026: nem alerta nem anota; os gols não mudam."""
+        c = {5.5: (1.75, 2.12, 1.98, 1.8)}
+        gols = self.rodar(cantos=c, cfg=dict(CFG, escanteios_total_ao_vivo=True))
+        self.assertIn("Over 5.5", [s for s, _ in self.q])
+        self.assertEqual([x["selecao"] for x, _ in self.rodar(cantos=c)], [x["selecao"] for x, _ in gols])
+        self.assertTrue(gols)
+        self.assertNotIn("Over 5.5", [s for s, _ in self.q])
 
     def test_os_outros_seguem_com_pressao(self):
         sem = dict(CFG, sem_pinnacle=False)

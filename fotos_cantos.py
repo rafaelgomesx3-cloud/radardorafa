@@ -160,7 +160,8 @@ def gravar(cfg, prontas, consultar, momento=lambda i: None, agora=None):
     fotos = []
     for i in novos:
         K = prontas.get(i)
-        if K is None and resta > 0 and time.monotonic() - inicio < 10 and not economia.pula_foto(cfg, canto_limite.na_janela(VISTOS[i]), COM_ODD.get(i)):
+        na_hora = canto_limite.na_janela(VISTOS[i]) or not cfg.get("cantos_foto_so_janela", False)  # fora da janela do canto limite era só estudo
+        if K is None and na_hora and resta > 0 and time.monotonic() - inicio < 10 and not economia.pula_foto(cfg, canto_limite.na_janela(VISTOS[i]), COM_ODD.get(i)):
             resta -= 1
             try:
                 K = consultar(i)

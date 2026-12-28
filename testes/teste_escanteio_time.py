@@ -9,7 +9,7 @@ import aovivo
 import escanteio_time as et
 
 REAL = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
-CFG = dict(REAL, escanteio_time_odd_minima=1.57, escanteio_time_ev_minimo=0.05, escanteio_time_sombra=False)  # os exemplos abaixo são de antes da odd mínima de 1.80 e do valor de 8% (test_odd_minima_dos_cantos)
+CFG = dict(REAL, escanteio_time_odd_minima=1.57, escanteio_time_ev_minimo=0.05, escanteio_time_sombra=False, escanteio_time_so_a_mais=False)  # os exemplos abaixo são de antes da odd mínima de 1.80 e do valor de 8% (test_odd_minima_dos_cantos)
 LIGA = next(n for n, k in aovivo.SPORT.items() if k == "soccer_epl")
 MOM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 2, "cantos_c": 1, "cantos_f": 0}  # ninguém ataca sozinho
 
@@ -97,6 +97,12 @@ class Escanteio(unittest.TestCase):
         with mock.patch.dict(CFG, escanteio_time_sombra=True):
             self.assertEqual([self.rodar(av=av), self.rodar(av=av)], [[], []])
         self.assertEqual(self.q, [("Arsenal Over 5.5", et.FILTRO_SOMBRA)])     # anota uma vez e não alerta
+
+    def test_sombra_encerrada_nem_anota_nem_consulta(self):
+        self.assertTrue(REAL["escanteio_time_so_a_mais"])                      # pedido do usuário, 28/12/2026
+        self.linhas, lidas = {5.5: {"Over": 1.57, "Under": 2.36}}, []
+        with mock.patch.dict(CFG, escanteio_time_so_a_mais=True), mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: lidas.append(i) or {}):
+            self.assertEqual((self.rodar(), self.rodar(0, 0), self.q, lidas), ([], [], [], []))
 
     def test_quem_ganha_propoe_o_jogo(self):
         self.assertEqual([et.ataque(*x) for x in ((3, 1), (1, 3), (3, 2), (0, 0), (None, 3))], [1, -1, 0, 0, 0])

@@ -122,6 +122,18 @@ class Ligada(unittest.TestCase):
         with mock.patch.object(fotos_cantos, "LIDA", [True]), mock.patch.object(fotos_cantos, "VISTOS", {}):
             fotos_cantos.gravar(dict(CFG), {}, lambda i: 1 / 0)
 
+    def test_foto_so_consulta_na_janela_do_canto_limite(self):
+        import tempfile
+        from pathlib import Path
+        v = {i: {"id": i, "liga": "x", "jogo": "A x B", "inicio": None, "per": "SECOND_HALF", "min": m, "placar": [0, 0], "corre": True} for i, m in ((1, 60), (2, 86))}
+        for so, esperado in ((True, [2]), (False, [2, 1])):
+            lidas, rodou = [], []
+            with tempfile.TemporaryDirectory() as t, mock.patch.multiple(fotos_cantos, LIDA=[True], VISTOS=v, FEITA={}, COM_ODD={}, ULTIMA={}, PASTA=Path(t), salvar_placares=lambda a: None), \
+                    mock.patch.object(fotos_cantos.canto_limite, "na_janela", lambda x: "FT" if x["min"] >= 85 else None), mock.patch.object(fotos_cantos.canto_limite, "rodar", lambda c, f, m: rodou.extend(f)):
+                fotos_cantos.gravar(dict(CFG, cantos_foto_so_janela=so), {}, lambda i: lidas.append(i) or {})
+            self.assertEqual(lidas, esperado)
+            self.assertIn(2, [x["id"] for x, K in rodou if K is not None])   # o canto limite segue recebendo as odds
+
     def test_ligas_da_pinnacle(self):
         agora = datetime.now(timezone.utc)
         ini = {"football/perto": 1.5, "football/longe": 30}

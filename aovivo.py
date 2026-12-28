@@ -923,7 +923,8 @@ def checar(cfg, fav, avisados):
             melhores = {}  # (campo, lado) -> melhor linha por EV: um alerta por mercado e placar, não um por linha
             melhores_q = {}  # idem para as quase entradas
             todas = {}  # (campo, lado) -> todas as linhas que passaram (mesmo sentido convive, como no pré-jogo)
-            for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")):
+            total_cantos = cfg.get("escanteios_total_ao_vivo", True)  # False: nem alerta nem anota (pedido do usuário, 28/12/2026); canto limite não passa por aqui
+            for campo, nome_m in (("gols", "GOLS"), ("escanteios", "ESCANTEIOS")) if total_cantos else (("gols", "GOLS"),):
                 for linha, k in K[campo].items():
                     # linha realista: gols até 2 acima do placar; escanteios até 6 acima dos atuais
                     atual = gc + gf if campo == "gols" else (sum(P["cantos"]) if P.get("cantos") and None not in P["cantos"] else None)
@@ -1003,7 +1004,7 @@ def checar(cfg, fav, avisados):
             _criterio(alertas[n15:], fav_sem_vencer)
 
             # ---- CAÇADOR DE LINHAS BAIXAS: Over de cantos numa linha que a Pinnacle não oferece, abaixo da principal dela
-            if not decidido and "escanteios" not in por_campo:
+            if total_cantos and not decidido and "escanteios" not in por_campo:
                 try:
                     baixas = _linha_baixa(cfg, e, liga, casa, fora, gc, gf, minuto, K, P, mom, avisados)
                     if cfg.get("escanteios_total_sombra", True):
@@ -1413,6 +1414,8 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         return []
     if not ref:
         return []  # empate sem favorito
+    if a_mais <= 0 and cfg.get("escanteio_time_so_a_mais", False):
+        return []  # a sombra dos escanteios de um time acabou; fica só o favorito com jogador a mais (pedido do usuário, 28/12/2026)
     f = escanteio_time.forca(__import__("analista").ESPN.get(sk), casa, fora, ref)
     if f is None:
         return []
