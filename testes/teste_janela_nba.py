@@ -1,4 +1,4 @@
-"""Pontos de um time na NBA: alerta só dos 36 aos 44 min; fora disso fica anotado, com resultado. Total e handicap seguem o jogo todo."""
+"""NBA: pontos de um time só alerta Over dos 24 aos 44 min (o resto fica anotado); total e handicap seguem o jogo todo; estrela nos lados que se provaram."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import unittest
@@ -19,10 +19,17 @@ CASA, FORA = "Boston Celtics", "Miami Heat"
 
 class Janela(unittest.TestCase):
     def test_limites(self):
-        f = lambda d, liga="nba", cfg=CFG: n.janela_forte(cfg, liga, d)
-        self.assertEqual([f(d) for d in (6, 35.9, 35.99, 36, 40, 44, 44.1, 47)], [False, False, True, True, True, True, False, False])
-        self.assertIsNone(f(20, "euroleague"))                       # não medida: não muda
-        self.assertIsNone(f(20, cfg=dict(CFG, nba_janela=None)))     # desligada
+        f = lambda d, lado="Over", merc="pontos_time", liga="nba", cfg=CFG: n.fora_da_janela(cfg, liga, d, merc, lado)
+        self.assertEqual([f(d) for d in (6, 23.9, 23.99, 24, 36, 44, 44.1, 47)], [True, True, False, False, False, False, True, True])
+        self.assertTrue(f(38, "Under"))
+        self.assertFalse(f(10, merc="totals") or f(10, "home", "spreads") or f(10, "Under", "totals"))   # seguem o jogo todo
+        self.assertFalse(f(10, liga="euroleague") or f(10, cfg=dict(CFG, nba_time_over=None)))            # não medida / desligada
+
+    def test_estrela(self):
+        f = lambda d, merc, lado, h=0, liga="nba": n.destaque(CFG, liga, d, merc, lado, h)
+        self.assertTrue(f(38, "totals", "Over") and f(38, "pontos_time", "Over") and f(26, "spreads", "home", -4.5) and f(38, "spreads", "away", -2.5))
+        for x in ((30, "totals", "Over"), (38, "totals", "Under"), (38, "spreads", "home", 4.5), (12, "spreads", "home", -4.5), (46, "totals", "Over"), (38, "h2h", "home"), (38, "totals", "Over", 0, "euroleague")):
+            self.assertIsNone(f(*x), x)
 
     def rodar(self, minuto, casa, fora, cfg=CFG):
         ev = {"event": {"id": 7, "homeName": CASA, "awayName": FORA, "start": ST},
@@ -40,15 +47,17 @@ class Janela(unittest.TestCase):
         return {l["mercado"]: [t for t, _ in ls] for l, ls in al}, quase
 
     def test_no_monitor(self):
-        al, qu = self.rodar(24, 58, 54)
+        al, qu = self.rodar(18, 46, 42)
         self.assertIn("totals", al)                                   # o total segue alertando no jogo todo
         self.assertNotIn("pontos_time", al)
         self.assertIn(("pontos_time", n.FILTRO_JANELA), qu)           # e o do time fica anotado
-        self.assertFalse([t for t in al["totals"] if t.startswith("⭐")])
-        al, qu = self.rodar(38, 88, 84)
+        al, _ = self.rodar(26, 62, 58)
+        self.assertEqual({"totals", "pontos_time"}, set(al))
+        self.assertFalse([t for ls in al.values() for t in ls if t.startswith("⭐")])
+        al, _ = self.rodar(38, 88, 84)
         self.assertEqual({"totals", "pontos_time"}, set(al))
         self.assertTrue(all(any(t.startswith("⭐") for t in ls) for ls in al.values()))
-        self.assertIn("pontos_time", self.rodar(24, 58, 54, dict(CFG, nba_janela=None))[0])
+        self.assertIn("pontos_time", self.rodar(18, 46, 42, dict(CFG, nba_time_over=None))[0])
 
 
 if __name__ == "__main__":
