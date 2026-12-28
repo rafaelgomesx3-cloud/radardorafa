@@ -228,6 +228,16 @@ EXTRA = {"faltas": "foulsCommitted", "defesas": "saves", "cruz": "totalCrosses",
 SPORT = {l[0]: l[3] for l in coletor.LIGAS}
 
 
+def _vale_ficha(cfg, e):
+    """Por quantos segundos serve a ficha da ESPN já lida (pedido do usuário, 28/12/2026: menos consultas). 45 s no jogo todo, menos no fim de
+    cada tempo com a bola rolando: ali o canto limite precisa da placa de acréscimos na hora, e fica nos 25 s de antes."""
+    r = (e.get("liveData") or {}).get("matchClock") or {}
+    fim = {"FIRST_HALF": 40, "SECOND_HALF": 85}.get(r.get("periodId"))
+    if fim and (r.get("minute") or 0) >= fim and r.get("running") is not False:
+        return 25
+    return cfg.get("espn_ficha_seg", 25)
+
+
 def _espn_stats(e, liga_nome):
     """Chutes e chutes ao gol ao vivo pela ESPN (None se a ESPN não cobrir o jogo)."""
     import analista
@@ -237,7 +247,7 @@ def _espn_stats(e, liga_nome):
                                                                      "casa_time": ev["homeName"], "fora_time": ev["awayName"]}), (None, None))
     if not eid:
         return None
-    d = json.loads(sincronia.espn(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}", analista._get))
+    d = json.loads(sincronia.espn(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}", analista._get, _vale_ficha(CFG_SOMBRA, e)))
     try:
         canto_limite.narracao(ev["id"], d.get("commentary"))
     except Exception as ex:
