@@ -228,7 +228,7 @@ def ler_fut(ev):
     """Jogo de futebol do scoreboard. dados=False quando a liga não publica estatística (tudo zerado): fica só o placar."""
     cp = ev["competitions"][0]
     lados = {c["homeAway"]: c for c in cp["competitors"]}
-    j = {"id": ev["id"], "inicio": ev["date"], "prorrogacao": any(x in ev["status"]["type"].get("name", "") for x in ("AET", "PEN"))}
+    j = {"id": ev["id"], "inicio": ev["date"], "publico": cp.get("attendance") or 0, "prorrogacao": any(x in ev["status"]["type"].get("name", "") for x in ("AET", "PEN"))}
     for l, k in (("home", "c"), ("away", "f")):
         c = lados[l]
         v = {s["name"]: _num(s.get("displayValue")) for s in c.get("statistics", [])}
@@ -335,6 +335,41 @@ def times_fut(todos):
                   for i, n in sorted(nomes.items(), key=lambda x: x[1])}
     _gravar(PASTA / "futebol" / "times.json", out)
     return out
+
+
+# ---------------------------------------------------------------- perfis (futebol_perfil.py e nba_perfil.py)
+def _em_dia(marca):
+    """A base serve no lugar do calendário da ESPN? Só se foi atualizada depois da última noite de jogos (4h de Brasília) e sem falha em
+    `marca` (liga). Senão os perfis usam a ESPN, como antes. Desligar: "perfil_base": false no config.json."""
+    if not os.environ.get("STATS_PASTA"):
+        return False
+    i, agora = _ler(PASTA / "indice.json", {}), datetime.now(timezone.utc)
+    if not _ler(Path(__file__).resolve().parent / "config.json", {}).get("perfil_base", True):
+        return False
+    virada = agora.replace(hour=espn.VIRA, minute=0, second=0, microsecond=0)
+    virada -= timedelta(days=agora < virada)
+    try:
+        return virada <= datetime.fromisoformat(i["atualizado"]) <= agora and not any(x.startswith((marca + " ", "ERRO")) for x in i["falhas"])
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def perfil_fut(liga, desde):
+    """Jogos da liga no formato de futebol_perfil._jogos, a partir de `desde`; None se a base não serve."""
+    lg = liga.partition("soccer/")[2]
+    if not lg or f"{desde:%Y%m}" < INICIO_FUT or not _em_dia(lg):
+        return None
+    js = sorted((j for j in jogos_fut().get(lg, []) if j["inicio"] >= f"{desde:%Y-%m-%d}"), key=lambda j: j["inicio"])
+    return [(j["inicio"][:10], j["c"]["time"], j["f"]["time"], j["c"]["gols"], j["f"]["gols"], j.get("publico") or 0, j["c"]["min_gols"], j["f"]["min_gols"]) for j in js] or None
+
+
+def perfil_nba():
+    """Jogos da temporada regular no formato de nba_perfil._jogos; None se a base não serve."""
+    if not _em_dia("NBA"):
+        return None
+    js = _ler(PASTA / "nba" / f"jogos_{temporada(datetime.now(timezone.utc))}.json", [])
+    q = lambda t: [float(x) for x in t["q"][:4]]
+    return [(j["inicio"][:10], j["c"]["time"], j["f"]["time"], q(j["c"]), q(j["f"])) for j in js if j["fase"] == 2 and min(len(j[k]["q"]) for k in "cf") >= 4] or None
 
 
 # ---------------------------------------------------------------- leitura (IA e estudos)

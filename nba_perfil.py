@@ -46,6 +46,11 @@ def _jogos(liga="nba"):
     """[(data, casa, fora, [q1..q4 casa], [q1..q4 fora])] da temporada regular (cache de 12 h em disco)."""
     if _mem.get("t") and time.monotonic() - _mem["t"] < 12 * 3600:
         return _mem["jogos"]
+    if liga == "nba":
+        import base_stats
+        if da_base := base_stats.perfil_nba():  # base própria: nenhuma consulta à ESPN (28/12/2026)
+            _mem.update(t=time.monotonic(), jogos=da_base)
+            return da_base
     try:
         d = json.loads(ARQ.read_text(encoding="utf-8"))
         if datetime.fromisoformat(d["em"]) > datetime.now(timezone.utc) - timedelta(hours=12):

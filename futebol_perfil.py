@@ -25,6 +25,12 @@ def _jogos(lg):
     agora = time.monotonic()
     if lg in _mem and agora - _mem[lg][0] < 12 * 3600:
         return _mem[lg][1]
+    hoje = datetime.now(timezone.utc)
+    ini = (hoje - timedelta(days=200)).replace(day=1)
+    import base_stats
+    if da_base := base_stats.perfil_fut(lg, ini):  # base própria, atualizada todo dia às ~6h: nenhuma consulta à ESPN (28/12/2026)
+        _mem[lg] = (agora, da_base)
+        return da_base
     try:
         disco = json.loads(ARQ.read_text(encoding="utf-8"))
     except Exception:
@@ -33,8 +39,7 @@ def _jogos(lg):
     if d and datetime.fromisoformat(d["em"]) > datetime.now(timezone.utc) - timedelta(hours=12):
         _mem[lg] = (agora, d["jogos"])
         return d["jogos"]
-    hoje = datetime.now(timezone.utc)
-    jogos, m = [], (hoje - timedelta(days=200)).replace(day=1)
+    jogos, m = [], ini
     while m <= hoje:
         try:
             sb = json.loads(analista._get(f"https://site.api.espn.com/apis/site/v2/sports/{lg}/scoreboard?dates={m:%Y%m}&limit=1000"))

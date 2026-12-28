@@ -56,7 +56,10 @@ jobs:
           persist-credentials: false
       - name: Trazer cantos e placa
         continue-on-error: true
-        run: bash trazer_vivo.sh .stats "$RUNNER_TEMP/vivo" && rm -rf .stats
+        run: |
+          bash trazer_vivo.sh .stats "$RUNNER_TEMP/vivo"
+          cp -r .stats/dados "$RUNNER_TEMP/stats" || true   # base própria: médias dos times sem consultar a ESPN
+          rm -rf .stats
       - name: Cópia temporária da ESPN (24 h, só meses encerrados)
         uses: actions/cache/restore@v4
         continue-on-error: true
@@ -77,6 +80,7 @@ jobs:
           SPORTSAPI_KEY: ${{ secrets.SPORTSAPI_KEY }}   # estatísticas do futebol ao vivo (só com stats_fonte = sportsapi)
           GH_TOKEN: ${{ github.token }}
           VIVO_PASTA: ${{ runner.temp }}/vivo       # cantos e placa: idem (vivo.py)
+          STATS_PASTA: ${{ runner.temp }}/stats     # base_stats.py: só leitura
           LINHAS_PASTA: ${{ runner.temp }}/linhas   # linhas_nba.py: fora do projeto, que é público
         run: |
           mkdir -p dados
