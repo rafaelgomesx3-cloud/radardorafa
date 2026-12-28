@@ -48,6 +48,30 @@ class OddPropriaFutebol(unittest.TestCase):
         av = []
         self.assertEqual([len(self.rodar(av=av)), len(self.rodar(av=av))], [1, 0])
 
+    def under(self, **k):
+        """Jogo morno, 1 a 0 aos 58', chance de Over 2.5 de 55% antes do jogo."""
+        a = self.rodar(**{"mom": MORNO, "kambi": 1.5, "mais": {1.5: {"Over": 1.42, "Under": 3.5}, 2.5: {"Over": 2.7, "Under": 1.72}}, **k})
+        return [x for x, _ in a if x["selecao"].startswith("Under")]
+
+    def test_under_sem_a_pinnacle(self):
+        x, = self.under()
+        self.assertEqual((x["selecao"], x["odd_propria"], x["stake"]), ("Under 2.5", True, 50.0))
+        self.assertAlmostEqual(x["chance_propria"], 1 - aovivo.chance_mais(2, 58, .55), places=3)
+
+    def test_under_nao_sai(self):
+        for k in ({"cfg": dict(CFG, under_propria=False)}, {"mom": FORTE}, {"mom": dict(MORNO, verm_c=1)}, {"mom": None}, {"placar": (2, 0)}, {"lidos": ()},
+                  {"mais": {2.5: {"Over": 2.5, "Under": 1.5}}}, {"av": ["7|gols|Over|1-0"]}, {"av": ["7|gols|Under|1-0"]}):
+            self.assertEqual(self.under(**k), [], k)
+
+    def test_under_da_pinnacle_so_anota(self):
+        """O preço que antes alertava pela Pinnacle e que a nossa conta não aprova: vai só para as quase entradas."""
+        def ver(cfg):
+            t = base.FavoritoAtras()
+            a = t.rodar(odd=2.4, placar=(1, 0), pin=(2.25, 1.70), kambi=1.92, mom=MORNO, cfg=cfg)
+            return [x["selecao"] for x, _ in a], t.q
+        self.assertEqual(ver(dict(CFG, under_propria=False)), (["Under 1.5"], []))                    # antes: alertava
+        self.assertEqual(ver(CFG), ([], [("Under 1.5", "under pela Pinnacle: agora vale a nossa conta")]))
+
     def test_mista_mais_exigente_que_a_nossa(self):
         self.assertLess(odd_propria.mista(.6, 1.87, 1.87) * 1.87 - 1, .6 * 1.87 - 1)
 

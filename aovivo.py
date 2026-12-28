@@ -950,6 +950,8 @@ def checar(cfg, fav, avisados):
                         motivos = []
                         if not momento_ok(mom, campo, lado) and not (campo == "gols" and lado == "Over" and (fav_livre or ganha_ataca(mom, atras))):
                             motivos.append("momento do jogo")  # chutes/defesas/posse/cruzamentos não confirmam
+                        if campo == "gols" and lado == "Under" and cfg.get("under_propria", False):
+                            motivos.append("under pela Pinnacle: agora vale a nossa conta")  # só anota, para comparar (_under_proprio)
                         if lado == "Under" and pressao_tabela:
                             motivos.append("tabela (alguém precisa do resultado)")
                         if over_decidido if campo == "gols" and lado == "Over" else decidido:
@@ -1079,6 +1081,7 @@ def checar(cfg, fav, avisados):
                                  rotulo, odd, justa[s_], evp, f"{time_fav} era {odd_pre:.2f} antes do jogo e pressiona" + (f"; {txt_reacao}" if txt_reacao and atras == lado_fav else ""))))
     try:
         reais[1].extend(_sem_pinnacle(cfg, d, fav, pin, reais[0]))
+        reais[1].extend(_under_proprio(cfg, d, fav, reais[0]))
     except Exception as ex:
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
     barradas.FILA += [x[0] for x in sombra[1]]
@@ -1380,6 +1383,54 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
         _criterio(al, fav_sem_vencer)
         avisados += [chave] + ([f"{chave}|cedo"] if minuto < cfg.get("quente_minuto_max", 70) else [])
         out += al
+    return out
+
+
+def _under_proprio(cfg, d, fav, avisados):
+    """Under de gols só pela nossa conta, meio a meio com a odd da Unibet (odd_propria.mista), sem a Pinnacle (pedido do usuário, 28/12/2026: "esse
+    under pode vir de outro lugar"). As travas do Under seguem: jogo morno agora, sem expulsão, até 1 gol de diferença e, dos 60' em diante, ninguém
+    que precise do resultado empatando ou perdendo. Só jogo que esta volta já leu na Unibet: nenhuma consulta nova. Desligar: "under_propria": false."""
+    out = []
+    if not cfg.get("under_propria", False):
+        return out
+    for e in d.get("events", []):
+        ev, live = e.get("event", {}), e.get("liveData") or {}
+        liga, relogio, placar = _liga_de(ev), live.get("matchClock") or {}, live.get("score") or {}
+        minuto, casa, fora = relogio.get("minute"), ev.get("homeName"), ev.get("awayName")
+        try:
+            gc, gf = int(placar.get("home")), int(placar.get("away"))
+        except (TypeError, ValueError):
+            continue
+        chave = f"{ev.get('id')}|gols|Under|{gc}-{gf}"
+        if (not liga or minuto is None or relogio.get("running") is False or not _minuto_totais(cfg, minuto) or ev["id"] not in _K_VOLTA or abs(gc - gf) > 1
+                or chave in avisados or f"{ev.get('id')}|gols|Over|{gc}-{gf}" in avisados):
+            continue
+        mom, o25 = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10)), (_odds_pre(fav, casa, fora) or {}).get("over25")
+        if not o25 or not 0 < o25 < 1 or not momento_ok(mom, "gols", "Under"):
+            continue
+        nec = [contexto.necessidade(SPORT.get(liga, ""), t) for t in (casa, fora)]
+        if minuto >= 60 and any(n and n["precisa"] and a <= b for n, a, b in zip(nec, (gc, gf), (gf, gc))):
+            continue
+        melhor, minimo = None, cfg.get("odd_propria_ev", 0.03)
+        for n in (1, 2):  # sair menos de n gols até o fim
+            linha = gc + gf + n - 0.5
+            k = kambi_totais_ao_vivo(ev["id"])["gols"].get(linha) or {}
+            odd = k.get("Under", 0)
+            if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5):
+                continue
+            propria = 1 - chance_mais(n, minuto, o25)
+            p = odd_propria.mista(propria, odd, k["Over"])
+            if minimo <= p * odd - 1 <= cfg.get("ev_maximo", 0.15) and (not melhor or p * odd - 1 > melhor[2]):
+                melhor = linha, odd, p * odd - 1, p, propria
+        if not melhor:
+            continue
+        linha, odd, valor, p, propria = melhor
+        c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)
+        reg = _linha(c2, e, liga, "Gols", "totals", f"Under {linha:g}", odd, p, valor, minuto, gc, gf, mom)
+        reg.update(idade_justa=None, sem_pinnacle=True, odd_propria=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(propria, 4))
+        out.append((reg, _msg(c2, "⚽ Gols", liga, casa, gc, gf, fora, minuto, f"Under {linha:g} gols", odd, p, valor, _motivo_mom(mom, "Under"))
+                    + [(f"🧮 Pela nossa conta ({propria:.0%}) junto com a odd da casa, chance {p:.0%}. Aposta reduzida", False)]))
+        avisados.append(chave)
     return out
 
 
