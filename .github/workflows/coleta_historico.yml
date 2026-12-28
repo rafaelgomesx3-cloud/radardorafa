@@ -1,14 +1,14 @@
 name: Coleta do histórico de odds
 
 on:
-  workflow_dispatch:   # só no botão: histórico grátis do OddsPapi (não gasta cota; a lista de jogos gasta 11 consultas no futebol, 1 na NBA)
+  workflow_dispatch:   # só no botão: histórico grátis do OddsPapi (não gasta cota; a lista de jogos gasta 11 consultas no futebol, 1 na NBA e na EuroLeague)
     inputs:
       esporte:
-        description: "vazio = futebol; nba = NBA"
+        description: "vazio = futebol; nba = NBA; el = EuroLeague"
         required: false
         default: ""
         type: choice
-        options: ["", "nba"]
+        options: ["", "nba", "el"]
 
 permissions:
   contents: read

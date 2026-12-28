@@ -1,6 +1,6 @@
 """Coleta manual (pedido do usuário, 28/12/2026: calibrar os escanteios com odd real): histórico de odds do OddsPapi, com o jogo rolando, dos jogos de
 historico_jogos.txt (ou historico_jogos_nba.txt). O histórico não gasta cota; a lista de jogos gasta 1 consulta por campeonato. Nada de odds no log: o resultado sai criptografado.
-Uso: python coletar_historico.py <parte.json.gz> <minutos> [nba]   (cada chamada segue de onde a anterior parou)"""
+Uso: python coletar_historico.py <parte.json.gz> <minutos> [nba|el]   (cada chamada segue de onde a anterior parou)"""
 import gzip
 import json
 import sys
@@ -14,18 +14,19 @@ from analista import casar
 
 CASAS = "unibet,bet365,pinnacle"
 LISTA = Path("historico_fila.json")
-NBA = "nba" in sys.argv
-LIGA = {"eng.1": 17, "eng.2": 18, "esp.1": 8, "ita.1": 23, "ger.1": 35, "fra.1": 34, "ned.1": 37, "por.1": 238, "mex.1": 27464, "uefa.champions": 7, "uefa.europa": 679, "nba": 132}
+EL = "el" in sys.argv
+NBA = "nba" in sys.argv or EL      # basquete
+LIGA = {"eng.1": 17, "eng.2": 18, "esp.1": 8, "ita.1": 23, "ger.1": 35, "fra.1": 34, "ned.1": 37, "por.1": 238, "mex.1": 27464, "uefa.champions": 7, "uefa.europa": 679, "nba": 132, "el": 138}
 QUERO = {"totals": "p", "spreads": "s"} if NBA else {"escanteios": "c", "escanteios_1t": "c1", "totals": "g", "h2h": "x"}
 PARCIAIS = {(0, "home"): "pc", (0, "away"): "pf"} if NBA else {(1, None): "g1"}
 
 
 def fila():
     """[(id da ESPN, id do OddsPapi, início)] na ordem do arquivo. 1 consulta por campeonato."""
-    J = [x.split("|") for x in Path("historico_jogos_nba.txt" if NBA else "historico_jogos.txt").read_text(encoding="utf-8").splitlines() if x]
+    J = [x.split("|") for x in Path("historico_jogos_el.txt" if EL else "historico_jogos_nba.txt" if NBA else "historico_jogos.txt").read_text(encoding="utf-8").splitlines() if x]
     F = {}
     for lg in sorted({x[1] for x in J}):
-        r = oddspapi._get("fixtures", tournamentId=LIGA[lg], **({"from": "2026-01-01T00:00:00Z", "to": "2026-07-01T00:00:00Z"} if NBA else {"from": "2026-08-31T00:00:00Z", "to": "2026-12-23T00:00:00Z"}))
+        r = oddspapi._get("fixtures", tournamentId=LIGA[lg], **({"from": "2026-01-01T00:00:00Z", "to": "2026-12-28T00:00:00Z" if EL else "2026-07-01T00:00:00Z"} if NBA else {"from": "2026-08-31T00:00:00Z", "to": "2026-12-23T00:00:00Z"}))
         F[lg] = r if isinstance(r, list) else []
         print(lg, len(F[lg]), "jogos na lista", flush=True)
         time.sleep(1)
