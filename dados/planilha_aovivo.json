@@ -4520,5 +4520,52 @@
   "regra_proj": "nova",
   "inicio_fonte": "2026-12-28T01:10:00Z",
   "extra": false
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2026-12-28T02:07:59.014805+00:00",
+  "inicio": "2026-12-28T01:30:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k1028754308",
+  "jogo": "Golden State Warriors x Minnesota Timberwolves",
+  "casa_time": "Golden State Warriors",
+  "fora_time": "Minnesota Timberwolves",
+  "tipo": "⚡ Linha desajustada",
+  "mercado": "pontos_time",
+  "selecao": "Minnesota Timberwolves Under 106.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.85,
+  "odd_justa": 1.82,
+  "ev": 0.0166,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": "falta/tempo técnico · Q1 0:05",
+  "placar_alerta": "32 x 16",
+  "idade_justa": 52,
+  "placar_pin": "igual",
+  "momento": "Ritmo: 193 pts/48min no jogo | projeção final Golden State Warriors 116 x 100 Minnesota Timberwolves = 217 (pontos feitos + perfil por quarto) | Golden State Warriors costuma fazer 29 no Q3; Minnesota Timberwolves costuma fazer 30 no Q3 | últimos 3 min: Golden State Warriors 12 x 3 Minnesota Timberwolves",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "folga": 6.2,
+  "quartos": 0.99,
+  "proj_atual": [
+   122.7,
+   82.4
+  ],
+  "proj_nova": [
+   116.4,
+   100.3
+  ],
+  "folga_atual": 24.1,
+  "folga_nova": 6.2,
+  "passa_ev": true,
+  "aceita_antiga": true,
+  "aceita_nova": true,
+  "regra_proj": "nova",
+  "inicio_fonte": "2026-12-28T01:42:00Z",
+  "extra": false
  }
 ]
