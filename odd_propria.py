@@ -1,5 +1,5 @@
-"""Odd justa AO VIVO pela NOSSA conta, em MODO SOMBRA (pedido do usuário, 28/12/2026: "você calcula o valor justo"). SÓ ANOTA: nenhuma consulta nova,
-nenhum alerta muda. Serve para decidir se a Pinnacle pode deixar de ser obrigatória ao vivo.
+"""Odd justa AO VIVO pela NOSSA conta, em MODO SOMBRA (pedido do usuário, 28/12/2026: "você calcula o valor justo"). No basquete SÓ ANOTA:
+nenhuma consulta nova, nenhum alerta muda. No futebol, mista() também vale para alertar Overs (aovivo._sem_pinnacle, "odd_propria_futebol"). Serve para decidir se a Pinnacle pode deixar de ser obrigatória ao vivo.
 
 Basquete: projeção nova de projecao.py (placar de agora + expectativa de antes do jogo) com a margem de erro MARGEM. Futebol: aovivo.chance_mais (chance de
 Over 2.5 antes do jogo + minuto + gols que faltam), medida dos 20 aos 60' e, em
@@ -19,7 +19,7 @@ import linhas_nba
 
 # erro da projeção (pontos) por minuto: o ponto que mais acerta a chance em 1.258 jogos da NBA 2025/26, com as fórmulas do monitor
 # (backtest/calibrar_margem.py). Em jogos não vistos: disse 25/35/57/65/75/85%, saiu 25/36/57/65/76/86% no total e 25/35/58/66/75/85% no handicap.
-# Menor que isto a conta fica confiante demais; maior, deixa passar valor. A EuroLeague usa a mesma fração do jogo e ainda não foi medida.
+# Menor que isto a conta fica confiante demais; maior, deixa passar valor.
 MINUTOS = (6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 44, 46)
 MARGEM = {"total": (18.1, 17.1, 15.5, 15.3, 14.9, 13.7, 13.3, 12.3, 11.3, 10.5, 9.5, 8.5, 7.1, 6.1, 4.7),
           "hcp": (13.1, 12.9, 12.7, 12.1, 11.5, 10.9, 10.7, 10.1, 9.3, 8.7, 7.9, 6.9, 5.9, 4.9, 3.7)}
@@ -27,17 +27,27 @@ CADA = 2  # minutos de jogo entre duas anotações do mesmo mercado
 _ULT = {}
 
 
-def margem(merc, quartos):
-    v, m = MARGEM[merc], min(MINUTOS[-1], max(MINUTOS[0], 12 * quartos))
-    for a, b, x, y in zip(MINUTOS, MINUTOS[1:], v, v[1:]):
+# EuroLeague: 656 jogos de 2024/25 e 2025/26, medida numa temporada e conferida na outra (backtest/calibrar_margem_el.py). Disse 57/65/75/85%, saiu
+# 55/64/75/85% no total e 59/67/76/86% no handicap. A projeção de pontos sai baixa nas duas temporadas: soma 1 ponto, o que menos errou na outra
+MINUTOS_EL = (5, 8, 10, 13, 15, 18, 20, 23, 25, 28, 30, 33, 35, 37, 38)
+MARGEM_EL = {"total": (15.3, 14.8, 14.4, 13.5, 12.6, 12.3, 11.9, 11.3, 10.3, 9.3, 8.4, 7.3, 6.4, 5.6, 4.9),
+             "hcp": (11.1, 10.5, 10.3, 10.1, 9.9, 9.5, 9.1, 8.5, 8.3, 7.9, 7.3, 6.3, 5.5, 4.5, 3.7)}
+MAIS_EL = {"total": 1.0, "hcp": 0.0}
+
+
+def margem(merc, quartos, el=False):
+    minutos, v = (MINUTOS_EL, MARGEM_EL[merc]) if el else (MINUTOS, MARGEM[merc])
+    m = min(minutos[-1], max(minutos[0], (10 if el else 12) * quartos))
+    for a, b, x, y in zip(minutos, minutos[1:], v, v[1:]):
         if m <= b:
             return x + (y - x) * (m - a) / (b - a)
 
 
-def chance_basquete(merc, centro, linha, quartos):
+def chance_basquete(merc, centro, linha, quartos, el=False):
     """Chance de o final passar de `linha`. total: soma dos pontos; hcp: vantagem do mandante somada ao handicap dele passar de zero."""
+    centro += MAIS_EL[merc] if el else 0
     folga = centro - linha if merc == "total" else centro + linha
-    return min(.97, max(.03, .5 + .5 * math.erf(folga / margem(merc, quartos) / math.sqrt(2))))
+    return min(.97, max(.03, .5 + .5 * math.erf(folga / margem(merc, quartos, el) / math.sqrt(2))))
 
 
 def mista(nossa, a, b, peso=.5):
@@ -82,7 +92,7 @@ def basquete(cfg, e, liga, dec, placar, tot, P, of, idade, pontos, resultado, ag
         if centro is None or not u:
             continue
         n += _gravar(cfg, {"esp": "basquete", "liga": liga, "id": e["id"], "jogo": f"{e['homeName']} x {e['awayName']}", "inicio": e.get("start"), "min": round(dec, 1), "placar": list(placar), "merc": merc,
-                           "uni": u, "pin": pin[merc], "idade": None if idade is None else round(idade), "centro": round(centro, 1), "nossa": round(chance_basquete(merc, centro, u[0], 4 * dec / tot), 4)}, agora)
+                           "uni": u, "pin": pin[merc], "idade": None if idade is None else round(idade), "centro": round(centro, 1), "nossa": round(chance_basquete(merc, centro, u[0], 4 * dec / tot, tot == 40), 4)}, agora)
     return n
 
 

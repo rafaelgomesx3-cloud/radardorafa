@@ -34,6 +34,13 @@ class Justa(unittest.TestCase):
         self.assertLess(c("hcp", 2, -4.5, 2), .5)
         self.assertEqual([odd_propria.margem("total", q) for q in (0, 1, 3, 4, 5)], [18.1, 15.5, 9.5, 4.7, 4.7])
 
+    def test_euroleague_tem_margem_propria(self):
+        m, c = odd_propria.margem, odd_propria.chance_basquete
+        self.assertEqual([m("hcp", q, True) for q in (0, 1, 2, 3, 4)], [11.1, 10.3, 9.1, 7.3, 3.7])
+        self.assertTrue(all(m(k, q / 4, True) < m(k, q / 4) for k in ("total", "hcp") for q in range(2, 16)))
+        self.assertGreater(c("total", 160, 160, 2, True), .5)                                       # a projeção de pontos sai baixa: soma 1
+        self.assertEqual(c("hcp", 4.5, -4.5, 2, True), .5)
+
     def test_mista_fica_entre_as_duas(self):
         m = odd_propria.mista
         self.assertEqual(m(.5, 1.87, 1.87), .5)

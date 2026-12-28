@@ -1341,15 +1341,25 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
                 casos.append(("Over à frente", f"{porque}; " + _motivo_mom(mom, "Over"), l, bool(lado and not igual and atras in (None, lado))))
         if (cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80) and abs(gc - gf) <= 2 and not casos and intensidade_forte(cfg, mom)):
             casos.append(("Gols", "Over limite com intensidade muito forte; " + _motivo_mom(mom, "Over"), gols + 0.5, bool(lado and not igual and atras in (None, lado))))
+        # Nos outros jogos com a pressão de sempre, a nossa conta também vale (pedido do usuário, 28/12/2026), medida meio a meio com a odd da Unibet
+        # (odd_propria.mista). Só Over: o Under segue com a Pinnacle. Só jogo que esta volta já leu na Unibet: nenhuma consulta nova
+        n_velhos = len(casos)
+        if cfg.get("odd_propria_futebol", False) and ev["id"] in _K_VOLTA and abs(gc - gf) <= 2 and momento_ok(mom, "gols", "Over"):
+            casos += [("Gols", _motivo_mom(mom, "Over"), gols + x, bool(lado and not igual and atras in (None, lado))) for x in (0.5, 1.5)]
         if not casos:
             continue
-        g1, minimo = no_gol_1t(ev["id"]), cfg.get("sem_pinnacle_ev", 0.05)
-        for tipo, motivo, linha, fav_sem_vencer in casos:
+        g1 = no_gol_1t(ev["id"])
+        for i, (tipo, motivo, linha, fav_sem_vencer) in enumerate(casos):
+            meio = i >= n_velhos
+            minimo = cfg.get("odd_propria_ev", 0.03) if meio else cfg.get("sem_pinnacle_ev", 0.05)
             k = kambi_totais_ao_vivo(ev["id"])["gols"].get(linha) or {}
             odd = k.get("Over", 0)
             if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
                 continue
             p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(int(linha + 0.5) - gols, minuto, o25)
+            propria = p
+            if meio:
+                p = odd_propria.mista(p, odd, k["Under"])
             valor = p * odd - 1
             if minimo <= valor <= cfg.get("ev_maximo", 0.15):
                 break
@@ -1357,14 +1367,16 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             continue
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)
         reg = _linha(c2, e, liga, tipo, "totals", f"Over {linha:g}", odd, p, valor, minuto, gc, gf, mom)
-        reg.update(idade_justa=None, sem_pinnacle=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(p, 4))
+        reg.update(idade_justa=None, sem_pinnacle=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(propria, 4))
+        if meio:
+            reg["odd_propria"] = True  # para comparar depois com os alertas confirmados pela Pinnacle
         P = next((v for (a, b), v in (pin or {}).items() if casar(casa, [a], 0.6) and casar(fora, [b], 0.6) and v.get("placar") == (gc, gf)), None)
         x = ((P or {}).get("gols") or {}).get(linha) or {}
         if "over" in x and "under" in x:
             reg["ev_pinnacle"] = round(coletor._shin({"Over": x["over"], "Under": x["under"]})["Over"] * odd - 1, 4)
         al = [(reg, _msg(c2, {"Trocação": "⚔️ Trocação", "Over à frente": "🎯 Over à frente"}.get(tipo, "⚽ Gols"), liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols", odd, p, valor, motivo)
                + [("⚠️ Sem a Pinnacle: ela não confirmou o valor" + (f" (EV {reg['ev_pinnacle'] * 100:.1f}% por ela)" if reg["ev_pinnacle"] is not None else "")
-                   + f"; vale só a nossa conta, chance {p:.0%}. Aposta reduzida", False)])]
+                   + (f"; vale a nossa conta ({propria:.0%}) junto com a odd da casa, chance {p:.0%}. Aposta reduzida" if meio else f"; vale só a nossa conta, chance {p:.0%}. Aposta reduzida"), False)])]
         _criterio(al, fav_sem_vencer)
         avisados += [chave] + ([f"{chave}|cedo"] if minuto < cfg.get("quente_minuto_max", 70) else [])
         out += al
