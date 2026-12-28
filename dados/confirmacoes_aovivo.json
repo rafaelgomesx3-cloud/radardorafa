@@ -1,6 +1,6 @@
 {
  "dia": "2026-12-27",
- "usadas": 36,
+ "usadas": 37,
  "futebol": 1,
  "jogos": {
   "k1028072765": 1,
@@ -8,7 +8,7 @@
   "k1028754317": 2,
   "k1028754335": 1,
   "k1028754339": 2,
-  "k1028754320": 1
+  "k1028754320": 2
  },
  "log": [
   {
@@ -1229,6 +1229,19 @@
    "odd": 1.87,
    "ev_velho": 0.0778,
    "idade_velha": 231,
+   "ev_novo": null,
+   "idade_nova": null,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-28T00:26:55",
+   "esporte": "Basquete",
+   "jogo": "Detroit Pistons x Portland Trail Blazers",
+   "mercado": "totals",
+   "selecao": "Over 213.5",
+   "odd": 2.0,
+   "ev_velho": 0.1107,
+   "idade_velha": 329,
    "ev_novo": null,
    "idade_nova": null,
    "alertou": false
