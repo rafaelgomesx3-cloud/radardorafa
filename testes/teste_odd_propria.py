@@ -59,6 +59,18 @@ class Justa(unittest.TestCase):
         self.assertEqual((x["merc"], x["uni"], x["pin"], x["centro"]), ("total", [228.5, 1.87, 1.87], [230.5, 1.9, 1.95], 230))
         self.assertTrue(.5 < x["mista"] < x["nossa"])
 
+    def test_pontos_de_um_time(self):
+        of = dict(OF, parciais={(0, "home"): {115.5: {"Over": 1.87, "Under": 1.87}}, (0, "away"): {112.5: {"Over": 1.9, "Under": 1.85}}, (1, "home"): {55.5: {"Over": 1.9, "Under": 1.85}}})
+        P2 = dict(P, times={"home": {115.5: {"over": 1.95, "under": 1.88}}, "away": {}})
+        with mock.patch.dict(os.environ, LINHAS_PASTA=str(self.pasta)):
+            self.assertEqual(odd_propria.basquete({}, E, "NBA", 24, (60, 58), 48, P2, of, 30, (118, 112), None), 3)          # total e os dois times
+        c, f = (next(x for x in self.linhas() if x["merc"] == m) for m in ("time_casa", "time_fora"))
+        self.assertEqual((c["uni"], c["pin"], c["centro"], f["pin"]), ([115.5, 1.87, 1.87], [115.5, 1.95, 1.88], 118, None))
+        self.assertTrue(f["nossa"] < .5 < c["nossa"])
+        ch = odd_propria.chance_basquete
+        self.assertAlmostEqual(ch("time", 80 + 7.9 - .5, 80, 2, True), .8413, places=3)                                       # EuroLeague: soma 0,5
+        self.assertTrue(all(odd_propria.margem("time", q / 4, el) < odd_propria.margem("total", q / 4, el) for q in range(17) for el in (False, True)))
+
     def test_futebol(self):
         ev = {"id": 1, "homeName": "A", "awayName": "B"}
         K = {"gols": {.5: {"Over": 1.01, "Under": 9}, 1.5: {"Over": 1.5, "Under": 2.5}, 2.5: {"Over": 2.0, "Under": 1.8}, 3.0: {"Over": 1.9, "Under": 1.9}}}
