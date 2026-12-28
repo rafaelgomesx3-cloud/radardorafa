@@ -29,10 +29,17 @@ class Justa(unittest.TestCase):
         c = odd_propria.chance_basquete
         self.assertEqual((c("total", 228.5, 228.5, 2), c("hcp", 4.5, -4.5, 2)), (.5, .5))          # no centro: 50%
         self.assertGreater(c("total", 236, 228.5, 3), c("total", 236, 228.5, 1))                    # a mesma folga vale mais no fim
-        self.assertAlmostEqual(c("total", 228.5 + 13.2, 228.5, 2), .8413, places=3)                 # um desvio
+        self.assertAlmostEqual(c("total", 228.5 + 13.3, 228.5, 2), .8413, places=3)                 # um desvio
         self.assertGreater(c("hcp", 8, -4.5, 2), .5)
         self.assertLess(c("hcp", 2, -4.5, 2), .5)
-        self.assertEqual([odd_propria.margem("total", q) for q in (0, 1, 3, 4, 5)], [17.7, 15.9, 9.6, 2.0, 2.0])
+        self.assertEqual([odd_propria.margem("total", q) for q in (0, 1, 3, 4, 5)], [18.1, 15.5, 9.5, 4.7, 4.7])
+
+    def test_mista_fica_entre_as_duas(self):
+        m = odd_propria.mista
+        self.assertEqual(m(.5, 1.87, 1.87), .5)
+        self.assertTrue(.5 < m(.7, 1.87, 1.87) < .7)
+        self.assertAlmostEqual(m(.7, 1.87, 1.87) + m(.3, 1.87, 1.87), 1, places=3)                    # os dois lados somam 100%
+        self.assertTrue(.5 < m(1, 1.87, 1.87) < 1)
 
     def test_grava_so_com_a_pasta_privada_e_a_cada_2_minutos(self):
         b = lambda dec, cfg={}, res=(116, 112): odd_propria.basquete(cfg, E, "NBA", dec, (60, 58), 48, P, OF, 30, (116, 114), res)
@@ -43,7 +50,7 @@ class Justa(unittest.TestCase):
             self.assertEqual((b(24, {"justa_sombra": False}), b(24), b(25), b(26), b(28.5, res=None)), (0, 2, 0, 2, 1))
         x = self.linhas()[0]
         self.assertEqual((x["merc"], x["uni"], x["pin"], x["centro"]), ("total", [228.5, 1.87, 1.87], [230.5, 1.9, 1.95], 230))
-        self.assertGreater(x["nossa"], .5)
+        self.assertTrue(.5 < x["mista"] < x["nossa"])
 
     def test_futebol(self):
         ev = {"id": 1, "homeName": "A", "awayName": "B"}

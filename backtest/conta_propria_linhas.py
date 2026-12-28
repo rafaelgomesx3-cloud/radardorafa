@@ -13,7 +13,8 @@ S = Path(sys.argv[1]) if len(sys.argv) > 1 else R.parent / "radar-stats"
 sys.path[:0] = [str(R), str(R / "backtest")]
 sys.argv = sys.argv[:1]
 import projecao  # noqa: E402
-from conta_propria import FI, ic, margens, sd  # noqa: E402
+from conta_propria import FI, ic  # noqa: E402
+import odd_propria  # noqa: E402
 
 H = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
 sem_margem = lambda a, b: (1 / a) / (1 / a + 1 / b)
@@ -21,7 +22,6 @@ sem_margem = lambda a, b: (1 / a) / (1 / a + 1 / b)
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    _, M = margens()
     fim = [j for j in json.loads((S / "dados/nba/jogos_2026-27.json").read_text(encoding="utf-8"))]
     J = collections.defaultdict(list)
     for a in sorted((S / "odds").rglob("*.jsonl")):
@@ -54,7 +54,7 @@ def main():
             rest, q = 48 - x["min"], x["min"] / 12
             nt, nd = sum(projecao.nova({}, pc, pf, rest, 48, None, None, esp)), projecao.diferenca(pc - pf, pre, rest)
             for merc, real, nossa_l in (("totals", r["c"]["pts"] + r["f"]["pts"], nt), ("spreads", r["c"]["pts"] - r["f"]["pts"], nd)):
-                k, s = {"totals": "total", "spreads": "hcp"}[merc], sd(M, merc, q)
+                k, s = {"totals": "total", "spreads": "hcp"}[merc], odd_propria.margem({"totals": "total", "spreads": "hcp"}[merc], q)
                 L, u, p = x["uni"][k], None, x["pin"][k]
                 alvo = L[0] if merc == "totals" else -L[0]                     # valor que o final precisa passar
                 pin_l = p[0] if merc == "totals" else -p[0]
@@ -75,9 +75,23 @@ def main():
         print(f"\n{nome}: {len(x)} fotos | erro médio em pontos: nossa {mean(p['en'] for p in x):.1f}, Pinnacle {mean(p['ep'] for p in x):.1f}")
         print(f"   erro da chance: nossa {erro(x, 'nossa'):.4f}, Pinnacle {erro(x, 'pin'):.4f}, Unibet {erro(x, 'uni'):.4f} (moeda 0.6931)")
         print(f"   nossa - Pinnacle: 95% de {a[0]:+.4f} a {a[1]:+.4f} | nossa - Unibet: 95% de {b[0]:+.4f} a {b[1]:+.4f}")
+    lg = lambda p: math.log(p / (1 - p))
+    print("\nPeso da nossa conta contra a Unibet (0 = só Unibet, 1 = só a nossa), erro da chance:")
+    for k in ("totals", "spreads", None):
+        x = [a for a in am if k in (None, a["merc"])]
+        L = {}
+        for w in (0, .25, .4, .5, .6, .75, 1):
+            for a in x:
+                a["mix"] = 1 / (1 + math.exp(-w * lg(a["nossa"]) - (1 - w) * lg(a["uni"])))
+            L[w] = erro(x, "mix")
+        print(f"   {k or 'tudo'}: " + " ".join(f"{w:g} {v:.4f}" for w, v in L.items()))
+    for a in am:
+        a["mix"] = 1 / (1 + math.exp(-.5 * lg(a["nossa"]) - .5 * lg(a["uni"])))
+    b = ic(am, lambda y: erro(y, "mix") - erro(y, "uni"))
+    print(f"   meio a meio - Unibet: 95% de {b[0]:+.4f} a {b[1]:+.4f}")
     print("\nApostas com valor em cada conta, na odd da Unibet (1 por jogo e mercado, a primeira que aparece):")
-    for k in ("nossa", "pin"):
-        for corte in (.03, .05, .08, .12):
+    for k in ("nossa", "mix", "pin"):
+        for corte in (.01, .03, .05, .08, .12):
             v, L = set(), []
             for a in am:
                 for lado, p, odd in ((True, a[k], a["o"][0]), (False, 1 - a[k], a["o"][1])):
@@ -88,7 +102,7 @@ def main():
             if L:
                 luc = lambda y: mean(p["odd"] - 1 if p["g"] else -1 for p in y)
                 c = ic(L, luc)
-                print(f"   {'nossa   ' if k == 'nossa' else 'Pinnacle'} {corte:.0%}+: {sum(p['g'] for p in L)}V {sum(not p['g'] for p in L)}D | {luc(L):+.1%} por aposta, 95% de {c[0]:+.0%} a {c[1]:+.0%}")
+                print(f"   { {'nossa': 'nossa   ', 'mix': 'meio a meio', 'pin': 'Pinnacle'}[k] } {corte:.0%}+: {sum(p['g'] for p in L)}V {sum(not p['g'] for p in L)}D | {luc(L):+.1%} por aposta, 95% de {c[0]:+.0%} a {c[1]:+.0%}")
 
 
 if __name__ == "__main__":
