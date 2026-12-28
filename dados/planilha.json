@@ -3585,10 +3585,10 @@
   "ev_ajustado": 0.0256,
   "veredito_ia": "NAO APOSTAR",
   "ia_modelo": "Groq (openai/gpt-oss-120b)",
-  "ia_em": "2026-12-28T16:40:29.228723+00:00",
+  "ia_em": "2026-12-28T18:17:29.981809+00:00",
   "ia_confianca": "media",
   "ia_barrou": false,
-  "ia_fato": "Warriors com 5 titulares principais fora (Curry, Green, Horford, Melton, Moody) – ESPN (alta)",
+  "ia_fato": "Lesões de Stephen Curry (Warriors) e Dillon Brooks (Suns) – fonte ESPN (alta)",
   "origem": "coletor",
   "desajustada": false,
   "ev_pinnacle": 0.0256,
@@ -3634,8 +3634,8 @@
   "selo": "confirmada",
   "ev_ajustado": 0.0268,
   "veredito_ia": "APOSTAR",
-  "ia_modelo": "Gemini (gemini-3.6-flash)",
-  "ia_em": "2026-12-28T16:41:43.886991+00:00",
+  "ia_modelo": "Groq (openai/gpt-oss-120b)",
+  "ia_em": "2026-12-28T18:17:51.383404+00:00",
   "ia_confianca": "media",
   "ia_barrou": false,
   "ia_fato": "",
@@ -3698,6 +3698,9 @@
   "ev_copia": 0.0165,
   "stake_kelly": 68.08,
   "stake_pct": 0.0068,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.82,
+  "disp_5min": false,
+  "min_conf_5": 6
  }
 ]
