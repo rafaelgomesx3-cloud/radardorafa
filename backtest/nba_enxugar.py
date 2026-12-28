@@ -1,5 +1,5 @@
 """Histórico pesado do OddsPapi no basquete -> arquivo leve: a cada minuto de JOGO, a linha principal de cada casa agora e 30 s depois. Lê um jogo por vez.
-Uso: python backtest/nba_enxugar.py <relogio.json> <saida.json> <parte.json.gz>..."""
+Uso: python backtest/nba_enxugar.py <relogio.json> <saida.json> <parte.json.gz>... [--fatia n/4]   (4 processos ao mesmo tempo, um por fatia)"""
 import bisect
 import gzip
 import json
@@ -10,9 +10,9 @@ from datetime import datetime
 INI = re.compile(r'"((?:\d{9}|E\d{4}-\d+))":\{"ini"')
 
 
-def jogos(arq):
+def jogos(arq, n=0, de=1):
     """(id, jogo) um por vez, sem abrir o arquivo todo na memória"""
-    buf, ident = "", None
+    buf, ident, k = "", None, -1
     with gzip.open(arq, "rt", encoding="utf-8") as f:
         while True:
             t = f.read(1 << 22)
@@ -22,8 +22,9 @@ def jogos(arq):
                 if not m and t:
                     break
                 if ident is not None:
-                    fim = m.start() if m else len(buf)
-                    yield ident, json.loads(buf[buf.index("{"):fim].rstrip().rstrip(",") if m else buf[buf.index("{"):].rstrip()[:-1])
+                    fim, k = m.start() if m else len(buf), k + 1
+                    if k % de == n:
+                        yield ident, json.loads(buf[buf.index("{"):fim].rstrip().rstrip(",") if m else buf[buf.index("{"):].rstrip()[:-1])
                 if not m:
                     return
                 ident, buf = m[1], buf[m.start():]
@@ -39,9 +40,14 @@ def em(s, t):
 
 
 def main():
-    N, out, lances = json.load(open(sys.argv[1])), {}, {}
+    n, de = 0, 1
+    if "--fatia" in sys.argv:
+        k = sys.argv.index("--fatia")
+        n, de = map(int, sys.argv[k + 1].split("/"))
+        del sys.argv[k:k + 2]
+    N, out = json.load(open(sys.argv[1])), {}
     for a in sys.argv[3:]:
-        for i, j in jogos(a):
+        for i, j in jogos(a, n, de):
             p, ini = N[i]["p"], datetime.fromisoformat(j["ini"].replace("Z", "+00:00")).timestamp()
             r = {}
             for t in range(5, 47):
