@@ -1407,10 +1407,12 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
     if not lado_fav or odd_fav > favorito_max(cfg, atras == lado_fav):
         lado_fav = None
     ref = atras or lado_fav
-    # adversário com um ou mais jogadores a menos e o favorito empatando ou perdendo: SÓ ANOTA, nunca alerta (pedido do usuário, 27/12/2026). Em 21
+    # adversário com um ou mais jogadores a menos e o favorito empatando ou perdendo: anota e, dos 65' em diante, alerta se passar em todos os critérios (pedidos do usuário, 27 e 28/12/2026). Em 21
     # jogos antigos os escanteios do favorito ficaram 35% (±43) acima do normal: poucos para virar regra. Qualquer outra expulsão fica de fora
     a_mais = verm["fora" if lado_fav == "casa" else "casa"] - verm[lado_fav] if lado_fav and lado_fav == ref else 0
-    if any(verm.values()) and (a_mais <= 0 or f"q|{chave}|a_mais" in avisados):
+    de = cfg.get("escanteio_a_mais_minuto")  # sem este número, nunca alerta
+    pode, anotado = bool(a_mais > 0 and de and minuto >= de), f"q|{chave}|a_mais" in avisados
+    if any(verm.values()) and (a_mais <= 0 or anotado and not pode):
         return []
     if not ref:
         return []  # empate sem favorito
@@ -1420,7 +1422,7 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
     if f is None:
         return []
     cfg = dict(cfg, aovivo_ev_minimo=cfg.get("escanteio_time_ev_minimo", 0.08), aovivo_aposta_maxima_pct=cfg.get("escanteio_time_aposta_maxima_pct", 0.01))
-    if a_mais > 0:
+    if a_mais > 0 and not pode:
         cfg = dict(cfg, escanteio_time_ev_minimo=0)  # guarda também o que pagaria só o normal: o valor fica anotado para comparar
     linhas, boas = kambi_totais_ao_vivo(ev["id"]).get("escanteios_time", {}), []
     for ganha in (False, True) if atras and cfg.get("escanteio_time_quem_ganha", False) else (False,):
@@ -1433,6 +1435,9 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         poucos = minuto >= 46 and no_jogo is not None and no_jogo / minuto * 10 < 1
         c3 = dict(cfg, escanteio_time_desconto_perde=cfg.get("escanteio_time_desconto_perde", 0.05) + cfg.get("escanteio_time_desconto_poucos_chutes", 0.03)) if poucos else cfg
         m = escanteio_time.avaliar(c3, linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha, not atras, odd_dele)
+        if pode and not m and not anotado:  # não paga o mínimo para alertar: fica a anotação de estudo
+            m = escanteio_time.avaliar(dict(c3, escanteio_time_ev_minimo=0), linhas.get(time_) or {}, int(batidos), minuto, -f if ganha else f, lado == "casa", atq, ganha, not atras, odd_dele)
+            m = m and (*m[:4], m[4] or "valor abaixo do mínimo")
         if not m:
             continue
         linha, odd, evp, p, motivo = m
@@ -1451,7 +1456,9 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
         reg = _linha(c2, e, liga, escanteio_time.TIPO, "escanteios_time", f"{time_} Over {linha:g}", odd, p, evp, minuto, gc, gf, mom)
         reg.update(cantos_alerta=int(batidos), forca=round(-f if ganha else f, 2), time_ganha=ganha, ataque=atq, favorito=lado == lado_fav, disputa=disputa, odd_pre=odd_fav, odd_time=odd_dele, chutes_jogo=no_jogo, necessidade=(nec or {}).get("txt"))
         if a_mais > 0:
-            if not ganha:
+            reg["jogadores_a_mais"] = a_mais
+        if a_mais > 0 and (ganha or motivo or not pode):
+            if not ganha and not anotado:
                 quase(avisados, f"{chave}|a_mais", dict(reg, jogadores_a_mais=a_mais, motivo_regra=motivo), escanteio_time.FILTRO_A_MAIS)
             continue
         if motivo:
@@ -1459,13 +1466,14 @@ def _escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav
             continue
         quem = "super favorito" if odd_fav and odd_fav <= cfg.get("aovivo_super_max", 1.50) else "favorito"
         porque = "está ganhando e segue atacando sozinho" if ganha else (f"é o {quem} (odd {odd_fav:.2f} antes do jogo) e está " if lado == lado_fav else "está ") + ("perdendo" if atras else "empatando")
+        porque += f", com {a_mais} jogador{'es' if a_mais > 1 else ''} a mais" if a_mais > 0 else ""
         boas.append((evp, repetida, (reg, _msg(c2, "🚩 Escanteios do time", liga, casa, gc, gf, fora, minuto, f"{time_} Over {linha:g} escanteios", odd, p, evp,
                                                f"{time_} {porque}; {batidos:g} até agora; chance {p:.0%} (conta própria, sem a Pinnacle)" + (f"; {nec['txt']}" if nec else "")))))
     if not boas:
         return []
     _, repetida, alerta = max(boas, key=lambda b: b[0])
     avisados += [chave, repetida]
-    if cfg.get("escanteio_time_sombra", True):  # modo sombra até 04/01/2027 (pedido do usuário, 26/12/2026): passou na regra, só anota
+    if cfg.get("escanteio_time_sombra", True) and not pode:  # modo sombra até 04/01/2027 (pedido do usuário, 26/12/2026): passou na regra, só anota
         quase(avisados, repetida + "|sombra", alerta[0], escanteio_time.FILTRO_SOMBRA)
         return []
     return [alerta]

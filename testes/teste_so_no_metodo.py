@@ -53,7 +53,7 @@ class Metodo(unittest.TestCase):
             self.assertEqual((len(lidas) >= 1, a), (bool(minimo), []), placar)
 
 class JogadorAMais(esc.Escanteio):
-    """Escanteios do favorito com o adversário desfalcado: só anota."""
+    """Escanteios do favorito com o adversário desfalcado: anota; alerta dos 65' em diante."""
     def ver(self, verm, placar=(0, 1), sombra=False, **k):
         self.q.clear()
         self.linhas = {5.5: {"Over": 1.9, "Under": 1.85}}
@@ -69,6 +69,41 @@ class JogadorAMais(esc.Escanteio):
                     self.assertEqual(self.ver(verm, sombra=sombra), certo, verm)
         self.assertEqual(self.ver((0, 1), (0, 0)), certo)                  # favorito empatando
         self.assertEqual(self.ver((0, 1), av=["q|1|escanteios_time|2t|a_mais"]), (0, []))   # uma por tempo
+
+    def alerta(self, minuto, placar=(0, 1), over=1.9, verm=(0, 1), av=None, **c):
+        """Com a configuração de verdade; só a distância entre a conta e a casa fica livre, porque a odd é inventada."""
+        self.q.clear()
+        self.linhas = {5.5: {"Over": over, "Under": 1.85}}
+        self.st.update(verm_c=verm[0], verm_f=verm[1])
+        aovivo.HIST[1] = [(minuto, self.st)]
+        cfg = dict(esc.REAL, escanteio_time_divergencia_max=1, desajuste_ev_maximo=9, **c)
+        with mock.patch.object(esc.et, "chance", lambda *a: self.p), mock.patch.dict(esc.CFG, cfg):
+            return self.rodar(*placar, minuto=minuto, av=[] if av is None else av)
+
+    def test_alerta_dos_65_em_diante(self):
+        """Pedido do usuário, 28/12/2026."""
+        self.p, av = 0.70, []
+        self.assertEqual((self.alerta(64, av=av), len(self.q)), ([], 1))   # antes dos 65': só anota
+        av.append("q|1|escanteios_time|2t|a_mais")
+        a = self.alerta(65, av=av)                                         # e a anotação não tira a vez do alerta
+        self.assertEqual([(x["selecao"], x["jogadores_a_mais"], x["tipo"]) for x, _ in a], [("Arsenal Over 5.5", 1, esc.et.TIPO)])
+        self.assertIn("com 1 jogador a mais", " ".join(t for t, _ in a[0][1]))
+        self.assertLessEqual(a[0][0]["stake_pct"], 0.01)
+        self.assertEqual(self.alerta(70, av=av), [])                       # um só alerta
+        self.assertEqual((len(self.alerta(66, (0, 0))), len(self.alerta(80)), len(self.alerta(81))), (1, 1, 0))   # empatando também; até os 80'
+
+    def test_alerta_so_dentro_do_metodo(self):
+        self.p = 0.61                                                      # 56% depois do desconto: a 1.90 vale 6%, menos que os 8%
+        self.assertEqual((self.alerta(70), self.q), ([], [("Arsenal Over 5.5", esc.et.FILTRO_A_MAIS)]))
+        self.p = 0.70
+        self.assertEqual(self.alerta(70, over=1.79), [])                   # odd abaixo de 1.80
+        self.assertEqual(self.alerta(70, escanteio_a_mais_minuto=None), [])
+        for verm, placar in (((1, 0), (0, 1)), ((1, 1), (0, 1)), ((0, 1), (1, 0)), ((0, 1), (0, 3)), ((0, 0), (0, 1))):
+            self.assertEqual((self.alerta(70, placar, verm=verm), self.q), ([], []), (verm, placar))
+        with mock.patch.dict(esc.MOM, chutes_c=None):                      # sem as stats dos últimos minutos
+            self.assertEqual(self.alerta(70), [])
+        self.p = 0.50                                                      # favorito empatando pede 55%
+        self.assertEqual(self.alerta(70, (0, 0), over=2.3), [])
 
     def test_outras_expulsoes_seguem_fora(self):
         for verm, placar in (((1, 0), (0, 1)), ((1, 1), (0, 1)), ((0, 1), (1, 0)), ((0, 1), (0, 3))):
