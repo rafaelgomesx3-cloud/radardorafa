@@ -20,17 +20,28 @@
    "poupadas": 0
   },
   "Unibet (Kambi)": {
-   "ok": 40,
+   "ok": 43,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
     "agenda futebol": 7,
-    "agenda basquete": 9,
-    "odds em pacote": 14,
-    "odds basquete": 8,
+    "agenda basquete": 10,
+    "odds em pacote": 15,
+    "odds basquete": 9,
     "odds futebol": 2
    }
+  },
+  "ESPN": {
+   "ok": 2,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "tipos": {
+    "placar do dia": 1,
+    "ficha do jogo": 1
+   },
+   "repetidas": 4
   }
  }
 }
