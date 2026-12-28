@@ -3504,7 +3504,10 @@
   "ev_copia": 0.0114,
   "stake_kelly": 97.62,
   "stake_pct": 0.0098,
-  "extra": true
+  "extra": true,
+  "odd_5min": 1.76,
+  "disp_5min": false,
+  "min_conf_5": 6
  },
  {
   "evento_id": "k1028239229",
@@ -3544,6 +3547,9 @@
   "ev_copia": 0.0229,
   "stake_kelly": 143.34,
   "stake_pct": 0.0143,
-  "extra": false
+  "extra": false,
+  "odd_5min": 1.57,
+  "disp_5min": false,
+  "min_conf_5": 6
  }
 ]
