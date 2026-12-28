@@ -205,10 +205,40 @@
  },
  "2026-12-28": {
   "balldontlie": {
-   "ok": 11,
+   "ok": 12,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
+  },
+  "Unibet (Kambi)": {
+   "ok": 18,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "tipos": {
+    "lista tênis": 1,
+    "agenda futebol": 12,
+    "agenda basquete": 2,
+    "odds em pacote": 2,
+    "odds basquete": 1
+   }
+  },
+  "Pinnacle": {
+   "ok": 4,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "ESPN": {
+   "ok": 9,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "tipos": {
+    "tabela": 1,
+    "calendário do mês": 8
+   },
+   "do_disco": 2
   }
  }
 }
