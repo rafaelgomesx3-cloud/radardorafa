@@ -5,8 +5,8 @@ DESDE 29/12/2026 A ODD VEM DA PROPLINE (propline.py, sem gastar crédito); a The
 Só TOTAL de pontos, aos 36, 39 e 42 minutos, até sair o alerta (mais uma aos 42 se nenhuma casa tinha preço). Medido em 577 jogos com a odd da Unibet
 (backtest/nba_creditos.py): 215 apostas, 65% de acerto, +46,8 un com 2,5 créditos por jogo, o mesmo que ler todo minuto; só aos 42' +29,6 com 1 crédito.
 A leitura dos 42' tem crédito garantido; as dos 36' e 39' usam a sobra. Handicap não paga o crédito. Pontos de um time: a fonte não traz.
-SEM CRÉDITO OU SEM PREÇO (usuário, 29/12/2026: "se der pra usar créditos use, se não você calcula a odd justa", "não podemos perder oportunidades"): aos 42' sai um
-alerta com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco.py). Só não sai se aos 42' a casa tinha preço novo e não pagava.
+SEM CRÉDITO OU SEM PREÇO (usuário, 29/12/2026: "se der pra usar créditos use, se não você calcula a odd justa", "não podemos perder oportunidades"): sai o alerta
+com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco.py): um aos 36 ou 39 e um aos 42. Só não sai se a casa tinha preço novo e não pagava.
 Os créditos do mês são primeiro da NBA: a EuroLeague (el_vivo.py) para quando só resta a parte guardada aqui."""
 import calendar
 import math
@@ -87,12 +87,12 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True):
                     *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]), vistas
 
 
-def sem_odd(cfg, e, dec, pc, pf, pts):
-    """Sem crédito ou sem preço: a odd mínima dos dois lados pela nossa conta. Um por jogo. Devolve True se saiu."""
+def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim"):
+    """Sem crédito ou sem preço: a odd mínima dos dois lados pela nossa conta. Um por jogo e vez. Devolve True se saiu."""
     casa, fora, soma = e["homeName"], e["awayName"], sum(pts)
     chance = lambda l: odd_propria.chance_basquete("total", soma, l, 4 * dec / TOT)
     baixo = lambda m: math.ceil(max(1.5, m) * 100 - 1e-9) / 100
-    base = {"inicio": e["start"], "esporte": "Basquete", "liga": NOME, "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora,
+    base = {"inicio": e["start"], "esporte": "Basquete", "liga": NOME, "sport_key": SK, "evento_id": f"k{e['id']}-{vez}", "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora,
             "tipo": "Total", "mercado": "totals", "minuto": round(dec, 1), "placar_alerta": f"{pc} x {pf}", "projecao": round(soma, 1)}
     regs, txt = [], []
     for lado, ls in (("Over", el_vivo.linhas(chance, 1)), ("Under", el_vivo.linhas(lambda l: 1 - chance(l), -1))):
@@ -122,8 +122,9 @@ def checar(cfg, avisados):
         turno.basquete(e["id"], dec, c.get("running"), TOT)
         m = next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
         ultima = m == MARCAS[-1]
-        livre = propline.ativa()     # com ela, olha até 3 vezes por marca enquanto o preço não vem; a última dos 42' já pode usar crédito
-        limite = 3 if livre else 2 if ultima else 1
+        livre = propline.ativa()     # com ela, olha 2 vezes por marca enquanto o preço não vem; a segunda dos 42' já pode usar crédito
+        limite = 2 if livre or ultima else 1
+        conta = f"nba|{e['id']}|conta|{'fim' if ultima else 'antes'}"
         if m is None or chave in avisados or e["id"] in _FIM or _LIDAS.get((e["id"], m), 0) >= limite:
             continue
         pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
@@ -141,7 +142,7 @@ def checar(cfg, avisados):
             avisados.append(chave)   # vale também para o próximo turno do monitor
         if al:
             out.append(al)
-        elif ultima and vez >= limite and not vistas:   # odd atrasada ou sem odd: não segura o alerta (usuário, 29/12/2026)
-            avisados.append(chave)
-            sem_odd(cfg, e, dec, pc, pf, pts)
+        elif vez >= limite and not vistas and conta not in avisados:   # odd atrasada ou sem odd não segura o alerta: vale a nossa odd justa (usuário, 29/12/2026)
+            avisados.append(conta)   # até 2 por jogo: um aos 36 ou 39 e um aos 42, com o placar novo
+            sem_odd(cfg, e, dec, pc, pf, pts, "fim" if ultima else "antes")
     return out

@@ -75,7 +75,7 @@ class ComChave(base.Vivo):
         self.idade = self.velha = 300
         for d in (42, 42.4, 42.8, 43.2):
             self.volta(d)
-        self.assertEqual((len(self.pl), len(self.pagas), len(self.sem)), (3, 1, 1))   # 3 olhadas grátis, 1 crédito no fim, uma mensagem
+        self.assertEqual((len(self.pl), len(self.pagas), len(self.sem)), (2, 1, 1))   # 2 olhadas grátis, 1 crédito na segunda, uma mensagem
 
     def test_alerta_sem_gastar_credito(self):
         (a, _), = self.volta(42)
@@ -107,9 +107,9 @@ class ComChave(base.Vivo):
 
     def test_buraco_coberto_pelo_credito(self):
         self.idade = 300
-        self.assertEqual([self.volta(42), self.volta(42.1)], [[], []])
+        self.assertEqual(self.volta(42), [])
         self.assertEqual(self.pagas, [])
-        (a, _), = self.volta(42.2)
+        (a, _), = self.volta(42.1)
         self.assertEqual((a["odd"], len(self.pagas)), (1.95, 1))
 
     def test_fora_do_ar_usa_a_reserva_na_hora(self):

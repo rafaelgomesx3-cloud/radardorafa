@@ -94,11 +94,11 @@ class Vivo(Base):
         self.velha = 300
         for d in (36, 39, 42, 42.5, 43, 44):
             self.assertEqual(self.volta(d), [])
-        self.assertEqual((len(self.pagas), len(self.sem)), (4, 1))             # uma mensagem só
+        self.assertEqual((len(self.pagas), len(self.sem)), (4, 2))             # uma aos 36 e uma aos 42, com o placar novo
         for x in ("Sem a odd da casa", "Over: ", "Under: ", "No máximo 1 aposta"):
             self.assertIn(x, self.sem[0])
         regs = sem_preco.ler()
-        self.assertEqual([r["selecao"].split()[0] for r in regs], ["Over", "Under"])
+        self.assertEqual([r["selecao"].split()[0] for r in regs], ["Over", "Under"] * 2)
         for r in regs:
             self.assertGreaterEqual(r["prob"] * r["odd_minima"], 1.09)
 

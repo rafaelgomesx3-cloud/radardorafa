@@ -30,7 +30,7 @@ URL = "https://live.euroleague.net/api/Header?gamecode={}&seasoncode=E{}"
 SK, NOME, TOT, QM = "basketball_euroleague", "EuroLeague", 40, 10
 MARCAS = ((30, 33), (33, 37))    # 30' = pausa do fim do 3º quarto
 FOLGA, TETO = 1.10, 1.30
-SEM_PRECO_DE = 33                # com os créditos: até aqui espera a odd da casa; depois, sem nenhuma, sai a odd mínima
+SEM_PRECO_DE = 32                # com os créditos: até aqui espera a odd da casa; depois, sem nenhuma, sai a odd mínima
 _AGENDA = {"t": -1e9, "jogos": []}
 _VOLTA = {}                      # jogo -> relógio da próxima leitura
 _FEITAS = set()                  # (jogo, marca) resolvidas neste turno
