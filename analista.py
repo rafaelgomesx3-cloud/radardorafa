@@ -90,6 +90,11 @@ def _norm(s):
     return re.sub(r"[^a-z0-9' ]", " ", s).strip()
 
 
+def _jog(s):
+    """Nome de jogador para comparar entre fontes: sem acento e sem Jr., III..."""
+    return re.sub(r" (?:jr|sr|ii|iii|iv)$", "", " ".join(_norm(s).split()))
+
+
 def casar(nome, opcoes, minimo=0.6):
     """Acha o nome equivalente em outra fonte (nomes de times variam entre sites)."""
     if not opcoes:
@@ -305,17 +310,17 @@ def aplicar_lista_nba(info, a, lista):
     """Escalação oficial no lugar da dúvida da ESPN: quem está inativo vira "Out" e quem foi liberado deixa de ser dúvida. Só
     acrescenta inativo que a ESPN não citou se for líder do time (os outros são reservas e contratos de duas vias)."""
     les, esc = list(info.get("lesoes") or []), []
-    lideres = " ".join(_norm(x) for x in info.get("basq_principais") or [])
+    lideres = " ".join(_jog(re.sub(r" \([^)]*\)", "", y)) for x in info.get("basq_principais") or [] for y in x.partition(": ")[2].split(", "))
     for nome in (a["casa_time"], a["fora_time"]):
         t = next((v for k, v in lista.items() if nome.endswith(k)), None)
         if not t:
             continue
         if t["titulares"]:
             esc.append(f"{nome} (titulares {'confirmados' if t['confirmado'] else 'prováveis'}, NBA): " + ", ".join(t["titulares"]))
-        fora, ativos, vistos = {_norm(x): x for x in t["fora"]}, {_norm(x) for x in t["ativos"]}, set()
+        fora, ativos, vistos = {_jog(x): x for x in t["fora"]}, {_jog(x) for x in t["ativos"]}, set()
         for i, l in enumerate(les):
             time_, _, resto = l.partition(": ")
-            jog = _norm(resto.rpartition(" - ")[0])
+            jog = _jog(resto.rpartition(" - ")[0])
             if casar(nome, [time_], 0.7) and jog in fora:
                 vistos.add(jog)
                 les[i] = f"{time_}: {fora[jog]} - Out (confirmado na lista oficial da NBA)"
@@ -767,17 +772,17 @@ def conferir_desfalques(lista, lesoes=(), basquete=False):
     for l in lesoes or []:
         time_, _, resto = l.partition(": ")
         jog, _, sit = resto.rpartition(" - ")
-        nomes[_norm(jog)] = (time_, bool(FORA_ESPN.match(sit)))
+        nomes[_jog(jog)] = (time_, bool(FORA_ESPN.match(sit)))
     out = {}
     for d in lista if isinstance(lista, list) else []:
         jog, time_ = (d.get("jogador"), d.get("time")) if isinstance(d, dict) else (None, None)
         if not jog or not time_:
             continue
-        espn = nomes.get(_norm(str(jog)))
+        espn = nomes.get(_jog(str(jog)))
         if (espn and not espn[1]) or (basquete and nomes and not espn):
             continue
         v = out.setdefault(espn[0] if espn else str(time_), [])
-        if _norm(str(jog)) not in map(_norm, v):
+        if _jog(str(jog)) not in map(_jog, v):
             v.append(str(jog))
     return out
 
@@ -785,9 +790,9 @@ def conferir_desfalques(lista, lesoes=(), basquete=False):
 def desfalques_principais(lista, desfalques, principais=()):
     """Dos desfalques já conferidos, quais são dos principais do time: na NBA, os líderes de estatísticas (ESPN); sem essa lista
     para o time (futebol, EuroLeague), vale a indicação da IA."""
-    top = {_norm(l.partition(": ")[0]): {_norm(re.sub(r" \([^)]*\)$", "", x)) for x in l.partition(": ")[2].split(", ")} for l in principais or []}
-    ia = {_norm(str(d.get("jogador"))) for d in lista if isinstance(d, dict) and d.get("principal") is True} if isinstance(lista, list) else set()
-    out = {t: [j for j in js if _norm(j) in top.get(_norm(t), ia)] for t, js in desfalques.items()}
+    top = {_norm(l.partition(": ")[0]): {_jog(re.sub(r" \([^)]*\)$", "", x)) for x in l.partition(": ")[2].split(", ")} for l in principais or []}
+    ia = {_jog(str(d.get("jogador"))) for d in lista if isinstance(d, dict) and d.get("principal") is True} if isinstance(lista, list) else set()
+    out = {t: [j for j in js if _jog(j) in top.get(_norm(t), ia)] for t, js in desfalques.items()}
     return {t: js for t, js in out.items() if js}
 
 
@@ -929,13 +934,13 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
         print(f"  analisando {a['jogo']} ({len(ks)} linha(s)) ...", flush=True)
         import coletor
         nba_nova = a.get("sport_key") == "basketball_nba" and bool(coletor._novas())
-        if nba_nova:  # modelo de 30/12: desfalques da balldontlie, líderes da nossa base; sem ESPN
-            import balldontlie
+        if nba_nova:  # modelo de 30/12: desfalques do relatório oficial da NBA e da balldontlie, líderes da nossa base; sem ESPN
             import base_stats
-            lesoes = balldontlie.desfalques((a["casa_time"], a["fora_time"]))
-            info.update(fonte="balldontlie", lesoes=lesoes if lesoes is not None else [], basq_principais=base_stats.lideres(a))
+            import lesoes_nba
+            lesoes, fonte = lesoes_nba.desfalques((a["casa_time"], a["fora_time"]), a["inicio"])
+            info.update(fonte=fonte, lesoes=lesoes if lesoes is not None else [], basq_principais=base_stats.lideres(a))
             if lesoes is None:
-                print("    desfalques: balldontlie sem resposta (o dono é avisado)", flush=True)
+                print("    desfalques: nem o relatório oficial nem a balldontlie responderam", flush=True)
         try:
             info.update({} if nba_nova else coletar_espn(a))
         except Exception as e:

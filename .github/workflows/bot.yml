@@ -91,7 +91,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar o modelo estatístico (penaltyblog)
-        run: pip install --quiet penaltyblog
+        run: pip install --quiet penaltyblog pypdf
 
       - name: Dados do tênis (TennisMyLife, 1 download por dia)
         uses: actions/cache@v4
