@@ -272,7 +272,7 @@
  },
  "2026-12-29": {
   "balldontlie": {
-   "ok": 16,
+   "ok": 17,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -319,6 +319,16 @@
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
+  },
+  "API-Football": {
+   "ok": 2,
+   "recusas": 3,
+   "falhas": 0,
+   "poupadas": 4,
+   "tipos": {
+    "fixtures": 2
+   },
+   "ultima": "29/12 09:30 plan"
   }
  }
 }
