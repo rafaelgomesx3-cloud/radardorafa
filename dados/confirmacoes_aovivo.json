@@ -1,11 +1,12 @@
 {
  "dia": "2026-12-28",
- "usadas": 6,
+ "usadas": 7,
  "futebol": 1,
  "jogos": {
   "k1028239229": 1,
   "k1028754263": 1,
-  "k1028754265": 3
+  "k1028754265": 3,
+  "k1028754267": 1
  },
  "log": [
   {
@@ -1306,6 +1307,19 @@
    "idade_velha": 489,
    "ev_novo": 0.1044,
    "idade_nova": 813,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-29T04:06:55",
+   "esporte": "Basquete",
+   "jogo": "Denver Nuggets x Minnesota Timberwolves",
+   "mercado": "totals",
+   "selecao": "Over 227.5",
+   "odd": 1.85,
+   "ev_velho": 0.0413,
+   "idade_velha": 366,
+   "ev_novo": null,
+   "idade_nova": null,
    "alertou": false
   }
  ],
