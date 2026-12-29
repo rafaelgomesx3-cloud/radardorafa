@@ -14,7 +14,7 @@ import math
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import acompanhar
@@ -1605,8 +1605,11 @@ def odd_de_entrada(p, minimo=.03, margem=1.08):
 def _janela_limite(cfg, d, fav, avisados):
     """Aviso de JANELA de over limite (aprovado pelo usuário em 28/12/2026: é o mercado preferido dele, e a odd de valor quase não aparece na hora).
     O jogo está na faixa (15-33' ou 70-80') com pressão ou contexto: sai a odd mínima, sem valor confirmado; a pessoa espera o preço. Só no modelo de 30/12.
-    Um por jogo e tempo, em planilha própria (sem_preco.py). Motivos: intensidade_forte, favorito perdendo, ou pressão comum em campeonato de muitos gols
-    ou com quem perde precisando do resultado. Medido em 835 jogos: perto de 7 avisos a cada 10 jogos, somando os dois tempos. Nenhuma consulta nova."""
+    Um por jogo e tempo, em planilha própria (sem_preco.py). Precisa de pressão comum (4+ chutes ou 2+ no gol) ou do favorito perdendo.
+    FILTRO (pedido do usuário, 28/12/2026: "muita exposição de capital, mas não perder oportunidades"): só avisa quando a odd lida está a até 12% da mínima
+    (janela_folga); longe disso não há oportunidade, e o jogo é olhado de novo a cada volta. Medido na Unibet (backtest/janela_filtro.py, 831 jogos): de 928
+    avisos para 72, sem perder nenhuma vez em que a odd chegou. Quem entrasse já no aviso, sem esperar a odd, perderia 10 a 14%. Sem odd na fonte, só com o
+    favorito perdendo ou pressão muito forte em campeonato de muitos gols. Capital: até 0,5% por janela e 4 janelas em 45 min; da 5ª em diante, só acompanhar."""
     n = 0
     if not coletor._novas() or not cfg.get("janela_limite", True):
         return n
@@ -1648,8 +1651,12 @@ def _janela_limite(cfg, d, fav, avisados):
         extra = []
         _contexto_over(reg, extra, casa, fora, atras, lado, igual)
         camp = prioridade.campeonato_over(reg)
-        if not (forte or reg.get("contexto_over") or camp):
-            continue                       # pressão comum sem contexto: não avisa (seriam 6 de cada 10 jogos)
+        agora = (kambi_totais_ao_vivo(ev["id"]).get("gols_1t" if t1 else "gols") or {}).get(linha) or {}
+        lida, folga = agora.get("Over", 0), cfg.get("janela_folga", 0.12)
+        if lida and not 1 - folga <= lida / minima <= 1 + folga:
+            continue                       # longe da mínima (ou alta demais: preço velho); olha de novo na próxima volta
+        if not lida and not (reg.get("contexto_over") == 1 or (forte and camp)):
+            continue
         if abertas is None:
             abertas = bot.ler_planilha() + _ler(PLAN_AV, [])
         if bot.contra_aberta(reg, abertas) or bot.over15_antes(reg, abertas):
@@ -1657,15 +1664,19 @@ def _janela_limite(cfg, d, fav, avisados):
         if camp:
             reg["campeonato_over"] = camp
             extra.append((f"🔥 Campeonato de muitos gols nesta faixa ({camp}º da lista)", False))
-        reg.update(prob=round(p, 4), odd_minima=minima, over25_pre=o25)
-        agora = ((_K_VOLTA.get(ev["id"]) or {}).get("gols_1t" if t1 else "gols") or {}).get(linha) or {}
+        limite = datetime.now(timezone.utc) - timedelta(minutes=45)
+        abertas_j = sum(x.get("tipo") == reg["tipo"] and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= limite for x in sem_preco.ler())
+        cheio, pct = abertas_j >= cfg.get("janela_max_abertas", 4), cfg.get("sem_pinnacle_aposta_pct", 0.005)
+        reg.update(prob=round(p, 4), odd_minima=minima, over25_pre=o25, odd_lida=lida or None, capital_cheio=cheio)
+        capital = (f"🔒 Já são {abertas_j} janelas abertas: só acompanhe esta, sem pôr mais capital" if cheio
+                   else f"💰 Se a odd chegar: no máximo {cfg['banca'] * pct / cfg.get('unidade', 100):.2g} un = R$ {cfg['banca'] * pct:.0f}")
         depois = minuto + 5
         mais = f" Aos {depois}', só com {max(cfg.get('aovivo_odd_minima', 1.5), odd_de_entrada(chance(depois), cfg.get('odd_propria_ev', 0.03))):.2f}+." if depois <= (33 if t1 else 80) else ""
         avisados.append(marca)
         n += bool(sem_preco.enviar(cfg, reg, [("", False), (f"👀 Janela de over limite · {bot.com_bandeira(liga, sk)}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
                   (f"➡️ Over {linha:g} gols{' SÓ NO 1º TEMPO' if t1 else ''}: entre só com odd {minima:.2f} ou maior", True),
-                  (f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}).{mais}" + (f" Última odd lida: {agora['Over']:.2f}" if agora.get("Over") else ""), False),
-                  (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra, ("⚠️ Ainda sem valor confirmado: é aviso, não é aposta recomendada", False)], push=3))
+                  (f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}).{mais}" + (f" Odd lida agora: {lida:.2f}." if lida else " Sem odd na fonte: confira na sua casa."), False),
+                  (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra, (capital, False), ("⚠️ Abaixo da odd mínima, não entre: é aviso, não é aposta recomendada", False)], push=3))
     return n
 
 

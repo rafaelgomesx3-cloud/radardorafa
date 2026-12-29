@@ -20,16 +20,16 @@ class Janela(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
-        self.msgs, self.novas, self.apostas, self.K, self.nec = [], True, [], {}, None
+        self.msgs, self.novas, self.apostas, self.nec = [], True, [], None
+        self.K = {"gols": {x + .5: {"Over": 2.2, "Under": 1.65} for x in range(4)}, "gols_1t": {x + .5: {"Over": 2.0, "Under": 1.75} for x in range(4)}}
         for m in (mock.patch.object(sem_preco, "ARQ", Path(t.name) / "sp.json"), mock.patch.object(bot, "enviar", lambda c, l, push=None: self.msgs.append((push, "\n".join(x for x, _ in l)))),
                   mock.patch.object(coletor, "_novas", lambda: self.novas), mock.patch.object(bot, "ler_planilha", lambda: self.apostas), mock.patch.object(aovivo, "_ler", lambda a, p: p),
-                  mock.patch.object(aovivo.contexto, "necessidade", lambda *a: self.nec), mock.patch.object(aovivo, "_K_VOLTA", self.K),
-                  mock.patch.object(aovivo, "_kambi_totais_ao_vivo", side_effect=AssertionError("consulta nova"))):
+                  mock.patch.object(aovivo.contexto, "necessidade", lambda *a: self.nec), mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: self.K)):
             m.start()
             self.addCleanup(m.stop)
 
-    def rodar(self, minuto=75, placar=(1, 1), mom=FORTE, liga="Premier League", av=None, odds=(2.4, 3.0), f=None, cfg=CFG):
-        ev = {"event": {"id": 7, "homeName": "Arsenal", "awayName": "Chelsea", "start": "2027-01-05T14:00:00Z"},
+    def rodar(self, minuto=75, placar=(1, 1), mom=FORTE, liga="Premier League", av=None, odds=(2.4, 3.0), f=None, cfg=CFG, id_=7):
+        ev = {"event": {"id": id_, "homeName": "Arsenal", "awayName": "Chelsea", "start": "2027-01-05T14:00:00Z"},
               "liveData": {"matchClock": {"minute": minuto, "periodId": "FIRST_HALF" if minuto <= 45 else "SECOND_HALF", "running": True}, "score": {"home": str(placar[0]), "away": str(placar[1])}}}
         fav = {"x": {"casa": "Arsenal", "fora": "Chelsea", "odd_casa": odds[0], "odd_fora": odds[1], "over25": .55}}
         with mock.patch.object(aovivo, "_liga_de", lambda e: liga), mock.patch.object(aovivo, "momento", lambda *a, **k: mom):
@@ -40,11 +40,10 @@ class Janela(unittest.TestCase):
             self.assertAlmostEqual(aovivo.odd_de_entrada(p), o, delta=.011)
 
     def test_aviso(self):
-        self.K[7] = {"gols": {2.5: {"Over": 1.8, "Under": 1.9}}}
         self.assertEqual(self.rodar(), 1)
         push, m = self.msgs[0]
         self.assertEqual(push, 3)
-        for x in ("Janela de over limite", "Over 2.5 gols: entre só com odd 2.37 ou maior", "Aos 80', só com 2.89+", "Última odd lida: 1.80", "não é aposta recomendada"):
+        for x in ("Janela de over limite", "Over 2.5 gols: entre só com odd 2.37 ou maior", "Aos 80', só com 2.89+", "Odd lida agora: 2.20", "0.5 un = R$ 50", "não é aposta recomendada"):
             self.assertIn(x, m)
         p = sem_preco.ler()[0]
         self.assertEqual((p["mercado"], p["selecao"], p["odd_minima"], p["resultado"]), ("totals", "Over 2.5", 2.37, "pendente"))
@@ -57,7 +56,6 @@ class Janela(unittest.TestCase):
         self.assertEqual([self.rodar(av=av), self.rodar(av=av), self.rodar(av=av, placar=(2, 1), minuto=78)], [1, 0, 0])
 
     def test_quando_avisa(self):
-        self.assertEqual(self.rodar(mom=COMUM), 0)                                             # pressão comum, sem contexto
         self.assertEqual(self.rodar(mom=COMUM, liga="Bundesliga"), 1)
         self.assertIn("1º da lista", self.msgs[-1][1])
         sem_preco.ARQ.unlink()
@@ -67,6 +65,23 @@ class Janela(unittest.TestCase):
         self.nec = {"txt": "Chelsea: 18º", "precisa": True}
         self.assertEqual(self.rodar(mom=COMUM, placar=(1, 0)), 1)
         self.assertIn("precisa do resultado", self.msgs[-1][1])
+
+    def test_filtro_pela_odd(self):
+        av = []
+        for odd, sai in ((1.7, 0), (2.05, 0), (2.7, 0), (2.10, 1)):                            # mínima 2.37 aos 75'; longe dela espera, e a vez não se perde
+            self.K["gols"][2.5]["Over"] = odd
+            self.assertEqual(self.rodar(av=av), sai, odd)
+        self.K["gols"] = {}
+        sem_preco.ARQ.unlink()
+        self.assertEqual([self.rodar(), self.rodar(mom=COMUM, liga="Bundesliga")], [0, 0])     # sem odd na fonte: só os casos mais fortes
+        self.assertEqual(self.rodar(liga="Bundesliga"), 1)
+        self.assertIn("confira na sua casa", self.msgs[-1][1])
+
+    def test_limite_de_capital(self):
+        for i in range(5):
+            self.assertEqual(self.rodar(id_=100 + i), 1)                                       # o aviso segue saindo
+        self.assertEqual(["só acompanhe" in m for _, m in self.msgs], [False] * 4 + [True])
+        self.assertEqual([p["capital_cheio"] for p in sem_preco.ler()], [False] * 4 + [True])
 
     def test_quando_nao_avisa(self):
         for k in ({"minuto": 69}, {"minuto": 81}, {"minuto": 14}, {"minuto": 34}, {"placar": (3, 0)}, {"mom": None}, {"mom": dict(FORTE, verm_c=1)}, {"mom": FRIO, "liga": "Bundesliga"}, {"av": ["7|gols|Over|1-1"]}, {"cfg": dict(CFG, janela_limite=False)}):
