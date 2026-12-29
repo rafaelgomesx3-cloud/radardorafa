@@ -22,6 +22,7 @@ BASQ_ATUAL = [False]
 SO_PAGAS = [False]
 PRE_NBA = [False]                 # exceção pedida por ele no mesmo dia: o pré-jogo da NBA usa o OddsPapi (Pinnacle) com a balldontlie (casas). Só nba_pre.py pode consultar
 EL_CREDITOS = [False]             # outra exceção pedida por ele: EuroLeague ao vivo com o placar do site oficial (gatilho) e os créditos grátis da The Odds API (odd das casas), em el_vivo.py
+NBA_CREDITOS = [False]            # NBA sem o plano de odds da balldontlie: placar dela, total aos 42' com 1 crédito (nba_creditos.py), pré-jogo só com o OddsPapi
 ODDS_API = [False]                # True só durante a leitura do el_vivo.py: nenhum outro programa gasta crédito
 _CORTADAS = re.compile(r"^https?://[^/]*(?:the-odds-api\.com|oddspapi\.io|sportsapi\.com\.br|euroleague\.net|nba\.com|pinnacle\.com|kambicdn\.com|espn\.com)(?:[/:?]|$)")
 JOGOS_BASQ = set()                # ids da Unibet que são jogos de basquete: só eles podem ser lidos direto
@@ -45,6 +46,9 @@ def ligar(cfg):
     BASQ_ATUAL[0] = LIGADO[0] and not SO_PAGAS[0] and bool(cfg.get("basquete_atual", False))
     PRE_NBA[0] = SO_PAGAS[0] and bool(cfg.get("nba_pre_oddspapi", False))
     EL_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("el_creditos", False))
+    NBA_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("nba_creditos", False))
+    if NBA_CREDITOS[0]:
+        nba_pre.CASAS_PAPI[:] = cfg.get("nba_pre_casas", nba_pre.CASAS_PAPI)
     if SO_PAGAS[0]:
         cfg["aovivo_euroleague"] = EL_CREDITOS[0]
         nba_pre.IDADE_MAX[0] = 60 * cfg.get("nba_pre_idade_max_min", 60)
@@ -62,7 +66,7 @@ def ligar(cfg):
 
 def cortar(url):
     """Levanta SemLeitura se o endereço é de uma fonte grátis desligada: a consulta não sai."""
-    if EL_CREDITOS[0] and (".euroleague.net/" in url or ODDS_API[0] and "the-odds-api.com/" in url):
+    if EL_CREDITOS[0] and ".euroleague.net/" in url or (EL_CREDITOS[0] or NBA_CREDITOS[0]) and ODDS_API[0] and "the-odds-api.com/" in url:
         return
     if SO_PAGAS[0] and _CORTADAS.search(url):
         raise coletor.SemLeitura("fonte grátis desligada")
@@ -263,6 +267,8 @@ def vez_nba(jogos):
 def pre_nba():
     """O handicap de antes do jogo (base da nossa conta do handicap ao vivo): uma leitura por jogo, nos 20 minutos antes de começar."""
     import linha_pre
+    if NBA_CREDITOS[0]:
+        return                        # sem odds no plano, e o total não usa a linha de antes
     t = _agora()
     for j in _nba():
         try:

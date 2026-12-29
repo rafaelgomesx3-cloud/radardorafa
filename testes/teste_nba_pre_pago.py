@@ -32,7 +32,7 @@ class PrePago(unittest.TestCase):
             self.addCleanup(x.clear)
         self.addCleanup(n.MODO.__setitem__, 0, None)
         self.addCleanup(lambda: [x.__setitem__(0, False) for x in (fontes.LIGADO, fontes.SO_PAGAS, fontes.PRE_NBA, oddspapi.LIBERADO)])
-        self.cfg = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "so_fontes_pagas": True, "nba_pre_oddspapi": True}
+        self.cfg = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "so_fontes_pagas": True, "nba_pre_oddspapi": True, "nba_creditos": False}
         fontes.ligar(self.cfg)
         self.t, self.bdl, self.papi, self.dormiu, self.parada, self.falha = NOITE - timedelta(minutes=20), [], [], [], 5, 0
         self.jogos = [{"id": 101, "datetime": z(NOITE), "home_team": {"full_name": "Toronto Raptors"}, "visitor_team": {"full_name": "Denver Nuggets"}},

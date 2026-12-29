@@ -63,6 +63,10 @@ def balldontlie_():
     exigir(js, f"os jogos não responderam ({b._EST['motivo'] or 'lista vazia'})")
     fim = [j for j in js if b._fim(j) and b._lado(j, "home")]
     exigir(fim, "nenhum placar por quarto dos últimos jogos")
+    import fontes
+    if fontes.NBA_CREDITOS[0]:        # só o placar é obrigatório; as odds vêm dos créditos grátis
+        les = b.tudo("/v1/player_injuries")
+        return f"{len(fim)} placar(es) por quarto; " + (f"{len(les)} desfalque(s) na liga" if les else "SEM desfalques neste plano")
     les = b.tudo("/v1/player_injuries")
     exigir(les, f"os desfalques não responderam ({b._EST['motivo'] or 'lista vazia'}); o plano GOAT ainda não está ativo")
     prox = sorted((j for j in js if not b._fim(j)), key=lambda j: j.get("datetime") or "")

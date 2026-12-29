@@ -29,9 +29,11 @@ URL = "https://live.euroleague.net/api/Header?gamecode={}&seasoncode=E{}"
 SK, NOME, TOT, QM = "basketball_euroleague", "EuroLeague", 40, 10
 MARCAS = ((30, 33), (33, 37))    # 30' = pausa do fim do 3º quarto
 FOLGA, TETO = 1.10, 1.30
+SEM_PRECO_DE = 33                # com os créditos: até aqui espera a odd da casa; depois, sem nenhuma, sai a odd mínima
 _AGENDA = {"t": -1e9, "jogos": []}
 _VOLTA = {}                      # jogo -> relógio da próxima leitura
 _FEITAS = set()                  # (jogo, marca) resolvidas neste turno
+_COM_PRECO = set()               # jogos em que alguma casa já mostrou preço
 _EST = {"falhas": 0, "ate": 0.0}
 
 
@@ -90,7 +92,7 @@ def placar(h):
 
 def linhas(chance, sinal):
     """[(linha, odd mínima, chance)] das linhas ,5 em volta da que a casa costuma dar (mínima perto de 1,87), da mais fácil para a mais difícil."""
-    ok = [(l + .5, FOLGA / p, p) for l in range(-60, 160) for p in [chance(l + .5)] if .05 < p < .95]
+    ok = [(l + .5, FOLGA / p, p) for l in range(-60, 330) for p in [chance(l + .5)] if .05 < p < .95]
     if not ok:
         return []
     meio = min(range(len(ok)), key=lambda i: abs(ok[i][1] - 1.87))
@@ -124,9 +126,12 @@ def contas(cfg, casa, fora, dec, pc, pf):
             "pontos_time": [(casa, linhas(time_(pontos[0]), 1), pontos[0]), (fora, linhas(time_(pontos[1]), 1), pontos[1])]}
 
 
-def alertar(cfg, jogo, marca, dec, pc, pf):
+def alertar(cfg, jogo, marca, dec, pc, pf, so=None):
+    """so = um mercado só (o usuário tirou os pontos de um time da EuroLeague em 29/12/2026)."""
     cod, _, ini, casa, fora = jogo
     c = contas(cfg, casa, fora, dec, pc, pf)
+    if c and so:
+        c = {so: c[so]}
     if not c:
         print(f"EuroLeague: {casa} x {fora} sem perfil ou força dos times, sem alerta", flush=True)
         return False
@@ -158,32 +163,38 @@ _ODDS = {"t": -1e9, "jogos": [], "resta": None}
 VALE_ODDS, PRECO_MAX, RESERVA = 20, 60, 5   # segundos da cópia; idade máxima do preço da casa; créditos que ficam
 
 
-def _casas():
-    """[(casa, {id: jogo})] com o handicap de agora de cada casa, por 1 crédito. [] sem crédito ou com falha."""
+def _casas(copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):
+    """[(casa, {id: jogo})] com o preço de agora de cada casa num mercado, por 1 crédito. [] sem crédito ou com falha. A NBA (nba_creditos.py) usa a mesma
+    leitura com a cópia dela; o saldo é um só (_ODDS["resta"]), e a EuroLeague deixa a parte da NBA."""
     import cobertura
     import fontes
     import nba_pre
     t = time.monotonic()
-    if t - _ODDS["t"] < VALE_ODDS:
-        return _ODDS["jogos"]
-    if not nba_pre._chave() or _ODDS["resta"] is not None and _ODDS["resta"] <= RESERVA:
+    o = _ODDS if copia is None else copia
+    if t - o["t"] < VALE_ODDS:
+        return o["jogos"]
+    if reserva is None:
+        import nba_creditos
+        reserva = RESERVA + (nba_creditos.guardar() if fontes.NBA_CREDITOS[0] else 0)
+    if not nba_pre._chave() or _ODDS["resta"] is not None and _ODDS["resta"] <= reserva:
         return []
-    c = coletor._SAUDE.setdefault("The Odds API (EuroLeague)", {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
-    _ODDS.update(t=t, jogos=[])
+    c = coletor._SAUDE.setdefault(f"The Odds API ({nome})", {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
+    o.update(t=t, jogos=[])
     fontes.ODDS_API[0] = True
     try:
-        r, resta, _ = bot._get(f"/sports/{SK}/odds", {"apiKey": nba_pre._chave(), "bookmakers": ",".join(nba_pre.CASAS), "markets": "spreads", "oddsFormat": "decimal", "commenceTimeTo": f"{_agora():%Y-%m-%dT%H:%M:%SZ}"})
+        r, resta, _ = bot._get(f"/sports/{sk}/odds", {"apiKey": nba_pre._chave(), "bookmakers": ",".join(nba_pre.CASAS), "markets": mercado, "oddsFormat": "decimal", "commenceTimeTo": f"{_agora():%Y-%m-%dT%H:%M:%SZ}"})
     except Exception as ex:              # sem a mensagem: ela pode trazer o endereço com a chave
         cod = getattr(ex, "code", "")
         c["recusas" if cod in (401, 429) else "falhas"] += 1
-        _ODDS["t"] = t + (3600 if cod in (401, 429) else 60)
-        print(f"EuroLeague, The Odds API: {type(ex).__name__} {cod}", flush=True)
+        o["t"] = t + (3600 if cod in (401, 429) else 60)
+        print(f"{nome}, The Odds API: {type(ex).__name__} {cod}", flush=True)
         return []
     finally:
         fontes.ODDS_API[0] = False
     c["ok"] += 1
-    _ODDS.update(resta=int(float(resta)) if resta else None, jogos=[(nome, cobertura.converter(r, _agora(), idade_max=PRECO_MAX, casa=k)) for k, nome in nba_pre.CASAS.items()])
-    return _ODDS["jogos"]
+    _ODDS["resta"] = int(float(resta)) if resta else None
+    o["jogos"] = [(rot, cobertura.converter(r, _agora(), idade_max=PRECO_MAX, casa=k)) for k, rot in nba_pre.CASAS.items()]
+    return o["jogos"]
 
 
 def com_preco(cfg, jogo, dec, pc, pf):
@@ -199,6 +210,8 @@ def com_preco(cfg, jogo, dec, pc, pf):
             vistas += 1
             p = odd_propria.mista(odd_propria.chance_basquete("hcp", res[0] - res[1], l, 4 * dec / TOT, True), o["home"], o["away"])
             ops += [(p * o["home"] - 1, f"{casa} {l:+g}", o["home"], p, nome), ((1 - p) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - p, nome)]
+    if vistas:
+        _COM_PRECO.add(cod)
     ok = [x for x in ops if cfg.get("el_gatilho_ev", .03) <= x[0] <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
     print(f"EuroLeague: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {_ODDS['resta']}", flush=True)
     if not ok:
@@ -266,6 +279,8 @@ def checar(cfg, avisados=()):
                     avisados.append(chave)
                     _FEITAS.add((cod, "fim"))
                     out.append(x)
+                elif dec >= SEM_PRECO_DE and cod not in _COM_PRECO and not sem_preco.ja(f"el{cod}-conta", "spreads"):
+                    alertar(cfg, j, "conta", dec, pc, pf, "spreads")   # sem crédito ou sem preço: a nossa odd mínima, uma vez por jogo (usuário, 29/12/2026)
             _VOLTA[cod] = t + max(20, (MARCAS[0][0] - dec) * 60 - 2)
             continue
         m = _marca(dec)

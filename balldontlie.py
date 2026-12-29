@@ -17,6 +17,7 @@ POR_MINUTO = 4            # o plano grátis aceita 5; a folga é para o robô do
 MERCADOS = ("h2h", "spreads", "totals")  # e os pontos_* (time, 1º tempo e quartos)
 _COPIA = {}               # dias pedidos -> (vence, jogos)
 _PEDIDAS = []             # relógio das últimas consultas
+_FORA_DO_PLANO = set()    # endereços que a chave não abre
 _EST = {"seguidas": 0, "ate": 0.0, "motivo": "", "avisado": False}
 
 
@@ -78,7 +79,8 @@ def _direto(url, inteira=False):
     """Leitura ao vivo: sem cópia longa, mas com o mesmo limite por minuto e a mesma proteção. None se não der agora."""
     agora = time.monotonic()
     _PEDIDAS[:] = [t for t in _PEDIDAS if agora - t < 60]
-    if not _chave() or agora < _EST["ate"] or len(_PEDIDAS) >= POR_MINUTO:
+    rota = url.split("?", 1)[0]
+    if not _chave() or agora < _EST["ate"] or len(_PEDIDAS) >= POR_MINUTO or rota in _FORA_DO_PLANO:
         _contas()["poupadas"] += 1
         return None
     _PEDIDAS.append(agora)
@@ -86,6 +88,10 @@ def _direto(url, inteira=False):
         d = _abrir(url)
         d = d if inteira else d["data"]
     except urllib.error.HTTPError as e:
+        if e.code in (401, 403) and rota != URL:   # o plano não cobre este dado: só ele para, o placar segue
+            _FORA_DO_PLANO.add(rota)
+            print(f"balldontlie: {rota.rsplit('/', 1)[-1]} fora do plano (HTTP {e.code})", flush=True)
+            return None
         # 429 = o robô e o monitor dividem as 5 por minuto do teste: passa em segundos, e o ao vivo não pode parar 2 minutos
         _falhou("recusas" if e.code in (401, 403, 429) else "falhas", f"HTTP {e.code}", 3600 if e.code in (401, 403) else 20 if e.code == 429 else 120)
         return None
@@ -103,6 +109,9 @@ def dia_ao_vivo(dia):
 
 def odds(jogo):
     """Odds de agora do jogo, com as linhas alternativas (só no plano GOAT)."""
+    import fontes
+    if fontes.NBA_CREDITOS[0]:
+        return None                   # fora do plano: a recusa pararia o placar por uma hora
     return _direto(f"{URL.replace('/v1/games', '/v2/odds')}?game_ids[]={jogo}&include_alternates=true&per_page=100")
 
 

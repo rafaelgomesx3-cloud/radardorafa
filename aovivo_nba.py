@@ -393,6 +393,13 @@ def checar(cfg, avisados, por_jogo, liga="nba", sombra_de=None):
     novas = sombra_de or coletor._novas(basquete=True)  # modelo de 30/12: preço justo pela nossa conta, sem Pinnacle
     if novas and liga != "nba":
         return el_vivo.checar(cfg, avisados) or []      # com os créditos grátis, alerta com a odd da casa; sem eles, com a odd mínima
+    if novas and novas.NBA_CREDITOS[0] and not sombra_de:   # sem odds pagas: total aos 42 minutos, com 1 crédito grátis
+        import nba_creditos
+        try:
+            return nba_creditos.checar(cfg, avisados)
+        except coletor.SemLeitura:
+            coletor.RITMO["falha"] = True
+            return []
     if sombra_de:
         evs = sombra_de.responder(kambi_url)["events"]
     else:

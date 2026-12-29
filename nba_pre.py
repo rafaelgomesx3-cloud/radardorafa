@@ -35,6 +35,9 @@ _z = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 # SÓ FONTES PAGAS + ODDSPAPI (pedido do usuário, 29/12/2026: "NBA pré-jogo usa o balldontlie e o OddsPapi"): a Pinnacle vem do OddsPapi (1 consulta traz a liga, com as linhas
 # alternativas) e as casas vêm da balldontlie. As mesmas 4 leituras por dia. São as odds dos EUA destas casas: a pessoa confere na dela.
 CASAS_BDL = {"bet365": "bet365 (EUA)", "betmgm": "BetMGM (EUA)", "betway": "Betway (EUA)", "betrivers": "BetRivers (EUA)"}
+# SEM O PLANO DE ODDS (config "nba_creditos"; usuário, 29/12/2026: "a NBA pré-jogo usa a OddsPapi"): Pinnacle e casas do OddsPapi, 1 consulta por casa. Cabem 250 por mês:
+# 2 leituras por dia (meio-dia e perto do horário com mais jogos) x (Pinnacle + 2 casas + nomes) = até 8
+CASAS_PAPI = ["unibet", "coolbet"]
 IDADE_MAX = [3600]                # segundos desde que a casa mexeu na odd
 _dormir = time.sleep
 
@@ -172,6 +175,39 @@ def _leitura_bdl(sk, v, agora):
     return jogos
 
 
+def _leitura_papi(sk, v, agora):
+    """Pinnacle e casas pelo OddsPapi. Sem a Pinnacle, as consultas das casas nem saem."""
+    import os
+
+    import oddspapi
+    from analista import casar
+    if not os.environ.get("ODDSPAPI_KEY", "").strip():
+        raise coletor.SemLeitura("sem a chave do OddsPapi")
+    alvo, d = {e["id"]: e for e in agenda(sk) if e["id"] in v[1]}, _ler()
+    fs = feitas(d, sk, agora) + [{"tipo": v[0], "em": agora.isoformat(timespec="seconds"), "jogos": v[1]}]
+    d[sk] = {"dia": _dia(agora), "feitas": fs}
+    _gravar(d)                    # antes da resposta: consulta com erro também pode ser cobrada, e não se repete
+    oddspapi.LIBERADO[0] = True
+    try:
+        pins = _alternativas(sk, d)
+        casas = {c: _alternativas(sk, d, c) for c in CASAS_PAPI} if pins else {}
+    finally:
+        oddspapi.LIBERADO[0] = False
+    jogos = {}
+    for i, e in alvo.items():
+        k = next((k for k in pins if abs((_ini(k[2]) - _ini(e["commence_time"])).total_seconds()) <= 3 * 3600 and casar(e["home_team"], [k[0]], .6) and casar(e["away_team"], [k[1]], .6)), None)
+        if k:
+            jogos[i] = ({**pins[k], "casa": e["home_team"], "fora": e["away_team"], "inicio": e["commence_time"]},
+                        {c.capitalize(): {m: x[k][m] for m in ("totals", "spreads")} for c, x in casas.items() if k in x})
+    fs[-1].update(lidos=len(jogos), casas=sorted({c for _, x in jogos.values() for c in x}))
+    _gravar(d)
+    if not jogos:
+        raise coletor.EmDescanso("OddsPapi sem os jogos da NBA agora")
+    _LEIT[sk] = (time.monotonic(), jogos)
+    print(f"pré-jogo da NBA: leitura '{v[0]}', {len(jogos)} de {len(alvo)} jogo(s) com a Pinnacle; casas: {', '.join(fs[-1]['casas']) or 'nenhuma'} (OddsPapi)", flush=True)
+    return jogos
+
+
 def faixas(jogos, n):
     """Até n horários de leitura [(início, ids)]: primeiro o que cobre mais jogos. Uma leitura 20 min antes serve até 15 min depois do horário."""
     resto, out = list(jogos), []
@@ -190,7 +226,8 @@ def vez(sk, modo, agora=None):
     js, fs = [e for e in agenda(sk) if _dia(_ini(e["commence_time"])) == _dia(agora)], feitas(_ler(), sk, agora)
     perto = [f for f in fs if f["tipo"] == "perto"]
     falta = lambda e: (_ini(e["commence_time"]) - agora).total_seconds() / 60
-    livres = PERTO_MAX[sk] - len(perto)
+    import fontes
+    livres = (1 if fontes.NBA_CREDITOS[0] else PERTO_MAX[sk]) - len(perto)
     if not js:
         return None
     if modo == "escalacao" and sk == "basketball_nba":
@@ -206,8 +243,8 @@ def vez(sk, modo, agora=None):
     return None
 
 
-def _alternativas(sk, d):
-    """{(casa, fora, início): mercados} da Pinnacle no OddsPapi, com as linhas alternativas. {} se não der: a leitura principal basta."""
+def _alternativas(sk, d, casa="pinnacle"):
+    """{(casa, fora, início): mercados} da Pinnacle (ou de outra casa) no OddsPapi, com as linhas alternativas. {} se não der: a leitura principal basta."""
     import os
 
     import oddspapi
@@ -216,7 +253,7 @@ def _alternativas(sk, d):
         return {}
     n = d.setdefault("nomes", {"nomes": {}, "nomes_ate": {}})
     varredura._nomes(n, 11, _agora())
-    r = oddspapi._get("odds-by-tournaments", tournamentIds=str(oddspapi.IDS[sk]), bookmaker="pinnacle")
+    r = oddspapi._get("odds-by-tournaments", tournamentIds=str(oddspapi.IDS[sk]), bookmaker=casa)
     if not isinstance(r, list):
         return {}
     return {tuple(n["nomes"][f][:3]): m for f, m in oddspapi.converter(r, por_fixture=True).items() if f in n["nomes"]}
@@ -246,7 +283,7 @@ def leitura(sk):
         raise coletor.SemLeitura("fora da vez")
     import fontes
     if fontes.SO_PAGAS[0]:
-        return _leitura_bdl(sk, v, agora)
+        return (_leitura_papi if fontes.NBA_CREDITOS[0] else _leitura_bdl)(sk, v, agora)
     if _AGENDA[sk][2] < CUSTO:
         print(f"pré-jogo {sk}: créditos da The Odds API acabaram", flush=True)
         raise coletor.SemLeitura("sem créditos")

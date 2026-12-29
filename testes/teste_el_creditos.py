@@ -16,7 +16,7 @@ import fontes
 import linha_pre
 import nba_perfil
 
-CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "so_fontes_pagas": True, "el_creditos": True}
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "so_fontes_pagas": True, "el_creditos": True, "nba_creditos": False}
 TIMES = [("Real Madrid", "Dubai Basketball"), ("Olympiacos Piraeus", "Paris Basketball")]
 z = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -28,13 +28,15 @@ class Creditos(unittest.TestCase):
         e._ODDS.update(t=-1e9, jogos=[], resta=None)
         e._VOLTA.clear()
         e._FEITAS.clear()
+        e._COM_PRECO.clear()
+        self.sem = []
         self.cfg = dict(CFG)
         fontes.ligar(self.cfg)
         self.addCleanup(lambda: [x.__setitem__(0, False) for x in (fontes.LIGADO, fontes.SO_PAGAS, fontes.PRE_NBA, fontes.EL_CREDITOS)])
         self.ini, self.relogio, self.av = datetime.now(timezone.utc) - timedelta(minutes=80), 1000.0, []
         self.placar, self.pagas, self.odd, self.velha, self.resta, self.erro = (30, 61, 58), [], (2.35, 1.62), 10, 300, None
         jogos = [{"gameCode": 195 + i, "season": {"year": 2026}, "utcDate": z(self.ini), "played": False, "local": {"club": {"name": c}}, "road": {"club": {"name": f}}} for i, (c, f) in enumerate(TIMES)]
-        for m in (mock.patch.object(analista, "_euroleague_jogos", lambda: jogos[:self.n]), mock.patch.object(analista, "_get", self.site), mock.patch.object(bot, "_get", self.api), mock.patch.dict(os.environ, {"ODDS_API_KEY": "x"}),
+        for m in (mock.patch.object(analista, "_euroleague_jogos", lambda: jogos[:self.n]), mock.patch.object(analista, "_get", self.site), mock.patch.object(bot, "_get", self.api), mock.patch.object(e.sem_preco, "enviar", lambda c, r, m: self.sem.append((r, m)) or True), mock.patch.object(e.sem_preco, "ja", lambda *a: bool(self.sem)), mock.patch.dict(os.environ, {"ODDS_API_KEY": "x"}),
                   mock.patch.object(nba_perfil, "esperado_time", lambda *a, **k: 20.0), mock.patch.object(linha_pre, "forca", lambda c, f: 6.0), mock.patch.object(e.time, "monotonic", lambda: self.relogio)):
             m.start()
             self.addCleanup(m.stop)
@@ -102,6 +104,19 @@ class Creditos(unittest.TestCase):
             self.volta(d)
         self.assertEqual(len(self.pagas), 1)                                 # recusa: uma hora sem insistir
         self.assertFalse(fontes.ODDS_API[0])
+
+    def test_sem_credito_sai_a_nossa_conta(self):
+        e._ODDS["resta"] = 5
+        for d in (30, 31.5, 33, 34.2, 35.1):
+            self.assertEqual(self.volta(d), [])
+        self.assertEqual((self.pagas, len(self.sem)), ([], 1))               # uma vez por jogo, dos 33' em diante
+        self.assertEqual({r["mercado"] for r in self.sem[0][0]}, {"spreads"})
+
+    def test_com_preco_sem_valor_nao_sai(self):
+        self.odd = (1.85, 1.95)
+        for d in (30, 33, 35):
+            self.volta(d)
+        self.assertEqual(self.sem, [])
 
     def test_so_ele_gasta(self):
         with self.assertRaises(coletor.SemLeitura):
