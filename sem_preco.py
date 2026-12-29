@@ -28,13 +28,15 @@ def ja(evento_id, mercado):
     return any(p["evento_id"] == evento_id and p["mercado"] == mercado for p in ler())
 
 
-def enviar(cfg, reg, msg, push=4):
-    """reg: linha da planilha com prob e odd_minima (ou uma lista delas, na mesma mensagem). Um por jogo e mercado. A anotação vem antes do envio: falha no envio não vira alerta repetido."""
+def enviar(cfg, reg, msg, push=4, manda=True):
+    """reg: linha da planilha com prob e odd_minima (ou uma lista delas, na mesma mensagem). Um por jogo e mercado. A anotação vem antes do envio: falha no envio não vira alerta repetido.
+    manda=False: só anota, para medir."""
     regs = reg if isinstance(reg, list) else [reg]
     if any(ja(r["evento_id"], r["mercado"]) for r in regs):
         return False
     _salvar(ler() + [{**r, "detectada": datetime.now(timezone.utc).isoformat(timespec="seconds"), "casa": CASA, "sem_preco": True, "resultado": "pendente"} for r in regs])
-    bot.enviar(cfg, msg, push=push)
+    if manda:
+        bot.enviar(cfg, msg, push=push)
     return True
 
 

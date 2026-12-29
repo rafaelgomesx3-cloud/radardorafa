@@ -19,7 +19,7 @@ import linha_pre
 import nba_perfil
 import sem_preco
 
-CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False, "so_fontes_pagas": False}
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False, "so_fontes_pagas": False, "nba_sem_odd": True}
 AGORA = datetime.now(timezone.utc)
 CASA, FORA = "Boston Celtics", "Miami Heat"
 
@@ -169,6 +169,12 @@ class Nba(unittest.TestCase):
         fontes._COPIA.clear(), fontes._VEZ.clear()
         self.rodar()
         self.assertEqual(len(self.enviados), 1)                        # um por jogo
+
+    def test_pontos_do_time_sem_odd_so_anota(self):
+        self.linhas(211.5, 1.91, 1.91, -3.5)
+        with mock.patch.dict(CFG, nba_sem_odd=False):
+            self.rodar()
+        self.assertEqual((self.enviados, len(sem_preco.ler())), ([], 1))
 
     def test_sem_preco_so_na_janela(self):
         self.jogo(18, 50, 40)
