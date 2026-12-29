@@ -262,6 +262,8 @@ def avisar_pausa():
 
 
 def _abrir(url, timeout, f):
+    if url.startswith((PIN, KAMBI)) and _novas():
+        raise EmDescanso("fonte direta desligada")  # última trava: nem por engano
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         d = json.load(r)
         IDADE[url.split("?")[0]] = _idade(r.headers)
@@ -300,7 +302,18 @@ def _tentar_410(url, timeout, f, est, c):
     return None
 
 
+def _novas():
+    """fontes.py com o modelo de 30/12 ligado ("fontes_diretas": false), ou None."""
+    import fontes
+    return fontes if fontes.LIGADO[0] else None
+
+
 def _json(url, timeout=25):
+    if url.startswith((PIN, KAMBI)) and (f := _novas()):  # nada sai para a Unibet nem para a Pinnacle
+        if url not in LIDAS:
+            d = f.responder(url)
+            QUANDO[url] = time.monotonic()
+            return d
     if url in LIDAS:
         return LIDAS[url]
     f = _fonte(url)
@@ -415,6 +428,8 @@ LIDAS_PIN = {}  # liga -> (relógio, jogos) da última leitura, para os favorito
 
 def pinnacle(liga_id):
     """{matchupId: {casa, fora, inicio, h2h:{home,draw,away}, totals:{linha:{over,under}}}} (só linhas principais)."""
+    if f := _novas():
+        return f.pinnacle(liga_id)
     jogos, filhos = {}, {}
     ms = _json(f"{PIN}/leagues/{liga_id}/matchups")
     for m in ms:
@@ -566,6 +581,8 @@ def adiantar_odds(cfg, eventos):
 
 def kambi_ofertas(evento, url=None):
     """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
+    if not url and _esporte(evento) == "futebol" and (f := _novas()):
+        return f.ofertas(evento)
     pronto = _no_lote(evento["id"])
     lido = _LOTE.pop(str(evento["id"]), None)
     d = lido[1] if pronto else _json(url or _odds_url([str(evento["id"])], _esporte(evento)))
@@ -1094,6 +1111,11 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                             "odds_referencia": {f"Over {linha:g}": ref["Over"], f"Under {linha:g}": ref["Under"]},
                             "prob_justa": {f"{l} {linha:g}": round(p, 4) for l, p in pj_.items()},
                             "melhores": {f"{l} {linha:g}": {"odd": o, "casa": casa_nome} for l, o in k.items()}}
+                    if esporte == "Futebol" and linha % 1 != .5:  # asiática (9, 9,25...): devolve parte da aposta (pedido do usuário, 28/12/2026)
+                        fator = _fator_ev(linha, {l: _shin({"o": x["over"], "u": x["under"]})["o"] for l, x in pj[campo].items() if l % 1 == .5 and len(x) == 2})
+                        if fator is None:
+                            continue
+                        info["fator_ev"] = round(fator, 4)
                     if esporte == "Basquete" and nome in PERFIL_BASQ and campo == "totals":
                         po = _mistura_nba(cfg, casa, fora, 0, linha, None, pj_["Over"], info, PERFIL_BASQ[nome])
                         if po is None:
@@ -1229,7 +1251,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                 if por_modelo:
                     teto = min(teto, cfg.get("chutes_aposta_maxima_pct", 0.02))
                 frac = min(ev / (odd - 1) * cfg["fracao_kelly"], teto)
-                apostas.append({**base, "mercado": mercado, "selecao": sel, "odd": odd, "odd_justa": round(1 / p, 3),
+                apostas.append({**base, "casa": getattr(odd, "casa", None) or casa_nome, "mercado": mercado, "selecao": sel, "odd": odd, "odd_justa": round(1 / p, 3),
                                 "prob": round(p, 4), "ev": round(ev, 4), "stake": round(cfg["banca"] * frac, 2),
                                 "stake_pct": round(frac, 4),
                                 "unidades": round(cfg["banca"] * frac / cfg.get("unidade", cfg["banca"] / 100), 2),

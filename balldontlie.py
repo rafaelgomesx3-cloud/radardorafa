@@ -74,6 +74,36 @@ def _jogos(dias):
     return d
 
 
+def _direto(url):
+    """Leitura ao vivo: sem cópia longa, mas com o mesmo limite por minuto e a mesma proteção. None se não der agora."""
+    agora = time.monotonic()
+    _PEDIDAS[:] = [t for t in _PEDIDAS if agora - t < 60]
+    if not _chave() or agora < _EST["ate"] or len(_PEDIDAS) >= POR_MINUTO:
+        _contas()["poupadas"] += 1
+        return None
+    _PEDIDAS.append(agora)
+    try:
+        d = _abrir(url)["data"]
+    except urllib.error.HTTPError as e:
+        _falhou("recusas" if e.code in (401, 403, 429) else "falhas", f"HTTP {e.code}", 3600 if e.code in (401, 403) else 120)
+        return None
+    except Exception as e:
+        _falhou("falhas", type(e).__name__, 30)
+        return None
+    _EST.update(seguidas=0, ate=0.0, motivo="")
+    _contas()["ok"] += 1
+    return d
+
+
+def dia_ao_vivo(dia):
+    return _direto(f"{URL}?dates[]={dia}&per_page=100")
+
+
+def odds(jogo):
+    """Odds de agora do jogo, com as linhas alternativas (só no plano GOAT)."""
+    return _direto(f"{URL.replace('/v1/games', '/v2/odds')}?game_ids[]={jogo}&include_alternates=true&per_page=100")
+
+
 def _fim(j):
     return (j.get("status_state") or j.get("status") or "").lower() == "final"
 

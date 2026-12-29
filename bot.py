@@ -70,6 +70,8 @@ def carregar_config():
     for campo, env in SEGREDOS_ENV.items():
         if os.environ.get(env):
             cfg[campo] = os.environ[env].strip()
+    import fontes
+    fontes.ligar(cfg)  # modelo de 30/12: "fontes_diretas": false desliga Unibet e Pinnacle em todos os programas
     return cfg
 
 

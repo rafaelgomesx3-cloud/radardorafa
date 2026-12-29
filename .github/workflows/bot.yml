@@ -114,6 +114,7 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}   # futebol (modelo de 30/12, com fontes_diretas = false)
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}   # resultados da NBA
           WHATSAPP_NUMERO: ${{ secrets.WHATSAPP_NUMERO }}
           WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
