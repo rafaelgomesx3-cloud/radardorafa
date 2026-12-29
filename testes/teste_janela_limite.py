@@ -93,9 +93,11 @@ class Janela(unittest.TestCase):
             self.assertEqual(r(), [])                                                          # sem odd da casa, nada
             self.K["gols"][2.5] = {"Over": 2.2, "Under": 1.65}
             plan[:] = [dict(x) for _ in range(4)]
-            (x, m), = r()
-            self.assertEqual(x["stake"], 0.0)
-            self.assertIn("só acompanhe", " ".join(a for a, _ in m))
+            av = []
+            with mock.patch.object(aovivo, "quase") as q:
+                self.assertEqual((r(av), av, q.call_count), ([], [], 1))                       # 4 abertos: não dispara, só anota
+            plan.pop()
+            self.assertEqual(len(r(av)), 1)                                                    # abriu vaga: sai
 
     def test_um_por_tempo(self):
         av = []

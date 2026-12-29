@@ -1764,13 +1764,15 @@ def _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, propria, agora
     reg = _linha(cfg, e, liga, "Gols", "totals", f"Over {linha:g}", odd, p, valor, minuto, gc, gf, mom)
     desde = datetime.now(timezone.utc) - timedelta(minutes=45)
     abertos = sum(bool(x.get("limite_metodo")) and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= desde for x in _ler(PLAN_AV, []))
-    cheio = abertos >= cfg.get("janela_max_abertas", 4)
-    reg.update({k: base[k] for k in ("contexto_over", "campeonato_over") if k in base}, stake=0.0 if cheio else round(cfg["banca"] * pct, 2), stake_pct=0.0 if cheio else pct,
+    reg.update({k: base[k] for k in ("contexto_over", "campeonato_over") if k in base}, stake=round(cfg["banca"] * pct, 2), stake_pct=pct,
                limite_metodo=True, idade_justa=None, sem_pinnacle=True, ev_pinnacle=None, chance_propria=round(propria, 4))
+    if abertos >= cfg.get("janela_max_abertas", 4):   # não dispara "só acompanhe" (usuário, 29/12/2026): só anota; se abrir vaga, ainda pode sair
+        quase(avisados, f"{e['event']['id']}|limite_metodo|{gc}-{gf}", reg, "over limite do 2º tempo: já havia 4 abertos em 45 min")
+        return None
     k = revisao.rever(_ler(PLAN_AV, []), "limite_metodo", "Over limite do 2º tempo")
     if k:
         reg["limite_metodo_revisto"] = k
-    capital = f"🔒 Já são {abertos} abertos em 45 min: só acompanhe, sem pôr mais capital" if cheio else f"EV {valor * 100:.1f}% · {pct * 100:.1f}% da banca = R$ {reg['stake']:.0f}"
+    capital = f"EV {valor * 100:.1f}% · {pct * 100:.1f}% da banca = R$ {reg['stake']:.0f}"
     return reg, [("", False), (f"🔴 ⏱️ Over limite do 2º tempo · {bot.com_bandeira(liga, reg['sport_key'])}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
                  (f"➡️ Over {linha:g} gols @ {odd:.2f} · mín {menor:.2f}", True), (capital, False), (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra]
 
