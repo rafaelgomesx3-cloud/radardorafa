@@ -21,6 +21,8 @@ BASQ_ATUAL = [False]
 # cobre a EuroLeague, que para. Desligadas: Unibet, Pinnacle, ESPN, The Odds API, OddsPapi, SportsAPI, sites da NBA e da EuroLeague.
 SO_PAGAS = [False]
 PRE_NBA = [False]                 # exceção pedida por ele no mesmo dia: o pré-jogo da NBA usa o OddsPapi (Pinnacle) com a balldontlie (casas). Só nba_pre.py pode consultar
+EL_CREDITOS = [False]             # outra exceção pedida por ele: EuroLeague ao vivo com o placar do site oficial (gatilho) e os créditos grátis da The Odds API (odd das casas), em el_vivo.py
+ODDS_API = [False]                # True só durante a leitura do el_vivo.py: nenhum outro programa gasta crédito
 _CORTADAS = re.compile(r"^https?://[^/]*(?:the-odds-api\.com|oddspapi\.io|sportsapi\.com\.br|euroleague\.net|nba\.com|pinnacle\.com|kambicdn\.com|espn\.com)(?:[/:?]|$)")
 JOGOS_BASQ = set()                # ids da Unibet que são jogos de basquete: só eles podem ser lidos direto
 VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 28, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
@@ -42,8 +44,9 @@ def ligar(cfg):
     SO_PAGAS[0] = LIGADO[0] and bool(cfg.get("so_fontes_pagas", False))
     BASQ_ATUAL[0] = LIGADO[0] and not SO_PAGAS[0] and bool(cfg.get("basquete_atual", False))
     PRE_NBA[0] = SO_PAGAS[0] and bool(cfg.get("nba_pre_oddspapi", False))
+    EL_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("el_creditos", False))
     if SO_PAGAS[0]:
-        cfg["aovivo_euroleague"] = False
+        cfg["aovivo_euroleague"] = EL_CREDITOS[0]
         nba_pre.IDADE_MAX[0] = 60 * cfg.get("nba_pre_idade_max_min", 60)
     if LIGADO[0]:
         balldontlie.POR_MINUTO = cfg.get("balldontlie_por_minuto", 5)  # teste de 7 dias: 5; plano pago: 600
@@ -59,6 +62,8 @@ def ligar(cfg):
 
 def cortar(url):
     """Levanta SemLeitura se o endereço é de uma fonte grátis desligada: a consulta não sai."""
+    if EL_CREDITOS[0] and (".euroleague.net/" in url or ODDS_API[0] and "the-odds-api.com/" in url):
+        return
     if SO_PAGAS[0] and _CORTADAS.search(url):
         raise coletor.SemLeitura("fonte grátis desligada")
 

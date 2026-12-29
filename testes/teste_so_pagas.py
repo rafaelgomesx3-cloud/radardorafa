@@ -31,7 +31,7 @@ class SoPagas(unittest.TestCase):
             m.start()
             self.addCleanup(m.stop)
         self.addCleanup(lambda: [x.__setitem__(0, False) for x in (fontes.LIGADO, fontes.SO_PAGAS, fontes.BASQ_ATUAL)])
-        self.cfg = {**BASE, "fontes_diretas": False, "so_fontes_pagas": True, "nba_pre_oddspapi": False, "basquete_atual": True, "aovivo_euroleague": True, "api_key": "x"}
+        self.cfg = {**BASE, "fontes_diretas": False, "so_fontes_pagas": True, "nba_pre_oddspapi": False, "el_creditos": False, "basquete_atual": True, "aovivo_euroleague": True, "api_key": "x"}
         fontes.ligar(self.cfg)
 
     def test_nenhuma_gratis_sai(self):

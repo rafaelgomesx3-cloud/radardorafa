@@ -5,6 +5,10 @@ Duas mensagens por jogo, no máximo: na pausa do fim do 3º quarto (30') e dos 3
 manda desconfiar: nas odds reais o ganho dali vinha de linha velha. Entre 10 e 30% (backtest/el_sem_preco.py): handicap Unibet 96V 72D +17,2 e
 Pinnacle 130V 75D +38,2; Over de um time +6,5 e +16,4.
 
+COM OS CRÉDITOS GRÁTIS DA THE ODDS API (pedido do usuário, 29/12/2026; config "el_creditos"): a nossa conta é o gatilho e 1 crédito busca a odd de 9 casas. Só handicap, dos 30 aos
+37', 1 leitura por minuto de jogo até sair o alerta. Medido em 302 jogos (backtest/el_creditos.py): todo minuto +27,8 un com 5,7 créditos por jogo; só aos 30' +5,6; aos 30, 33 e 36' +6,0.
+Uma leitura traz todos os jogos rolando: a rodada inteira divide os créditos. Sem preço novo de casa nenhuma não há alerta.
+
 Consultas: a tabela da liga a cada 3 h e, por jogo, uma leitura quando ele pode ter chegado aos 30' (o relógio do jogo não anda mais rápido que o de verdade)."""
 import json
 import math
@@ -94,8 +98,8 @@ def linhas(chance, sinal):
     return sorted(perto, key=lambda x: sinal * x[0])
 
 
-def contas(cfg, casa, fora, dec, pc, pf):
-    """{"spreads": [(time, linhas)], "pontos_time": [(time, linhas, projeção)]} pela nossa conta, ou None sem o perfil dos times ou a força deles."""
+def _projetar(cfg, casa, fora, dec, pc, pf):
+    """(casa, visitante, pontos) no fim do jogo; None sem o perfil dos times ou a força deles."""
     resta = TOT - dec
     quartos = [(i, max(0.0, min(float(QM), (i + 1) * QM - dec)) / QM) for i in range(4)]
     perfil = lambda n, adv, lado: sum(f * nba_perfil.esperado_time(n, adv, lado, f"q{i + 1}", liga="euroleague") for i, f in quartos if f > 0)
@@ -104,8 +108,15 @@ def contas(cfg, casa, fora, dec, pc, pf):
     except TypeError:                # time sem jogos na temporada
         return None
     res = projecao.resultado(cfg, pc, pf, resta, TOT, linha_pre.forca(casa, fora), pontos) if pontos else None
+    return (*res, pontos) if res else None
+
+
+def contas(cfg, casa, fora, dec, pc, pf):
+    """{"spreads": [(time, linhas)], "pontos_time": [(time, linhas, projeção)]} pela nossa conta, ou None sem o perfil dos times ou a força deles."""
+    res = _projetar(cfg, casa, fora, dec, pc, pf)
     if not res:
         return None
+    pontos = res[2]
     d, q = res[0] - res[1], 4 * dec / TOT
     hcp = lambda centro: lambda l: odd_propria.chance_basquete("hcp", centro, l, q, True)
     time_ = lambda centro: lambda l: odd_propria.chance_basquete("time", centro, l, q, True)
@@ -142,12 +153,79 @@ def alertar(cfg, jogo, marca, dec, pc, pf):
     return sem_preco.enviar(cfg, regs, msg)
 
 
+# ---------------------------------------------------------------- com a odd das casas (The Odds API, créditos grátis)
+_ODDS = {"t": -1e9, "jogos": [], "resta": None}
+VALE_ODDS, PRECO_MAX, RESERVA = 20, 60, 5   # segundos da cópia; idade máxima do preço da casa; créditos que ficam
+
+
+def _casas():
+    """[(casa, {id: jogo})] com o handicap de agora de cada casa, por 1 crédito. [] sem crédito ou com falha."""
+    import cobertura
+    import fontes
+    import nba_pre
+    t = time.monotonic()
+    if t - _ODDS["t"] < VALE_ODDS:
+        return _ODDS["jogos"]
+    if not nba_pre._chave() or _ODDS["resta"] is not None and _ODDS["resta"] <= RESERVA:
+        return []
+    c = coletor._SAUDE.setdefault("The Odds API (EuroLeague)", {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
+    _ODDS.update(t=t, jogos=[])
+    fontes.ODDS_API[0] = True
+    try:
+        r, resta, _ = bot._get(f"/sports/{SK}/odds", {"apiKey": nba_pre._chave(), "bookmakers": ",".join(nba_pre.CASAS), "markets": "spreads", "oddsFormat": "decimal", "commenceTimeTo": f"{_agora():%Y-%m-%dT%H:%M:%SZ}"})
+    except Exception as ex:              # sem a mensagem: ela pode trazer o endereço com a chave
+        cod = getattr(ex, "code", "")
+        c["recusas" if cod in (401, 429) else "falhas"] += 1
+        _ODDS["t"] = t + (3600 if cod in (401, 429) else 60)
+        print(f"EuroLeague, The Odds API: {type(ex).__name__} {cod}", flush=True)
+        return []
+    finally:
+        fontes.ODDS_API[0] = False
+    c["ok"] += 1
+    _ODDS.update(resta=int(float(resta)) if resta else None, jogos=[(nome, cobertura.converter(r, _agora(), idade_max=PRECO_MAX, casa=k)) for k, nome in nba_pre.CASAS.items()])
+    return _ODDS["jogos"]
+
+
+def com_preco(cfg, jogo, dec, pc, pf):
+    """(aposta, mensagem) se alguma casa paga 3 a 15% acima da nossa conta agora; senão None."""
+    cod, _, ini, casa, fora = jogo
+    res = _projetar(cfg, casa, fora, dec, pc, pf)
+    if not res:
+        return None
+    ops, vistas = [], 0
+    for nome, js in _casas():
+        g = next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)
+        for l, o in (g or {}).get("spreads", {}).items():
+            vistas += 1
+            p = odd_propria.mista(odd_propria.chance_basquete("hcp", res[0] - res[1], l, 4 * dec / TOT, True), o["home"], o["away"])
+            ops += [(p * o["home"] - 1, f"{casa} {l:+g}", o["home"], p, nome), ((1 - p) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - p, nome)]
+    ok = [x for x in ops if cfg.get("el_gatilho_ev", .03) <= x[0] <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
+    print(f"EuroLeague: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {_ODDS['resta']}", flush=True)
+    if not ok:
+        return None
+    ev, sel, odd, p, nome = max(ok)
+    un = .5 if ev < .06 else 1.0 if ev < .10 else 1.5
+    stake = un * cfg.get("unidade", 100)
+    q = min(int(dec // QM) + 1, 4)
+    quando = "fim do Q3" if abs(dec - 30) < .05 else f"Q{q} {int(q * QM - dec)}:{int((q * QM - dec) % 1 * 60):02d}"
+    conta = f"projeção {casa} {res[0]:.0f} x {res[1]:.0f} {fora}"
+    linha = {"esporte": "Basquete", "detectada": _agora().isoformat(), "inicio": ini.isoformat(timespec="seconds").replace("+00:00", "Z"), "liga": NOME, "sport_key": SK, "evento_id": f"el{cod}", "jogo": f"{casa} x {fora}",
+             "casa_time": casa, "fora_time": fora, "tipo": "Handicap", "mercado": "spreads", "selecao": sel, "casa": nome, "odd": round(odd, 3), "odd_justa": round(1 / p, 3), "ev": round(ev, 4),
+             "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": 0, "momento": conta, "placar": "", "resultado": "pendente",
+             "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "conta_el": True}
+    return linha, [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
+                   (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + cfg.get('el_gatilho_ev', .03)):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+                   (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]
+
+
 def _marca(dec):
     return next((a for a, b in MARCAS if a - .02 <= dec < b or a == MARCAS[-1][0] <= dec <= b), None)
 
 
-def checar(cfg):
-    """Uma volta do monitor. Nunca devolve alerta para as travas de odd: estes saem direto, em planilha própria."""
+def checar(cfg, avisados=()):
+    """Uma volta do monitor. Com os créditos, devolve [(aposta, mensagem)] para o caminho normal dos alertas; sem eles, os alertas sem preço saem direto, em planilha própria."""
+    import fontes
+    creditos, out = fontes.EL_CREDITOS[0], []
     t, agora = time.monotonic(), _agora()
     for j in agenda():
         cod, ano, ini = j[:3]
@@ -176,6 +254,20 @@ def checar(cfg):
         if dec > MARCAS[-1][1]:
             _FEITAS.add((cod, "fim"))
             continue
+        if creditos:
+            chave, minuto = f"nba|el{cod}|conta", (cod, f"min {int(dec + .02)}")
+            if chave in avisados:
+                _FEITAS.add((cod, "fim"))
+                continue
+            if dec >= MARCAS[0][0] - .02 and minuto not in _FEITAS and abs(pc - pf) < 20:
+                _FEITAS.add(minuto)      # 1 leitura por minuto de jogo
+                x = com_preco(cfg, j, dec, pc, pf)
+                if x:
+                    avisados.append(chave)
+                    _FEITAS.add((cod, "fim"))
+                    out.append(x)
+            _VOLTA[cod] = t + max(20, (MARCAS[0][0] - dec) * 60 - 2)
+            continue
         m = _marca(dec)
         if m and (cod, m) not in _FEITAS:
             _FEITAS.add((cod, m))
@@ -185,3 +277,4 @@ def checar(cfg):
         if prox is None and (cod, MARCAS[-1][0]) in _FEITAS:
             _FEITAS.add((cod, "fim"))
         _VOLTA[cod] = t + max(20, (prox - dec) * 60 - 2) if prox else t + 25
+    return out

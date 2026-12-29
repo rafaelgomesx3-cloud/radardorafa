@@ -390,8 +390,7 @@ def checar(cfg, avisados, por_jogo, liga="nba", sombra_de=None):
     TOT = 4 * QM
     novas = sombra_de or coletor._novas(basquete=True)  # modelo de 30/12: preço justo pela nossa conta, sem Pinnacle
     if novas and liga != "nba":
-        el_vivo.checar(cfg)      # sem odds em fonte nenhuma: alerta com a odd mínima
-        return []
+        return el_vivo.checar(cfg, avisados) or []      # com os créditos grátis, alerta com a odd da casa; sem eles, com a odd mínima
     if sombra_de:
         evs = sombra_de.responder(kambi_url)["events"]
     else:

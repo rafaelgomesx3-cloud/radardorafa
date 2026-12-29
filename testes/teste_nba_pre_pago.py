@@ -103,7 +103,7 @@ class PrePago(unittest.TestCase):
         self.assertTrue(b.called)
 
     def test_conferencia(self):
-        self.assertEqual([x[0] for x in volta._itens()], ["Modelo novo", "API-Football", "balldontlie", "OddsPapi"])
+        self.assertEqual([x[0] for x in volta._itens()], ["Modelo novo", "API-Football", "balldontlie", "OddsPapi", "EuroLeague"])
 
 
 if __name__ == "__main__":

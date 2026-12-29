@@ -123,7 +123,20 @@ def euroliga():
     h = json.loads(analista._get(f"https://live.euroleague.net/api/Header?gamecode={g['gameCode']}&seasoncode=E{g['season']['year']}"))
     p = el_vivo.placar(h)
     exigir(p, "o relógio do jogo não foi entendido")
-    return f"placar do último jogo lido ({p[1]:g} x {p[2]:g})"
+    lido = f"placar do último jogo lido ({p[1]:g} x {p[2]:g})"
+    import bot
+    import fontes
+    import nba_pre
+    if not fontes.EL_CREDITOS[0]:
+        return lido
+    fontes.ODDS_API[0] = True
+    try:
+        _, resta, _ = bot._get("/sports", {"apiKey": nba_pre._chave()})   # não gasta crédito
+    except Exception as e:            # sem a mensagem: ela pode trazer o endereço com a chave
+        raise Falhou(f"{lido}, mas a The Odds API falhou: {type(e).__name__} {getattr(e, 'code', '')}") from None
+    finally:
+        fontes.ODDS_API[0] = False
+    return f"{lido}; restam {resta} créditos da The Odds API"
 
 
 ITENS = [("Modelo novo", modelo, True), ("API-Football", api_football, True), ("balldontlie", balldontlie_, True), ("Pré-jogo da NBA (The Odds API)", pre_nba, False),
@@ -133,7 +146,7 @@ ITENS = [("Modelo novo", modelo, True), ("API-Football", api_football, True), ("
 def _itens():
     """Com "so_fontes_pagas", só as fontes pagas são conferidas."""
     import fontes
-    return [x for x in ITENS if x[2] or not fontes.SO_PAGAS[0] or x[0] == "OddsPapi" and fontes.PRE_NBA[0]]
+    return [x for x in ITENS if x[2] or not fontes.SO_PAGAS[0] or x[0] == "OddsPapi" and fontes.PRE_NBA[0] or x[0] == "EuroLeague" and fontes.EL_CREDITOS[0]]
 
 
 def conferir(antes, itens=None):
