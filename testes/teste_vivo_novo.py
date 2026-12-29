@@ -80,7 +80,7 @@ class Vivo(unittest.TestCase):
         p = aovivo.chance_mais(1, 60, .58)
         self.odds = [odd("Over/Under Line", 2.5, round(1.12 / p, 2), 3.2)]
         al = self.volta()
-        self.assertEqual([(a["selecao"], a["casa"], a["sem_pinnacle"]) for a, _ in al], [("Over 2.5", "", True)])
+        self.assertEqual([(a["selecao"], a["casa"], a["sem_pinnacle"]) for a, _ in al], [("Over 2.5", "bet365", True)])
         self.assertFalse(coletor.RITMO["falha"])                     # a falta da Pinnacle não deixa o monitor lento
         self.assertEqual(self.pedidos.count("odds/live"), 1)
 
@@ -118,7 +118,7 @@ class Vivo(unittest.TestCase):
                 al = [a for a, _ in self.volta() if a["mercado"] == "gols_1t"]
                 # sem valor junto com a casa: só o alerta de qualidade (6+ chutes em liga medida), com a aposta menor; com valor: o over limite normal
                 self.assertEqual([(a["selecao"], a["casa"], a.get("odd_propria"), a.get("qualidade_1t"), a["stake"] == 25) for a in al],
-                                 [("Over 0.5", "", True if sai else None, None if sai else True, not sai)])
+                                 [("Over 0.5", "bet365", True if sai else None, None if sai else True, not sai)])
         self.assertEqual(q, [("gols_1t", aovivo.SO_NOSSA)])
 
     def test_preco_de_antes_do_gol_nao_vale(self):

@@ -317,6 +317,12 @@ def casa_ao_vivo(basquete=False):
     return "Unibet (Kambi)" if not _novas(basquete) else "BetRivers (confira na sua casa)" if basquete else ""
 
 
+def casa_gols():
+    """Casa da odd ao vivo de GOLS (usuário, 29/12/2026: "traga a casa de apostas"). O API-Football não informa: as 16 odds de gols da 1ª noite existem todas na
+    grade de preços da bet365 (8 na da Unibet, 9 na da Pinnacle; 850 jogos gravados). Indício forte, a confirmar com ele num jogo real. Só no site: o Telegram não cita a casa (dele)."""
+    return "bet365" if _novas() else casa_ao_vivo()
+
+
 def _json(url, timeout=25):
     if url.startswith((PIN, KAMBI)) and (f := _novas()) and not f.direta(url):  # nada sai para a Unibet nem para a Pinnacle
         if url not in LIDAS:
