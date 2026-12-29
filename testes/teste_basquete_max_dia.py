@@ -1,5 +1,5 @@
 """Usuário, 29/12/2026: em dia de EuroLeague e NBA, até 7 dicas de pré-jogo no TOTAL (as da escalação contam nas 7).
-É exceção: em dia de uma liga só vale o de sempre, 5 + 2 da escalação."""
+É exceção: em dia de uma liga só são 3 antes da escalação + 2 depois."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import unittest
@@ -37,18 +37,18 @@ class MaxDia(unittest.TestCase):
         self.assertEqual(len(fica), 7)
         self.assertEqual(sum(p["busca"] == "pos_escalacao" for p in fica), 1)
 
-    def test_uma_liga_so_segue_cinco_mais_duas(self):
+    def test_uma_liga_so_tres_antes_e_duas_depois(self):
         plan = [aposta(i, .05, so_nba=True) for i in range(8)] + [aposta(i, .05, "pos_escalacao", so_nba=True) for i in range(8, 12)]
         fica = self.escolher(plan)
-        self.assertEqual((len(fica), sum(p["busca"] == "pos_escalacao" for p in fica)), (7, 2))
-        self.assertEqual(len(self.escolher(plan[:8])), 5)
+        self.assertEqual((len(fica), sum(p["busca"] == "pos_escalacao" for p in fica)), (5, 2))
+        self.assertEqual(len(self.escolher(plan[:8])), 3)
 
     def test_duas_ligas_mesmo_com_dicas_de_uma_so(self):
         plan = [aposta(i, .05, so_nba=True) for i in range(8)]
         euro = "basketball_euroleague"
         self.assertEqual(len(self.escolher(plan, lidas={euro: {"dia": "2026-12-29", "feitas": [{"jogos": [1]}]}})), 7)
         self.assertEqual(len(self.escolher(plan, agenda={euro: (0, [{"commence_time": "2026-12-29T17:45:00Z"}], 0)})), 7)
-        self.assertEqual(len(self.escolher(plan, lidas={euro: {"dia": "2026-12-28", "feitas": [{"jogos": [1]}]}})), 5)
+        self.assertEqual(len(self.escolher(plan, lidas={euro: {"dia": "2026-12-28", "feitas": [{"jogos": [1]}]}})), 3)
 
     def test_e_teto_nao_meta(self):
         self.assertEqual(len(self.escolher([aposta(1, .05), aposta(5, .05)])), 2)
