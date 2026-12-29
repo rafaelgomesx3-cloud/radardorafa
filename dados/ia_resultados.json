@@ -1294,5 +1294,17 @@
  "[[\"2026-12-29\", \"tot\", \"bri\"], \"gols_1t\", \"Under 1.5\"]": {
   "placar": "1 x 1 | 1t: 1 x 1",
   "resultado": "perdeu"
+ },
+ "[[\"2026-12-29\", \"der\", \"she\"], \"gols_1t\", \"Under 0.5\"]": {
+  "placar": "2 x 2 | 1t: 2 x 0",
+  "resultado": "perdeu"
+ },
+ "[[\"2026-12-29\", \"nor\", \"cha\"], \"escanteios\", \"Over 9.5\"]": {
+  "placar": "1 x 0 | escanteios: 14",
+  "resultado": "ganhou"
+ },
+ "[[\"2026-12-29\", \"bur\", \"lin\"], \"escanteios\", \"Over 11.5\"]": {
+  "placar": "1 x 0 | escanteios: 7",
+  "resultado": "perdeu"
  }
 }
