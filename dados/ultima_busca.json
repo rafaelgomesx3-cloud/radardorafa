@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-29T15:02:10.305516+00:00",
+ "atualizado": "2026-12-29T15:17:53.138917+00:00",
  "demo": false,
- "eventos_analisados": 31,
+ "eventos_analisados": 17,
  "esportes": [],
  "apostas": [
   {
@@ -105,30 +105,32 @@
     "elo": [],
     "noticias": [
      "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
-     "[média] [29/12 | Yahoo Sports] Tottenham Hotspur Starting XI vs Brighton: Confirmed Team News and Predicted Lineup",
+     "[média] [29/12 | Yahoo] Tottenham predicted lineup vs. Brighton: Projected XI, team news",
      "[média] [29/12 | Yahoo Sports] Marmoush returns to Tottenham squad but De Zerbi demands he raises his level",
      "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
-     "[alta] [29/12 | BBC] Tottenham v Brighton: Key stats and talking points",
+     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
      "[alta] [28/12 | The New York Times] Omar Marmoush to return to Tottenham squad for Brighton & Hove Albion clash – Roberto De Zerbi - The Athletic",
-     "[média] [29/12 | Yahoo] Tottenham predicted lineup vs. Brighton: Projected XI, team news",
+     "[média] [29/12 | Yahoo Sports] Tottenham Hotspur Starting XI vs Brighton: Confirmed Team News and Predicted Lineup",
      "[alta] [28/12 | BBC] Fabian Hurzeler press conference: Tottenham vs Brighton",
      "[alta] [28/12 | Sky Sports] Alvaro Arbeloa insists 'that's not my team' after Fulham thrashed 4-0 by Brighton as fans call for his sacking",
      "[alta] [28/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out"
     ],
     "parecer": {
      "fatos_chave": [
-      "Tottenham tem 6 titulares defensivos fora (Adarabioyo, Dubravka, Mudryk, Odobert, Savio, Simons) – fonte alta",
-      "Brighton tem ataque potente fora (Mitoma lesionado) mas ainda apresenta xG de 2.21 nos últimos 6 jogos – fonte alta",
-      "Média combinada de escanteios dos dois times é 13.4, acima de 10 – fonte alta"
+      "Brighton tem alta produção ofensiva fora (1.67 gols por jogo, xG 2.21) – fonte: ESPN",
+      "Tottenham tem múltiplas ausências defensivas e de goleiro (Adarabioyo, Dubravka, Mudryk, Odobert, Savio, Simons) – fonte: ESPN",
+      "Brighton luta pelo título (3º com 33 pts, 5 pts do líder) – fonte: ESPN"
      ],
-     "analise": "Tottenham entra em campo enfraquecido defensivamente, enquanto Brighton chega com forte poder ofensivo e necessidade de pontos. Ambos os clubes costumam gerar muitos escanteios, superando a marca de 10. O árbitro tem perfil neutro, sem influenciar o ritmo. O cenário favorece a vitória de Brighton e o over de escanteios.",
+     "analise": "Brighton chega em boa fase ofensiva e precisa de pontos, enquanto Tottenham tem várias ausências defensivas mas joga em casa. O confronto favorece ligeiramente o visitante, mas o número de escanteios pode ser reduzido pela falta de atacantes chave como Mitoma. O árbitro tem perfil padrão, sem impacto significativo.",
      "desfalques": {
       "Tottenham": [
        "T. Adarabioyo",
        "M. Dubravka",
        "M. Mudryk",
+       "Savio"
+      ],
+      "Tottenham Hotspur": [
        "W. Odobert",
-       "Savio",
        "X. Simons"
       ],
       "Brighton": [
@@ -146,21 +148,21 @@
       ]
      },
      "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
-      "superior": "brighton",
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "brighton & hove albion",
       "importancia": "alta"
      },
      "odd_analisada": 2.5,
      "prob_final": 0.441,
      "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Brighton tem boa chance de vitória (EV +10,3%); aposte na odd 2.5",
+     "odd_minima": 0.0,
+     "resumo": "Brighton tem +10% de EV na vitória a 2.5; aposta recomendada.",
      "fato_contra": "",
      "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T15:02:52.677558+00:00",
+    "analisado_em": "2026-12-29T15:18:31.108944+00:00",
     "com_escalacao": false
    }
   },
@@ -253,18 +255,18 @@
      "[alta] [28/12 | BBC] Derby County vs Sheffield United: Championship stats & head-to-head",
      "[alta] [27/12 | BBC] Hearts find a way amid derby bedlam as Hibs' troubles laid bare",
      "[alta] [27/12 | Sky Sports] Hearts vs Hibernian: Jordi Altena curls sensational free-kick to break derby deadlock!",
-     "[alta] [27/12 | Sky Sports] Hearts 1-0 Hibernian: Jordi Altena free-kick earns hosts Edinburgh derby bragging rights",
+     "[média] [29/12 | Yahoo Sports] Barcelona stars share 2027 ambitions as they prepare for crucial Catalan derby: ‘Hoping for more titles and good health’",
      "[alta] [27/12 | ESPN] Sheffield Utd vs. Lincoln City (Jan 9, 2027) Odds and Spread",
      "[alta] [26/12 | ESPN] Sheffield Utd 1-0 Boro (26 Dec, 2026) Team Stats - ESPN (UK)",
      "[alta] [26/12 | ESPN] Sheffield Utd vs. Boro (26 Dec, 2026) Live Score"
     ],
     "parecer": {
      "fatos_chave": [
-      "Derby marca 0,9 gols por jogo em casa e sofre 1,4 (ESPN)",
-      "Sheffield United marca 1,36 gols por jogo fora e sofre 1,55 (ESPN)",
-      "Derby luta contra o rebaixamento enquanto Sheffield persegue vaga nos playoffs (ESPN)"
+      "Derby tem média de 0.9 gols feitos em casa nos últimos 10 jogos (ESPN)",
+      "Sheffield United marca 1.36 gols por jogo fora de casa nos últimos 10 (ESPN)",
+      "Derby tem 3 jogadores ausentes (M. Clarke, P. Agyemang, D. Murkin) sem impacto significativo (ESPN lesões)"
      ],
-     "analise": "Ambas as equipes têm médias de gols acima de 1 por partida e precisam de pontos, o que tende a gerar jogos mais ofensivos. Os desfalques são poucos e não envolvem os principais artilheiros, portanto não reduzem significativamente a capacidade de marcar.",
+     "analise": "Ambas as equipes têm boa produção ofensiva, especialmente o Sheffield fora de casa, o que diminui drasticamente a chance de zero gols. Os desfalques são leves e não alteram esse cenário. O mercado está superestimando a probabilidade de Under 0.5.",
      "desfalques": {
       "Derby": [
        "M. Clarke",
@@ -278,20 +280,20 @@
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "leve",
-      "diferenca_tecnica": "sem dado",
+      "diferenca_tecnica": "media",
       "superior": "sheffield united",
-      "importancia": "alta"
+      "importancia": "media"
      },
      "odd_analisada": 3.25,
-     "prob_final": 0.27,
+     "prob_final": 0.22,
      "veredito": "NAO APOSTAR",
      "odd_minima": 0.0,
-     "resumo": "Probabilidade de 0 gols muito baixa frente às médias ofensivas e à urgência de pontos – não há valor na odd.",
-     "fato_contra": "Médias de gols acima de 1 por jogo de ambos os times e necessidade de pontuar (Derby luta contra rebaixamento; Sheffield persegue vaga nos playoffs) – fonte ESPN",
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "Alta taxa de gols das equipes (Derby 0.9 em casa, Sheffield 1.36 fora) reduz probabilidade de 0 gols – fonte ESPN",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T15:03:16.073609+00:00",
+    "analisado_em": "2026-12-29T15:18:52.202927+00:00",
     "com_escalacao": false
    }
   },
@@ -391,124 +393,16 @@
     "elo": [],
     "noticias": [
      "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
-     "[média] [29/12 | Yahoo Sports] Tottenham Hotspur Starting XI vs Brighton: Confirmed Team News and Predicted Lineup",
+     "[média] [29/12 | Yahoo] Tottenham predicted lineup vs. Brighton: Projected XI, team news",
      "[média] [29/12 | Yahoo Sports] Marmoush returns to Tottenham squad but De Zerbi demands he raises his level",
      "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
-     "[alta] [29/12 | BBC] Tottenham v Brighton: Key stats and talking points",
+     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
      "[alta] [28/12 | The New York Times] Omar Marmoush to return to Tottenham squad for Brighton & Hove Albion clash – Roberto De Zerbi - The Athletic",
-     "[média] [29/12 | Yahoo] Tottenham predicted lineup vs. Brighton: Projected XI, team news",
+     "[média] [29/12 | Yahoo Sports] Tottenham Hotspur Starting XI vs Brighton: Confirmed Team News and Predicted Lineup",
      "[alta] [28/12 | BBC] Fabian Hurzeler press conference: Tottenham vs Brighton",
      "[alta] [28/12 | Sky Sports] Alvaro Arbeloa insists 'that's not my team' after Fulham thrashed 4-0 by Brighton as fans call for his sacking",
      "[alta] [28/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Tottenham tem 6 titulares defensivos fora (Adarabioyo, Dubravka, Mudryk, Odobert, Savio, Simons) – fonte alta",
-      "Brighton tem ataque potente fora (Mitoma lesionado) mas ainda apresenta xG de 2.21 nos últimos 6 jogos – fonte alta",
-      "Média combinada de escanteios dos dois times é 13.4, acima de 10 – fonte alta"
-     ],
-     "analise": "Tottenham entra em campo enfraquecido defensivamente, enquanto Brighton chega com forte poder ofensivo e necessidade de pontos. Ambos os clubes costumam gerar muitos escanteios, superando a marca de 10. O árbitro tem perfil neutro, sem influenciar o ritmo. O cenário favorece a vitória de Brighton e o over de escanteios.",
-     "desfalques": {
-      "Tottenham": [
-       "T. Adarabioyo",
-       "M. Dubravka",
-       "M. Mudryk",
-       "W. Odobert",
-       "Savio",
-       "X. Simons"
-      ],
-      "Brighton": [
-       "L. Dunk",
-       "E. Ferguson",
-       "K. Mitoma",
-       "S. Tzimas",
-       "M. Yalcouye",
-       "Z. Yohanna"
-      ]
-     },
-     "desfalques_principais": {
-      "Brighton": [
-       "K. Mitoma"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
-      "superior": "brighton",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.0,
-     "prob_final": 0.52,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Média de escanteios >10, over 10 a 2.0 tem EV +4%",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T15:02:52.677577+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Memphis Grizzlies x San Antonio Spurs",
-   "inicio": "2026-12-30T01:00:00Z",
-   "casa": "Betway",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718385",
-   "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "San Antonio Spurs",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 219.5",
-   "odd": 2.15,
-   "odd_justa": 2.083,
-   "prob": 0.4801,
-   "ev": 0.0323,
-   "stake": 70.25,
-   "stake_pct": 0.007,
-   "unidades": 0.7,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 219.5": 2.14,
-     "Under 219.5": 1.7353
-    },
-    "prob_justa": {
-     "Over 219.5": 0.4455,
-     "Under 219.5": 0.5545
-    },
-    "melhores": {
-     "Over 219.5": {
-      "odd": 2.15,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 219.5": {
-      "odd": 1.7576,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 222.1,
-     "prob_over_perfil": 0.561
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.4455,
-    "p_modelo": null,
-    "p_final": 0.4455,
-    "ev_ajustado": -0.0422,
-    "selo": "descartada"
+    ]
    }
   },
   {
@@ -606,63 +500,16 @@
     "elo": [],
     "noticias": [
      "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
-     "[média] [29/12 | Yahoo Sports] Tottenham Hotspur Starting XI vs Brighton: Confirmed Team News and Predicted Lineup",
+     "[média] [29/12 | Yahoo] Tottenham predicted lineup vs. Brighton: Projected XI, team news",
      "[média] [29/12 | Yahoo Sports] Marmoush returns to Tottenham squad but De Zerbi demands he raises his level",
      "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
-     "[alta] [29/12 | BBC] Tottenham v Brighton: Key stats and talking points",
+     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
      "[alta] [28/12 | The New York Times] Omar Marmoush to return to Tottenham squad for Brighton & Hove Albion clash – Roberto De Zerbi - The Athletic",
-     "[média] [29/12 | Yahoo] Tottenham predicted lineup vs. Brighton: Projected XI, team news",
+     "[média] [29/12 | Yahoo Sports] Tottenham Hotspur Starting XI vs Brighton: Confirmed Team News and Predicted Lineup",
      "[alta] [28/12 | BBC] Fabian Hurzeler press conference: Tottenham vs Brighton",
      "[alta] [28/12 | Sky Sports] Alvaro Arbeloa insists 'that's not my team' after Fulham thrashed 4-0 by Brighton as fans call for his sacking",
      "[alta] [28/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Tottenham tem 6 titulares defensivos fora (Adarabioyo, Dubravka, Mudryk, Odobert, Savio, Simons) – fonte alta",
-      "Brighton tem ataque potente fora (Mitoma lesionado) mas ainda apresenta xG de 2.21 nos últimos 6 jogos – fonte alta",
-      "Média combinada de escanteios dos dois times é 13.4, acima de 10 – fonte alta"
-     ],
-     "analise": "Tottenham entra em campo enfraquecido defensivamente, enquanto Brighton chega com forte poder ofensivo e necessidade de pontos. Ambos os clubes costumam gerar muitos escanteios, superando a marca de 10. O árbitro tem perfil neutro, sem influenciar o ritmo. O cenário favorece a vitória de Brighton e o over de escanteios.",
-     "desfalques": {
-      "Tottenham": [
-       "T. Adarabioyo",
-       "M. Dubravka",
-       "M. Mudryk",
-       "W. Odobert",
-       "Savio",
-       "X. Simons"
-      ],
-      "Brighton": [
-       "L. Dunk",
-       "E. Ferguson",
-       "K. Mitoma",
-       "S. Tzimas",
-       "M. Yalcouye",
-       "Z. Yohanna"
-      ]
-     },
-     "desfalques_principais": {
-      "Brighton": [
-       "K. Mitoma"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
-      "superior": "brighton",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.22,
-     "prob_final": 0.465,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 10.5 escanteios a 2.22 apresenta EV +3,2%",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T15:02:52.677584+00:00",
-    "com_escalacao": false
+    ]
    }
   },
   {
@@ -751,294 +598,50 @@
     "noticias": [
      "[alta] [29/12 | BBC] Cardiff City news: Lee Riley not hopeful on players returning for Birmingham",
      "[média] [29/12 | Yahoo Sports] PREVIEW | Birmingham City vs Cardiff City: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [28/12 | BBC] Birmingham City: Time for the director of football to show his worth",
      "[alta] [28/12 | BBC] Stowaway cat gives birth after trip from Devon to Birmingham",
-     "[alta] [28/12 | BBC] Birmingham City vs Cardiff City: Championship stats & head-to-head",
+     "[alta] [26/12 | BBC] Blackburn Rovers 0-2 Birmingham City: Blues earn seventh away win to get back on track",
+     "[alta] [26/12 | BBC] Man charged after fatal Christmas Eve stabbing in Birmingham",
      "[alta] [28/12 | BBC] Cardiff wing Elijah Evans scores first URC try against Dragons",
      "[alta] [28/12 | BBC] Dragons celebrate ending their 22-game losing run against Cardiff",
      "[alta] [28/12 | BBC] Cardiff City fan views: A flat performance and lack of depth",
-     "[alta] [27/12 | BBC] Tom Howe: Cardiff hooker given Wales Under-20s captaincy honour",
-     "[alta] [26/12 | BBC] Teddy Williams: Cardiff lock to miss start of Wales' 2027 Six Nations campaign"
+     "[alta] [28/12 | BBC] Birmingham City vs Cardiff City: Championship stats & head-to-head",
+     "[alta] [27/12 | BBC] Tom Howe: Cardiff hooker given Wales Under-20s captaincy honour"
     ],
     "parecer": {
      "fatos_chave": [
-      "Birmingham tem média de 5.1 escanteios em casa (ESPN, alta)",
-      "Cardiff gera 6.0 escanteios em jogos fora (ESPN, alta)",
-      "Ambas as equipes têm dois defensores ausentes (lesões confirmadas, alta)"
+      "Birmingham tem média de 5.1 escanteios a favor em casa e Cardiff cede 6.3 escanteios fora de casa [ESPN]",
+      "Birmingham ocupa a 5ª posição e briga pela ponta da tabela, mantendo alta intensidade ofensiva em casa [ESPN]",
+      "Cardiff possui dois desfalques confirmados (C. Robinson e C. Chambers) sem impacto extremo na rotação principal [BBC/ESPN]"
      ],
-     "analise": "O jogo tende a ter muitos cantos, já que o mandante costuma gerar mais escanteios em casa e o visitante tem boa produção fora. As ausências de defensores de ambos os lados podem abrir mais oportunidades de ataque, elevando a chance de ultrapassar 11.5 cantos.",
+     "analise": "O Birmingham vem forte jogando em casa com média alta de finalizações (15.2 por jogo), enquanto o Cardiff concede muitas oportunidades fora de casa (18.4 chutes sofridos por jogo). A combinação gera um volume considerável de finalizações que se convertem em escanteios. Com o valor da combinada de mercado projetando 43.0% de probabilidade, a odd de 2.40 oferece EV positivo acima da margem mínima estipulada.",
      "desfalques": {
-      "Birmingham": [
-       "E. Laird",
-       "M. Leonard"
-      ],
       "Cardiff": [
        "C. Robinson",
        "C. Chambers"
+      ],
+      "Birmingham": [
+       "E. Laird",
+       "M. Leonard"
       ]
      },
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "leve",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
+      "diferenca_tecnica": "media",
+      "superior": "birmingham city",
       "importancia": "alta"
      },
      "odd_analisada": 2.4,
-     "prob_final": 0.45,
+     "prob_final": 0.43,
      "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Over 11.5 escanteios a 2.4 tem EV +8%, aposta recomendada",
+     "odd_minima": 2.38,
+     "resumo": "Valor presente no Over 11.5 cantos a 2.40 na Betfair com EV positivo de +3.2%.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T15:03:33.680251+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-29T15:20:09.624582+00:00",
     "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Memphis Grizzlies x San Antonio Spurs",
-   "inicio": "2026-12-30T01:00:00Z",
-   "casa": "Betway",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718385",
-   "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "San Antonio Spurs",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 218.5",
-   "odd": 2.05,
-   "odd_justa": 1.988,
-   "prob": 0.503,
-   "ev": 0.0312,
-   "stake": 74.34,
-   "stake_pct": 0.0074,
-   "unidades": 0.74,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 218.5": 2.04,
-     "Under 218.5": 1.8065
-    },
-    "prob_justa": {
-     "Over 218.5": 0.4683,
-     "Under 218.5": 0.5317
-    },
-    "melhores": {
-     "Over 218.5": {
-      "odd": 2.05,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 218.5": {
-      "odd": 1.8333,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 222.1,
-     "prob_over_perfil": 0.584
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.4683,
-    "p_modelo": null,
-    "p_final": 0.4683,
-    "ev_ajustado": -0.0399,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Memphis Grizzlies x San Antonio Spurs",
-   "inicio": "2026-12-30T01:00:00Z",
-   "casa": "Betway",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718385",
-   "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "San Antonio Spurs",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 215.5",
-   "odd": 1.8,
-   "odd_justa": 1.746,
-   "prob": 0.5728,
-   "ev": 0.031,
-   "stake": 96.95,
-   "stake_pct": 0.0097,
-   "unidades": 0.97,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 215.5": 1.7812,
-     "Under 215.5": 2.07
-    },
-    "prob_justa": {
-     "Over 215.5": 0.5392,
-     "Under 215.5": 0.4608
-    },
-    "melhores": {
-     "Over 215.5": {
-      "odd": 1.8,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 215.5": {
-      "odd": 2.1,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 222.1,
-     "prob_over_perfil": 0.6513
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.5392,
-    "p_modelo": null,
-    "p_final": 0.5392,
-    "ev_ajustado": -0.0295,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Portland Trail Blazers x Brooklyn Nets",
-   "inicio": "2026-12-30T03:00:00Z",
-   "casa": "1xBet",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718387",
-   "sport_key": "basketball_nba",
-   "casa_time": "Portland Trail Blazers",
-   "fora_time": "Brooklyn Nets",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 220.5",
-   "odd": 1.9091,
-   "odd_justa": 1.852,
-   "prob": 0.54,
-   "ev": 0.0309,
-   "stake": 85.08,
-   "stake_pct": 0.0085,
-   "unidades": 0.85,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 220.5": 1.813,
-     "Under 220.5": 2.03
-    },
-    "prob_justa": {
-     "Over 220.5": 0.5295,
-     "Under 220.5": 0.4705
-    },
-    "melhores": {
-     "Over 220.5": {
-      "odd": 1.9091,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 220.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 223.3,
-     "prob_over_perfil": 0.5646
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.5295,
-    "p_modelo": null,
-    "p_final": 0.5295,
-    "ev_ajustado": 0.0108,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Sacramento Kings x Philadelphia 76ers",
-   "inicio": "2026-12-30T03:00:00Z",
-   "casa": "1xBet",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718388",
-   "sport_key": "basketball_nba",
-   "casa_time": "Sacramento Kings",
-   "fora_time": "Philadelphia 76ers",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 228.5",
-   "odd": 1.9259,
-   "odd_justa": 1.871,
-   "prob": 0.5344,
-   "ev": 0.0292,
-   "stake": 78.94,
-   "stake_pct": 0.0079,
-   "unidades": 0.79,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 228.5": 1.9346,
-     "Under 228.5": 1.9009
-    },
-    "prob_justa": {
-     "Over 228.5": 0.4954,
-     "Under 228.5": 0.5046
-    },
-    "melhores": {
-     "Over 228.5": {
-      "odd": 1.9709,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 228.5": {
-      "odd": 1.9259,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 224.0,
-     "prob_over_perfil": 0.396
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.5046,
-    "p_modelo": null,
-    "p_final": 0.5046,
-    "ev_ajustado": -0.0282,
-    "selo": "descartada"
    }
   },
   {
@@ -1138,11 +741,11 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Norwich tem média de 4.6 escanteios por jogo em casa (ESPN, alta)",
-      "Charlton gera 3.9 escanteios por jogo como visitante (ESPN, alta)",
-      "Probabilidade de mercado (Shin) 61.6% indica over 9.5 (Bet365, alta)"
+      "Norwich tem média de 4.6 escanteios por jogo em casa (ESPN)",
+      "Charlton tem média de 3.9 escanteios por jogo fora (ESPN)",
+      "Desfalques confirmados: Norwich M. Kvistgaarden, K. McLean; Charlton H. Knibbs, Tyler Bindon, C. Sichenje (ESPN)"
      ],
-     "analise": "Norwich costuma produzir muitos escanteios em casa e tem boa posse, enquanto Charlton costuma ceder escanteios fora. A soma das médias (8.5) está próxima da linha de 9.5, mas o mercado já precifica o over como provável (61,6%). Os poucos desfalques não afetam significativamente a produção de escanteios.",
+     "analise": "Norwich costuma gerar mais escanteios em casa, mas a soma esperada (4.6+3.9≈8.5) fica abaixo da linha de 9.5. Os desfalques de ambos os lados reduzem ainda mais o potencial ofensivo e, consequentemente, a chance de muitos cantos. O mercado está superestimando o Over, resultando em EV negativo.",
      "desfalques": {
       "Norwich": [
        "M. Kvistgaarden",
@@ -1157,20 +760,20 @@
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "leve",
-      "diferenca_tecnica": "sem dado",
+      "diferenca_tecnica": "media",
       "superior": "norwich",
       "importancia": "media"
      },
      "odd_analisada": 1.67,
-     "prob_final": 0.616,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.67,
-     "resumo": "Over 9.5 escanteios a 1.67 tem EV +2.9% – aposta recomendada.",
-     "fato_contra": "",
+     "prob_final": 0.466,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.19,
+     "resumo": "Escanteios Over 9.5 sem valor; estatísticas apontam menos de 9.5 cantos e desfalques reforçam EV negativo.",
+     "fato_contra": "Escanteios esperados ≈8.5 (4.6 Norwich casa + 3.9 Charlton fora) <9.5 – fonte ESPN (alta); desfalques reduzem potencial de cantos – fonte ESPN (alta)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T15:03:51.026875+00:00",
+    "analisado_em": "2026-12-29T15:20:27.358077+00:00",
     "com_escalacao": false
    }
   },
@@ -1262,15 +865,20 @@
      "[alta] [26/12 | Sky Sports] QPR 1-1 Bristol City: Sam Greenwood earns late point for managerless Robins",
      "[média] [26/12 | Yahoo] Bristol City new manager search latest with Louis Carey unclear on state of play after QPR draw",
      "[média] [26/12 | The Telegraph] Oxford manager Aaron Ramsey to hold talks with Bristol City",
-     "[alta] [28/12 | BBC] Stoke City opinion: Can Potters bounce back at Bristol City?"
+     "[alta] [28/12 | BBC] Stoke City opinion: Can Potters bounce back at Bristol City?",
+     "[alta] [28/12 | ESPN] Stoke City 2026-27 Squad",
+     "[alta] [26/12 | BBC] Stoke City 1-2 Wrexham: Broadhead and Ekomie goals earn visitors victory",
+     "[alta] [26/12 | BBC] Stoke City v Wrexham: Championship stats & head-to-head",
+     "[alta] [26/12 | BBC] Wrexham news: Phil Parkinson wants another 'special' Boxing Day game at Stoke City",
+     "[alta] [26/12 | ESPN] Stoke 1-2 Wrexham (26 Dec, 2026) Player Stats - ESPN (UK)"
     ],
     "parecer": {
      "fatos_chave": [
-      "Bristol City sofre 2,0 gols por jogo em casa (ESPN)",
-      "Stoke City marca 1,36 gols por jogo fora (ESPN)",
-      "xG dos últimos 6 jogos: Bristol 0,94 pró/2,17 contra; Stoke 1,45 pró/1,50 contra (football-data.co.uk)"
+      "Stoke sofre 39% dos gols após os 75' (BBC 28/12)",
+      "Bristol City sofre 23% dos gols após os 75' (ESPN)",
+      "Stoke marca 1.36 gols por jogo fora de casa (ESPN)"
      ],
-     "analise": "Ambas as equipes apresentam alta média de gols marcados e sofridos, indicando que o total de gols acima de 1 é provável. Bristol, ainda que em casa, tem defesa vulnerável e precisa pontuar para fugir do rebaixamento, enquanto Stoke busca manter a luta pelo título e costuma marcar fora. O único desfalque (L. Tolaj) não impacta significativamente o ataque. Assim, a probabilidade de menos de 1 gol está bem abaixo da odd oferecida.",
+     "analise": "Bristol City joga em casa, mas tem baixa produção ofensiva (0.73 gols) e alta vulnerabilidade defensiva. Stoke, que luta pelo título, tem boa capacidade de marcar fora e costuma sofrer gols tardios, aumentando a probabilidade de mais de um gol no confronto.",
      "desfalques": {
       "Bristol City": [
        "L. Tolaj"
@@ -1279,204 +887,21 @@
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
-      "diferenca_tecnica": "media",
+      "diferenca_tecnica": "sem dado",
       "superior": "stoke city",
       "importancia": "alta"
      },
      "odd_analisada": 1.98,
-     "prob_final": 0.38,
+     "prob_final": 0.48,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Sem valor nesta odd; probabilidade de menos de 1 gol muito abaixo da oferta",
-     "fato_contra": "Alta média de gols marcados e sofridos por ambas as equipes (ESPN) e xG recentes acima de 1,0 para cada time (football-data.co.uk) indicam probabilidade de Under 1 muito menor que 52,8%",
+     "odd_minima": 0,
+     "resumo": "Under 1 a 1.98 parece sobrevalorizado; risco de gols tardios eleva chance de Over – não apostar.",
+     "fato_contra": "Alta taxa de gols sofridos após 75' (Stoke 39%, Bristol 23%) e média de gols marcados de Stoke fora (1.36) indicam maior chance de Over – fonte ESPN",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T15:04:09.282450+00:00",
+    "analisado_em": "2026-12-29T15:20:46.676266+00:00",
     "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Memphis Grizzlies x San Antonio Spurs",
-   "inicio": "2026-12-30T01:00:00Z",
-   "casa": "Betway",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718385",
-   "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "San Antonio Spurs",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 220.5",
-   "odd": 2.25,
-   "odd_justa": 2.189,
-   "prob": 0.4569,
-   "ev": 0.0279,
-   "stake": 55.89,
-   "stake_pct": 0.0056,
-   "unidades": 0.56,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 220.5": 2.25,
-     "Under 220.5": 1.6667
-    },
-    "prob_justa": {
-     "Over 220.5": 0.4222,
-     "Under 220.5": 0.5778
-    },
-    "melhores": {
-     "Over 220.5": {
-      "odd": 2.25,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 220.5": {
-      "odd": 1.6897,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 222.1,
-     "prob_over_perfil": 0.5377
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.4222,
-    "p_modelo": null,
-    "p_final": 0.4222,
-    "ev_ajustado": -0.05,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Memphis Grizzlies x San Antonio Spurs",
-   "inicio": "2026-12-30T01:00:00Z",
-   "casa": "Betway",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718385",
-   "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "San Antonio Spurs",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 216.5",
-   "odd": 1.8696,
-   "odd_justa": 1.821,
-   "prob": 0.5492,
-   "ev": 0.0267,
-   "stake": 76.75,
-   "stake_pct": 0.0077,
-   "unidades": 0.77,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 216.5": 1.8621,
-     "Under 216.5": 1.9709
-    },
-    "prob_justa": {
-     "Over 216.5": 0.5148,
-     "Under 216.5": 0.4852
-    },
-    "melhores": {
-     "Over 216.5": {
-      "odd": 1.8696,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 216.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 222.1,
-     "prob_over_perfil": 0.6293
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.5148,
-    "p_modelo": null,
-    "p_final": 0.5148,
-    "ev_ajustado": -0.0375,
-    "selo": "descartada"
-   }
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "NBA",
-   "jogo": "Memphis Grizzlies x San Antonio Spurs",
-   "inicio": "2026-12-30T01:00:00Z",
-   "casa": "Betway",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k21718385",
-   "sport_key": "basketball_nba",
-   "casa_time": "Memphis Grizzlies",
-   "fora_time": "San Antonio Spurs",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 217.5",
-   "odd": 1.9524,
-   "odd_justa": 1.902,
-   "prob": 0.5256,
-   "ev": 0.0263,
-   "stake": 68.92,
-   "stake_pct": 0.0069,
-   "unidades": 0.69,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 217.5": 1.9524,
-     "Under 217.5": 1.885
-    },
-    "prob_justa": {
-     "Over 217.5": 0.4908,
-     "Under 217.5": 0.5092
-    },
-    "melhores": {
-     "Over 217.5": {
-      "odd": 1.9524,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 217.5": {
-      "odd": 1.9259,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 222.1,
-     "prob_over_perfil": 0.6068
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.4908,
-    "p_modelo": null,
-    "p_final": 0.4908,
-    "ev_ajustado": -0.0417,
-    "selo": "descartada"
    }
   },
   {
@@ -1579,11 +1004,11 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Árbitro Tim Robinson apita 28.2 faltas por jogo, favorecendo jogo picado e menos tempo de bola rolando [alta]",
-      "Burnley registra média de 9.9 escanteios totais por jogo como mandante [alta]",
-      "Ambas as equipes estão na luta contra o rebaixamento na Championship [alta]"
+      "Árbitro Tim Robinson possui média de 28.2 faltas por jogo (acima da média da liga de 22.1), favorecendo jogo picado [alta - football-data]",
+      "Burnley registra média de 9.9 escanteios totais (5.2 a favor e 4.7 contra) nos jogos em casa [alta - base própria]",
+      "Ambas as equipes lutam diretamente contra o rebaixamento na Championship [alta - ESPN]"
      ],
-     "analise": "Confronto direto na parte inferior da tabela entre Burnley (23º) e Lincoln (19º). O árbitro Tim Robinson possui média alta de faltas (28.2 por jogo), o que costuma truncar a partida e reduzir o ritmo de jogo. O Burnley em casa sustenta média inferior a 10 escanteios totais por partida, mantendo o valor estatístico na linha de Under 10.",
+     "analise": "Burnley e Lincoln enfrentam duelo tenso na parte inferior da tabela, com forte necessidade de pontos de ambos os lados. A arbitragem de Tim Robinson tende a parar muito o jogo com faltas, reduzindo o tempo de bola rolando e a criação de escanteios. O volume de cantos do Burnley em casa corrobora um cenário controlado, mantendo valor no Under 10 cantos.",
      "desfalques": {
       "Burnley": [
        "B. Amos",
@@ -1596,19 +1021,19 @@
      "peso_elenco": {
       "desfalques": "leve",
       "diferenca_tecnica": "pequena",
-      "superior": "",
+      "superior": "burnley",
       "importancia": "alta"
      },
      "odd_analisada": 1.98,
      "prob_final": 0.519,
      "veredito": "APOSTAR",
      "odd_minima": 1.97,
-     "resumo": "Valor presente no Under 10 escanteios com EV+ de 2.7% impulsionado pelo perfil picado do árbitro.",
+     "resumo": "EV positivo de +2,5% no Under 10 escanteios, sustentado por jogo picado do árbitro e números do Burnley.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-29T15:05:13.398425+00:00",
+    "ia": "Gemini (gemini-3.5-flash)",
+    "analisado_em": "2026-12-29T15:21:32.974659+00:00",
     "com_escalacao": false
    }
   },
@@ -1675,10 +1100,10 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-29T15:02:10.315836+00:00",
+  "rodou": "2026-12-29T15:17:53.150967+00:00",
   "revisao": false,
-  "analisadas": 8,
+  "analisadas": 6,
   "confirmadas": 9,
-  "descartadas": 8
+  "descartadas": 0
  }
 }
