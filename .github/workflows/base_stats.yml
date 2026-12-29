@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "20 8 * * *"   # 05:20 (Brasília): depois do último jogo da NBA e antes da busca das 6h
   workflow_dispatch:
+    inputs:
+      agora:
+        description: "Roda mesmo com os robôs em pausa (pedido de volta.py)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,7 +47,7 @@ jobs:
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
           RESEND_KEY: ${{ secrets.RESEND_KEY }}         # e-mail só ao dono (aviso_dono.py)
           AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
-        run: python base_stats.py
+        run: python base_stats.py ${{ inputs.agora && '--agora' || '' }}
       - name: Guardar no privado
         if: always() && steps.m.outputs.novo == 'true'
         run: |

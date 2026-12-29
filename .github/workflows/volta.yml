@@ -1,0 +1,58 @@
+# Conferência automática da volta (volta.py): os robôs só saem da pausa se as fontes novas responderem de verdade.
+name: Conferência da volta
+
+on:
+  schedule:
+    - cron: "10,30,50 11 30 12 *"   # 30/12 às 8h10, 8h30 e 8h50 (Brasília); o GitHub costuma atrasar
+    - cron: "10,40 12-23 30 12 *"   # se não passou, tenta de novo até a noite
+  workflow_dispatch:
+    inputs:
+      liberar:
+        description: "O dono mandou voltar mesmo com falha"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write   # pede o monitor e a base de stats
+
+concurrency:
+  group: volta
+  cancel-in-progress: false
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet penaltyblog pypdf
+      - name: Conferir as fontes
+        id: v
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          RESEND_KEY: ${{ secrets.RESEND_KEY }}         # e-mail só ao dono (aviso_dono.py)
+          AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
+        run: python volta.py ${{ inputs.liberar && '--liberar' || '' }}
+      - name: Guardar o resultado
+        run: |
+          [ -f dados/volta.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git add -f dados/volta.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Conferência da volta [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 4; done; echo "ERRO: não gravou"; exit 1
+      - name: Religar
+        if: steps.v.outputs.passou == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python volta.py --religar

@@ -544,7 +544,7 @@ def main():
 
 if __name__ == "__main__":
     import pausa
-    if pausa.resta():
+    if pausa.resta() and "--agora" not in sys.argv:  # volta.py pede a base antes de os robôs voltarem
         sys.exit(print("robôs em pausa programada: base de stats não atualizada"))
     espn.INTERVALO[0] = 0.4  # baixa muito de uma vez: mais devagar
     main()
