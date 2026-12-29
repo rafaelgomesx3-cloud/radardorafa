@@ -29,7 +29,7 @@ def modelo():
     import espn
     exigir(coletor._novas() and espn.desligada(), "o modelo novo não está ligado no config")
     import fontes
-    return "ligado: só API-Football e balldontlie; fontes grátis desligadas" if fontes.SO_PAGAS[0] else "ligado: nada vai para Unibet, Pinnacle ou ESPN"
+    return "ligado: só API-Football e balldontlie, e o OddsPapi no pré-jogo da NBA" if fontes.SO_PAGAS[0] else "ligado: nada vai para Unibet, Pinnacle ou ESPN"
 
 
 def api_football():
@@ -96,7 +96,9 @@ def pre_nba():
 
 def oddspapi_():
     import oddspapi
+    oddspapi.LIBERADO[0] = True
     s = next((x for x in (oddspapi._get("account") or {}).get("subscriptions") or [] if x.get("is_active")), None)
+    oddspapi.LIBERADO[0] = False
     exigir(s, "a conta não respondeu")
     return f"restam {int(s.get('request_limit') or 0) - int(s.get('request_count') or 0)} consultas no mês"
 
@@ -131,7 +133,7 @@ ITENS = [("Modelo novo", modelo, True), ("API-Football", api_football, True), ("
 def _itens():
     """Com "so_fontes_pagas", só as fontes pagas são conferidas."""
     import fontes
-    return [x for x in ITENS if x[2] or not fontes.SO_PAGAS[0]]
+    return [x for x in ITENS if x[2] or not fontes.SO_PAGAS[0] or x[0] == "OddsPapi" and fontes.PRE_NBA[0]]
 
 
 def conferir(antes, itens=None):

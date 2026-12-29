@@ -17,9 +17,10 @@ LIGADO = [False]
 # BASQUETE NO MODELO ATUAL (pedido do usuário, 29/12/2026; config "basquete_atual"): NBA e EuroLeague seguem com a Unibet contra a Pinnacle, no pré e ao vivo, porque a regra
 # atual dá lucro e o modelo novo ainda não provou ser melhor. O resto (futebol, tênis, ESPN) segue o modelo novo. O modelo novo da NBA só anota (sombra_nba.py).
 BASQ_ATUAL = [False]
-# SÓ FONTE PAGA (pedido do usuário, 29/12/2026: "não quero mais usar API grátis"; config "so_fontes_pagas"): futebol = API-Football, NBA ao vivo = balldontlie. Sem elas não há
-# preço para o pré-jogo do basquete nem para a EuroLeague: os dois param. Desligadas: Unibet, Pinnacle, ESPN, The Odds API, OddsPapi, SportsAPI, sites da NBA e da EuroLeague.
+# SÓ FONTE PAGA (pedido do usuário, 29/12/2026: "não quero mais usar API grátis"; config "so_fontes_pagas"): futebol = API-Football, NBA ao vivo = balldontlie. Nenhuma das duas
+# cobre a EuroLeague, que para. Desligadas: Unibet, Pinnacle, ESPN, The Odds API, OddsPapi, SportsAPI, sites da NBA e da EuroLeague.
 SO_PAGAS = [False]
+PRE_NBA = [False]                 # exceção pedida por ele no mesmo dia: o pré-jogo da NBA usa o OddsPapi (Pinnacle) com a balldontlie (casas). Só nba_pre.py pode consultar
 _CORTADAS = re.compile(r"^https?://[^/]*(?:the-odds-api\.com|oddspapi\.io|sportsapi\.com\.br|euroleague\.net|nba\.com|pinnacle\.com|kambicdn\.com|espn\.com)(?:[/:?]|$)")
 JOGOS_BASQ = set()                # ids da Unibet que são jogos de basquete: só eles podem ser lidos direto
 VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 28, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
@@ -40,8 +41,10 @@ def ligar(cfg):
     LIGADO[0] = cfg.get("fontes_diretas", True) is False
     SO_PAGAS[0] = LIGADO[0] and bool(cfg.get("so_fontes_pagas", False))
     BASQ_ATUAL[0] = LIGADO[0] and not SO_PAGAS[0] and bool(cfg.get("basquete_atual", False))
+    PRE_NBA[0] = SO_PAGAS[0] and bool(cfg.get("nba_pre_oddspapi", False))
     if SO_PAGAS[0]:
         cfg["aovivo_euroleague"] = False
+        nba_pre.IDADE_MAX[0] = 60 * cfg.get("nba_pre_idade_max_min", 60)
     if LIGADO[0]:
         balldontlie.POR_MINUTO = cfg.get("balldontlie_por_minuto", 5)  # teste de 7 dias: 5; plano pago: 600
         # NBA com a bola rolando: 4% rende mais que 6% e dá 30% mais apostas em 742 jogos (backtest/margem_basquete.py; ok do usuário em 28/12/2026)

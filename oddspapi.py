@@ -35,10 +35,13 @@ def _ini(t):
     return datetime.fromisoformat(t.replace("Z", "+00:00"))
 
 
+LIBERADO = [False]        # com "so_fontes_pagas", só o pré-jogo da NBA consulta (nba_pre.py)
+
+
 def _get(caminho, **p):
     """Resposta da API ou None. O endereço leva a chave: nunca aparece no log."""
     import fontes
-    if fontes.SO_PAGAS[0]:
+    if fontes.SO_PAGAS[0] and not LIBERADO[0]:
         return None
     p["apiKey"] = os.environ.get("ODDSPAPI_KEY", "").strip()
     req = urllib.request.Request(f"{API}/{caminho}?{urllib.parse.urlencode(p, safe=',')}",

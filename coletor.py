@@ -1035,7 +1035,10 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             continue
         except Exception as e:
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
-                if isinstance(e, EmDescanso) and "Unibet em descanso: coleta incompleta" not in erros:
+                if _novas():  # modelo novo: diz qual liga ficou sem fonte, e as apostas já publicadas dela continuam na lista
+                    erros.append(f"{nome}: fonte sem resposta agora")
+                    SEM_REFERENCIA.add(nome)
+                elif isinstance(e, EmDescanso) and "Unibet em descanso: coleta incompleta" not in erros:
                     erros.append("Unibet em descanso: coleta incompleta")
                 AGENDA_COMPLETA = False  # 404 da Kambi não marca a liga da Pinnacle como parada (os favoritos consultam a Pinnacle)
             continue  # liga sem jogos na Kambi agora (fora de temporada) ou caminho mudou

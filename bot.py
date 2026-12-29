@@ -510,7 +510,7 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
     preço da Pinnacle RENOVADO (a cópia dela pode ter até 15 min e ser anterior à escalação), procura valor na Unibet com as
     mesmas regras do pré-jogo. Sem lista ou sem preço novo até 7 min antes do jogo, não indica nada. Só site."""
     import fontes
-    if not cfg.get("nba_pos_escalacao", True) or fontes.SO_PAGAS[0]:  # sem preço de antes do jogo
+    if not cfg.get("nba_pos_escalacao", True) or fontes.SO_PAGAS[0] and not fontes.PRE_NBA[0]:  # sem preço de antes do jogo
         return 0
     import analista
     import coletor
@@ -533,6 +533,9 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
     url, maxima = f"{coletor.PIN}/leagues/{pin_id}/markets/straight", cfg.get("nba_pos_escalacao_idade_seg", 180)
     fresco = lambda: bool(novas) or coletor.IDADE.get(url) is not None and coletor.IDADE[url] <= maxima
     while True:
+        if fontes.SO_PAGAS[0]:   # sem o site da NBA: valem os desfalques da balldontlie, que a análise lê
+            prontos = jogos
+            break
         try:
             analista._LISTA_NBA.clear()
             lista = analista.lista_nba(jogos[0]["start"])

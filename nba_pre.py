@@ -32,6 +32,13 @@ _ini = lambda t: datetime.fromisoformat(t.replace("Z", "+00:00"))
 _z = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+# SÓ FONTES PAGAS + ODDSPAPI (pedido do usuário, 29/12/2026: "NBA pré-jogo usa o balldontlie e o OddsPapi"): a Pinnacle vem do OddsPapi (1 consulta traz a liga, com as linhas
+# alternativas) e as casas vêm da balldontlie. As mesmas 4 leituras por dia. São as odds dos EUA destas casas: a pessoa confere na dela.
+CASAS_BDL = {"bet365": "bet365 (EUA)", "betmgm": "BetMGM (EUA)", "betway": "Betway (EUA)", "betrivers": "BetRivers (EUA)"}
+IDADE_MAX = [3600]                # segundos desde que a casa mexeu na odd
+_dormir = time.sleep
+
+
 def _agora():
     return datetime.now(timezone.utc)
 
@@ -67,7 +74,7 @@ def agenda(sk):
     """Jogos que ainda não começaram (grátis)."""
     import fontes
     if fontes.SO_PAGAS[0]:
-        raise coletor.SemLeitura("pré-jogo do basquete sem fonte paga")
+        return _agenda_bdl(sk)
     c = _AGENDA.get(sk)
     if not c or time.monotonic() - c[0] > 1800:
         if not _chave():
@@ -78,6 +85,91 @@ def agenda(sk):
             raise coletor.EmDescanso(f"agenda da The Odds API: {type(e).__name__} {getattr(e, 'code', '')}") from None
         c = _AGENDA[sk] = (time.monotonic(), r, int(float(resta or 0)))
     return [e for e in c[1] if _ini(e["commence_time"]) > _agora()]
+
+
+def _bdl(caminho):
+    """Lista completa da balldontlie. O monitor usa a mesma chave: se o minuto estiver cheio, espera e tenta de novo (só o robô chega aqui)."""
+    import balldontlie
+    for k in range(3):
+        d = balldontlie.tudo(caminho)
+        if d is not None:
+            return d
+        if k < 2:
+            _dormir(25)
+    raise coletor.EmDescanso("balldontlie sem resposta agora")
+
+
+def _agenda_bdl(sk):
+    import fontes
+    if sk != "basketball_nba" or not fontes.PRE_NBA[0]:
+        raise coletor.SemLeitura("pré-jogo desta liga sem fonte")
+    c = _AGENDA.get(sk)
+    if not c or time.monotonic() - c[0] > 1800:
+        js = _bdl(f"/v1/games?dates[]={_agora() - timedelta(hours=9):%Y-%m-%d}")
+        c = _AGENDA[sk] = (time.monotonic(), [{"id": j["id"], "commence_time": j["datetime"], "home_team": j["home_team"]["full_name"], "away_team": j["visitor_team"]["full_name"]}
+                                              for j in js if j.get("datetime")], 0)
+    return [e for e in c[1] if _ini(e["commence_time"]) > _agora()]
+
+
+def casas_bdl(itens, agora):
+    """{id do jogo: {casa: {"totals", "spreads"}}} dos itens de /v2/odds. Odd parada há mais de IDADE_MAX, ou sem hora, fica fora: preço velho cria valor falso."""
+    import ponte
+    out, velhas = {}, 0
+    for x in itens:
+        if x.get("vendor") not in CASAS_BDL:
+            continue
+        idade = ponte.idade_odds({"atualizada": x.get("updated_at")}, agora)
+        if idade is None or idade > IDADE_MAX[0]:
+            velhas += 1
+            continue
+        m = {"totals": {}, "spreads": {}}
+        for t in [x] + list(x.get("alternate_totals") or []):
+            l, o, u = ponte._num(t.get("total_value")), ponte._dec(t.get("total_over_odds")), ponte._dec(t.get("total_under_odds"))
+            if l and o and u:
+                m["totals"].setdefault(l, {"over": o, "under": u})
+        for t in [x] + list(x.get("alternate_spreads") or []):
+            l, h, a = ponte._num(t.get("spread_home_value")), ponte._dec(t.get("spread_home_odds")), ponte._dec(t.get("spread_away_odds"))
+            if l is not None and h and a:
+                m["spreads"].setdefault(l + 0.0, {"home": h, "away": a})
+        if m["totals"] or m["spreads"]:
+            out.setdefault(x["game_id"], {})[CASAS_BDL[x["vendor"]]] = m
+    if velhas:
+        print(f"pré-jogo da NBA: {velhas} preço(s) de casa parados há mais de {IDADE_MAX[0] // 60:.0f} min, não usados", flush=True)
+    return out
+
+
+def _leitura_bdl(sk, v, agora):
+    """Primeiro as casas (não gastam cota do mês); só com elas na mão vai 1 consulta ao OddsPapi."""
+    import os
+
+    import oddspapi
+    from analista import casar
+    alvo = {e["id"]: e for e in agenda(sk) if e["id"] in v[1]}
+    casas = casas_bdl(_bdl("/v2/odds?" + "&".join(f"game_ids[]={i}" for i in alvo) + "&include_alternates=true"), agora)
+    if not casas:
+        raise coletor.SemLeitura("balldontlie sem odds das casas agora")
+    if not os.environ.get("ODDSPAPI_KEY", "").strip():
+        raise coletor.SemLeitura("sem a chave do OddsPapi")
+    d = _ler()
+    fs = feitas(d, sk, agora) + [{"tipo": v[0], "em": agora.isoformat(timespec="seconds"), "jogos": v[1]}]
+    d[sk] = {"dia": _dia(agora), "feitas": fs}
+    _gravar(d)                    # antes da resposta: consulta com erro também pode ser cobrada, e não se repete
+    oddspapi.LIBERADO[0] = True
+    try:
+        pins = _alternativas(sk, d)
+    finally:
+        oddspapi.LIBERADO[0] = False
+    jogos = {}
+    for i, e in alvo.items():
+        for (casa, fora, ini), m in pins.items():
+            if abs((_ini(ini) - _ini(e["commence_time"])).total_seconds()) <= 3 * 3600 and casar(e["home_team"], [casa], .6) and casar(e["away_team"], [fora], .6):
+                jogos[i] = ({**m, "casa": e["home_team"], "fora": e["away_team"], "inicio": e["commence_time"]}, casas.get(i, {}))
+                break
+    fs[-1]["lidos"] = len(jogos)
+    _gravar(d)
+    _LEIT[sk] = (time.monotonic(), jogos)
+    print(f"pré-jogo da NBA: leitura '{v[0]}', {len(jogos)} de {len(alvo)} jogo(s) com a Pinnacle (OddsPapi); casas: {', '.join(sorted({c for x in casas.values() for c in x}))}", flush=True)
+    return jogos
 
 
 def faixas(jogos, n):
@@ -152,6 +244,9 @@ def leitura(sk):
     v = vez(sk, MODO[0], agora) if MODO[0] else None
     if not v:
         raise coletor.SemLeitura("fora da vez")
+    import fontes
+    if fontes.SO_PAGAS[0]:
+        return _leitura_bdl(sk, v, agora)
     if _AGENDA[sk][2] < CUSTO:
         print(f"pré-jogo {sk}: créditos da The Odds API acabaram", flush=True)
         raise coletor.SemLeitura("sem créditos")
@@ -186,7 +281,10 @@ def leitura(sk):
 
 def proximos(sk):
     """Lista de jogos no formato da Kambi. Só sai se houver leitura: jogo sem preço não serve para nada."""
+    import fontes
     import ponte
+    if fontes.SO_PAGAS[0] and not MODO[0] and sk not in _LEIT:
+        raise coletor.SemLeitura("só o robô do pré-jogo lê")   # o monitor não gasta nem a agenda
     if not agenda(sk):
         return []
     lidos = leitura(sk)
