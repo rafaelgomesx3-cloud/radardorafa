@@ -1,9 +1,10 @@
 {
  "dia": "2026-12-28",
- "usadas": 2,
+ "usadas": 3,
  "futebol": 1,
  "jogos": {
-  "k1028239229": 1
+  "k1028239229": 1,
+  "k1028754263": 1
  },
  "log": [
   {
@@ -1251,6 +1252,19 @@
    "ev_velho": 0.0459,
    "idade_velha": 329,
    "ev_novo": 0.2338,
+   "idade_nova": 11,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-29T01:29:42",
+   "esporte": "Basquete",
+   "jogo": "Boston Celtics x Cleveland Cavaliers",
+   "mercado": "spreads",
+   "selecao": "Cleveland Cavaliers +12.5",
+   "odd": 1.94,
+   "ev_velho": 0.1247,
+   "idade_velha": 890,
+   "ev_novo": -0.0489,
    "idade_nova": 11,
    "alertou": false
   }
