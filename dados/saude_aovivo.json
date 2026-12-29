@@ -272,7 +272,7 @@
  },
  "2026-12-29": {
   "balldontlie": {
-   "ok": 437,
+   "ok": 457,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -293,7 +293,8 @@
     "lista tênis": 1
    },
    "alertas": {
-    "Basquete, preço novo": 2
+    "Basquete, preço novo": 2,
+    "Futebol, sem Pinnacle": 1
    }
   },
   "Pinnacle": {
@@ -321,20 +322,20 @@
    "poupadas": 0
   },
   "API-Football": {
-   "ok": 370,
+   "ok": 423,
    "recusas": 18,
    "falhas": 0,
    "poupadas": 24,
    "tipos": {
-    "fixtures": 211,
-    "odds": 58,
-    "odds/live": 99,
+    "fixtures": 248,
+    "odds": 60,
+    "odds/live": 113,
     "standings": 2
    },
    "ultima": "29/12 11:10 plan"
   },
   "EuroLeague (site oficial)": {
-   "ok": 40,
+   "ok": 51,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
