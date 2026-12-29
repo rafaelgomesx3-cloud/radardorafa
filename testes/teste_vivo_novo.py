@@ -103,6 +103,21 @@ class Vivo(unittest.TestCase):
                     self.assertEqual([(a["selecao"], a["odd_propria"]) for a, _ in al], [("Over 1.5", True)])
                     self.assertGreaterEqual(al[0][0]["ev"], .03)
 
+    def test_limite_do_primeiro_tempo(self):
+        """A odd do 1º tempo vem do API-Football e precisa concordar com a nossa conta."""
+        p, q = aovivo.chance_1t(25, .58), []
+        with mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append((l["mercado"], m))):
+            for x, under, sai in ((1.07, 1.75, 0), (1.14, 1.75, 1)):
+                aovivo.HIST.clear()
+                self.avisados = []
+                self.jogo(15, gols=(0, 0), chutes=(1, 1), no_gol=(0, 0), cantos=(0, 0))
+                self.volta()
+                self.jogo(25, gols=(0, 0), chutes=(6, 4), no_gol=(3, 1), cantos=(0, 0))
+                self.odds = [odd("Over/Under Line (1st Half)", 0.5, round(x / p, 2), under)]
+                al = [a for a, _ in self.volta() if a["mercado"] == "gols_1t"]
+                self.assertEqual([(a["selecao"], a["casa"], a["odd_propria"]) for a in al], [("Over 0.5", "API-Football (confira na sua casa)", True)] * sai)
+        self.assertEqual(q, [("gols_1t", aovivo.SO_NOSSA)])
+
     def test_preco_de_antes_do_gol_nao_vale(self):
         self.jogo(50)
         self.volta()

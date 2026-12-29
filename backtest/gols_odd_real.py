@@ -104,7 +104,7 @@ def medir():
              ("Over, pressão, só a nossa 5%+", "g", "Over", "nossa", press, 12, 80, .05), ("   mesma, 12 a 45'", "g", "Over", "nossa", press, 12, 43, .05), ("   mesma, 48 a 69'", "g", "Over", "nossa", press, 48, 69, .05),
              ("Over limite 70 a 80', 5+ chutes, só a nossa 5%+", "g", "Over", "nossa", lambda x: livre(x) and x[5] >= 5, 70, 80, .05),
              ("Over, favorito perdendo por 1 ou 2, só a nossa 5%+", "g", "Over", "nossa", lambda x: x[6] in (-1, -2), 12, 80, .05),
-             ("Over limite 1º tempo 15 a 33', 5+ chutes, 5%+", "g1", "Over", "nossa", lambda x: livre(x) and x[5] >= 5, 15, 33, .05), ("   sem olhar chutes", "g1", "Over", "nossa", livre, 15, 33, .05),
+             ("Over limite 1º tempo 15 a 33', 5+ chutes, 5%+", "g1", "Over", "nossa", lambda x: livre(x) and x[5] >= 5, 15, 33, .05), ("   nossa+casa 3%+, 5+ chutes", "g1", "Over", "mista", lambda x: livre(x) and x[5] >= 5, 15, 33, .03), ("   nossa+casa 3%+, sem olhar chutes", "g1", "Over", "mista", livre, 15, 33, .03), ("   sem olhar chutes", "g1", "Over", "nossa", livre, 15, 33, .05),
              ("Under, jogo morno (até 2 chutes), nossa+casa 3%+ (regra)", "g", "Under", "mista", lambda x: abs(x[2] - x[3]) <= 1 and x[5] <= 2, 12, 80, .03)]
     for casa in CASAS:
         print(f"\n=== {casa}")

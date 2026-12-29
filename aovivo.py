@@ -1527,16 +1527,25 @@ def _limite_1t(cfg, d, fav, avisados):
         if not o25 or not 0 < o25 < 1 or not intensidade_forte(cfg, mom):
             continue
         p, linha, minimo = chance_1t(minuto, o25), gc + gf + 0.5, cfg.get("sem_pinnacle_ev", 0.05)
+        propria, novas = p, coletor._novas()
         k = kambi_totais_ao_vivo(ev["id"])["gols_1t"].get(linha) or {}
         odd = k.get("Over", 0)
-        if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or not minimo <= p * odd - 1 <= cfg.get("ev_maximo", 0.15):
+        if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5):
+            continue
+        if novas:  # modelo de 30/12: a mesma regra dos outros Overs, nossa conta junto com a odd da casa (pedido do usuário, 28/12/2026)
+            p, minimo = odd_propria.mista(p, odd, k["Under"]), cfg.get("odd_propria_ev", 0.03)
+        if not minimo <= p * odd - 1 <= cfg.get("ev_maximo", 0.15):
+            if novas and cfg.get("sem_pinnacle_ev", 0.05) <= propria * odd - 1 <= cfg.get("ev_maximo", 0.15):
+                quase(avisados, f"{chave}|so_nossa", _linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, propria, propria * odd - 1, minuto, gc, gf, mom), SO_NOSSA)
             continue
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)
         reg = _linha(c2, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, p, p * odd - 1, minuto, gc, gf, mom)
-        reg.update(idade_justa=None, sem_pinnacle=True, limite_1t=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(p, 4))
+        reg.update(idade_justa=None, sem_pinnacle=True, limite_1t=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(propria, 4))
+        if novas:
+            reg["odd_propria"] = True
         out.append((reg, _msg(c2, "⏱️ Over limite do 1º tempo", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols SÓ NO 1º TEMPO", odd, p, p * odd - 1,
                               "intensidade muito forte; " + _motivo_mom(mom, "Over"))
-                    + [(f"🧮 Pela nossa conta: chance {p:.0%}, odd mínima {(1 + minimo) / p:.2f}. Aposta reduzida", False)]))
+                    + [(f"🧮 {'Nossa conta junto com a odd da casa' if novas else 'Pela nossa conta'}: chance {p:.0%}, odd mínima {(1 + minimo) / p:.2f}. Aposta reduzida", False)]))
         avisados.append(chave)
     return out
 
