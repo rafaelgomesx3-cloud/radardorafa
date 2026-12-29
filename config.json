@@ -257,6 +257,7 @@
   "apostado_max_dia": 0.3,
   "exposicao_aovivo_dia": 0.08,
   "tenis_ativo": true,
+  "tenis_ativo_novo": false,
   "tenis_vigia_seg": 10800,
   "tenis_ev_minimo": 0.04,
   "tenis_ev_desajustada": 0.1,
@@ -287,6 +288,7 @@
   "agenda_duvida_seg": 300,
   "basquete_mesmo_tipo_ev": 0.02,
   "basquete_max_dia": 5,
+  "futebol_max_dia": 7,
   "linhas_max_por_aposta": 2,
   "linhas_max_mercados": ["spreads", "gols_time", "gols_1t", "spreads_1t"],
   "linhas_max_esportes": [

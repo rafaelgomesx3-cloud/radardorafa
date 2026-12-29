@@ -32,6 +32,7 @@ def ligar(cfg):
     if LIGADO[0]:
         balldontlie.POR_MINUTO = cfg.get("balldontlie_por_minuto", 5)  # teste de 7 dias: 5; plano pago: 600
         # NBA com a bola rolando: 4% rende mais que 6% e dá 30% mais apostas em 742 jogos (backtest/margem_basquete.py; ok do usuário em 28/12/2026)
+        cfg["tenis_ativo"] = bool(cfg.get("tenis_ativo_novo", False))  # odds do tênis só vinham da Unibet e da Pinnacle: em pausa
         cfg["nba_ev_rolando"] = cfg.get("nba_ev_rolando_novo", 0.04)
 
 

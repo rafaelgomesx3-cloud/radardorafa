@@ -1026,10 +1026,16 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
 ESTAT = {"finalizacoes": "totalShots", "chutes_gol": "shotsOnTarget", "escanteios": "wonCorners"}
 
 
-def _euroleague_jogos():
+_EL_COPIA = {}   # temporada -> (relógio, jogos): a conferência dos resultados pede a mesma tabela uma vez por aposta
+
+
+def _euroleague_jogos(vale=600):
     hoje = datetime.now(timezone.utc)
     ano = hoje.year if hoje.month >= 8 else hoje.year - 1
-    return json.loads(_get(f"https://api-live.euroleague.net/v2/competitions/E/seasons/E{ano}/games"))["data"]
+    c = _EL_COPIA.get(ano)
+    if not c or time.monotonic() - c[0] > vale:
+        c = _EL_COPIA[ano] = (time.monotonic(), json.loads(_get(f"https://api-live.euroleague.net/v2/competitions/E/seasons/E{ano}/games"))["data"])
+    return c[1]
 
 
 def _euroleague_jogo(casa, fora, inicio):

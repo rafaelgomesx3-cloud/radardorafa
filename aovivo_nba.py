@@ -31,6 +31,7 @@ import espn
 import sincronia
 import sombra_espn
 import sem_preco
+import el_vivo
 import turno
 
 LIGA_PIN = 487
@@ -356,6 +357,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     TOT = 4 * QM
     novas = coletor._novas()  # modelo de 30/12: preço justo pela nossa conta, sem Pinnacle
     if novas and liga != "nba":
+        el_vivo.checar(cfg)      # sem odds em fonte nenhuma: alerta com a odd mínima
         return []
     if sincronia.lista_vazia(kambi_url) or agenda.pular_basquete(cfg, f"basketball/{liga}"):
         return []

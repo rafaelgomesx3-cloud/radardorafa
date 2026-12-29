@@ -1,0 +1,153 @@
+"""EuroLeague do modelo de 30/12: placar do site oficial, alerta com odd mínima aos 30' e dos 33 aos 37', poucas consultas; tênis em pausa e teto do futebol."""
+import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import json
+import tempfile
+import time
+import unittest
+import urllib.error
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import analista
+import aovivo_nba
+import bot
+import coletor
+import el_vivo as e
+import fontes
+import linha_pre
+import nba_perfil
+import sem_preco
+
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False}
+CASA, FORA = "Real Madrid", "Dubai Basketball"
+
+
+def cab(minuto, a, b, **mais):
+    s = round(minuto * 60)
+    r = (600 - s % 600) % 600
+    return {"Live": True, "GameTime": f"{s // 60:02d}:{s % 60:02d}", "RemainingPartialTime": f"{r // 60:02d}:{r % 60:02d}", "ScoreA": str(a), "ScoreB": str(b), **mais}
+
+
+class Euro(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        e._AGENDA.update(t=-1e9, jogos=[])
+        e._EST.update(falhas=0, ate=0.0)
+        e._VOLTA.clear()
+        e._FEITAS.clear()
+        fontes.ligar(CFG)
+        self.addCleanup(fontes.LIGADO.__setitem__, 0, False)
+        self.ini, self.relogio = datetime.now(timezone.utc) - timedelta(minutes=80), 1000.0
+        self.resp, self.lidas, self.msgs = cab(30, 61, 58), [], []
+        jogo = {"gameCode": 195, "season": {"year": 2026}, "utcDate": f"{self.ini:%Y-%m-%dT%H:%M:%SZ}", "played": False, "local": {"club": {"name": CASA}}, "road": {"club": {"name": FORA}}}
+        for m in (mock.patch.object(analista, "_euroleague_jogos", lambda: [jogo]), mock.patch.object(analista, "_get", self.ler), mock.patch.object(sem_preco, "ARQ", Path(tmp.name) / "sp.json"),
+                  mock.patch.object(nba_perfil, "esperado_time", lambda *a, **k: 20.0), mock.patch.object(linha_pre, "forca", lambda c, f: 6.0), mock.patch.object(e.time, "monotonic", lambda: self.relogio),
+                  mock.patch.object(bot, "enviar", lambda c, l, push=None: self.msgs.append("\n".join(x for x, _ in l)))):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def ler(self, url, *a):
+        self.lidas.append(url)
+        if isinstance(self.resp, Exception):
+            raise self.resp
+        return json.dumps(self.resp).encode()
+
+    def volta(self, minuto=None, a=61, b=58, depois=30, **mais):
+        if minuto is not None:
+            self.resp = cab(minuto, a, b, **mais)
+        self.assertEqual(aovivo_nba.checar(CFG, [], {}, "euroleague"), [])
+        self.relogio += depois
+
+    def test_fim_do_terceiro_quarto(self):
+        self.volta(30)
+        self.volta(30)
+        self.assertEqual(len(self.msgs), 1)
+        m = self.msgs[0]
+        for x in ("SEM PREÇO", "fim do 3º quarto", "Handicap", "Pontos de um time", f"{CASA} 61x58 {FORA}", "não entre"):
+            self.assertIn(x, m)
+        regs = sem_preco.ler()
+        self.assertEqual([r["mercado"] for r in regs], ["spreads", "spreads", "pontos_time", "pontos_time"])
+        for r in regs:
+            self.assertAlmostEqual(r["odd_minima"], 1.10 / r["prob"], delta=.02)
+            self.assertTrue(1.6 <= r["odd_minima"] <= 2.2, r)
+        self.assertAlmostEqual(regs[2]["projecao"], 81, delta=2)     # 61 + 20
+
+    def test_linhas_na_ordem_e_com_minima_crescente(self):
+        for itens in e.contas(CFG, CASA, FORA, 30, 61, 58).values():
+            for _, ls, *_ in itens:
+                self.assertGreaterEqual(len(ls), 3)
+                self.assertEqual([x[1] for x in ls], sorted(x[1] for x in ls))
+
+    def test_duas_mensagens_no_maximo(self):
+        for q in (29.5, 30, 31, 32.5, 33.2, 34, 36.5, 37.5, 39):
+            self.volta(q, depois=120)
+        self.assertEqual(len(self.msgs), 2)
+        n = len(self.lidas)
+        self.volta(39.5)
+        self.assertEqual(len(self.lidas), n)                          # depois dos 37' não consulta mais
+
+    def test_espera_o_relogio_do_jogo(self):
+        """Aos 20' faltam pelo menos 10 min de verdade para os 30': nenhuma consulta até lá."""
+        self.volta(20, depois=300)
+        self.volta(depois=310)
+        self.assertEqual(len(self.lidas), 1)
+        self.volta(30)
+        self.assertEqual((len(self.lidas), len(self.msgs)), (2, 1))
+
+    def test_nao_alerta(self):
+        self.volta(30, 80, 55)                                        # jogo decidido
+        e._FEITAS.clear(); e._VOLTA.clear()
+        self.volta(30, RemainingPartialTime="04:00")                  # os dois relógios não combinam
+        e._FEITAS.clear(); e._VOLTA.clear()
+        self.volta(30, GameTime="")
+        with mock.patch.object(linha_pre, "forca", lambda c, f: None):
+            e._FEITAS.clear(); e._VOLTA.clear()
+            self.volta(30)
+        self.assertEqual(self.msgs, [])
+
+    def test_recusa_para_de_consultar(self):
+        self.resp = urllib.error.HTTPError("u", 403, "não", {}, None)
+        for _ in range(5):
+            self.volta(depois=100)
+        self.assertEqual(len(self.lidas), 1)
+
+    def test_jogo_que_nao_comecou_nao_e_lido(self):
+        self.ini = datetime.now(timezone.utc)
+        e._AGENDA.update(t=self.relogio, jogos=[(195, 2026, datetime.now(timezone.utc) - timedelta(minutes=20), CASA, FORA)])
+        self.volta(30)
+        self.assertEqual(self.lidas, [])
+
+    def test_resultado(self):
+        self.volta(30)
+        g = {"played": True, "utcDate": f"{self.ini:%Y-%m-%dT%H:%M:%SZ}", "date": "", "local": {"club": {"name": CASA}, "score": 90, "partials": {}}, "road": {"club": {"name": FORA}, "score": 70, "partials": {}}}
+        with mock.patch.object(analista, "_euroleague_jogos", lambda: [g]):
+            self.assertEqual(sem_preco.liquidar(datetime.now(timezone.utc) + timedelta(hours=3)), 4)
+        self.assertEqual([r["resultado"] for r in sem_preco.ler()], ["ganhou", "perdeu", "ganhou", "perdeu"])
+
+
+class Resto(unittest.TestCase):
+    def test_tenis_em_pausa_so_no_modelo_novo(self):
+        novo, velho = {"fontes_diretas": False, "tenis_ativo": True}, {"fontes_diretas": True, "tenis_ativo": True}
+        self.addCleanup(fontes.LIGADO.__setitem__, 0, False)
+        fontes.ligar(novo)
+        fontes.ligar(velho)
+        self.assertEqual((novo["tenis_ativo"], velho["tenis_ativo"]), (False, True))
+
+    def test_teto_do_futebol(self):
+        agora = datetime.now(timezone.utc)
+        ap = lambda i, ev, reg: {"esporte": "Futebol", "evento_id": i, "mercado": "totals", "selecao": "Over 2.5", "inicio": (agora + timedelta(hours=1)).isoformat(), "resultado": "pendente", "ev": ev,
+                                 "registrada": reg, "jogo": f"{i} x b", "casa_time": str(i), "fora_time": "b"}
+        plan = [ap(i, .02, "antes") for i in range(5)] + [ap(10 + i, .03 + i / 100, agora.isoformat()) for i in range(4)]
+        with mock.patch.object(bot, "anotar_cortadas", lambda ps, m: None):
+            self.assertEqual(bot.mais_fortes_futebol(plan, {"futebol_max_dia": 7}, agora), (plan, set()))   # radar de hoje: nada muda
+            self.addCleanup(fontes.LIGADO.__setitem__, 0, False)
+            fontes.LIGADO[0] = True
+            fica, fora = bot.mais_fortes_futebol(plan, {"futebol_max_dia": 7}, agora)
+        self.assertEqual([p["evento_id"] for p in fica], [0, 1, 2, 3, 4, 12, 13])
+        self.assertEqual({k[0] for k in fora}, {10, 11})
+
+
+if __name__ == "__main__":
+    unittest.main()

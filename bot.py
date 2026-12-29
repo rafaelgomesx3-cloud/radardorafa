@@ -615,6 +615,28 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     return [p for p in plan if id(p) not in ids], {(p["evento_id"], p["mercado"], p["selecao"]) for p in cortar}
 
 
+def mais_fortes_futebol(plan, cfg, agora):
+    """Futebol pré-jogo no modelo de 30/12/2026: futebol_max_dia apostas por dia, pelo EV. Só a registrada nesta rodada disputa vaga: a que já está no
+    site fica. De 20 a 28/12/2026 o dia mais cheio teve 7: o teto não teria cortado nenhuma. Devolve (plano, chaves cortadas)."""
+    import fontes
+    if not fontes.LIGADO[0] or not cfg.get("futebol_max_dia"):
+        return plan, set()
+    fut = [p for p in plan if p.get("esporte") == "Futebol"]
+    nova = lambda p: p["resultado"] == "pendente" and p.get("registrada") == agora.isoformat()
+    dia, fora = {}, []
+    for p in sorted(fut, key=lambda p: (nova(p), -(p.get("ev_ajustado") or p["ev"]))):
+        d = dia_br(p)
+        if nova(p) and dia.get(d, 0) >= int(cfg["futebol_max_dia"]):
+            fora.append(p)
+        else:
+            dia[d] = dia.get(d, 0) + 1
+    if fora:
+        anotar_cortadas(fora, "vagas do dia")
+        print(f"Futebol: {len(fora)} aposta(s) além das {cfg['futebol_max_dia']} do dia, só anotada(s)")
+    ids = {id(p) for p in fora}
+    return [p for p in plan if id(p) not in ids], {(p["evento_id"], p["mercado"], p["selecao"]) for p in fora}
+
+
 def unificar_inicio(plan, ref=()):
     """Um horário só por jogo: o mais citado entre as linhas do jogo (e da planilha de referência), empate = o mais cedo.
     O horário que a fonte deu fica em inicio_fonte."""
@@ -1031,7 +1053,8 @@ def registrar_planilha(res):
             p["ev_pinnacle"] = p["ev"]  # vencedor e handicap nunca usam o perfil da NBA: o EV anotado já é o da Pinnacle
     plan, fracas = mais_fortes_basquete(plan, cfg, agora, agora)
     plan, cortadas = limitar_linhas(plan, cfg, agora)
-    cortadas |= fracas
+    plan, demais = mais_fortes_futebol(plan, cfg, agora)
+    cortadas |= fracas | demais
     if cortadas:  # linha cortada pelo limite também não vai para o Telegram
         res["apostas"] = [a for a in res["apostas"] if (a.get("evento_id"), a["mercado"], a["selecao"]) not in cortadas]
         novas = sum(1 for p in plan if p.get("registrada") == agora.isoformat())
