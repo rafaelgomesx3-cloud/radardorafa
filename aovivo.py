@@ -1536,6 +1536,42 @@ def _contexto_over(reg, msg, casa, fora, atras, lado, igual):
         msg.append((f"🎯 Contexto: está perdendo e precisa do resultado. {nec['txt']}", False))
 
 
+# As 11 ligas em que a regra foi medida. Em 426 jogos de outras (EUA, Argentina, Brasil, Turquia, Bélgica, Escócia) a pressão no 1º tempo deu MENOS gol
+LIGAS_QUALIDADE = {"soccer_epl", "soccer_efl_champ", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga", "soccer_france_ligue_one",
+                   "soccer_netherlands_eredivisie", "soccer_portugal_primeira_liga", "soccer_mexico_ligamx", "soccer_uefa_champs_league", "soccer_uefa_europa_league"}
+FORA_QUALIDADE = "over limite 1T de qualidade: liga em que a regra não foi medida"
+REVER_QUALIDADE = "over limite 1T de qualidade: acerto abaixo do mínimo na revisão"
+
+
+def qualidade_em_dia(cfg, plan):
+    """Revisão combinada com o usuário (28/12/2026): com 100 alertas resolvidos, acerto abaixo de 59% (o empate na odd média de 1,71) tira o alerta do ar."""
+    r = [p["resultado"] == "ganhou" for p in plan if p.get("qualidade_1t") and p.get("resultado") in ("ganhou", "perdeu")]
+    return len(r) < cfg.get("qualidade_1t_rever", 100) or sum(r) / len(r) >= cfg.get("qualidade_1t_acerto_min", 0.59)
+
+
+def _qualidade_1t(cfg, e, liga, casa, fora, gc, gf, minuto, mom, odd, p, avisados):
+    """Over limite do 1º tempo DE QUALIDADE (pedido do usuário, 28/12/2026: "uns 6 alertas com boa chance de dar green, tem que ter filtro de qualidade").
+    15 a 33', 6+ chutes em 10 min, até 2 gols de diferença, odd de 1,50 a 2,20. NÃO exige valor na conta: exceção aprovada por ele, com três proteções
+    (só as ligas medidas, 0,25% da banca, revisão com 100 alertas). Escolhida entre 2.100 regras em metade de 831 jogos e conferida na outra
+    (backtest/seis_por_dia.py): Unibet 121 alertas, 65% de acerto, +10,2% (±15); bet365 67%, +11,9%; Pinnacle 66%, +14,0%. Lucro ainda não provado.
+    Um por jogo; não gasta a vez do alerta com valor. Devolve (linha, mensagens) ou None."""
+    marca = f"{e['event']['id']}|qualidade_1t"
+    if (not coletor._novas() or not cfg.get("qualidade_1t", True) or marca in avisados or mom["verm_c"] or mom["verm_f"] or (_soma(mom, "chutes") or 0) < 6
+            or not 1.5 <= odd <= cfg.get("qualidade_1t_odd_max", 2.2) or p * odd - 1 < -0.12 or gols_recentes(e["event"]["id"], minuto, gc + gf, 3)):
+        return None
+    pct = cfg.get("qualidade_1t_aposta_pct", 0.0025)
+    reg = _linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {gc + gf + 0.5:g}", odd, p, p * odd - 1, minuto, gc, gf, mom)
+    reg.update(stake=round(cfg["banca"] * pct, 2), stake_pct=pct, qualidade_1t=True, limite_1t=True, idade_justa=None, sem_pinnacle=True, ev_pinnacle=None)
+    motivo = FORA_QUALIDADE if reg["sport_key"] not in LIGAS_QUALIDADE else REVER_QUALIDADE if not qualidade_em_dia(cfg, _ler(PLAN_AV, [])) else None
+    if motivo:
+        quase(avisados, marca, reg, motivo)
+        return None
+    avisados.append(marca)
+    return reg, [("", False), (f"💎 Over limite do 1º tempo, QUALIDADE · {bot.com_bandeira(liga, reg['sport_key'])}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
+                 (f"➡️ {reg['selecao']} gols SÓ NO 1º TEMPO @ {odd:.2f} · mín 1.50", True), (f"💰 {cfg['banca'] * pct / cfg.get('unidade', 100):.2g} un = R$ {reg['stake']:.0f}", False),
+                 (f"📌 {_motivo_mom(mom, 'Over')}", False), ("📊 Em jogos assim, saiu mais um gol até o intervalo em 65% (121 jogos). Lucro ainda em teste", False)]
+
+
 def _limite_1t(cfg, d, fav, avisados):
     """Over limite do 1º tempo (pedido do usuário, 28/12/2026: "mesmos critérios do over limite do 2º tempo, com odd de valor"; janela dos 15 aos 33'):
     só mais um gol até o intervalo, intensidade_forte, sem expulsão, até 2 gols de diferença e odd que paga a nossa conta (5 a 15%). Aposta de até 0,5%.
@@ -1574,6 +1610,11 @@ def _limite_1t(cfg, d, fav, avisados):
         if novas:  # modelo de 30/12: a mesma regra dos outros Overs, nossa conta junto com a odd da casa (pedido do usuário, 28/12/2026)
             p, minimo = odd_propria.mista(p, odd, k["Under"]), cfg.get("odd_propria_ev", 0.03)
         if not minimo <= p * odd - 1 <= cfg.get("ev_maximo", 0.15):
+            al = _qualidade_1t(cfg, e, liga, casa, fora, gc, gf, minuto, mom, odd, p, avisados) if novas else None
+            if al:
+                _criterio([al], bool(lado and not igual and atras in (None, lado)))
+                _contexto_over(*al, casa, fora, atras, lado, igual)
+                out.append(al)
             if novas and cfg.get("sem_pinnacle_ev", 0.05) <= propria * odd - 1 <= cfg.get("ev_maximo", 0.15):
                 quase(avisados, f"{chave}|so_nossa", _linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {linha:g}", odd, propria, propria * odd - 1, minuto, gc, gf, mom), SO_NOSSA)
             continue
@@ -1633,7 +1674,7 @@ def _janela_limite(cfg, d, fav, avisados):
             continue
         marca, pre = f"{ev['id']}|janela|{merc}", _odds_pre(fav, casa, fora)
         o25, mom = (pre or {}).get("over25"), momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
-        if marca in avisados or chave in avisados or not mom or mom["verm_c"] or mom["verm_f"] or not o25 or not 0 < o25 < 1:
+        if marca in avisados or chave in avisados or (t1 and f"{ev['id']}|qualidade_1t" in avisados) or not mom or mom["verm_c"] or mom["verm_f"] or not o25 or not 0 < o25 < 1:
             continue
         sk = SPORT.get(liga, "")
         lado, _, igual = lado_favorito(cfg, pre, gc, gf, sk, casa, fora)

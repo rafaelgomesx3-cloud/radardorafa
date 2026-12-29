@@ -92,6 +92,42 @@ class Janela(unittest.TestCase):
         self.assertEqual(self.rodar(), 0)
         self.assertEqual(self.msgs, [])
 
+    def test_qualidade_1t(self):
+        K = {"gols": {}, "gols_1t": {x + .5: {"Over": 1.8, "Under": 1.9} for x in range(4)}}
+        plan = []
+        with mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: K), mock.patch.object(aovivo, "_ler", lambda a, p: plan), mock.patch.object(aovivo, "quase") as q:
+            r = lambda **k: self.rodar(**{**dict(minuto=25, placar=(1, 0), f=aovivo._limite_1t), **k})
+            av = []
+            (x, m), = r(av=av)
+            t = " ".join(a for a, _ in m)
+            self.assertEqual((x["mercado"], x["selecao"], x["stake"], x["qualidade_1t"]), ("gols_1t", "Over 1.5", 25.0, True))
+            self.assertIn("R$ 25", t)
+            self.assertNotIn("EV", t)
+            self.assertEqual(r(av=av), [])                                                     # um por jogo
+            self.assertNotIn("7|gols_1t|Over|1-0", av)                                         # o over limite com valor segue livre
+            self.assertEqual(self.rodar(minuto=25, placar=(1, 0), av=av), 0)                   # e a janela não repete o mesmo jogo
+            for k in ({"mom": COMUM}, {"minuto": 34}, {"placar": (3, 0)}, {"mom": dict(FORTE, verm_f=1)}, {"cfg": dict(CFG, qualidade_1t=False)}):
+                self.assertEqual(r(**k), [], k)
+            for odd, under in ((1.45, 2.5), (1.6, 2.2), (2.25, 1.55)):                         # baixa, cara demais para a nossa conta, alta
+                K["gols_1t"][1.5].update(Over=odd, Under=under)
+                self.assertEqual(r(), [], odd)
+            K["gols_1t"][1.5].update(Over=1.8, Under=1.9)
+            q.reset_mock()
+            self.assertEqual(r(liga="MLS"), [])                                                # liga não medida: só anota
+            self.assertEqual(q.call_args[0][3], aovivo.FORA_QUALIDADE)
+            plan[:] = [{"qualidade_1t": True, "resultado": "ganhou" if i < 58 else "perdeu"} for i in range(100)]
+            self.assertEqual(r(), [])
+            self.assertEqual(q.call_args[0][3], aovivo.REVER_QUALIDADE)
+            plan[0]["resultado"], plan[99]["resultado"] = "ganhou", "ganhou"
+            self.assertEqual(len(r()), 1)                                                      # 59%: segue
+            K["gols_1t"][1.5].update(Over=2.45, Under=1.62)
+            (x, _), = r()
+            self.assertEqual((x.get("qualidade_1t"), x["ev"] >= .03), (None, True))            # com valor de verdade, sai o alerta normal
+            self.novas = False
+            K["gols_1t"][1.5].update(Over=1.8, Under=1.9)
+            self.assertEqual(r(), [])
+        self.assertLessEqual(aovivo.LIGAS_QUALIDADE, set(aovivo.SPORT.values()))
+
     def test_pressao_comum_no_1_tempo_so_no_modelo_novo(self):
         p = aovivo.chance_1t(25, .55)
         K = {"gols": {}, "gols_1t": {.5: {"Over": 2.45, "Under": 1.62}}}

@@ -115,7 +115,9 @@ class Vivo(unittest.TestCase):
                 self.jogo(25, gols=(0, 0), chutes=(6, 4), no_gol=(3, 1), cantos=(0, 0))
                 self.odds = [odd("Over/Under Line (1st Half)", 0.5, round(x / p, 2), under)]
                 al = [a for a, _ in self.volta() if a["mercado"] == "gols_1t"]
-                self.assertEqual([(a["selecao"], a["casa"], a["odd_propria"]) for a in al], [("Over 0.5", "API-Football (confira na sua casa)", True)] * sai)
+                # sem valor junto com a casa: só o alerta de qualidade (6+ chutes em liga medida), com a aposta menor; com valor: o over limite normal
+                self.assertEqual([(a["selecao"], a["casa"], a.get("odd_propria"), a.get("qualidade_1t"), a["stake"] == 25) for a in al],
+                                 [("Over 0.5", "API-Football (confira na sua casa)", True if sai else None, None if sai else True, not sai)])
         self.assertEqual(q, [("gols_1t", aovivo.SO_NOSSA)])
 
     def test_preco_de_antes_do_gol_nao_vale(self):
