@@ -47,6 +47,7 @@ from pathlib import Path
 PLAN_QUASE = Path(__file__).resolve().parent / "dados" / "planilha_quase.json"  # EV+ barradas por UM filtro (não vão ao Telegram)
 
 
+FILTRO_EL_TIME = "EuroLeague: pontos de um time só anotado"  # -7,5 un em 302 jogos (backtest/el_over_under.py; ok do usuário em 29/12/2026)
 FILTRO_JANELA = "pontos de um time: só Over, fora da janela de minutos"
 
 
@@ -732,6 +733,8 @@ def checar(cfg, avisados, por_jogo, liga="nba", sombra_de=None):
                 filtro = odd_alta.FILTRO
             if not filtro and fora_da_janela(cfg, liga, dec, merc, lado):
                 filtro = FILTRO_JANELA  # segue anotada, com resultado
+            if not filtro and liga == "euroleague" and merc == "pontos_time" and not cfg.get("el_pontos_time", True):
+                filtro = FILTRO_EL_TIME
             if not filtro and novas and fora_do_filtro(cfg, liga, dec, merc, lado, hcp if merc == "spreads" else 0, pc - pf, pre):
                 filtro = FILTRO_NBA
             if filtro:

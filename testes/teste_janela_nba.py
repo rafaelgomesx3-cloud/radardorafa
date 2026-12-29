@@ -31,7 +31,7 @@ class Janela(unittest.TestCase):
         for x in ((30, "totals", "Over"), (38, "totals", "Under"), (38, "spreads", "home", 4.5), (12, "spreads", "home", -4.5), (46, "totals", "Over"), (38, "h2h", "home"), (38, "totals", "Over", 0, "euroleague")):
             self.assertIsNone(f(*x), x)
 
-    def rodar(self, minuto, casa, fora, cfg=CFG):
+    def rodar(self, minuto, casa, fora, cfg=CFG, liga="nba", quarto=28.0):
         ev = {"event": {"id": 7, "homeName": CASA, "awayName": FORA, "start": ST},
               "liveData": {"matchClock": {"minute": minuto, "second": 0, "running": False, "periodId": "Q"}, "score": {"home": str(casa), "away": str(fora)}}}
         lt, lj = casa + 28 * (48 - minuto) / 12 // 1 - 3.5, casa + fora + 56 * (48 - minuto) / 12 // 1 - 4.5   # linhas pouco abaixo da projeção: Over com folga
@@ -42,8 +42,8 @@ class Janela(unittest.TestCase):
         with mock.patch.object(coletor, "_json", lambda *a, **k: {"events": [ev]}), mock.patch.object(sincronia, "lista_vazia", lambda u: False), mock.patch.object(n, "pinnacle_nba", lambda *a: pin), \
                 mock.patch.dict(n.IDADE_PIN, {"s": 10, "placar": 10}), mock.patch.object(n, "_espn", lambda x: None), mock.patch.object(sincronia, "diferenca", lambda *a: 10), mock.patch.object(sincronia, "adiantar", lambda *a: None), \
                 mock.patch.object(coletor, "kambi_ofertas", lambda x, url=None: of), mock.patch.object(acompanhar, "basquete", lambda *a: None), mock.patch.object(n, "quase", lambda av, ch, l, f: quase.append((l["mercado"], f))), \
-                mock.patch.object(analista, "_get", mock.Mock(side_effect=OSError)), mock.patch.object(n.contexto, "necessidade_nba", lambda t: None), mock.patch.object(nba_perfil, "esperado_time", lambda *a, **k: 28.0):
-            al = n.checar(cfg, [], {})
+                mock.patch.object(analista, "_get", mock.Mock(side_effect=OSError)), mock.patch.object(n.contexto, "necessidade_nba", lambda t: None), mock.patch.object(nba_perfil, "esperado_time", lambda *a, **k: quarto), mock.patch.object(n.contexto, "necessidade_euroleague", lambda t: None):
+            al = n.checar(cfg, [], {}, liga)
         return {l["mercado"]: [t for t, _ in ls] for l, ls in al}, quase
 
     def test_no_monitor(self):
@@ -58,6 +58,13 @@ class Janela(unittest.TestCase):
         self.assertEqual({"totals", "pontos_time"}, set(al))
         self.assertTrue(all(any(t.startswith("⭐") for t in ls) for ls in al.values()))
         self.assertIn("pontos_time", self.rodar(18, 46, 42, dict(CFG, nba_time_over=None))[0])
+
+    def test_euroleague_sem_pontos_de_um_time(self):
+        """Só anota o de um time; o total segue alertando. Com a chave ligada, volta."""
+        al, qu = self.rodar(31, 72, 68, liga="euroleague", quarto=60.0)
+        self.assertEqual({"totals"}, set(al))
+        self.assertIn(("pontos_time", n.FILTRO_EL_TIME), qu)
+        self.assertIn("pontos_time", self.rodar(31, 72, 68, dict(CFG, el_pontos_time=True), "euroleague", 60.0)[0])
 
 
 if __name__ == "__main__":
