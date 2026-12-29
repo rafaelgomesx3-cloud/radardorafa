@@ -471,30 +471,6 @@ def avisar_antes(cfg, v, K, mom):
     return bool(sp.enviar(cfg, reg, msg, push=3))
 
 
-REVISTO = set()
-
-
-def rever(cfg, plan):
-    """Com 100 alertas do modelo novo resolvidos, acerto abaixo do empate (1 / odd média) manda e-mail ao dono; os alertas SEGUEM até ele decidir (pedido do
-    usuário, 29/12/2026: "me avise antes de deixar em modo sombra"). De novo a cada 50. A marca fica na própria planilha, para não repetir ao reiniciar."""
-    ps = [p for p in plan if p.get("canto_novo") and p.get("resultado") in ("ganhou", "perdeu")]
-    n = len(ps)
-    if n < cfg.get("canto_limite_rever", 100) or n // 50 in REVISTO or any(p.get("canto_revisto") == n // 50 for p in plan):
-        return False
-    acerto, empate = sum(p["resultado"] == "ganhou" for p in ps) / n, n / sum(p["odd"] for p in ps)
-    if acerto >= empate:
-        return False
-    try:
-        import aviso_dono
-        aviso_dono.enviar("Canto limite: acerto abaixo do empate", f"Em {n} alertas, o acerto está em {acerto:.0%}; para empatar nessas odds precisa de {empate:.0%}. "
-                          "Os alertas continuam saindo até você decidir. Para deixar só anotando, responda ao seu consultor.")
-    except Exception as ex:
-        print(f"aviso da revisão do canto limite: {type(ex).__name__}", flush=True)
-        return False
-    REVISTO.add(n // 50)
-    return True
-
-
 def alertas(cfg, msg):
     """[(linha da planilha ao vivo, mensagem)] das entradas desta volta. Stake: 1/4 de Kelly até canto_limite_aposta_maxima_pct
     (metade do teto dos outros ao vivo: a chance vem de modelo próprio, sem o preço da Pinnacle para confirmar)."""
@@ -524,9 +500,10 @@ def alertas(cfg, msg):
             linha["canto_novo"] = True
             if not out:
                 import aovivo
-                r = aovivo._ler(aovivo.PLAN_AV, [])
-                if rever(cfg, r):
-                    linha["canto_revisto"] = sum(bool(p.get("canto_novo")) and p.get("resultado") in ("ganhou", "perdeu") for p in r) // 50
+                import revisao
+                k = revisao.rever(aovivo._ler(aovivo.PLAN_AV, []), "canto_novo", "Canto limite", cfg.get("canto_limite_rever", 100))
+                if k:
+                    linha["canto_novo_revisto"] = k
         out.append((linha, msg(cfg, "🚩 Canto limite", a["liga"], a["casa_time"], gc, gf, a["fora_time"], a["minuto"], sel, a["odd"],
                                a["prob"], a["ev"], txt)))
     return out

@@ -96,6 +96,46 @@ class Nba(unittest.TestCase):
         self.assertTrue(any(.04 <= v < .06 for v in vistos.values()), vistos)
         self.assertTrue(all(v >= .04 for v in vistos.values()), vistos)
 
+    def test_filtro_de_qualidade(self):
+        f = lambda dec, merc, lado, h=0, dif=0, pre=None, liga="nba", cfg=CFG: n.fora_do_filtro(cfg, liga, dec, merc, lado, h, dif, pre)
+        for dec, lado, fora in ((10, "Over", True), (23.9, "Over", True), (24, "Over", False), (30, "Under", True), (36, "Under", False), (43, "Over", False)):
+            self.assertEqual(f(dec, "totals", lado), fora, (dec, lado))
+        for lado, h, dif, pre, fora in (("home", -5.5, 8, 6, False), ("away", -3.5, -5, 4, False),             # quem dá pontos: sempre
+                                        ("away", 9.5, 10, 6, False), ("home", 9.5, -10, -6, False),              # zebra perdendo
+                                        ("away", 2.5, -3, 6, True), ("home", 2.5, -3, 6, True), ("away", 9.5, 10, None, True)):   # zebra ganhando, favorito perdendo, sem linha
+            self.assertEqual(f(10, "spreads", lado, h, dif, pre), fora, (lado, h, dif, pre))
+        self.assertFalse(f(10, "totals", "Over", liga="euroleague"))
+        self.assertFalse(f(10, "totals", "Over", cfg=dict(CFG, nba_filtro=None)))
+        self.assertFalse(f(10, "pontos_time", "Under"))                                                         # tem a regra própria
+
+    def test_filtro_no_monitor(self):
+        """O total que sairia no 1º tempo só fica anotado e não toma a vaga; dos 24 min em diante, sai."""
+        saiu = {}
+        for minuto, casa, fora in ((18, 46, 42), (38, 92, 85)):
+            for x in (fontes._COPIA, fontes._VEZ, coletor.LIDAS, n.PLACARES, n.PONTOS, n._ULTIMA, n.PRE_TOTAL):
+                x.clear()
+            self.quase.clear()
+            self.jogo(minuto, casa, fora)
+            self.linhas({18: 222.5, 38: 220.5}[minuto], 1.95, 1.85)
+            vagas = {}
+            coletor.RITMO.update(jogos=0, falha=False)
+            al = [a for a, _ in n.checar(CFG, [], vagas) if a["mercado"] == "totals"]
+            saiu[minuto] = (len(al), sum(vagas.values()), [m for k, _, m in self.quase if k == "totals"])
+        self.assertEqual(saiu[18][:2], (0, 0))
+        self.assertIn(n.FILTRO_NBA, saiu[18][2])
+        self.assertEqual(saiu[38][:2], (1, 1))
+
+    def test_revisao_da_nba(self):
+        plan = [{"filtro_nba": True, "odd": 1.9, "resultado": "ganhou" if i < 50 else "perdeu"} for i in range(100)]
+        cartas = []
+        n.revisao.FEITAS.clear()
+        self.addCleanup(n.revisao.FEITAS.clear)
+        self.linhas(220.5, 1.95, 1.85)
+        import aviso_dono
+        with mock.patch.object(n, "_ao_vivo", lambda: plan), mock.patch.object(aviso_dono, "enviar", lambda t, x: cartas.append(t)):
+            r = self.rodar()
+        self.assertEqual((len(cartas), r[0][0]["filtro_nba"], r[0][0]["filtro_nba_revisto"]), (1, True, 2))      # avisa e o alerta segue
+
     def test_linha_no_lugar_nao_alerta(self):
         self.linhas(223.5, 1.91, 1.91)
         self.assertEqual(self.rodar(), [])

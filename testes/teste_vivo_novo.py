@@ -192,19 +192,20 @@ class Vivo(unittest.TestCase):
 
     def test_revisao_avisa_e_nao_desliga(self):
         import aviso_dono
-        cartas = []
+        import revisao
+        cartas, rever = [], lambda p: revisao.rever(p, "canto_novo", "Canto limite")
         plan = [{"canto_novo": True, "odd": 1.75, "resultado": "ganhou" if i < 55 else "perdeu"} for i in range(100)]
-        cl.REVISTO.clear()
-        self.addCleanup(cl.REVISTO.clear)
+        revisao.FEITAS.clear()
+        self.addCleanup(revisao.FEITAS.clear)
         with mock.patch.object(aviso_dono, "enviar", lambda t, x: cartas.append(x)):
-            self.assertFalse(cl.rever(CFG, plan[:99]))
-            self.assertTrue(cl.rever(CFG, plan))                     # 55% com empate em 57%
-            self.assertFalse(cl.rever(CFG, plan))                    # um e-mail só
-            cl.REVISTO.clear()
-            self.assertFalse(cl.rever(CFG, plan + [{"canto_revisto": 2}]))   # nem depois de reiniciar
+            self.assertIsNone(rever(plan[:99]))
+            self.assertEqual(rever(plan), 2)                     # 55% com empate em 57%
+            self.assertIsNone(rever(plan))                           # um e-mail só
+            revisao.FEITAS.clear()
+            self.assertIsNone(rever(plan + [{"canto_novo_revisto": 2}]))   # nem depois de reiniciar
             for x in plan[55:60]:
                 x["resultado"] = "ganhou"
-            self.assertFalse(cl.rever(CFG, plan))
+            self.assertIsNone(rever(plan))
         self.assertIn("55%", cartas[0])
         self.assertEqual(len(cartas), 1)
 

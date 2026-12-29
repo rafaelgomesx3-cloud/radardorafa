@@ -2426,7 +2426,7 @@ def despachar(cfg, al, avisados):
     bot.dividir_basquete(cfg, vagas)
     na_vaga = {id(p) for p in vagas}
     fut = [x for x in al if x[0].get("esporte") == "Futebol"]
-    al = prioridade.ordenar(fut) + [x for x in al if x[0].get("esporte") not in ("Basquete", "Futebol")] + [x for x in basq if id(x[0]) in na_vaga] + [x for x in basq if id(x[0]) not in na_vaga]
+    al = prioridade.ordenar(fut) + [x for x in al if x[0].get("esporte") not in ("Basquete", "Futebol")] + sorted((x for x in basq if id(x[0]) in na_vaga), key=lambda x: not any("⭐" in t for t, _ in x[1])) + [x for x in basq if id(x[0]) not in na_vaga]
     for linha, linhas in al:
         # coerência (pedido do usuário, 22/12): não alerta o lado OPOSTO de uma aposta ainda aberta no mesmo jogo
         # (pré-jogo ou ao vivo; ex.: 76ers -4.5 no Q1 e Hornets -3.5 no Q3). Vai para quase entradas, para medir no dia 30.

@@ -26,6 +26,7 @@ import odd_alta
 import fonte_nba
 import linha_pre
 import projecao as proj_sombra
+import revisao
 import economia
 import espn
 import sincronia
@@ -61,6 +62,26 @@ def fora_da_janela(cfg, liga, dec, merc, lado):
     return merc == "pontos_time" and d is not None and not (d and lado == "Over")
 
 
+FILTRO_NBA = "NBA, fora do filtro de qualidade"
+
+
+def fora_do_filtro(cfg, liga, dec, merc, lado, hcp=0, dif=0, pre=None):
+    """FILTRO DE QUALIDADE da NBA, só no modelo novo (pedido do usuário, 29/12/2026; a calibragem não mudou). Só cabe 1 aposta de pontos e 1 de resultado
+    por jogo, e a que sai cedo toma a vaga da boa. Total: Over desde os 24 min, Under desde os 36. Handicap: quem dá pontos, ou a zebra que está perdendo.
+    dif = placar do mandante menos o do visitante; pre = vantagem do mandante antes do jogo. Medido como o radar faz, 575 e 670 jogos com odd real
+    (backtest/basquete_filtro.py), hoje -> filtro: total Unibet 496 apostas -4,0 un -> 400 +45,1; Pinnacle 637 +53,6 -> 538 +74,7; handicap Unibet 315 +31,0 ->
+    233 +45,4; Pinnacle 521 +50,0 -> 422 +71,0; lucro nas duas metades de todos. A faixa foi escolhida nestes jogos: rever com alertas reais. O resto fica anotado."""
+    f = cfg.get("nba_filtro")
+    if liga != "nba" or not f:
+        return False
+    if merc == "totals":
+        return dec < f["over_desde" if lado == "Over" else "under_desde"] - .02
+    if merc == "spreads" and hcp > 0:
+        s = 1 if lado == "home" else -1
+        return not (f.get("zebra_perdendo", True) and pre is not None and pre * s < 0 and dif * s < 0)
+    return False
+
+
 def destaque(cfg, liga, dec, merc, lado, hcp):
     """Frase da estrela nos lados que repetiram o lucro nas duas metades dos jogos: Over dos 36 aos 44 min e handicap de quem dá pontos desde os 24."""
     if merc in ("totals", "pontos_time") and lado == "Over" and dentro(cfg, "nba_janela", liga, dec):
@@ -68,6 +89,14 @@ def destaque(cfg, liga, dec, merc, lado, hcp):
     if merc == "spreads" and hcp < 0 and dentro(cfg, "nba_time_over", liga, dec):
         return "⭐ Handicap de quem dá pontos no 2º tempo: o melhor lado no histórico"
     return None
+
+
+def _ao_vivo():
+    """A planilha das apostas ao vivo (aovivo.PLAN_AV)."""
+    try:
+        return json.loads((PLAN_QUASE.parent / "planilha_aovivo.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
 
 
 def quase(avisados, chave, linha, motivo):
@@ -692,9 +721,13 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 filtro = odd_alta.FILTRO
             if not filtro and fora_da_janela(cfg, liga, dec, merc, lado):
                 filtro = FILTRO_JANELA  # segue anotada, com resultado
+            if not filtro and novas and fora_do_filtro(cfg, liga, dec, merc, lado, hcp if merc == "spreads" else 0, pc - pf, pre):
+                filtro = FILTRO_NBA
             if filtro:
                 quase(avisados, chave, linha_plan, filtro)
                 continue
+            if novas and liga == "nba" and merc in ("totals", "spreads"):
+                linha_plan["filtro_nba"] = True
             estrela = destaque(cfg, liga, dec, merc, lado, hcp if merc == "spreads" else 0)
             avisados.append(chave)
             por_jogo[e["id"]] = por_jogo.get(e["id"], 0) + 1
@@ -711,4 +744,8 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
     if novas:
         for reg, _ in reais[2]:
             reg["conta_propria"] = True  # para comparar com os alertas de antes, confirmados pela Pinnacle
+        com = [reg for reg, _ in reais[2] if reg.get("filtro_nba")]
+        k = com and revisao.rever(_ao_vivo(), "filtro_nba", "NBA ao vivo", cfg.get("nba_filtro_rever", 100))
+        if k:
+            com[0]["filtro_nba_revisto"] = k
     return reais[2]
