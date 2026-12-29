@@ -233,7 +233,7 @@ def com_preco(cfg, jogo, dec, pc, pf):
                 teto = cfg.get("ev_maximo", .15)
                 if hora:
                     a, b = min(p, x), max(p, x)
-                else:
+                elif cfg.get("el_sincronia", True):   # desligada em 29/12/2026: até 60 s ela cortava metade dos alertas e a odd não ficava mais firme (backtest/sincronia_el.py)
                     havia = propline.havia_valor(x, o["home"], teto), propline.havia_valor(1 - x, o["away"], teto)
             minimo_ = cfg.get("el_gatilho_ev", .03)
             for k, (odd_, agora_, rot_) in enumerate(((o["home"], p, f"{casa} {l:+g}"), (o["away"], 1 - p, f"{fora} {-l:+g}"))):

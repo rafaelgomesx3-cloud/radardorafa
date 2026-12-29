@@ -66,6 +66,15 @@ class Creditos(unittest.TestCase):
         self.relogio += depois
         return al
 
+    def test_sincronia_desligada_nao_segura_odd_de_ate_60_s(self):
+        for liga, alertas in ((True, 0), (False, 1)):                          # valor agora, mas nao com o placar da hora da odd
+            self.cfg["el_sincronia"] = liga
+            self.av.clear()
+            e._FEITAS.clear()
+            e._ODDS["t"] = -1e9
+            with mock.patch.object(e.propline, "a_conferir", lambda *k: datetime.now(timezone.utc) - timedelta(seconds=40)), mock.patch.object(e.propline, "placar_em", lambda *k: (29.5, 55, 62)):
+                self.assertEqual(len(self.volta(30, depois=60)), alertas, liga)
+
     def test_alerta_com_a_casa(self):
         (p, msg), = self.volta(30)
         self.assertEqual((p["selecao"], p["casa"], p["odd"], p["minuto"], p["evento_id"], p["conta_el"]), ("Real Madrid -4.5", "Unibet", 2.35, "fim do Q3", "el195", True))
