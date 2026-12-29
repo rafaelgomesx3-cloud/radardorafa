@@ -25,10 +25,35 @@ LIGADA = [False]                  # config "propline" (fontes.ligar)
 VALE = 20                         # segundos de cada cópia
 _EST = {"ate": 0.0, "resta": None}
 _COPIA = {}
+# SINCRONIA (usuário, 29/12/2026: "é tipo buscar um mecanismo de sincronização"): odd atrasada contra placar novo cria valor falso. O robô guarda o placar de cada volta;
+# a odd de NOVA a ATRASO segundos atrás só vale se havia valor com o placar DAQUELA hora e ainda há com o de agora.
+NOVA, ATRASO = 60, 180
+_PLACAR = {}                      # jogo -> [(hora, minutos jogados, casa, visitante)]
 
 
 def _agora():
     return datetime.now(timezone.utc)
+
+
+def anotar(jogo, dec, pc, pf):
+    _PLACAR[jogo] = [*_PLACAR.get(jogo, [])[-19:], (_agora(), dec, pc, pf)]
+
+
+def placar_em(jogo, hora):
+    """(minutos, casa, visitante) que o robô via na hora da odd (a leitura mais perto, a até 40 s), ou None."""
+    p = min(_PLACAR.get(jogo, []), key=lambda x: abs((x[0] - hora).total_seconds()), default=None)
+    return p[1:] if p and abs((p[0] - hora).total_seconds()) <= 40 else None
+
+
+def atrasada(g, merc, linha):
+    """Hora da odd se ela já tem mais de NOVA segundos; None = é de agora."""
+    h = g.get("horas", {}).get((merc, linha))
+    return h if h and (_agora() - h).total_seconds() > NOVA else None
+
+
+def aviso(hora):
+    s = (_agora() - hora).total_seconds()
+    return f"⏱️ Odd de {s / 60:.0f} min atrás, já conferida com o placar daquela hora. Entre só se a sua ainda pagar a mínima"
 
 
 def _chave():
@@ -117,6 +142,7 @@ def converter(eventos, sk, casa, agora, idade_max):
                 j[merc] = {a: x, b: y}
             else:
                 j[merc][linha] = {a: x, b: y}
+        j["horas"] = {k: x[0] for k, x in nova.items()}
         if j["h2h"] or j["totals"] or j["spreads"]:
             out[e["id"]] = j
     return out

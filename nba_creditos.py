@@ -55,28 +55,36 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True):
     casa, fora, soma, ops, vistas = e["homeName"], e["awayName"], sum(pts), [], 0
     for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, "totals", NOME, reserva):
         for l, o in g["totals"].items():
-            vistas += 1
-            n = odd_propria.chance_basquete("total", soma, l, 4 * dec / TOT)
-            p = odd_propria.mista(n, o["over"], o["under"])
-            ops += [(p * o["over"] - 1, "Over", l, o["over"], p, nome, n), ((1 - p) * o["under"] - 1, "Under", l, o["under"], 1 - p, nome, 1 - n)]
+            n, hora = odd_propria.chance_basquete("total", soma, l, 4 * dec / TOT), propline.atrasada(g, "totals", l)
+            a = b = p = odd_propria.mista(n, o["over"], o["under"])
+            if hora:                 # odd atrasada: o valor tem de existir também com o placar da hora dela
+                antes = propline.placar_em(e["id"], hora)
+                r = projetar(cfg, casa, fora, *antes) if antes else None
+                if not r:
+                    continue
+                x = odd_propria.mista(odd_propria.chance_basquete("total", sum(r), l, 4 * antes[0] / TOT), o["over"], o["under"])
+                a, b = min(p, x), max(p, x)
+            else:
+                vistas += 1
+            ops += [(a * o["over"] - 1, "Over", l, o["over"], a, nome, n, hora), ((1 - b) * o["under"] - 1, "Under", l, o["under"], 1 - b, nome, 1 - n, hora)]
     minimo = cfg.get("nba_ev_rolando", .04)
     ok = [x for x in ops if minimo <= x[0] <= cfg.get("ev_maximo", .15) and x[6] >= .5 and cfg.get("aovivo_odd_minima", 1.5) <= x[3] <= cfg.get("odd_maxima", 3.5)]
     print(f"NBA: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {el_vivo._ODDS['resta']}", flush=True)
     if not ok:
         return None, vistas
-    ev, lado, l, odd, p, nome, _ = max(ok)
+    ev, lado, l, odd, p, nome, _, hora = max(ok, key=lambda x: (not x[7], x[0]))   # a odd de agora vem na frente da atrasada
     un = .5 if ev < .06 else 1.0 if ev < .10 else 1.5
     stake, falta = un * cfg.get("unidade", 100), TOT - dec
     quando = f"Q4 {int(falta)}:{int(falta % 1 * 60):02d}"
     conta = f"projeção {soma:.0f} pontos ({casa} {pts[0]:.0f} x {pts[1]:.0f} {fora})"
     linha = {"esporte": "Basquete", "detectada": _agora().isoformat(), "inicio": e["start"], "liga": NOME, "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{casa} x {fora}",
              "casa_time": casa, "fora_time": fora, "tipo": "Total", "mercado": "totals", "selecao": f"{lado} {l:g}", "casa": nome, "odd": round(odd, 3), "odd_justa": round(1 / p, 3), "ev": round(ev, 4),
-             "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": None, "momento": conta, "placar": "",
+             "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else None, "momento": conta, "placar": "",
              "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "projecao": round(soma, 1), "folga": round((soma - l) * (1 if lado == "Over" else -1), 1),
              "conta_propria": True, "nba_credito": True}
     return (linha, [("", False), (f"🔴 🏀 Total de pontos · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
                     (f"➡️ {lado} {l:g} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + minimo):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
-                    (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]), vistas
+                    *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]), vistas
 
 
 def sem_odd(cfg, e, dec, pc, pf, pts):
@@ -110,6 +118,7 @@ def checar(cfg, avisados):
         if str(c.get("periodId")) not in ("QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4") or dec <= 0:
             continue
         coletor.RITMO["jogos"] += 1
+        propline.anotar(e["id"], dec, pc, pf)
         turno.basquete(e["id"], dec, c.get("running"), TOT)
         m = next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
         ultima = m == MARCAS[-1]

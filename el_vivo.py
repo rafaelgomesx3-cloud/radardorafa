@@ -22,6 +22,7 @@ import linha_pre
 import nba_perfil
 import odd_propria
 import projecao
+import propline
 import sem_preco
 import turno
 
@@ -164,10 +165,9 @@ VALE_ODDS, PRECO_MAX, RESERVA = 20, 60, 5   # segundos da cópia; idade máxima 
 
 
 def precos(casa, fora, credito, copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):
-    """[(casa de aposta, jogo)] de agora. Primeiro a PropLine (sobra consulta); a The Odds API só cobre buraco: PropLine fora do ar, ou sem este jogo com `credito`."""
-    import propline
+    """[(casa de aposta, jogo)] de agora (a da PropLine pode vir atrasada: propline.atrasada). Primeiro a PropLine (sobra consulta); a The Odds API só cobre buraco: PropLine fora do ar, ou sem este jogo com `credito`."""
     acha = lambda lista: [(n, g) for n, js in lista for g in [next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)] if g and g.get(mercado)]
-    r = propline.casas(sk, mercado, PRECO_MAX)
+    r = propline.casas(sk, mercado, propline.ATRASO)
     out = acha(r) if r is not None else []
     return out if out or r is not None and not credito else acha(_casas(copia, sk, mercado, nome, reserva))
 
@@ -213,18 +213,28 @@ def com_preco(cfg, jogo, dec, pc, pf):
     if not res:
         return None
     ops, vistas = [], 0
+    q = lambda r, d, l: odd_propria.chance_basquete("hcp", r[0] - r[1], l, 4 * d / TOT, True)
     for nome, g in precos(casa, fora, dec >= SEM_PRECO_DE - 1):
         for l, o in g["spreads"].items():
-            vistas += 1
-            p = odd_propria.mista(odd_propria.chance_basquete("hcp", res[0] - res[1], l, 4 * dec / TOT, True), o["home"], o["away"])
-            ops += [(p * o["home"] - 1, f"{casa} {l:+g}", o["home"], p, nome), ((1 - p) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - p, nome)]
+            p, hora = odd_propria.mista(q(res, dec, l), o["home"], o["away"]), propline.atrasada(g, "spreads", l)
+            a = b = p
+            if hora:                 # odd atrasada: o valor tem de existir também com o placar da hora dela
+                antes = propline.placar_em(f"el{cod}", hora)
+                r = _projetar(cfg, casa, fora, *antes) if antes else None
+                if not r:
+                    continue
+                x = odd_propria.mista(q(r, antes[0], l), o["home"], o["away"])
+                a, b = min(p, x), max(p, x)
+            else:
+                vistas += 1
+            ops += [(a * o["home"] - 1, f"{casa} {l:+g}", o["home"], a, nome, hora), ((1 - b) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - b, nome, hora)]
     if vistas:
         _COM_PRECO.add(cod)
     ok = [x for x in ops if cfg.get("el_gatilho_ev", .03) <= x[0] <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
     print(f"EuroLeague: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {_ODDS['resta']}", flush=True)
     if not ok:
         return None
-    ev, sel, odd, p, nome = max(ok)
+    ev, sel, odd, p, nome, hora = max(ok, key=lambda x: (not x[5], x[0]))   # a odd de agora vem na frente da atrasada
     un = .5 if ev < .06 else 1.0 if ev < .10 else 1.5
     stake = un * cfg.get("unidade", 100)
     q = min(int(dec // QM) + 1, 4)
@@ -232,11 +242,11 @@ def com_preco(cfg, jogo, dec, pc, pf):
     conta = f"projeção {casa} {res[0]:.0f} x {res[1]:.0f} {fora}"
     linha = {"esporte": "Basquete", "detectada": _agora().isoformat(), "inicio": ini.isoformat(timespec="seconds").replace("+00:00", "Z"), "liga": NOME, "sport_key": SK, "evento_id": f"el{cod}", "jogo": f"{casa} x {fora}",
              "casa_time": casa, "fora_time": fora, "tipo": "Handicap", "mercado": "spreads", "selecao": sel, "casa": nome, "odd": round(odd, 3), "odd_justa": round(1 / p, 3), "ev": round(ev, 4),
-             "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": 0, "momento": conta, "placar": "", "resultado": "pendente",
+             "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else 0, "momento": conta, "placar": "", "resultado": "pendente",
              "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "conta_el": True}
     return linha, [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
                    (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + cfg.get('el_gatilho_ev', .03)):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
-                   (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]
+                   *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]
 
 
 def _marca(dec):
@@ -246,7 +256,6 @@ def _marca(dec):
 def checar(cfg, avisados=()):
     """Uma volta do monitor. Com os créditos, devolve [(aposta, mensagem)] para o caminho normal dos alertas; sem eles, os alertas sem preço saem direto, em planilha própria."""
     import fontes
-    import propline
     creditos, out = fontes.EL_CREDITOS[0], []
     t, agora = time.monotonic(), _agora()
     for j in agenda():
@@ -272,6 +281,7 @@ def checar(cfg, avisados=()):
             continue
         dec, pc, pf = p
         coletor.RITMO["jogos"] += 1
+        propline.anotar(f"el{cod}", dec, pc, pf)
         turno.basquete(f"el{cod}", dec, None, TOT)
         if dec > MARCAS[-1][1]:
             _FEITAS.add((cod, "fim"))
