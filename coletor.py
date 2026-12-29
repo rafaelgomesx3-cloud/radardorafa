@@ -140,6 +140,10 @@ class EmDescanso(RuntimeError):
     pass
 
 
+class SemLeitura(EmDescanso):
+    """Pré-jogo do basquete no modelo novo fora da vez de gastar crédito: é o normal, não é falha."""
+
+
 def _fonte(url):
     return "Pinnacle" if url.startswith(PIN) else "Unibet (Kambi)" if url.startswith(KAMBI) else "outras"
 
@@ -545,7 +549,7 @@ def _no_lote(i):
 
 
 def _lote_ligado(cfg):
-    return LOTE[0] and PRE[0] and cfg.get("lote_unibet", True) and not pausa_unibet()
+    return LOTE[0] and PRE[0] and cfg.get("lote_unibet", True) and not _novas() and not pausa_unibet()
 
 
 def adiantar_odds(cfg, eventos):
@@ -586,7 +590,7 @@ def adiantar_odds(cfg, eventos):
 
 def kambi_ofertas(evento, url=None):
     """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
-    if not url and _esporte(evento) == "futebol" and (f := _novas()):
+    if not url and (f := _novas()):
         return f.ofertas(evento)
     pronto = _no_lote(evento["id"])
     lido = _LOTE.pop(str(evento["id"]), None)
@@ -1024,6 +1028,9 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             kev = adiantadas.pop(kpath) if kpath in adiantadas else listas.ler(kpath)
             if kev is None:
                 continue  # sem jogo no dia, pela última leitura
+        except SemLeitura:
+            SEM_REFERENCIA.add(nome)  # as apostas já publicadas da liga continuam na lista
+            continue
         except Exception as e:
             if getattr(e, "code", None) != 404:  # 404 = liga sem jogos; o resto é falha de verdade
                 if isinstance(e, EmDescanso) and "Unibet em descanso: coleta incompleta" not in erros:
@@ -1337,7 +1344,8 @@ def fechamento(apostas):
             try:
                 cache[pid] = pinnacle(pid)
             except Exception as e:
-                print(f"fechamento pinnacle {p.get('liga')}: {e}", flush=True)
+                if not isinstance(e, SemLeitura):  # o do basquete no modelo novo sai do robô (nba_pre.guardar_fechamento)
+                    print(f"fechamento pinnacle {p.get('liga')}: {e}", flush=True)
                 cache[pid] = {}
         ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
         pj = None

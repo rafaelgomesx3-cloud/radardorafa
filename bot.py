@@ -510,12 +510,22 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
     import coletor
     ini = lambda e: datetime.fromisoformat(e["start"].replace("Z", "+00:00"))
     minutos = lambda e: (ini(e) - relogio()).total_seconds() / 60
-    jogos = [e for e in coletor.kambi_eventos("basketball/nba") if 7 <= minutos(e) <= 35]
+    novas = coletor._novas()  # modelo de 30/12: a leitura paga só sai depois da escalação (nba_pre.py)
+    if novas:
+        import nba_pre
+        sk = "basketball_nba"
+        jogos = [{"id": e["id"], "homeName": e["home_team"], "awayName": e["away_team"], "start": e["commence_time"]} for e in nba_pre.agenda(sk)]
+        if not nba_pre.vez(sk, "escalacao", relogio()):
+            print("pós-escalação: este horário não está entre os 3 do dia, nada gasto", flush=True)
+            return 0
+    else:
+        jogos = coletor.kambi_eventos("basketball/nba")
+    jogos = [e for e in jogos if 7 <= minutos(e) <= 35]
     if not jogos:
         return 0
     pin_id = next(l[1] for l in coletor.LIGAS_BASQ if l[0] == "NBA")
     url, maxima = f"{coletor.PIN}/leagues/{pin_id}/markets/straight", cfg.get("nba_pos_escalacao_idade_seg", 180)
-    fresco = lambda: coletor.IDADE.get(url) is not None and coletor.IDADE[url] <= maxima
+    fresco = lambda: bool(novas) or coletor.IDADE.get(url) is not None and coletor.IDADE[url] <= maxima
     while True:
         try:
             analista._LISTA_NBA.clear()
@@ -526,7 +536,7 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
         tem = lambda nome: any(nome.endswith(k) and v["ativos"] for k, v in lista.items())
         prontos = [e for e in jogos if tem(e["homeName"]) and tem(e["awayName"])]
         try:
-            coletor._json(url)
+            None if novas else coletor._json(url)
         except Exception as e:
             coletor.IDADE.pop(url, None)
             print(f"pós-escalação: Pinnacle: {e}", flush=True)
@@ -537,7 +547,16 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
             print(f"pós-escalação: sem indicação ({len(prontos)}/{len(jogos)} jogo(s) com lista oficial; preço da Pinnacle com {coletor.IDADE.get(url)} s)", flush=True)
             return 0
         espera(45)
-    extra, _, erros = coletor.buscar_gratis(cfg, so_hoje=False, so_ligas={"NBA"}, ate_min=35)
+    if novas:
+        nba_pre.MODO[0] = "escalacao"
+        nba_pre._LEIT.pop(sk, None)
+    try:
+        extra, _, erros = coletor.buscar_gratis(cfg, so_hoje=False, so_ligas={"NBA"}, ate_min=35)
+        if novas:
+            print(f"fechamento (CLV): {nba_pre.guardar_fechamento(ler_planilha())} aposta(s) da NBA", flush=True)
+    finally:
+        if novas:
+            nba_pre.MODO[0] = None
     for e in erros:
         print("ERRO", e)
     if not fresco():
@@ -698,7 +717,11 @@ def aplicar_fechamento(plan):
     try:
         fech = json.loads(FECHAMENTO.read_text(encoding="utf-8"))
     except Exception:
-        return plan
+        fech = {}
+    try:  # basquete no modelo de 30/12: capturado pelo robô (nba_pre.py)
+        fech = {**json.loads(FECHAMENTO.with_name("fechamento_pre.json").read_text(encoding="utf-8")), **fech}
+    except Exception:
+        pass
     for p in plan:
         f = fech.get(chave_fech(p))
         if f and f.get("odd_justa"):
@@ -1875,11 +1898,14 @@ if __name__ == "__main__":
                     fresco = oddspapi.Fresco(cfg, completa=not sem_odds)
                 except Exception as e:
                     print(f"ERRO preço de agora: {type(e).__name__} {e}", flush=True)
+            if fontes.LIGADO[0]:
+                import nba_pre
+                nba_pre.MODO[0] = "busca" if "--analisar" in sys.argv and not so_jogos else None
             if so_jogos:
                 print(f"Revisão só de {len(so_jogos)} jogo(s): {', '.join(sorted(so_jogos))}", flush=True)
             extra, n_ev, errs = coletor.buscar_gratis(cfg, so_hoje=cfg.get("somente_jogos_do_dia", True), fresco=fresco, poupar=sem_odds, so_jogos=so_jogos,
                                                       so_ligas={l[0] for l in coletor.LIGAS + coletor.LIGAS_BASQ if l[3] in so_chaves} or None,
-                                                      cobrir=cobertura.criar(cfg, r) if "--analisar" in sys.argv else None)
+                                                      cobrir=cobertura.criar(cfg, r) if "--analisar" in sys.argv and not fontes.LIGADO[0] else None)
             antigas = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") for a in r["apostas"] if a.get("origem") == "coletor"}
             for a in extra:  # guarda a análise já feita do mesmo palpite
                 if antigas.get((a["jogo"], a["mercado"], a["selecao"])):
@@ -1906,7 +1932,7 @@ if __name__ == "__main__":
                     print(f"ERRO preço de agora: {type(e).__name__} {e}", flush=True)
             for e in errs:
                 print("ERRO", e)
-            if usa_cota(cfg, sem_odds, sys.argv):
+            if usa_cota(cfg, sem_odds, sys.argv) and not fontes.LIGADO[0]:  # modelo novo: os créditos são do pré-jogo do basquete
                 if sem_odds:
                     atualizar_cota(cfg, r)
                 print(f"Melhor odd (The Odds API): {odds_api_melhor_preco(cfg, r, coletor.METODO_BTTS, coletor.QUASE_VALOR, coletor.ESCANTEIOS_PIN, coletor.AGENDA if coletor.AGENDA_COMPLETA else None)}")

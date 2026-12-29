@@ -2145,7 +2145,8 @@ def horas_nba(agora):
         _NBA_HORAS["t"] = time.monotonic()
         import analista
         from datetime import timedelta
-        _NBA_HORAS["h"] = analista.jogos_nba(agora - timedelta(hours=9))
+        novas = coletor._novas()
+        _NBA_HORAS["h"] = [j["datetime"] for j in novas._nba() if j.get("datetime")] if novas else analista.jogos_nba(agora - timedelta(hours=9))
     return _NBA_HORAS["h"]
 
 

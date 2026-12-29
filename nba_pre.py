@@ -1,0 +1,218 @@
+"""Pré-jogo do basquete no modelo de 30/12/2026 (decisão do usuário, 28/12/2026: os créditos grátis da The Odds API e do OddsPapi vão para o pré-jogo).
+
+Uma leitura = 2 créditos (total e handicap) e traz TODOS os jogos da liga, com a Pinnacle (referência) e até 9 casas. A do OddsPapi (1 consulta)
+completa as linhas alternativas da Pinnacle, porque a linha principal da casa muitas vezes é outra. A agenda da The Odds API não é cobrada.
+
+NBA: até 4 leituras por dia, 1 a partir do meio-dia e até 3 perto do jogo, só depois da lista oficial de escalação (bot.pos_escalacao); com mais
+de 3 horários, ficam os que têm mais jogos. EuroLeague: até 2, meio-dia e perto do primeiro jogo. Fora da vez não há preço: leitura velha criaria
+valor falso, então nada é reaproveitado depois de VALE segundos. Só o robô do pré-jogo lê; o monitor nunca gasta crédito."""
+import json
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import bot
+import cobertura
+import coletor
+
+ARQ = Path(__file__).resolve().parent / "dados" / "nba_pre.json"            # leituras do dia
+FECHAMENTO = ARQ.with_name("fechamento_pre.json")                         # odd justa perto do jogo (o monitor grava o dele em fechamento.json)
+LIGAS = {"basketball_nba": 487, "basketball_euroleague": 382}
+CASAS = {"unibet_nl": "Unibet", "unibet_se": "Unibet (Suécia)", "betsson": "Betsson", "williamhill": "William Hill", "marathonbet": "Marathonbet", "betway": "Betway",
+         "betvictor": "BetVictor", "betfair_sb_uk": "Betfair", "coolbet": "Coolbet"}   # com a Pinnacle, 10: até 10 casas custam 1 crédito por mercado
+MERCADOS = "totals,spreads"
+CUSTO = 2
+PERTO_MAX = {"basketball_nba": 3, "basketball_euroleague": 1}
+JANELA = (7, 35)                  # minutos antes do jogo em que a escalação oficial já saiu
+VALE = 600
+MODO = [None]                     # "busca" (buscas e revisões do robô) ou "escalacao"; None = ninguém pode gastar
+_AGENDA = {}                      # liga -> (relógio, jogos, créditos que restam)
+_LEIT = {}                        # liga -> (relógio, {id: (Pinnacle, {casa: mercados})})
+_ini = lambda t: datetime.fromisoformat(t.replace("Z", "+00:00"))
+_z = lambda d: d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _agora():
+    return datetime.now(timezone.utc)
+
+
+def _dia(t):
+    """A noite inteira conta no mesmo dia (vira às 6h de Brasília)."""
+    return f"{t - timedelta(hours=9):%Y-%m-%d}"
+
+
+def _ler():
+    try:
+        return json.loads(ARQ.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _gravar(d):
+    ARQ.parent.mkdir(exist_ok=True)
+    ARQ.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _chave():
+    import os
+    return os.environ.get("ODDS_API_KEY", "").strip()
+
+
+def feitas(d, sk, agora):
+    x = d.get(sk) or {}
+    return x.get("feitas", []) if x.get("dia") == _dia(agora) else []
+
+
+def agenda(sk):
+    """Jogos que ainda não começaram (grátis)."""
+    c = _AGENDA.get(sk)
+    if not c or time.monotonic() - c[0] > 1800:
+        if not _chave():
+            raise coletor.SemLeitura("sem a chave da The Odds API")
+        try:
+            r, resta, _ = bot._get(f"/sports/{sk}/events", {"apiKey": _chave()})
+        except Exception as e:   # sem a mensagem: ela pode trazer o endereço com a chave
+            raise coletor.EmDescanso(f"agenda da The Odds API: {type(e).__name__} {getattr(e, 'code', '')}") from None
+        c = _AGENDA[sk] = (time.monotonic(), r, int(float(resta or 0)))
+    return [e for e in c[1] if _ini(e["commence_time"]) > _agora()]
+
+
+def faixas(jogos, n):
+    """Até n horários de leitura [(início, ids)]: primeiro o que cobre mais jogos. Uma leitura 20 min antes serve até 15 min depois do horário."""
+    resto, out = list(jogos), []
+    while resto and len(out) < n:
+        cobre = lambda t: [e for e in resto if timedelta(0) <= _ini(e["commence_time"]) - t <= timedelta(minutes=15)]
+        t = max(sorted({_ini(e["commence_time"]) for e in resto}), key=lambda t: len(cobre(t)))
+        pega = cobre(t)
+        out.append((t, [e["id"] for e in pega]))
+        resto = [e for e in resto if e not in pega]
+    return sorted(out)
+
+
+def vez(sk, modo, agora=None):
+    """("meio-dia" ou "perto", ids) se é a hora de gastar uma leitura; senão None."""
+    agora = agora or _agora()
+    js, fs = [e for e in agenda(sk) if _dia(_ini(e["commence_time"])) == _dia(agora)], feitas(_ler(), sk, agora)
+    perto = [f for f in fs if f["tipo"] == "perto"]
+    falta = lambda e: (_ini(e["commence_time"]) - agora).total_seconds() / 60
+    livres = PERTO_MAX[sk] - len(perto)
+    if not js:
+        return None
+    if modo == "escalacao" and sk == "basketball_nba":
+        lidos = {i for f in perto for i in f["jogos"]}
+        for t, ids in faixas([e for e in js if e["id"] not in lidos], livres):
+            if any(e["id"] in ids and JANELA[0] <= falta(e) <= JANELA[1] for e in js):
+                return "perto", ids
+    if modo == "busca":
+        if agora.astimezone(bot.TZ_BR).hour >= 12 and not any(f["tipo"] == "meio-dia" for f in fs):
+            return "meio-dia", [e["id"] for e in js]
+        if sk != "basketball_nba" and livres > 0 and min(map(falta, js)) <= 135 and all(agora - _ini(f["em"]) >= timedelta(minutes=45) for f in fs):
+            return "perto", [e["id"] for e in js]
+    return None
+
+
+def _alternativas(sk, d):
+    """{(casa, fora, início): mercados} da Pinnacle no OddsPapi, com as linhas alternativas. {} se não der: a leitura principal basta."""
+    import os
+
+    import oddspapi
+    import varredura
+    if not os.environ.get("ODDSPAPI_KEY", "").strip():
+        return {}
+    n = d.setdefault("nomes", {"nomes": {}, "nomes_ate": {}})
+    varredura._nomes(n, 11, _agora())
+    r = oddspapi._get("odds-by-tournaments", tournamentIds=str(oddspapi.IDS[sk]), bookmaker="pinnacle")
+    if not isinstance(r, list):
+        return {}
+    return {tuple(n["nomes"][f][:3]): m for f, m in oddspapi.converter(r, por_fixture=True).items() if f in n["nomes"]}
+
+
+def _completar(jogos, alt):
+    from analista import casar
+    n = 0
+    for pin, _ in jogos.values():
+        for (casa, fora, ini), m in alt.items():
+            if abs((_ini(ini) - _ini(pin["inicio"])).total_seconds()) <= 3 * 3600 and casar(pin["casa"], [casa], .6) and casar(pin["fora"], [fora], .6):
+                for c in ("totals", "spreads"):
+                    pin[c] = {**pin[c], **m[c]}
+                n += 1
+                break
+    return n
+
+
+def leitura(sk):
+    """{id: (Pinnacle, {casa: mercados})}: a cópia desta rodada ou, se for a vez, uma leitura nova. Fora da vez, SemLeitura."""
+    c = _LEIT.get(sk)
+    if c and time.monotonic() - c[0] < VALE:
+        return c[1]
+    agora = _agora()
+    v = vez(sk, MODO[0], agora) if MODO[0] else None
+    if not v:
+        raise coletor.SemLeitura("fora da vez")
+    if _AGENDA[sk][2] < CUSTO:
+        print(f"pré-jogo {sk}: créditos da The Odds API acabaram", flush=True)
+        raise coletor.SemLeitura("sem créditos")
+    d = _ler()
+    fs = feitas(d, sk, agora) + [{"tipo": v[0], "em": agora.isoformat(timespec="seconds"), "jogos": v[1]}]
+    d[sk] = {"dia": _dia(agora), "feitas": fs}
+    _gravar(d)                    # antes da resposta: consulta com erro também pode ser cobrada, e não se repete
+    ini = [_ini(e["commence_time"]) for e in agenda(sk) if _dia(_ini(e["commence_time"])) == _dia(agora)]
+    try:
+        r, resta, _ = bot._get(f"/sports/{sk}/odds", {"apiKey": _chave(), "bookmakers": ",".join(["pinnacle", *CASAS]), "markets": MERCADOS, "oddsFormat": "decimal",
+                                                       "commenceTimeFrom": _z(agora), "commenceTimeTo": _z(max(ini) + timedelta(minutes=5))})
+    except Exception as e:
+        raise coletor.EmDescanso(f"The Odds API: {type(e).__name__} {getattr(e, 'code', '')}") from None
+    pins = cobertura.converter(r, agora)
+    jogos = {i: (p, {}) for i, p in pins.items()}
+    for k, nome in CASAS.items():
+        for i, m in cobertura.converter(r, agora, casa=k).items():
+            if i in jogos:
+                jogos[i][1][nome] = {c: m[c] for c in ("totals", "spreads")}
+    alt = 0
+    if any(casas for _, casas in jogos.values()):
+        try:
+            alt = _completar(jogos, _alternativas(sk, d))
+        except Exception as e:
+            print(f"OddsPapi no pré-jogo: {type(e).__name__}", flush=True)
+    fs[-1].update(lidos=len(jogos), restam=int(float(resta or 0)))
+    _gravar(d)
+    _LEIT[sk] = (time.monotonic(), jogos)
+    print(f"pré-jogo {sk}: leitura '{v[0]}', {len(jogos)} jogo(s) com a Pinnacle, {alt} com linhas alternativas; restam {resta} créditos", flush=True)
+    return jogos
+
+
+def proximos(sk):
+    """Lista de jogos no formato da Kambi. Só sai se houver leitura: jogo sem preço não serve para nada."""
+    import ponte
+    if not agenda(sk):
+        return []
+    lidos = leitura(sk)
+    return [ponte._evento(e["id"], e["home_team"], e["away_team"], e["commence_time"], sk, "NOT_STARTED") for e in agenda(sk) if e["id"] in lidos]
+
+
+def pinnacle(sk):
+    return {i: p for i, (p, _) in leitura(sk).items()}
+
+
+def ofertas(evento, melhores):
+    """Formato de coletor.kambi_ofertas: a maior odd de cada seleção, com o nome da casa."""
+    sk = "basketball_" + evento["path"][-1]["termKey"]
+    m = melhores((leitura(sk).get(evento["id"]) or (None, {}))[1])
+    out = {"h2h": {}, "totals": {}, "chutes_gol": {}, "finalizacoes": {}, "escanteios": {}, "spreads": m.get("spreads", {}), "parciais": {},
+           "chutes_gol_time": {}, "finalizacoes_time": {}, "escanteios_time": {}, "btts": {}, "h2h_1t": {}, "spreads_1t": {}}
+    out["totals"] = {l: {k.capitalize(): o for k, o in d.items()} for l, d in m.get("totals", {}).items()}
+    return out
+
+
+def guardar_fechamento(plan):
+    """CLV: com a leitura de perto do jogo na mão, a odd justa das apostas pendentes que vão começar. Não gasta nada."""
+    agora = _agora()
+    alvo = [p for p in plan if p.get("resultado") == "pendente" and p.get("sport_key") in _LEIT and timedelta(0) < _ini(p["inicio"]) - agora <= timedelta(minutes=JANELA[1])]
+    novos = coletor.fechamento(alvo) if alvo else {}
+    if novos:
+        try:
+            f = json.loads(FECHAMENTO.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            f = {}
+        FECHAMENTO.write_text(json.dumps({**f, **novos}, ensure_ascii=False, indent=1), encoding="utf-8")
+    return len(novos)

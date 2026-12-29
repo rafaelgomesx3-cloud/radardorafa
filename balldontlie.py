@@ -74,7 +74,7 @@ def _jogos(dias):
     return d
 
 
-def _direto(url):
+def _direto(url, inteira=False):
     """Leitura ao vivo: sem cópia longa, mas com o mesmo limite por minuto e a mesma proteção. None se não der agora."""
     agora = time.monotonic()
     _PEDIDAS[:] = [t for t in _PEDIDAS if agora - t < 60]
@@ -83,9 +83,11 @@ def _direto(url):
         return None
     _PEDIDAS.append(agora)
     try:
-        d = _abrir(url)["data"]
+        d = _abrir(url)
+        d = d if inteira else d["data"]
     except urllib.error.HTTPError as e:
-        _falhou("recusas" if e.code in (401, 403, 429) else "falhas", f"HTTP {e.code}", 3600 if e.code in (401, 403) else 120)
+        # 429 = o robô e o monitor dividem as 5 por minuto do teste: passa em segundos, e o ao vivo não pode parar 2 minutos
+        _falhou("recusas" if e.code in (401, 403, 429) else "falhas", f"HTTP {e.code}", 3600 if e.code in (401, 403) else 20 if e.code == 429 else 120)
         return None
     except Exception as e:
         _falhou("falhas", type(e).__name__, 30)
@@ -102,6 +104,41 @@ def dia_ao_vivo(dia):
 def odds(jogo):
     """Odds de agora do jogo, com as linhas alternativas (só no plano GOAT)."""
     return _direto(f"{URL.replace('/v1/games', '/v2/odds')}?game_ids[]={jogo}&include_alternates=true&per_page=100")
+
+
+IDS = {n: i for i, n in enumerate("Hawks|Celtics|Nets|Hornets|Bulls|Cavaliers|Mavericks|Nuggets|Pistons|Warriors|Rockets|Pacers|Clippers|Lakers|Grizzlies|Heat|Bucks|"
+                                  "Timberwolves|Pelicans|Knicks|Thunder|Magic|76ers|Suns|Trail Blazers|Kings|Spurs|Raptors|Jazz|Wizards".split("|"), 1)}
+_LESOES = {}              # "t" -> relógio, "d" -> lista: a liga inteira em até 3 consultas, uma vez por rodada
+
+
+def desfalques(times):
+    """["Time: Jogador - Situação (volta ...)"] dos times pedidos, no formato da ESPN, ou None se a lista não veio inteira (vale a ESPN)."""
+    if not _LESOES or time.monotonic() - _LESOES["t"] > 1200:
+        d, cursor = [], ""
+        for _ in range(3):
+            r = _direto(f"{URL.replace('/games', '/player_injuries')}?per_page=100{cursor}", True)
+            if not isinstance(r, dict) or not isinstance(r.get("data"), list):
+                return None
+            d += r["data"]
+            if not (r.get("meta") or {}).get("next_cursor"):
+                break
+            cursor = f"&cursor={r['meta']['next_cursor']}"
+        else:
+            return None
+        if not d:
+            return None           # nenhum machucado na liga inteira: resposta estranha, não "todo mundo joga"
+        _LESOES.update(t=time.monotonic(), d=d)
+    out = []
+    for nome in times:
+        i = next((i for k, i in IDS.items() if nome.endswith(k)), None)
+        if i is None:
+            return None
+        for x in _LESOES["d"]:
+            p = x.get("player") or {}
+            if p.get("team_id") == i and x.get("status"):
+                volta = f" (volta prevista: {x['return_date']})" if x.get("return_date") else ""
+                out.append(f"{nome}: {p.get('first_name', '')} {p.get('last_name', '')} - {x['status']}{volta}".replace("  ", " "))
+    return out
 
 
 def _fim(j):
@@ -131,7 +168,13 @@ def lados(p, agora=None):
     for j in _jogos(dias) or []:
         try:
             nomes = [j["home_team"]["full_name"], j["visitor_team"]["full_name"]]
-            if casar(p["casa_time"], nomes, 0.7) != nomes[0] or casar(p["fora_time"], nomes, 0.7) != nomes[1]:
+            # pelo apelido: "Los Angeles Clippers" parece mais com "Los Angeles Lakers" do que com "LA Clippers"
+            ap = lambda s: next((i for k, i in IDS.items() if s.endswith(k)), None)
+            pedidos = [p["casa_time"], p["fora_time"]]
+            if all(map(ap, nomes + pedidos)):
+                if list(map(ap, pedidos)) != list(map(ap, nomes)):
+                    continue
+            elif casar(pedidos[0], nomes, 0.7) != nomes[0] or casar(pedidos[1], nomes, 0.7) != nomes[1]:
                 continue
             if abs((datetime.fromisoformat(j["datetime"].replace("Z", "+00:00")) - ini).total_seconds()) > 6 * 3600:
                 continue  # os mesmos times jogam em dias seguidos

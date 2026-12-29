@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 import api_futebol
 import balldontlie
 import coletor
+import nba_pre
 import ponte
 
 LIGADO = [False]
@@ -34,6 +35,8 @@ def ligar(cfg):
         # NBA com a bola rolando: 4% rende mais que 6% e dá 30% mais apostas em 742 jogos (backtest/margem_basquete.py; ok do usuário em 28/12/2026)
         cfg["tenis_ativo"] = bool(cfg.get("tenis_ativo_novo", False))  # odds do tênis só vinham da Unibet e da Pinnacle: em pausa
         cfg["nba_ev_rolando"] = cfg.get("nba_ev_rolando_novo", 0.04)
+        # os créditos grátis são todos do pré-jogo do basquete (nba_pre.py): nenhum outro programa gasta
+        cfg.update(lote_ativo=False, acompanhar_ativo=False, aovivo_confirma_dia=0, oddspapi_preco_agora=False, oddspapi_conferir=False, oddspapi_varredura=False)
 
 
 def _agora():
@@ -117,6 +120,8 @@ def _pre(sk):
 def pinnacle(liga_id):
     """No lugar de coletor.pinnacle: {id do jogo: {casa, fora, inicio, h2h, totals, ...}}."""
     sk = SK_PIN.get(liga_id)
+    if sk in nba_pre.LIGAS:
+        return nba_pre.pinnacle(sk)
     if sk not in ponte.LIGAS.values():
         raise coletor.EmDescanso("sem fonte da Pinnacle para esta liga")
     pre = _pre(sk)
@@ -154,8 +159,12 @@ def melhores(casas):
 
 
 def ofertas(evento):
-    """No lugar de coletor.kambi_ofertas para jogo de futebol que ainda não começou."""
+    """No lugar de coletor.kambi_ofertas para jogo que ainda não começou."""
+    if "path" not in evento:
+        raise coletor.EmDescanso("odd de um jogo só não tem fonte no modelo novo")
     sk = SK_CAM["/".join(p["termKey"] for p in evento["path"])]
+    if sk in nba_pre.LIGAS:
+        return nba_pre.ofertas(evento, melhores)
     pin, casas = _pre(sk).get(evento["id"]) or (None, {})
     limpa = lambda ls, ref: {l: d for l, d in ls.items() if coerente(l, ls, ref)}
     ref = lambda c: (pin or {}).get(c) or {}
@@ -233,6 +242,8 @@ def responder(url):
         sk = SK_CAM.get(cam)
         if sk in ponte.LIGAS.values():
             return {"events": [{"event": e, "betOffers": []} for e in _proximos(sk)]}
+        if sk in nba_pre.LIGAS:
+            return {"events": [{"event": e, "betOffers": []} for e in nba_pre.proximos(sk)]}
     elif m := _JOGO.search(url):
         out, vivas = [], None
         nba = {j["id"] for j in (_COPIA.get(("NBA",)) or (0, []))[1]}

@@ -380,6 +380,13 @@ def _id(nome, js):
     return nomes.get(k), k
 
 
+def lideres(a):
+    """["Time: Jogador (28.0 pontos), ..."] dos dois times da NBA, da foto diária da base. Time sem dado fica de fora."""
+    ts = _ler(PASTA / "nba" / "times.json", {})
+    k = {n: next((t for t in ts if t.split()[-1] == n.split()[-1]), None) for n in (a["casa_time"], a["fora_time"])}
+    return [f"{n}: {ts[t]['lideres']}" for n, t in k.items() if t and ts[t].get("lideres")]
+
+
 def linhas_ia(a):
     """Até 1 linha por time com os números da base, só com jogos anteriores ao da aposta. [] se não houver dado."""
     antes, out = a["inicio"].replace(":00Z", "Z") if a["inicio"].count(":") == 2 else a["inicio"], []

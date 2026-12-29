@@ -60,15 +60,15 @@ def gastar(uso, n):
     uso["pre_gasto"] += n
 
 
-def converter(eventos, agora, idade_max=900):
+def converter(eventos, agora, idade_max=900, casa="pinnacle"):
     """Resposta da The Odds API no formato de coletor.pinnacle (só linhas principais)."""
-    jogos = {}
+    jogos, chave = {}, casa
     for e in eventos:
         casa, fora = e["home_team"], e["away_team"]
         j = {"casa": casa, "fora": fora, "inicio": e["commence_time"], "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {},
              "parciais": {}, "btts": {}, "h2h_1t": {}, "spreads_1t": {}}
         lado = {casa: "home", fora: "away", "Draw": "draw"}
-        for mk in next((b.get("markets", []) for b in e.get("bookmakers", []) if b.get("key") == "pinnacle"), []):
+        for mk in next((b.get("markets", []) for b in e.get("bookmakers", []) if b.get("key") == chave), []):
             idade = (agora - datetime.fromisoformat(mk["last_update"].replace("Z", "+00:00"))).total_seconds()
             if idade > idade_max:
                 continue  # preço velho cria valor falso

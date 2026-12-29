@@ -927,8 +927,16 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
         a = unicas[ks[0]]
         info = {"pares": resumo[ks[0]].get("pares")}  # dados do jogo, iguais para todas as linhas
         print(f"  analisando {a['jogo']} ({len(ks)} linha(s)) ...", flush=True)
+        import coletor
+        lesoes = None
+        if a.get("sport_key") == "basketball_nba" and coletor._novas():  # modelo de 30/12: desfalques da balldontlie, líderes da nossa base; ESPN só se faltar
+            import balldontlie
+            import base_stats
+            lesoes = balldontlie.desfalques((a["casa_time"], a["fora_time"]))
+            if lesoes is not None:
+                info.update(fonte="balldontlie", lesoes=lesoes, basq_principais=base_stats.lideres(a))
         try:
-            info.update(coletar_espn(a))
+            info.update(coletar_espn(a) if lesoes is None else {})
         except Exception as e:
             print(f"    ESPN: {e}")
         if a.get("esporte") == "Futebol":
@@ -961,7 +969,10 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
             except Exception as e:
                 print(f"    contexto nba: {e}")
             try:
-                info.update(basquete_espn(a))
+                info.update(basquete_espn(a) if lesoes is None else {})
+                if lesoes is not None:
+                    import nba_perfil
+                    info["basq_quartos"] = [x for x in (nba_perfil.perfil_txt(a["casa_time"], "casa"), nba_perfil.perfil_txt(a["fora_time"], "fora")) if x]
             except Exception as e:
                 print(f"    ESPN basquete: {e}")
             try:
