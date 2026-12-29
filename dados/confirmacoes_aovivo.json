@@ -1,10 +1,11 @@
 {
  "dia": "2026-12-28",
- "usadas": 3,
+ "usadas": 6,
  "futebol": 1,
  "jogos": {
   "k1028239229": 1,
-  "k1028754263": 1
+  "k1028754263": 1,
+  "k1028754265": 3
  },
  "log": [
   {
@@ -1266,6 +1267,45 @@
    "idade_velha": 890,
    "ev_novo": -0.0489,
    "idade_nova": 11,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-29T02:23:22",
+   "esporte": "Basquete",
+   "jogo": "Phoenix Suns x Golden State Warriors",
+   "mercado": "totals",
+   "selecao": "Over 217.5",
+   "odd": 1.98,
+   "ev_velho": 0.0355,
+   "idade_velha": 489,
+   "ev_novo": 0.092,
+   "idade_nova": 812,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-29T02:23:22",
+   "esporte": "Basquete",
+   "jogo": "Phoenix Suns x Golden State Warriors",
+   "mercado": "totals",
+   "selecao": "Over 218.5",
+   "odd": 2.08,
+   "ev_velho": 0.035,
+   "idade_velha": 489,
+   "ev_novo": 0.101,
+   "idade_nova": 812,
+   "alertou": false
+  },
+  {
+   "hora": "2026-12-29T02:23:22",
+   "esporte": "Basquete",
+   "jogo": "Phoenix Suns x Golden State Warriors",
+   "mercado": "totals",
+   "selecao": "Over 219.5",
+   "odd": 2.18,
+   "ev_velho": 0.0327,
+   "idade_velha": 489,
+   "ev_novo": 0.1044,
+   "idade_nova": 813,
    "alertou": false
   }
  ],
