@@ -43,7 +43,8 @@ class Janela(unittest.TestCase):
         self.assertEqual(self.rodar(), 1)
         push, m = self.msgs[0]
         self.assertEqual(push, 3)
-        for x in ("Janela de over limite", "Over 2.5 gols: entre só com odd 2.37 ou maior", "Aos 80', só com 2.89+", "Odd lida agora: 2.20", "0.5 un = R$ 50", "não é aposta recomendada"):
+        self.assertNotIn("janela", m.lower())
+        for x in ("Over limite do 2º tempo", "Over 2.5 gols: entre só com odd 2.37 ou maior", "Aos 80', só com 2.89+", "Odd lida agora: 2.20", "0.5 un = R$ 50", "não é aposta recomendada"):
             self.assertIn(x, m)
         p = sem_preco.ler()[0]
         self.assertEqual((p["mercado"], p["selecao"], p["odd_minima"], p["resultado"]), ("totals", "Over 2.5", 2.37, "pendente"))
@@ -102,6 +103,7 @@ class Janela(unittest.TestCase):
             t = " ".join(a for a, _ in m)
             self.assertEqual((x["mercado"], x["selecao"], x["stake"], x["qualidade_1t"]), ("gols_1t", "Over 1.5", 25.0, True))
             self.assertIn("R$ 25", t)
+            self.assertNotIn("qualidade", t.lower())                                           # sem nome próprio na mensagem (pedido do usuário)
             self.assertNotIn("EV", t)
             self.assertEqual(r(av=av), [])                                                     # um por jogo
             self.assertNotIn("7|gols_1t|Over|1-0", av)                                         # o over limite com valor segue livre

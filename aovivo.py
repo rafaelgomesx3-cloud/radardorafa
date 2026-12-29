@@ -1567,7 +1567,7 @@ def _qualidade_1t(cfg, e, liga, casa, fora, gc, gf, minuto, mom, odd, p, avisado
         quase(avisados, marca, reg, motivo)
         return None
     avisados.append(marca)
-    return reg, [("", False), (f"💎 Over limite do 1º tempo, QUALIDADE · {bot.com_bandeira(liga, reg['sport_key'])}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
+    return reg, [("", False), (f"⏱️ Over limite do 1º tempo · {bot.com_bandeira(liga, reg['sport_key'])}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
                  (f"➡️ {reg['selecao']} gols SÓ NO 1º TEMPO @ {odd:.2f} · mín 1.50", True), (f"💰 {cfg['banca'] * pct / cfg.get('unidade', 100):.2g} un = R$ {reg['stake']:.0f}", False),
                  (f"📌 {_motivo_mom(mom, 'Over')}", False), ("📊 Em jogos assim, saiu mais um gol até o intervalo em 65% (121 jogos). Lucro ainda em teste", False)]
 
@@ -1686,7 +1686,7 @@ def _janela_limite(cfg, d, fav, avisados):
         chance = lambda m: favorito_atras_preco(cfg, chance_1t(m, o25) if t1 else chance_mais(1, m, o25), atras, lado, igual)
         p = chance(minuto)
         minima = max(cfg.get("aovivo_odd_minima", 1.5), odd_de_entrada(p, cfg.get("odd_propria_ev", 0.03)))
-        reg = _linha(cfg, e, liga, "Janela de over limite", merc, f"Over {linha:g}", minima, p, 0.03, minuto, gc, gf, mom)
+        reg = _linha(cfg, e, liga, "Over limite", merc, f"Over {linha:g}", minima, p, 0.03, minuto, gc, gf, mom)
         for k in ("odd", "ev", "stake", "stake_pct"):
             reg.pop(k, None)               # não há aposta: só a chance e a odd mínima
         extra = []
@@ -1709,12 +1709,12 @@ def _janela_limite(cfg, d, fav, avisados):
         abertas_j = sum(x.get("tipo") == reg["tipo"] and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= limite for x in sem_preco.ler())
         cheio, pct = abertas_j >= cfg.get("janela_max_abertas", 4), cfg.get("sem_pinnacle_aposta_pct", 0.005)
         reg.update(prob=round(p, 4), odd_minima=minima, over25_pre=o25, odd_lida=lida or None, capital_cheio=cheio)
-        capital = (f"🔒 Já são {abertas_j} janelas abertas: só acompanhe esta, sem pôr mais capital" if cheio
+        capital = (f"🔒 Já são {abertas_j} avisos abertos: só acompanhe este, sem pôr mais capital" if cheio
                    else f"💰 Se a odd chegar: no máximo {cfg['banca'] * pct / cfg.get('unidade', 100):.2g} un = R$ {cfg['banca'] * pct:.0f}")
         depois = minuto + 5
         mais = f" Aos {depois}', só com {max(cfg.get('aovivo_odd_minima', 1.5), odd_de_entrada(chance(depois), cfg.get('odd_propria_ev', 0.03))):.2f}+." if depois <= (33 if t1 else 80) else ""
         avisados.append(marca)
-        n += bool(sem_preco.enviar(cfg, reg, [("", False), (f"👀 Janela de over limite · {bot.com_bandeira(liga, sk)}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
+        n += bool(sem_preco.enviar(cfg, reg, [("", False), (f"⏱️ Over limite do {'1º' if t1 else '2º'} tempo · {bot.com_bandeira(liga, sk)}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
                   (f"➡️ Over {linha:g} gols{' SÓ NO 1º TEMPO' if t1 else ''}: entre só com odd {minima:.2f} ou maior", True),
                   (f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}).{mais}" + (f" Odd lida agora: {lida:.2f}." if lida else " Sem odd na fonte: confira na sua casa."), False),
                   (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra, (capital, False), ("⚠️ Abaixo da odd mínima, não entre: é aviso, não é aposta recomendada", False)], push=3))
