@@ -21,6 +21,7 @@ import acompanhar
 import aviso_dono
 import balldontlie
 import barradas
+import canto_confere
 import canto_limite
 import confirmar
 import bot
@@ -2230,7 +2231,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, sem_preco.ARQ, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, canto_confere.ARQ, sem_preco.ARQ, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -2795,7 +2796,12 @@ def main(minutos):
             gatilho.conferir([x[0] for x in cantos])
             canto_limite.marcar(despachar(cfg, cantos, avisados))
         except Exception as ex:
+            cantos = []
             print(f"canto limite (alerta): {ex}", flush=True)
+        try:  # teste silencioso, só depois do envio
+            canto_confere.conferir(cfg, [x[0] for x in cantos])
+        except Exception as ex:
+            print(f"canto, conferência: {type(ex).__name__}", flush=True)
         sombra_nba.rodar(cfg)  # modelo novo da NBA: só anota
         if not cfg.get("so_fontes_pagas", False):  # o CS2 só tem fonte grátis
             cs2.em_paralelo(cfg)  # modo oculto: só anota
