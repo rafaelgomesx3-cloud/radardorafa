@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-29T16:19:57.709096+00:00",
  "demo": false,
- "eventos_analisados": 17,
+ "eventos_analisados": 33,
  "esportes": [],
  "apostas": [
   {
@@ -21,24 +21,24 @@
    "mercado": "h2h",
    "selecao": "Brighton",
    "odd": 2.5,
-   "odd_justa": 2.339,
-   "prob": 0.4275,
-   "ev": 0.0688,
-   "stake": 114.7,
-   "stake_pct": 0.0115,
-   "unidades": 1.15,
+   "odd_justa": 2.391,
+   "prob": 0.4182,
+   "ev": 0.0456,
+   "stake": 75.94,
+   "stake_pct": 0.0076,
+   "unidades": 0.76,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Tottenham": 3.28,
-     "Draw": 3.52,
-     "Brighton": 2.29
+     "Tottenham": 3.25,
+     "Draw": 3.44,
+     "Brighton": 2.34
     },
     "prob_justa": {
-     "Tottenham": 0.2966,
-     "Draw": 0.2759,
-     "Brighton": 0.4275
+     "Tottenham": 0.2993,
+     "Draw": 0.2824,
+     "Brighton": 0.4182
     },
     "melhores": {
      "Tottenham": {
@@ -59,70 +59,19 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0644,
    "analise": {
-    "p_mercado": 0.4275,
+    "p_mercado": 0.4182,
     "p_modelo": 0.473,
-    "p_final": 0.4412,
-    "ev_ajustado": 0.1029,
+    "p_final": 0.4347,
+    "ev_ajustado": 0.0866,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Tottenham: T. Adarabioyo - Out (Calf Injury)",
-     "Tottenham: M. Dubravka - Out (Injury)",
-     "Tottenham: M. Mudryk - Out (Calf Injury)",
-     "Tottenham: W. Odobert - Out (Knee Injury - ACL)",
-     "Tottenham: Savio - Out (Muscle Injury)",
-     "Tottenham: X. Simons - Out (Knee Injury - ACL)",
-     "Brighton: L. Dunk - Out (Hip Injury)",
-     "Brighton: E. Ferguson - Out (Ankle Injury)",
-     "Brighton: K. Mitoma - Out (Hamstring Injury)",
-     "Brighton: S. Tzimas - Out (Knee Injury)",
-     "Brighton: M. Yalcouye - Out (Knee Injury)",
-     "Brighton: Z. Yohanna - Out (Thigh Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Tottenham: 11º com 23 pts (rodada 17/38) - meio de tabela",
-     "Brighton: 3º com 33 pts (rodada 17/38) - briga pelo título (5 pts do líder)"
-    ],
-    "mando": [
-     "Tottenham em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.06 x 1.00) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 33%) | 25% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "Brighton fora de casa (9 jogos): 1.67 gols feitos e 0.89 sofridos por jogo (no geral 2.12 x 0.65) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Jarred Gillett (11 jogos na temporada): 24.4 faltas, 4.9 cartões e 2.91 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
-    ],
-    "base_stats": [
-     "Tottenham Hotspur em casa, últimos 10 (liga e copas): gols 1.7x0.9, chutes 17.8x9.9, no gol 5.8x3.1, escanteios 8.0x3.8, faltas 13.2x11.4, posse 61%",
-     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.9x0.5, chutes 16.4x12.4, no gol 3.9x3.9, escanteios 5.4x4.5, faltas 14.5x9.3, posse 57%"
-    ],
-    "xg": [
-     "Tottenham (últimos 6 jogos): 1.00 gols pró e 1.00 contra por jogo; xG 1.30 pró e 1.07 contra",
-     "Brighton (últimos 6 jogos): 1.67 gols pró e 0.33 contra por jogo; xG 2.21 pró e 1.04 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
-     "[média] [29/12 | UOL] Técnico do Tottenham critica próprio jogador: 'Falta chute, drible, garra'",
-     "[média] [29/12 | Yahoo Sports] Marmoush returns to Tottenham squad but De Zerbi demands he raises his level",
-     "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
-     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
-     "[alta] [28/12 | BBC] Fabian Hurzeler press conference: Tottenham vs Brighton",
-     "[alta] [28/12 | Sky Sports] Alvaro Arbeloa insists 'that's not my team' after Fulham thrashed 4-0 by Brighton as fans call for his sacking",
-     "[alta] [28/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
-     "[alta] [28/12 | Sky Sports] Diego Gomez: Why the Brighton midfielder-turned-winger is a unique Premier League player",
-     "[média] [29/12 | O GLOBO] City, Arsenal, Liverpool e Brighton protagonizam rodada de fim de ano da Premier League; veja os confrontos"
-    ],
     "parecer": {
      "fatos_chave": [
-      "Tottenham sem goleiro titular Dubravka e com 4 titulares ausentes (lesões confirmadas) - ESPN",
-      "Brighton tem Mitoma ausente, porém mantém ataque forte (lesões confirmadas) - ESPN",
-      "Média de cantos: Tottenham 8.0 em casa, Brighton 5.4 fora - ESPN"
+      "Brighton é o 3º colocado (briga pelo topo) com excelente xG recente (2.21 pró), enquanto o Tottenham ocupa o 11º lugar (ESPN)",
+      "Ambas as equipes chegam com desfalques de relevo, destacando-se Lewis Dunk e Kaoru Mitoma no Brighton e várias baixas no Tottenham (ESPN)",
+      "Tottenham em casa produz média de 8.0 escanteios e Brighton finaliza 16.4 vezes fora de casa (ESPN/football-data)"
      ],
-     "analise": "Tottenham chega enfraquecido defensivamente, enquanto Brighton ainda apresenta bom poder ofensivo. Ambos os times costumam gerar muitos cantos, superando a marca de 10. A vantagem de casa do Spurs pode ser mitigada pelas ausências. O cenário favorece o Brighton e o over de cantos.",
+     "analise": "O Brighton faz campanha superior e busca a vitória para seguir na disputa pela liderança da Premier League, enfrentando um Tottenham instável no meio da tabela. Embora ambos os lados sofram com ausências expressivas, a precificação de abertura da Pinnacle confere prêmio atrativo na vitória visitante pela Betfair. As estatísticas de finalizações e produção ofensiva de mandante e visitante também sustentam volume elevado para mercados de bolas paradas.",
      "desfalques": {
       "Tottenham": [
        "T. Adarabioyo",
@@ -142,11 +91,8 @@
       ]
      },
      "desfalques_principais": {
-      "Tottenham": [
-       "M. Dubravka",
-       "M. Mudryk"
-      ],
       "Brighton": [
+       "L. Dunk",
        "K. Mitoma"
       ]
      },
@@ -154,152 +100,71 @@
       "desfalques": "pesado",
       "diferenca_tecnica": "media",
       "superior": "brighton",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.5,
-     "prob_final": 0.461,
+     "prob_final": 0.425,
      "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Aposta no Brighton com odds 2.5 tem EV +15% após considerar lesões graves do Tottenham; risco moderado.",
+     "odd_minima": 2.4,
+     "resumo": "Valor na vitória do Brighton a 2.50, compensando os desfalques mútuos de Mitoma, Dunk e do elenco do Tottenham.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T16:20:39.221414+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Derby x Sheffield Utd",
-   "inicio": "2026-12-29T19:45:00Z",
-   "casa": "William Hill",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563362",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Derby",
-   "fora_time": "Sheffield Utd",
-   "origem": "coletor",
-   "mercado": "gols_1t",
-   "selecao": "Under 0.5",
-   "odd": 3.25,
-   "odd_justa": 3.122,
-   "prob": 0.3203,
-   "ev": 0.041,
-   "stake": 45.53,
-   "stake_pct": 0.0046,
-   "unidades": 0.46,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 0.5": 1.42,
-     "Under 0.5": 2.9
-    },
-    "fator_ev": 1.0,
-    "prob_justa": {
-     "Over 0.5": 0.6797,
-     "Under 0.5": 0.3203
-    },
-    "melhores": {
-     "Over 0.5": {
-      "odd": 1.42,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 0.5": {
-      "odd": 3.25,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.0265,
-   "analise": {
-    "p_mercado": 0.3203,
-    "p_modelo": null,
-    "p_final": 0.3203,
-    "ev_ajustado": 0.041,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
+    "ia": "Gemini (gemini-3.8-flash)",
+    "analisado_em": "2026-12-29T18:19:12.281547+00:00",
+    "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
-     "Sheffield Utd: T. Chong - Out (Inactive)",
-     "Derby: M. Clarke - Out (Inactive)",
-     "Derby: P. Agyemang - Out (Inactive)",
-     "Derby: D. Murkin - Out (Hamstring Injury)"
+     "Tottenham: T. Adarabioyo - Out (Calf Injury)",
+     "Tottenham: M. Dubravka - Out (Injury)",
+     "Tottenham: M. Mudryk - Out (Calf Injury)",
+     "Tottenham: W. Odobert - Out (Knee Injury - ACL)",
+     "Tottenham: Savio - Out (Muscle Injury)",
+     "Tottenham: X. Simons - Out (Knee Injury - ACL)",
+     "Brighton: L. Dunk - Out (Hip Injury)",
+     "Brighton: E. Ferguson - Out (Ankle Injury)",
+     "Brighton: K. Mitoma - Out (Hamstring Injury)",
+     "Brighton: S. Tzimas - Out (Knee Injury)",
+     "Brighton: M. Yalcouye - Out (Knee Injury)",
+     "Brighton: Z. Yohanna - Out (Thigh Injury)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Derby: 21º com 20 pts (rodada 23/46) - ameaçado pelo rebaixamento: só 0 pts acima da zona",
-     "Sheffield Utd: 9º com 35 pts (rodada 23/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
-    ],
-    "mando": [
-     "Derby em casa (11 jogos): 1.00 gols feitos e 1.45 sofridos por jogo (no geral 0.91 x 1.65) | saiu atrás 8x: buscou 3 (virou 1) | gol depois dos 70' em 45% dos jogos (marcou em 27%) | 27% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "Sheffield Utd fora de casa (11 jogos): 1.36 gols feitos e 1.55 sofridos por jogo (no geral 1.48 x 1.13) | saiu atrás 8x: buscou 4 (virou 2) | gol depois dos 70' em 45% dos jogos (marcou em 9%) | 13% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Derby County em casa, últimos 10 (liga e copas): gols 0.9x1.4, chutes 12.5x14.8, no gol 3.3x5.3, escanteios 6.1x5.5, faltas 10.1x8.7, posse 51%",
-     "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.6, chutes 11.1x12.3, no gol 3.9x3.9, escanteios 4.3x5.8, faltas 10.7x12.1, posse 45%"
-    ],
     "xg": [
-     "Derby (últimos 6 jogos): 1.17 gols pró e 0.50 contra por jogo; xG 1.28 pró e 1.46 contra",
-     "Sheffield United (últimos 6 jogos): 1.33 gols pró e 1.00 contra por jogo; xG 1.05 pró e 0.94 contra"
+     "Tottenham (últimos 6 jogos): 1.00 gols pró e 1.00 contra por jogo; xG 1.30 pró e 1.07 contra",
+     "Brighton (últimos 6 jogos): 1.67 gols pró e 0.33 contra por jogo; xG 2.21 pró e 1.04 contra"
     ],
     "elo": [],
     "noticias": [
-     "[alta] [28/12 | BBC] Pick of the stats: Derby County v Sheffield United",
-     "[alta] [27/12 | BBC] Hearts find a way amid derby bedlam as Hibs' troubles laid bare",
-     "[média] [29/12 | Yahoo Sports] Cardiff recall Wilde from Ospreys ahead of Welsh derby",
-     "[alta] [27/12 | Sky Sports] Hearts vs Hibernian: Jordi Altena curls sensational free-kick to break derby deadlock!",
-     "[alta] [27/12 | Sky Sports] Hearts 1-0 Hibernian: Jordi Altena free-kick earns hosts Edinburgh derby bragging rights",
-     "[alta] [27/12 | ESPN] Sheffield Utd vs. Lincoln City (Jan 9, 2027) Odds and Spread",
-     "[alta] [26/12 | ESPN] Sheffield Utd 1-0 Boro (26 Dec, 2026) Team Stats - ESPN (UK)",
-     "[alta] [26/12 | ESPN] Sheffield Utd vs. Boro (26 Dec, 2026) Live Score"
+     "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
+     "[média] [29/12 | UOL] Técnico do Tottenham critica próprio jogador: 'Falta chute, drible, garra'",
+     "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
+     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
+     "[alta] [29/12 | BBC] Tottenham v Brighton: Key stats and talking points",
+     "[alta] [29/12 | Sky Sports] Spurs vs Brighton LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
+     "[alta] [29/12 | The New York Times] Brighton bamboozled Fulham and Villa kept up incredible run. Who won the Premier League gameweek? - The Athletic",
+     "[alta] [29/12 | Sky Sports] Diego Gomez: Why the Brighton midfielder-turned-winger is a unique Premier League player",
+     "[alta] [29/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
+     "[média] [29/12 | O GLOBO] City, Arsenal, Liverpool e Brighton protagonizam rodada de fim de ano da Premier League; veja os confrontos"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Derby tem média de 0.9 gols marcados em casa (ESPN) – baixa produção ofensiva",
-      "Sheffield United marca 1.36 gols por jogo fora (ESPN) – maior ameaça ao Under",
-      "Derby está na zona de rebaixamento (21º, 20 pts) – necessidade de pontuar pode aumentar chutes"
-     ],
-     "analise": "Derby tem histórico de poucos gols em casa e ainda sofre gols, enquanto Sheffield tem ataque mais efetivo fora. Ambos os times têm desfalques menores que não alteram significativamente a probabilidade de menos de 0.5 gol. O mercado indica 32% de chance de Under 0.5, resultando em EV positivo.",
-     "desfalques": {
-      "Derby": [
-       "M. Clarke",
-       "P. Agyemang",
-       "D. Murkin"
-      ],
-      "Sheffield Utd": [
-       "T. Chong"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "sheffield united",
-      "importancia": "alta"
-     },
-     "odd_analisada": 3.25,
-     "prob_final": 0.32,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.25,
-     "resumo": "Under 0.5 gols tem EV +4% – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T16:21:01.391760+00:00",
-    "com_escalacao": false
-   }
+    "contexto_tabela": [
+     "Tottenham: 11º com 23 pts (rodada 17/38) - meio de tabela",
+     "Brighton: 3º com 33 pts (rodada 17/38) - briga pelo título (5 pts do líder)"
+    ],
+    "mando": [
+     "Tottenham em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.06 x 1.00) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 33%) | 25% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
+     "Brighton fora de casa (9 jogos): 1.67 gols feitos e 0.89 sofridos por jogo (no geral 2.12 x 0.65) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Jarred Gillett (11 jogos na temporada): 24.4 faltas, 4.9 cartões e 2.91 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
+    ],
+    "base_stats": [
+     "Tottenham Hotspur em casa, últimos 10 (liga e copas): gols 1.7x0.9, chutes 17.8x9.9, no gol 5.8x3.1, escanteios 8.0x3.8, faltas 13.2x11.4, posse 61%",
+     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.9x0.5, chutes 16.4x12.4, no gol 3.9x3.9, escanteios 5.4x4.5, faltas 14.5x9.3, posse 57%"
+    ],
+    "fonte": "API-Football (soccer/eng.1)"
+   },
+   "ev_min_metodos": 0.0416
   },
   {
    "esporte": "Futebol",
@@ -317,27 +182,27 @@
    "origem": "coletor",
    "mercado": "escanteios",
    "selecao": "Over 10",
-   "odd": 2.0,
-   "odd_justa": 1.922,
-   "prob": 0.5203,
-   "ev": 0.0361,
-   "stake": 90.34,
-   "stake_pct": 0.009,
-   "unidades": 0.9,
+   "odd": 2.02,
+   "odd_justa": 1.937,
+   "prob": 0.5163,
+   "ev": 0.0382,
+   "stake": 93.7,
+   "stake_pct": 0.0094,
+   "unidades": 0.94,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 10": 1.85,
-     "Under 10": 2.0
+     "Over 10": 1.86,
+     "Under 10": 1.98
     },
     "prob_justa": {
-     "Over 10": 0.5203,
-     "Under 10": 0.4797
+     "Over 10": 0.5163,
+     "Under 10": 0.4837
     },
     "melhores": {
      "Over 10": {
-      "odd": 2.0,
+      "odd": 2.02,
       "casa": "Unibet (Kambi)"
      },
      "Under 10": {
@@ -345,76 +210,25 @@
       "casa": "Unibet (Kambi)"
      }
     },
-    "fator_ev": 0.8914
+    "fator_ev": 0.8909
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0347,
    "analise": {
-    "p_mercado": 0.5203,
+    "p_mercado": 0.5163,
     "p_modelo": null,
-    "p_final": 0.5203,
-    "ev_ajustado": 0.0361,
+    "p_final": 0.5163,
+    "ev_ajustado": 0.0382,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Tottenham: T. Adarabioyo - Out (Calf Injury)",
-     "Tottenham: M. Dubravka - Out (Injury)",
-     "Tottenham: M. Mudryk - Out (Calf Injury)",
-     "Tottenham: W. Odobert - Out (Knee Injury - ACL)",
-     "Tottenham: Savio - Out (Muscle Injury)",
-     "Tottenham: X. Simons - Out (Knee Injury - ACL)",
-     "Brighton: L. Dunk - Out (Hip Injury)",
-     "Brighton: E. Ferguson - Out (Ankle Injury)",
-     "Brighton: K. Mitoma - Out (Hamstring Injury)",
-     "Brighton: S. Tzimas - Out (Knee Injury)",
-     "Brighton: M. Yalcouye - Out (Knee Injury)",
-     "Brighton: Z. Yohanna - Out (Thigh Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Tottenham: 11º com 23 pts (rodada 17/38) - meio de tabela",
-     "Brighton: 3º com 33 pts (rodada 17/38) - briga pelo título (5 pts do líder)"
-    ],
-    "mando": [
-     "Tottenham em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.06 x 1.00) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 33%) | 25% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "Brighton fora de casa (9 jogos): 1.67 gols feitos e 0.89 sofridos por jogo (no geral 2.12 x 0.65) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Jarred Gillett (11 jogos na temporada): 24.4 faltas, 4.9 cartões e 2.91 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
-    ],
-    "base_stats": [
-     "Tottenham Hotspur em casa, últimos 10 (liga e copas): gols 1.7x0.9, chutes 17.8x9.9, no gol 5.8x3.1, escanteios 8.0x3.8, faltas 13.2x11.4, posse 61%",
-     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.9x0.5, chutes 16.4x12.4, no gol 3.9x3.9, escanteios 5.4x4.5, faltas 14.5x9.3, posse 57%"
-    ],
-    "xg": [
-     "Tottenham (últimos 6 jogos): 1.00 gols pró e 1.00 contra por jogo; xG 1.30 pró e 1.07 contra",
-     "Brighton (últimos 6 jogos): 1.67 gols pró e 0.33 contra por jogo; xG 2.21 pró e 1.04 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
-     "[média] [29/12 | UOL] Técnico do Tottenham critica próprio jogador: 'Falta chute, drible, garra'",
-     "[média] [29/12 | Yahoo Sports] Marmoush returns to Tottenham squad but De Zerbi demands he raises his level",
-     "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
-     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
-     "[alta] [28/12 | BBC] Fabian Hurzeler press conference: Tottenham vs Brighton",
-     "[alta] [28/12 | Sky Sports] Alvaro Arbeloa insists 'that's not my team' after Fulham thrashed 4-0 by Brighton as fans call for his sacking",
-     "[alta] [28/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
-     "[alta] [28/12 | Sky Sports] Diego Gomez: Why the Brighton midfielder-turned-winger is a unique Premier League player",
-     "[média] [29/12 | O GLOBO] City, Arsenal, Liverpool e Brighton protagonizam rodada de fim de ano da Premier League; veja os confrontos"
-    ],
     "parecer": {
      "fatos_chave": [
-      "Tottenham sem goleiro titular Dubravka e com 4 titulares ausentes (lesões confirmadas) - ESPN",
-      "Brighton tem Mitoma ausente, porém mantém ataque forte (lesões confirmadas) - ESPN",
-      "Média de cantos: Tottenham 8.0 em casa, Brighton 5.4 fora - ESPN"
+      "Brighton é o 3º colocado (briga pelo topo) com excelente xG recente (2.21 pró), enquanto o Tottenham ocupa o 11º lugar (ESPN)",
+      "Ambas as equipes chegam com desfalques de relevo, destacando-se Lewis Dunk e Kaoru Mitoma no Brighton e várias baixas no Tottenham (ESPN)",
+      "Tottenham em casa produz média de 8.0 escanteios e Brighton finaliza 16.4 vezes fora de casa (ESPN/football-data)"
      ],
-     "analise": "Tottenham chega enfraquecido defensivamente, enquanto Brighton ainda apresenta bom poder ofensivo. Ambos os times costumam gerar muitos cantos, superando a marca de 10. A vantagem de casa do Spurs pode ser mitigada pelas ausências. O cenário favorece o Brighton e o over de cantos.",
+     "analise": "O Brighton faz campanha superior e busca a vitória para seguir na disputa pela liderança da Premier League, enfrentando um Tottenham instável no meio da tabela. Embora ambos os lados sofram com ausências expressivas, a precificação de abertura da Pinnacle confere prêmio atrativo na vitória visitante pela Betfair. As estatísticas de finalizações e produção ofensiva de mandante e visitante também sustentam volume elevado para mercados de bolas paradas.",
      "desfalques": {
       "Tottenham": [
        "T. Adarabioyo",
@@ -434,11 +248,8 @@
       ]
      },
      "desfalques_principais": {
-      "Tottenham": [
-       "M. Dubravka",
-       "M. Mudryk"
-      ],
       "Brighton": [
+       "L. Dunk",
        "K. Mitoma"
       ]
      },
@@ -446,20 +257,71 @@
       "desfalques": "pesado",
       "diferenca_tecnica": "media",
       "superior": "brighton",
-      "importancia": "media"
+      "importancia": "alta"
      },
-     "odd_analisada": 2.0,
-     "prob_final": 0.52,
+     "odd_analisada": 2.02,
+     "prob_final": 0.516,
      "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 10 cantos tem EV +4% com odds 2.0; ambas equipes tendem a gerar muitos cantos.",
+     "odd_minima": 1.98,
+     "resumo": "Over 10 escanteios tem EV positivo sustentado pelo alto volume do Tottenham em casa (8.0 cantos por jogo).",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T16:20:39.221429+00:00",
-    "com_escalacao": false
-   }
+    "ia": "Gemini (gemini-3.8-flash)",
+    "analisado_em": "2026-12-29T18:19:12.281566+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Tottenham: T. Adarabioyo - Out (Calf Injury)",
+     "Tottenham: M. Dubravka - Out (Injury)",
+     "Tottenham: M. Mudryk - Out (Calf Injury)",
+     "Tottenham: W. Odobert - Out (Knee Injury - ACL)",
+     "Tottenham: Savio - Out (Muscle Injury)",
+     "Tottenham: X. Simons - Out (Knee Injury - ACL)",
+     "Brighton: L. Dunk - Out (Hip Injury)",
+     "Brighton: E. Ferguson - Out (Ankle Injury)",
+     "Brighton: K. Mitoma - Out (Hamstring Injury)",
+     "Brighton: S. Tzimas - Out (Knee Injury)",
+     "Brighton: M. Yalcouye - Out (Knee Injury)",
+     "Brighton: Z. Yohanna - Out (Thigh Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Tottenham (últimos 6 jogos): 1.00 gols pró e 1.00 contra por jogo; xG 1.30 pró e 1.07 contra",
+     "Brighton (últimos 6 jogos): 1.67 gols pró e 0.33 contra por jogo; xG 2.21 pró e 1.04 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
+     "[média] [29/12 | UOL] Técnico do Tottenham critica próprio jogador: 'Falta chute, drible, garra'",
+     "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
+     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
+     "[alta] [29/12 | BBC] Tottenham v Brighton: Key stats and talking points",
+     "[alta] [29/12 | Sky Sports] Spurs vs Brighton LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
+     "[alta] [29/12 | The New York Times] Brighton bamboozled Fulham and Villa kept up incredible run. Who won the Premier League gameweek? - The Athletic",
+     "[alta] [29/12 | Sky Sports] Diego Gomez: Why the Brighton midfielder-turned-winger is a unique Premier League player",
+     "[alta] [29/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
+     "[média] [29/12 | O GLOBO] City, Arsenal, Liverpool e Brighton protagonizam rodada de fim de ano da Premier League; veja os confrontos"
+    ],
+    "contexto_tabela": [
+     "Tottenham: 11º com 23 pts (rodada 17/38) - meio de tabela",
+     "Brighton: 3º com 33 pts (rodada 17/38) - briga pelo título (5 pts do líder)"
+    ],
+    "mando": [
+     "Tottenham em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.06 x 1.00) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 33%) | 25% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
+     "Brighton fora de casa (9 jogos): 1.67 gols feitos e 0.89 sofridos por jogo (no geral 2.12 x 0.65) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Jarred Gillett (11 jogos na temporada): 24.4 faltas, 4.9 cartões e 2.91 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
+    ],
+    "base_stats": [
+     "Tottenham Hotspur em casa, últimos 10 (liga e copas): gols 1.7x0.9, chutes 17.8x9.9, no gol 5.8x3.1, escanteios 8.0x3.8, faltas 13.2x11.4, posse 61%",
+     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.9x0.5, chutes 16.4x12.4, no gol 3.9x3.9, escanteios 5.4x4.5, faltas 14.5x9.3, posse 57%"
+    ],
+    "fonte": "API-Football (soccer/eng.1)"
+   },
+   "ev_min_metodos": 0.037
   },
   {
    "esporte": "Futebol",
@@ -477,27 +339,27 @@
    "origem": "coletor",
    "mercado": "escanteios",
    "selecao": "Over 10.5",
-   "odd": 2.22,
-   "odd_justa": 2.153,
-   "prob": 0.4646,
-   "ev": 0.0314,
-   "stake": 64.25,
-   "stake_pct": 0.0064,
-   "unidades": 0.64,
+   "odd": 2.25,
+   "odd_justa": 2.173,
+   "prob": 0.4602,
+   "ev": 0.0355,
+   "stake": 71.05,
+   "stake_pct": 0.0071,
+   "unidades": 0.71,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 10.5": 2.05,
-     "Under 10.5": 1.79
+     "Over 10.5": 2.06,
+     "Under 10.5": 1.77
     },
     "prob_justa": {
-     "Over 10.5": 0.4646,
-     "Under 10.5": 0.5354
+     "Over 10.5": 0.4602,
+     "Under 10.5": 0.5398
     },
     "melhores": {
      "Over 10.5": {
-      "odd": 2.22,
+      "odd": 2.25,
       "casa": "Unibet (Kambi)"
      },
      "Under 10.5": {
@@ -510,70 +372,19 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0296,
    "analise": {
-    "p_mercado": 0.4646,
+    "p_mercado": 0.4602,
     "p_modelo": null,
-    "p_final": 0.4646,
-    "ev_ajustado": 0.0314,
+    "p_final": 0.4602,
+    "ev_ajustado": 0.0355,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Tottenham: T. Adarabioyo - Out (Calf Injury)",
-     "Tottenham: M. Dubravka - Out (Injury)",
-     "Tottenham: M. Mudryk - Out (Calf Injury)",
-     "Tottenham: W. Odobert - Out (Knee Injury - ACL)",
-     "Tottenham: Savio - Out (Muscle Injury)",
-     "Tottenham: X. Simons - Out (Knee Injury - ACL)",
-     "Brighton: L. Dunk - Out (Hip Injury)",
-     "Brighton: E. Ferguson - Out (Ankle Injury)",
-     "Brighton: K. Mitoma - Out (Hamstring Injury)",
-     "Brighton: S. Tzimas - Out (Knee Injury)",
-     "Brighton: M. Yalcouye - Out (Knee Injury)",
-     "Brighton: Z. Yohanna - Out (Thigh Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Tottenham: 11º com 23 pts (rodada 17/38) - meio de tabela",
-     "Brighton: 3º com 33 pts (rodada 17/38) - briga pelo título (5 pts do líder)"
-    ],
-    "mando": [
-     "Tottenham em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.06 x 1.00) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 33%) | 25% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "Brighton fora de casa (9 jogos): 1.67 gols feitos e 0.89 sofridos por jogo (no geral 2.12 x 0.65) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Jarred Gillett (11 jogos na temporada): 24.4 faltas, 4.9 cartões e 2.91 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
-    ],
-    "base_stats": [
-     "Tottenham Hotspur em casa, últimos 10 (liga e copas): gols 1.7x0.9, chutes 17.8x9.9, no gol 5.8x3.1, escanteios 8.0x3.8, faltas 13.2x11.4, posse 61%",
-     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.9x0.5, chutes 16.4x12.4, no gol 3.9x3.9, escanteios 5.4x4.5, faltas 14.5x9.3, posse 57%"
-    ],
-    "xg": [
-     "Tottenham (últimos 6 jogos): 1.00 gols pró e 1.00 contra por jogo; xG 1.30 pró e 1.07 contra",
-     "Brighton (últimos 6 jogos): 1.67 gols pró e 0.33 contra por jogo; xG 2.21 pró e 1.04 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
-     "[média] [29/12 | UOL] Técnico do Tottenham critica próprio jogador: 'Falta chute, drible, garra'",
-     "[média] [29/12 | Yahoo Sports] Marmoush returns to Tottenham squad but De Zerbi demands he raises his level",
-     "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
-     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
-     "[alta] [28/12 | BBC] Fabian Hurzeler press conference: Tottenham vs Brighton",
-     "[alta] [28/12 | Sky Sports] Alvaro Arbeloa insists 'that's not my team' after Fulham thrashed 4-0 by Brighton as fans call for his sacking",
-     "[alta] [28/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
-     "[alta] [28/12 | Sky Sports] Diego Gomez: Why the Brighton midfielder-turned-winger is a unique Premier League player",
-     "[média] [29/12 | O GLOBO] City, Arsenal, Liverpool e Brighton protagonizam rodada de fim de ano da Premier League; veja os confrontos"
-    ],
     "parecer": {
      "fatos_chave": [
-      "Tottenham sem goleiro titular Dubravka e com 4 titulares ausentes (lesões confirmadas) - ESPN",
-      "Brighton tem Mitoma ausente, porém mantém ataque forte (lesões confirmadas) - ESPN",
-      "Média de cantos: Tottenham 8.0 em casa, Brighton 5.4 fora - ESPN"
+      "Brighton é o 3º colocado (briga pelo topo) com excelente xG recente (2.21 pró), enquanto o Tottenham ocupa o 11º lugar (ESPN)",
+      "Ambas as equipes chegam com desfalques de relevo, destacando-se Lewis Dunk e Kaoru Mitoma no Brighton e várias baixas no Tottenham (ESPN)",
+      "Tottenham em casa produz média de 8.0 escanteios e Brighton finaliza 16.4 vezes fora de casa (ESPN/football-data)"
      ],
-     "analise": "Tottenham chega enfraquecido defensivamente, enquanto Brighton ainda apresenta bom poder ofensivo. Ambos os times costumam gerar muitos cantos, superando a marca de 10. A vantagem de casa do Spurs pode ser mitigada pelas ausências. O cenário favorece o Brighton e o over de cantos.",
+     "analise": "O Brighton faz campanha superior e busca a vitória para seguir na disputa pela liderança da Premier League, enfrentando um Tottenham instável no meio da tabela. Embora ambos os lados sofram com ausências expressivas, a precificação de abertura da Pinnacle confere prêmio atrativo na vitória visitante pela Betfair. As estatísticas de finalizações e produção ofensiva de mandante e visitante também sustentam volume elevado para mercados de bolas paradas.",
      "desfalques": {
       "Tottenham": [
        "T. Adarabioyo",
@@ -593,11 +404,8 @@
       ]
      },
      "desfalques_principais": {
-      "Tottenham": [
-       "M. Dubravka",
-       "M. Mudryk"
-      ],
       "Brighton": [
+       "L. Dunk",
        "K. Mitoma"
       ]
      },
@@ -605,410 +413,71 @@
       "desfalques": "pesado",
       "diferenca_tecnica": "media",
       "superior": "brighton",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.22,
-     "prob_final": 0.495,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 10.5 cantos com odds 2.22 tem EV +10%; tendência de muitos cantos favorece aposta.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T16:20:39.221435+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Birmingham x Cardiff",
-   "inicio": "2026-12-29T20:00:00Z",
-   "casa": "Betfair",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563359",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Birmingham",
-   "fora_time": "Cardiff",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 11.5",
-   "odd": 2.4,
-   "odd_justa": 2.327,
-   "prob": 0.4297,
-   "ev": 0.0312,
-   "stake": 55.66,
-   "stake_pct": 0.0056,
-   "unidades": 0.56,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 11.5": 2.2,
-     "Under 11.5": 1.68
-    },
-    "prob_justa": {
-     "Over 11.5": 0.4297,
-     "Under 11.5": 0.5703
-    },
-    "melhores": {
-     "Over 11.5": {
-      "odd": 2.4,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 11.5": {
-      "odd": 1.57,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.027,
-   "analise": {
-    "p_mercado": 0.4297,
-    "p_modelo": null,
-    "p_final": 0.4297,
-    "ev_ajustado": 0.0312,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Cardiff: C. Robinson - Out (Inactive)",
-     "Cardiff: C. Chambers - Out (Jumpers Knee)",
-     "Birmingham: E. Laird - Out (Inactive)",
-     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Birmingham: 5º com 39 pts (rodada 23/46) - briga pelo título (6 pts do líder)",
-     "Cardiff: 16º com 28 pts (rodada 23/46) - meio de tabela"
-    ],
-    "mando": [
-     "Birmingham em casa (11 jogos): 2.18 gols feitos e 1.55 sofridos por jogo (no geral 1.70 x 1.13) | saiu atrás 6x: buscou 4 (virou 0) | gol depois dos 70' em 64% dos jogos (marcou em 45%) | 17% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Cardiff fora de casa (11 jogos): 1.09 gols feitos e 1.91 sofridos por jogo (no geral 1.74 x 1.83) | saiu atrás 8x: buscou 1 (virou 0) | gol depois dos 70' em 27% dos jogos (marcou em 18%) | 8% dos gols feitos e 5% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.2x1.5, chutes 15.2x13.0, no gol 5.3x4.2, escanteios 5.1x3.6, faltas 11.1x10.3, posse 52%",
-     "Cardiff City fora, últimos 10 (liga e copas): gols 1.0x1.9, chutes 13.6x18.4, no gol 4.7x6.2, escanteios 6.0x6.3, faltas 11.1x12.2, posse 57%"
-    ],
-    "xg": [
-     "Birmingham (últimos 6 jogos): 1.50 gols pró e 1.83 contra por jogo; xG 1.62 pró e 1.84 contra",
-     "Cardiff (últimos 6 jogos): 2.00 gols pró e 1.50 contra por jogo; xG 2.19 pró e 1.53 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Birmingham City vs Cardiff City: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [29/12 | BBC] Cardiff recall Harri Wilde from Ospreys ahead of Welsh derby",
-     "[alta] [28/12 | BBC] Cardiff wing Elijah Evans scores first URC try against Dragons",
-     "[alta] [28/12 | BBC] Cardiff City fan views: A flat performance and lack of depth",
-     "[alta] [27/12 | BBC] Birmingham City vs Cardiff City: Championship stats & head-to-head"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Birmingham média de escanteios em casa: 5.1 (ESPN)",
-      "Cardiff média de escanteios fora: 6.0 (ESPN)",
-      "Birmingham luta pelo título (5º, 39 pts) (ESPN)"
-     ],
-     "analise": "O over 11.5 tem probabilidade de mercado 43% e odd 2.4, gerando EV +3,2%. As médias de escanteios somam ~11.1, ligeiramente abaixo do limite, mas a necessidade de Birmingham por vitória eleva o ritmo ofensivo.",
-     "desfalques": {
-      "Cardiff": [
-       "C. Robinson",
-       "C. Chambers"
-      ],
-      "Birmingham": [
-       "E. Laird",
-       "M. Leonard"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "sem dado",
-      "superior": "birmingham",
       "importancia": "alta"
      },
-     "odd_analisada": 2.4,
-     "prob_final": 0.43,
+     "odd_analisada": 2.25,
+     "prob_final": 0.46,
      "veredito": "APOSTAR",
-     "odd_minima": 2.37,
-     "resumo": "Over 11.5 escanteios com EV +3% na odd 2.4; desfalques menores não comprometem a aposta.",
+     "odd_minima": 2.22,
+     "resumo": "Over 10.5 cantos paga acima da precificação Pinnacle, com ambas as equipes somando alta taxa de finalizações.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T16:21:19.036294+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Norwich x Charlton",
-   "inicio": "2026-12-29T19:45:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563365",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Norwich",
-   "fora_time": "Charlton",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 9.5",
-   "odd": 1.67,
-   "odd_justa": 1.623,
-   "prob": 0.616,
-   "ev": 0.0287,
-   "stake": 106.97,
-   "stake_pct": 0.0107,
-   "unidades": 1.07,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 9.5": 1.55,
-     "Under 9.5": 2.42
-    },
-    "prob_justa": {
-     "Over 9.5": 0.616,
-     "Under 9.5": 0.384
-    },
-    "melhores": {
-     "Over 9.5": {
-      "odd": 1.67,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 9.5": {
-      "odd": 2.4,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.018,
-   "analise": {
-    "p_mercado": 0.616,
-    "p_modelo": null,
-    "p_final": 0.616,
-    "ev_ajustado": 0.0287,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
+    "ia": "Gemini (gemini-3.8-flash)",
+    "analisado_em": "2026-12-29T18:19:12.281574+00:00",
+    "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
-     "Norwich: M. Kvistgaarden - Out (Red Card)",
-     "Norwich: K. McLean - Out (Red Card)",
-     "Charlton: H. Knibbs - Out (Inactive)",
-     "Charlton: Tyler Bindon - Out (Red Card)",
-     "Charlton: C. Sichenje - Out (Jumpers Knee)"
+     "Tottenham: T. Adarabioyo - Out (Calf Injury)",
+     "Tottenham: M. Dubravka - Out (Injury)",
+     "Tottenham: M. Mudryk - Out (Calf Injury)",
+     "Tottenham: W. Odobert - Out (Knee Injury - ACL)",
+     "Tottenham: Savio - Out (Muscle Injury)",
+     "Tottenham: X. Simons - Out (Knee Injury - ACL)",
+     "Brighton: L. Dunk - Out (Hip Injury)",
+     "Brighton: E. Ferguson - Out (Ankle Injury)",
+     "Brighton: K. Mitoma - Out (Hamstring Injury)",
+     "Brighton: S. Tzimas - Out (Knee Injury)",
+     "Brighton: M. Yalcouye - Out (Knee Injury)",
+     "Brighton: Z. Yohanna - Out (Thigh Injury)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "Norwich: 11º com 33 pts (rodada 23/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 2 pts do 8º",
-     "Charlton: 17º com 28 pts (rodada 23/46) - meio de tabela"
-    ],
-    "mando": [
-     "Norwich em casa (11 jogos): 1.82 gols feitos e 1.45 sofridos por jogo (no geral 1.96 x 1.48) | saiu atrás 9x: buscou 5 (virou 3) | gol depois dos 70' em 45% dos jogos (marcou em 36%) | 10% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)",
-     "Charlton fora de casa (11 jogos): 0.73 gols feitos e 2.00 sofridos por jogo (no geral 1.04 x 1.39) | saiu atrás 9x: buscou 2 (virou 0) | gol depois dos 70' em 64% dos jogos (marcou em 18%) | 25% dos gols feitos e 18% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Norwich City em casa, últimos 10 (liga e copas): gols 1.9x1.4, chutes 13.4x12.6, no gol 4.4x3.6, escanteios 4.6x3.9, faltas 12.6x10.2, posse 51%",
-     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.6x2.1, chutes 7.3x19.5, no gol 2.5x6.3, escanteios 3.9x7.5, faltas 13.5x8.6, posse 41%"
-    ],
     "xg": [
-     "Norwich (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 1.31 pró e 1.75 contra",
-     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 0.90 pró e 1.64 contra"
+     "Tottenham (últimos 6 jogos): 1.00 gols pró e 1.00 contra por jogo; xG 1.30 pró e 1.07 contra",
+     "Brighton (últimos 6 jogos): 1.67 gols pró e 0.33 contra por jogo; xG 2.21 pró e 1.04 contra"
     ],
     "elo": [],
     "noticias": [
-     "[alta] [26/12 | BBC] Norwich coach Garry reacts to draw at West Ham",
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [29/12 | BBC] Norwich woman helps save late historian's precious papers",
-     "[alta] [28/12 | BBC] Norwich City's Jon Dahl Tomosson says he loves the Championship",
-     "[alta] [28/12 | BBC] Jon Dahl Tomasson will not 'throw away' Philippe Clement's Norwich City work",
-     "[alta] [26/12 | BBC] Nathan Jones: Charlton head coach on win over Southampton",
-     "[alta] [26/12 | BBC] Tonda Eckert: Southampton boss on loss at Charlton",
-     "[alta] [26/12 | Sky Sports] Charlton Athletic 1-2 Southampton | Championship highlights",
-     "[alta] [26/12 | Sky Sports] Charlton 2-1 Southampton: Matty Godden nets twice in Addicks win"
+     "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
+     "[média] [29/12 | UOL] Técnico do Tottenham critica próprio jogador: 'Falta chute, drible, garra'",
+     "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
+     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
+     "[alta] [29/12 | BBC] Tottenham v Brighton: Key stats and talking points",
+     "[alta] [29/12 | Sky Sports] Spurs vs Brighton LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
+     "[alta] [29/12 | The New York Times] Brighton bamboozled Fulham and Villa kept up incredible run. Who won the Premier League gameweek? - The Athletic",
+     "[alta] [29/12 | Sky Sports] Diego Gomez: Why the Brighton midfielder-turned-winger is a unique Premier League player",
+     "[alta] [29/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
+     "[média] [29/12 | O GLOBO] City, Arsenal, Liverpool e Brighton protagonizam rodada de fim de ano da Premier League; veja os confrontos"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Norwich tem média de 4.6 escanteios feitos em casa (ESPN)",
-      "Charlton sofre média de 7.5 escanteios por jogo fora (ESPN)",
-      "Desfalques confirmados: 2 do Norwich e 3 do Charlton, nenhum líder de estatísticas (ESPN)"
-     ],
-     "analise": "Norwich costuma gerar muitos cantos em casa e Charlton costuma ceder muitos, o que eleva o total esperado acima de 9.5. Os desfalques não afetam significativamente a produção de escanteios. O mercado já precifica a probabilidade em 61.6%, mas os dados de cantos sugerem um ajuste para cerca de 64%. O EV resultante é positivo.",
-     "desfalques": {
-      "Norwich": [
-       "M. Kvistgaarden",
-       "K. McLean"
-      ],
-      "Charlton": [
-       "H. Knibbs",
-       "Tyler Bindon",
-       "C. Sichenje"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "norwich city",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.67,
-     "prob_final": 0.64,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.59,
-     "resumo": "Over 9.5 escanteios a 1.67 tem EV +6.9% – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T16:22:47.600664+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Bristol City x Stoke City",
-   "inicio": "2026-12-29T19:45:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563360",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Bristol City",
-   "fora_time": "Stoke City",
-   "origem": "coletor",
-   "mercado": "gols_1t",
-   "selecao": "Under 1",
-   "odd": 1.98,
-   "odd_justa": 1.892,
-   "prob": 0.5284,
-   "ev": 0.0285,
-   "stake": 72.83,
-   "stake_pct": 0.0073,
-   "unidades": 0.73,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 1": 2.03,
-     "Under 1": 1.82
-    },
-    "fator_ev": 0.617,
-    "prob_justa": {
-     "Over 1": 0.4716,
-     "Under 1": 0.5284
-    },
-    "melhores": {
-     "Over 1": {
-      "odd": 1.91,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 1": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.0271,
-   "analise": {
-    "p_mercado": 0.5284,
-    "p_modelo": null,
-    "p_final": 0.5284,
-    "ev_ajustado": 0.0285,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Bristol City: L. Tolaj - Out (Inactive)"
-    ],
-    "escalacoes": [],
     "contexto_tabela": [
-     "Bristol City: 22º com 20 pts (rodada 23/46) - na zona de rebaixamento, 0 pts para sair",
-     "Stoke City: 4º com 42 pts (rodada 23/46) - briga pelo título (3 pts do líder)"
+     "Tottenham: 11º com 23 pts (rodada 17/38) - meio de tabela",
+     "Brighton: 3º com 33 pts (rodada 17/38) - briga pelo título (5 pts do líder)"
     ],
     "mando": [
-     "Bristol City em casa (11 jogos): 0.73 gols feitos e 2.00 sofridos por jogo (no geral 0.91 x 1.83) | saiu atrás 9x: buscou 1 (virou 0) | gol depois dos 70' em 36% dos jogos (marcou em 0%) | 0% dos gols feitos e 23% dos sofridos depois dos 75' (com acréscimos)",
-     "Stoke City fora de casa (11 jogos): 1.36 gols feitos e 1.64 sofridos por jogo (no geral 1.43 x 1.17) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 73% dos jogos (marcou em 9%) | 7% dos gols feitos e 39% dos sofridos depois dos 75' (com acréscimos)"
+     "Tottenham em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.06 x 1.00) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 33%) | 25% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
+     "Brighton fora de casa (9 jogos): 1.67 gols feitos e 0.89 sofridos por jogo (no geral 2.12 x 0.65) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
     ],
     "arbitro": [
-     "Árbitro James Bell (18 jogos na temporada): 20.2 faltas, 4.3 cartões e 2.89 gols por jogo (liga: 22.1 / 4.1 / 2.83) - padrão"
+     "Árbitro Jarred Gillett (11 jogos na temporada): 24.4 faltas, 4.9 cartões e 2.91 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
     ],
     "base_stats": [
-     "Bristol City em casa, últimos 10 (liga e copas): gols 0.8x2.0, chutes 11.7x12.8, no gol 4.3x4.1, escanteios 5.2x5.9, faltas 10.6x10.0, posse 47%",
-     "Stoke City fora, últimos 10 (liga e copas): gols 1.4x1.5, chutes 11.0x16.9, no gol 4.6x5.1, escanteios 4.1x6.6, faltas 12.8x11.4, posse 46%"
+     "Tottenham Hotspur em casa, últimos 10 (liga e copas): gols 1.7x0.9, chutes 17.8x9.9, no gol 5.8x3.1, escanteios 8.0x3.8, faltas 13.2x11.4, posse 61%",
+     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.9x0.5, chutes 16.4x12.4, no gol 3.9x3.9, escanteios 5.4x4.5, faltas 14.5x9.3, posse 57%"
     ],
-    "xg": [
-     "Bristol City (últimos 6 jogos): 0.67 gols pró e 2.50 contra por jogo; xG 0.94 pró e 2.17 contra",
-     "Stoke (últimos 6 jogos): 1.00 gols pró e 1.33 contra por jogo; xG 1.45 pró e 1.50 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [26/12 | BBC] Aaron Ramsey: Oxford United head coach to have talks about Bristol City vacancy",
-     "[alta] [26/12 | Sky Sports] QPR 1-1 Bristol City: Sam Greenwood earns late point for managerless Robins",
-     "[média] [26/12 | Yahoo] Bristol City new manager search latest with Louis Carey unclear on state of play after QPR draw",
-     "[média] [26/12 | The Telegraph] Oxford manager Aaron Ramsey to hold talks with Bristol City",
-     "[alta] [28/12 | BBC] Stoke City opinion: Can Potters bounce back at Bristol City?",
-     "[alta] [28/12 | ESPN] Stoke City 2026-27 Squad",
-     "[alta] [26/12 | BBC] Stoke City 1-2 Wrexham: Broadhead and Ekomie goals earn visitors victory",
-     "[alta] [26/12 | BBC] Stoke City v Wrexham: Championship stats & head-to-head",
-     "[alta] [26/12 | BBC] Wrexham news: Phil Parkinson wants another 'special' Boxing Day game at Stoke City",
-     "[alta] [26/12 | ESPN] Stoke 1-2 Wrexham (26 Dec, 2026) Player Stats - ESPN (UK)"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Bristol City sofre 2,00 gols por jogo em casa (ESPN, alta)",
-      "Stoke City sofre 1,64 gols por jogo fora (ESPN, alta)",
-      "Bristol City está na zona de rebaixamento e precisa pontuar (ESPN, alta)"
-     ],
-     "analise": "Ambas as equipes têm alta média de gols sofridos, indicando que o total de gols tende a ser superior a 1; o único desfalque (L. Tolaj) é irrelevante.",
-     "desfalques": {
-      "Bristol City": [
-       "L. Tolaj"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "stoke city",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.98,
-     "prob_final": 0.38,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Under 1 não tem valor; alta média de gols sofridos indica mais de 1 gol (EV negativo).",
-     "fato_contra": "Alta média de gols sofridos por ambas as equipes reduz a probabilidade de Under 1 (ESPN, alta)",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-29T16:21:38.360106+00:00",
-    "com_escalacao": false
-   }
+    "fonte": "API-Football (soccer/eng.1)"
+   },
+   "ev_min_metodos": 0.0333
   },
   {
    "esporte": "Futebol",
@@ -1027,26 +496,26 @@
    "mercado": "escanteios",
    "selecao": "Under 10",
    "odd": 1.98,
-   "odd_justa": 1.926,
-   "prob": 0.5192,
-   "ev": 0.0248,
-   "stake": 63.39,
-   "stake_pct": 0.0063,
-   "unidades": 0.63,
+   "odd_justa": 1.916,
+   "prob": 0.522,
+   "ev": 0.0297,
+   "stake": 75.66,
+   "stake_pct": 0.0076,
+   "unidades": 0.76,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 10": 1.98,
-     "Under 10": 1.84
+     "Over 10": 1.99,
+     "Under 10": 1.83
     },
     "prob_justa": {
-     "Over 10": 0.4808,
-     "Under 10": 0.5192
+     "Over 10": 0.478,
+     "Under 10": 0.522
     },
     "melhores": {
      "Over 10": {
-      "odd": 1.83,
+      "odd": 1.85,
       "casa": "Unibet (Kambi)"
      },
      "Under 10": {
@@ -1054,18 +523,151 @@
       "casa": "Unibet (Kambi)"
      }
     },
-    "fator_ev": 0.8861
+    "fator_ev": 0.8854
    },
    "desajustada": false,
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0233,
    "analise": {
-    "p_mercado": 0.5192,
+    "p_mercado": 0.522,
     "p_modelo": null,
-    "p_final": 0.5192,
-    "ev_ajustado": 0.0248,
+    "p_final": 0.522,
+    "ev_ajustado": 0.0297,
+    "selo": "confirmada",
+    "parecer": {
+     "fatos_chave": [
+      "Burnley tem média de 5.2 escanteios por jogo em casa (ESPN, alta)",
+      "Lincoln tem média de 3.8 escanteios por jogo fora (ESPN, alta)",
+      "Árbitro Tim Robinson costuma gerar jogos picados com muitas faltas (football-data, alta)"
+     ],
+     "analise": "Burnley e Lincoln somam cerca de 9 cantos por partida, bem abaixo dos 10/11,5 limites. O árbitro tende a gerar mais interrupções, mas não basta para elevar a quantidade de escanteios. Ambos lutam contra o rebaixamento, o que pode gerar mais ataques, porém os números de canto permanecem modestos.",
+     "desfalques": {
+      "Burnley": [
+       "B. Amos",
+       "M. Obafemi",
+       "S. Sambo",
+       "R. Hatate"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.98,
+     "prob_final": 0.55,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.98,
+     "resumo": "Under 10 cantos parece +EV; odds 1.98 paga risco.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-29T18:19:43.884891+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Burnley: B. Amos - Out (Inactive)",
+     "Burnley: M. Obafemi - Out (Inactive)",
+     "Burnley: S. Sambo - Out (Inactive)",
+     "Burnley: R. Hatate - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.26 pró e 2.19 contra",
+     "Lincoln (últimos 6 jogos): 1.17 gols pró e 1.00 contra por jogo; xG 1.08 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [28/12 | BBC] Fabio Celestini: Burnley boss targets elusive home win",
+     "[alta] [28/12 | BBC] Pick of the stats: Burnley v Lincoln City",
+     "[alta] [28/12 | BBC] Burnley vs Lincoln City: Championship stats & head-to-head",
+     "[alta] [28/12 | The New York Times] West Ham make offer for Burnley captain Josh Cullen - The Athletic",
+     "[média] [29/12 | Yahoo] West Ham interested in Josh Cullen transfer as Scott Parker eyes reunion with Burnley captain",
+     "[alta] [26/12 | BBC] James Morrison: West Bromwich Albion boss reacts to draw at Lincoln City",
+     "[alta] [26/12 | BBC] Alan Sheehan: Lincoln City boss reacts to draw with West Bromwich Albion",
+     "[alta] [26/12 | BBC] Lincoln City 0-0 West Bromwich Albion: Imps hold high-flying Baggies to draw",
+     "[alta] [26/12 | Sky Sports] Lincoln 0-0 West Brom | Championship highlights",
+     "[alta] [26/12 | Sky Sports] Lincoln 0-0 West Brom: Rabby Nzingoula sent off late for Baggies in goalless draw"
+    ],
+    "contexto_tabela": [
+     "Burnley: 23º com 17 pts (rodada 23/46) - na zona de rebaixamento, 3 pts para sair",
+     "Lincoln: 19º com 22 pts (rodada 23/46) - ameaçado pelo rebaixamento: só 2 pts acima da zona"
+    ],
+    "mando": [
+     "Burnley em casa (11 jogos): 1.27 gols feitos e 1.64 sofridos por jogo (no geral 1.35 x 1.96) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 64% dos jogos (marcou em 18%) | 21% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)",
+     "Lincoln fora de casa (11 jogos): 0.91 gols feitos e 1.64 sofridos por jogo (no geral 0.96 x 1.61) | saiu atrás 6x: buscou 0 (virou 0) | gol depois dos 70' em 64% dos jogos (marcou em 9%) | 10% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Tim Robinson (11 jogos na temporada): 28.2 faltas, 5.3 cartões e 2.73 gols por jogo (liga: 22.1 / 4.1 / 2.83) - apita muito (jogo picado, mais paradas)"
+    ],
+    "base_stats": [
+     "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.6, chutes 13.8x13.3, no gol 3.8x5.0, escanteios 5.2x4.7, faltas 10.6x10.6, posse 51%",
+     "Lincoln City fora, últimos 10 (liga e copas): gols 0.8x2.0, chutes 9.5x19.2, no gol 2.4x5.3, escanteios 3.8x8.4, faltas 11.6x11.5, posse 38%"
+    ],
+    "fonte": "API-Football (soccer/eng.2)"
+   },
+   "ev_min_metodos": 0.0279
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Burnley x Lincoln",
+   "inicio": "2026-12-29T19:45:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563361",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Burnley",
+   "fora_time": "Lincoln",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 11.5",
+   "odd": 2.8,
+   "odd_justa": 2.723,
+   "prob": 0.3673,
+   "ev": 0.0284,
+   "stake": 39.45,
+   "stake_pct": 0.0039,
+   "unidades": 0.39,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 11.5": 2.52,
+     "Under 11.5": 1.51
+    },
+    "prob_justa": {
+     "Over 11.5": 0.3673,
+     "Under 11.5": 0.6327
+    },
+    "melhores": {
+     "Over 11.5": {
+      "odd": 2.8,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 11.5": {
+      "odd": 1.44,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0172,
+   "analise": {
+    "p_mercado": 0.3673,
+    "p_modelo": null,
+    "p_final": 0.3673,
+    "ev_ajustado": 0.0284,
     "selo": "confirmada",
     "fonte": "API-Football (soccer/eng.2)",
     "ultimos_5": [],
@@ -1111,11 +713,11 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Burnley e Lincoln lutam contra o rebaixamento na parte inferior da tabela da Championship",
-      "Arbitragem de Tim Robinson com média alta de faltas (28.2 por jogo), indicando jogo mais picado",
-      "Burnley em casa cede média de 4.7 escanteios e Lincoln fora tem média de 3.8 escanteios"
+      "Burnley tem média de 5.2 escanteios por jogo em casa (ESPN, alta)",
+      "Lincoln tem média de 3.8 escanteios por jogo fora (ESPN, alta)",
+      "Árbitro Tim Robinson costuma gerar jogos picados com muitas faltas (football-data, alta)"
      ],
-     "analise": "O confronto direto na parte inferior da tabela envolve duas equipes com médias modestas de escanteios cedidos e conquistados. O árbitro Tim Robinson tende a apitar muitas faltas, gerando um jogo mais picado que favorece o mercado de Under. Com EV positivo de 2.5% na linha de Under 10 escanteios, a aposta apresenta valor matemático.",
+     "analise": "Burnley e Lincoln somam cerca de 9 cantos por partida, bem abaixo dos 10/11,5 limites. O árbitro tende a gerar mais interrupções, mas não basta para elevar a quantidade de escanteios. Ambos lutam contra o rebaixamento, o que pode gerar mais ataques, porém os números de canto permanecem modestos.",
      "desfalques": {
       "Burnley": [
        "B. Amos",
@@ -1127,65 +729,64 @@
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
+      "diferenca_tecnica": "sem dado",
       "superior": "",
       "importancia": "alta"
      },
-     "odd_analisada": 1.98,
-     "prob_final": 0.519,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.93,
-     "resumo": "Under 10 escanteios com EV+ de 2.5% em jogo de equipes da parte de baixo.",
-     "fato_contra": "",
+     "odd_analisada": 2.8,
+     "prob_final": 0.3,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "Média esperada de cantos 9.0, bem abaixo de 11.5; fonte ESPN (alta)",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash-lite)",
-    "analisado_em": "2026-12-29T16:22:29.882920+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-29T18:19:43.884907+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Southampton x West Ham",
+   "liga": "Premier League",
+   "jogo": "Everton x Manchester City",
    "inicio": "2026-12-29T20:15:00Z",
-   "casa": "William Hill",
+   "casa": "Betano",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1563366",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Southampton",
-   "fora_time": "West Ham",
+   "evento_id": "k1557540",
+   "sport_key": "soccer_epl",
+   "casa_time": "Everton",
+   "fora_time": "Manchester City",
    "origem": "coletor",
-   "mercado": "gols_1t",
-   "selecao": "Under 1.5",
-   "odd": 1.67,
-   "odd_justa": 1.634,
-   "prob": 0.6119,
-   "ev": 0.0218,
-   "stake": 81.36,
-   "stake_pct": 0.0081,
-   "unidades": 0.81,
+   "mercado": "escanteios",
+   "selecao": "Under 10.5",
+   "odd": 1.91,
+   "odd_justa": 1.862,
+   "prob": 0.537,
+   "ev": 0.0257,
+   "stake": 70.5,
+   "stake_pct": 0.0071,
+   "unidades": 0.71,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 1.5": 2.42,
-     "Under 1.5": 1.57
+     "Over 10.5": 2.05,
+     "Under 10.5": 1.78
     },
-    "fator_ev": 1.0,
     "prob_justa": {
-     "Over 1.5": 0.3881,
-     "Under 1.5": 0.6119
+     "Over 10.5": 0.463,
+     "Under 10.5": 0.537
     },
     "melhores": {
-     "Over 1.5": {
-      "odd": 2.37,
+     "Over 10.5": {
+      "odd": 1.98,
       "casa": "Unibet (Kambi)"
      },
-     "Under 1.5": {
-      "odd": 1.67,
+     "Under 10.5": {
+      "odd": 1.91,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -1194,13 +795,516 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0129,
+   "ev_min_metodos": 0.0223,
    "analise": {
-    "p_mercado": 0.6119,
+    "p_mercado": 0.537,
     "p_modelo": null,
-    "p_final": 0.6119,
-    "ev_ajustado": 0.0218,
-    "selo": "confirmada"
+    "p_final": 0.537,
+    "ev_ajustado": 0.0257,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Everton: J. Grealish - Out (Loan Agreement)",
+     "Everton: C. Norgaard - Out (Achilles Tendon Injury)",
+     "Manchester City: M. Kovacic - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Everton: 14º com 18 pts (rodada 17/38) - meio de tabela",
+     "Manchester City: 2º com 34 pts (rodada 17/38) - briga pelo título (4 pts do líder)"
+    ],
+    "mando": [
+     "Everton em casa (8 jogos): 1.38 gols feitos e 1.25 sofridos por jogo (no geral 1.06 x 1.47) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 27% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)",
+     "Manchester City fora de casa (8 jogos): 1.88 gols feitos e 1.25 sofridos por jogo (no geral 2.00 x 1.29) | saiu atrás 2x: buscou 0 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 25%) | 13% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Chris Kavanagh (12 jogos na temporada): 25.3 faltas, 4.8 cartões e 2.92 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
+    ],
+    "base_stats": [
+     "Everton em casa, últimos 10 (liga e copas): gols 1.5x1.1, chutes 15.6x15.2, no gol 4.8x4.7, escanteios 5.6x4.6, faltas 9.4x11.5, posse 49%",
+     "Manchester City fora, últimos 10 (liga e copas): gols 1.7x1.3, chutes 13.2x12.2, no gol 5.6x4.2, escanteios 5.0x4.9, faltas 13.4x16.5, posse 56%"
+    ],
+    "xg": [
+     "Everton (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.40 pró e 1.79 contra",
+     "Man City (últimos 6 jogos): 2.00 gols pró e 1.33 contra por jogo; xG 2.00 pró e 1.26 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [28/12 | BBC] Everton vs Manchester City: Premier League preview, team news, stats & head-to-head",
+     "[alta] [27/12 | ESPN Brasil] Everton x Manchester City: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
+     "[média] [29/12 | The Independent] Everton vs Man City betting preview: Prediction, tips & predicted line-ups",
+     "[baixa] [29/12 | Liverpool Echo] Everton line-ups vs Man City decided as right-back changed and Brennan Johnson recalled",
+     "[baixa] [29/12 | Manchester Evening News] Man City line-up vs Everton predicted as Gianluigi Donnarumma dropped",
+     "[média] [29/12 | Yahoo Sports] Manager Tips Manchester City Midfielder for Summer Exit",
+     "[média] [29/12 | Yahoo] Europa League Giants Line-Up Ambitious Loan Approach For Manchester City Star",
+     "[média] [29/12 | Yahoo Sports] Could Enzo Maresca to take an educated risk with his Manchester City lineup tonight?",
+     "[média] [29/12 | Yahoo Sports] Everton vs Manchester City – Predicted lineup and team news",
+     "[média] [28/12 | The Independent] Manager reveals Champions League winner will leave Manchester City"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Desfalques de Grealish (Everton) e Kovacic (Man City) - fonte alta (ESPN lesões)",
+      "Médias de escanteios: Everton 5.6 em casa, City 5.0 fora - fonte alta (base própria)",
+      "Manchester City luta pelo título, aumenta a necessidade de ataque - fonte alta (tabela ESPN)"
+     ],
+     "analise": "Everton gera cerca de 5.6 cantos em casa e City 5.0 fora, total próximo de 10.5. A ausência de Grealish e Kovacic tende a reduzir levemente o volume de escanteios. A probabilidade de Under 10.5 está ligeiramente acima do mercado, resultando em EV positivo.",
+     "desfalques": {
+      "Everton": [
+       "J. Grealish"
+      ],
+      "Manchester City": [
+       "M. Kovacic"
+      ]
+     },
+     "desfalques_principais": {
+      "Everton": [
+       "J. Grealish"
+      ],
+      "Manchester City": [
+       "M. Kovacic"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "manchester city",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.91,
+     "prob_final": 0.55,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.86,
+     "resumo": "Under 10.5 escanteios a 1.91 – EV +5%, aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-29T18:17:47.414047+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Norwich x Charlton",
+   "inicio": "2026-12-29T19:45:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563365",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Norwich",
+   "fora_time": "Charlton",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 9.5",
+   "odd": 1.67,
+   "odd_justa": 1.629,
+   "prob": 0.6139,
+   "ev": 0.0252,
+   "stake": 94.09,
+   "stake_pct": 0.0094,
+   "unidades": 0.94,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 9.5": 1.56,
+     "Under 9.5": 2.42
+    },
+    "prob_justa": {
+     "Over 9.5": 0.6139,
+     "Under 9.5": 0.3861
+    },
+    "melhores": {
+     "Over 9.5": {
+      "odd": 1.67,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 9.5": {
+      "odd": 2.42,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "analise": {
+    "p_mercado": 0.6139,
+    "p_modelo": null,
+    "p_final": 0.6139,
+    "ev_ajustado": 0.0252,
+    "selo": "confirmada",
+    "parecer": {
+     "fatos_chave": [
+      "Norwich tem média de 4.6 escanteios feitos em casa (ESPN)",
+      "Charlton sofre média de 7.5 escanteios por jogo fora (ESPN)",
+      "Desfalques confirmados: 2 do Norwich e 3 do Charlton, nenhum líder de estatísticas (ESPN)"
+     ],
+     "analise": "Norwich costuma gerar muitos cantos em casa e Charlton costuma ceder muitos, o que eleva o total esperado acima de 9.5. Os desfalques não afetam significativamente a produção de escanteios. O mercado já precifica a probabilidade em 61.6%, mas os dados de cantos sugerem um ajuste para cerca de 64%. O EV resultante é positivo.",
+     "desfalques": {
+      "Norwich": [
+       "M. Kvistgaarden",
+       "K. McLean"
+      ],
+      "Charlton": [
+       "H. Knibbs",
+       "Tyler Bindon",
+       "C. Sichenje"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "norwich city",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.67,
+     "prob_final": 0.64,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.59,
+     "resumo": "Over 9.5 escanteios a 1.67 tem EV +6.9% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-29T16:22:47.600664+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Norwich: M. Kvistgaarden - Out (Red Card)",
+     "Norwich: K. McLean - Out (Red Card)",
+     "Charlton: H. Knibbs - Out (Inactive)",
+     "Charlton: Tyler Bindon - Out (Red Card)",
+     "Charlton: C. Sichenje - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Norwich (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 1.31 pró e 1.75 contra",
+     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 0.90 pró e 1.64 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [26/12 | BBC] Norwich coach Garry reacts to draw at West Ham",
+     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
+     "[alta] [29/12 | BBC] Norwich woman helps save late historian's precious papers",
+     "[alta] [28/12 | BBC] Norwich City's Jon Dahl Tomosson says he loves the Championship",
+     "[alta] [28/12 | BBC] Jon Dahl Tomasson will not 'throw away' Philippe Clement's Norwich City work",
+     "[alta] [26/12 | BBC] Nathan Jones: Charlton head coach on win over Southampton",
+     "[alta] [26/12 | BBC] Tonda Eckert: Southampton boss on loss at Charlton",
+     "[alta] [26/12 | Sky Sports] Charlton Athletic 1-2 Southampton | Championship highlights",
+     "[alta] [26/12 | Sky Sports] Charlton 2-1 Southampton: Matty Godden nets twice in Addicks win"
+    ],
+    "contexto_tabela": [
+     "Norwich: 11º com 33 pts (rodada 23/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 2 pts do 8º",
+     "Charlton: 17º com 28 pts (rodada 23/46) - meio de tabela"
+    ],
+    "mando": [
+     "Norwich em casa (11 jogos): 1.82 gols feitos e 1.45 sofridos por jogo (no geral 1.96 x 1.48) | saiu atrás 9x: buscou 5 (virou 3) | gol depois dos 70' em 45% dos jogos (marcou em 36%) | 10% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)",
+     "Charlton fora de casa (11 jogos): 0.73 gols feitos e 2.00 sofridos por jogo (no geral 1.04 x 1.39) | saiu atrás 9x: buscou 2 (virou 0) | gol depois dos 70' em 64% dos jogos (marcou em 18%) | 25% dos gols feitos e 18% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Norwich City em casa, últimos 10 (liga e copas): gols 1.9x1.4, chutes 13.4x12.6, no gol 4.4x3.6, escanteios 4.6x3.9, faltas 12.6x10.2, posse 51%",
+     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.6x2.1, chutes 7.3x19.5, no gol 2.5x6.3, escanteios 3.9x7.5, faltas 13.5x8.6, posse 41%"
+    ]
+   },
+   "ev_min_metodos": 0.0154
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Premier League",
+   "jogo": "Tottenham x Brighton",
+   "inicio": "2026-12-29T19:30:00Z",
+   "casa": "William Hill",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1557546",
+   "sport_key": "soccer_epl",
+   "casa_time": "Tottenham",
+   "fora_time": "Brighton",
+   "origem": "coletor",
+   "mercado": "gols_1t",
+   "selecao": "Under 1.5",
+   "odd": 1.53,
+   "odd_justa": 1.498,
+   "prob": 0.6675,
+   "ev": 0.0213,
+   "stake": 100.52,
+   "stake_pct": 0.0101,
+   "unidades": 1.01,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 1.5": 2.82,
+     "Under 1.5": 1.45
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "Over 1.5": 0.3325,
+     "Under 1.5": 0.6675
+    },
+    "melhores": {
+     "Over 1.5": {
+      "odd": 2.7,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 1.5": {
+      "odd": 1.53,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0104,
+   "analise": {
+    "p_mercado": 0.6675,
+    "p_modelo": null,
+    "p_final": 0.6675,
+    "ev_ajustado": 0.0213,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Tottenham: T. Adarabioyo - Out (Calf Injury)",
+     "Tottenham: M. Dubravka - Out (Injury)",
+     "Tottenham: M. Mudryk - Out (Calf Injury)",
+     "Tottenham: W. Odobert - Out (Knee Injury - ACL)",
+     "Tottenham: Savio - Out (Muscle Injury)",
+     "Tottenham: X. Simons - Out (Knee Injury - ACL)",
+     "Brighton: L. Dunk - Out (Hip Injury)",
+     "Brighton: E. Ferguson - Out (Ankle Injury)",
+     "Brighton: K. Mitoma - Out (Hamstring Injury)",
+     "Brighton: S. Tzimas - Out (Knee Injury)",
+     "Brighton: M. Yalcouye - Out (Knee Injury)",
+     "Brighton: Z. Yohanna - Out (Thigh Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Tottenham: 11º com 23 pts (rodada 17/38) - meio de tabela",
+     "Brighton: 3º com 33 pts (rodada 17/38) - briga pelo título (5 pts do líder)"
+    ],
+    "mando": [
+     "Tottenham em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.06 x 1.00) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 33%) | 25% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
+     "Brighton fora de casa (9 jogos): 1.67 gols feitos e 0.89 sofridos por jogo (no geral 2.12 x 0.65) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Jarred Gillett (11 jogos na temporada): 24.4 faltas, 4.9 cartões e 2.91 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
+    ],
+    "base_stats": [
+     "Tottenham Hotspur em casa, últimos 10 (liga e copas): gols 1.7x0.9, chutes 17.8x9.9, no gol 5.8x3.1, escanteios 8.0x3.8, faltas 13.2x11.4, posse 61%",
+     "Brighton & Hove Albion fora, últimos 10 (liga e copas): gols 0.9x0.5, chutes 16.4x12.4, no gol 3.9x3.9, escanteios 5.4x4.5, faltas 14.5x9.3, posse 57%"
+    ],
+    "xg": [
+     "Tottenham (últimos 6 jogos): 1.00 gols pró e 1.00 contra por jogo; xG 1.30 pró e 1.07 contra",
+     "Brighton (últimos 6 jogos): 1.67 gols pró e 0.33 contra por jogo; xG 2.21 pró e 1.04 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [29/12 | BBC] Tottenham Hotspur vs Brighton & Hove Albion: Premier League preview, team news, stats & head-to-head",
+     "[média] [29/12 | UOL] Técnico do Tottenham critica próprio jogador: 'Falta chute, drible, garra'",
+     "[baixa] [28/12 | Football London] Tottenham line-ups vs Brighton decided as Omar Marmoush recalled and James Maddison rested",
+     "[alta] [29/12 | BBC] Tottenham news: Piero Ausilio set to be appointed co-sporting director",
+     "[alta] [29/12 | BBC] Tottenham v Brighton: Key stats and talking points",
+     "[alta] [29/12 | Sky Sports] Spurs vs Brighton LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
+     "[alta] [29/12 | The New York Times] Brighton bamboozled Fulham and Villa kept up incredible run. Who won the Premier League gameweek? - The Athletic",
+     "[alta] [29/12 | Sky Sports] Diego Gomez: Why the Brighton midfielder-turned-winger is a unique Premier League player",
+     "[alta] [29/12 | Sky Sports] Premier League talking points as Spurs face Brighton test, Man Utd chase back-to-back wins, Aston Villa and Liverpool prepare for shoot-out",
+     "[média] [29/12 | O GLOBO] City, Arsenal, Liverpool e Brighton protagonizam rodada de fim de ano da Premier League; veja os confrontos"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Brighton é o 3º colocado (briga pelo topo) com excelente xG recente (2.21 pró), enquanto o Tottenham ocupa o 11º lugar (ESPN)",
+      "Ambas as equipes chegam com desfalques de relevo, destacando-se Lewis Dunk e Kaoru Mitoma no Brighton e várias baixas no Tottenham (ESPN)",
+      "Tottenham em casa produz média de 8.0 escanteios e Brighton finaliza 16.4 vezes fora de casa (ESPN/football-data)"
+     ],
+     "analise": "O Brighton faz campanha superior e busca a vitória para seguir na disputa pela liderança da Premier League, enfrentando um Tottenham instável no meio da tabela. Embora ambos os lados sofram com ausências expressivas, a precificação de abertura da Pinnacle confere prêmio atrativo na vitória visitante pela Betfair. As estatísticas de finalizações e produção ofensiva de mandante e visitante também sustentam volume elevado para mercados de bolas paradas.",
+     "desfalques": {
+      "Tottenham": [
+       "T. Adarabioyo",
+       "M. Dubravka",
+       "M. Mudryk",
+       "W. Odobert",
+       "Savio",
+       "X. Simons"
+      ],
+      "Brighton": [
+       "L. Dunk",
+       "E. Ferguson",
+       "K. Mitoma",
+       "S. Tzimas",
+       "M. Yalcouye",
+       "Z. Yohanna"
+      ]
+     },
+     "desfalques_principais": {
+      "Brighton": [
+       "L. Dunk",
+       "K. Mitoma"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "brighton",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.53,
+     "prob_final": 0.668,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.53,
+     "resumo": "Under 1.5 no 1º tempo apresenta margem justa de valor com base no equilíbrio inicial projetado pelo mercado sharp.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.8-flash)",
+    "analisado_em": "2026-12-29T18:19:12.281581+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Southampton x West Ham",
+   "inicio": "2026-12-29T20:15:00Z",
+   "casa": "Marathonbet",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563366",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Southampton",
+   "fora_time": "West Ham",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 3.75",
+   "odd": 2.83,
+   "odd_justa": 2.768,
+   "prob": 0.3612,
+   "ev": 0.0204,
+   "stake": 27.83,
+   "stake_pct": 0.0028,
+   "unidades": 0.28,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 3.75": 2.57,
+     "Under 3.75": 1.5
+    },
+    "prob_justa": {
+     "Over 3.75": 0.3612,
+     "Under 3.75": 0.6388
+    },
+    "melhores": {
+     "Over 3.75": {
+      "odd": 2.83,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 3.75": {
+      "odd": 1.37,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "fator_ev": 0.9154
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0102,
+   "analise": {
+    "p_mercado": 0.3612,
+    "p_modelo": 0.3458,
+    "p_final": 0.3566,
+    "ev_ajustado": 0.0084,
+    "selo": "descartada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Southampton: Welington - Out (Inactive)",
+     "West Ham: M. Solomon - Out (Inactive)",
+     "West Ham: K. Lamadrid - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Southampton: 8º com 35 pts (rodada 23/46) - defendendo a última vaga (Promotion - Championship (Play Offs: Quarter-finals)), 0 pts à frente",
+     "West Ham: 7º com 35 pts (rodada 23/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))"
+    ],
+    "mando": [
+     "Southampton em casa (11 jogos): 2.55 gols feitos e 0.73 sofridos por jogo (no geral 1.78 x 1.26) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 73% dos jogos (marcou em 64%) | 32% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
+     "West Ham fora de casa (11 jogos): 2.00 gols feitos e 1.27 sofridos por jogo (no geral 1.96 x 1.26) | saiu atrás 7x: buscou 5 (virou 1) | gol depois dos 70' em 55% dos jogos (marcou em 55%) | 27% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Southampton em casa, últimos 10 (liga e copas): gols 2.5x0.7, chutes 16.7x14.8, no gol 5.3x3.9, escanteios 6.6x4.8, faltas 9.0x12.3, posse 54%",
+     "West Ham United fora, últimos 10 (liga e copas): gols 2.0x1.2, chutes 16.2x10.6, no gol 6.0x3.1, escanteios 6.7x4.4, faltas 11.8x10.2, posse 58%"
+    ],
+    "xg": [
+     "Southampton (últimos 6 jogos): 1.50 gols pró e 2.17 contra por jogo; xG 1.78 pró e 2.20 contra",
+     "West Ham (últimos 6 jogos): 1.17 gols pró e 0.67 contra por jogo; xG 1.48 pró e 1.03 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [29/12 | BBC] Southampton vs West Ham United: Championship stats & head-to-head",
+     "[alta] [28/12 | BBC] James Ward-Prowse: Southampton midfielder plays down poor run",
+     "[alta] [28/12 | BBC] Pick of the stats: Southampton v West Ham United",
+     "[alta] [26/12 | BBC] Tonda Eckert: Southampton boss on loss at Charlton",
+     "[alta] [27/12 | ESPN Brasil] Southampton - Elenco 2026-27",
+     "[alta] [28/12 | BBC] Fan's view: West Ham's recruitment team have their work cut out",
+     "[alta] [28/12 | The New York Times] West Ham make offer for Burnley captain Josh Cullen - The Athletic",
+     "[alta] [26/12 | BBC] West Ham boss Scott Parker reacts to draw with Norwich City",
+     "[média] [29/12 | Yahoo Sports] West Ham United plot January move for Sheffield United midfielder Sydie Peck",
+     "[média] [29/12 | Yahoo] West Ham interested in Josh Cullen transfer as Scott Parker eyes reunion with Burnley captain"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Southampton possui média de 2,55 gols marcados em casa e West Ham 2,00 gols marcados fora (ESPN)",
+      "Confronto direto na tabela de classificação: ambos possuem 35 pontos na zona de playoffs da Championship (ESPN)",
+      "Desfalques pontuais em ambos os lados sem caracterizar time reserva (ESPN)"
+     ],
+     "analise": "Confronto direto no topo da tabela da Championship com bom volume ofensivo de ambos os lados, com o Southampton marcando forte em casa e o West Ham sendo efetivo fora. Não há desfalques graves que desfigurem os elencos. Contudo, a probabilidade do mercado precifica a linha de Over 3.75 em 35,7%, resultando em um EV de apenas +1,0% na odd de 2,83.",
+     "desfalques": {
+      "Southampton": [
+       "Welington"
+      ],
+      "West Ham": [
+       "M. Solomon",
+       "K. Lamadrid"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "pequena",
+      "superior": "",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.83,
+     "prob_final": 0.357,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.86,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-29T18:21:44.732852+00:00",
+    "com_escalacao": false
    }
   }
  ],
@@ -1208,10 +1312,10 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-29T16:19:57.716750+00:00",
-  "revisao": false,
-  "analisadas": 8,
-  "confirmadas": 9,
-  "descartadas": 0
+  "rodou": "2026-12-29T18:16:56.189978+00:00",
+  "revisao": true,
+  "analisadas": 9,
+  "confirmadas": 8,
+  "descartadas": 1
  }
 }
