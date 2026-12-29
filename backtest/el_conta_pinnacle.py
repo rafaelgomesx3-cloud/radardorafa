@@ -1,6 +1,6 @@
 """EuroLeague: a NOSSA conta como gatilho e a PINNACLE daquele momento como confirmação (ideia do usuário, 29/12/2026: 1 crédito grátis só na hora certa).
 Gatilho = primeiro minuto da janela em que a mistura nossa+Unibet dá valor na odd da Unibet. Aí se olha a Pinnacle no mesmo minuto. Uma por jogo e mercado.
-Uso: python backtest/el_gatilho.py <pasta com el2025.json e el_relogio.json> <leve.json>..."""
+Uso: python backtest/el_conta_pinnacle.py <pasta com el2025.json e el_relogio.json> <leve.json>..."""
 import math
 import sys
 from pathlib import Path

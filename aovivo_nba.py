@@ -28,7 +28,6 @@ import linha_pre
 import projecao as proj_sombra
 import revisao
 import economia
-import el_gatilho
 import espn
 import sincronia
 import sombra_espn
@@ -579,8 +578,6 @@ def checar(cfg, avisados, por_jogo, liga="nba", sombra_de=None):
         proj_res = proj_sombra.resultado(cfg, pc, pf, restante, TOT, pre, proj_nova or (proj_h, proj_a))  # vencedor e handicap
         if not sombra_de:
             odd_propria.basquete(cfg, e, NOME, dec, (pc, pf), TOT, P, of, idade_p, proj_nova, proj_res)  # sombra: só anota
-            if liga == "euroleague":
-                el_gatilho.olhar(cfg, e, dec, (pc, pf), of, proj_nova, proj_res)  # só anota
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:

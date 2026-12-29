@@ -1,72 +1,92 @@
-"""Gatilho da EuroLeague: a nossa conta escolhe o minuto e 1 crédito busca a Pinnacle. Só anota, com teto por dia, e nunca atrapalha o monitor."""
+"""EuroLeague, handicap pela nossa conta: alerta dos 30 aos 37 min, sem a Pinnacle, sem crédito e com o mínimo de leituras da Unibet."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
-import tempfile
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from unittest import mock
 
 import bot
-import confirmar
+import coletor
+import economia
 import el_gatilho as g
+import linha_pre
+import nba_perfil
+import sincronia
 
-CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "api_key": "x", "el_gatilho": True, "el_gatilho_dia": 2}
-AGORA = datetime.now(timezone.utc)
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "el_gatilho": True}
 CASA, FORA = "Real Madrid", "Olympiacos"
-
-
-def jogo(i=5):
-    return {"id": i, "homeName": CASA, "awayName": FORA, "start": (AGORA - timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+INI = (datetime.now(timezone.utc) - timedelta(minutes=75)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 class Gatilho(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.pedidos, self.preco, self.teto = [], (1.75, 2.15), 10
-        for m in (mock.patch.object(g, "ARQ", Path(tmp.name) / "g.json"), mock.patch.object(confirmar, "ARQ", Path(tmp.name) / "c.json"), mock.patch.object(confirmar, "tetos", lambda c, u: (self.teto, 0, 2)),
-                  mock.patch.object(confirmar, "evento_api", lambda c, p, t: {"id": "ev"}), mock.patch.dict(confirmar._PAUSA, {"ate": 0.0}), mock.patch.dict(confirmar._COTA, {"pago": None}), mock.patch.object(bot, "_get", self.get)):
+        self.lidas, self.odds = [], {"home": 2.0, "away": 1.8}
+        coletor.LIDAS.clear()
+        g._LEU.clear()
+        for m in (mock.patch.object(coletor, "kambi_ofertas", self.ofertas), mock.patch.object(linha_pre, "euroleague", lambda *a: (4.0, "Pinnacle")), mock.patch.object(nba_perfil, "esperado_time", lambda *a, **k: 20.0),
+                  mock.patch.dict(economia._VISTO, {("real", "euroleague"): {"t": time.monotonic(), "jogos": {}}}), mock.patch.object(bot, "_get", side_effect=AssertionError("gastou crédito"))):
             m.start()
             self.addCleanup(m.stop)
-        self.of = {"spreads": {-3.5: {"home": 2.0, "away": 1.8}}, "totals": {}, "h2h": {}, "parciais": {(0, "home"): {80.5: {"Over": 1.95, "Under": 1.85}}}}
+        self.addCleanup(coletor.LIDAS.clear)
 
-    def get(self, cam, q):
-        self.pedidos.append(q["markets"])
-        a, b = self.preco
-        return {"bookmakers": [{"key": "pinnacle", "markets": [{"key": "alternate_spreads", "last_update": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "outcomes": [{"name": CASA, "point": -3.5, "price": a}, {"name": FORA, "point": 3.5, "price": b}]}]}]}, "400", "100"
+    def ofertas(self, e, url=None):
+        self.lidas.append(url)
+        return {"spreads": {-3.5: self.odds}, "totals": {}, "h2h": {}, "parciais": {}}
 
-    def olhar(self, dec=31, i=5, cfg=CFG):
-        return g.olhar(cfg, jogo(i), dec, (62, 56), self.of, (82.5, 77), (82, 76.5))
+    def rodar(self, dec=31, casa=62, fora=56, av=None, plan=(), cfg=CFG, parado=False):
+        ev = {"event": {"id": 5, "homeName": CASA, "awayName": FORA, "start": INI}, "liveData": {"matchClock": {"minute": int(dec), "second": round(dec % 1 * 60), "running": not parado, "periodId": "Q"},
+              "score": {"home": str(casa), "away": str(fora)}}}
+        return g.checar(cfg, [ev], [] if av is None else av, list(plan))
 
-    def test_um_credito_no_minuto_certo(self):
-        self.assertEqual((self.olhar(20), self.olhar(38), self.pedidos), (0, 0, []))
-        self.assertEqual(self.olhar(31), 2)
-        self.assertEqual(self.pedidos, ["alternate_spreads"])            # pontos de um time não gasta
-        self.assertEqual(self.olhar(33), 0)                              # o mesmo jogo não repete
-        d = {p["mercado"]: p for p in g.ler()}
-        self.assertEqual((d["spreads"]["selecao"], d["spreads"]["pinnacle"], d["pontos_time"]["pinnacle"]), (f"{CASA} -3.5", "confirma", "não consultada"))
-        self.assertEqual({p["resultado"] for p in d.values()}, {"pendente"})
-        self.assertIn("Pinnacle: confirma", g.resumo())
+    def test_alerta(self):
+        (p, msg), = self.rodar(30, parado=True)
+        self.assertEqual((p["selecao"], p["mercado"], p["odd"], p["minuto"], p["conta_el"], p["resultado"]), (f"{CASA} -3.5", "spreads", 2.0, "fim do Q3", True, "pendente"))
+        self.assertTrue(CFG["el_gatilho_ev"] <= p["ev"] <= CFG["ev_maximo"] and p["stake"] > 0)
+        self.assertEqual(bot.tipo_basquete(p), "resultado")
+        self.assertIn(f"➡️ {CASA} -3.5 @ 2.00", "\n".join(t for t, _ in msg))
 
-    def test_nega_teto_do_dia_e_cota(self):
-        self.preco = (2.15, 1.75)
-        for i in (1, 2, 3):
-            self.olhar(i=i)
-        self.assertEqual([p["pinnacle"] for p in g.ler() if p["mercado"] == "spreads"], ["nega", "nega", "sem crédito"])
-        self.assertEqual((len(self.pedidos), confirmar._uso()["usadas"]), (2, 2))
-        self.teto = 0
-        self.olhar(i=4, cfg={**CFG, "el_gatilho_dia": 9})
-        self.assertEqual(len(self.pedidos), 2)
+    def test_fora_da_hora_nao_le(self):
+        aposta = {"evento_id": "k5", "esporte": "Basquete", "selecao": f"{FORA} +3.5"}
+        for x in ({"dec": 29}, {"dec": 37.5}, {"casa": 80}, {"plan": [aposta]}, {"cfg": {**CFG, "el_gatilho": False}}):
+            self.assertEqual(self.rodar(**x), [], x)
+        economia._VISTO[("real", "euroleague")]["t"] -= 40              # a lista não foi lida nesta volta: placar velho
+        self.assertEqual(self.rodar(), [])
+        self.assertEqual(self.lidas, [])
+        economia._VISTO[("real", "euroleague")]["t"] += 40
+        self.assertEqual(len(self.rodar(plan=[{**aposta, "selecao": "Over 160.5"}])), 1)          # a vaga de pontos é outra
 
-    def test_erro_nao_atrapalha(self):
-        with mock.patch.object(bot, "_get", side_effect=OSError("x?apiKey=segredo")):
-            self.assertEqual(self.olhar(), 2)
-        self.assertNotIn("segredo", g.ARQ.read_text(encoding="utf-8"))
-        with mock.patch.object(g, "candidatas", side_effect=RuntimeError):
-            self.assertEqual(self.olhar(i=8), 0)
-        self.assertEqual(self.olhar(i=9, cfg={**CFG, "el_gatilho": False}), 0)
+    def test_uma_leitura_por_minuto(self):
+        self.odds = {"home": 1.75, "away": 1.95}                        # sem valor
+        self.rodar(), self.rodar()
+        self.assertEqual(len(self.lidas), 1)
+        coletor.LIDAS[sincronia.url_jogo(5)] = {}                       # o monitor já leu nesta volta: usa de graça
+        self.rodar()
+        self.assertEqual(len(self.lidas), 2)
+
+    def test_nao_repete_e_erro_nao_atrapalha(self):
+        av = []
+        self.assertEqual(len(self.rodar(av=av)), 1)
+        g._LEU.clear()
+        self.assertEqual(self.rodar(av=av), [])
+        g._LEU.clear()
+        with mock.patch.object(coletor, "kambi_ofertas", side_effect=OSError):
+            self.assertEqual(self.rodar(), [])
+        with mock.patch.object(linha_pre, "euroleague", lambda *a: (None, None)):
+            self.assertEqual(self.rodar(), [])
+
+    def test_releitura(self):
+        """Odd que sobe muito entre a conta e o envio: segura, e a próxima volta pode alertar."""
+        av = []
+        al = self.rodar(av=av)
+        u = sincronia.url_jogo(5)
+        for nova, sai in ((2.0, 1), (1.98, 1), (2.15, 0), (None, 0)):
+            coletor.LIDAS[u] = {}
+            with mock.patch.dict(coletor.QUANDO, {u: time.monotonic() - 10}), mock.patch.object(sincronia, "adiantar", lambda x: None), mock.patch.object(sincronia, "_odd_agora", lambda p: nova):
+                ok, seg = sincronia.reconferir(CFG, al)
+            self.assertEqual((len(ok), len(seg)), (sai, 1 - sai), nova)
+        sincronia.liberar(av, 0, seg)
+        self.assertEqual(av, [])
 
 
 if __name__ == "__main__":

@@ -1,10 +1,12 @@
-"""EuroLeague: a nossa conta é o GATILHO e 1 crédito grátis da The Odds API busca o preço da Pinnacle naquele minuto (ideia do usuário, 29/12/2026). SÓ ANOTA.
+"""EuroLeague ao vivo: handicap pela NOSSA conta, dos 30 aos 37 min (pedido do usuário, 29/12/2026: alerta de verdade, com consulta inteligente).
 
-O crédito vai só para o handicap: a The Odds API quase nunca trouxe a linha de pontos de um time (21/12), que fica anotada sem consulta.
-Dispara dos 30 aos 37 min quando a mistura nossa+Unibet dá valor na odd da Unibet, que já é lida de graça: handicap e Over de um time, 1 vez por jogo e mercado
-(no handicap, 1 crédito a cada 2 jogos, em média). Medido em 302 jogos (backtest/el_gatilho.py), gatilho de 3%: no handicap a Pinnacle NÃO ajuda a escolher (confirma: 38 apostas +1,5 un;
-nega: 79 com +14,3); nos pontos de um time ajuda (confirma: 59 com +12,0; nega: 121 com -4,5). Poucos jogos: por isso só anota.
-Créditos: os mesmos das confirmações ao vivo, até el_gatilho_dia por dia, para não tirar os da NBA. Desligar: "el_gatilho": false. Resumo: python el_gatilho.py"""
+O gatilho é a conta: placar + handicap de antes do jogo no tempo que falta, meio a meio com a odd da Unibet. Deu 3% de valor ou mais, alerta. Não depende de a Pinnacle ter
+preço nem gasta crédito: em 302 jogos (backtest/el_conta_pinnacle.py) foram 165 apostas e +27,8 un (com a odd de 30 s depois, +11,8 em 120), e a confirmação da Pinnacle não
+melhorou a escolha. Fora desses minutos a conta não rende (20-37': +1,1), e o total e os pontos de um time seguem só no modelo atual.
+
+Consultas: o placar vem da lista que o monitor já leu. As odds do jogo só são usadas dos 30 aos 37 min e enquanto não há aposta de resultado nele; se o monitor já as leu
+nesta volta, nada sai a mais; se não leu, no máximo 1 leitura por minuto. Antes do envio, a releitura de sempre (sincronia.reconferir).
+Desligar: "el_gatilho": false. Resultado: python el_gatilho.py"""
 import json
 import sys
 import time
@@ -12,123 +14,120 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import bot
-import confirmar
+import coletor
+import economia
+import linha_pre
 import linhas_nba
+import nba_perfil
 import odd_propria
+import projecao
+import sincronia
 
-ARQ = Path(__file__).resolve().parent / "dados" / "planilha_el_gatilho.json"
-SK, INI, FIM = "basketball_euroleague", 30, 37
+SK, NOME, TOT, QM, INI, FIM = "basketball_euroleague", "EuroLeague", 40, 10, 30, 37
+LISTA_VALE, LEITURA_CADA = 30, 55       # segundos
+_LEU = {}                               # jogo -> relógio da última leitura que este arquivo pediu
 
 
-def ler():
+def no_minuto(dec):
+    return INI - .02 <= dec <= FIM
+
+
+def projetar(cfg, e, dec, pc, pf):
+    """(casa, visitante) no fim do jogo, para o handicap; None sem o perfil ou sem a linha de antes do jogo."""
+    casa, fora, resta = e["homeName"], e["awayName"], TOT - dec
+    pre, fonte = linha_pre.euroleague(e["id"], casa, fora)
+    if pre is None:
+        return None
+    quartos = [(i, max(0.0, min(float(QM), (i + 1) * QM - dec)) / QM) for i in range(4)]
+    perfil = lambda n, adv, lado: sum(f * nba_perfil.esperado_time(n, adv, lado, f"q{i + 1}", liga="euroleague") for i, f in quartos if f > 0)
     try:
-        return json.loads(ARQ.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return []
+        pontos = projecao.nova(cfg, pc, pf, resta, TOT, perfil(casa, fora, "casa"), perfil(fora, casa, "fora"))
+    except (TypeError, KeyError):       # time sem jogos na temporada
+        return None
+    r = pontos and projecao.resultado(cfg, pc, pf, resta, TOT, pre, pontos)
+    return (*r, fonte) if r else None
 
 
-def candidatas(cfg, e, dec, placar, of, pontos, resultado):
-    """Apostas com valor pela nossa conta neste minuto, a melhor de cada mercado."""
-    if not INI - .02 <= dec <= FIM:
-        return []
-    casa, fora, out = e["homeName"], e["awayName"], []
-    _, uni, _ = linhas_nba.montar({}, of, casa, fora)
-    q = 4 * dec / 40
-
-    def por(merc, tipo, chance, odd, rotulo):
-        ev = chance * odd - 1
-        if cfg.get("el_gatilho_ev", .03) <= ev <= cfg.get("ev_maximo", .15) and 1.5 <= odd <= 3.5:
-            out.append({"inicio": e["start"], "esporte": "Basquete", "liga": "EuroLeague", "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{casa} x {fora}", "casa_time": casa, "fora_time": fora,
-                        "tipo": tipo, "mercado": merc, "selecao": rotulo, "odd": odd, "odd_justa": round(1 / chance, 3), "ev": round(ev, 4), "minuto": round(dec, 1), "placar_alerta": f"{placar[0]} x {placar[1]}",
-                        "stake": 0.0, "resultado": "pendente"})
-    if resultado and (u := (uni or {}).get("hcp")):
-        p = odd_propria.mista(odd_propria.chance_basquete("hcp", resultado[0] - resultado[1], u[0], q, True), u[1], u[2])
-        por("spreads", "Handicap", p, u[1], f"{casa} {u[0]:+g}")
-        por("spreads", "Handicap", 1 - p, u[2], f"{fora} {-u[0]:+g}")
-    for i, (lado, nome) in enumerate((("home", casa), ("away", fora))):
-        u = linhas_nba._principal(((of or {}).get("parciais") or {}).get((0, lado)), "Over", "Under")
-        if pontos and u:
-            por("pontos_time", "Pontos do time", odd_propria.mista(odd_propria.chance_basquete("time", pontos[i], u[0], q, True), u[1], u[2]), u[1], f"{nome} Over {u[0]:g}")
-    melhor = {}
-    for p in sorted(out, key=lambda p: -p["ev"]):
-        melhor.setdefault(p["mercado"], p)
-    return list(melhor.values())
+def melhor(cfg, e, dec, of, res):
+    """(seleção, odd, chance, valor) do lado com valor no handicap principal da Unibet, ou None."""
+    u = (linhas_nba.montar({}, of, e["homeName"], e["awayName"])[1] or {}).get("hcp")
+    if not u:
+        return None
+    p = odd_propria.mista(odd_propria.chance_basquete("hcp", res[0] - res[1], u[0], 4 * dec / TOT, True), u[1], u[2])
+    lados = [(f"{e['homeName']} {u[0]:+g}", u[1], p), (f"{e['awayName']} {-u[0]:+g}", u[2], 1 - p)]
+    ok = [(s, o, q, q * o - 1) for s, o, q in lados
+          if cfg.get("el_gatilho_ev", .03) <= q * o - 1 <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= o <= cfg.get("odd_maxima", 3.5)]
+    return max(ok, key=lambda x: x[3], default=None)
 
 
-def _pinnacle(cfg, p):
-    """O que a Pinnacle diz da aposta agora: 1 crédito. Anota em p."""
-    t, merc = time.monotonic(), confirmar.merc_de(p)
-    if not merc:
-        p["pinnacle"] = "não consultada"
-        return
-    if not cfg.get("api_key") or t < confirmar._PAUSA["ate"]:
-        p["pinnacle"] = "sem crédito"
-        return
-    try:
-        uso = confirmar._uso()
-        meus = uso.get("el_gatilho", 0)
-        if uso["usadas"] >= confirmar.tetos(cfg, uso)[0] or meus >= cfg.get("el_gatilho_dia", 6):
-            p["pinnacle"] = "sem crédito"
-            return
-        ev = confirmar.evento_api(cfg, p, t)
-        if not ev:
-            p["pinnacle"] = "jogo fora da The Odds API"
-            return
-        d, _, _ = bot._get(f"/sports/{SK}/events/{ev['id']}/odds", {"apiKey": cfg["api_key"], "bookmakers": "pinnacle", "markets": merc, "oddsFormat": "decimal"})
-    except Exception as ex:                      # nunca imprime a URL: ela leva a chave
-        cod = getattr(ex, "code", "")
-        if cod in (401, 429):
-            confirmar._PAUSA["ate"] = t + 3600
-        p["pinnacle"] = f"falhou: {type(ex).__name__} {cod}".strip()
-        return
-    uso["usadas"] += 1
-    uso["el_gatilho"] = meus + 1
-    confirmar.ARQ.write_text(json.dumps(uso, ensure_ascii=False, indent=1), encoding="utf-8")
-    r = confirmar.chance_justa(p, d, datetime.now(timezone.utc))
-    if not r:
-        p["pinnacle"] = "sem a linha"
-        return
-    ev = r[0] * p["odd"] - 1
-    p.update(ev_pinnacle=round(ev, 4), idade_pinnacle=round(r[1]), pinnacle="preço velho" if r[1] > cfg.get("aovivo_idade_max_seg", 60) else "confirma" if ev >= .03 else "valor de 0 a 3%" if ev >= 0 else "nega")
+def _odds(e):
+    """Odds do jogo: as desta volta, se o monitor já leu; senão, uma leitura por minuto. None = ainda não é a hora."""
+    u, t = sincronia.url_jogo(e["id"]), time.monotonic()
+    if u not in coletor.LIDAS:
+        if t - _LEU.get(e["id"], -1e9) < LEITURA_CADA:
+            return None
+        _LEU[e["id"]] = t
+    return coletor.kambi_ofertas(e, u)
 
 
-def olhar(cfg, e, dec, placar, of, pontos, resultado):
-    """Chamada a cada leitura de um jogo da EuroLeague. Devolve quantas anotou; um erro aqui nunca atrapalha o monitor."""
-    if not cfg.get("el_gatilho", False):
-        return 0
-    try:
-        novas = candidatas(cfg, e, dec, placar, of, pontos, resultado)
-        if not novas:
-            return 0
-        plan = ler()
-        feitas = {(p["evento_id"], p["mercado"]) for p in plan}
-        novas = [p for p in novas if (p["evento_id"], p["mercado"]) not in feitas]
-        for p in novas:
-            p["detectada"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-            _pinnacle(cfg, p)
-            print(f"EuroLeague, gatilho (só anota): {p['jogo']} {p['selecao']} @ {p['odd']} | nossa conta {p['ev']:.1%} | Pinnacle: {p['pinnacle']}", flush=True)
-        if novas:
-            ARQ.parent.mkdir(exist_ok=True)
-            ARQ.write_text(json.dumps(plan + novas, ensure_ascii=False, indent=1), encoding="utf-8")
-        return len(novas)
-    except Exception as ex:
-        print(f"EuroLeague, gatilho: {type(ex).__name__} {ex}", flush=True)
-        return 0
+def checar(cfg, evs, avisados, plan):
+    """[(aposta, mensagem)] desta volta. evs: lista ao vivo da EuroLeague que o monitor leu; plan: planilha ao vivo."""
+    visto = economia._VISTO.get(("real", "euroleague"))
+    if not cfg.get("el_gatilho", False) or not visto or time.monotonic() - visto["t"] > LISTA_VALE:
+        return []                       # sem placar desta volta, a conta estaria velha
+    com = {p["evento_id"] for p in plan if p.get("esporte") == "Basquete" and bot.tipo_basquete(p) == "resultado"}
+    out = []
+    for x in evs or []:
+        try:
+            e, ld = x["event"], x.get("liveData") or {}
+            clock, placar = ld.get("matchClock") or {}, ld.get("score") or {}
+            dec, pc, pf = float(clock["minute"]) + float(clock.get("second") or 0) / 60, int(placar["home"]), int(placar["away"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not no_minuto(dec) or str(clock.get("periodId", "")).upper().startswith("OVERTIME") or abs(pc - pf) >= 20 or f"k{e['id']}" in com:
+            continue
+        try:
+            res = projetar(cfg, e, dec, pc, pf)
+            of = res and _odds(e)
+            m = of and melhor(cfg, e, dec, of, res)
+        except Exception as ex:
+            print(f"EuroLeague, nossa conta: {type(ex).__name__} {ex}", flush=True)
+            continue
+        if not m:
+            continue
+        sel, odd, p, ev = m
+        chave = f"nba|{e['id']}|spreads|{sel}|conta"
+        if chave in avisados:
+            continue
+        avisados.append(chave)
+        out.append(_alerta(cfg, e, clock, dec, pc, pf, res, sel, odd, p, ev))
+    return out
 
 
-def resumo(plan=None):
+def _alerta(cfg, e, clock, dec, pc, pf, res, sel, odd, p, ev):
+    casa, fora, parado = e["homeName"], e["awayName"], clock.get("running") is False
+    q = min(int(dec // QM) + 1, 4)
+    falta = q * QM - dec
+    quando = "fim do Q3" if parado and abs(dec - 30) < .02 else ("falta/tempo técnico · " if parado else "") + f"Q{q} {int(falta)}:{int(falta % 1 * 60):02d}"
+    un = .5 if ev < .06 else 1.0 if ev < .10 else 1.5
+    stake = un * cfg.get("unidade", 100)
+    conta = f"projeção {casa} {res[0]:.0f} x {res[1]:.0f} {fora} ({res[2]})"
+    idade = time.monotonic() - economia._VISTO[("real", "euroleague")]["t"]
+    linha = {"esporte": "Basquete", "detectada": datetime.now(timezone.utc).isoformat(), "inicio": e["start"], "liga": NOME, "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{casa} x {fora}",
+             "casa_time": casa, "fora_time": fora, "tipo": "Handicap", "mercado": "spreads", "selecao": sel, "casa": coletor.casa_ao_vivo(True), "odd": round(odd, 3), "odd_justa": round(1 / p, 3),
+             "ev": round(ev, 4), "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round(idade), "momento": conta,
+             "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "conta_el": True}
+    return linha, [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {'⏸️ ' if parado else ''}{quando}", False),
+                   (f"➡️ {sel} @ {odd:.2f} · mín {1 / p * (1 + cfg.get('el_gatilho_ev', .03)):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+                   (f"📌 {conta}. Preço justo pela nossa conta, sem a Pinnacle", False)]
+
+
+def resumo(plan):
     from sombra_nba import _linha
-    plan = ler() if plan is None else plan
-    if not plan:
-        return "Gatilho da EuroLeague: nada anotado ainda"
-    out = ["Gatilho da EuroLeague (só anota)"]
-    for m, nome in (("spreads", "handicap"), ("pontos_time", "pontos de um time")):
-        ps = [p for p in plan if p["mercado"] == m]
-        out.append(_linha(nome, ps))
-        out += [_linha(f"  Pinnacle: {k}"[:24], [p for p in ps if p["pinnacle"] == k]) for k in sorted({p["pinnacle"] for p in ps})]
-    return "\n".join(out)
+    ps = [p for p in plan if p.get("sport_key") == SK and p["mercado"] == "spreads"]
+    return "\n".join(["EuroLeague ao vivo, handicap", _linha("nossa conta, 30-37 min", [p for p in ps if p.get("conta_el")]), _linha("contra a Pinnacle", [p for p in ps if not p.get("conta_el")])])
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print(resumo())
+    print(resumo(json.loads((Path(__file__).resolve().parent / "dados" / "planilha_aovivo.json").read_text(encoding="utf-8"))))

@@ -265,13 +265,15 @@ def reconferir(cfg, al, minimo_seg=5):
         minimo = min(p["ev"], cfg.get("aovivo_ev_minimo", 0.03) if p["esporte"] == "Futebol" or parado else cfg.get("nba_ev_rolando", 0.06))
         maximo = max(p["ev"], cfg.get("ev_maximo", 0.15))
         ok = ev is not None and dif <= limite and minimo <= ev <= maximo and cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5)
+        if p.get("conta_el") and odd is not None and odd > p["odd"] * 1.05:
+            ok = False  # a nossa conta é a do placar de antes: odd que sobe assim costuma ser ponto do adversário. A próxima volta refaz a conta
         mudou.add(grupo(p))
         print(f"reconferência Unibet: {p['jogo']} {p['selecao']} @ {p['odd']} -> " + ("suspensa" if odd is None else f"{odd:.2f} (EV {ev * 100:.1f}%, {dif:.0f} s entre as casas)")
               + (" | segue" if ok else " | segurada"), flush=True)
         if ok:
             sai.append(tuple(dict(x, reconferida=True) if i == 0 else x for i, x in enumerate(_refazer(cfg, p, msg, odd, ev, dif))))
         else:
-            motivo = ("odd suspensa" if odd is None else "preços a mais de 60 s" if dif > limite and minimo <= ev <= maximo
+            motivo = ("odd suspensa" if odd is None else "odd subiu, refazer a conta" if p.get("conta_el") and ev >= minimo and odd > p["odd"] * 1.05 else "preços a mais de 60 s" if dif > limite and minimo <= ev <= maximo
                       else "odd subiu demais" if ev > maximo else "odd perdeu o valor")
             # a odd anotada é a que dava para pegar na releitura (suspensa: fica a antiga, só como referência)
             nova = {} if odd is None else {"odd": round(odd, 3), "ev": round(ev, 4)}
