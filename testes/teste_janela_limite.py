@@ -37,7 +37,7 @@ class Janela(unittest.TestCase):
             return (f or aovivo._janela_limite)(cfg, {"events": [ev]}, fav, [] if av is None else av)
 
     def test_tabela_de_entrada(self):
-        for p, o in ((aovivo.chance_1t(20, .55), 2.06), (aovivo.chance_mais(1, 75, .55), 2.37), (aovivo.favorito_atras_preco({}, aovivo.chance_mais(1, 70, .55), "casa", "casa", False), 1.93)):
+        for p, o in ((aovivo.chance_1t(20, .55), 2.06), (aovivo.chance_mais(1, 75, .55), 2.32), (aovivo.favorito_atras_preco({}, aovivo.chance_mais(1, 70, .55), "casa", "casa", False), 1.89)):
             self.assertAlmostEqual(aovivo.odd_de_entrada(p), o, delta=.011)
 
     def test_aviso(self):
@@ -45,10 +45,10 @@ class Janela(unittest.TestCase):
         push, m = self.msgs[0]
         self.assertEqual(push, 3)
         self.assertNotIn("janela", m.lower())
-        for x in ("Over limite do 2º tempo", "Over 2.5 gols: entre só com odd 2.37 ou maior", "Aos 80', só com 2.89+", "Odd lida agora: 2.20", "0.5 un = R$ 50", "não é aposta recomendada"):
+        for x in ("Over limite do 2º tempo", "Over 2.5 gols: entre só com odd 2.32 ou maior", "Aos 80', só com 2.82+", "Odd lida agora: 2.20", "0.5 un = R$ 50", "não é aposta recomendada"):
             self.assertIn(x, m)
         p = sem_preco.ler()[0]
-        self.assertEqual((p["mercado"], p["selecao"], p["odd_minima"], p["resultado"]), ("totals", "Over 2.5", 2.37, "pendente"))
+        self.assertEqual((p["mercado"], p["selecao"], p["odd_minima"], p["resultado"]), ("totals", "Over 2.5", 2.32, "pendente"))
         self.assertFalse({"odd", "stake", "ev"} & set(p))
         self.assertEqual(self.rodar(minuto=20, placar=(0, 0)), 1)
         self.assertIn("SÓ NO 1º TEMPO", self.msgs[1][1])
@@ -72,7 +72,7 @@ class Janela(unittest.TestCase):
             return s
         av, plan = [], []
         with mock.patch.object(aovivo, "_ler", lambda a, p: plan):
-            (x, m), = r(av)                                                                    # 2.20; a de valor seria 2.37
+            (x, m), = r(av)                                                                    # 2.20; a de valor seria 2.32
             t = "\n".join(a for a, _ in m)
             self.assertEqual((x["selecao"], x["odd"], x["stake"], x["limite_metodo"], x["mercado"], x["resultado"]), ("Over 2.5", 2.2, 50.0, True, "totals", "pendente"))
             for y in ("Over limite do 2º tempo", "Over 2.5 gols @ 2.20 · mín 2.0", "R$ 50"):
@@ -86,7 +86,7 @@ class Janela(unittest.TestCase):
             self.assertEqual(len(r(mom=FRIO, placar=(0, 1), odds=(1.5, 6.0))), 1)              # favorito perdendo
             for k in ({"minuto": 69}, {"minuto": 81}, {"minuto": 25}, {"placar": (3, 0)}, {"mom": None}, {"mom": FRIO}, {"mom": dict(FORTE, verm_c=1)}, {"cfg": dict(REAL, over_limite_metodo=False)}):
                 self.assertEqual(r(**k), [], k)
-            for o in (2.05, 2.75):                                                             # longe da faixa
+            for o in (2.00, 2.75):                                                             # longe da faixa
                 self.K["gols"][2.5]["Over"] = o
                 self.assertEqual(r(), [], o)
             self.K["gols"][2.5] = {}
@@ -116,7 +116,7 @@ class Janela(unittest.TestCase):
 
     def test_filtro_pela_odd(self):
         av = []
-        for odd, sai in ((1.7, 0), (2.05, 0), (2.7, 0), (2.10, 1)):                            # mínima 2.37 aos 75'; longe dela espera, e a vez não se perde
+        for odd, sai in ((1.7, 0), (2.00, 0), (2.7, 0), (2.10, 1)):                            # mínima 2.32 aos 75'; longe dela espera, e a vez não se perde
             self.K["gols"][2.5]["Over"] = odd
             self.assertEqual(self.rodar(av=av), sai, odd)
         self.K["gols"] = {}

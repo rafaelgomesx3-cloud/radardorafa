@@ -53,7 +53,7 @@ def main():
     F = collections.defaultdict(list)
     for t in range(10, 81, 5):
         fal = [sum(m > t for m in g) for _, g in G]
-        mu = fmean(-math.log(1 - f(1, t, p)) for p, _ in G)
+        mu = fmean(-math.log(1 - f(1, t, p, ajuste=False)) for p, _ in G)
         l = []
         for n in (1, 2, 3):
             ps = [f(n, t, p) for p, _ in G]

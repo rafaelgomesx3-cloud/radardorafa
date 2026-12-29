@@ -58,7 +58,7 @@ class Over15(unittest.TestCase):
     def test_mensagem(self):
         a = [({"selecao": "Over 1.5", "mercado": "totals"}, [("x", True)]), ({"selecao": "Over 2.5", "mercado": "totals"}, [("x", True)])]
         aovivo._conta_over15(CFG, a, 60, 1, 0.58)
-        self.assertIn("não entre abaixo de 1.52", a[0][1][-1][0])
+        self.assertIn("não entre abaixo de 1.49", a[0][1][-1][0])
         self.assertAlmostEqual(a[0][0]["chance_propria"], 0.70, delta=0.01)
         self.assertEqual(len(a[1][1]), 1)
 

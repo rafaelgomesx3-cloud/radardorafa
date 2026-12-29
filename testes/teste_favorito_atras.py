@@ -72,7 +72,7 @@ class FavoritoAtras(unittest.TestCase):
         self.assertEqual(len(self.rodar()), 1)
         for k in ({"cfg": dict(CFG, sem_pinnacle=False)}, {"minuto": 43}, {"odd": 2.4}, {"placar": (1, 0)}, {"mom": None}):
             self.assertEqual(ver(**k), [], k)
-        self.assertEqual(self.rodar(kambi=1.50), [])                                         # a odd não paga a nossa conta
+        self.assertEqual(self.rodar(kambi=1.50, minuto=60), [])                                         # a odd não paga a nossa conta
 
     def test_trocacao_sem_a_pinnacle(self):
         a = self.rodar(1.6, (0, 0), dict(MORNO, chutes_c=2, chutes_f=1), pin=None, kambi=1.95, minuto=70)
@@ -86,7 +86,7 @@ class FavoritoAtras(unittest.TestCase):
         self.assertEqual(ver((2, 1), mais=duas(3)), frente("Over 4.5"))                          # 3+ gols: mais dois primeiro
         for p in ((1, 0), (1, 1)):
             self.assertEqual(ver(p), [], p)                                                      # intensidade com 1 ou 2 gols não separa: guarda a vez
-        for k in ({"mom": MORNO}, {"mom": dict(forte, chutes_c=3)}, {"mom": dict(forte, verm_f=1)}, {"minuto": 45}, {"minuto": 66}, {"kambi": 1.50}):
+        for k in ({"mom": MORNO}, {"mom": dict(forte, chutes_c=3)}, {"mom": dict(forte, verm_f=1)}, {"minuto": 45}, {"minuto": 66}, {"kambi": 1.50, "minuto": 60}):
             self.assertEqual(ver((2, 1), **k), [], k)
         self.assertEqual(ver((4, 1)), [])                                                        # 3 de diferença: decidido
         with mock.patch.dict(aovivo._GOLS_VISTOS, {7: [(20, 0), (50, 1)]}, clear=True):

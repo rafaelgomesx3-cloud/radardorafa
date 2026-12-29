@@ -1294,9 +1294,10 @@ def chance_over15(minuto, gols, over25=None, gol_1t=None):
     Gols que faltam = exp(-3.6988 + 1.0352 ln(97 - minuto) + 0.3746 logit(chance de Over 2.5 antes do jogo)), 4% a menos no 0 x 0 (11.601 jogos).
     Dos 46 aos 65' desta temporada: com 1 gol previu 73% e bateu 73% (805 jogos); 0 x 0, previu 36% e bateu 34% (421). Com 0 ou 1 chute no gol
     no 1º tempo (gol_1t) saem menos gols (-14%±9 no 0 x 0, -24%±11 com 1 gol): desconto de 15%. Os chutes dos últimos 10 min quase não mudam a
-    conta: ficam como critério de pressão. Sem a odd de antes do jogo, usa 50%."""
+    conta: ficam como critério de pressão. Sem a odd de antes do jogo, usa 50%. O ajuste por quantidade de gols é o mesmo de chance_mais (com 1 gol no
+    intervalo dizia 76,9/76,6/77,6% e saiu 79,4/78,5/79,8% em 2017-20, 2020-23 e 2023-26): as duas contas dão o mesmo preço para o mesmo gol."""
     o = min(max(over25 or 0.5, 0.2), 0.92)
-    mu = math.exp(-3.6988 + 1.0352 * math.log(97 - min(minuto, 95)) + 0.3746 * math.log(o / (1 - o))) * (0.96 if gols == 0 else 1) * (0.85 if gol_1t is not None and gol_1t <= 1 else 1)
+    mu = math.exp(-3.6988 + 1.0352 * math.log(97 - min(minuto, 95)) + 0.3746 * math.log(o / (1 - o))) * (0.96 * 1.016 if gols == 0 else 1.034) * (0.85 if gol_1t is not None and gol_1t <= 1 else 1)
     return 1 - math.exp(-mu) * (1 + mu if gols == 0 else 1)
 
 
@@ -1948,11 +1949,15 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     return ("limite" if limite else "intervalo" if cedo else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 
 
-def chance_mais(gols, minuto, over25, chutes=None):
+def chance_mais(gols, minuto, over25, chutes=None, ajuste=True):
     """Chance de saírem mais `gols` até o fim, pela chance de Over 2.5 antes do jogo. Medida dos 20 aos 60' em 1.820 jogos com o minuto de cada gol
     e corrigida pelo nível de 3 temporadas fechadas (backtest/mais3_ao_vivo.py). Mais 3 com 65%+: previsto 60/51/40/29/18% aos 20/30/40/50/60',
-    saiu 62/52/43/31/18%. Com até 3 chutes nos últimos 10 min saem 12% menos gols do que o esperado."""
+    saiu 62/52/43/31/18%. Com até 3 chutes nos últimos 10 min saem 12% menos gols do que o esperado.
+    ajuste (29/12/2026, backtest/precificacao_futebol.py correcao): a média de gols estava certa, mas 'sai mais 1' acontecia 1 ponto acima do dito nas 10
+    temporadas. Aprendido em 33.233 jogos de 2017 a 2023: 3,4% a mais para 1 gol e 1,6% para 2. Em jogos não vistos, 2023 a 2026: dizia 77,7%, passa a dizer
+    78,8%, saiu 78,9%. Junto com a odd da casa, errou menos nas 12 combinações de casa e minuto medidas."""
     mu = math.exp(-3.6988 + 1.0352 * math.log(97 - minuto) + 0.3746 * math.log(over25 / (1 - over25))) * (0.88 if chutes is not None and chutes <= 3 else 1)
+    mu *= {1: 1.034, 2: 1.016}.get(gols, 1) if ajuste else 1
     return 1 - sum(math.exp(-mu) * mu ** k / math.factorial(k) for k in range(gols))
 
 

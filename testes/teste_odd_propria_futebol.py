@@ -21,7 +21,7 @@ class Lidos(dict):
 class OddPropriaFutebol(unittest.TestCase):
     def rodar(self, lidos=(7,), **k):
         with mock.patch.object(aovivo, "_K_VOLTA", Lidos.fromkeys(lidos)):
-            return base.FavoritoAtras().rodar(**{"odd": 2.4, "placar": (1, 0), "pin": None, "mom": FORTE, "kambi": 1.92, **k})
+            return base.FavoritoAtras().rodar(**{"odd": 2.4, "placar": (1, 0), "pin": None, "mom": FORTE, "kambi": 1.88, **k})
 
     def test_alerta_e_marca(self):
         (x, m), = self.rodar()
@@ -41,7 +41,7 @@ class OddPropriaFutebol(unittest.TestCase):
             self.assertEqual(nada(self.rodar(**k)), [], k)
 
     def test_pinnacle_confirmando_segue_como_antes(self):
-        a = self.rodar(pin=(1.75, 2.12))
+        a = self.rodar(pin=(1.75, 2.12), kambi=1.92)
         self.assertEqual([x.get("odd_propria") for x, _ in a], [None])
 
     def test_um_por_placar(self):
