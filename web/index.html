@@ -137,7 +137,7 @@ const doEsporte = p => esporte === "Outros" ? !["Futebol", "Basquete", "Tênis"]
 const mercNome = (m, esp = esporte) => esp === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m)
   : esp === "Tênis" ? ({h2h: "Vencedor", totals: "Total de games", spreads: "Handicap de games"}[m] || m) : (MERC[m] || m);
 const minNome = p => /^\d+$/.test(String(p.minuto)) ? p.minuto + "'" : p.minuto;
-const casaNome = p => /unibet|kambi/i.test(p.casa || "") ? "" : String(p.casa || "").replace(/ *\(stoiximan\)/i, "");   // pedido do usuário (29/12/2026): esse nome não aparece no site
+const casaNome = p => /unibet|kambi|api-football/i.test(p.casa || "") ? "" : String(p.casa || "").replace(/ *\(stoiximan\)/i, "");   // pedido do usuário (29/12/2026): esse nome não aparece no site
 const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n title='Odd anotada contra a odd justa da Pinnacle no fechamento (~10 min antes do jogo). Positivo = bateu o mercado.'>CLV</th><th class=n>Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>",
   aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Entrada</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>"};
 const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", "A"); return !v ? "-" : v.includes("NAO") ? "NAO" : "APOSTAR"; };

@@ -313,8 +313,8 @@ def _novas(basquete=False):
 
 
 def casa_ao_vivo(basquete=False):
-    """De onde vem a odd ao vivo. O API-Football não diz de qual casa é."""
-    return "Unibet (Kambi)" if not _novas(basquete) else "BetRivers (confira na sua casa)" if basquete else "API-Football (confira na sua casa)"
+    """De onde vem a odd ao vivo. O API-Football não diz de qual casa é: fica vazio, e o site mostra um traço (usuário, 29/12/2026: não escrever o nome da fonte)."""
+    return "Unibet (Kambi)" if not _novas(basquete) else "BetRivers (confira na sua casa)" if basquete else ""
 
 
 def _json(url, timeout=25):

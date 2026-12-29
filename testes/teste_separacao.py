@@ -58,7 +58,7 @@ class Porta(unittest.TestCase):
         fontes.ligar(dict(CFG))
         self.assertIsNone(coletor._novas(basquete=True))
         self.assertIsNotNone(coletor._novas())
-        self.assertEqual((coletor.casa_ao_vivo(True), coletor.casa_ao_vivo()), ("Unibet (Kambi)", "API-Football (confira na sua casa)"))
+        self.assertEqual((coletor.casa_ao_vivo(True), coletor.casa_ao_vivo()), ("Unibet (Kambi)", ""))
         self.assertTrue(oddspapi._vale("basketball_nba"))
         self.assertFalse(oddspapi._vale("soccer_epl"))
 
