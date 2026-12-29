@@ -138,10 +138,10 @@
   "stake": 100,
   "detectada": "2026-12-29T14:44:28+00:00",
   "veredito_ia": "NAO APOSTAR",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0,
-  "lucro_unidade": 0
+  "placar": "1 x 1",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0
  },
  {
   "evento_id": "k1563362",
@@ -162,10 +162,10 @@
   "stake": 100,
   "detectada": "2026-12-29T14:44:28+00:00",
   "veredito_ia": "NAO APOSTAR",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0,
-  "lucro_unidade": 0
+  "placar": "2 x 2 | 1t: 2 x 0",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0
  },
  {
   "evento_id": "k1563359",
@@ -186,9 +186,9 @@
   "stake": 100,
   "detectada": "2026-12-29T14:44:28+00:00",
   "veredito_ia": "APOSTAR",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0,
-  "lucro_unidade": 0
+  "placar": "3 x 4 | escanteios: 8",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0
  }
 ]
