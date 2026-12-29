@@ -208,7 +208,7 @@ def _leitura_propline(sk, v, agora):
     d[sk] = {"dia": _dia(agora), "feitas": feitas(d, sk, agora) + [{"tipo": v[0], "em": agora.isoformat(timespec="seconds"), "jogos": v[1], "lidos": len(jogos), "casas": casas, "fonte": propline.NOME}]}
     _gravar(d)
     _LEIT[sk] = (time.monotonic(), jogos)
-    print(f"pré-jogo {sk}: leitura '{v[0]}', {len(jogos)} de {len(alvo)} jogo(s) com a Pinnacle; casas: {', '.join(casas) or 'nenhuma'} (PropLine, restam {propline._EST['resta']} consultas hoje)", flush=True)
+    print(f"pré-jogo {sk}: leitura '{v[0]}', {len(jogos)} de {len(alvo)} jogo(s) com a Pinnacle; casas: {', '.join(casas) or 'nenhuma'} (PropLine, restam {propline._EST['resta']} consultas hoje; {propline.FORA[0]} preço(s) fora do ar descartado(s))", flush=True)
     return jogos
 
 

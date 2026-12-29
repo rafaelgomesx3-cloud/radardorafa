@@ -1,9 +1,13 @@
 """PropLine como fonte principal do basquete, com a The Odds API só para cobrir buraco (29/12/2026)."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import gzip
+import json
 import os
+import tempfile
 import unittest
 import urllib.error
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest import mock
 
 import fontes
@@ -44,9 +48,65 @@ class Converter(unittest.TestCase):
         for ruim in (mk("totals", 224.5, -110, -110, 61), mk("totals", 224.5, -110, -110, suspended_at="x"), mk("totals", 224.5, -110, -110, period="1h"), mk("totals", 224.5, 150, 150), mk("totals", 224.5, 50, -110)):
             self.assertEqual(self.ler(ruim), {})
 
+    def test_casa_parou_de_oferecer(self):
+        def visto(seg):
+            m = mk("totals", 224.5, -110, -110, 10)
+            m["outcomes"][1]["last_seen_at"] = (AG - timedelta(seconds=seg)).isoformat()
+            return self.ler(m)
+        self.assertEqual((list(visto(10)["totals"]), list(visto(9)["totals"]), visto(45)), ([224.5], [224.5], {}))
+
     def test_so_basquete(self):
         with self.assertRaises(ValueError):
             p.casas("soccer_epl", "totals", 60)
+
+
+class Resposta(unittest.TestCase):
+    def abrir(self, corpo, cab):
+        r = mock.MagicMock()
+        r.__enter__.return_value = r
+        r.read.return_value, r.headers = corpo, cab
+        with mock.patch.object(p.urllib.request, "urlopen", return_value=r) as u:
+            out = p._abrir("x", {})[0]
+        self.assertEqual(u.call_args[0][0].get_header("Accept-encoding"), "gzip")
+        return out
+
+    def test_comprimida_ou_nao(self):
+        d = [{"a": "ção"}]
+        self.assertEqual(self.abrir(gzip.compress(json.dumps(d).encode()), {"Content-Encoding": "gzip"}), d)
+        self.assertEqual(self.abrir(json.dumps(d).encode(), {}), d)
+
+
+class Sombra(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.pasta, self.pedidas = t.name, []
+        limpa = lambda: (p._COPIA.clear(), p._ANOTADA.clear(), p._EST.update(ate=0.0, resta=None), p.LIGADA.__setitem__(0, False), p.ANOTA.__setitem__(0, False))
+        limpa()
+        self.addCleanup(limpa)
+        resp = [ev({"unibet": [mk("totals", 224.5, -110, -110, 80)], "betrivers": [mk("totals", 224.5, -115, -105, 20), mk("totals", 226.5, -110, -110, 20)], "draftkings": [mk("totals", 228.5, -110, -110, 1)]})]
+        for m in (mock.patch.object(p, "_agora", lambda: AG), mock.patch.object(p, "_abrir", lambda r, q: (self.pedidas.append(q["bookmakers"]), (resp, {}))[1]), mock.patch.dict(os.environ, {"PROPLINE_KEY": "x", "LINHAS_PASTA": self.pasta})):
+            m.start()
+            self.addCleanup(m.stop)
+        p.LIGADA[0] = True
+
+    def test_anota_sem_mexer_no_alerta(self):
+        antes = p.casas(NBA, "spreads,totals", 90)
+        self.assertEqual(list(Path(self.pasta).rglob("*.jsonl")), [])
+        p._COPIA.clear()
+        p.ANOTA[0] = True
+        self.assertEqual(p.casas(NBA, "spreads,totals", 90), antes)                 # os alertas veem as mesmas casas
+        p.casas(NBA, "spreads,totals", 90)
+        self.assertEqual((len(self.pedidas), "draftkings" in self.pedidas[0], "draftkings" in self.pedidas[1]), (2, False, True))   # nenhuma consulta a mais
+        arq, = Path(self.pasta).rglob("*.jsonl")
+        reg, = map(json.loads, arq.read_text(encoding="utf-8").splitlines())
+        c = reg["casas"]
+        self.assertEqual((c["unibet"]["totals"]["principal"][3], c["betrivers"]["totals"]["na_unibet"][0::3], c["draftkings"]["totals"]["na_unibet"]), (80, [224.5, 20], None))
+
+    def test_erro_na_anotacao_nao_derruba(self):
+        p.ANOTA[0] = True
+        with mock.patch.object(p.linhas_nba, "_principal", side_effect=ValueError):
+            self.assertTrue(p.casas(NBA, "spreads,totals", 90))
 
 
 class ComChave(base.Vivo):

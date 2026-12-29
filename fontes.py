@@ -49,6 +49,7 @@ def ligar(cfg):
     EL_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("el_creditos", False))
     NBA_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("nba_creditos", False))
     propline.LIGADA[0] = SO_PAGAS[0] and bool(cfg.get("propline", False))   # só o basquete
+    propline.ANOTA[0] = bool(cfg.get("propline_sombra", False))
     if NBA_CREDITOS[0]:
         nba_pre.CASAS_PAPI[:] = cfg.get("nba_pre_casas", nba_pre.CASAS_PAPI)
     if SO_PAGAS[0]:

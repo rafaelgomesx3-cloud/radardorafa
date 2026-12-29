@@ -6,6 +6,7 @@ Cuidados medidos em 29/12/2026 com jogos reais:
 - a mesma linha vem repetida, com preços de horas diferentes: vale a mais nova;
 - ao vivo o preço renova em uns 20 s a mais de 2 min: quem chama diz a idade máxima.
 Sem chave, com recusa ou com a cota no fim, casas() devolve None e quem chama usa a reserva (The Odds API, OddsPapi)."""
+import gzip
 import json
 import os
 import time
@@ -13,13 +14,21 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import coletor
+import linhas_nba
 
 NOME, URL = "PropLine", "https://api.prop-line.com/v1/sports/"
 PISO = {"basketball_nba": 170, "basketball_euroleague": 125}      # total do jogo nunca é menor; total de um time nunca chega nisso
 CASAS = {"unibet": "Unibet", "betway": "Betway", "superbet_ro": "Superbet", "stoiximan": "Betano (Stoiximan)", "novibet": "Novibet", "marathon": "Marathonbet", "onexbet": "1xBet",
          "tonybet": "TonyBet", "sportium": "Sportium"}            # tantas quantas eram na The Odds API: casa demais só aumenta a chance de pegar preço errado
+# SÓ ANOTADAS (usuário, 29/12/2026), na mesma consulta, sem mexer em alerta: DraftKings e FanDuel chegam em ~1 s (o mercado já mexeu?);
+# BetRivers e betPARX usam a plataforma da Unibet (o preço é igual ao dela? é mais novo?). Vai só para o repositório privado.
+SOMBRA = ["draftkings", "fanduel", "betrivers", "betparx"]
+ANOTA = [False]                   # config "propline_sombra" (fontes.ligar)
+_ANOTADA = {}                     # liga -> relógio da última anotação
+FORA = [0]                        # preços descartados porque a casa parou de oferecer
 RESERVA = 20                      # consultas do dia que ficam sem usar
 LIGADA = [False]                  # config "propline" (fontes.ligar)
 VALE = 20                         # segundos de cada cópia
@@ -67,9 +76,10 @@ def ativa():
 
 
 def _abrir(rota, p):
-    req = urllib.request.Request(f"{URL}{rota}?{urllib.parse.urlencode(p)}", headers={"X-API-Key": _chave(), "User-Agent": "python", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=15) as r:
-        return json.load(r), r.headers
+    req = urllib.request.Request(f"{URL}{rota}?{urllib.parse.urlencode(p)}", headers={"X-API-Key": _chave(), "User-Agent": "python", "Accept": "application/json", "Accept-Encoding": "gzip"})
+    with urllib.request.urlopen(req, timeout=15) as r:   # comprimida: ~15 vezes menor; o limite é de 5 GB por dia
+        corpo = r.read()
+        return json.loads(gzip.decompress(corpo) if r.headers.get("Content-Encoding") == "gzip" else corpo), r.headers
 
 
 def _pegar(rota, **p):
@@ -104,6 +114,54 @@ def decimal(a):
     return round(1 + (a / 100 if a > 0 else 100 / -a), 4) if abs(a) >= 100 else None
 
 
+def fora_do_ar(m, hora):
+    """A casa parou de oferecer um dos lados: ele ficou de fora da última leitura do mercado (last_seen_at mais velho que o last_update)."""
+    for o in m.get("outcomes") or []:
+        try:
+            if o.get("last_seen_at") and (hora - datetime.fromisoformat(o["last_seen_at"].replace("Z", "+00:00"))).total_seconds() > 2:
+                return True
+        except (ValueError, TypeError, AttributeError):
+            continue
+    return False
+
+
+def anotar_sombra(sk, vivos, agora):
+    """Uma linha por jogo, no máximo uma vez por minuto: linha principal e idade do preço de cada casa. Um erro aqui nunca derruba o monitor."""
+    pasta, t = os.environ.get("LINHAS_PASTA"), time.monotonic()
+    if not pasta or not vivos or t - _ANOTADA.get(sk, -1e9) < 50:
+        return
+    try:
+        _ANOTADA[sk], fora, regs = t, FORA[0], {}
+        for k in [*CASAS, *SOMBRA]:
+            for i, g in converter(vivos, sk, k, agora, 900).items():
+                regs.setdefault(i, (g, {}))[1][k] = g
+        FORA[0] = fora                # esta conta é só dos preços usados nos alertas
+        txt = ""
+        for i, (j, cs) in regs.items():
+            reg = {"t": _z(agora), "id": i, "liga": sk, "jogo": f"{j['casa']} x {j['fora']}", "inicio": j["inicio"], "casas": {}}
+            for merc, a, b in (("totals", "over", "under"), ("spreads", "home", "away")):
+                uni = linhas_nba._principal(cs.get("unibet", {}).get(merc), a, b)
+                for k, g in cs.items():
+                    pr = linhas_nba._principal(g[merc], a, b)
+                    ig = linhas_nba._na_linha(g[merc], uni, a, b)
+                    idade = lambda x, g=g, merc=merc: [*x, round((agora - g["horas"][merc, x[0]]).total_seconds())] if x else None
+                    if pr:            # [linha, odd, odd, idade em segundos]; "na_unibet" = a mesma linha principal da Unibet
+                        reg["casas"].setdefault(k, {})[merc] = {"principal": idade(pr), "na_unibet": idade(ig)}
+            if reg["casas"]:
+                txt += json.dumps(reg, ensure_ascii=False, separators=(",", ":")) + "\n"
+        if txt:
+            arq = Path(pasta) / "propline" / f"{agora - timedelta(hours=3):%Y-%m-%d}" / f"{os.environ.get('GITHUB_RUN_ID') or 'local'}.jsonl"
+            arq.parent.mkdir(parents=True, exist_ok=True)
+            with arq.open("a", encoding="utf-8") as f:
+                f.write(txt)
+    except Exception as ex:
+        print(f"PropLine, anotação: {type(ex).__name__}", flush=True)   # sem detalhes: o log é público
+
+
+def _z(d):
+    return d.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def converter(eventos, sk, casa, agora, idade_max):
     """{id: jogo} de uma casa, no formato de cobertura.converter."""
     out = {}
@@ -121,6 +179,9 @@ def converter(eventos, sk, casa, agora, idade_max):
             except (KeyError, ValueError, AttributeError):
                 continue
             if (agora - hora).total_seconds() > idade_max:
+                continue
+            if fora_do_ar(m, hora):
+                FORA[0] += 1
                 continue
             lado = {("over" if merc == "totals" and o.get("name") == "Over" else "under" if merc == "totals" and o.get("name") == "Under" else o.get("side")): o for o in os_}
             a, b = ("over", "under") if merc == "totals" else ("home", "away")
@@ -164,10 +225,13 @@ def _odds(sk, mercados, casas, vale=None):
 
 def casas(sk, mercado, idade_max, vale=None):
     """Ao vivo: [(casa, {id: jogo})] com o preço de agora dos jogos já começados. None = fora do ar (usar a reserva)."""
-    r, agora = _odds(sk, mercado, CASAS, vale), _agora()
+    sombra = ANOTA[0] and bool(os.environ.get("LINHAS_PASTA"))
+    r, agora = _odds(sk, mercado, [*CASAS, *SOMBRA] if sombra else CASAS, vale), _agora()
     if r is None:
         return None
     vivos = [e for e in r if e.get("commence_time") and datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= agora]
+    if sombra:
+        anotar_sombra(sk, vivos, agora)
     return [(nome, converter(vivos, sk, k, agora, idade_max)) for k, nome in CASAS.items()]
 
 
