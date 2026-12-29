@@ -1137,6 +1137,7 @@ def checar(cfg, fav, avisados):
         reais[1].extend(_sem_pinnacle(cfg, d, fav, pin, reais[0]))
         reais[1].extend(_under_proprio(cfg, d, fav, reais[0]))
         reais[1].extend(_limite_1t(cfg, d, fav, reais[0]))
+        _janela_limite(cfg, d, fav, reais[0])  # por último: jogo que já teve alerta de verdade não ganha aviso
     except Exception as ex:
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
     barradas.FILA += [x[0] for x in sombra[1]]
@@ -1556,10 +1557,14 @@ def _limite_1t(cfg, d, fav, avisados):
                 or not cfg.get("limite_1t_minuto_min", 15) <= minuto <= cfg.get("limite_1t_minuto_max", 33) or chave in avisados):
             continue
         mom, o25 = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10)), (_odds_pre(fav, casa, fora) or {}).get("over25")
-        if not o25 or not 0 < o25 < 1 or not intensidade_forte(cfg, mom):
+        if not o25 or not 0 < o25 < 1 or not mom:
             continue
         lado, _, igual = lado_favorito(cfg, _odds_pre(fav, casa, fora), gc, gf, SPORT.get(liga, ""), casa, fora)
         atras = "casa" if gc < gf else "fora" if gf < gc else None
+        forte = intensidade_forte(cfg, mom)
+        # modelo de 30/12: vale a pressão comum (4+ chutes ou 2+ no gol) ou o favorito perdendo, como no 2º tempo; quem segura é o valor (pedido do usuário, 28/12/2026)
+        if not forte and not (coletor._novas() and (momento_ok(mom, "gols", "Over") or favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf))):
+            continue
         p, linha, minimo = favorito_atras_preco(cfg, chance_1t(minuto, o25), atras, lado, igual), gc + gf + 0.5, cfg.get("sem_pinnacle_ev", 0.05)
         propria, novas = p, coletor._novas()
         k = kambi_totais_ao_vivo(ev["id"])["gols_1t"].get(linha) or {}
@@ -1578,13 +1583,90 @@ def _limite_1t(cfg, d, fav, avisados):
         if novas:
             reg["odd_propria"] = True
         al = (reg, _msg(c2, "⏱️ Over limite do 1º tempo", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols SÓ NO 1º TEMPO", odd, p, p * odd - 1,
-                              "intensidade muito forte; " + _motivo_mom(mom, "Over"))
+                              ("intensidade muito forte; " if forte else "") + _motivo_mom(mom, "Over"))
                     + [(f"🧮 {'Nossa conta junto com a odd da casa' if novas else 'Pela nossa conta'}: chance {p:.0%}, odd mínima {(1 + minimo) / p:.2f}. Aposta reduzida", False)])
         _criterio([al], bool(lado and not igual and atras in (None, lado)))
         _contexto_over(*al, casa, fora, atras, lado, igual)
         out.append(al)
         avisados.append(chave)
     return out
+
+
+def odd_de_entrada(p, minimo=.03, margem=1.08):
+    """A menor odd em que a nossa chance, junto com a da casa, dá `minimo` de valor, se a casa cobra 8% de margem (a da Unibet nos over limites)."""
+    o = 1.01
+    while o < 9:
+        if odd_propria.mista(p, o, 1 / max(.02, margem - 1 / o)) * o - 1 >= minimo:
+            return round(o, 2)
+        o += .01
+    return 9.0
+
+
+def _janela_limite(cfg, d, fav, avisados):
+    """Aviso de JANELA de over limite (aprovado pelo usuário em 28/12/2026: é o mercado preferido dele, e a odd de valor quase não aparece na hora).
+    O jogo está na faixa (15-33' ou 70-80') com pressão ou contexto: sai a odd mínima, sem valor confirmado; a pessoa espera o preço. Só no modelo de 30/12.
+    Um por jogo e tempo, em planilha própria (sem_preco.py). Motivos: intensidade_forte, favorito perdendo, ou pressão comum em campeonato de muitos gols
+    ou com quem perde precisando do resultado. Medido em 835 jogos: perto de 7 avisos a cada 10 jogos, somando os dois tempos. Nenhuma consulta nova."""
+    n = 0
+    if not coletor._novas() or not cfg.get("janela_limite", True):
+        return n
+    abertas = None
+    for e in d.get("events", []):
+        ev, live = e.get("event", {}), e.get("liveData") or {}
+        liga, relogio, placar = _liga_de(ev), live.get("matchClock") or {}, live.get("score") or {}
+        minuto, casa, fora = relogio.get("minute"), ev.get("homeName"), ev.get("awayName")
+        try:
+            gc, gf = int(placar.get("home")), int(placar.get("away"))
+        except (TypeError, ValueError):
+            continue
+        if not liga or minuto is None or relogio.get("running") is False or abs(gc - gf) > 2:
+            continue
+        t1 = str(relogio.get("periodId", "")).upper() == "FIRST_HALF"
+        if t1 and cfg.get("limite_1t_minuto_min", 15) <= minuto <= cfg.get("limite_1t_minuto_max", 33):
+            merc, chave = "gols_1t", f"{ev.get('id')}|gols_1t|Over|{gc}-{gf}"
+        elif not t1 and cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80):
+            merc, chave = "totals", f"{ev.get('id')}|gols|Over|{gc}-{gf}"
+        else:
+            continue
+        marca, pre = f"{ev['id']}|janela|{merc}", _odds_pre(fav, casa, fora)
+        o25, mom = (pre or {}).get("over25"), momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
+        if marca in avisados or chave in avisados or not mom or mom["verm_c"] or mom["verm_f"] or not o25 or not 0 < o25 < 1:
+            continue
+        sk = SPORT.get(liga, "")
+        lado, _, igual = lado_favorito(cfg, pre, gc, gf, sk, casa, fora)
+        atras = "casa" if gc < gf else "fora" if gf < gc else None
+        forte, comum = intensidade_forte(cfg, mom), momento_ok(mom, "gols", "Over")
+        if not forte and not comum and not favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf):
+            continue
+        linha = gc + gf + 0.5
+        chance = lambda m: favorito_atras_preco(cfg, chance_1t(m, o25) if t1 else chance_mais(1, m, o25), atras, lado, igual)
+        p = chance(minuto)
+        minima = max(cfg.get("aovivo_odd_minima", 1.5), odd_de_entrada(p, cfg.get("odd_propria_ev", 0.03)))
+        reg = _linha(cfg, e, liga, "Janela de over limite", merc, f"Over {linha:g}", minima, p, 0.03, minuto, gc, gf, mom)
+        for k in ("odd", "ev", "stake", "stake_pct"):
+            reg.pop(k, None)               # não há aposta: só a chance e a odd mínima
+        extra = []
+        _contexto_over(reg, extra, casa, fora, atras, lado, igual)
+        camp = prioridade.campeonato_over(reg)
+        if not (forte or reg.get("contexto_over") or camp):
+            continue                       # pressão comum sem contexto: não avisa (seriam 6 de cada 10 jogos)
+        if abertas is None:
+            abertas = bot.ler_planilha() + _ler(PLAN_AV, [])
+        if bot.contra_aberta(reg, abertas) or bot.over15_antes(reg, abertas):
+            continue
+        if camp:
+            reg["campeonato_over"] = camp
+            extra.append((f"🔥 Campeonato de muitos gols nesta faixa ({camp}º da lista)", False))
+        reg.update(prob=round(p, 4), odd_minima=minima, over25_pre=o25)
+        agora = ((_K_VOLTA.get(ev["id"]) or {}).get("gols_1t" if t1 else "gols") or {}).get(linha) or {}
+        depois = minuto + 5
+        mais = f" Aos {depois}', só com {max(cfg.get('aovivo_odd_minima', 1.5), odd_de_entrada(chance(depois), cfg.get('odd_propria_ev', 0.03))):.2f}+." if depois <= (33 if t1 else 80) else ""
+        avisados.append(marca)
+        n += bool(sem_preco.enviar(cfg, reg, [("", False), (f"👀 Janela de over limite · {bot.com_bandeira(liga, sk)}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
+                  (f"➡️ Over {linha:g} gols{' SÓ NO 1º TEMPO' if t1 else ''}: entre só com odd {minima:.2f} ou maior", True),
+                  (f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}).{mais}" + (f" Última odd lida: {agora['Over']:.2f}" if agora.get("Over") else ""), False),
+                  (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra, ("⚠️ Ainda sem valor confirmado: é aviso, não é aposta recomendada", False)], push=3))
+    return n
 
 
 def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav=None):

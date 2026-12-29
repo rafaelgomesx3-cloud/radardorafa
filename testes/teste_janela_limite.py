@@ -1,0 +1,92 @@
+"""Aviso de janela de over limite (15-33' e 70-80') e a pressão comum no over do 1º tempo, no modelo de 30/12/2026."""
+import apoio
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import aovivo
+import bot
+import coletor
+import sem_preco
+
+CFG = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
+COMUM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 1, "gol_c": 1, "gol_f": 1, "cantos_c": 0, "cantos_f": 0}
+FORTE, FRIO = dict(COMUM, chutes_c=5), dict(COMUM, chutes_c=1, chutes_f=0, gol_c=0, gol_f=0)
+
+
+class Janela(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.msgs, self.novas, self.apostas, self.K, self.nec = [], True, [], {}, None
+        for m in (mock.patch.object(sem_preco, "ARQ", Path(t.name) / "sp.json"), mock.patch.object(bot, "enviar", lambda c, l, push=None: self.msgs.append((push, "\n".join(x for x, _ in l)))),
+                  mock.patch.object(coletor, "_novas", lambda: self.novas), mock.patch.object(bot, "ler_planilha", lambda: self.apostas), mock.patch.object(aovivo, "_ler", lambda a, p: p),
+                  mock.patch.object(aovivo.contexto, "necessidade", lambda *a: self.nec), mock.patch.object(aovivo, "_K_VOLTA", self.K),
+                  mock.patch.object(aovivo, "_kambi_totais_ao_vivo", side_effect=AssertionError("consulta nova"))):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def rodar(self, minuto=75, placar=(1, 1), mom=FORTE, liga="Premier League", av=None, odds=(2.4, 3.0), f=None, cfg=CFG):
+        ev = {"event": {"id": 7, "homeName": "Arsenal", "awayName": "Chelsea", "start": "2027-01-05T14:00:00Z"},
+              "liveData": {"matchClock": {"minute": minuto, "periodId": "FIRST_HALF" if minuto <= 45 else "SECOND_HALF", "running": True}, "score": {"home": str(placar[0]), "away": str(placar[1])}}}
+        fav = {"x": {"casa": "Arsenal", "fora": "Chelsea", "odd_casa": odds[0], "odd_fora": odds[1], "over25": .55}}
+        with mock.patch.object(aovivo, "_liga_de", lambda e: liga), mock.patch.object(aovivo, "momento", lambda *a, **k: mom):
+            return (f or aovivo._janela_limite)(cfg, {"events": [ev]}, fav, [] if av is None else av)
+
+    def test_tabela_de_entrada(self):
+        for p, o in ((aovivo.chance_1t(20, .55), 2.06), (aovivo.chance_mais(1, 75, .55), 2.37), (aovivo.favorito_atras_preco({}, aovivo.chance_mais(1, 70, .55), "casa", "casa", False), 1.93)):
+            self.assertAlmostEqual(aovivo.odd_de_entrada(p), o, delta=.011)
+
+    def test_aviso(self):
+        self.K[7] = {"gols": {2.5: {"Over": 1.8, "Under": 1.9}}}
+        self.assertEqual(self.rodar(), 1)
+        push, m = self.msgs[0]
+        self.assertEqual(push, 3)
+        for x in ("Janela de over limite", "Over 2.5 gols: entre só com odd 2.37 ou maior", "Aos 80', só com 2.89+", "Última odd lida: 1.80", "não é aposta recomendada"):
+            self.assertIn(x, m)
+        p = sem_preco.ler()[0]
+        self.assertEqual((p["mercado"], p["selecao"], p["odd_minima"], p["resultado"]), ("totals", "Over 2.5", 2.37, "pendente"))
+        self.assertFalse({"odd", "stake", "ev"} & set(p))
+        self.assertEqual(self.rodar(minuto=20, placar=(0, 0)), 1)
+        self.assertIn("SÓ NO 1º TEMPO", self.msgs[1][1])
+
+    def test_um_por_tempo(self):
+        av = []
+        self.assertEqual([self.rodar(av=av), self.rodar(av=av), self.rodar(av=av, placar=(2, 1), minuto=78)], [1, 0, 0])
+
+    def test_quando_avisa(self):
+        self.assertEqual(self.rodar(mom=COMUM), 0)                                             # pressão comum, sem contexto
+        self.assertEqual(self.rodar(mom=COMUM, liga="Bundesliga"), 1)
+        self.assertIn("1º da lista", self.msgs[-1][1])
+        sem_preco.ARQ.unlink()
+        self.assertEqual(self.rodar(mom=FRIO, placar=(0, 1), odds=(1.5, 6.0)), 1)              # favorito perdendo não espera a pressão
+        self.assertIn("era o favorito e está perdendo", self.msgs[-1][1])
+        sem_preco.ARQ.unlink()
+        self.nec = {"txt": "Chelsea: 18º", "precisa": True}
+        self.assertEqual(self.rodar(mom=COMUM, placar=(1, 0)), 1)
+        self.assertIn("precisa do resultado", self.msgs[-1][1])
+
+    def test_quando_nao_avisa(self):
+        for k in ({"minuto": 69}, {"minuto": 81}, {"minuto": 14}, {"minuto": 34}, {"placar": (3, 0)}, {"mom": None}, {"mom": dict(FORTE, verm_c=1)}, {"mom": FRIO, "liga": "Bundesliga"}, {"av": ["7|gols|Over|1-1"]}, {"cfg": dict(CFG, janela_limite=False)}):
+            self.assertEqual(self.rodar(**k), 0, k)
+        with mock.patch.object(bot, "contra_aberta", lambda a, b: {"selecao": "Under 2.5"}):
+            self.assertEqual(self.rodar(), 0)
+        self.novas = False
+        self.assertEqual(self.rodar(), 0)
+        self.assertEqual(self.msgs, [])
+
+    def test_pressao_comum_no_1_tempo_so_no_modelo_novo(self):
+        p = aovivo.chance_1t(25, .55)
+        K = {"gols": {}, "gols_1t": {.5: {"Over": 2.45, "Under": 1.62}}}
+        self.assertGreater(aovivo.odd_propria.mista(p, 2.45, 1.62) * 2.45, 1.03)
+        with mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: K):
+            r = lambda **k: self.rodar(minuto=25, placar=(0, 0), f=aovivo._limite_1t, **k)
+            self.assertEqual([len(r(mom=COMUM)), len(r(mom=FRIO))], [1, 0])
+            self.novas = False
+            self.assertEqual(r(mom=COMUM), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
