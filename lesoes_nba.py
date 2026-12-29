@@ -81,6 +81,9 @@ def _baixar(url):
 
 def relatorio(agora=None):
     """O relatório mais novo, ou None."""
+    import fontes
+    if fontes.SO_PAGAS[0]:          # só fonte paga: valem os desfalques da balldontlie
+        return None
     if _COPIA and time.monotonic() - _COPIA["t"] < VALE:
         return _COPIA["d"]
     t, d = nova_york(agora or datetime.now(timezone.utc)) - timedelta(minutes=3), None

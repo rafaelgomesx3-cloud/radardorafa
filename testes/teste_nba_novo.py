@@ -19,7 +19,7 @@ import linha_pre
 import nba_perfil
 import sem_preco
 
-CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False}
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False, "so_fontes_pagas": False}
 AGORA = datetime.now(timezone.utc)
 CASA, FORA = "Boston Celtics", "Miami Heat"
 

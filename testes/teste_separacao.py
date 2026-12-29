@@ -15,7 +15,7 @@ import sombra_nba
 from teste_nba_novo import Nba
 
 BASE = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
-CFG = {**BASE, "fontes_diretas": False, "basquete_atual": True, "nba_sombra": True}
+CFG = {**BASE, "fontes_diretas": False, "basquete_atual": True, "so_fontes_pagas": False, "nba_sombra": True}
 PIN, KAMBI = coletor.PIN, coletor.KAMBI
 
 

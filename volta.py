@@ -28,7 +28,8 @@ def modelo():
     import coletor
     import espn
     exigir(coletor._novas() and espn.desligada(), "o modelo novo não está ligado no config")
-    return "ligado: nada vai para Unibet, Pinnacle ou ESPN"
+    import fontes
+    return "ligado: só API-Football e balldontlie; fontes grátis desligadas" if fontes.SO_PAGAS[0] else "ligado: nada vai para Unibet, Pinnacle ou ESPN"
 
 
 def api_football():
@@ -127,10 +128,16 @@ ITENS = [("Modelo novo", modelo, True), ("API-Football", api_football, True), ("
          ("OddsPapi", oddspapi_, False), ("Relatório de desfalques da NBA", relatorio_nba, False), ("EuroLeague", euroliga, False)]
 
 
+def _itens():
+    """Com "so_fontes_pagas", só as fontes pagas são conferidas."""
+    import fontes
+    return [x for x in ITENS if x[2] or not fontes.SO_PAGAS[0]]
+
+
 def conferir(antes, itens=None):
     """{nome: {"ok", "texto"}}. O que passou nesta pausa vale; o resto é tentado de novo."""
     out = {}
-    for nome, f, _ in itens or ITENS:
+    for nome, f, _ in itens or _itens():
         velho = (antes or {}).get(nome)
         if velho and velho["ok"] and f is not modelo:
             out[nome] = velho
@@ -151,7 +158,7 @@ def so_com_ordem(fim, agora):
 
 
 def carta(res, passou, fim, itens=None):
-    linhas = [f"{'OK' if res[n]['ok'] else 'FALHOU'} - {n}: {res[n]['texto']}." for n, _, _ in itens or ITENS]
+    linhas = [f"{'OK' if res[n]['ok'] else 'FALHOU'} - {n}: {res[n]['texto']}." for n, _, _ in itens or _itens()]
     if passou and so_com_ordem(fim, datetime.now(timezone.utc)):
         return "Fontes novas aprovadas: o radar segue em pausa e espera a sua ordem", " ".join(linhas)
     if passou:
@@ -190,7 +197,7 @@ def main(agora=None):
     bot.carregar_config()
     res = conferir(d.get("itens"))
     solto = "balldontlie" if fontes.BASQ_ATUAL[0] else None   # com o basquete no modelo atual ela só alimenta o modelo que anota: não segura a volta
-    passou = "--liberar" in sys.argv or all(res[n]["ok"] for n, _, obrig in ITENS if obrig and n != solto)
+    passou = "--liberar" in sys.argv or all(res[n]["ok"] for n, _, obrig in _itens() if obrig and n != solto)
     falhas = sorted(n for n in res if not res[n]["ok"])
     novo = {"ok": passou, "em": agora.isoformat(timespec="seconds"), "itens": res, "avisado": d.get("avisado")}
     marca = "ok" if passou else "|".join(falhas)

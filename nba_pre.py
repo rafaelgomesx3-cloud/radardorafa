@@ -65,6 +65,9 @@ def feitas(d, sk, agora):
 
 def agenda(sk):
     """Jogos que ainda não começaram (grátis)."""
+    import fontes
+    if fontes.SO_PAGAS[0]:
+        raise coletor.SemLeitura("pré-jogo do basquete sem fonte paga")
     c = _AGENDA.get(sk)
     if not c or time.monotonic() - c[0] > 1800:
         if not _chave():

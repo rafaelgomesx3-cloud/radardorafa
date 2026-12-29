@@ -22,7 +22,8 @@ _TRAVA = threading.Lock()
 
 
 def chave():
-    return os.environ.get("SPORTSAPI_KEY", "").strip()
+    import fontes
+    return "" if fontes.SO_PAGAS[0] else os.environ.get("SPORTSAPI_KEY", "").strip()
 
 
 def disponivel():

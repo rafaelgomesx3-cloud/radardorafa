@@ -2709,7 +2709,8 @@ def main(minutos):
         except Exception as ex:
             print(f"canto limite (alerta): {ex}", flush=True)
         sombra_nba.rodar(cfg)  # modelo novo da NBA: só anota
-        cs2.em_paralelo(cfg)  # modo oculto: só anota
+        if not cfg.get("so_fontes_pagas", False):  # o CS2 só tem fonte grátis
+            cs2.em_paralelo(cfg)  # modo oculto: só anota
         coletor.LIDAS.clear()
         if not pressa:
             dur = time.monotonic() - t_volta

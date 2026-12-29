@@ -92,6 +92,8 @@ def publicar(res, cfg, pasta):
 
 def _get(caminho, params):
     url = f"{API}{caminho}?{urllib.parse.urlencode(params)}"
+    import fontes
+    fontes.cortar(url)
     with urllib.request.urlopen(url, timeout=30) as r:
         restantes = r.headers.get("x-requests-remaining")
         usadas = r.headers.get("x-requests-used")
@@ -211,6 +213,9 @@ def fim_do_dia(cfg, agora=None):
 
 
 def buscar(cfg):
+    import fontes
+    if fontes.SO_PAGAS[0]:  # sem a The Odds API: tudo vem do coletor
+        return montar_resultado([], 0, [], None, None, [], demo=False)
     if not cfg.get("api_key"):
         raise RuntimeError("Coloque sua chave da The Odds API em config.json (campo api_key).")
     if not cfg.get("busca_paga_1x2", False):
@@ -504,7 +509,8 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
     """Indicações da NBA depois da escalação (pedido do usuário, 22/12/2026): com a lista oficial dos dois times publicada e o
     preço da Pinnacle RENOVADO (a cópia dela pode ter até 15 min e ser anterior à escalação), procura valor na Unibet com as
     mesmas regras do pré-jogo. Sem lista ou sem preço novo até 7 min antes do jogo, não indica nada. Só site."""
-    if not cfg.get("nba_pos_escalacao", True):
+    import fontes
+    if not cfg.get("nba_pos_escalacao", True) or fontes.SO_PAGAS[0]:  # sem preço de antes do jogo
         return 0
     import analista
     import coletor
@@ -1844,7 +1850,7 @@ if __name__ == "__main__":
         import coletor
         coletor.PRE[0] = True
         coletor.ESPERAS_410[:], coletor.DESCANSO_410[0] = [20, 40, 60], 1800
-    usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key"))
+    usar_demo = "--demo" in sys.argv or ("--auto" in sys.argv and not cfg.get("api_key") and not fontes.SO_PAGAS[0])
     if "--busca-extra" in sys.argv and CACHE.exists() and cfg.get("busca_paga_1x2", False):
         # 2ª busca do dia (12:00): só se a cota do mês sobrar; guarda ~12 consultas por dia restante do mês
         import calendar

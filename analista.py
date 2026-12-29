@@ -80,6 +80,8 @@ def _get(url, timeout=25, headers=None):
 
 
 def _abrir(url, timeout=25, headers=None):
+    import fontes
+    fontes.cortar(url)
     req = urllib.request.Request(url, headers={**UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
