@@ -31,14 +31,14 @@
  },
  "2026-12-29": {
   "chave grátis": {
-   "lidas": 1349,
+   "lidas": 1383,
    "leria": {
     "primeira leitura": 17,
-    "segurança (1 por minuto)": 487,
-    "minuto do canto limite": 333,
+    "segurança (1 por minuto)": 502,
+    "minuto do canto limite": 335,
     "gol ou vermelho": 35
    },
-   "alertas": 7,
+   "alertas": 9,
    "em risco": [
     {
      "jogo": "Middlesbrough x Bolton",
@@ -55,6 +55,22 @@
      "odd": 2.5,
      "minuto": 58,
      "detectada": "2026-12-29T21:18:49.090116+00:00"
+    },
+    {
+     "jogo": "Southampton x West Ham",
+     "tipo": "Gols",
+     "selecao": "Over 1.5",
+     "odd": 1.65,
+     "minuto": 70,
+     "detectada": "2026-12-29T21:42:48.681998+00:00"
+    },
+    {
+     "jogo": "Everton x Manchester City",
+     "tipo": "Gols",
+     "selecao": "Over 0.5",
+     "odd": 1.775,
+     "minuto": 71,
+     "detectada": "2026-12-29T21:45:57.230160+00:00"
     }
    ]
   }
