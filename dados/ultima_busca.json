@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-29T15:53:23.401394+00:00",
  "demo": false,
- "eventos_analisados": 39,
+ "eventos_analisados": 56,
  "esportes": [],
  "apostas": [
   {
@@ -63,28 +63,6 @@
     "p_final": 0.5384,
     "ev_ajustado": 0.0234,
     "selo": "confirmada",
-    "contexto_tabela": [
-     "Kosner Baskonia Vitoria-Gasteiz: 16º na EuroLeague (6-13, 19/38 jogos)",
-     "Valencia Basket: 4º na EuroLeague (13-6, 19/38 jogos)"
-    ],
-    "basq_quartos": [
-     "Kosner Baskonia Vitoria-Gasteiz (em casa, 10 jogos): marca Q1 23.3 Q2 22.3 Q3 22.3 Q4 18.0 | sofre Q1 23.0 Q2 21.7 Q3 20.9 Q4 20.0 | melhor quarto Q3 (+1.4 de saldo), pior Q4 (-2.0) | 1º tempo 45.6 x 2º tempo 40.3 pts (liga: 43.5 x 43.0)",
-     "Valencia Basket (fora, 9 jogos): marca Q1 24.3 Q2 23.8 Q3 20.9 Q4 23.8 | sofre Q1 24.2 Q2 23.9 Q3 19.8 Q4 19.7 | melhor quarto Q4 (+4.1 de saldo), pior Q2 (-0.1) | 1º tempo 48.1 x 2º tempo 44.7 pts (liga: 43.5 x 43.0)"
-    ],
-    "basq_euroleague": [
-     "Kosner Baskonia Vitoria-Gasteiz: 5-5 em casa | últimos 5: VVVVD",
-     "Valencia Basket: 7-2 fora | últimos 5: VDVDV",
-     "Árbitros: PUKL,SASA, MOGULKOC, EMIN, DRAGOJEVIC, IGOR"
-    ],
-    "base_stats": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [28/12 | Yahoo Sports] Dovbyk targeted by Valencia on free loan with option to buy for €17m",
-     "[média] [28/12 | Mundo Deportivo] Valencia and Villarreal close in on Ilias Akhomach transfer",
-     "[média] [26/12 | Record] Valencia está de olho em Lukebakio: saída do extremo em cima da mesa",
-     "[baixa] [26/12 | Transfermarkt] Eric Valencia - Popularity ranking - Player detail"
-    ],
     "parecer": {
      "fatos_chave": [
       "Baskonia marca em casa 86,9 pts/gm (ESPN) < linha total 182,5",
@@ -110,7 +88,29 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-29T16:14:53.182125+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [28/12 | Yahoo Sports] Dovbyk targeted by Valencia on free loan with option to buy for €17m",
+     "[média] [28/12 | Mundo Deportivo] Valencia and Villarreal close in on Ilias Akhomach transfer",
+     "[média] [26/12 | Record] Valencia está de olho em Lukebakio: saída do extremo em cima da mesa",
+     "[baixa] [26/12 | Transfermarkt] Eric Valencia - Popularity ranking - Player detail"
+    ],
+    "contexto_tabela": [
+     "Kosner Baskonia Vitoria-Gasteiz: 16º na EuroLeague (6-13, 19/38 jogos)",
+     "Valencia Basket: 4º na EuroLeague (13-6, 19/38 jogos)"
+    ],
+    "basq_quartos": [
+     "Kosner Baskonia Vitoria-Gasteiz (em casa, 10 jogos): marca Q1 23.3 Q2 22.3 Q3 22.3 Q4 18.0 | sofre Q1 23.0 Q2 21.7 Q3 20.9 Q4 20.0 | melhor quarto Q3 (+1.4 de saldo), pior Q4 (-2.0) | 1º tempo 45.6 x 2º tempo 40.3 pts (liga: 43.5 x 43.0)",
+     "Valencia Basket (fora, 9 jogos): marca Q1 24.3 Q2 23.8 Q3 20.9 Q4 23.8 | sofre Q1 24.2 Q2 23.9 Q3 19.8 Q4 19.7 | melhor quarto Q4 (+4.1 de saldo), pior Q2 (-0.1) | 1º tempo 48.1 x 2º tempo 44.7 pts (liga: 43.5 x 43.0)"
+    ],
+    "basq_euroleague": [
+     "Kosner Baskonia Vitoria-Gasteiz: 5-5 em casa | últimos 5: VVVVD",
+     "Valencia Basket: 7-2 fora | últimos 5: VDVDV",
+     "Árbitros: PUKL,SASA, MOGULKOC, EMIN, DRAGOJEVIC, IGOR"
+    ],
+    "base_stats": []
    }
   },
   {
@@ -1290,45 +1290,6 @@
     "p_final": 0.6119,
     "ev_ajustado": 0.0218,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Southampton: Welington - Out (Inactive)",
-     "West Ham: M. Solomon - Out (Inactive)",
-     "West Ham: K. Lamadrid - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Southampton: 8º com 35 pts (rodada 23/46) - defendendo a última vaga (Promotion - Championship (Play Offs: Quarter-finals)), 0 pts à frente",
-     "West Ham: 7º com 35 pts (rodada 23/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))"
-    ],
-    "mando": [
-     "Southampton em casa (11 jogos): 2.55 gols feitos e 0.73 sofridos por jogo (no geral 1.78 x 1.26) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 73% dos jogos (marcou em 64%) | 32% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "West Ham fora de casa (11 jogos): 2.00 gols feitos e 1.27 sofridos por jogo (no geral 1.96 x 1.26) | saiu atrás 7x: buscou 5 (virou 1) | gol depois dos 70' em 55% dos jogos (marcou em 55%) | 27% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Southampton em casa, últimos 10 (liga e copas): gols 2.5x0.7, chutes 16.7x14.8, no gol 5.3x3.9, escanteios 6.6x4.8, faltas 9.0x12.3, posse 54%",
-     "West Ham United fora, últimos 10 (liga e copas): gols 2.0x1.2, chutes 16.2x10.6, no gol 6.0x3.1, escanteios 6.7x4.4, faltas 11.8x10.2, posse 58%"
-    ],
-    "xg": [
-     "Southampton (últimos 6 jogos): 1.50 gols pró e 2.17 contra por jogo; xG 1.78 pró e 2.20 contra",
-     "West Ham (últimos 6 jogos): 1.17 gols pró e 0.67 contra por jogo; xG 1.48 pró e 1.03 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [28/12 | BBC] James Ward-Prowse: Southampton midfielder plays down poor run",
-     "[alta] [28/12 | BBC] Pick of the stats: Southampton v West Ham United",
-     "[alta] [28/12 | BBC] Southampton vs West Ham United: Championship stats & head-to-head",
-     "[alta] [26/12 | BBC] Tonda Eckert: Southampton boss on loss at Charlton",
-     "[alta] [27/12 | ESPN Brasil] Southampton - Elenco 2026-27",
-     "[alta] [28/12 | BBC] Fan's view: West Ham's recruitment team have their work cut out",
-     "[alta] [28/12 | The New York Times] West Ham make offer for Burnley captain Josh Cullen - The Athletic",
-     "[alta] [26/12 | BBC] West Ham boss Scott Parker reacts to draw with Norwich City",
-     "[média] [29/12 | Yahoo] West Ham interested in Josh Cullen transfer as Scott Parker eyes reunion with Burnley captain",
-     "[alta] [26/12 | Sky Sports] West Ham vs Norwich: Anthony Musaba slots home Norwich's equaliser against West Ham"
-    ],
     "parecer": {
      "fatos_chave": [
       "Prob. de mercado (Shin) 61.2% – fonte Pinnacle",
@@ -1362,7 +1323,45 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-29T16:15:33.474165+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Southampton: Welington - Out (Inactive)",
+     "West Ham: M. Solomon - Out (Inactive)",
+     "West Ham: K. Lamadrid - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Southampton (últimos 6 jogos): 1.50 gols pró e 2.17 contra por jogo; xG 1.78 pró e 2.20 contra",
+     "West Ham (últimos 6 jogos): 1.17 gols pró e 0.67 contra por jogo; xG 1.48 pró e 1.03 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [28/12 | BBC] James Ward-Prowse: Southampton midfielder plays down poor run",
+     "[alta] [28/12 | BBC] Pick of the stats: Southampton v West Ham United",
+     "[alta] [28/12 | BBC] Southampton vs West Ham United: Championship stats & head-to-head",
+     "[alta] [26/12 | BBC] Tonda Eckert: Southampton boss on loss at Charlton",
+     "[alta] [27/12 | ESPN Brasil] Southampton - Elenco 2026-27",
+     "[alta] [28/12 | BBC] Fan's view: West Ham's recruitment team have their work cut out",
+     "[alta] [28/12 | The New York Times] West Ham make offer for Burnley captain Josh Cullen - The Athletic",
+     "[alta] [26/12 | BBC] West Ham boss Scott Parker reacts to draw with Norwich City",
+     "[média] [29/12 | Yahoo] West Ham interested in Josh Cullen transfer as Scott Parker eyes reunion with Burnley captain",
+     "[alta] [26/12 | Sky Sports] West Ham vs Norwich: Anthony Musaba slots home Norwich's equaliser against West Ham"
+    ],
+    "contexto_tabela": [
+     "Southampton: 8º com 35 pts (rodada 23/46) - defendendo a última vaga (Promotion - Championship (Play Offs: Quarter-finals)), 0 pts à frente",
+     "West Ham: 7º com 35 pts (rodada 23/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))"
+    ],
+    "mando": [
+     "Southampton em casa (11 jogos): 2.55 gols feitos e 0.73 sofridos por jogo (no geral 1.78 x 1.26) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 73% dos jogos (marcou em 64%) | 32% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
+     "West Ham fora de casa (11 jogos): 2.00 gols feitos e 1.27 sofridos por jogo (no geral 1.96 x 1.26) | saiu atrás 7x: buscou 5 (virou 1) | gol depois dos 70' em 55% dos jogos (marcou em 55%) | 27% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Southampton em casa, últimos 10 (liga e copas): gols 2.5x0.7, chutes 16.7x14.8, no gol 5.3x3.9, escanteios 6.6x4.8, faltas 9.0x12.3, posse 54%",
+     "West Ham United fora, últimos 10 (liga e copas): gols 2.0x1.2, chutes 16.2x10.6, no gol 6.0x3.1, escanteios 6.7x4.4, faltas 11.8x10.2, posse 58%"
+    ]
    }
   }
  ],
@@ -1370,7 +1369,7 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-29T16:14:33.613356+00:00",
+  "rodou": "2026-12-29T16:16:51.263175+00:00",
   "revisao": true,
   "analisadas": 10,
   "confirmadas": 10,
