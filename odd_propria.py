@@ -54,7 +54,9 @@ def chance_basquete(merc, centro, linha, quartos, el=False):
 
 def mista(nossa, a, b, peso=.5):
     """Chance usada para medir valor: metade a nossa conta, metade a da Unibet sem a margem dela. Quando as duas discordam muito, o mercado costuma
-    saber algo (lesão, reservas): a nossa sozinha aceitaria valor falso. Meio a meio é PRUDÊNCIA, não medida: 21 jogos não bastam para fixar o peso."""
+    saber algo (lesão, reservas): a nossa sozinha aceitaria valor falso. Meio a meio MEDIDO em 29/12/2026
+    com odds reais (backtest/precificacao_basquete.py, 742 jogos da NBA e 302 da EuroLeague): erra menos que a casa sozinha nos mercados e minutos
+    em uso, e nenhum outro peso ganhou em todos. Não ajuda no total da NBA antes dos 24' nem no total da EuroLeague, que estão fora da regra."""
     u, n = (1 / a) / (1 / a + 1 / b), min(.97, max(.03, nossa))
     z = peso * math.log(n / (1 - n)) + (1 - peso) * math.log(u / (1 - u))
     return round(1 / (1 + math.exp(-z)), 4)

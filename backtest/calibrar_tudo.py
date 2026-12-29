@@ -15,6 +15,7 @@ FD, JOGOS, CANTOS = DADOS / "football-data", STATS / "dados" / "futebol" / "jogo
 PARTES = [("NBA: a nossa conta contra Pinnacle, Unibet e placar final", "conta_propria_linhas.py", [STATS]),
           ("NBA: margem de erro", "calibrar_margem.py", [DADOS / "nba_2025-26.json"]),
           ("EuroLeague: margem de erro", "calibrar_margem_el.py", [DADOS]),
+          ("Basquete: a conta na temporada atual, nunca vista", "precificacao_basquete.py", ["nova", STATS / "dados" / "nba" / "jogos_2026-27.json", DADOS]),
           ("Futebol: gols que faltam", "calibrar_futebol.py", [FD, JOGOS]),
           ("Futebol: Under", "under_temporada.py", [FD, JOGOS]),
           ("Futebol: over limite do 1º tempo", "calibrar_1t.py", [FD, JOGOS]),
