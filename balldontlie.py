@@ -13,6 +13,8 @@ from datetime import datetime, timedelta
 import coletor
 
 URL = "https://api.balldontlie.io/v1/games"
+GRATIS = 4                # limite usado por uma hora se ela recusar por excesso (o plano pago pode ter acabado)
+_dormir = time.sleep
 POR_MINUTO = 4            # o plano grátis aceita 5; a folga é para o robô do pré-jogo, que usa a mesma chave
 MERCADOS = ("h2h", "spreads", "totals")  # e os pontos_* (time, 1º tempo e quartos)
 _COPIA = {}               # dias pedidos -> (vence, jogos)
@@ -35,7 +37,30 @@ def _abrir(url):
         return json.load(r)
 
 
+def _limite():
+    """Consultas por minuto deste programa: o do config; o do plano grátis na hora seguinte a uma recusa por excesso (429)."""
+    return min(POR_MINUTO, GRATIS) if time.monotonic() < _EST.get("gratis_ate", 0.0) else POR_MINUTO
+
+
+def _ler(url):
+    """_abrir com uma repetição, 2 s depois, se a conexão falhou ou o servidor deu erro 5xx. Recusa (4xx) não se repete; demora de mais de 10 s também não,
+    para não segurar o ao vivo. A repetição conta no limite por minuto."""
+    t = time.monotonic()
+    try:
+        return _abrir(url)
+    except Exception as e:
+        if getattr(e, "code", 500) < 500 or time.monotonic() - t > 10 or len(_PEDIDAS) >= _limite():
+            raise
+    _dormir(2)
+    _PEDIDAS.append(time.monotonic())
+    c = _contas()
+    c["repetidas"] = c.get("repetidas", 0) + 1
+    return _abrir(url)
+
+
 def _falhou(campo, motivo, descanso):
+    if motivo == "HTTP 429":
+        _EST["gratis_ate"] = time.monotonic() + 3600
     c, agora = _contas(), time.monotonic()
     c[campo] += 1
     if campo == "recusas":
@@ -52,12 +77,12 @@ def _jogos(dias):
     if c and agora < c[0]:
         return c[1]
     _PEDIDAS[:] = [t for t in _PEDIDAS if agora - t < 60]
-    if agora < _EST["ate"] or len(_PEDIDAS) >= POR_MINUTO:
+    if agora < _EST["ate"] or len(_PEDIDAS) >= _limite():
         _contas()["poupadas"] += 1
         return None
     _PEDIDAS.append(agora)
     try:
-        d = _abrir(URL + "?" + urllib.parse.urlencode([("dates[]", x) for x in dias] + [("per_page", 100)]))["data"]
+        d = _ler(URL + "?" + urllib.parse.urlencode([("dates[]", x) for x in dias] + [("per_page", 100)]))["data"]
         if not isinstance(d, list):
             raise ValueError("resposta fora do formato")
     except urllib.error.HTTPError as e:
@@ -80,12 +105,12 @@ def _direto(url, inteira=False):
     agora = time.monotonic()
     _PEDIDAS[:] = [t for t in _PEDIDAS if agora - t < 60]
     rota = url.split("?", 1)[0]
-    if not _chave() or agora < _EST["ate"] or len(_PEDIDAS) >= POR_MINUTO or rota in _FORA_DO_PLANO:
+    if not _chave() or agora < _EST["ate"] or len(_PEDIDAS) >= _limite() or rota in _FORA_DO_PLANO:
         _contas()["poupadas"] += 1
         return None
     _PEDIDAS.append(agora)
     try:
-        d = _abrir(url)
+        d = _ler(url)
         d = d if inteira else d["data"]
     except urllib.error.HTTPError as e:
         if e.code in (401, 403) and rota != URL:   # o plano não cobre este dado: só ele para, o placar segue
@@ -127,7 +152,7 @@ def tudo(caminho):
     """Todas as páginas de um endereço, ou None: lista pela metade enganaria."""
     out, cursor = [], ""
     for _ in range(40):
-        while ESPERA[0] and len([t for t in _PEDIDAS if time.monotonic() - t < 61]) >= POR_MINUTO:
+        while ESPERA[0] and len([t for t in _PEDIDAS if time.monotonic() - t < 61]) >= _limite():
             time.sleep(2)
         r = _direto(f"{URL.replace('/v1/games', caminho)}{'&' if '?' in caminho else '?'}per_page=100{cursor}", True)
         if not isinstance(r, dict) or not isinstance(r.get("data"), list):

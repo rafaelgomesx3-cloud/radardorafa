@@ -188,6 +188,7 @@ class Nba(unittest.TestCase):
         self.assertEqual(self.rodar(), [])
 
     def test_cinco_por_minuto(self):
+        balldontlie.POR_MINUTO = 5                                   # plano grátis: as odds só têm 2 vagas por minuto
         ids = [(i, i == 3) for i in range(1, 6)]
         t = [1000.0]
         with mock.patch.object(time, "monotonic", lambda: t[0]):

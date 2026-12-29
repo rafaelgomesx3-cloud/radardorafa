@@ -29,7 +29,7 @@ class Bdl(unittest.TestCase):
     def setUp(self):
         self.t, self.pedidas, self.erro, self.jogos, self.espn = 1000.0, [], None, [jogo()], []
         est = {"seguidas": 0, "ate": 0.0, "motivo": "", "avisado": False}
-        for alvo, nome, v in ((b, "_COPIA", {}), (b, "_PEDIDAS", []), (b, "_EST", est), (b, "_abrir", self.abrir), (coletor, "_SAUDE", {}),
+        for alvo, nome, v in ((b, "_COPIA", {}), (b, "_PEDIDAS", []), (b, "_EST", est), (b, "_abrir", self.abrir), (b, "_dormir", lambda s: None), (coletor, "_SAUDE", {}),
                               (b.time, "monotonic", lambda: self.t), (analista, "espn_evento", self.ir_na_espn)):
             p = mock.patch.object(alvo, nome, v)
             p.start()
@@ -89,6 +89,48 @@ class Bdl(unittest.TestCase):
         for d in range(10, 20):
             analista.resultado_espn(aposta("totals", "Over 200.5", inicio=f"2026-12-{d}T20:40:00Z"))
         self.assertEqual(len(self.pedidas), b.POR_MINUTO)
+
+    def test_queda_de_rede_repete_uma_vez(self):
+        for erro, vezes in ((OSError("rede"), 2), (503, 2), (404, 1), (401, 1)):
+            self.pedidas, self.erro = [], erro
+            b._PEDIDAS.clear()
+            b._EST["ate"] = 0.0
+            self.assertIsNone(b.dia_ao_vivo("2026-12-26"))
+            self.assertEqual((len(self.pedidas), len(b._PEDIDAS)), (vezes, vezes), erro)      # a repetição conta no limite
+        volta = iter([OSError("rede"), {"data": [jogo()]}])
+        b._PEDIDAS.clear()
+        b._EST["ate"] = 0.0
+        with mock.patch.object(b, "_abrir", mock.Mock(side_effect=volta)):
+            self.assertEqual(len(b.dia_ao_vivo("2026-12-26")), 1)                             # voltou na 2ª: o ao vivo não perde a volta
+        self.assertEqual(b._EST["ate"], 0.0)
+
+    def test_demorada_ou_sem_vaga_nao_repete(self):
+        def lenta(url):
+            self.t += 15
+            raise OSError("demorou")
+        with mock.patch.object(b, "_abrir", mock.Mock(side_effect=lenta)) as m:
+            self.assertIsNone(b.dia_ao_vivo("2026-12-26"))
+        self.assertEqual(m.call_count, 1)
+        self.t, self.erro = self.t + 200, OSError("rede")
+        b._PEDIDAS[:] = [self.t] * (b.POR_MINUTO - 1)
+        self.assertIsNone(b.dia_ao_vivo("2026-12-26"))
+        self.assertEqual(len(self.pedidas), 1)
+
+    def test_recusa_por_excesso_volta_ao_limite_gratis_por_uma_hora(self):
+        def cabem():
+            b._PEDIDAS.clear()
+            antes = len(self.pedidas)
+            for _ in range(40):
+                b.dia_ao_vivo("2026-12-26")
+            return len(self.pedidas) - antes
+        with mock.patch.object(b, "POR_MINUTO", 25):
+            self.assertEqual(cabem(), 25)
+            self.t, self.erro = self.t + 61, 429
+            self.assertIsNone(b.dia_ao_vivo("2026-12-26"))
+            self.t, self.erro = self.t + 21, None
+            self.assertEqual(cabem(), b.GRATIS)
+            self.t += 3601
+            self.assertEqual(cabem(), 25)
 
     def test_avisa_que_parou_e_que_voltou(self):
         for erro, falhas in ((401, 1), (500, 3), (OSError("rede"), 3)):

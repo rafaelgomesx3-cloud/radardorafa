@@ -56,7 +56,7 @@ def ligar(cfg):
         cfg["aovivo_euroleague"] = EL_CREDITOS[0]
         nba_pre.IDADE_MAX[0] = 60 * cfg.get("nba_pre_idade_max_min", 60)
     if LIGADO[0]:
-        balldontlie.POR_MINUTO = cfg.get("balldontlie_por_minuto", 5)  # teste de 7 dias: 5; plano pago: 600
+        balldontlie.POR_MINUTO = cfg.get("balldontlie_por_minuto", 5)  # por programa. Plano ALL-STAR: 60 no total; 25 deixa monitor e robô juntos abaixo disso
         # NBA com a bola rolando: 4% rende mais que 6% e dá 30% mais apostas em 742 jogos (backtest/margem_basquete.py; ok do usuário em 28/12/2026)
         cfg["tenis_ativo"] = bool(cfg.get("tenis_ativo_novo", False))  # odds do tênis só vinham da Unibet e da Pinnacle: em pausa
         # os créditos grátis são todos do pré-jogo do basquete (nba_pre.py): nenhum outro programa gasta
