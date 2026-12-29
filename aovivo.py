@@ -1665,8 +1665,8 @@ def _janela_limite(cfg, d, fav, avisados):
     Um por jogo e tempo, em planilha própria (sem_preco.py). Precisa de pressão comum (4+ chutes ou 2+ no gol) ou do favorito perdendo.
     FILTRO (pedido do usuário, 28/12/2026: "muita exposição de capital, mas não perder oportunidades"): só avisa quando a odd lida está a até 12% da mínima
     (janela_folga); longe disso não há oportunidade, e o jogo é olhado de novo a cada volta. Medido na Unibet (backtest/janela_filtro.py, 831 jogos): de 928
-    avisos para 72, sem perder nenhuma vez em que a odd chegou. Quem entrasse já no aviso, sem esperar a odd, perderia 10 a 14%. Sem odd na fonte, só com o
-    favorito perdendo ou pressão muito forte em campeonato de muitos gols. Capital: até 0,5% por janela e 4 janelas em 45 min; da 5ª em diante, só acompanhar."""
+    avisos para 72, sem perder nenhuma vez em que a odd chegou. Quem entrasse já no aviso, sem esperar a odd, perderia 10 a 14%. Sem odd na fonte, não
+    avisa (futebol_sem_odd). Capital: até 0,5% por janela e 4 janelas em 45 min; da 5ª em diante, só acompanhar."""
     n = 0
     if not coletor._novas() or not cfg.get("janela_limite", True):
         return n
@@ -1712,8 +1712,8 @@ def _janela_limite(cfg, d, fav, avisados):
         lida, folga = agora.get("Over", 0), cfg.get("janela_folga", 0.12)
         if lida and not 1 - folga <= lida / minima <= 1 + folga:
             continue                       # longe da mínima (ou alta demais: preço velho); olha de novo na próxima volta
-        if not lida and not (reg.get("contexto_over") == 1 or (forte and camp)):
-            continue
+        if not lida and not (cfg.get("futebol_sem_odd", False) and (reg.get("contexto_over") == 1 or (forte and camp))):
+            continue                       # sem odd da casa não há alerta (usuário, 29/12/2026); se ela chegar, sai na próxima volta
         if abertas is None:
             abertas = bot.ler_planilha() + _ler(PLAN_AV, [])
         if bot.contra_aberta(reg, abertas) or bot.over15_antes(reg, abertas):

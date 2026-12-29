@@ -340,7 +340,7 @@ def rodar(cfg, fotos, momento):
     import fonte_stats
     if fonte_stats.ligado(cfg):  # a ESPN só é lida na hora, e só se a odd puder pagar
         fonte_stats.paradas(cfg, fotos, ler())
-    if cfg.get("canto_limite_alerta", False) and coletor._novas():
+    if cfg.get("canto_limite_alerta", False) and coletor._novas() and cfg.get("futebol_sem_odd", False):  # desligado: alerta só com odd lida (usuário, 29/12/2026)
         alertas_sem_preco(cfg, fotos, momento)
     fotos = [(v, K) for v, K in fotos if K and na_janela(v)]
     if not fotos:

@@ -74,9 +74,12 @@ class Janela(unittest.TestCase):
             self.assertEqual(self.rodar(av=av), sai, odd)
         self.K["gols"] = {}
         sem_preco.ARQ.unlink()
-        self.assertEqual([self.rodar(), self.rodar(mom=COMUM, liga="Bundesliga")], [0, 0])     # sem odd na fonte: só os casos mais fortes
-        self.assertEqual(self.rodar(liga="Bundesliga"), 1)
-        self.assertIn("confira na sua casa", self.msgs[-1][1])
+        av, antes = [], len(self.msgs)
+        self.assertEqual([self.rodar(av=av), self.rodar(av=av, liga="Bundesliga"), self.rodar(av=av, placar=(0, 1), odds=(1.5, 6.0))], [0, 0, 0])   # sem odd da casa nada sai
+        self.assertEqual((len(self.msgs), av), (antes, []))
+        self.K["gols"] = {2.5: {"Over": 2.2, "Under": 1.65}}
+        self.assertEqual(self.rodar(av=av, liga="Bundesliga"), 1)                              # a odd chegou: a vez não se perdeu
+        self.assertIn("Odd lida agora: 2.20", self.msgs[-1][1])
 
     def test_limite_de_capital(self):
         for i in range(5):

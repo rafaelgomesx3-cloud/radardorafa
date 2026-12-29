@@ -209,6 +209,12 @@ class Vivo(unittest.TestCase):
         self.assertIn("55%", cartas[0])
         self.assertEqual(len(cartas), 1)
 
+    def test_sem_odd_nada_sai(self):
+        cl.lances_api(7, LANCES)
+        for m in (37, 38, 39, 40):
+            cl.rodar(CFG, [(dict(V, min=m), None)], lambda i: None)
+        self.assertEqual((self.enviados, sem_preco.ler()), ([], []))
+
     def test_sem_preco_segue_os_criterios(self):
         cl.lances_api(7, LANCES)
         com = {"escanteios_1t": {5.5: {"Over": 1.7, "Under": 2.0}}}
