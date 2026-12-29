@@ -81,7 +81,7 @@ class ComChave(base.Vivo):
         (a, _), = self.volta(42)
         self.assertEqual((a["selecao"], a["casa"], a["odd"], self.pagas), ("Over 224.5", "Unibet", 1.952, []))
 
-    def atraso(self, total_antes, seg=100):
+    def atraso(self, total_antes, seg=80):
         """Odd de `seg` segundos atrás; o placar daquela hora somava `total_antes`."""
         self.idade = seg
         agora = datetime.now(timezone.utc)
@@ -91,19 +91,19 @@ class ComChave(base.Vivo):
 
     def test_odd_atrasada_sincronizada(self):
         (a, msg), = self.atraso(196)                                           # havia valor na hora da odd e ainda há
-        self.assertEqual((a["selecao"], a["idade_justa"] in range(98, 104), self.pagas), ("Over 224.5", True, []))
-        self.assertIn("Odd de 2 min atrás", "\n".join(t for t, _ in msg))
+        self.assertEqual((a["selecao"], a["idade_justa"] in range(78, 86), self.pagas), ("Over 224.5", True, []))
+        self.assertIn("Odd de 8", "\n".join(t for t, _ in msg))
 
     def test_odd_atrasada_sem_valor_na_hora_dela(self):
         self.assertEqual(self.atraso(188), [])                                 # a odd é de antes da sequência de cestas: valor falso
 
     def test_odd_atrasada_sem_placar_da_hora_ou_velha_demais(self):
-        self.idade = 100
+        self.idade = 80
         self.assertEqual(self.volta(42), [])                                   # não sabe o placar daquela hora
         p._COPIA.clear()
         n = base.n
         n._LIDAS.clear()
-        self.assertEqual(self.atraso(196, 200), [])
+        self.assertEqual(self.atraso(196, 100), [])
 
     def test_buraco_coberto_pelo_credito(self):
         self.idade = 300

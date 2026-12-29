@@ -27,7 +27,9 @@ _EST = {"ate": 0.0, "resta": None}
 _COPIA = {}
 # SINCRONIA (usuário, 29/12/2026: "é tipo buscar um mecanismo de sincronização"): odd atrasada contra placar novo cria valor falso. O robô guarda o placar de cada volta;
 # a odd de NOVA a ATRASO segundos atrás só vale se havia valor com o placar DAQUELA hora e ainda há com o de agora.
-NOVA, ATRASO = 60, 180
+# 90 s (ele: "3 minutos é muito tempo"): em 619 jogos o lucro não piora de forma clara com o atraso, mas a casa ainda pagava a mínima em 41% dos alertas com 60 s,
+# 38% com 90 s e 30% com 180 s (backtest/atraso_da_odd.py)
+NOVA, ATRASO = 60, 90
 _PLACAR = {}                      # jogo -> [(hora, minutos jogados, casa, visitante)]
 
 
@@ -53,7 +55,7 @@ def atrasada(g, merc, linha):
 
 def aviso(hora):
     s = (_agora() - hora).total_seconds()
-    return f"⏱️ Odd de {s / 60:.0f} min atrás, já conferida com o placar daquela hora. Entre só se a sua ainda pagar a mínima"
+    return f"⏱️ Odd de {s:.0f} s atrás, já conferida com o placar daquela hora. Entre só se a sua ainda pagar a mínima"
 
 
 def _chave():
