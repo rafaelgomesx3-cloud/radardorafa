@@ -69,7 +69,7 @@ ALIAS = {"manchester united": "man united", "manchester city": "man city", "nott
          "ac milan": "milan", "atletico madrid": "ath madrid", "athletic bilbao": "ath bilbao",
          "borussia monchengladbach": "m'gladbach", "eintracht frankfurt": "ein frankfurt", "sporting lisbon": "sp lisbon",
          "sheffield wednesday": "sheffield weds", "queens park rangers": "qpr", "west bromwich albion": "west brom",
-         "saski baskonia": "baskonia"}  # Pinnacle: "Baskonia Vitoria Gasteiz"
+         "saski baskonia": "baskonia", "los angeles clippers": "la clippers"}  # Pinnacle: "Baskonia Vitoria Gasteiz"
 
 
 def _get(url, timeout=25, headers=None):
@@ -235,7 +235,7 @@ def coletar_espn(a):
         s = json.loads(_get(f"https://site.api.espn.com/apis/site/v2/sports/{liga}/summary?event={eid}"))
     except Exception:
         return {}
-    out = {"fonte": f"ESPN ({liga})"}
+    out = {"fonte": f"API-Football ({liga})" if __import__("coletor")._novas() else f"ESPN ({liga})"}
     forma = []
     for t in s.get("lastFiveGames", []):
         jogos = [f"{e.get('gameDate', '')[:10]} {e.get('gameResult', '?')} {e.get('score', '')} "
@@ -928,15 +928,16 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
         info = {"pares": resumo[ks[0]].get("pares")}  # dados do jogo, iguais para todas as linhas
         print(f"  analisando {a['jogo']} ({len(ks)} linha(s)) ...", flush=True)
         import coletor
-        lesoes = None
-        if a.get("sport_key") == "basketball_nba" and coletor._novas():  # modelo de 30/12: desfalques da balldontlie, líderes da nossa base; ESPN só se faltar
+        nba_nova = a.get("sport_key") == "basketball_nba" and bool(coletor._novas())
+        if nba_nova:  # modelo de 30/12: desfalques da balldontlie, líderes da nossa base; sem ESPN
             import balldontlie
             import base_stats
             lesoes = balldontlie.desfalques((a["casa_time"], a["fora_time"]))
-            if lesoes is not None:
-                info.update(fonte="balldontlie", lesoes=lesoes, basq_principais=base_stats.lideres(a))
+            info.update(fonte="balldontlie", lesoes=lesoes if lesoes is not None else [], basq_principais=base_stats.lideres(a))
+            if lesoes is None:
+                print("    desfalques: balldontlie sem resposta (o dono é avisado)", flush=True)
         try:
-            info.update(coletar_espn(a) if lesoes is None else {})
+            info.update({} if nba_nova else coletar_espn(a))
         except Exception as e:
             print(f"    ESPN: {e}")
         if a.get("esporte") == "Futebol":
@@ -969,8 +970,8 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
             except Exception as e:
                 print(f"    contexto nba: {e}")
             try:
-                info.update(basquete_espn(a) if lesoes is None else {})
-                if lesoes is not None:
+                info.update({} if nba_nova else basquete_espn(a))
+                if nba_nova:
                     import nba_perfil
                     info["basq_quartos"] = [x for x in (nba_perfil.perfil_txt(a["casa_time"], "casa"), nba_perfil.perfil_txt(a["fora_time"], "fora")) if x]
             except Exception as e:
@@ -1136,6 +1137,11 @@ def resultado_espn(p):
     EuroLeague: API oficial; o resto: ESPN, e no futebol a Unibet se a ESPN falhar (_futebol_reserva)."""
     import balldontlie
     nba = balldontlie.lados(p) if balldontlie.serve(p) else None
+    if nba is None and p.get("sport_key") == "basketball_nba" and __import__("coletor")._novas():  # sem ESPN: a reserva é o OddsPapi
+        import oddspapi
+        nba = oddspapi.placar_nba(p) or False
+        if nba:
+            p["fonte_resultado"] = "OddsPapi"
     if nba is False:  # ainda não acabou
         return None
     if nba:

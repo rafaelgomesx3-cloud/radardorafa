@@ -115,6 +115,59 @@ def ler_nba(ev, box):
     return j
 
 
+# ---------------------------------------------------------------- troca da ESPN pelas fontes novas (28/12/2026)
+_apelido = lambda nome: nome.split()[-1].lower()
+_hora = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def continuar_nba(evs, jogos):
+    """Jogo que a base já tem (lido da ESPN) mantém o id antigo; assim o mesmo jogo não entra duas vezes na virada da fonte."""
+    por = {}
+    for j in jogos:
+        por.setdefault((_apelido(j["c"]["time"]), _apelido(j["f"]["time"])), []).append(j)
+    for e in evs:
+        cs = {c["homeAway"]: _apelido(c["team"]["displayName"]) for c in e["competitions"][0]["competitors"]}
+        velho = next((j for j in por.get((cs["home"], cs["away"]), []) if abs((_hora(j["inicio"]) - _hora(e["date"])).total_seconds()) <= 12 * 3600), None)
+        e["novo_id"], e["id"] = e["id"], velho["id"] if velho else e["id"]
+    return evs
+
+
+def mesmo_time_nba(j, jogos):
+    """Time com o id e o nome que a base já usa."""
+    nomes = {_apelido(t["time"]): (t["id"], t["time"]) for x in jogos for t in (x["c"], x["f"])}
+    for k in "cf":
+        if not str(j[k]["id"]).startswith("b"):
+            continue
+        j[k]["id"], j[k]["time"] = nomes.get(_apelido(j[k]["time"]), (j[k]["id"], j[k]["time"]))
+    return j
+
+
+def continuar_fut(novos, base, todos):
+    """Jogos lidos do API-Football com os ids e nomes da base. Os times são ligados pelos jogos que as duas fontes têm (mesmo horário, mesmo placar e
+    nomes parecidos), da liga e das outras; time que nunca apareceu entra com o id novo."""
+    import contexto
+    liga, ids = {}, {}
+    for n in novos:
+        cand = [v for v in base if abs((_hora(v["inicio"]) - _hora(n["inicio"])).total_seconds()) <= 3 * 3600 and (v["c"]["gols"], v["f"]["gols"]) == (n["c"]["gols"], n["f"]["gols"])]
+        parece = lambda v: sum(bool(contexto.achar(n[k]["time"], [v[k]["time"]]) or analista.casar(n[k]["time"], [v[k]["time"]], .6)) for k in "cf")
+        notas = sorted(((parece(v), v["id"], v) for v in cand), key=lambda x: -x[0])
+        if notas and notas[0][0] and (len(notas) == 1 or notas[0][0] > notas[1][0]):
+            v = notas[0][2]
+            ids[n["id"]] = v["id"]
+            for k in "cf":
+                liga.setdefault(n[k]["id"], {}).setdefault((v[k]["id"], v[k]["time"]), []).append(1)
+    liga = {i: max(c, key=lambda x: len(c[x])) for i, c in liga.items()}
+    nomes = {t["time"]: t["id"] for js in (base, *todos.values()) for j in js for t in (j["c"], j["f"])}
+    for n in novos:
+        n["id"] = ids.get(n["id"], n["id"])
+        for k in "cf":
+            if n[k]["id"] not in liga:    # não jogou no mês com as duas fontes: só o nome estrito
+                certo = contexto.achar(n[k]["time"], list(nomes))
+                liga[n[k]["id"]] = (nomes[certo], certo) if certo else (n[k]["id"], n[k]["time"])
+            n[k]["id"], n[k]["time"] = liga[n[k]["id"]]
+    return novos
+
+
 def atualizar_nba(hoje, rel):
     arq = PASTA / "nba" / f"jogos_{temporada(hoje)}.json"
     jogos = {j["id"]: j for j in _ler(arq, [])}
@@ -126,17 +179,18 @@ def atualizar_nba(hoje, rel):
         except Exception as e:
             rel["falhas"].append(f"NBA {m}: {type(e).__name__}")
             continue
-        novos = {e["id"]: e for e in d.get("events", []) if (e.get("season") or {}).get("type") in (2, 3, 5) and e["status"]["type"].get("completed")}
+        lidos = continuar_nba(d.get("events", []), jogos.values()) if espn.desligada() else d.get("events", [])
+        novos = {e["id"]: e for e in lidos if (e.get("season") or {}).get("type") in (2, 3, 5) and e["status"]["type"].get("completed")}
         evs.update(novos)
         rel["_lidos"].append(("nba " + temporada(hoje), m, set(novos)))
     falta = [e for i, e in evs.items() if i not in jogos]
 
     def um(e):
         try:
-            return e, ler_nba(e, _baixar(f"{API}basketball/nba/summary?event={e['id']}")), None
+            return e, mesmo_time_nba(ler_nba(e, _baixar(f"{API}basketball/nba/summary?event={e.get('novo_id', e['id'])}")), jogos.values()), None
         except Exception as x:
             return e, None, f"{type(x).__name__}"
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(1 if espn.desligada() else 6) as ex:  # balldontlie: poucas por minuto, uma de cada vez
         for e, j, erro in ex.map(um, falta):
             erro = erro or conferir_nba(j)
             if erro:
@@ -175,6 +229,8 @@ def resumo_nba(jogos, tid, antes=None, n=None):
 def times_nba(jogos, hoje, rel):
     nomes = {t["id"]: t["time"] for j in jogos for t in (j["c"], j["f"])}
     fora, ok = {}, True
+    if espn.desligada():
+        return _times_nba_novo(jogos, hoje, rel, nomes)
     try:
         for t in _baixar(f"{API}basketball/nba/injuries").get("injuries", []):
             fora[t["displayName"]] = [{"jogador": x["athlete"]["displayName"], "situacao": x.get("status"), "desde": (x.get("date") or "")[:10]}
@@ -187,6 +243,39 @@ def times_nba(jogos, hoje, rel):
         lid = dict(zip(nomes, ex.map(lambda i: analista.principais_nba("basketball/nba", i, nomes[i], ano), nomes)))
     if sum(v is None for v in lid.values()) > 5:
         rel["falhas"].append(f"NBA líderes: {sum(v is None for v in lid.values())} times sem dado")
+    return _gravar_times_nba(jogos, hoje, nomes, fora, ok, lid)
+
+
+def _times_nba_novo(jogos, hoje, rel, nomes):
+    """Desfalques e líderes pela balldontlie."""
+    import balldontlie as b
+    fora, lid = {}, dict.fromkeys(nomes)
+    ls = b.desfalques(list(nomes.values()))
+    if ls is None:
+        rel["falhas"].append("NBA desfalques: balldontlie sem resposta")
+    for l in ls or []:
+        nome, _, resto = l.partition(": ")
+        jog, _, sit = resto.rpartition(" - ")
+        fora.setdefault(nome, []).append({"jogador": jog, "situacao": sit.partition(" (")[0], "desde": ""})
+    med = b.tudo(f"/nba/v1/season_averages/general?season={temporada(hoje)[:4]}&season_type=regular&type=base")
+    elenco = {p["id"]: (p.get("team") or {}).get("full_name") for p in (b.tudo("/v1/players/active") if med else None) or []}
+    por = {}
+    for x in med or []:
+        p, s = x["player"], x["stats"]
+        if elenco.get(p["id"]) and (s.get("gp") or 99) >= 3:
+            por.setdefault(_apelido(elenco[p["id"]]), []).append((f"{p['first_name']} {p['last_name']}", s))
+    for i, nome in nomes.items():
+        js, out = por.get(_apelido(nome), []), {}
+        for campo, rot, n in (("pts", "pontos", 2), ("ast", "assistências", 1), ("reb", "rebotes", 1)):
+            for jog, s in sorted((x for x in js if x[1].get(campo) is not None), key=lambda x: -x[1][campo])[:n]:
+                out.setdefault(jog, []).append(f"{s[campo]:.1f} {rot}")
+        lid[i] = f"{nome}: " + ", ".join(f"{j} ({'; '.join(v)})" for j, v in out.items()) if out else None
+    if sum(v is None for v in lid.values()) > 5:
+        rel["falhas"].append(f"NBA líderes: {sum(v is None for v in lid.values())} times sem dado")
+    return _gravar_times_nba(jogos, hoje, nomes, fora, ls is not None, lid)
+
+
+def _gravar_times_nba(jogos, hoje, nomes, fora, ok, lid):
     velho = _ler(PASTA / "nba" / "times.json", {})
     out = {}
     for i, nome in sorted(nomes.items(), key=lambda x: x[1]):
@@ -286,6 +375,11 @@ def atualizar_fut(hoje, rel):
                     rel["recusados"].append(f"{l} {e['date'][:10]} {e.get('shortName')}: {erro}")
                 else:
                     novos.setdefault((l, j["inicio"][:4]), {})[j["id"]] = j
+    if espn.desligada() and novos:
+        guardados = jogos_fut(recarregar=True)
+        for l in {l for l, _ in novos}:
+            continuar_fut([j for (x, _), js in novos.items() if x == l for j in js.values()], guardados.get(l, []), guardados)
+        novos = {k: {j["id"]: j for j in js.values()} for k, js in novos.items()}
     for (l, ano), js in novos.items():
         arq = PASTA / "futebol" / "jogos" / f"{l}_{ano}.json"
         velho = {j["id"]: j for j in _ler(arq, [])}
@@ -347,7 +441,7 @@ def _em_dia(marca):
     if not _ler(Path(__file__).resolve().parent / "config.json", {}).get("perfil_base", True):
         return False
     virada = agora.replace(hour=espn.VIRA, minute=0, second=0, microsecond=0)
-    virada -= timedelta(days=agora < virada)
+    virada -= timedelta(days=agora < virada) + timedelta(days=3 if espn.desligada() else 0)  # modelo novo: base de até 3 dias vale mais que gastar a cota do ao vivo
     try:
         return virada <= datetime.fromisoformat(i["atualizado"]) <= agora and not any(x.startswith((marca + " ", "ERRO")) for x in i["falhas"])
     except (KeyError, TypeError, ValueError):
@@ -416,6 +510,15 @@ def linhas_ia(a):
 
 def main():
     hoje = datetime.now(timezone.utc)
+    if espn.desligada():
+        import api_futebol
+        import balldontlie
+        import bot
+        if not (api_futebol.chave() and balldontlie._chave()):
+            print("base de stats: sem ESPN, quem atualiza é o workflow base_stats.yml do radardorafa; nada a fazer aqui")
+            return
+        bot.carregar_config()
+        balldontlie.ESPERA[0] = True
     ant = _ler(PASTA / "indice.json", {})
     rel = {"atualizado": hoje.isoformat(timespec="seconds"), "meses": ant.get("meses", {}), "falhas": [], "recusados": [], "_lidos": []}
     for nome, f in (("NBA", lambda: times_nba(atualizar_nba(hoje, rel), hoje, rel)), ("futebol", lambda: times_fut(atualizar_fut(hoje, rel)))):
@@ -432,6 +535,9 @@ def main():
     print(f"base de stats: NBA {rel.get('nba')} | futebol { {k: v for k, v in (rel.get('futebol') or {}).items() if k != 'ligas'} } | recusados {n} | falhas {len(rel['falhas'])}", flush=True)
     for x in rel["falhas"][:20] + rel["recusados"][:20]:
         print("  ", x)
+    if espn.desligada():
+        import aviso_dono
+        aviso_dono.fontes_paradas()
     if not (rel.get("nba") or {}).get("jogos") or not (rel.get("futebol") or {}).get("jogos") or any(x.startswith("ERRO") for x in rel["falhas"]):
         sys.exit("ERRO base de stats: rodada incompleta")
 

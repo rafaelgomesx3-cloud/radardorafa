@@ -35,6 +35,16 @@ def _mais(campo):
     return c
 
 
+def avisar(enviar):
+    """Um e-mail ao dono quando ela para e outro quando volta."""
+    if em_descanso() and not _EST.get("avisado"):
+        enviar("API-Football parou de responder", f"Motivo: {_EST.get('motivo', '?')}. O futebol (ao vivo, pré-jogo e resultados) fica parado até ela voltar.")
+        _EST["avisado"] = True
+    elif _EST.get("avisado") and not em_descanso() and not _EST["seguidas"]:
+        enviar("API-Football voltou", "Futebol normalizado.")
+        _EST["avisado"] = False
+
+
 def _abrir(rota, p):
     req = urllib.request.Request(f"{API}/{rota}?{urllib.parse.urlencode(p)}", headers={"x-apisports-key": chave(), "Accept": "application/json"})
     with urllib.request.urlopen(req, timeout=20) as r:
@@ -43,7 +53,7 @@ def _abrir(rota, p):
 
 def _recusada(motivo, ja):
     _mais("recusas")["ultima"] = f"{datetime.now(coletor.TZ_BR):%d/%m %H:%M} {motivo}"
-    _EST["seguidas"] += 1
+    _EST.update(seguidas=_EST["seguidas"] + 1, motivo=motivo)
     if not ja and _EST["seguidas"] < 3:
         return
     espera = min(600 * 2 ** _EST["nivel"], 3600)

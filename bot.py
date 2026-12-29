@@ -2009,6 +2009,9 @@ if __name__ == "__main__":
         try:
             import coletor
             coletor.guardar_saude(coletor.SAUDE_BOT)
+            if fontes.LIGADO[0]:
+                import aviso_dono
+                aviso_dono.fontes_paradas(RAIZ / "dados" / "aviso_fontes.json")
             coletor.PRE[0] = True  # também nas rodadas de só publicar: o aviso que falhou é tentado de novo
             coletor.avisar_pausa()
         except Exception as e:

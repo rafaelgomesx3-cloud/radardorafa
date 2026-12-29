@@ -41,7 +41,7 @@ def _falhou(campo, motivo, descanso):
         c["ultima"] = f"{datetime.now(coletor.TZ_BR):%d/%m %H:%M} {motivo}"
         c.setdefault("quais", {})[f"jogos do dia ({motivo})"] = c.get("quais", {}).get(f"jogos do dia ({motivo})", 0) + 1
     _EST.update(seguidas=_EST["seguidas"] + 1, ate=agora + descanso, motivo=motivo)
-    print(f"balldontlie falhou ({motivo}): NBA pela ESPN; nova tentativa em {descanso // 60} min", flush=True)
+    print(f"balldontlie falhou ({motivo}); nova tentativa em {descanso} s", flush=True)
 
 
 def _jogos(dias):
@@ -111,20 +111,29 @@ IDS = {n: i for i, n in enumerate("Hawks|Celtics|Nets|Hornets|Bulls|Cavaliers|Ma
 _LESOES = {}              # "t" -> relógio, "d" -> lista: a liga inteira em até 3 consultas, uma vez por rodada
 
 
-def desfalques(times):
-    """["Time: Jogador - Situação (volta ...)"] dos times pedidos, no formato da ESPN, ou None se a lista não veio inteira (vale a ESPN)."""
-    if not _LESOES or time.monotonic() - _LESOES["t"] > 1200:
-        d, cursor = [], ""
-        for _ in range(3):
-            r = _direto(f"{URL.replace('/games', '/player_injuries')}?per_page=100{cursor}", True)
-            if not isinstance(r, dict) or not isinstance(r.get("data"), list):
-                return None
-            d += r["data"]
-            if not (r.get("meta") or {}).get("next_cursor"):
-                break
-            cursor = f"&cursor={r['meta']['next_cursor']}"
-        else:
+ESPERA = [False]          # base_stats.py, de madrugada, espera a vez dentro do limite por minuto; os outros programas não param
+
+
+def tudo(caminho):
+    """Todas as páginas de um endereço, ou None: lista pela metade enganaria."""
+    out, cursor = [], ""
+    for _ in range(40):
+        while ESPERA[0] and len([t for t in _PEDIDAS if time.monotonic() - t < 61]) >= POR_MINUTO:
+            time.sleep(2)
+        r = _direto(f"{URL.replace('/v1/games', caminho)}{'&' if '?' in caminho else '?'}per_page=100{cursor}", True)
+        if not isinstance(r, dict) or not isinstance(r.get("data"), list):
             return None
+        out += r["data"]
+        if not (r.get("meta") or {}).get("next_cursor"):
+            return out
+        cursor = f"&cursor={r['meta']['next_cursor']}"
+    return None
+
+
+def desfalques(times):
+    """["Time: Jogador - Situação (volta ...)"] dos times pedidos, no formato da ESPN, ou None se a lista não veio inteira."""
+    if not _LESOES or time.monotonic() - _LESOES["t"] > 1200:
+        d = tudo("/v1/player_injuries")
         if not d:
             return None           # nenhum machucado na liga inteira: resposta estranha, não "todo mundo joga"
         _LESOES.update(t=time.monotonic(), d=d)
@@ -190,11 +199,13 @@ def lados(p, agora=None):
 
 def avisar(enviar):
     """Avisa quando ela para (chave recusada na hora; outras falhas, na 3ª seguida) e quando volta. Só no monitor."""
+    nova = coletor._novas()
     parou = _EST["seguidas"] >= 3 or _EST["motivo"] in ("HTTP 401", "HTTP 403")
     if parou and not _EST["avisado"]:
         dica = " Confira a chave BALLDONTLIE_KEY no GitHub." if _EST["motivo"] in ("HTTP 401", "HTTP 403") else ""
-        enviar("balldontlie parou de responder", f"Motivo: {_EST['motivo']}.{dica} Os resultados da NBA saem pela ESPN até ela voltar.")
+        enviar("balldontlie parou de responder", f"Motivo: {_EST['motivo']}.{dica} " + (
+            "A NBA ao vivo (placar e odds) e os desfalques ficam parados até ela voltar; os resultados saem pelo OddsPapi." if nova else "Os resultados da NBA saem pela ESPN até ela voltar."))
         _EST["avisado"] = True
     elif _EST["avisado"] and not _EST["seguidas"]:
-        enviar("balldontlie voltou", "Os resultados da NBA voltaram a sair por ela.")
+        enviar("balldontlie voltou", "NBA normalizada.")
         _EST["avisado"] = False

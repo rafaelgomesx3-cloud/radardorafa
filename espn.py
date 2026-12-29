@@ -200,8 +200,26 @@ def em_descanso():
     return time.monotonic() < _EST["ate"]
 
 
+_CONFIG = {}
+
+
+def desligada():
+    """Modelo de 30/12 ("fontes_diretas": false): nenhuma consulta sai para a ESPN, nem de programa que não leu a configuração (base_stats.py)."""
+    if coletor._novas():
+        return True
+    if "v" not in _CONFIG:
+        try:
+            _CONFIG["v"] = json.loads((Path(__file__).resolve().parent / "config.json").read_text(encoding="utf-8")).get("fontes_diretas", True) is False
+        except (OSError, ValueError):
+            _CONFIG["v"] = False
+    return _CONFIG["v"]
+
+
 def falhando():
     """A ESPN está recusando? Quem liquida usa para não marcar "sem placar" por culpa do bloqueio."""
+    if desligada():
+        import sem_espn
+        return sem_espn.falhando()
     return _EST["seguidas"] > 0
 
 
@@ -257,6 +275,13 @@ def _recusada(e, url, saiu):
 
 def pegar(url, abrir):
     """Corpo da página. abrir(url) faz a consulta de verdade; levanta coletor.EmDescanso se a ESPN estiver de descanso."""
+    if desligada():
+        import sem_espn
+        try:
+            return sem_espn.pegar(url)
+        except Exception:
+            FALHAS[0] += 1
+            raise
     c = _COPIA.get(url)
     if c and time.monotonic() < c[0]:
         _mais("repetidas")

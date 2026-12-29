@@ -197,6 +197,50 @@ class Fresco:
                 f"valor falso evitado {n}, valor novo {len(self.trocas) - n}; hoje {d['uso'].get('usadas', 0)}")
 
 
+_PLACARES = {}
+
+
+def placar_nba(p, agora=None):
+    """Reserva da balldontlie nos resultados da NBA (ideia do usuário, 28/12/2026): {"home", "away"} com o placar por quarto, ou None.
+    Só vale se os quartos fecham com o total. Gasta 1 consulta pelos jogos do dia e 1 por jogo; nunca a parte do pré-jogo de hoje."""
+    from analista import casar
+    agora = agora or datetime.now(timezone.utc)
+    ini = _ini(p["inicio"])
+    if not os.environ.get("ODDSPAPI_KEY", "").strip() or agora < ini + timedelta(hours=3, minutes=30):
+        return None
+    k = (p["casa_time"], p["fora_time"], p["inicio"])
+    if k in _PLACARES:
+        return _PLACARES[k]
+    d = ler()
+    uso = _uso(d, agora)
+    if uso.get("placares", 0) >= 8:
+        return None
+
+    def pedir(caminho, **q):
+        uso["placares"] = uso.get("placares", 0) + 1
+        _gravar(d)
+        time.sleep(0.6)
+        return _get(caminho, **q)
+    dia = f"{ini:%Y-%m-%d}"
+    if dia not in _PLACARES:
+        r = pedir("fixtures", tournamentId=IDS["basketball_nba"], statusId=2, **{"from": f"{ini - timedelta(hours=12):%Y-%m-%dT%H:%M:%SZ}", "to": f"{ini + timedelta(hours=12):%Y-%m-%dT%H:%M:%SZ}"})
+        _PLACARES[dia] = r if isinstance(r, list) else []
+    j = next((j for j in _PLACARES[dia] if abs((_ini(j["startTime"]) - ini).total_seconds()) <= 3 * 3600 and casar(p["casa_time"], [j.get("participant1Name") or ""], .7)
+              and casar(p["fora_time"], [j.get("participant2Name") or ""], .7)), None)
+    out = None
+    if j and uso.get("placares", 0) < 8:
+        s = (pedir("scores", fixtureId=j["fixtureId"]) or {}).get("scores") or {}
+        try:
+            tot = [int(s["0"][f"participant{n}Score"]) for n in (1, 2)]
+            per = [[int(s[q][f"participant{n}Score"]) for q in sorted((x for x in s if x != "0"), key=int)] for n in (1, 2)]
+            if all(len(v) >= 4 and sum(v) == t and 50 <= t <= 220 for v, t in zip(per, tot)) and tot[0] != tot[1]:
+                out = {l: {"score": t, "linescores": [{"value": x} for x in v[:4]]} for l, t, v in zip(("home", "away"), tot, per)}
+        except (KeyError, TypeError, ValueError):
+            pass
+    _PLACARES[k] = out
+    return out
+
+
 def liquidar_trocas(agora=None):
     import varredura
     d = ler()

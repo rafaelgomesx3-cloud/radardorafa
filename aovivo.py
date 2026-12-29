@@ -2188,7 +2188,8 @@ def avisar_fontes():
     """E-mail só ao dono (não vai ao grupo do Telegram) quando a ESPN ou a balldontlie param e quando voltam."""
     try:
         if aviso_dono.ligado():
-            for fonte in (espn, balldontlie):
+            import api_futebol
+            for fonte in (espn, balldontlie, api_futebol):
                 fonte.avisar(aviso_dono.enviar)
     except Exception as e:
         print(f"aviso das fontes: {type(e).__name__}", flush=True)
