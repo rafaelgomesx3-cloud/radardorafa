@@ -655,8 +655,17 @@ def groq(prompt):
              "response_format": {"type": "json_object"}}
     req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", json.dumps(corpo).encode(),
                                  {"Authorization": f"Bearer {chave}", "Content-Type": "application/json", "User-Agent": "radar-analista"})
-    with urllib.request.urlopen(req, timeout=75) as r:
-        d = json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=75) as r:
+            d = json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code != 400:
+            raise
+        try:                      # só o código do motivo: o corpo traz o texto da resposta
+            motivo = str(json.loads(e.read())["error"].get("code"))[:40]
+        except (ValueError, KeyError, TypeError, AttributeError, OSError):
+            motivo = "motivo não informado"
+        raise RuntimeError(f"HTTP 400 ({motivo})") from None
     return _json_da_resposta(d["choices"][0]["message"]["content"]), f"Groq ({modelo_})"
 
 
@@ -859,8 +868,10 @@ def montar_prompt(linhas_jogo, dados):
 
 
 # ---------------------------------------------------------------- orquestração
-def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao=False):
-    """Jogos para a IA analisar agora (uma análise por jogo, com todas as linhas dele), em ordem de prioridade."""
+def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao=False, na_planilha=(), cortadas=()):
+    """Jogos para a IA analisar agora (uma análise por jogo, com todas as linhas dele), em ordem de prioridade.
+    na_planilha: linhas que já estão na planilha sem parecer: passam na frente e não ficam de fora pelo limite da rodada (até analises_teto).
+    cortadas: linhas que os filtros vão tirar da planilha de qualquer jeito: só usam vaga que sobrar (usuário, 29/12/2026: "melhore o fluxo entre planilha e IA")."""
     jogos = {}
     for k in resumo:
         jogos.setdefault(chave_jogo(unicas[k]), []).append(k)
@@ -879,17 +890,21 @@ def fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao=False):
         rever = perto and idade >= 3 and not any(resumo[k].get("com_escalacao") for k in ks)
         if not falta and not rever and not escalacao:
             continue
-        itens.append(((not falta, not perto, resumo[ks[0]]["selo"] != "confirmada", -resumo[ks[0]]["ev_ajustado"]), ks))
+        util = any(not resumo[k].get("parecer") and k not in cortadas for k in ks)
+        espera = any(k in na_planilha and not resumo[k].get("parecer") for k in ks)
+        itens.append(((not espera, not util, not falta, not perto, resumo[ks[0]]["selo"] != "confirmada", -resumo[ks[0]]["ev_ajustado"]), ks))
     itens.sort(key=lambda t: t[0])
     n = int(cfg.get("analises_por_revisao", 5) if revisao else cfg.get("analises_por_busca", 6))
+    n = max(n, min(sum(not o[0] for o, _ in itens), int(cfg.get("analises_teto", 12))))
     return [ks for _, ks in itens[:n]]
 
 
-def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
+def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False, cortadas=(), so_estas=False):
     """Calcula mercado/modelo para todas as apostas e pede parecer da IA para as melhores.
     revisao=True: roda ao longo do dia, sem buscar odds; reanalisa jogos das próximas horas (escalação/lesões).
     escalacao=True: 20 min antes do jogo, reanalisa tudo o que recebeu (só os jogos com aposta pendente).
-    pendentes: apostas da planilha ainda sem parecer que já saíram da busca; recebem o parecer em p["analise"]."""
+    pendentes: apostas da planilha ainda sem parecer que já saíram da busca; recebem o parecer em p["analise"].
+    cortadas: [(jogo, mercado, seleção)] que não vão para a planilha: ficam no fim da fila."""
     from bot import chave_jogo
     antigos = {(a["jogo"], a["mercado"], a["selecao"]): a.get("analise") or {} for a in res["apostas"]}
     unicas = {}
@@ -898,7 +913,7 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
         if k not in unicas or a["odd"] > unicas[k]["odd"]:
             unicas[k] = a
     da_busca = {(chave_jogo(a), a["mercado"], a["selecao"]) for a in unicas.values()}
-    avulsas = {}
+    avulsas, esperam = {}, {(chave_jogo(p), p["mercado"], p["selecao"]) for p in pendentes}
     for p in pendentes:
         if (chave_jogo(p), p["mercado"], p["selecao"]) not in da_busca:
             k = (p["jogo"], p["mercado"], p["selecao"])
@@ -925,7 +940,9 @@ def enriquecer(res, cfg, revisao=False, pendentes=(), escalacao=False):
                   "basq_eficiencia", "basq_principais", "basq_descanso", "basq_contexto", "basq_bpi", "basq_h2h", "contexto_tabela", "basq_quartos", "mando", "arbitro", "basq_euroleague", "base_stats"):
             if c in antigos.get(k, {}):
                 info[c] = antigos[k][c]
-    fila = fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao)
+    fila = fila_de_jogos(resumo, unicas, cfg, revisao, chave_jogo, escalacao, {k for k, a in unicas.items() if (chave_jogo(a), a["mercado"], a["selecao"]) in esperam}, set(cortadas))
+    if so_estas:                  # só os jogos com aposta da planilha esperando parecer
+        fila = [ks for ks in fila if any((chave_jogo(unicas[k]), unicas[k]["mercado"], unicas[k]["selecao"]) in esperam and not resumo[k].get("parecer") for k in ks)]
     n = len(fila)
     for i, ks in enumerate(fila):
         if time.monotonic() - INICIO > LIMITE_SEG:

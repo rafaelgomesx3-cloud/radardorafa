@@ -1009,6 +1009,44 @@ def anotar_pareceres(apostas):
     return n
 
 
+def sem_parecer(agora=None):
+    """Apostas da planilha que ainda esperam a IA: pendentes, antes do jogo e sem veredito."""
+    agora = agora or datetime.now(timezone.utc)
+    return [p for p in ler_planilha() if p["resultado"] == "pendente" and not p.get("veredito_ia") and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora]
+
+
+def fora_pelos_filtros(apostas, cfg):
+    """[(jogo, mercado, seleção)] que não entram na planilha com ou sem IA (sem valor em todas as contas ou contra a Pinnacle). A odd alta não conta: ela depende da análise."""
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):       # a mesma conta sai no log mais adiante
+        ficam = {id(a) for a in valor_em_todos_metodos(confirmadas_basquete(list(apostas), cfg), cfg)}
+    return {(a["jogo"], a["mercado"], a["selecao"]) for a in apostas} - {(a["jogo"], a["mercado"], a["selecao"]) for a in apostas if id(a) in ficam}
+
+
+def fechar_pareceres(r, cfg):
+    """Depois de gravar a planilha: a aposta nova que ficou sem parecer recebe na mesma rodada, em vez de esperar a revisão de 2 em 2 h."""
+    pend = sem_parecer()
+    if not pend:
+        return 0
+    import analista
+    ks = {(chave_jogo(p), p["mercado"], p["selecao"]) for p in pend}
+    parte = {"apostas": [a for a in r["apostas"] if (chave_jogo(a), a["mercado"], a["selecao"]) in ks]}
+    print(f"IA: {len(pend)} aposta(s) da planilha sem parecer, analisando agora", flush=True)
+    analista.enriquecer(parte, cfg, revisao=True, pendentes=pend, so_estas=True)
+    n = anotar_pareceres(parte["apostas"] + pend)
+    try:                          # a próxima rodada parte desta cópia: sem isto a IA analisaria de novo
+        feitas = {(a["jogo"], a["mercado"], a["selecao"]): a["analise"] for a in parte["apostas"] if (a.get("analise") or {}).get("parecer")}
+        c = json.loads(CACHE.read_text(encoding="utf-8"))
+        for a in c.get("apostas", []):
+            a["analise"] = feitas.get((a["jogo"], a["mercado"], a["selecao"]), a.get("analise"))
+        CACHE.write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
+    except (OSError, ValueError, KeyError) as e:
+        print(f"cópia da análise: {type(e).__name__}", flush=True)
+    print(f"IA: {n} parecer(es) anotado(s), {len(sem_parecer())} aposta(s) ainda sem parecer", flush=True)
+    return n
+
+
 def aposta_incoerente(a, agora=None):
     """Conferência antes de gravar: motivo se falta dado ou se ele não faz sentido; None se está tudo certo. Não é critério de valor."""
     agora = agora or datetime.now(timezone.utc)
@@ -1981,10 +2019,8 @@ if __name__ == "__main__":
             print(f"ERRO pós-escalação: {type(e).__name__} {e}", flush=True)
     elif "--analisar" in sys.argv and not r["demo"] and r["apostas"]:
         import analista
-        agora_ = datetime.now(timezone.utc)
-        pend = [p for p in ler_planilha() if p["resultado"] == "pendente" and not p.get("veredito_ia")
-                and datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) > agora_]
-        analista.enriquecer(r, cfg, revisao=sem_odds, pendentes=pend)
+        pend = sem_parecer()
+        analista.enriquecer(r, cfg, revisao=sem_odds, pendentes=pend, cortadas=fora_pelos_filtros(r["apostas"], cfg))
         print(f"Pareceres da IA anotados na planilha: {anotar_pareceres(r['apostas'] + pend)}")
         CACHE.write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"Analista: {r['analista']}")
@@ -2002,6 +2038,11 @@ if __name__ == "__main__":
         r["apostas"] = resolver_conflitos(r["apostas"], ler_planilha())
         print(f"Conflitos: {antes - len(r['apostas'])} aposta(s) contraditória(s) removida(s) (sentidos opostos no mesmo jogo)")
         print(f"Planilha: {registrar_planilha(r)} nova(s), {liquidar(cfg)} resultado(s) preenchido(s).")
+        if "--analisar" in sys.argv:
+            try:
+                fechar_pareceres(r, cfg)
+            except Exception as e:
+                print(f"ERRO pareceres da planilha: {type(e).__name__} {e}", flush=True)
         try:
             print(f"Odds altas fora: {odd_alta.liquidar()} resultado(s)")
         except Exception as e:
