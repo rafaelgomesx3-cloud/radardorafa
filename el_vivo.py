@@ -80,16 +80,16 @@ def agenda():
 
 def placar(h):
     """(minutos jogados, pontos da casa, do visitante) da resposta do site, ou None. O relógio só vale se as duas contas dele combinam: GameTime conta o jogo
-    para a frente e RemainingPartialTime o que falta do quarto."""
+    para a frente, em minutos CHEIOS ("36:00" vale de 36:00 a 36:59; visto ao vivo em 29/12/2026), e RemainingPartialTime diz os segundos que faltam do quarto."""
     try:
         seg = lambda x: int(x.split(":")[0]) * 60 + int(x.split(":")[1])
         jogado, falta = seg(h["GameTime"].strip()), seg(h["RemainingPartialTime"].strip())
         pc, pf = int(h["ScoreA"]), int(h["ScoreB"])
     except (KeyError, TypeError, ValueError, AttributeError, IndexError):
         return None
-    if jogado > TOT * 60 or min((jogado + falta) % 600, 600 - (jogado + falta) % 600) > 2:
-        return None
-    return jogado / 60, pc, pf
+    # o fim de quarto que combina com os dois; a folga cobre o site trocar o minuto alguns segundos antes ou depois
+    dec = next((q * 600 - falta for q in range(1, 5) if -5 <= q * 600 - falta - jogado <= 70), None) if 0 <= falta <= 600 and jogado <= TOT * 60 else None
+    return None if dec is None else (dec / 60, pc, pf)
 
 
 def linhas(chance, sinal):

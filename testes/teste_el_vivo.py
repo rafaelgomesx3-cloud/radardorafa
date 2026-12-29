@@ -117,6 +117,15 @@ class Euro(unittest.TestCase):
         self.volta(30)
         self.assertEqual(self.lidas, [])
 
+    def test_relogio_em_minutos_cheios(self):
+        """Respostas reais de 29/12/2026: GameTime só traz o minuto cheio."""
+        r = lambda jogo, resta: e.placar({"GameTime": jogo, "RemainingPartialTime": resta, "ScoreA": "87", "ScoreB": "101"})
+        for jogo, resta, seg in (("36:00", "03:01", 2219), ("37:00", "02:47", 2233), ("23:00", "06:22", 1418), ("27:00", "02:15", 1665), ("30:00", "10:00", 1800),
+                                 ("30:00", "00:00", 1800), ("40:00", "00:00", 2400), ("36:00", "02:58", 2222), ("00:00", "10:00", 0)):
+            self.assertAlmostEqual(r(jogo, resta)[0] * 60, seg, msg=(jogo, resta))
+        for jogo, resta in (("30:00", "04:00"), ("40:00", "05:00"), ("41:00", "03:30"), ("", "00:00"), ("35:00", "11:00")):   # não combinam, prorrogação ou vazio
+            self.assertIsNone(r(jogo, resta), (jogo, resta))
+
     def test_resultado(self):
         self.volta(30)
         g = {"played": True, "utcDate": f"{self.ini:%Y-%m-%dT%H:%M:%SZ}", "date": "", "local": {"club": {"name": CASA}, "score": 90, "partials": {}}, "road": {"club": {"name": FORA}, "score": 70, "partials": {}}}
