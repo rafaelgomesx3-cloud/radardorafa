@@ -135,6 +135,7 @@ const doEsporte = p => esporte === "Outros" ? !["Futebol", "Basquete", "Tênis"]
 const mercNome = (m, esp = esporte) => esp === "Basquete" ? ({h2h: "Vencedor", totals: "Pontos (total)"}[m] || MERC[m] || m)
   : esp === "Tênis" ? ({h2h: "Vencedor", totals: "Total de games", spreads: "Handicap de games"}[m] || m) : (MERC[m] || m);
 const minNome = p => /^\d+$/.test(String(p.minuto)) ? p.minuto + "'" : p.minuto;
+const casaNome = p => /unibet|kambi/i.test(p.casa || "") ? "" : p.casa;   // pedido do usuário (29/12/2026): esse nome não aparece no site
 const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n title='Odd anotada contra a odd justa da Pinnacle no fechamento (~10 min antes do jogo). Positivo = bateu o mercado.'>CLV</th><th class=n>Stake</th><th>IA</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>",
   aovivo: "<th>Alerta</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>Casa</th><th class=n>Odd</th><th class=n>EV</th><th class=n>Stake</th><th>Entrada</th><th>Placar</th><th>Resultado</th><th class=n>Lucro</th>"};
 const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", "A"); return !v ? "-" : v.includes("NAO") ? "NAO" : "APOSTAR"; };
@@ -187,7 +188,7 @@ function avisoPos(pr) {
   const it = p => `<br><b>${esc(p.jogo)}</b> (${hora(p.inicio)}): ${esc(p.selecao)} @ ${p.odd.toFixed(2)} · ${brl(p.stake)}`;
   const novas = abre.filter(p => p.busca === "pos_escalacao"), barr = abre.filter(p => p.ia_barrou && !novas.includes(p));
   $("#posEsc").classList.toggle("hid", !abre.length);
-  $("#posEsc").innerHTML = (novas.length ? "📋 Pós-escalação da NBA: confira se a odd ainda está na Unibet" + novas.map(p => it(p) + (p.ia_barrou ? ` · ⚠️ IA contra: ${esc(p.ia_fato)}` : "")).join("") : "")
+  $("#posEsc").innerHTML = (novas.length ? "📋 Pós-escalação da NBA: confira se a odd ainda está na sua casa" + novas.map(p => it(p) + (p.ia_barrou ? ` · ⚠️ IA contra: ${esc(p.ia_fato)}` : "")).join("") : "")
     + (barr.length ? (novas.length ? "<br><br>" : "") + "⚠️ A IA ficou contra estas apostas já anotadas" + barr.map(p => it(p) + ` · ${esc(p.ia_fato)}`).join("") : "");
 }
 async function geral() {  // total de todos os esportes, pré-jogo + ao vivo, no cabeçalho
@@ -347,7 +348,7 @@ function render() {
     // mesmo molde do pré-jogo: tipo do alerta como selo no jogo, leitura do momento ao passar o mouse
     $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${ligaTd(p)}</td>
       <td class="jg" title="${esc((p.momento || "").replace(/^Momento /, ""))}">${esc(p.jogo)}${p.tipo && p.tipo.toLowerCase() !== mercNome(p.mercado).toLowerCase() ? ` <span class="pill">${esc(p.tipo)}</span>` : ""}</td>
-      <td class="ap">${sel(p)}</td><td class="cs">${esc(p.casa)}</td>
+      <td class="ap">${sel(p)}</td><td class="cs">${esc(casaNome(p) || "—")}</td>
       <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
       <td class="en">${esc(minNome(p))}<small>${esc(p.placar_alerta)}</small></td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>${res(p)}</tr>`).join("")
       : `<tr><td colspan="12" class="mut">${fd === "hoje" ? "Nenhuma entrada ao vivo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nenhuma entrada ao vivo com esses filtros."}</td></tr>`;
@@ -355,7 +356,7 @@ function render() {
   }
   $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.inicio)}</td><td class="mut">${ligaTd(p)}</td>
     <td class="jg">${esc(p.jogo)}${p.desajustada ? ' <span class="pill">⚡ desajustada</span>' : ""}${p.busca === "pos_escalacao" ? ' <span class="pill" title="Indicada depois que saiu a escalação oficial da NBA">📋 pós-escalação</span>' : ""}</td>
-    <td class="ap">${sel(p)}</td><td class="cs">${esc(p.casa)}</td>
+    <td class="ap">${sel(p)}</td><td class="cs">${esc(casaNome(p) || "—")}</td>
     <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td>${clvTd(p)}<td class="n">${brl(p.stake)}</td>
     <td class="mut ia" title="${esc(p.modelo ? `Elo ${p.modelo.elo.join(" x ")} · saque ${p.modelo.saque.map(x => Math.round(x * 100)).join("/")}% · ${p.modelo.estilo.join(" x ")} · forma ${p.modelo.forma5.join(" / ")} · H2H ${p.modelo.h2h.geral}` : "")}">${esc(p.faixa ? p.faixa + " " + pct(p.prob, 0) : p.veredito_ia || "—")}</td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>
     <td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td>
@@ -381,7 +382,7 @@ $("#pCsv").onclick = () => {  // baixa só a planilha aberta (esporte + pré-jog
     ? ["Detectada", "Início", "Liga", "Jogo", "Mercado", "Seleção", "Casa", "Odd", "Odd justa", "EV %", "Stake R$", "IA", "Placar", "Resultado", "Lucro R$", "Lucro (unid.)", "Linha", "Odd fechamento (Pinnacle justa)", "CLV %"]
     : ["Alerta", "Liga", "Jogo", "Tipo", "Momento do jogo", "Placar no alerta", "Mercado", "Aposta", "Odd", "Odd justa", "EV %", "Stake R$", "Leitura do momento", "Placar final", "Resultado", "Lucro R$", "Lucro (unid.)", "Linha"];
   const lin = rows.map(p => (modo === "pre"
-    ? [d(p.detectada), d(p.inicio), p.liga, p.jogo, mercNome(p.mercado), p.selecao === "Draw" ? "Empate" : p.selecao, p.casa, num(p.odd), num(p.odd_justa), num(p.ev * 100), num(p.stake), p.veredito_ia || "", p.placar, p.resultado, num(p.lucro), num(p.lucro_unidade), p.extra ? "extra" : "principal", num(p.odd_fech), typeof p.clv === "number" ? num(p.clv * 100) : ""]
+    ? [d(p.detectada), d(p.inicio), p.liga, p.jogo, mercNome(p.mercado), p.selecao === "Draw" ? "Empate" : p.selecao, casaNome(p), num(p.odd), num(p.odd_justa), num(p.ev * 100), num(p.stake), p.veredito_ia || "", p.placar, p.resultado, num(p.lucro), num(p.lucro_unidade), p.extra ? "extra" : "principal", num(p.odd_fech), typeof p.clv === "number" ? num(p.clv * 100) : ""]
     : [d(p.detectada), p.liga, p.jogo, p.tipo, minNome(p), p.placar_alerta, mercNome(p.mercado), p.selecao === "Draw" ? "Empate" : p.selecao, num(p.odd), num(p.odd_justa), num(p.ev * 100), num(p.stake), p.momento, p.placar, p.resultado, num(p.lucro), num(p.lucro_unidade), p.extra ? "extra" : "principal"])
     .map(c => String(c ?? "").replace(/[;\n]/g, ",")).join(";"));
   const a = document.createElement("a");
