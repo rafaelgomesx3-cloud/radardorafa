@@ -18,6 +18,7 @@ import fotos_cantos
 import sem_preco
 
 CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False, "so_fontes_pagas": False}
+COM_AVISO = {**CFG, "canto_limite_aviso": True}   # desligado desde 29/12/2026, a pedido do usuário
 AGORA = datetime.now(timezone.utc)
 V = {"id": 7, "liga": "Brasileirão Série A", "jogo": "A x B", "inicio": AGORA.isoformat(), "per": "FIRST_HALF", "min": 39, "placar": [1, 1], "corre": True, "cantos": [3, 2], "verm": [0, 0]}
 LANCES = [("gol", 10, 0, "c"), ("gol", 20, 0, "f"), ("var", 25, 0, "c"), ("amar", 30, 0, "f")]
@@ -158,8 +159,8 @@ class Vivo(unittest.TestCase):
         K = lambda o: {"escanteios_1t": {5.5: {"Over": o, "Under": 2.0}}}
         p = cl.chance(V, "1T", None)[0]
         minima = max(1.57, 1.05 / p)
-        r = lambda o, **k: cl.rodar(k.pop("cfg", CFG), [(dict(V, **k), K(o))], lambda i: None)
-        for o, k in ((minima * .85, {}), (minima * .92, {}), (minima * .95, {"min": 42}), (minima * .95, {"verm": [1, 0]}), (minima * .95, {"placar": [3, 0]}), (minima * .95, {"min": 30}), (minima * .95, {"cfg": dict(CFG, canto_limite_aviso=False)})):
+        r = lambda o, **k: cl.rodar(k.pop("cfg", COM_AVISO), [(dict(V, **k), K(o))], lambda i: None)
+        for o, k in ((minima * .85, {}), (minima * .92, {}), (minima * .95, {"min": 42}), (minima * .95, {"verm": [1, 0]}), (minima * .95, {"placar": [3, 0]}), (minima * .95, {"min": 30}), (minima * .95, {"cfg": CFG})):
             r(o, **k)
             self.assertEqual(self.enviados, [], (o, k))
         r(minima * .95)
@@ -181,13 +182,13 @@ class Vivo(unittest.TestCase):
         cl.lances_api(7, LANCES)
         o = max(1.57, 1.05 / cl.chance(V, "1T", None)[0]) * .95
         with mock.patch.object(coletor, "_novas", lambda: False):
-            cl.rodar(CFG, [(V, {"escanteios_1t": {5.5: {"Over": o, "Under": 2.0}}})], lambda i: None)
+            cl.rodar(COM_AVISO, [(V, {"escanteios_1t": {5.5: {"Over": o, "Under": 2.0}}})], lambda i: None)
         self.assertEqual(self.enviados, [])
 
     def test_quinto_aviso_so_acompanha(self):
         cl.lances_api(7, LANCES)
         sem_preco._salvar([{"evento_id": str(i), "mercado": "totals", "tipo": "Over limite", "resultado": "pendente", "detectada": AGORA.isoformat()} for i in range(4)])
-        cl.avisar_antes(CFG, V, {"escanteios_1t": {5.5: {"Over": max(1.57, 1.05 / cl.chance(V, "1T", None)[0]) * .95}}}, None)
+        cl.avisar_antes(COM_AVISO, V, {"escanteios_1t": {5.5: {"Over": max(1.57, 1.05 / cl.chance(V, "1T", None)[0]) * .95}}}, None)
         self.assertIn("só acompanhe este", self.enviados[0])
 
     def test_revisao_avisa_e_nao_desliga(self):

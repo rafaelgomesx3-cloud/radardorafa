@@ -1662,6 +1662,7 @@ def odd_de_entrada(p, minimo=.03, margem=1.08):
 def _janela_limite(cfg, d, fav, avisados):
     """Aviso de JANELA de over limite (aprovado pelo usuário em 28/12/2026: é o mercado preferido dele, e a odd de valor quase não aparece na hora).
     O jogo está na faixa (15-33' ou 70-80') com pressão ou contexto: sai a odd mínima, sem valor confirmado; a pessoa espera o preço. Só no modelo de 30/12.
+    DESLIGADO em 29/12/2026 (janela_limite: false; usuário: "não quero aviso e alerta, sem poluição"): só sai o alerta de verdade.
     Um por jogo e tempo, em planilha própria (sem_preco.py). Precisa de pressão comum (4+ chutes ou 2+ no gol) ou do favorito perdendo.
     FILTRO (pedido do usuário, 28/12/2026: "muita exposição de capital, mas não perder oportunidades"): só avisa quando a odd lida está a até 12% da mínima
     (janela_folga); longe disso não há oportunidade, e o jogo é olhado de novo a cada volta. Medido na Unibet (backtest/janela_filtro.py, 831 jogos): de 928

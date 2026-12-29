@@ -11,7 +11,8 @@ import bot
 import coletor
 import sem_preco
 
-CFG = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
+REAL = json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))
+CFG = {**REAL, "janela_limite": True}   # o aviso está desligado desde 29/12/2026; o código fica testado
 COMUM = {"minutos": 10, "verm_c": 0, "verm_f": 0, "chutes_c": 3, "chutes_f": 1, "gol_c": 1, "gol_f": 1, "cantos_c": 0, "cantos_f": 0}
 FORTE, FRIO = dict(COMUM, chutes_c=5), dict(COMUM, chutes_c=1, chutes_f=0, gol_c=0, gol_f=0)
 
@@ -51,6 +52,17 @@ class Janela(unittest.TestCase):
         self.assertFalse({"odd", "stake", "ev"} & set(p))
         self.assertEqual(self.rodar(minuto=20, placar=(0, 0)), 1)
         self.assertIn("SÓ NO 1º TEMPO", self.msgs[1][1])
+
+    def test_so_o_alerta_de_verdade(self):
+        """Over limite do 2º tempo, a entrada principal do usuário: nada antes da odd de valor; quando ela chega, um alerta só."""
+        av = []
+        alerta = lambda: self.rodar(av=av, cfg=REAL, f=lambda c, d, f, a: aovivo._sem_pinnacle(c, d, f, {}, a))
+        with mock.patch.object(aovivo, "quase"):
+            self.assertEqual((alerta(), self.rodar(av=av, cfg=REAL), self.rodar(minuto=20, placar=(0, 0), cfg=REAL)), ([], 0, 0))   # 2.20, abaixo da mínima
+            self.K["gols"][2.5] = {"Over": 2.5, "Under": 1.55}
+            (a, _), = alerta()
+            self.assertEqual((a["selecao"], a["odd"]), ("Over 2.5", 2.5))
+            self.assertEqual((alerta(), self.rodar(av=av, cfg=REAL), self.msgs), ([], 0, []))
 
     def test_um_por_tempo(self):
         av = []
