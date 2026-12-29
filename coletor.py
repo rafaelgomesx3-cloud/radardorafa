@@ -266,7 +266,7 @@ def avisar_pausa():
 
 
 def _abrir(url, timeout, f):
-    if url.startswith((PIN, KAMBI)) and _novas():
+    if url.startswith((PIN, KAMBI)) and (n := _novas()) and not n.direta(url):
         raise EmDescanso("fonte direta desligada")  # última trava: nem por engano
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         d = json.load(r)
@@ -306,19 +306,19 @@ def _tentar_410(url, timeout, f, est, c):
     return None
 
 
-def _novas():
-    """fontes.py com o modelo de 30/12 ligado ("fontes_diretas": false), ou None."""
+def _novas(basquete=False):
+    """fontes.py com o modelo de 30/12 ligado ("fontes_diretas": false), ou None. basquete=True: a pergunta é sobre o basquete, que pode seguir no modelo atual."""
     import fontes
-    return fontes if fontes.LIGADO[0] else None
+    return fontes if fontes.LIGADO[0] and not (basquete and fontes.BASQ_ATUAL[0]) else None
 
 
 def casa_ao_vivo(basquete=False):
     """De onde vem a odd ao vivo. O API-Football não diz de qual casa é."""
-    return "Unibet (Kambi)" if not _novas() else "BetRivers (confira na sua casa)" if basquete else "API-Football (confira na sua casa)"
+    return "Unibet (Kambi)" if not _novas(basquete) else "BetRivers (confira na sua casa)" if basquete else "API-Football (confira na sua casa)"
 
 
 def _json(url, timeout=25):
-    if url.startswith((PIN, KAMBI)) and (f := _novas()):  # nada sai para a Unibet nem para a Pinnacle
+    if url.startswith((PIN, KAMBI)) and (f := _novas()) and not f.direta(url):  # nada sai para a Unibet nem para a Pinnacle
         if url not in LIDAS:
             d = f.responder(url)
             QUANDO[url] = time.monotonic()
@@ -395,6 +395,8 @@ def _contar(url, f, est, c, d):
     c["ok"] += 1
     if f == "Unibet (Kambi)":
         try:
+            if n := _novas():
+                n.anotar_basquete(url, d)
             somar("tipos", tipo_consulta(url, d))
         except Exception:
             pass  # a contagem nunca atrapalha a leitura
@@ -437,7 +439,7 @@ LIDAS_PIN = {}  # liga -> (relógio, jogos) da última leitura, para os favorito
 
 def pinnacle(liga_id):
     """{matchupId: {casa, fora, inicio, h2h:{home,draw,away}, totals:{linha:{over,under}}}} (só linhas principais)."""
-    if f := _novas():
+    if f := _novas(liga_id in {l[1] for l in LIGAS_BASQ}):
         return f.pinnacle(liga_id)
     jogos, filhos = {}, {}
     ms = _json(f"{PIN}/leagues/{liga_id}/matchups")
@@ -548,16 +550,16 @@ def _no_lote(i):
     return bool(x) and time.monotonic() - x[0] <= LOTE_VALE
 
 
-def _lote_ligado(cfg):
-    return LOTE[0] and PRE[0] and cfg.get("lote_unibet", True) and not _novas() and not pausa_unibet()
+def _lote_ligado(cfg, basquete=False):
+    return LOTE[0] and PRE[0] and cfg.get("lote_unibet", True) and not _novas(basquete) and not pausa_unibet()
 
 
 def adiantar_odds(cfg, eventos):
     """Lê de uma vez as odds dos primeiros jogos de eventos, do mesmo esporte (até lote_unibet_max); kambi_ofertas usa o que veio."""
-    if not _lote_ligado(cfg):
-        return
     ids, esporte = [], None
     for e in eventos:
+        if not _lote_ligado(cfg, _esporte(e) == "basquete"):
+            return
         if str(e["id"]) in ids or _no_lote(e["id"]):
             continue
         if ids and _esporte(e) != esporte:
@@ -590,7 +592,7 @@ def adiantar_odds(cfg, eventos):
 
 def kambi_ofertas(evento, url=None):
     """Odds da Kambi por mercado: h2h, totals (gols), chutes_gol, finalizacoes (jogo e por time)."""
-    if not url and (f := _novas()):
+    if not url and (f := _novas(_esporte(evento) == "basquete")):
         return f.ofertas(evento)
     pronto = _no_lote(evento["id"])
     lido = _LOTE.pop(str(evento["id"]), None)
@@ -1082,7 +1084,7 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             if nome in PERFIL_BASQ and pj and not coberto:
                 linha_pre.guardar(ke["id"], ini, pj["spreads"])  # o monitor ao vivo usa na projeção do handicap
             try:
-                if not _no_lote(ke["id"]) and _lote_ligado(cfg):
+                if not _no_lote(ke["id"]) and _lote_ligado(cfg, esporte == "Basquete"):
                     adiantar_odds(cfg, a_ler(i_liga, kev[n_ke:]))
                 of = kambi_ofertas(ke)
                 time.sleep(0.15)
@@ -1419,7 +1421,9 @@ def conferir_kambi(apostas):
             continue
         if eid not in cache:
             try:
-                cache[eid] = kambi_ofertas({"id": eid[1:], "homeName": p["casa_time"], "awayName": p["fora_time"]})
+                if p.get("esporte") == "Basquete" and (n := _novas()):
+                    n.JOGOS_BASQ.add(eid[1:])                    # a lista do dia pode ter sido lida por outro programa
+                cache[eid] = kambi_ofertas({"id": eid[1:], "homeName": p["casa_time"], "awayName": p["fora_time"], "sport": "BASKETBALL" if p.get("esporte") == "Basquete" else ""})
                 time.sleep(0.15)
             except Exception as e:  # só 404 quer dizer que o evento saiu do ar; falha de rede ou descanso não é "odd sumiu"
                 cache[eid] = None if getattr(e, "code", None) == 404 else False

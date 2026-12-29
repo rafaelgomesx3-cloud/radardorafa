@@ -17,7 +17,7 @@ import fontes
 import fotos_cantos
 import sem_preco
 
-CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False}
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False}
 AGORA = datetime.now(timezone.utc)
 V = {"id": 7, "liga": "Brasileirão Série A", "jogo": "A x B", "inicio": AGORA.isoformat(), "per": "FIRST_HALF", "min": 39, "placar": [1, 1], "corre": True, "cantos": [3, 2], "verm": [0, 0]}
 LANCES = [("gol", 10, 0, "c"), ("gol", 20, 0, "f"), ("var", 25, 0, "c"), ("amar", 30, 0, "f")]

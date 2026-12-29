@@ -510,7 +510,7 @@ def pos_escalacao(cfg, espera=time.sleep, relogio=lambda: datetime.now(timezone.
     import coletor
     ini = lambda e: datetime.fromisoformat(e["start"].replace("Z", "+00:00"))
     minutos = lambda e: (ini(e) - relogio()).total_seconds() / 60
-    novas = coletor._novas()  # modelo de 30/12: a leitura paga só sai depois da escalação (nba_pre.py)
+    novas = coletor._novas(basquete=True)  # modelo de 30/12: a leitura paga só sai depois da escalação (nba_pre.py)
     if novas:
         import nba_pre
         sk = "basketball_nba"
@@ -1899,7 +1899,7 @@ if __name__ == "__main__":
                     fresco = oddspapi.Fresco(cfg, completa=not sem_odds)
                 except Exception as e:
                     print(f"ERRO preço de agora: {type(e).__name__} {e}", flush=True)
-            if fontes.LIGADO[0]:
+            if fontes.LIGADO[0] and not fontes.BASQ_ATUAL[0]:
                 import nba_pre
                 nba_pre.MODO[0] = "busca" if "--analisar" in sys.argv and not so_jogos else None
             if so_jogos:

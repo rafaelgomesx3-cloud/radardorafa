@@ -35,7 +35,7 @@ class Pre(unittest.TestCase):
         self.addCleanup(n._AGENDA.clear)
         self.addCleanup(n.MODO.__setitem__, 0, None)
         self.addCleanup(fontes.LIGADO.__setitem__, 0, False)
-        self.cfg = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False}
+        self.cfg = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False}
         fontes.ligar(self.cfg)
         self.t, self.pedidos, self.resta = NOITE - timedelta(minutes=20), [], "70"
         self.jogos = [ev("a1f", NOITE), ev("b2e", NOITE + timedelta(minutes=10), "Los Angeles Clippers", "Los Angeles Lakers"), ev("c3d", NOITE + timedelta(hours=1), "Miami Heat", "Utah Jazz"),

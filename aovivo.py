@@ -31,6 +31,7 @@ import coletor
 import contexto
 import cs2
 import economia
+import el_gatilho
 import espn
 import escanteio_time
 import ferias
@@ -46,6 +47,7 @@ import posse
 import sincronia
 import sem_preco
 import sombra_espn
+import sombra_nba
 import fonte_stats
 import gols_fontes
 import turno
@@ -2151,7 +2153,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, sem_preco.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, sem_preco.ARQ, sombra_nba.ARQ, el_gatilho.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -2331,6 +2333,10 @@ def horas_nba(agora):
         import analista
         from datetime import timedelta
         novas = coletor._novas()
+        if novas and novas.BASQ_ATUAL[0]:  # basquete no modelo atual, sem ESPN: a agenda da Unibet, que já é lida a cada 3 h
+            coletor.jogo_perto("basketball/nba")
+            _NBA_HORAS["h"] = list(coletor._COM_JOGO.get("basketball/nba", (0, []))[1])
+            return _NBA_HORAS["h"]
         _NBA_HORAS["h"] = [j["datetime"] for j in novas._nba() if j.get("datetime")] if novas else analista.jogos_nba(agora - timedelta(hours=9))
     return _NBA_HORAS["h"]
 
@@ -2557,6 +2563,8 @@ def main(minutos):
                     liquidar_av(barradas.ARQ)
                     canto_limite.liquidar()
                     sem_preco.liquidar()
+                    liquidar_av(sombra_nba.ARQ)
+                    liquidar_av(el_gatilho.ARQ)
                     placa.liquidar()
                 except Exception as ex:
                     print(f"quase: {ex}", flush=True)
@@ -2700,6 +2708,7 @@ def main(minutos):
             canto_limite.marcar(despachar(cfg, cantos, avisados))
         except Exception as ex:
             print(f"canto limite (alerta): {ex}", flush=True)
+        sombra_nba.rodar(cfg)  # modelo novo da NBA: só anota
         cs2.em_paralelo(cfg)  # modo oculto: só anota
         coletor.LIDAS.clear()
         if not pressa:

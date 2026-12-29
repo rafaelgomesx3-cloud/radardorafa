@@ -186,9 +186,11 @@ def main(agora=None):
         return print("conferência já aprovada nesta pausa")
     import aviso_dono
     import bot
+    import fontes
     bot.carregar_config()
     res = conferir(d.get("itens"))
-    passou = "--liberar" in sys.argv or all(res[n]["ok"] for n, _, obrig in ITENS if obrig)
+    solto = "balldontlie" if fontes.BASQ_ATUAL[0] else None   # com o basquete no modelo atual ela só alimenta o modelo que anota: não segura a volta
+    passou = "--liberar" in sys.argv or all(res[n]["ok"] for n, _, obrig in ITENS if obrig and n != solto)
     falhas = sorted(n for n in res if not res[n]["ok"])
     novo = {"ok": passou, "em": agora.isoformat(timespec="seconds"), "itens": res, "avisado": d.get("avisado")}
     marca = "ok" if passou else "|".join(falhas)

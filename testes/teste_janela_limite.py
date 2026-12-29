@@ -23,7 +23,7 @@ class Janela(unittest.TestCase):
         self.msgs, self.novas, self.apostas, self.nec = [], True, [], None
         self.K = {"gols": {x + .5: {"Over": 2.2, "Under": 1.65} for x in range(4)}, "gols_1t": {x + .5: {"Over": 2.0, "Under": 1.75} for x in range(4)}}
         for m in (mock.patch.object(sem_preco, "ARQ", Path(t.name) / "sp.json"), mock.patch.object(bot, "enviar", lambda c, l, push=None: self.msgs.append((push, "\n".join(x for x, _ in l)))),
-                  mock.patch.object(coletor, "_novas", lambda: self.novas), mock.patch.object(bot, "ler_planilha", lambda: self.apostas), mock.patch.object(aovivo, "_ler", lambda a, p: p),
+                  mock.patch.object(coletor, "_novas", lambda basquete=False: self.novas), mock.patch.object(bot, "ler_planilha", lambda: self.apostas), mock.patch.object(aovivo, "_ler", lambda a, p: p),
                   mock.patch.object(aovivo.contexto, "necessidade", lambda *a: self.nec), mock.patch.object(aovivo, "kambi_totais_ao_vivo", lambda i: self.K)):
             m.start()
             self.addCleanup(m.stop)

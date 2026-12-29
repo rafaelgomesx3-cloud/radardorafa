@@ -1,4 +1,4 @@
-"""NBA: pontos de um time só alerta Over dos 24 aos 44 min (o resto fica anotado); total e handicap seguem o jogo todo; estrela nos lados que se provaram."""
+"""NBA: pontos de um time só alerta Over dos 36 aos 44 min (o resto fica anotado); total e handicap seguem o jogo todo; estrela nos lados que se provaram."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import unittest
@@ -20,7 +20,7 @@ CASA, FORA = "Boston Celtics", "Miami Heat"
 class Janela(unittest.TestCase):
     def test_limites(self):
         f = lambda d, lado="Over", merc="pontos_time", liga="nba", cfg=CFG: n.fora_da_janela(cfg, liga, d, merc, lado)
-        self.assertEqual([f(d) for d in (6, 23.9, 23.99, 24, 36, 44, 44.1, 47)], [True, True, False, False, False, False, True, True])
+        self.assertEqual([f(d) for d in (6, 24, 35.9, 35.99, 36, 44, 44.1, 47)], [True, True, True, False, False, False, True, True])
         self.assertTrue(f(38, "Under"))
         self.assertFalse(f(10, merc="totals") or f(10, "home", "spreads") or f(10, "Under", "totals"))   # seguem o jogo todo
         self.assertFalse(f(10, liga="euroleague") or f(10, cfg=dict(CFG, nba_time_over=None)))            # não medida / desligada
@@ -52,7 +52,7 @@ class Janela(unittest.TestCase):
         self.assertNotIn("pontos_time", al)
         self.assertIn(("pontos_time", n.FILTRO_JANELA), qu)           # e o do time fica anotado
         al, _ = self.rodar(26, 62, 58)
-        self.assertEqual({"totals", "pontos_time"}, set(al))
+        self.assertEqual({"totals"}, set(al))                         # dos 24 aos 35 o de um time só fica anotado
         self.assertFalse([t for ls in al.values() for t in ls if t.startswith("⭐")])
         al, _ = self.rodar(38, 88, 84)
         self.assertEqual({"totals", "pontos_time"}, set(al))

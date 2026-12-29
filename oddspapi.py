@@ -108,6 +108,12 @@ def _uso(d, agora):
     return d["uso"]
 
 
+def _vale(sport_key):
+    """No modelo de 30/12 só o basquete usa a cópia da Pinnacle direta; o preço do futebol já vem do API-Football."""
+    import coletor
+    return coletor._novas(sport_key.startswith("basketball")) is None
+
+
 class Fresco:
     """Preço de agora da Pinnacle para coletor.buscar_gratis: 1 consulta por até 5 ligas com jogo na janela."""
 
@@ -128,7 +134,7 @@ class Fresco:
 
     def liga(self, sport_key, proximas):
         """{id do jogo na Pinnacle: mercados} da liga, ou {} (vale a cópia)."""
-        if not self.ligado or sport_key not in IDS:
+        if not self.ligado or sport_key not in IDS or not _vale(sport_key):
             return {}
         if sport_key in self.ligas:
             return self.ligas[sport_key]
@@ -136,7 +142,7 @@ class Fresco:
             return {}
         grupo = [sport_key]
         for sk in proximas:
-            if sk in IDS and sk not in self.ligas and sk not in grupo:
+            if sk in IDS and _vale(sk) and sk not in self.ligas and sk not in grupo:
                 grupo.append(sk)
             if len(grupo) == 5:
                 break
@@ -261,7 +267,7 @@ def conferir(cfg, plan, pin_id, agora=None):
     if not cfg.get("oddspapi_conferir") or not os.environ.get("ODDSPAPI_KEY", "").strip():
         return "desligada"
     d = ler()
-    novas = [p for p in plan if p["resultado"] == "pendente" and p.get("sport_key") in IDS and p["mercado"] in coletor.MERCADOS_FECH
+    novas = [p for p in plan if p["resultado"] == "pendente" and p.get("sport_key") in IDS and _vale(p["sport_key"]) and p["mercado"] in coletor.MERCADOS_FECH
              and not p.get("versao_modelo") and p.get("preco_pin") != "agora" and p["evento_id"] in pin_id and chave(p) not in d["apostas"] and _ini(p["inicio"]) > agora
              and agora - _ini(p.get("registrada") or p["detectada"]) <= timedelta(minutes=15)]
     if not novas:

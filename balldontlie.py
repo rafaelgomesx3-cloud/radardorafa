@@ -199,12 +199,12 @@ def lados(p, agora=None):
 
 def avisar(enviar):
     """Avisa quando ela para (chave recusada na hora; outras falhas, na 3ª seguida) e quando volta. Só no monitor."""
-    nova = coletor._novas()
+    nova, atual = coletor._novas(), not coletor._novas(basquete=True)
     parou = _EST["seguidas"] >= 3 or _EST["motivo"] in ("HTTP 401", "HTTP 403")
     if parou and not _EST["avisado"]:
         dica = " Confira a chave BALLDONTLIE_KEY no GitHub." if _EST["motivo"] in ("HTTP 401", "HTTP 403") else ""
         enviar("balldontlie parou de responder", f"Motivo: {_EST['motivo']}.{dica} " + (
-            "A NBA ao vivo (placar e odds) e os desfalques ficam parados até ela voltar; os resultados saem pelo OddsPapi." if nova else "Os resultados da NBA saem pela ESPN até ela voltar."))
+            "O teste do modelo novo da NBA fica parado até ela voltar; os alertas da NBA seguem normais e os resultados saem pelo OddsPapi." if nova and atual else "A NBA ao vivo (placar e odds) e os desfalques ficam parados até ela voltar; os resultados saem pelo OddsPapi." if nova else "Os resultados da NBA saem pela ESPN até ela voltar."))
         _EST["avisado"] = True
     elif _EST["avisado"] and not _EST["seguidas"]:
         enviar("balldontlie voltou", "NBA normalizada.")

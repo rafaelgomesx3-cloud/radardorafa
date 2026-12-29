@@ -28,6 +28,7 @@ import linha_pre
 import projecao as proj_sombra
 import revisao
 import economia
+import el_gatilho
 import espn
 import sincronia
 import sombra_espn
@@ -47,7 +48,7 @@ from pathlib import Path
 PLAN_QUASE = Path(__file__).resolve().parent / "dados" / "planilha_quase.json"  # EV+ barradas por UM filtro (não vão ao Telegram)
 
 
-FILTRO_JANELA = "pontos de um time: só Over, dos 24 aos 44 min"
+FILTRO_JANELA = "pontos de um time: só Over, fora da janela de minutos"
 
 
 def dentro(cfg, chave, liga, dec):
@@ -57,7 +58,8 @@ def dentro(cfg, chave, liga, dec):
 
 
 def fora_da_janela(cfg, liga, dec, merc, lado):
-    """Pontos de um time na NBA: só o Over dos 24 aos 44 min deu lucro em 742 jogos com a odd real (backtest/basquete_odd_real.py). O resto é só anotado."""
+    """Pontos de um time na NBA: só o Over, na janela nba_time_over. Contra a Pinnacle ao vivo, dos 36 aos 44 min: dos 24 aos 35 não deu lucro e tomava a vaga do
+    total de pontos (742 jogos com odd real, backtest/nba_ajustes_atual.py; ok do usuário em 29/12/2026). Pela nossa conta, dos 24 aos 44. O resto é só anotado."""
     d = dentro(cfg, "nba_time_over", liga, dec)
     return merc == "pontos_time" and d is not None and not (d and lado == "Over")
 
@@ -86,7 +88,7 @@ def destaque(cfg, liga, dec, merc, lado, hcp):
     """Frase da estrela nos lados que repetiram o lucro nas duas metades dos jogos: Over dos 36 aos 44 min e handicap de quem dá pontos desde os 24."""
     if merc in ("totals", "pontos_time") and lado == "Over" and dentro(cfg, "nba_janela", liga, dec):
         return "⭐ Over no início do último quarto: a melhor janela no histórico"
-    if merc == "spreads" and hcp < 0 and dentro(cfg, "nba_time_over", liga, dec):
+    if merc == "spreads" and hcp < 0 and dentro(cfg, "nba_destaque_hcp", liga, dec):
         return "⭐ Handicap de quem dá pontos no 2º tempo: o melhor lado no histórico"
     return None
 
@@ -101,7 +103,7 @@ def _ao_vivo():
 
 def quase(avisados, chave, linha, motivo):
     """Registra uma quase entrada (para calibrar os filtros no fim do teste)."""
-    if avisados is barradas.AVISADOS:
+    if avisados is barradas.AVISADOS or avisados is SOMBRA_AVISADOS:
         return  # preço velho: não serve para calibrar os outros filtros
     k = "q|" + chave
     if k in avisados:
@@ -114,6 +116,7 @@ def quase(avisados, chave, linha, motivo):
 
 
 
+SOMBRA_AVISADOS = []  # o modelo novo rodando só para anotar (sombra_nba.py)
 PRE_TOTAL = {}  # evento Kambi -> linha de total do 1º momento visto (expectativa de pontos)
 
 
@@ -343,7 +346,7 @@ def _nossa(cfg, e, of, dec, pc, pf, QM, TOT):
     return P
 
 
-def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento_txt):
+def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento_txt, enviar=None):
     """Pontos de um time, só Over, dos 24 aos 44 min. Nenhuma fonte traz essa odd: a linha da casa sai do total e do handicap dela, e o alerta diz a
     odd mínima. Um por jogo, no time com mais valor. Um erro aqui não derruba os outros alertas."""
     try:
@@ -370,7 +373,7 @@ def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento
         reg = {"inicio": e["start"], "esporte": "Basquete", "liga": nome_liga, "sport_key": sk, "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}", "casa_time": e["homeName"],
                "fora_time": e["awayName"], "tipo": "Pontos do time", "mercado": "pontos_time", "selecao": f"{nome} Over {linha:g}", "prob": round(p, 3), "odd_minima": round(max(1.5, m), 2),
                "minuto": round(dec, 1), "placar_alerta": f"{pc} x {pf}", "projecao": round(centro, 1)}
-        return sem_preco.enviar(cfg, reg, [("", False), (f"🔴 🏀 Pontos do time, SEM PREÇO · {bot.com_bandeira(nome_liga, sk)}", True), (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
+        return (enviar or sem_preco.enviar)(cfg, reg, [("", False), (f"🔴 🏀 Pontos do time, SEM PREÇO · {bot.com_bandeira(nome_liga, sk)}", True), (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
                                            (f"➡️ {nome} Over {linha:g} pontos: entre só com odd {max(1.5, m):.2f} ou maior", True),
                                            ("Se a sua casa tiver outra linha: " + ", ".join(f"Over {l:g} com {o:.2f}+" for l, o in outras if o <= cfg.get("odd_maxima", 3.5)), False),
                                            (f"📌 projeção {nome} {centro:.0f} pontos; chance {p:.0%}", False)])
@@ -379,31 +382,35 @@ def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento
         return False
 
 
-def checar(cfg, avisados, por_jogo, liga="nba"):
+def checar(cfg, avisados, por_jogo, liga="nba", sombra_de=None):
+    """sombra_de = fontes.py: roda a regra do modelo novo sem alertar nem mexer no ritmo, na economia ou nas anotações do monitor (sombra_nba.py)."""
     pin_id, kambi_url, QM, NOME, SK = LIGAS_AV[liga]
     if liga == "nba":
         pin_id, kambi_url = LIGA_PIN, KAMBI_NBA  # permite trocar nos testes
     TOT = 4 * QM
-    novas = coletor._novas()  # modelo de 30/12: preço justo pela nossa conta, sem Pinnacle
+    novas = sombra_de or coletor._novas(basquete=True)  # modelo de 30/12: preço justo pela nossa conta, sem Pinnacle
     if novas and liga != "nba":
         el_vivo.checar(cfg)      # sem odds em fonte nenhuma: alerta com a odd mínima
         return []
-    if sincronia.lista_vazia(kambi_url) or agenda.pular_basquete(cfg, f"basketball/{liga}"):
-        return []
-    if economia.pula_basquete(cfg, liga):
-        _sem_ler(liga, TOT)
-        return []
-    economia.antes(cfg, liga)  # modo sombra: só anota se esta leitura seria dispensável
-    try:
-        evs = coletor._json(kambi_url).get("events", [])
-        economia.depois(liga, evs)
-        economia.leu_basquete(liga, evs)
-        _ULTIMA[liga] = evs
-        sincronia.anotar_lista(kambi_url, bool(evs))
-        agenda.anotar(f"basketball/{liga}", bool(evs))
-    except Exception:
-        coletor.RITMO["falha"] = True
-        return []
+    if sombra_de:
+        evs = sombra_de.responder(kambi_url)["events"]
+    else:
+        if sincronia.lista_vazia(kambi_url) or agenda.pular_basquete(cfg, f"basketball/{liga}"):
+            return []
+        if economia.pula_basquete(cfg, liga):
+            _sem_ler(liga, TOT)
+            return []
+        economia.antes(cfg, liga)  # modo sombra: só anota se esta leitura seria dispensável
+        try:
+            evs = coletor._json(kambi_url).get("events", [])
+            economia.depois(liga, evs)
+            economia.leu_basquete(liga, evs)
+            _ULTIMA[liga] = evs
+            sincronia.anotar_lista(kambi_url, bool(evs))
+            agenda.anotar(f"basketball/{liga}", bool(evs))
+        except Exception:
+            coletor.RITMO["falha"] = True
+            return []
     if not evs:
         return []
     try:
@@ -432,8 +439,9 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if str(clock.get("periodId", "")).upper().startswith("OVERTIME") or dec > TOT:
             continue
         if dec > 0 and reto:
-            coletor.RITMO["jogos"] += 1
-            turno.basquete(e["id"], dec, clock.get("running"), TOT)
+            if not sombra_de:
+                coletor.RITMO["jogos"] += 1
+                turno.basquete(e["id"], dec, clock.get("running"), TOT)
             PLACARES.setdefault(e["id"], []).append((dec, pc - pf))
             PONTOS.setdefault(e["id"], []).append((dec, pc, pf))
         restante, q = TOT - dec, min(int(dec // QM) + 1, 4)
@@ -479,14 +487,15 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
                 ofertas[e["id"]] = coletor.kambi_ofertas(e, sincronia.url_jogo(e["id"]))
             of = ofertas[e["id"]]
         except Exception:
-            coletor.RITMO["falha"] = True
+            coletor.RITMO["falha"] |= not sombra_de
             continue
         if novas:
             idade_p, pin[NOSSA] = 0.0, _nossa(cfg, e, of, dec, pc, pf, QM, TOT)
         elif not reto:  # a idade que vale é a diferença entre os dois preços comparados: Pinnacle x a leitura deste jogo na Unibet
             idade_p = sincronia.diferenca("Basquete", sincronia.url_jogo(e["id"]))
-        linhas_nba.anotar(cfg, e, NOME, dec, parado, (pc, pf), perto if reto else pin[chave_pin], of, idade_p, "perto" if reto else "copia")  # só guarda
-        avisados, por_jogo, alertas = reais if coletor.preco_fresco(cfg, idade_p, "basquete, de perto" if reto else "basquete") else sombra
+        if not sombra_de:
+            linhas_nba.anotar(cfg, e, NOME, dec, parado, (pc, pf), perto if reto else pin[chave_pin], of, idade_p, "perto" if reto else "copia")  # só guarda
+        avisados, por_jogo, alertas = reais if sombra_de or coletor.preco_fresco(cfg, idade_p, "basquete, de perto" if reto else "basquete") else sombra
         if por_jogo.get(e["id"], 0) >= 2:
             continue
         if reto:
@@ -499,11 +508,13 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         if e["id"] not in PRE_TOTAL and tot_pin:
             PRE_TOTAL[e["id"]] = tot_pin  # linha do 1º momento visto = expectativa de pontos
         try:
-            esp = None if liga != "nba" or novas else fonte_nba.ler(cfg, e, dec, pc, pf) if fonte_nba.ligado(cfg) else _espn(e)
+            esp = None if liga != "nba" or novas or espn.desligada() else fonte_nba.ler(cfg, e, dec, pc, pf) if fonte_nba.ligado(cfg) else _espn(e)
         except Exception:
             esp = None
         if esp and esp.get("linha_pre"):
             LINHA_PRE[e["id"]] = esp["linha_pre"]
+        if liga == "nba" and not novas and espn.desligada() and LINHA_PRE.get(e["id"]) is None:
+            LINHA_PRE[e["id"]] = linha_pre.pinnacle(e["id"])  # sem a ESPN: o handicap da Pinnacle guardado nas buscas do pré-jogo
         if not esp and liga == "nba":
             esp = _pelo_placar(e["id"], dec)
         fn_nec = contexto.necessidade_nba if liga == "nba" else contexto.necessidade_euroleague
@@ -564,9 +575,12 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             base_perfil = "ritmo do jogo + linha pré-jogo"
         proj_nova = proj_sombra.nova(cfg, pc, pf, restante, TOT, rh, ra, esperado)  # vale nas apostas de pontos
         pre, fonte = ((esp or {}).get("linha_pre"), linha_pre.PINNACLE) if liga == "nba" else linha_pre.euroleague(e["id"], e["homeName"], e["awayName"])
-        pre = LINHA_PRE.get(e["id"]) if novas else pre
+        pre = LINHA_PRE.get(e["id"]) if liga == "nba" and (novas or espn.desligada()) else pre
         proj_res = proj_sombra.resultado(cfg, pc, pf, restante, TOT, pre, proj_nova or (proj_h, proj_a))  # vencedor e handicap
-        odd_propria.basquete(cfg, e, NOME, dec, (pc, pf), TOT, P, of, idade_p, proj_nova, proj_res)  # sombra: só anota
+        if not sombra_de:
+            odd_propria.basquete(cfg, e, NOME, dec, (pc, pf), TOT, P, of, idade_p, proj_nova, proj_res)  # sombra: só anota
+            if liga == "euroleague":
+                el_gatilho.olhar(cfg, e, dec, (pc, pf), of, proj_nova, proj_res)  # só anota
         fortes = []
         for nome, lado in ((e["homeName"], "casa"), (e["awayName"], "fora")):
             try:
@@ -578,8 +592,8 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         # ---- REMONTADA: handicap (ou vencedor), sem o filtro da projeção (ela sempre fica contra quem está atrás); stake mínimo
         rem = remontada(cfg, e["id"], dec, pc - pf, TOT, esp)
         if novas:
-            _time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, proj_nova, TOT, momento_txt)
-        elif liga == "nba" and not fonte_nba.ligado(cfg):
+            _time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, proj_nova, TOT, momento_txt, cfg.get("_so_anota"))
+        elif liga == "nba" and not fonte_nba.ligado(cfg) and not espn.desligada():
             _sombra(cfg, e["id"], dec, pc - pf, TOT, esp, rem, cands)
         n_rem = nec.get(rem[0]) if rem else None
         chave_rem = f"nba|{e['id']}|remontada"
@@ -745,7 +759,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
         for reg, _ in reais[2]:
             reg["conta_propria"] = True  # para comparar com os alertas de antes, confirmados pela Pinnacle
         com = [reg for reg, _ in reais[2] if reg.get("filtro_nba")]
-        k = com and revisao.rever(_ao_vivo(), "filtro_nba", "NBA ao vivo", cfg.get("nba_filtro_rever", 100))
+        k = com and not sombra_de and revisao.rever(_ao_vivo(), "filtro_nba", "NBA ao vivo", cfg.get("nba_filtro_rever", 100))
         if k:
             com[0]["filtro_nba_revisto"] = k
     return reais[2]

@@ -14,6 +14,10 @@ import nba_pre
 import ponte
 
 LIGADO = [False]
+# BASQUETE NO MODELO ATUAL (pedido do usuário, 29/12/2026; config "basquete_atual"): NBA e EuroLeague seguem com a Unibet contra a Pinnacle, no pré e ao vivo, porque a regra
+# atual dá lucro e o modelo novo ainda não provou ser melhor. O resto (futebol, tênis, ESPN) segue o modelo novo. O modelo novo da NBA só anota (sombra_nba.py).
+BASQ_ATUAL = [False]
+JOGOS_BASQ = set()                # ids da Unibet que são jogos de basquete: só eles podem ser lidos direto
 VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 28, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
 _COPIA = {}                       # chave -> (relógio, dado)
 SK_PIN = {l[1]: l[3] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
@@ -30,13 +34,42 @@ class Odd(float):
 
 def ligar(cfg):
     LIGADO[0] = cfg.get("fontes_diretas", True) is False
+    BASQ_ATUAL[0] = LIGADO[0] and bool(cfg.get("basquete_atual", False))
     if LIGADO[0]:
         balldontlie.POR_MINUTO = cfg.get("balldontlie_por_minuto", 5)  # teste de 7 dias: 5; plano pago: 600
         # NBA com a bola rolando: 4% rende mais que 6% e dá 30% mais apostas em 742 jogos (backtest/margem_basquete.py; ok do usuário em 28/12/2026)
         cfg["tenis_ativo"] = bool(cfg.get("tenis_ativo_novo", False))  # odds do tênis só vinham da Unibet e da Pinnacle: em pausa
-        cfg["nba_ev_rolando"] = cfg.get("nba_ev_rolando_novo", 0.04)
         # os créditos grátis são todos do pré-jogo do basquete (nba_pre.py): nenhum outro programa gasta
-        cfg.update(lote_ativo=False, acompanhar_ativo=False, aovivo_confirma_dia=0, oddspapi_preco_agora=False, oddspapi_conferir=False, oddspapi_varredura=False)
+        cfg.update(lote_ativo=False, acompanhar_ativo=False, oddspapi_varredura=False)
+        if BASQ_ATUAL[0]:             # basquete como hoje: preço de agora da Pinnacle no pré (OddsPapi) e confirmação ao vivo (créditos grátis), só para ele
+            cfg["aovivo_confirma_futebol"] = 0
+        else:
+            cfg.update(regra_nova(cfg), aovivo_confirma_dia=0, oddspapi_preco_agora=False, oddspapi_conferir=False)
+
+
+def regra_nova(cfg):
+    """O que muda na NBA ao vivo quando o preço justo é a nossa conta: valores medidos com ela, não com a Pinnacle."""
+    return {"nba_ev_rolando": cfg.get("nba_ev_rolando_novo", 0.04), "nba_time_over": cfg.get("nba_time_over_novo", cfg.get("nba_time_over"))}
+
+
+_PIN_BASQ = re.compile(r"/sports/4/|/leagues/(?:%s)/" % "|".join(str(l[1]) for l in coletor.LIGAS_BASQ))
+
+
+def direta(url):
+    """Só o basquete, e só com "basquete_atual": a consulta sai para a Pinnacle ou para a Unibet, como sempre foi."""
+    if not BASQ_ATUAL[0]:
+        return False
+    if url.startswith(coletor.PIN):
+        return bool(_PIN_BASQ.search(url))
+    if m := _JOGO.search(url):
+        return all(i in JOGOS_BASQ for i in m[1].split(","))
+    return "/listView/basketball/" in url
+
+
+def anotar_basquete(url, d):
+    """Guarda os ids da lista da Unibet que acabou de ser lida."""
+    if BASQ_ATUAL[0] and "/listView/basketball/" in url:
+        JOGOS_BASQ.update(str(e["event"]["id"]) for e in d.get("events", []))
 
 
 def _agora():
