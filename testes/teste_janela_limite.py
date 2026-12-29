@@ -64,6 +64,39 @@ class Janela(unittest.TestCase):
             self.assertEqual((a["selecao"], a["odd"]), ("Over 2.5", 2.5))
             self.assertEqual((alerta(), self.rodar(av=av, cfg=REAL), self.msgs), ([], 0, []))
 
+    def test_over_limite_pelo_metodo(self):
+        """2º tempo: um alerta só, sem exigir a odd justa, com a folga de 12% e os critérios de 28/12/2026."""
+        def r(av=None, cfg=REAL, **k):
+            s = []
+            self.rodar(av=av, cfg=cfg, f=lambda c, d, f, a: aovivo._janela_limite(c, d, f, a, s), **k)
+            return s
+        av, plan = [], []
+        with mock.patch.object(aovivo, "_ler", lambda a, p: plan):
+            (x, m), = r(av)                                                                    # 2.20; a de valor seria 2.37
+            t = "\n".join(a for a, _ in m)
+            self.assertEqual((x["selecao"], x["odd"], x["stake"], x["limite_metodo"], x["mercado"], x["resultado"]), ("Over 2.5", 2.2, 50.0, True, "totals", "pendente"))
+            for y in ("Over limite do 2º tempo", "Over 2.5 gols @ 2.20 · mín 2.0", "R$ 50"):
+                self.assertIn(y, t)
+            self.assertEqual((self.msgs, sem_preco.ler()), ([], []))                           # nenhum aviso junto
+            self.K["gols"][2.5] = {"Over": 2.5, "Under": 1.55}
+            self.assertEqual((r(av), self.rodar(av=av, cfg=REAL, f=lambda c, d, f, a: aovivo._sem_pinnacle(c, d, f, {}, a))), ([], []))   # a mesma aposta não repete
+            self.K["gols"][2.5] = {"Over": 2.2, "Under": 1.65}
+            self.assertEqual(len(r(mom=COMUM)), 1)
+            self.K["gols"][1.5] = {"Over": 2.0, "Under": 1.75}                                 # mínima 2.22 com o favorito perdendo
+            self.assertEqual(len(r(mom=FRIO, placar=(0, 1), odds=(1.5, 6.0))), 1)              # favorito perdendo
+            for k in ({"minuto": 69}, {"minuto": 81}, {"minuto": 25}, {"placar": (3, 0)}, {"mom": None}, {"mom": FRIO}, {"mom": dict(FORTE, verm_c=1)}, {"cfg": dict(REAL, over_limite_metodo=False)}):
+                self.assertEqual(r(**k), [], k)
+            for o in (2.05, 2.75):                                                             # longe da faixa
+                self.K["gols"][2.5]["Over"] = o
+                self.assertEqual(r(), [], o)
+            self.K["gols"][2.5] = {}
+            self.assertEqual(r(), [])                                                          # sem odd da casa, nada
+            self.K["gols"][2.5] = {"Over": 2.2, "Under": 1.65}
+            plan[:] = [dict(x) for _ in range(4)]
+            (x, m), = r()
+            self.assertEqual(x["stake"], 0.0)
+            self.assertIn("só acompanhe", " ".join(a for a, _ in m))
+
     def test_um_por_tempo(self):
         av = []
         self.assertEqual([self.rodar(av=av), self.rodar(av=av), self.rodar(av=av, placar=(2, 1), minuto=78)], [1, 0, 0])

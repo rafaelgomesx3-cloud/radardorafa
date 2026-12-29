@@ -64,7 +64,7 @@ def fora_da_janela(cfg, liga, dec, merc, lado):
     return merc == "pontos_time" and d is not None and not (d and lado == "Over")
 
 
-FILTRO_NBA = "NBA, fora do filtro de qualidade"
+FILTRO_NBA = "NBA, fora do filtro"
 
 
 def fora_do_filtro(cfg, liga, dec, merc, lado, hcp=0, dif=0, pre=None):

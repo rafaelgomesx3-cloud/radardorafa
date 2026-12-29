@@ -45,6 +45,7 @@ import pausa as pausa_robos
 import placa
 import posse
 import sincronia
+import revisao
 import sem_preco
 import sombra_espn
 import sombra_nba
@@ -1139,7 +1140,7 @@ def checar(cfg, fav, avisados):
         reais[1].extend(_sem_pinnacle(cfg, d, fav, pin, reais[0]))
         reais[1].extend(_under_proprio(cfg, d, fav, reais[0]))
         reais[1].extend(_limite_1t(cfg, d, fav, reais[0]))
-        _janela_limite(cfg, d, fav, reais[0])  # por último: jogo que já teve alerta de verdade não ganha aviso
+        _janela_limite(cfg, d, fav, reais[0], reais[1])  # por último: quem já teve alerta com valor não repete
     except Exception as ex:
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
     barradas.FILA += [x[0] for x in sombra[1]]
@@ -1541,8 +1542,8 @@ def _contexto_over(reg, msg, casa, fora, atras, lado, igual):
 # As 11 ligas em que a regra foi medida. Em 426 jogos de outras (EUA, Argentina, Brasil, Turquia, Bélgica, Escócia) a pressão no 1º tempo deu MENOS gol
 LIGAS_QUALIDADE = {"soccer_epl", "soccer_efl_champ", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga", "soccer_france_ligue_one",
                    "soccer_netherlands_eredivisie", "soccer_portugal_primeira_liga", "soccer_mexico_ligamx", "soccer_uefa_champs_league", "soccer_uefa_europa_league"}
-FORA_QUALIDADE = "over limite 1T de qualidade: liga em que a regra não foi medida"
-SOMBRA_QUALIDADE = "over limite 1T de qualidade: modo sombra"
+FORA_QUALIDADE = "over limite do 1º tempo: liga em que a regra não foi medida"
+SOMBRA_QUALIDADE = "over limite do 1º tempo: modo sombra"
 
 
 def rever_qualidade(cfg, plan, avisados):
@@ -1659,17 +1660,21 @@ def odd_de_entrada(p, minimo=.03, margem=1.08):
     return 9.0
 
 
-def _janela_limite(cfg, d, fav, avisados):
+def _janela_limite(cfg, d, fav, avisados, saida=None):
     """Aviso de JANELA de over limite (aprovado pelo usuário em 28/12/2026: é o mercado preferido dele, e a odd de valor quase não aparece na hora).
     O jogo está na faixa (15-33' ou 70-80') com pressão ou contexto: sai a odd mínima, sem valor confirmado; a pessoa espera o preço. Só no modelo de 30/12.
-    DESLIGADO em 29/12/2026 (janela_limite: false; usuário: "não quero aviso e alerta, sem poluição"): só sai o alerta de verdade.
+    AVISO DESLIGADO em 29/12/2026 (janela_limite: false; usuário: "não quero aviso e alerta, sem poluição").
+    2º TEMPO, a entrada principal dele, vira ALERTA ÚNICO em `saida` (over_limite_metodo; usuário, 29/12/2026: "não precisa chegar na odd justa, apenas
+    respeitar o método e o que foi estabelecido ontem"): mesmos critérios e a mesma folga de 12%, com a odd lida, até 0,5% da banca. Na odd real
+    (janela_filtro.py, 831 jogos): Unibet 11 ap +0,4 un, bet365 30 ap -5,7, Pinnacle 71 ap -6,5: lucro não provado, dito a ele.
     Um por jogo e tempo, em planilha própria (sem_preco.py). Precisa de pressão comum (4+ chutes ou 2+ no gol) ou do favorito perdendo.
     FILTRO (pedido do usuário, 28/12/2026: "muita exposição de capital, mas não perder oportunidades"): só avisa quando a odd lida está a até 12% da mínima
     (janela_folga); longe disso não há oportunidade, e o jogo é olhado de novo a cada volta. Medido na Unibet (backtest/janela_filtro.py, 831 jogos): de 928
     avisos para 72, sem perder nenhuma vez em que a odd chegou. Quem entrasse já no aviso, sem esperar a odd, perderia 10 a 14%. Sem odd na fonte, não
     avisa (futebol_sem_odd). Capital: até 0,5% por janela e 4 janelas em 45 min; da 5ª em diante, só acompanhar."""
     n = 0
-    if not coletor._novas() or not cfg.get("janela_limite", True):
+    aviso, metodo = cfg.get("janela_limite", True), cfg.get("over_limite_metodo", False) and saida is not None
+    if not coletor._novas() or not (aviso or metodo):
         return n
     abertas = None
     for e in d.get("events", []):
@@ -1683,6 +1688,8 @@ def _janela_limite(cfg, d, fav, avisados):
         if not liga or minuto is None or relogio.get("running") is False or abs(gc - gf) > 2:
             continue
         t1 = str(relogio.get("periodId", "")).upper() == "FIRST_HALF"
+        if not aviso and (t1 or not metodo):
+            continue
         if t1 and cfg.get("limite_1t_minuto_min", 15) <= minuto <= cfg.get("limite_1t_minuto_max", 33):
             merc, chave = "gols_1t", f"{ev.get('id')}|gols_1t|Over|{gc}-{gf}"
         elif not t1 and cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80):
@@ -1722,6 +1729,13 @@ def _janela_limite(cfg, d, fav, avisados):
         if camp:
             reg["campeonato_over"] = camp
             extra.append((f"🔥 Campeonato de muitos gols nesta faixa ({camp}º da lista)", False))
+        if metodo and not t1:
+            al = _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, p, agora, minima * (1 - folga), reg, extra, avisados)
+            if al:
+                _criterio([al], bool(lado and not igual and atras in (None, lado)))
+                avisados += [marca, chave]     # um por jogo no 2º tempo, e o alerta com valor não repete a mesma aposta
+                saida.append(al)
+            continue
         limite = datetime.now(timezone.utc) - timedelta(minutes=45)
         abertas_j = sum((x.get("tipo") == reg["tipo"] or x.get("aviso_canto")) and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= limite for x in sem_preco.ler())
         cheio, pct = abertas_j >= cfg.get("janela_max_abertas", 4), cfg.get("sem_pinnacle_aposta_pct", 0.005)
@@ -1736,6 +1750,29 @@ def _janela_limite(cfg, d, fav, avisados):
                   (f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}).{mais}" + (f" Odd lida agora: {lida:.2f}." if lida else " Sem odd na fonte: confira na sua casa."), False),
                   (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra, (capital, False), ("⚠️ Abaixo da odd mínima, não entre: é aviso, não é aposta recomendada", False)], push=3))
     return n
+
+
+def _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, propria, agora, menor, base, extra, avisados):
+    """O alerta do over limite do 2º tempo pelo método (ver _janela_limite): (linha da planilha, mensagem) ou None se a odd não serve."""
+    odd, menor = agora.get("Over", 0), max(cfg.get("aovivo_odd_minima", 1.5), menor)
+    if len(agora) != 2 or not menor <= odd <= cfg.get("odd_maxima", 3.5):
+        return None
+    p, linha, pct = odd_propria.mista(propria, odd, agora["Under"]), gc + gf + 0.5, cfg.get("sem_pinnacle_aposta_pct", 0.005)
+    valor = p * odd - 1
+    if valor > cfg.get("ev_maximo", 0.15):
+        return None                        # alta demais: preço velho
+    reg = _linha(cfg, e, liga, "Gols", "totals", f"Over {linha:g}", odd, p, valor, minuto, gc, gf, mom)
+    desde = datetime.now(timezone.utc) - timedelta(minutes=45)
+    abertos = sum(bool(x.get("limite_metodo")) and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= desde for x in _ler(PLAN_AV, []))
+    cheio = abertos >= cfg.get("janela_max_abertas", 4)
+    reg.update({k: base[k] for k in ("contexto_over", "campeonato_over") if k in base}, stake=0.0 if cheio else round(cfg["banca"] * pct, 2), stake_pct=0.0 if cheio else pct,
+               limite_metodo=True, idade_justa=None, sem_pinnacle=True, ev_pinnacle=None, chance_propria=round(propria, 4))
+    k = revisao.rever(_ler(PLAN_AV, []), "limite_metodo", "Over limite do 2º tempo")
+    if k:
+        reg["limite_metodo_revisto"] = k
+    capital = f"🔒 Já são {abertos} abertos em 45 min: só acompanhe, sem pôr mais capital" if cheio else f"EV {valor * 100:.1f}% · {pct * 100:.1f}% da banca = R$ {reg['stake']:.0f}"
+    return reg, [("", False), (f"🔴 ⏱️ Over limite do 2º tempo · {bot.com_bandeira(liga, reg['sport_key'])}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
+                 (f"➡️ Over {linha:g} gols @ {odd:.2f} · mín {menor:.2f}", True), (capital, False), (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra]
 
 
 def _limite_pressao(cfg, e, liga, casa, fora, gc, gf, minuto, mom, avisados, fav=None):
