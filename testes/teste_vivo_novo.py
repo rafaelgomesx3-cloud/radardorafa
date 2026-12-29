@@ -142,6 +142,42 @@ class Vivo(unittest.TestCase):
             self.assertEqual([(a["selecao"], a["odd"]) for a, _ in al], [("Over 9.5", 1.6)] * sai)
         self.assertEqual(self.enviados, [])                          # no fim do jogo não há alerta sem preço
 
+    def test_canto_odd_estimada(self):
+        import ponte
+        cl.lances_api(7, LANCES)
+        hora = lambda s: (datetime.now(timezone.utc) - timedelta(seconds=s)).isoformat()
+        tres = lambda l, o, e: {"name": "Total Corners (3 way) (1st Half)", "values": [{"value": k, "odd": str(x), "handicap": str(l)} for k, x in (("Over", o), ("Exactly", e), ("Under", 3))]}
+        ler = lambda s, *odds: ponte.odds_futebol({"fixture": {"id": 7}, "status": {}, "update": hora(s), "odds": list(odds)})
+        vazio, cheio = {"escanteios_1t": {}}, {"escanteios_1t": {5.5: {"Over": 1.70, "Under": 2.0}}}
+        self.addCleanup(ponte.CANTOS.clear)
+        ler(60)
+        self.assertEqual(cl.odd_agora(CFG, V, cheio, "1T", 5.5), (1.83, 1.70, "atraso"))        # 60 s: +7,7%
+        self.assertEqual(cl.odd_agora(CFG, V, vazio, "1T", 5.5), (1.70, None, "minuto"))        # nenhum mercado de canto do 1T: odd típica dos 39'
+        self.assertEqual(cl.odd_agora({**CFG, "canto_odd_estimada": False}, V, cheio, "1T", 5.5), (1.70, 1.70, None))
+        ler(0, tres(6, 3.0, 4.0))                                                              # 6 exatos + mais de 6 = Over 5,5
+        self.assertEqual(cl.odd_agora(CFG, V, vazio, "1T", 5.5), (1.71, None, "3 opções"))
+        ler(0, tres(5, 1.8, 4.0))                                                              # "Over 5" = Over 5,5
+        self.assertEqual(cl.odd_agora(CFG, V, vazio, "1T", 5.5)[0], 1.80)
+        ler(0, tres(8, 3.0, 4.0))                                                              # a casa já está em outra linha: saiu canto, não estima
+        self.assertEqual(cl.odd_agora(CFG, V, vazio, "1T", 5.5)[0], None)
+        ponte.odds_futebol({"fixture": {"id": 7}, "status": {"blocked": True}, "update": hora(0), "odds": []})
+        self.assertEqual(cl.odd_agora(CFG, V, vazio, "1T", 5.5)[0], None)                       # jogo bloqueado (gol, VAR)
+        ler(0, tres(5, 1.8, 4.0))
+        self.assertEqual(cl.rodar(CFG, [(V, vazio)], lambda i: None), 1)
+        (a, msg), = cl.alertas(CFG, aovivo._msg)
+        self.assertEqual((a["odd"], a["odd_origem"], a["odd_lida"]), (1.8, "3 opções", None))
+        txt = "\n".join(x for x, _ in msg)
+        self.assertIn("@ 1.80 · mín ", txt)
+        self.assertNotIn("estimad", txt)
+
+    def test_le_mais_depressa_na_janela_do_canto(self):
+        for m, sim in ((30, False), (40, True), (60, False), (85, True)):
+            self.jogo(m)
+            fontes._COPIA[("ao vivo",)] = (0, [self.fx])
+            self.assertEqual(fontes.janela_canto(), sim, m)
+            coletor.RITMO.update(jogos=1, falha=False)
+            self.assertEqual(aovivo.pausa(CFG), 15 if sim else 30, m)
+
     def test_primeiro_tempo_sem_preco(self):
         cl.lances_api(7, LANCES)
         n = [cl.alertas_sem_preco(CFG, [(dict(V, min=m), None)], lambda i: None) for m in (37, 38, 39)]

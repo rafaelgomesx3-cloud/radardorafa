@@ -2472,6 +2472,9 @@ def pausa(cfg):
     (não insiste em fonte que pode estar limitando)."""
     normal = cfg.get("aovivo_pausa_seg", 60)
     if coletor.RITMO["jogos"] and not coletor.RITMO["falha"]:
+        import fontes
+        if coletor._novas() and fontes.janela_canto():      # canto limite: a linha fecha antes da placa
+            return cfg.get("canto_pausa_seg", 15)
         return max(20, min(normal, cfg.get("aovivo_pausa_jogo_seg", 30)))
     return normal
 

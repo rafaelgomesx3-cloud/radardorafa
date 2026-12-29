@@ -28,7 +28,7 @@ NBA_CREDITOS = [False]            # NBA sem o plano de odds da balldontlie: plac
 ODDS_API = [False]                # True só durante a leitura do el_vivo.py: nenhum outro programa gasta crédito
 _CORTADAS = re.compile(r"^https?://[^/]*(?:the-odds-api\.com|oddspapi\.io|sportsapi\.com\.br|euroleague\.net|nba\.com|pinnacle\.com|kambicdn\.com|espn\.com)(?:[/:?]|$)")
 JOGOS_BASQ = set()                # ids da Unibet que são jogos de basquete: só eles podem ser lidos direto
-VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 12, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
+VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "canto": 10, "nba": 12, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
 _COPIA = {}                       # chave -> (relógio, dado)
 SK_PIN = {l[1]: l[3] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
 SK_CAM = {l[2]: l[3] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
@@ -146,13 +146,19 @@ def _vivos():
     ids = em_jogo()
     if not ids:
         return []
-    r = _copia(("ao vivo",), VALE["vivo"], lambda: api_futebol.ao_vivo(ids))
+    r = _copia(("ao vivo",), VALE["canto"] if janela_canto() else VALE["vivo"], lambda: api_futebol.ao_vivo(ids))
     VISTOS_FIM.update(f["fixture"]["id"] for f in r if f["fixture"]["status"]["short"] in ACABOU)
     return r
 
 
+def janela_canto():
+    """Algum jogo nos minutos do canto limite? Ali placar e odds são relidos mais depressa: a linha fecha antes da placa (usuário, 29/12/2026)."""
+    return any(39 <= (f["fixture"]["status"].get("elapsed") or 0) <= 43 if f["fixture"]["status"]["short"] == "1H" else
+               84 <= (f["fixture"]["status"].get("elapsed") or 0) <= 88 for f in _COPIA.get(("ao vivo",), (0, []))[1] if f["fixture"]["status"]["short"] in ("1H", "2H"))
+
+
 def _odds_vivo():
-    r = _copia(("odds ao vivo",), VALE["odds"], lambda: api_futebol.pegar("odds/live", True))
+    r = _copia(("odds ao vivo",), VALE["canto"] if janela_canto() else VALE["odds"], lambda: api_futebol.pegar("odds/live", True))
     return {x["fixture"]["id"]: x for x in r}
 
 

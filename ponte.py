@@ -98,14 +98,43 @@ def _oferta(i, rotulo, linha, over, under):
     return {"eventId": i, "criterion": {"label": rotulo}, "outcomes": [{"type": t, "line": round(linha * 1000), "odds": round(o * 1000), "status": "OPEN"} for t, o in lados]}
 
 
+CANTOS = {}     # jogo -> {"em": hora da odd na fonte, "tem": tempos com mercado de canto, "linhas": {(tempo, linha): Over}}: só o canto limite usa
+TRES = {"Match Corners": "FT", "Total Corners (3 way) (1st Half)": "1T"}
+
+
+def _cantos(x):
+    """Over ,5 tirado dos mercados de 3 opções: "Over 6" = 7 ou mais = Over 6,5; "Exactly 7" + "Over 7" juntos = também Over 6,5."""
+    g = {"em": x.get("update"), "tem": set(), "linhas": {}}
+    for m in x.get("odds") or []:
+        nome = m.get("name") or ""
+        if "Corners" in nome and "1st Half" in nome and "Handicap" not in nome and "1x2" not in nome and not re.match("Home|Away|Extra", nome):
+            g["tem"].add("1T")
+        if nome not in TRES:
+            continue
+        por = {}
+        for v in m.get("values") or []:
+            l, o = _num(v.get("handicap")), _num(v.get("odd"))
+            if l is not None and l % 1 == 0 and o and o > 1 and not v.get("suspended"):
+                por.setdefault(l, {})[str(v.get("value")).split(" ")[0]] = o
+        for l, d in por.items():
+            if d.get("Over"):
+                g["linhas"][TRES[nome], l + .5] = d["Over"]
+        for l, d in por.items():
+            if d.get("Over") and d.get("Exactly"):
+                g["linhas"].setdefault((TRES[nome], l - .5), 1 / (1 / d["Over"] + 1 / d["Exactly"]))
+    return g
+
+
 def odds_futebol(x, placar=None):
     """Um item de /odds/live -> {"betOffers": [...]} da Kambi. Só linhas ,5 abertas com os dois lados; jogo parado ou bloqueado: nada."""
     st, i, por = x.get("status") or {}, x["fixture"]["id"], {}
     dela = tuple((x.get("teams") or {}).get(k, {}).get("goals") for k in ("home", "away"))
+    CANTOS.pop(i, None)
     if placar and None not in dela and dela != placar:
         return {"betOffers": []}                 # preço de antes (ou depois) do gol: placares diferentes nas duas respostas
     if st.get("stopped") or st.get("blocked") or st.get("finished"):
         return {"betOffers": []}
+    CANTOS[i] = _cantos(x)
     for m in x.get("odds") or []:
         rot, linhas = VIVO.get(m.get("name")), {}
         for v in m.get("values") or [] if rot else ():

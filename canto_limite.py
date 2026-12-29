@@ -301,6 +301,34 @@ def pode_pagar(cfg, v, K, plan):
     return t if p * odd - 1 >= cfg.get("canto_limite_ev_minimo", 0.05) else None
 
 
+# ANTECIPAR A PLACA (usuário, 29/12/2026): a casa quase não cobra o acréscimo longo, e a odd que chega tem 30 a 80 s. Sem canto ela só sobe: Unibet +7,7% (1T) e
+# +4,5% (fim) em 60 s, 850 jogos (backtest/ticks_cantos.py). Sem a linha na fonte, no 1T vale a odd típica da Unibet no minuto (backtest/canto_odd_estimada.py).
+SOBE = {"1T": .00128, "FT": .00075}                  # alta por segundo de atraso
+TIPICA = {38: 1.58, 39: 1.70, 40: 1.85, 41: 2.05}
+
+
+def odd_agora(cfg, v, K, tempo, linha):
+    """(odd estimada para agora, odd lida ou None, origem). Origem None = odd lida, sem ajuste."""
+    lida = ((K.get("escanteios_1t" if tempo == "1T" else "escanteios") or {}).get(linha) or {}).get("Over")
+    if not cfg.get("canto_odd_estimada", False) or not coletor._novas():
+        return lida, lida, None
+    import ponte
+    g = ponte.CANTOS.get(v["id"])
+    if not g:                                         # jogo parado, placar trocado ou fora da fonte: não estima
+        return lida, lida, None
+    base = lida or g["linhas"].get((tempo, linha))
+    if not base:
+        if tempo == "1T" and "1T" not in g["tem"] and v["min"] in TIPICA:
+            return TIPICA[v["min"]], None, "minuto"
+        return None, None, None
+    try:
+        idade = (datetime.now(timezone.utc) - datetime.fromisoformat(str(g["em"]).replace("Z", "+00:00"))).total_seconds()
+    except (ValueError, TypeError):
+        idade = 0
+    odd = round(base * (1 + SOBE[tempo] * min(max(idade, 0), 90)), 2)
+    return odd, lida, None if odd == lida else "atraso" if lida else "3 opções"
+
+
 def avaliar(cfg, v, K, mom, plan):
     """Aposta anotada, ou None. Uma por jogo e tempo (a primeira em que a odd paga), mais uma se depois surgir bom acréscimo."""
     tempo = na_janela(v)
@@ -309,12 +337,12 @@ def avaliar(cfg, v, K, mom, plan):
     if any(v.get("verm") or []) or abs(v["placar"][0] - v["placar"][1]) >= 3:
         return None  # expulsão ou jogo decidido: mesma regra do resto do ao vivo
     linha = sum(v["cantos"]) + 0.5
-    odd = ((K.get("escanteios_1t" if tempo == "1T" else "escanteios") or {}).get(linha) or {}).get("Over")
+    odd, lida, origem = odd_agora(cfg, v, K, tempo, linha)
     if not odd or not cfg.get("cantos_odd_minima", 1.57) <= odd <= cfg.get("odd_maxima", 3.5):
         return None
     p, motivo = chance(v, tempo, mom)
     ev = p * odd - 1
-    if ev < cfg.get("canto_limite_ev_minimo", 0.05):
+    if ev < (cfg.get("canto_tipica_ev_minimo", 0.10) if origem == "minuto" else cfg.get("canto_limite_ev_minimo", 0.05)):
         return None
     ident = f"k{v['id']}"
     acr = acrescimo(v, tempo)
@@ -330,7 +358,8 @@ def avaliar(cfg, v, K, mom, plan):
             "fora_time": fora, "mercado": "canto_limite", "tempo": tempo, "selecao": f"Over {linha:g}", "linha": linha, "odd": odd,
             "odd_justa": round(1 / p, 3), "prob": round(p, 3), "ev": round(ev, 4), "motivo": motivo, "minuto": v["min"],
             "acrescimo": acr and acr[0], "acrescimo_tipo": acr and acr[1], "acrescimo_estimado": est, "boa": boa, "ev_alto": alto,
-            "placar_alerta": f"{v['placar'][0]} x {v['placar'][1]}", "resultado": "pendente", "lucro_unidade": 0.0}
+            "placar_alerta": f"{v['placar'][0]} x {v['placar'][1]}", "resultado": "pendente", "lucro_unidade": 0.0,
+            **({"odd_origem": origem, "odd_lida": lida} if origem else {})}
 
 
 def rodar(cfg, fotos, momento):
@@ -494,6 +523,8 @@ def alertas(cfg, msg):
         linha.update(tipo="Canto limite", mercado="escanteios_1t" if a["tempo"] == "1T" else "escanteios", casa=coletor.casa_ao_vivo(),
                      stake=round(cfg["banca"] * frac, 2), stake_pct=round(frac, 4), idade_justa=None, momento=txt, placar="",
                      resultado="pendente", lucro=0.0, lucro_unidade=0.0)
+        if a.get("odd_origem"):                       # a mensagem não diz (pedido do usuário); a planilha guarda, para o lucro ser conferido à parte
+            linha.update(odd_origem=a["odd_origem"], odd_lida=a.get("odd_lida"))
         if a["motivo"].startswith("quem"):
             linha["contexto_canto"] = 1
         if coletor._novas():
