@@ -39,6 +39,11 @@ _COPIA = {}
 # 90 s (ele: "3 minutos é muito tempo"): em 619 jogos o lucro não piora de forma clara com o atraso, mas a casa ainda pagava a mínima em 41% dos alertas com 60 s,
 # 38% com 90 s e 30% com 180 s (backtest/atraso_da_odd.py)
 NOVA, ATRASO = 60, 90
+# Odd com menos de NOVA segundos também é conferida com o placar da hora dela, a partir de CONFERE segundos (config "sincronia_basquete_seg"; 0 desliga). Em 619 jogos
+# (backtest/sincronia_placar_odd.py), com a odd de 20, 30, 40 e 55 s: sem conferir +8,9, +4,3, -1,9 e +5,9 un; conferindo +22,4, +18,1, +13,6 e +18,8, com 35% menos alertas.
+# Para não perder tanto (usuário, no mesmo dia), a exigência com o placar antigo é PISO_ANTES (2%), e o valor e a mínima são os do placar de agora: +15,1 un na média das
+# 4 idades, contra +4,3 sem conferir, e só 10% menos entradas que a casa ainda pagava 30 s depois (198 -> 178). Com 0%: 186 e +12,1. Acima de NOVA segue a regra dura
+CONFERE, PISO_ANTES = [15], .02
 _PLACAR = {}                      # jogo -> [(hora, minutos jogados, casa, visitante)]
 
 
@@ -46,8 +51,12 @@ def _agora():
     return datetime.now(timezone.utc)
 
 
-def anotar(jogo, dec, pc, pf):
-    _PLACAR[jogo] = [*_PLACAR.get(jogo, [])[-19:], (_agora(), dec, pc, pf)]
+def anotar(jogo, dec, pc, pf, ha=0.0):
+    """ha = há quantos segundos o placar foi lido: a hora guardada é a da leitura, não a do uso. A mesma leitura não entra duas vezes."""
+    ls, hora = _PLACAR.get(jogo, []), _agora() - timedelta(seconds=ha)
+    if ls and ls[-1][1:] == (dec, pc, pf) and (hora - ls[-1][0]).total_seconds() < 2:
+        return
+    _PLACAR[jogo] = [*ls[-19:], (hora, dec, pc, pf)]
 
 
 def placar_em(jogo, hora):
@@ -60,6 +69,17 @@ def atrasada(g, merc, linha):
     """Hora da odd se ela já tem mais de NOVA segundos; None = é de agora."""
     h = g.get("horas", {}).get((merc, linha))
     return h if h and (_agora() - h).total_seconds() > NOVA else None
+
+
+def a_conferir(g, merc, linha):
+    """Hora da odd se ela já tem mais de CONFERE segundos (mesmo valendo como de agora); None = tão nova que não precisa, ou conferência desligada."""
+    h = g.get("horas", {}).get((merc, linha))
+    return h if h and CONFERE[0] and (_agora() - h).total_seconds() > CONFERE[0] else None
+
+
+def havia_valor(chance, odd, teto=.15):
+    """A odd também tinha valor com o placar da hora dela? Acima do teto é sinal de odd velha."""
+    return PISO_ANTES <= chance * odd - 1 <= teto
 
 
 def aviso(hora):

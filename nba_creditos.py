@@ -73,8 +73,8 @@ def _centro(cfg, e, merc, dec, pc, pf, pts=None):
     return r[0] - r[1] if r else None
 
 
-def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None, livre=True):
-    """((aposta, mensagem) ou None, quantos preços novos de casa vieram)."""
+def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None, livre=True, so=None):
+    """so = só esta seleção (a conferência final). ((aposta, mensagem) ou None, quantos preços novos de casa vieram)."""
     casa, fora, centro, ops, vistas = e["homeName"], e["awayName"], _centro(cfg, e, merc, dec, pc, pf, pts), [], 0
     if centro is None:
         return None, 0
@@ -85,20 +85,25 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
         for l, o in g[merc].items():
             n, hora, (x, y) = chance(centro, l, dec), propline.atrasada(g, merc, l), (o[k] for k, _ in lados)
             a = b = p = odd_propria.mista(n, x, y)
-            if hora:                 # odd atrasada: o valor tem de existir também com o placar da hora dela
-                antes = propline.placar_em(e["id"], hora)
-                c = _centro(cfg, e, merc, *antes) if antes else None
-                if c is None:
-                    continue
+            havia = True, True
+            vistas += not hora
+            conf = hora or propline.a_conferir(g, merc, l)
+            antes = propline.placar_em(e["id"], conf) if conf else None
+            c = _centro(cfg, e, merc, *antes) if antes else None
+            if c is not None:        # o valor tem de existir também com o placar da hora da odd
                 z = odd_propria.mista(chance(c, l, antes[0]), x, y)
-                a, b = min(p, z), max(p, z)
-            else:
-                vistas += 1
-            for (lado, rot), odd, q, nossa, hcp in ((lados[0], x, a, n, l), (lados[1], y, 1 - b, 1 - n, l if tot else -l)):
-                if not aovivo_nba.fora_do_filtro(cfg, "nba", dec, merc, rot if tot else lado, hcp, pc - pf, pre):
+                teto = cfg.get("ev_maximo", .15)
+                if hora:             # atrasada: a pior das duas contas; nova: basta que houvesse algum valor
+                    a, b = min(p, z), max(p, z)
+                else:
+                    havia = propline.havia_valor(z, x, teto), propline.havia_valor(1 - z, y, teto)
+            elif hora:               # atrasada e sem o placar daquela hora
+                continue
+            for (lado, rot), odd, q, nossa, hcp, tinha in ((lados[0], x, a, n, l, havia[0]), (lados[1], y, 1 - b, 1 - n, l if tot else -l, havia[1])):
+                if tinha and not aovivo_nba.fora_do_filtro(cfg, "nba", dec, merc, rot if tot else lado, hcp, pc - pf, pre):
                     ops.append((q * odd - 1, f"{rot} {l:g}" if tot else f"{rot} {hcp:+g}", odd, q, nome, nossa, hora, (centro - l) * (1 if lado == "over" else -1) if tot else None, aovivo_nba.destaque(cfg, "nba", dec, merc, rot if tot else lado, hcp)))
     minimo = cfg.get("nba_ev_rolando", .04)
-    ok = [x for x in ops if minimo <= x[0] <= cfg.get("ev_maximo", .15) and x[5] >= .5 and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
+    ok = [x for x in ops if minimo <= x[0] <= cfg.get("ev_maximo", .15) and x[5] >= .5 and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5) and so in (None, x[1])]
     if (e["id"], merc, int(dec)) not in _LOG:
         _LOG.add((e["id"], merc, int(dec)))
         print(f"NBA: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {'total' if tot else 'handicap'}: {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {el_vivo._ODDS['resta']}", flush=True)
@@ -116,6 +121,34 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
     return (linha, [("", False), (f"🔴 🏀 {'Total de pontos' if tot else 'Handicap'} · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
                     (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + minimo):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                     *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False), *([(estrela, False)] if estrela else [])]), vistas
+
+
+def confirmar(cfg, al, e, dec, pc, pf, merc, credito, livre, avisados):
+    """Última conferência: relê o placar e refaz a conta com as mesmas odds. Só segue a aposta que ainda tem valor, já com o placar novo na mensagem.
+    Sem resposta do placar, segue como estava: a conta já foi feita com a última leitura."""
+    import fontes
+    import ponte
+    try:
+        x = next((x for x in ponte.lista_nba(fontes.reler_nba())["events"] if x["event"]["id"] == e["id"]), None)
+    except Exception as ex:
+        print(f"NBA, conferência final: {type(ex).__name__}, segue com o placar da volta", flush=True)
+        return al
+    if not x:
+        return al
+    c, s = x["liveData"]["matchClock"], x["liveData"]["score"]
+    novo = c["minute"] + c["second"] / 60, int(s["home"]), int(s["away"])
+    if novo == (dec, pc, pf):
+        return al
+    propline.anotar(e["id"], *novo, fontes.nba_lida_ha())
+    pts = projetar(cfg, e["homeName"], e["awayName"], *novo) if novo[0] <= PONTOS[1] else None
+    r = com_preco(cfg, e, *novo, pts, credito=credito, merc=merc, vale=600, livre=livre, so=al[0]["selecao"])[0] if pts else None
+    if not r:
+        print(f"NBA, conferência final: {al[0]['jogo']} {al[0]['selecao']} @ {al[0]['odd']} segurada, o placar foi de {pc}x{pf} para {novo[1]}x{novo[2]}", flush=True)
+        try:
+            aovivo_nba.quase(avisados, f"placar|{e['id']}|{merc}|{al[0]['selecao']}|{pc}x{pf}", al[0], "releitura: placar mudou e o valor sumiu")
+        except Exception as ex:
+            print(f"quase entrada: {type(ex).__name__}", flush=True)
+    return r
 
 
 def _quando(dec):
@@ -178,7 +211,7 @@ def checar(cfg, avisados, por_jogo=None):
         if str(c.get("periodId")) not in ("QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4") or dec <= 0:
             continue
         coletor.RITMO["jogos"] += 1
-        propline.anotar(e["id"], dec, pc, pf)
+        propline.anotar(e["id"], dec, pc, pf, fontes.nba_lida_ha())
         turno.basquete(e["id"], dec, c.get("running"), TOT)
         vivos.append((e, dec, pc, pf))
     passo = cota_propline.nba(fontes._nba(), {v[0]["id"]: v[1] for v in vivos}, (HANDICAP[0], RETA, PONTOS[1])) if vivos else None   # divide as 1.000 do dia (cota_propline.py)
@@ -198,6 +231,7 @@ def checar(cfg, avisados, por_jogo=None):
         if livre:
             hcp = f"nba|{i}|hcp"
             al = com_preco(cfg, e, dec, pc, pf, pts, credito=False, merc="spreads", vale=vale)[0] if hcp not in avisados else None
+            al = al and confirmar(cfg, al, e, dec, pc, pf, "spreads", False, True, avisados)
             if al:
                 avisados.append(hcp)
                 out.append(al)
@@ -208,7 +242,13 @@ def checar(cfg, avisados, por_jogo=None):
         if chave in avisados or not reta or not livre and _LIDAS.get((i, m), 0) >= limite:
             continue
         vez = _LIDAS[i, m] = _LIDAS.get((i, m), 0) + 1
-        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), not livre or ultima and vez == limite, vale=vale, livre=livre)
+        credito = not livre or ultima and vez == limite
+        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), credito, vale=vale, livre=livre)
+        if al:
+            al = confirmar(cfg, al, e, dec, pc, pf, "totals", credito, livre, avisados)
+            if not al and livre:     # o placar mudou agora: a próxima volta refaz tudo, sem perder a vez
+                _LIDAS[i, m] = vez - 1
+                continue
         if vistas:
             _LIDAS[i, m] = 9         # esta marca já teve preço
         if al or ultima and vistas and not livre:

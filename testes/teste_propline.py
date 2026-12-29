@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
+import balldontlie
 import fontes
 import nba_pre
 import propline as p
@@ -165,6 +166,73 @@ class ComChave(base.Vivo):
         n = base.n
         n._LIDAS.clear()
         self.assertEqual(self.atraso(196, 100), [])
+
+    def test_odd_de_meio_minuto_tambem_confere(self):
+        self.assertEqual(self.atraso(188, 40), [])                             # 40 s: antes passava como nova, com valor falso
+        self.assertEqual(self.atraso(196, 40)[0][0]["idade_justa"], None)      # com valor nas duas horas sai, e sem o aviso de odd atrasada
+        self.av.clear()
+        p.CONFERE[0] = 0
+        self.addCleanup(p.CONFERE.__setitem__, 0, 15)
+        self.assertEqual(len(self.atraso(188, 40)), 1)                         # desligada no config: como era
+
+    def test_pouco_valor_na_hora_da_odd_ja_basta(self):
+        cheia = self.atraso(196, 40)[0][0]
+        achou = 0
+        for total in range(188, 200):                                          # o valor e a mínima são sempre os do placar de agora, não a pior das duas contas
+            self.av.clear()
+            for x in self.atraso(total, 40):
+                achou += 1
+                self.assertEqual((x[0]["ev"], x[0]["odd_justa"]), (cheia["ev"], cheia["odd_justa"]))
+        self.assertTrue(0 < achou < 12)
+        self.assertEqual([p.havia_valor(c, 2.0) for c in (.505, .515, .57, .58)], [False, True, True, False])
+
+    def test_odd_de_meio_minuto_sem_o_placar_da_hora_segue(self):
+        self.idade = 40
+        with mock.patch.object(p, "placar_em", lambda *a: None):
+            self.assertEqual(len(self.volta(42)), 1)                           # sem como conferir, vale a regra de antes: não perde oportunidade
+
+    def reler(self, *leituras):
+        """O placar muda entre a leitura da volta e a releitura antes do envio."""
+        fila, base_t = list(leituras), [0]
+
+        def ler(dia):
+            base_t[0] += 1
+            r = fila.pop(0) if len(fila) > 1 else fila[0]
+            self.t += 5                                                        # cada leitura já nasce com 5 s: a conferência pede outra
+            if isinstance(r, Exception):
+                raise r
+            return r
+        q = []
+        with mock.patch.object(balldontlie, "dia_ao_vivo", ler), mock.patch.object(base.aovivo_nba, "quase", lambda av, ch, l, m: q.append(m)), \
+                mock.patch.object(fontes, "nba_lida_ha", lambda: 5.0):
+            fontes._COPIA.clear()
+            al = base.aovivo_nba.checar(self.cfg, self.av, {})
+        return al, q, base_t[0]
+
+    def test_rele_o_placar_antes_de_mandar(self):
+        a, b, c, d = self.jogo(1, 42), self.jogo(1, 42.4, 102, 98), self.jogo(1, 42.7, 100, 98), self.jogo(1, 42.2, 103, 98)
+        # igual; andou no ritmo (segue, com o placar novo); sem cesta (o Over perdeu o valor); cestas rápidas (valor acima de 15%: a odd é que está velha)
+        for novo, sai in ((a, "100 x 98"), (b, "102 x 98"), (c, None), (d, None)):
+            self.av.clear()
+            p._COPIA.clear()
+            base.n._LIDAS.clear()
+            al, q, n = self.reler([a], [novo])
+            self.assertEqual(([x["placar_alerta"] for x, _ in al], len(q), n), ([sai] if sai else [], 0 if sai else 1, 2), sai)
+            self.assertEqual("nba|1|credito" in self.av, bool(sai))            # segurada não gasta a vez do jogo
+        self.assertEqual(self.pagas, [])
+
+    def test_sem_resposta_na_releitura_segue(self):
+        al, q, n = self.reler([self.jogo(1, 42)], None)
+        self.assertEqual((len(al), q, n), (1, [], 2))
+
+    def test_placar_guardado_com_a_hora_da_leitura(self):
+        p._PLACAR.clear()
+        self.addCleanup(p._PLACAR.clear)
+        p.anotar(9, 30.0, 70, 68, 25)
+        p.anotar(9, 30.0, 70, 68, 25.5)                                        # a mesma leitura usada de novo
+        (hora, *resto), = p._PLACAR[9]
+        self.assertAlmostEqual((datetime.now(timezone.utc) - hora).total_seconds(), 25, delta=1)
+        self.assertEqual(resto, [30.0, 70, 68])
 
     def dois(self, hcp, preco=(-105, -115), total=(-110, -110)):
         """Casa com total e handicap novos; o mandante era favorito por 6."""

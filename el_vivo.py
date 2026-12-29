@@ -222,16 +222,21 @@ def com_preco(cfg, jogo, dec, pc, pf):
         for l, o in g["spreads"].items():
             p, hora = odd_propria.mista(q(res, dec, l), o["home"], o["away"]), propline.atrasada(g, "spreads", l)
             a = b = p
-            if hora:                 # odd atrasada: o valor tem de existir também com o placar da hora dela
-                antes = propline.placar_em(f"el{cod}", hora)
-                r = _projetar(cfg, casa, fora, *antes) if antes else None
-                if not r:
-                    continue
+            havia = True, True
+            vistas += not hora
+            conf = hora or propline.a_conferir(g, "spreads", l)
+            antes = propline.placar_em(f"el{cod}", conf) if conf else None
+            r = _projetar(cfg, casa, fora, *antes) if antes else None
+            if r:                    # o valor tem de existir também com o placar da hora da odd
                 x = odd_propria.mista(q(r, antes[0], l), o["home"], o["away"])
-                a, b = min(p, x), max(p, x)
-            else:
-                vistas += 1
-            ops += [(a * o["home"] - 1, f"{casa} {l:+g}", o["home"], a, nome, hora), ((1 - b) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - b, nome, hora)]
+                teto = cfg.get("ev_maximo", .15)
+                if hora:
+                    a, b = min(p, x), max(p, x)
+                else:
+                    havia = propline.havia_valor(x, o["home"], teto), propline.havia_valor(1 - x, o["away"], teto)
+            elif hora:               # atrasada e sem o placar daquela hora
+                continue
+            ops += [z for z, tinha in zip([(a * o["home"] - 1, f"{casa} {l:+g}", o["home"], a, nome, hora), ((1 - b) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - b, nome, hora)], havia) if tinha]
     if vistas:
         _COM_PRECO.add(cod)
     ok = [x for x in ops if cfg.get("el_gatilho_ev", .03) <= x[0] <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]

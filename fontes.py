@@ -27,7 +27,7 @@ NBA_CREDITOS = [False]            # NBA sem o plano de odds da balldontlie: plac
 ODDS_API = [False]                # True só durante a leitura do el_vivo.py: nenhum outro programa gasta crédito
 _CORTADAS = re.compile(r"^https?://[^/]*(?:the-odds-api\.com|oddspapi\.io|sportsapi\.com\.br|euroleague\.net|nba\.com|pinnacle\.com|kambicdn\.com|espn\.com)(?:[/:?]|$)")
 JOGOS_BASQ = set()                # ids da Unibet que são jogos de basquete: só eles podem ser lidos direto
-VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 28, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
+VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 12, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
 _COPIA = {}                       # chave -> (relógio, dado)
 SK_PIN = {l[1]: l[3] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
 SK_CAM = {l[2]: l[3] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
@@ -50,6 +50,7 @@ def ligar(cfg):
     NBA_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("nba_creditos", False))
     propline.LIGADA[0] = SO_PAGAS[0] and bool(cfg.get("propline", False))   # só o basquete
     propline.ANOTA[0] = bool(cfg.get("propline_sombra", False))
+    propline.CONFERE[0] = cfg.get("sincronia_basquete_seg", 15)
     if NBA_CREDITOS[0]:
         nba_pre.CASAS_PAPI[:] = cfg.get("nba_pre_casas", nba_pre.CASAS_PAPI)
     if SO_PAGAS[0]:
@@ -251,6 +252,19 @@ def _nba():
     """Jogos do dia (data dos EUA) com placar e relógio."""
     dia = f"{_agora() - timedelta(hours=6):%Y-%m-%d}"
     return _copia(("NBA",), VALE["nba"], lambda: balldontlie.dia_ao_vivo(dia))
+
+
+def nba_lida_ha():
+    """Segundos desde a leitura do placar que está em uso."""
+    c = _COPIA.get(("NBA",))
+    return max(0.0, time.monotonic() - c[0]) if c else 0.0
+
+
+def reler_nba():
+    """Placar lido agora, para a última conferência antes de um alerta. Leitura de até 3 s atrás serve. Sem resposta: EmDescanso."""
+    if nba_lida_ha() > 3:
+        _COPIA.pop(("NBA",), None)
+    return _nba()
 
 
 _PRE_LIDA = [-1e9]
