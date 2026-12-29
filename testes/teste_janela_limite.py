@@ -117,11 +117,23 @@ class Janela(unittest.TestCase):
             q.reset_mock()
             self.assertEqual(r(liga="MLS"), [])                                                # liga não medida: só anota
             self.assertEqual(q.call_args[0][3], aovivo.FORA_QUALIDADE)
-            plan[:] = [{"qualidade_1t": True, "resultado": "ganhou" if i < 58 else "perdeu"} for i in range(100)]
-            self.assertEqual(r(), [])
-            self.assertEqual(q.call_args[0][3], aovivo.REVER_QUALIDADE)
-            plan[0]["resultado"], plan[99]["resultado"] = "ganhou", "ganhou"
-            self.assertEqual(len(r()), 1)                                                      # 59%: segue
+            import aviso_dono
+            cartas = []
+            with mock.patch.object(aviso_dono, "enviar", lambda t, x: cartas.append(x)):
+                plan[:] = [{"qualidade_1t": True, "resultado": "ganhou" if i < 58 else "perdeu"} for i in range(99)]
+                av = []
+                r(av=av)
+                self.assertEqual(cartas, [])                                                   # ainda não deu 100
+                plan.append({"qualidade_1t": True, "resultado": "perdeu"})
+                av = []
+                self.assertEqual(len(r(av=av)), 1)                                             # 58%: avisa o dono e o alerta SEGUE saindo
+                self.assertIn("58%", cartas[0])
+                av.remove("7|qualidade_1t")
+                self.assertEqual((len(r(av=av)), len(cartas)), (1, 1))                         # um e-mail só
+                plan[99]["resultado"] = "ganhou"
+                self.assertEqual((len(r()), len(cartas)), (1, 1))                              # 59%: nada a avisar
+            self.assertEqual(r(cfg=dict(CFG, qualidade_1t_sombra=True)), [])                   # sombra só quando ele mandar
+            self.assertEqual(q.call_args[0][3], aovivo.SOMBRA_QUALIDADE)
             K["gols_1t"][1.5].update(Over=2.45, Under=1.62)
             (x, _), = r()
             self.assertEqual((x.get("qualidade_1t"), x["ev"] >= .03), (None, True))            # com valor de verdade, sai o alerta normal

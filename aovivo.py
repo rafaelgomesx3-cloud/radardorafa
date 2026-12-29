@@ -1540,13 +1540,26 @@ def _contexto_over(reg, msg, casa, fora, atras, lado, igual):
 LIGAS_QUALIDADE = {"soccer_epl", "soccer_efl_champ", "soccer_spain_la_liga", "soccer_italy_serie_a", "soccer_germany_bundesliga", "soccer_france_ligue_one",
                    "soccer_netherlands_eredivisie", "soccer_portugal_primeira_liga", "soccer_mexico_ligamx", "soccer_uefa_champs_league", "soccer_uefa_europa_league"}
 FORA_QUALIDADE = "over limite 1T de qualidade: liga em que a regra não foi medida"
-REVER_QUALIDADE = "over limite 1T de qualidade: acerto abaixo do mínimo na revisão"
+SOMBRA_QUALIDADE = "over limite 1T de qualidade: modo sombra"
 
 
-def qualidade_em_dia(cfg, plan):
-    """Revisão combinada com o usuário (28/12/2026): com 100 alertas resolvidos, acerto abaixo de 59% (o empate na odd média de 1,71) tira o alerta do ar."""
+def rever_qualidade(cfg, plan, avisados):
+    """Revisão com 100 alertas resolvidos: acerto abaixo de 59% (o empate na odd média de 1,71) manda um e-mail ao dono e o alerta SEGUE saindo até ele
+    decidir (pedido do usuário, 29/12/2026: "me avise antes de deixar em modo sombra"). Repete a cada 50 alertas. Modo sombra: "qualidade_1t_sombra": true."""
     r = [p["resultado"] == "ganhou" for p in plan if p.get("qualidade_1t") and p.get("resultado") in ("ganhou", "perdeu")]
-    return len(r) < cfg.get("qualidade_1t_rever", 100) or sum(r) / len(r) >= cfg.get("qualidade_1t_acerto_min", 0.59)
+    n, minimo = len(r), cfg.get("qualidade_1t_acerto_min", 0.59)
+    marca = f"rever_qualidade_1t|{n // 50}"
+    if n < cfg.get("qualidade_1t_rever", 100) or sum(r) / n >= minimo or marca in avisados or cfg.get("qualidade_1t_sombra"):
+        return False
+    try:
+        import aviso_dono
+        aviso_dono.enviar("Over limite do 1º tempo: acerto abaixo do combinado", f"Em {n} alertas de 6+ chutes, o acerto está em {sum(r) / n:.0%}, abaixo dos {minimo:.0%} combinados. "
+                          "Os alertas continuam saindo até você decidir. Para deixar só anotando, responda ao seu consultor.")
+    except Exception as ex:               # não saiu: tenta de novo no próximo alerta
+        print(f"aviso da revisão do over limite: {type(ex).__name__}", flush=True)
+        return False
+    avisados.append(marca)
+    return True
 
 
 def _qualidade_1t(cfg, e, liga, casa, fora, gc, gf, minuto, mom, odd, p, avisados):
@@ -1562,10 +1575,11 @@ def _qualidade_1t(cfg, e, liga, casa, fora, gc, gf, minuto, mom, odd, p, avisado
     pct = cfg.get("qualidade_1t_aposta_pct", 0.0025)
     reg = _linha(cfg, e, liga, "Gols 1º tempo", "gols_1t", f"Over {gc + gf + 0.5:g}", odd, p, p * odd - 1, minuto, gc, gf, mom)
     reg.update(stake=round(cfg["banca"] * pct, 2), stake_pct=pct, qualidade_1t=True, limite_1t=True, idade_justa=None, sem_pinnacle=True, ev_pinnacle=None)
-    motivo = FORA_QUALIDADE if reg["sport_key"] not in LIGAS_QUALIDADE else REVER_QUALIDADE if not qualidade_em_dia(cfg, _ler(PLAN_AV, [])) else None
+    motivo = FORA_QUALIDADE if reg["sport_key"] not in LIGAS_QUALIDADE else SOMBRA_QUALIDADE if cfg.get("qualidade_1t_sombra", False) else None
     if motivo:
         quase(avisados, marca, reg, motivo)
         return None
+    rever_qualidade(cfg, _ler(PLAN_AV, []), avisados)
     avisados.append(marca)
     return reg, [("", False), (f"⏱️ Over limite do 1º tempo · {bot.com_bandeira(liga, reg['sport_key'])}", True), (f"{casa} {gc}x{gf} {fora} · {minuto}'", False),
                  (f"➡️ {reg['selecao']} gols SÓ NO 1º TEMPO @ {odd:.2f} · mín 1.50", True), (f"💰 {cfg['banca'] * pct / cfg.get('unidade', 100):.2g} un = R$ {reg['stake']:.0f}", False),
