@@ -67,6 +67,7 @@
   .cel td[data-l="Liga"] { grid-column:span 2; text-align:right } .cel td.jg, .cel td.ap, .cel td[colspan] { grid-column:1/-1 }
   .cel td.jg { font-weight:600; font-size:15px } .cel td.jg .pill { font-weight:400 }
   footer { padding:6px 20px 22px; text-align:center; font-size:12px; color:var(--mut) } footer p { margin:0 }
+  .esps { display:inline-flex; gap:6px } .esps .b[aria-pressed="true"] { background:var(--pos); border-color:var(--pos); color:#fff } .cel .esps { grid-column:1/-1 } .cel .esps .b { flex:1; padding-left:4px; padding-right:4px }
 </style>
 </head>
 <body>
@@ -83,6 +84,7 @@
   <div class="aviso hid" id="posEsc"></div>
   <div id="dash" class="hid">
     <div class="filtros">
+      <span class="esps" id="dEsp" role="group" aria-label="Esporte do dashboard"><button class="b" data-e="" aria-pressed="true">Todos</button><button class="b" data-e="Futebol" aria-pressed="false">⚽ Só futebol</button><button class="b" data-e="Basquete" aria-pressed="false">🏀 Só basquete</button></span>
       <select id="dPer" aria-label="Período do dashboard"><option value="">Todos os dias</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select>
       <select id="dPla" aria-label="Planilha do dashboard"><option value="">Todas as planilhas</option></select>
     </div>
@@ -271,11 +273,13 @@ function porDia(alvo, dias, acumulado) {  // linha (acumulado) ou colunas (cada 
   alvo.querySelectorAll(".alvo").forEach(r => { const d = dias[r.dataset.i];
     dica(r, un(acumulado ? d.acu : d.un) + " un", [ddmm(d.dia) + (acumulado ? " · total até o dia" : ""), ...(acumulado ? [`no dia: ${un(d.un)} un`] : []), ...(d.n ? linhasDica(d) : ["nenhuma aposta encerrada"])]); });
 }
+let dashEsp = "";   // "" = todos; senão só este esporte
 function dash() {
-  const sp = $("#dPla"), at = sp.value, nomes = [...new Set(dashDados.map(plaDe))];
+  const doEsp = dashDados.filter(d => !dashEsp || espDe(d.p) === dashEsp);
+  const sp = $("#dPla"), at = sp.value, nomes = [...new Set(doEsp.map(plaDe))];
   sp.innerHTML = '<option value="">Todas as planilhas</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join(""); sp.value = nomes.includes(at) ? at : "";
   if ($("#dash").classList.contains("hid")) return;
-  const per = +$("#dPer").value, ini = per ? somaDias(1 - per) : "", ds = dashDados.filter(d => (!sp.value || plaDe(d) === sp.value) && (!ini || dDia(d) >= ini));
+  const per = +$("#dPer").value, ini = per ? somaDias(1 - per) : "", ds = doEsp.filter(d => (!sp.value || plaDe(d) === sp.value) && (!ini || dDia(d) >= ini));
   const t = soma(ds), clv = ds.map(d => d.p.clv).filter(c => typeof c === "number"), cm = clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null;
   const porD = new Map(grupos(ds, dDia).map(g => [g.nome, g])), chaves = [...porD.keys()].sort(), dias = [];
   if (chaves.length) for (let d = new Date(chaves[0] + "T12:00:00Z"), acu = 0; ; d.setUTCDate(d.getUTCDate() + 1)) {  // dia sem aposta também aparece
@@ -299,6 +303,8 @@ function verDash(on) {  // aba Dashboard: troca a planilha pelos gráficos
 }
 {
   $("#dPer").oninput = $("#dPla").oninput = dash;
+  $("#dEsp").onclick = ev => { const b = ev.target.closest("button"); if (!b) return;
+    dashEsp = b.dataset.e; $("#dEsp").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); dash(); };
   let larg = 0; new ResizeObserver(() => { const w = $("#gAcu").clientWidth; if (w && w !== larg) { larg = w; dash(); } }).observe($("#gAcu"));
   addEventListener("scroll", () => $("#dDica").classList.add("hid"), {passive: true});
 }
