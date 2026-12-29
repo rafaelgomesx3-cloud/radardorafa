@@ -31,15 +31,32 @@
  },
  "2026-12-29": {
   "chave grátis": {
-   "lidas": 1030,
+   "lidas": 1167,
    "leria": {
     "primeira leitura": 17,
-    "segurança (1 por minuto)": 356,
+    "segurança (1 por minuto)": 423,
     "minuto do canto limite": 288,
-    "gol ou vermelho": 24
+    "gol ou vermelho": 29
    },
-   "alertas": 3,
-   "em risco": []
+   "alertas": 5,
+   "em risco": [
+    {
+     "jogo": "Middlesbrough x Bolton",
+     "tipo": "Gols",
+     "selecao": "Over 4.5",
+     "odd": 1.615,
+     "minuto": 70,
+     "detectada": "2026-12-29T21:11:57.152721+00:00"
+    },
+    {
+     "jogo": "Birmingham x Cardiff",
+     "tipo": "Over à frente",
+     "selecao": "Over 5.5",
+     "odd": 2.5,
+     "minuto": 58,
+     "detectada": "2026-12-29T21:18:49.090116+00:00"
+    }
+   ]
   }
  }
 }

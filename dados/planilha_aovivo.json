@@ -5244,5 +5244,122 @@
   "sem_pinnacle": true,
   "ev_pinnacle": null,
   "extra": false
+ },
+ {
+  "detectada": "2026-12-29T21:11:57.152721+00:00",
+  "inicio": "2026-12-29T19:45:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1563363",
+  "jogo": "Middlesbrough x Bolton",
+  "casa_time": "Middlesbrough",
+  "fora_time": "Bolton",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 4.5",
+  "casa": "API-Football (confira na sua casa)",
+  "odd": 1.615,
+  "odd_justa": 1.642,
+  "ev": -0.0163,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 70,
+  "placar_alerta": "3 x 1",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Middlesbrough: 5 chutes, 2 no gol, 0 escanteios | Bolton: 2 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 7.0,
+   "gol": 2.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    74.0,
+    26.0
+   ],
+   "gol": [
+    2.0,
+    0
+   ],
+   "chutes": [
+    5.0,
+    2.0
+   ],
+   "posse_jogo": [
+    74.0,
+    26.0
+   ]
+  },
+  "contexto_over": 2,
+  "limite_metodo": true,
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
+  "chance_propria": 0.6303,
+  "extra": false
+ },
+ {
+  "detectada": "2026-12-29T21:18:49.090116+00:00",
+  "inicio": "2026-12-29T20:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1563359",
+  "jogo": "Birmingham x Cardiff",
+  "casa_time": "Birmingham",
+  "fora_time": "Cardiff",
+  "tipo": "Over à frente",
+  "mercado": "totals",
+  "selecao": "Over 5.5",
+  "casa": "API-Football (confira na sua casa)",
+  "odd": 2.5,
+  "odd_justa": 2.405,
+  "ev": 0.0395,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 58,
+  "placar_alerta": "2 x 2",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Birmingham: 0 chutes, 0 no gol, 0 escanteios | Cardiff: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 0,
+   "gol": 0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    46.8,
+    53.2
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    0,
+    0
+   ],
+   "posse_jogo": [
+    42.0,
+    58.0
+   ]
+  },
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
+  "over25_pre": 0.6992,
+  "chance_propria": 0.4523,
+  "odd_propria": true,
+  "odd_alta": "jogo bom para gols, com aposta reduzida",
+  "extra": false
  }
 ]
