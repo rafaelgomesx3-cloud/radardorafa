@@ -416,7 +416,7 @@ def checar(cfg, avisados, por_jogo, liga="nba"):
             momento_txt = f"⏸️ falta/tempo técnico · Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d}"
         else:
             momento_txt = f"Q{q} {int((q * QM - dec))}:{int(((q * QM - dec) % 1) * 60):02d} no quarto"
-        ev_rol = cfg.get("nba_ev_rolando", 0.06)
+        ev_rol = cfg.get("nba_ev_rolando", 0.06) if liga == "nba" or not novas else 0.06  # os 4% do modelo de 30/12 são só da NBA
         chave_pin = NOSSA if novas else next((k for k in pin if analista.casar(e["homeName"], [k[0]], 0.6) and analista.casar(e["awayName"], [k[1]], 0.6)), None)
         if dec < 6 or restante < 2:
             continue

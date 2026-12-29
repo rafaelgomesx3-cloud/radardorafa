@@ -77,6 +77,25 @@ class Nba(unittest.TestCase):
         self.assertTrue(any("⭐" in t for a, l in al for t, _ in l))
         self.assertEqual((coletor.RITMO["jogos"], coletor.RITMO["falha"]), (1, False))
 
+    def test_bola_rolando_pede_4(self):
+        """Valor entre 4 e 6% alerta com a bola rolando; abaixo de 4%, não. Fora do modelo novo continua 6%."""
+        self.assertEqual(CFG["nba_ev_rolando"], .04)
+        antigo = {"fontes_diretas": True, "nba_ev_rolando": .06, "nba_ev_rolando_novo": .04}
+        fontes.ligar(antigo)
+        self.assertEqual(antigo["nba_ev_rolando"], .06)
+        fontes.ligar(CFG)
+        vistos = {}
+        for total in (220.5, 221.5, 222.5):
+            for over in (1.8, 1.85, 1.9, 1.95):
+                for x in (fontes._COPIA, fontes._VEZ, coletor.LIDAS, n.PLACARES, n.PONTOS, n._ULTIMA):
+                    x.clear()
+                self.linhas(total, over, 1.85)
+                al = [a for a, _ in self.rodar() if a["mercado"] == "totals" and a["selecao"].startswith("Over")]
+                if al:
+                    vistos[total, over] = al[0]["ev"]
+        self.assertTrue(any(.04 <= v < .06 for v in vistos.values()), vistos)
+        self.assertTrue(all(v >= .04 for v in vistos.values()), vistos)
+
     def test_linha_no_lugar_nao_alerta(self):
         self.linhas(223.5, 1.91, 1.91)
         self.assertEqual(self.rodar(), [])
