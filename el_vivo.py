@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 import analista
 import bot
 import coletor
+import fluxo
 import linha_pre
 import nba_perfil
 import odd_propria
@@ -234,7 +235,13 @@ def com_preco(cfg, jogo, dec, pc, pf):
                     a, b = min(p, x), max(p, x)
                 else:
                     havia = propline.havia_valor(x, o["home"], teto), propline.havia_valor(1 - x, o["away"], teto)
-            elif hora:               # atrasada e sem o placar daquela hora
+            minimo_ = cfg.get("el_gatilho_ev", .03)
+            for k, (odd_, agora_, rot_) in enumerate(((o["home"], p, f"{casa} {l:+g}"), (o["away"], 1 - p, f"{fora} {-l:+g}"))):
+                if agora_ * odd_ - 1 >= minimo_:
+                    antes_ = None if not r else (x if k == 0 else 1 - x) * odd_ - 1
+                    fluxo.conta(f"el{cod}", dec, (pc, pf), "spreads", rot_, nome, odd_, g.get("horas", {}).get(("spreads", l)), agora_ * odd_ - 1, antes_,
+                                "atrasada sem placar" if hora and not r else "sem valor na hora" if (not havia[k] or hora and antes_ < minimo_) else "seguiu")
+            if hora and not r:       # atrasada e sem o placar daquela hora
                 continue
             ops += [z for z, tinha in zip([(a * o["home"] - 1, f"{casa} {l:+g}", o["home"], a, nome, hora), ((1 - b) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - b, nome, hora)], havia) if tinha]
     if vistas:
@@ -290,6 +297,7 @@ def checar(cfg, avisados=()):
             continue
         dec, pc, pf = p
         coletor.RITMO["jogos"] += 1
+        fluxo.nomes(f"el{cod}", j[3], j[4], "euroleague")
         propline.anotar(f"el{cod}", dec, pc, pf)
         turno.basquete(f"el{cod}", dec, None, TOT)
         if dec > MARCAS[-1][1]:

@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import coletor
+import fluxo
 import linhas_nba
 
 NOME, URL = "PropLine", "https://api.prop-line.com/v1/sports/"
@@ -57,6 +58,7 @@ def anotar(jogo, dec, pc, pf, ha=0.0):
     if ls and ls[-1][1:] == (dec, pc, pf) and (hora - ls[-1][0]).total_seconds() < 2:
         return
     _PLACAR[jogo] = [*ls[-19:], (hora, dec, pc, pf)]
+    fluxo.placar(jogo, hora, dec, pc, pf)
 
 
 def placar_em(jogo, hora):
@@ -252,6 +254,9 @@ def casas(sk, mercado, idade_max, vale=None):
     vivos = [e for e in r if e.get("commence_time") and datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= agora]
     if sombra:
         anotar_sombra(sk, vivos, agora)
+        fora = FORA[0]
+        fluxo.odds(sk, lambda: {k: converter(vivos, sk, k, agora, 900) for k in [*CASAS, *SOMBRA]}, agora)   # a conversão roda lá dentro: um erro dela não chega aqui
+        FORA[0] = fora
     return [(nome, converter(vivos, sk, k, agora, idade_max)) for k, nome in CASAS.items()]
 
 

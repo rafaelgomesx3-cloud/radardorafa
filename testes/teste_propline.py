@@ -99,7 +99,7 @@ class Sombra(unittest.TestCase):
         self.assertEqual(p.casas(NBA, "spreads,totals", 90), antes)                 # os alertas veem as mesmas casas
         p.casas(NBA, "spreads,totals", 90)
         self.assertEqual((len(self.pedidas), "draftkings" in self.pedidas[0], "draftkings" in self.pedidas[1]), (2, False, True))   # nenhuma consulta a mais
-        arq, = Path(self.pasta).rglob("*.jsonl")
+        arq, = (a for a in Path(self.pasta).rglob("*.jsonl") if "fluxo" not in a.parts)
         reg, = map(json.loads, arq.read_text(encoding="utf-8").splitlines())
         c = reg["casas"]
         self.assertEqual((c["unibet"]["totals"]["principal"][3], c["betrivers"]["totals"]["na_unibet"][0::3], c["draftkings"]["totals"]["na_unibet"]), (80, [224.5, 20], None))

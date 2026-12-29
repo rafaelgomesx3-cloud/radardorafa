@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 import api_futebol
 import balldontlie
 import coletor
+import fluxo
 import nba_pre
 import ponte
 import propline
@@ -50,6 +51,7 @@ def ligar(cfg):
     NBA_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("nba_creditos", False))
     propline.LIGADA[0] = SO_PAGAS[0] and bool(cfg.get("propline", False))   # só o basquete
     propline.ANOTA[0] = bool(cfg.get("propline_sombra", False))
+    fluxo.LIGADO[0] = bool(cfg.get("fluxo_odds", True))
     propline.CONFERE[0] = cfg.get("sincronia_basquete_seg", 15)
     if NBA_CREDITOS[0]:
         nba_pre.CASAS_PAPI[:] = cfg.get("nba_pre_casas", nba_pre.CASAS_PAPI)

@@ -19,6 +19,7 @@ import bot
 import coletor
 import cota_propline
 import el_vivo
+import fluxo
 import linha_pre
 import nba_perfil
 import odd_propria
@@ -97,7 +98,13 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
                     a, b = min(p, z), max(p, z)
                 else:
                     havia = propline.havia_valor(z, x, teto), propline.havia_valor(1 - z, y, teto)
-            elif hora:               # atrasada e sem o placar daquela hora
+            minimo_ = cfg.get("nba_ev_rolando", .04)
+            for k, (odd_, agora_, rot_) in enumerate(((x, p, f"{lados[0][1]} {l:g}"), (y, 1 - p, f"{lados[1][1]} {l if tot else -l:g}"))):
+                if agora_ * odd_ - 1 >= minimo_:
+                    antes_ = None if c is None else (z if k == 0 else 1 - z) * odd_ - 1
+                    fluxo.conta(e["id"], dec, (pc, pf), merc, rot_, nome, odd_, g.get("horas", {}).get((merc, l)), agora_ * odd_ - 1, antes_,
+                                "atrasada sem placar" if hora and c is None else "sem valor na hora" if (not havia[k] or hora and antes_ < minimo_) else "seguiu")
+            if hora and c is None:   # atrasada e sem o placar daquela hora
                 continue
             for (lado, rot), odd, q, nossa, hcp, tinha in ((lados[0], x, a, n, l, havia[0]), (lados[1], y, 1 - b, 1 - n, l if tot else -l, havia[1])):
                 if tinha and not aovivo_nba.fora_do_filtro(cfg, "nba", dec, merc, rot if tot else lado, hcp, pc - pf, pre):
@@ -211,6 +218,7 @@ def checar(cfg, avisados, por_jogo=None):
         if str(c.get("periodId")) not in ("QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4") or dec <= 0:
             continue
         coletor.RITMO["jogos"] += 1
+        fluxo.nomes(e["id"], e["homeName"], e["awayName"], "nba")
         propline.anotar(e["id"], dec, pc, pf, fontes.nba_lida_ha())
         turno.basquete(e["id"], dec, c.get("running"), TOT)
         vivos.append((e, dec, pc, pf))
