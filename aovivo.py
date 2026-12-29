@@ -1420,6 +1420,8 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
                 continue
             p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(int(linha + 0.5) - gols, minuto, o25)
+            if linha == gols + 0.5 and minuto >= cfg.get("quente_minuto_max", 70):
+                p = favorito_atras_preco(cfg, p, atras, lado, igual)
             propria = p
             if meio:
                 p = odd_propria.mista(p, odd, k["Under"])
@@ -1443,6 +1445,8 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
                + [("⚠️ Sem a Pinnacle: ela não confirmou o valor" + (f" (EV {reg['ev_pinnacle'] * 100:.1f}% por ela)" if reg["ev_pinnacle"] is not None else "")
                    + (f"; vale a nossa conta ({propria:.0%}) junto com a odd da casa, chance {p:.0%}. Aposta reduzida" if meio else f"; vale só a nossa conta, chance {p:.0%}. Aposta reduzida"), False)])]
         _criterio(al, fav_sem_vencer)
+        if minuto >= cfg.get("quente_minuto_max", 70) and linha == gols + 0.5:
+            _contexto_over(*al[0], casa, fora, atras, lado, igual)
         avisados += [chave] + ([f"{chave}|cedo"] if minuto < cfg.get("quente_minuto_max", 70) else [])
         out += al
     return out
@@ -1503,6 +1507,34 @@ def chance_1t(minuto, over25):
     return 1 - math.exp(-math.exp(-3.5095 + 0.9713 * math.log(47 - minuto) + 0.4362 * math.log(over25 / (1 - over25))))
 
 
+def favorito_atras_preco(cfg, p, atras, lado, igual):
+    """Chance do over limite (mais um gol) com o favorito perdendo: 10% mais gols esperados. A odd de antes do jogo já traz campeonato e times, mas não
+    isto. Medido (28/12/2026): 541 jogos com o favorito perdendo no intervalo, +9,8% (±6,8) no 2º tempo (backtest/disputa_over_limite.py); minuto a
+    minuto, a conta dizia 52/51% e saiu 58/62% nos 15-33' e 70-80' (100 e 91 jogos, as duas metades; backtest/limite_contexto_preco.py). Fica o menor."""
+    return 1 - (1 - p) ** cfg.get("favorito_atras_gols", 1.10) if atras and atras == lado and not igual else p
+
+
+def _contexto_over(reg, msg, casa, fora, atras, lado, igual):
+    """Over limite: anota o contexto de quem está perdendo (pedido do usuário, 28/12/2026: "leve em consideração o contexto, disputa de alguma coisa ou
+    rebaixamento"). 1 = o favorito perde; 2 = quem perde disputa título, vaga ou foge da queda. prioridade.ordenar usa na ordem; não cria nem corta alerta.
+    Medido em 5.967 jogos do fim de 5 temporadas (backtest/disputa_over_limite.py), gols do 2º tempo contra o esperado pela odd: favorito perdendo no
+    intervalo +9,8% (±6,8, igual nas duas metades); perdendo e no topo +5,3% (±5,3); contra a queda +2,5% (±5,7); empate com disputa 0%."""
+    if not atras:
+        return
+    quem = casa if atras == "casa" else fora
+    if atras == lado and not igual:
+        reg["contexto_over"] = 1
+        msg.append((f"🎯 Contexto: {quem} era o favorito e está perdendo", False))
+        return
+    try:
+        nec = contexto.necessidade(reg["sport_key"], quem)
+    except Exception as e:
+        return print(f"contexto do over limite: {type(e).__name__}", flush=True)
+    if nec and nec["precisa"]:
+        reg["contexto_over"] = 2
+        msg.append((f"🎯 Contexto: está perdendo e precisa do resultado. {nec['txt']}", False))
+
+
 def _limite_1t(cfg, d, fav, avisados):
     """Over limite do 1º tempo (pedido do usuário, 28/12/2026: "mesmos critérios do over limite do 2º tempo, com odd de valor"; janela dos 15 aos 33'):
     só mais um gol até o intervalo, intensidade_forte, sem expulsão, até 2 gols de diferença e odd que paga a nossa conta (5 a 15%). Aposta de até 0,5%.
@@ -1526,7 +1558,9 @@ def _limite_1t(cfg, d, fav, avisados):
         mom, o25 = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10)), (_odds_pre(fav, casa, fora) or {}).get("over25")
         if not o25 or not 0 < o25 < 1 or not intensidade_forte(cfg, mom):
             continue
-        p, linha, minimo = chance_1t(minuto, o25), gc + gf + 0.5, cfg.get("sem_pinnacle_ev", 0.05)
+        lado, _, igual = lado_favorito(cfg, _odds_pre(fav, casa, fora), gc, gf, SPORT.get(liga, ""), casa, fora)
+        atras = "casa" if gc < gf else "fora" if gf < gc else None
+        p, linha, minimo = favorito_atras_preco(cfg, chance_1t(minuto, o25), atras, lado, igual), gc + gf + 0.5, cfg.get("sem_pinnacle_ev", 0.05)
         propria, novas = p, coletor._novas()
         k = kambi_totais_ao_vivo(ev["id"])["gols_1t"].get(linha) or {}
         odd = k.get("Over", 0)
@@ -1543,9 +1577,12 @@ def _limite_1t(cfg, d, fav, avisados):
         reg.update(idade_justa=None, sem_pinnacle=True, limite_1t=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(propria, 4))
         if novas:
             reg["odd_propria"] = True
-        out.append((reg, _msg(c2, "⏱️ Over limite do 1º tempo", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols SÓ NO 1º TEMPO", odd, p, p * odd - 1,
+        al = (reg, _msg(c2, "⏱️ Over limite do 1º tempo", liga, casa, gc, gf, fora, minuto, f"Over {linha:g} gols SÓ NO 1º TEMPO", odd, p, p * odd - 1,
                               "intensidade muito forte; " + _motivo_mom(mom, "Over"))
-                    + [(f"🧮 {'Nossa conta junto com a odd da casa' if novas else 'Pela nossa conta'}: chance {p:.0%}, odd mínima {(1 + minimo) / p:.2f}. Aposta reduzida", False)]))
+                    + [(f"🧮 {'Nossa conta junto com a odd da casa' if novas else 'Pela nossa conta'}: chance {p:.0%}, odd mínima {(1 + minimo) / p:.2f}. Aposta reduzida", False)])
+        _criterio([al], bool(lado and not igual and atras in (None, lado)))
+        _contexto_over(*al, casa, fora, atras, lado, igual)
+        out.append(al)
         avisados.append(chave)
     return out
 

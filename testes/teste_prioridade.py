@@ -27,6 +27,22 @@ class Prioridade(unittest.TestCase):
         self.assertLess(canto(0.10), pr.nota(ap("totals", 0.04)))      # EV alto da conta própria não passa na frente do gol conferido
         self.assertGreater(canto(0.20), pr.nota(ap("totals", 0.04)))   # valor muito maior passa
 
+    def test_over_limite_dos_campeonatos_de_mais_gols(self):
+        al = lambda liga, ev, minuto=75, mercado="totals", **k: (ap(mercado, ev, sport_key=liga, minuto=minuto, **k), [("alerta", True)])
+        ale, mex, ing = al("soccer_germany_bundesliga", .03), al("soccer_mexico_ligamx", .05), al("soccer_epl", .12)
+        self.assertEqual(pr.ordenar([ing, mex, ale]), [ale, mex, ing])                       # nenhum é cortado
+        self.assertIn("1º da lista", ale[1][-1][0])
+        self.assertEqual((len(pr.ordenar([ale])[0][1]), len(ing[1])), (2, 1))                # o aviso não se repete
+        self.assertEqual(ale[0]["ev"], .03)
+        trocacao = al("soccer_epl", .03, criterio=1)
+        self.assertIs(pr.ordenar([ale, trocacao])[0], trocacao)                              # o critério do contexto segue na frente
+        disputa = al("soccer_epl", .03, contexto_over=2)
+        self.assertEqual(pr.ordenar([ing, ale, disputa]), [disputa, ale, ing])               # contexto antes do campeonato
+        self.assertEqual(pr.campeonato_over(al("soccer_spl", .05, 20, "gols_1t")[0]), 4)
+        for fora in (al("soccer_spl", .05), al("soccer_germany_bundesliga", .05, 60), al("soccer_germany_bundesliga", .05, "Int"), al("soccer_germany_bundesliga", .05, sel="Under 2.5")):
+            self.assertIsNone(pr.campeonato_over(fora[0]))
+        self.assertLessEqual({x for v in pr.OVER_LIMITE.values() for x in v}, set(aovivo.SPORT.values()))
+
     def test_ordem_leva_extras_juntas(self):
         a, b, c = ap("escanteios_time", 0.10), ap("totals", 0.05), ap("totals", 0.09, sel="Over 3.5")
         self.assertEqual([x[0]["ev"] for x in pr.ordenar([(a, ["m"]), (b, ["m"]), (c, [])])], [0.05, 0.09, 0.10])
