@@ -67,6 +67,17 @@ class Prioridade(unittest.TestCase):
         self.assertEqual((len(env), q), (2, []))
         self.assertEqual([p.get("canto_e_gol") for p in saiu], [None, True])
 
+    def test_ordem_dos_cantos_limite(self):
+        c = lambda ev, sk="soccer_epl", **k: (dict(ap("escanteios", ev, **k), tipo="Canto limite", sport_key=sk), [("x", True)])
+        al = [c(.12), c(.06, "soccer_mexico_ligamx"), c(.05, contexto_canto=1), c(.09, "soccer_brazil_campeonato")]
+        out = pr.ordenar(al)
+        self.assertEqual([l["ev"] for l, _ in out], [.05, .06, .09, .12])    # contexto, campeonato (México antes do Brasil no fim), valor
+        self.assertIn("muitos cantos", out[1][1][-1][0])
+        self.assertEqual(len(out[3][1]), 1)
+        gol = (ap("totals", .20), [("x", True)])
+        self.assertEqual(pr.ordenar([gol] + al)[0][0]["mercado"], "totals")  # o gol não perde a vez dele
+        self.assertIsNone(pr.campeonato_canto(ap("escanteios_time", .1)))
+
     def test_teto_fica_com_o_melhor_e_anota_o_outro(self):
         m = [("x", True), ("EV 5.0% · R$ 390", False)]
         saiu, _, q = self.despacha([(ap("escanteios_time", 0.10, 290, sel="A Over 5.5", minuto=30), m), (ap("totals", 0.05, 290, minuto=30), m)])

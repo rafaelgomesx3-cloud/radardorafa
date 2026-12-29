@@ -1720,7 +1720,7 @@ def _janela_limite(cfg, d, fav, avisados):
             reg["campeonato_over"] = camp
             extra.append((f"🔥 Campeonato de muitos gols nesta faixa ({camp}º da lista)", False))
         limite = datetime.now(timezone.utc) - timedelta(minutes=45)
-        abertas_j = sum(x.get("tipo") == reg["tipo"] and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= limite for x in sem_preco.ler())
+        abertas_j = sum((x.get("tipo") == reg["tipo"] or x.get("aviso_canto")) and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= limite for x in sem_preco.ler())
         cheio, pct = abertas_j >= cfg.get("janela_max_abertas", 4), cfg.get("sem_pinnacle_aposta_pct", 0.005)
         reg.update(prob=round(p, 4), odd_minima=minima, over25_pre=o25, odd_lida=lida or None, capital_cheio=cheio)
         capital = (f"🔒 Já são {abertas_j} avisos abertos: só acompanhe este, sem pôr mais capital" if cheio

@@ -153,6 +153,61 @@ class Vivo(unittest.TestCase):
         self.assertEqual(depois, sorted(depois))                     # quanto mais tarde, maior a odd pedida
         self.assertNotIn("odd", p)                                   # sem odd de verdade não entra em conta de lucro
 
+    def test_aviso_antes_da_odd(self):
+        cl.lances_api(7, LANCES)
+        K = lambda o: {"escanteios_1t": {5.5: {"Over": o, "Under": 2.0}}}
+        p = cl.chance(V, "1T", None)[0]
+        minima = max(1.57, 1.05 / p)
+        r = lambda o, **k: cl.rodar(k.pop("cfg", CFG), [(dict(V, **k), K(o))], lambda i: None)
+        for o, k in ((minima * .85, {}), (minima * .92, {}), (minima * .95, {"min": 42}), (minima * .95, {"verm": [1, 0]}), (minima * .95, {"placar": [3, 0]}), (minima * .95, {"min": 30}), (minima * .95, {"cfg": dict(CFG, canto_limite_aviso=False)})):
+            r(o, **k)
+            self.assertEqual(self.enviados, [], (o, k))
+        r(minima * .95)
+        r(minima * .96)                                              # um por jogo e tempo
+        self.assertEqual(len(self.enviados), 1)
+        m = self.enviados[0]
+        for x in ("Canto limite do 1º tempo", "Over 5.5 cantos no 1º tempo: entre só com odd ", "Campeonato de muitos cantos", "R$ 50", "não entre"):
+            self.assertIn(x, m)
+        reg = sem_preco.ler()[0]
+        self.assertNotIn("odd", reg)
+        self.assertTrue(reg["aviso_canto"])
+        r(minima * 1.04)                                             # a odd chegou: o aviso não segura o alerta de verdade
+        (linha, _), = cl.alertas(CFG, aovivo._msg)
+        self.assertEqual((linha["selecao"], linha["canto_novo"]), ("Over 5.5", True))
+        self.assertEqual(len(self.enviados), 1)
+
+    def test_aviso_nao_sai_no_modelo_antigo(self):
+        fontes.LIGADO[0] = False
+        cl.lances_api(7, LANCES)
+        o = max(1.57, 1.05 / cl.chance(V, "1T", None)[0]) * .95
+        with mock.patch.object(coletor, "_novas", lambda: False):
+            cl.rodar(CFG, [(V, {"escanteios_1t": {5.5: {"Over": o, "Under": 2.0}}})], lambda i: None)
+        self.assertEqual(self.enviados, [])
+
+    def test_quinto_aviso_so_acompanha(self):
+        cl.lances_api(7, LANCES)
+        sem_preco._salvar([{"evento_id": str(i), "mercado": "totals", "tipo": "Over limite", "resultado": "pendente", "detectada": AGORA.isoformat()} for i in range(4)])
+        cl.avisar_antes(CFG, V, {"escanteios_1t": {5.5: {"Over": max(1.57, 1.05 / cl.chance(V, "1T", None)[0]) * .95}}}, None)
+        self.assertIn("só acompanhe este", self.enviados[0])
+
+    def test_revisao_avisa_e_nao_desliga(self):
+        import aviso_dono
+        cartas = []
+        plan = [{"canto_novo": True, "odd": 1.75, "resultado": "ganhou" if i < 55 else "perdeu"} for i in range(100)]
+        cl.REVISTO.clear()
+        self.addCleanup(cl.REVISTO.clear)
+        with mock.patch.object(aviso_dono, "enviar", lambda t, x: cartas.append(x)):
+            self.assertFalse(cl.rever(CFG, plan[:99]))
+            self.assertTrue(cl.rever(CFG, plan))                     # 55% com empate em 57%
+            self.assertFalse(cl.rever(CFG, plan))                    # um e-mail só
+            cl.REVISTO.clear()
+            self.assertFalse(cl.rever(CFG, plan + [{"canto_revisto": 2}]))   # nem depois de reiniciar
+            for x in plan[55:60]:
+                x["resultado"] = "ganhou"
+            self.assertFalse(cl.rever(CFG, plan))
+        self.assertIn("55%", cartas[0])
+        self.assertEqual(len(cartas), 1)
+
     def test_sem_preco_segue_os_criterios(self):
         cl.lances_api(7, LANCES)
         com = {"escanteios_1t": {5.5: {"Over": 1.7, "Under": 2.0}}}

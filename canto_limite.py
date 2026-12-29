@@ -353,6 +353,11 @@ def rodar(cfg, fotos, momento):
         except Exception as ex:
             print(f"canto limite, favorito: {ex}", flush=True)
         a = avaliar(cfg, v, K, mom, plan)
+        if not (a and a["boa"]) and coletor._novas() and cfg.get("canto_limite_alerta", False):
+            try:
+                avisar_antes(cfg, v, K, mom)
+            except Exception as ex:
+                print(f"canto limite, aviso antes da odd: {type(ex).__name__} {ex}", flush=True)
         if a:
             try:
                 a["contexto"] = contexto_jogo(v, a["tempo"])
@@ -419,6 +424,77 @@ def alertas_sem_preco(cfg, fotos, momento):
     return n
 
 
+def avisar_antes(cfg, v, K, mom):
+    """Aviso ANTES de a odd chegar (29/12/2026, igual ao do over limite): acréscimo longo previsto e a odd a até 6% da mínima, nunca no último
+    minuto. Sai a odd mínima agora e nos próximos minutos; não é aposta. FILTRO (pedido do usuário, 29/12/2026: "coloque um filtro também"), medido em 739 jogos
+    da Unibet e 663 da bet365 (backtest/cantos_filtro_aviso.py): com 12% eram 146 e 106 avisos e a odd chegava em 23% e 33%; com 6% e sem o último minuto, 79 e
+    49, e chega em 35% e 47%. Nada se perde: quando a odd chega, o alerta de verdade sai com ou sem aviso. Um por jogo e tempo, em sem_preco.py. Devolve True se saiu."""
+    import bot
+    import sem_preco as sp
+    t = PERIODO.get(v.get("per"))
+    if not cfg.get("canto_limite_aviso", True) or t != na_janela(v) or not t or not LER_DE[t] <= v["min"] < LER_ATE[t] or not tem_linha(v, K):
+        return False
+    if any(v.get("verm") or []) or abs(v["placar"][0] - v["placar"][1]) >= 3:
+        return False
+    ident, merc, acr = f"k{v['id']}", "escanteios_1t" if t == "1T" else "escanteios", acrescimo(v, t)
+    if not acr or acr[0] < (cfg.get("canto_limite_acrescimo_min") or ACR_BOM)[t] or any(x["evento_id"] == ident and x["tempo"] == t and x.get("boa") for x in ler()):
+        return False
+    linha = sum(v["cantos"]) + 0.5
+    lida = K[merc][linha]["Over"]
+    minima = lambda m: max(cfg.get("cantos_odd_minima", 1.57), (1 + cfg.get("canto_limite_ev_minimo", 0.05)) / chance(dict(v, min=m), t, mom)[0])
+    agora, (p, motivo) = minima(v["min"]), chance(v, t, mom)
+    if not agora * (1 - cfg.get("canto_limite_folga", 0.06)) <= lida < agora or agora > cfg.get("odd_maxima", 3.5) or sp.ja(ident, merc):
+        return False
+    casa, fora = v["jogo"].split(" x ", 1)
+    gc, gf = v["placar"]
+    desde = datetime.now(timezone.utc) - timedelta(minutes=45)
+    abertos = sum((x.get("tipo") == "Over limite" or bool(x.get("aviso_canto"))) and x["resultado"] == "pendente" and datetime.fromisoformat(x["detectada"]) >= desde for x in sp.ler())
+    cheio, pct = abertos >= cfg.get("janela_max_abertas", 4), cfg.get("sem_pinnacle_aposta_pct", 0.005)
+    reg = {"inicio": v["inicio"], "esporte": "Futebol", "liga": v["liga"], "sport_key": SPORT.get(v["liga"], ""), "evento_id": ident, "jogo": v["jogo"], "casa_time": casa,
+           "fora_time": fora, "tipo": "Canto limite", "mercado": merc, "selecao": f"Over {linha:g}", "prob": round(p, 3), "odd_minima": round(agora, 2), "odd_lida": lida,
+           "minuto": v["min"], "placar_alerta": f"{gc} x {gf}", "acrescimo": acr[0], "aviso_canto": True, "capital_cheio": cheio}
+    import prioridade
+    camp = prioridade.campeonato_canto(reg)
+    msg = [("", False), (f"🚩 Canto limite do {'1º' if t == '1T' else '2º'} tempo · {bot.com_bandeira(v['liga'], reg['sport_key'])}", True), (f"{casa} {gc}x{gf} {fora} · {v['min']}'", False),
+           (f"➡️ Over {linha:g} cantos {'no 1º tempo' if t == '1T' else 'no jogo'}: entre só com odd {agora:.2f} ou maior", True)]
+    depois = {m: minima(m) for m in range(v["min"] + 1, LER_ATE[t] + 1)}
+    if depois:
+        msg.append(("Se demorar, a odd precisa ser: " + ", ".join(f"{m}' {o:.2f}" for m, o in depois.items()), False))
+    msg += [(f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}). Odd lida agora: {lida:.2f}", False),
+            (f"📌 acréscimo previsto: {acr[0]:.0f} min; {linha - .5:g} cantos até agora" + ("; quem perde por 1 pressiona" if motivo.startswith("quem") else ""), False)]
+    if camp:
+        reg["campeonato_canto"] = camp
+        msg.append((f"🔥 Campeonato de muitos cantos nesta faixa ({camp}º da lista)", False))
+    msg += [(f"🔒 Já são {abertos} avisos abertos: só acompanhe este, sem pôr mais capital" if cheio
+             else f"💰 Se a odd chegar: no máximo {cfg['banca'] * pct / cfg.get('unidade', 100):.2g} un = R$ {cfg['banca'] * pct:.0f}", False),
+            ("⚠️ Abaixo da odd mínima, não entre: é aviso, não é aposta recomendada. Se sair canto antes, também não", False)]
+    return bool(sp.enviar(cfg, reg, msg, push=3))
+
+
+REVISTO = set()
+
+
+def rever(cfg, plan):
+    """Com 100 alertas do modelo novo resolvidos, acerto abaixo do empate (1 / odd média) manda e-mail ao dono; os alertas SEGUEM até ele decidir (pedido do
+    usuário, 29/12/2026: "me avise antes de deixar em modo sombra"). De novo a cada 50. A marca fica na própria planilha, para não repetir ao reiniciar."""
+    ps = [p for p in plan if p.get("canto_novo") and p.get("resultado") in ("ganhou", "perdeu")]
+    n = len(ps)
+    if n < cfg.get("canto_limite_rever", 100) or n // 50 in REVISTO or any(p.get("canto_revisto") == n // 50 for p in plan):
+        return False
+    acerto, empate = sum(p["resultado"] == "ganhou" for p in ps) / n, n / sum(p["odd"] for p in ps)
+    if acerto >= empate:
+        return False
+    try:
+        import aviso_dono
+        aviso_dono.enviar("Canto limite: acerto abaixo do empate", f"Em {n} alertas, o acerto está em {acerto:.0%}; para empatar nessas odds precisa de {empate:.0%}. "
+                          "Os alertas continuam saindo até você decidir. Para deixar só anotando, responda ao seu consultor.")
+    except Exception as ex:
+        print(f"aviso da revisão do canto limite: {type(ex).__name__}", flush=True)
+        return False
+    REVISTO.add(n // 50)
+    return True
+
+
 def alertas(cfg, msg):
     """[(linha da planilha ao vivo, mensagem)] das entradas desta volta. Stake: 1/4 de Kelly até canto_limite_aposta_maxima_pct
     (metade do teto dos outros ao vivo: a chance vem de modelo próprio, sem o preço da Pinnacle para confirmar)."""
@@ -442,6 +518,15 @@ def alertas(cfg, msg):
         linha.update(tipo="Canto limite", mercado="escanteios_1t" if a["tempo"] == "1T" else "escanteios", casa=coletor.casa_ao_vivo(),
                      stake=round(cfg["banca"] * frac, 2), stake_pct=round(frac, 4), idade_justa=None, momento=txt, placar="",
                      resultado="pendente", lucro=0.0, lucro_unidade=0.0)
+        if a["motivo"].startswith("quem"):
+            linha["contexto_canto"] = 1
+        if coletor._novas():
+            linha["canto_novo"] = True
+            if not out:
+                import aovivo
+                r = aovivo._ler(aovivo.PLAN_AV, [])
+                if rever(cfg, r):
+                    linha["canto_revisto"] = sum(bool(p.get("canto_novo")) and p.get("resultado") in ("ganhou", "perdeu") for p in r) // 50
         out.append((linha, msg(cfg, "🚩 Canto limite", a["liga"], a["casa_time"], gc, gf, a["fora_time"], a["minuto"], sel, a["odd"],
                                a["prob"], a["ev"], txt)))
     return out

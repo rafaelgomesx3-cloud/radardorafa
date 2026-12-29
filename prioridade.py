@@ -27,6 +27,19 @@ def campeonato_over(l):
     return lista.index(l["sport_key"]) + 1 if l.get("sport_key") in lista else None
 
 
+# Campeonatos em que mais sai o canto que falta (pedido do usuário, 29/12/2026: "faça o mesmo com os cantos limite"). backtest/cantos_classifica.py, 1.228
+# jogos desta temporada: 38-42' (média 50%) e 83-87' (média 66%). Só ligas acima da média com 60+ jogos; a maior parte vem do acréscimo longo, que a
+# conta já usa. Muda a ordem e o aviso, nunca o valor, e não corta alerta. A fama do TIME não se repete (correlação 0,07 e 0,02) e fica fora.
+CANTO_LIMITE = {"1T": ("soccer_brazil_campeonato", "soccer_mexico_ligamx", "soccer_germany_bundesliga", "soccer_uefa_champs_league", "soccer_france_ligue_one"),
+                "2T": ("soccer_mexico_ligamx", "soccer_brazil_campeonato")}
+
+
+def campeonato_canto(l):
+    """Posição do campeonato na lista de cantos (1 = o de mais cantos) se a aposta é um canto limite; senão, None."""
+    lista = CANTO_LIMITE["1T" if l.get("mercado") == "escanteios_1t" else "2T"] if l.get("tipo") == "Canto limite" else ()
+    return lista.index(l["sport_key"]) + 1 if l.get("sport_key") in lista else None
+
+
 def assunto(l):
     return "canto" if "escanteio" in l.get("mercado", "") or "canto" in l.get("mercado", "") else "gol"
 
@@ -48,6 +61,11 @@ def ordenar(al):
             l["campeonato_over"] = n
             if msg:
                 msg.append((f"🔥 Campeonato de muitos gols nesta faixa ({n}º da lista)", False))
+        c = campeonato_canto(l)
+        if c and "campeonato_canto" not in l:
+            l["campeonato_canto"] = c
+            if msg:
+                msg.append((f"🔥 Campeonato de muitos cantos nesta faixa ({c}º da lista)", False))
     for x in al:
         if x[1] or not grupos:
             grupos.append([x])
@@ -59,6 +77,10 @@ def ordenar(al):
     # (28/12/2026), o contexto de quem perde (aovivo._contexto_over) e os campeonatos de mais gols; por fim o valor. A fama de over dos times fica fora:
     # não se repete (backtest/times_over_limite.py, 2.250 e 1.880 jogos: +0,6% e -0,5%, ±5)
     for i, g in zip(vagas, sorted((grupos[i] for i in vagas), key=lambda g: (g[0][0].get("criterio") or 3, g[0][0].get("contexto_over") or 9, g[0][0].get("campeonato_over") or 99))):
+        grupos[i] = g
+    # entre os cantos limite (29/12/2026): 1º quem perde por 1 pressionando no fim (+8,0 pts ±5,3, igual nas duas metades); 2º o campeonato; por fim o valor
+    vagas = [i for i, g in enumerate(grupos) if g[0][0].get("tipo") == "Canto limite"]
+    for i, g in zip(vagas, sorted((grupos[i] for i in vagas), key=lambda g: (g[0][0].get("contexto_canto") or 9, g[0][0].get("campeonato_canto") or 99))):
         grupos[i] = g
     return [x for g in grupos for x in g]
 
