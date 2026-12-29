@@ -445,7 +445,7 @@ async function novaVersao() {
 const tudo = () => { ultima = Date.now(); carregar(); geral(); novaVersao(); };
 document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (Date.now() - ultima > 60 * 1000) tudo(); else avisoPos(posLista); });
 window.addEventListener("pageshow", e => { if (e.persisted) tudo(); });
-tudo(); setInterval(() => { if (!document.hidden) tudo(); }, 5 * 60 * 1000);  // aba escondida não gasta acesso; ao voltar, atualiza
+tudo(); setInterval(() => { if (!document.hidden) tudo(); }, 2 * 60 * 1000);  // aba escondida não gasta acesso; ao voltar, atualiza
 </script>
 </body>
 </html>

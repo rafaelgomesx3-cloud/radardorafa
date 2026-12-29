@@ -2212,6 +2212,18 @@ def push_resultados(cfg, agora=None):
     return n
 
 
+_SALVA = [None]
+
+
+def hora_de_salvar(cfg, passou):
+    """A cada 10 min, ou já no minuto seguinte quando sai alerta ou resultado (usuário, 29/12/2026: "a planilha dá pra atualizar mais rapidamente?")."""
+    agora = [(p.get("evento_id"), p.get("selecao"), p.get("detectada"), p.get("resultado")) for a in (PLAN_AV, tenis.PLAN_AV) for p in _ler(a, [])]
+    if passou > 10 * 60 or (agora != _SALVA[0] and passou > cfg.get("planilha_salvar_seg", 60)):
+        _SALVA[0] = agora
+        return True
+    return False
+
+
 def guardar_no_github():
     """No GitHub Actions: salva a planilha ao vivo no repositório a cada ~30 min (o site a publica na rodada seguinte)."""
     import os
@@ -2681,7 +2693,7 @@ def main(minutos):
             except Exception as e:
                 print(f"disponibilidade Unibet: {e}", flush=True)
             ult_disp = time.monotonic()
-        if not pressa and time.monotonic() - ult_git > 10 * 60:
+        if not pressa and hora_de_salvar(cfg, time.monotonic() - ult_git):
             salvar_saude()
             avisar_fontes()
             guardar_no_github()
