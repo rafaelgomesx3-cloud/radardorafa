@@ -13,10 +13,11 @@ import coletor
 import ponte
 
 LIGADO = [False]
-VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 20, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
+VALE = {"agenda": 3 * 3600, "pre": 20 * 60, "vivo": 25, "odds": 25, "nba": 28, "nba_odds": 30}   # segundos de cada cópia (uma volta do monitor)
 _COPIA = {}                       # chave -> (relógio, dado)
 SK_PIN = {l[1]: l[3] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
 SK_CAM = {l[2]: l[3] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
+VELHA_NBA = 1200                  # odds sem mudança há 20 min (o intervalo dura 15): mercado parado. Conferir o ritmo real no teste
 VISTOS_FIM = set()                # jogos que já acabaram: não entram mais no pedido ao vivo
 ACABOU = ("FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO")
 
@@ -28,6 +29,8 @@ class Odd(float):
 
 def ligar(cfg):
     LIGADO[0] = cfg.get("fontes_diretas", True) is False
+    if LIGADO[0]:
+        balldontlie.POR_MINUTO = cfg.get("balldontlie_por_minuto", 5)  # teste de 7 dias: 5; plano pago: 600
 
 
 def _agora():
@@ -177,6 +180,35 @@ def _nba():
     return _copia(("NBA",), VALE["nba"], lambda: balldontlie.dia_ao_vivo(dia))
 
 
+_VEZ = {}                         # jogo -> relógio da última leitura das odds
+
+
+def vez_nba(jogos):
+    """Quais jogos podem ler as odds nesta volta. jogos: [(id, está na janela boa?)]. No teste cabem 5 consultas por minuto: o placar usa até 3, sobram 2
+    para as odds. Janela primeiro; depois, quem espera há mais tempo. No plano pago lê todos."""
+    t = time.monotonic()
+    prontos = {i for i, _ in jogos if ("odds NBA", i) in _COPIA and t - _COPIA["odds NBA", i][0] < VALE["nba_odds"]}
+    livres = len(jogos) if balldontlie.POR_MINUTO >= 60 else max(0, balldontlie.POR_MINUTO - 3 - sum(t - x < 60 for x in _VEZ.values()))
+    fila = [i for i, _ in sorted((x for x in jogos if x[0] not in prontos), key=lambda x: (not x[1], _VEZ.get(x[0], 0)))][:livres]
+    _VEZ.update(dict.fromkeys(fila, t))
+    return prontos | set(fila)
+
+
+def pre_nba():
+    """O handicap de antes do jogo (base da nossa conta do handicap ao vivo): uma leitura por jogo, nos 20 minutos antes de começar."""
+    import linha_pre
+    t = _agora()
+    for j in _nba():
+        try:
+            ini = datetime.fromisoformat(j["datetime"].replace("Z", "+00:00"))
+        except (KeyError, ValueError, AttributeError):
+            continue
+        if t < ini <= t + timedelta(minutes=20) and linha_pre.pinnacle(j["id"]) is None and vez_nba([(j["id"], False)]):
+            of = coletor.kambi_ofertas(ponte._evento(j["id"], j["home_team"]["full_name"], j["visitor_team"]["full_name"], j["datetime"], "basketball_nba", "NOT_STARTED"),
+                                       f"{coletor.KAMBI}/betoffer/event/{j['id']}.json")
+            linha_pre.guardar(j["id"], ini, of["spreads"])
+
+
 def _nba_odds(i):
     return _copia(("odds NBA", i), VALE["nba_odds"], lambda: balldontlie.odds(i))
 
@@ -203,7 +235,12 @@ def responder(url):
         nba = {j["id"] for j in (_COPIA.get(("NBA",)) or (0, []))[1]}
         for i in map(int, m[1].split(",")):
             if i in nba:
-                out += ponte.odds_nba(_nba_odds(i))["betOffers"]
+                r = ponte.odds_nba(_nba_odds(i))
+                idade = ponte.idade_odds(r, _agora())
+                if idade is not None and idade > VELHA_NBA:
+                    print(f"NBA: odds paradas há {idade:.0f} s, não usadas", flush=True)
+                    continue
+                out += r["betOffers"]
                 continue
             vivas = _odds_vivo() if vivas is None else vivas
             out += ponte.odds_futebol(vivas[i], _placar(i))["betOffers"] if i in vivas else []

@@ -210,3 +210,12 @@ def odds_nba(itens, casas=("betrivers",)):
         if out:
             return {"betOffers": out, "casa": casa, "atualizada": x.get("updated_at")}
     return {"betOffers": []}
+
+
+def idade_odds(resposta, agora):
+    """Segundos desde que a casa mexeu nestas odds, ou None se a balldontlie não disser."""
+    from datetime import datetime
+    try:
+        return (agora - datetime.fromisoformat(str(resposta["atualizada"]).replace("Z", "+00:00"))).total_seconds()
+    except (KeyError, ValueError, TypeError):
+        return None

@@ -308,9 +308,9 @@ def _novas():
     return fontes if fontes.LIGADO[0] else None
 
 
-def casa_ao_vivo():
+def casa_ao_vivo(basquete=False):
     """De onde vem a odd ao vivo. O API-Football não diz de qual casa é."""
-    return "API-Football (confira na sua casa)" if _novas() else "Unibet (Kambi)"
+    return "Unibet (Kambi)" if not _novas() else "BetRivers (confira na sua casa)" if basquete else "API-Football (confira na sua casa)"
 
 
 def _json(url, timeout=25):
