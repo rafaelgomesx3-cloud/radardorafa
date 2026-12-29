@@ -3950,7 +3950,7 @@
   "lucro_unidade": 0.0,
   "selo": "confirmada",
   "ev_ajustado": 0.0234,
-  "veredito_ia": "",
+  "veredito_ia": "APOSTAR",
   "origem": "coletor",
   "desajustada": true,
   "ev_pinnacle": 0.0234,
@@ -3958,6 +3958,11 @@
   "preco_pin": "copia",
   "stake_kelly": 231.57,
   "stake_pct": 0.0232,
-  "extra": false
+  "extra": false,
+  "ia_modelo": "Groq (openai/gpt-oss-120b)",
+  "ia_em": "2026-12-29T16:14:53.182125+00:00",
+  "ia_confianca": "alta",
+  "ia_barrou": false,
+  "ia_fato": ""
  }
 ]
