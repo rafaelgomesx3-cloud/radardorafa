@@ -22,7 +22,7 @@ import linhas_nba
 
 NOME, URL = "PropLine", "https://api.prop-line.com/v1/sports/"
 PISO = {"basketball_nba": 170, "basketball_euroleague": 125}      # total do jogo nunca é menor; total de um time nunca chega nisso
-CASAS = {"unibet": "Unibet", "betway": "Betway", "superbet_ro": "Superbet", "stoiximan": "Betano (Stoiximan)", "novibet": "Novibet", "marathon": "Marathonbet", "onexbet": "1xBet",
+CASAS = {"unibet": "Unibet", "betway": "Betway", "superbet_ro": "Superbet", "stoiximan": "Betano", "novibet": "Novibet", "marathon": "Marathonbet", "onexbet": "1xBet",
          "tonybet": "TonyBet", "sportium": "Sportium"}            # tantas quantas eram na The Odds API: casa demais só aumenta a chance de pegar preço errado
 # SÓ ANOTADAS (usuário, 29/12/2026), na mesma consulta, sem mexer em alerta: DraftKings e FanDuel chegam em ~1 s (o mercado já mexeu?);
 # BetRivers e betPARX usam a plataforma da Unibet (o preço é igual ao dela? é mais novo?). Vai só para o repositório privado.
