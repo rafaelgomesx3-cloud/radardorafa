@@ -154,21 +154,21 @@
  },
  "2026-12-29": {
   "groq": {
-   "ok": 27,
-   "erro": 6,
+   "ok": 32,
+   "erro": 7,
    "modelos": {
-    "Groq (openai/gpt-oss-120b)": 27
+    "Groq (openai/gpt-oss-120b)": 32
    },
    "ultimo_erro": "HTTP Error 429: Too Many Requests"
   },
   "gemini": {
-   "ok": 6,
+   "ok": 7,
    "erro": 0,
    "modelos": {
     "Gemini (gemini-3.8-flash)": 1,
     "Gemini (gemini-3.6-flash)": 3,
     "Gemini (gemini-3.5-flash)": 1,
-    "Gemini (gemini-3.5-flash-lite)": 1
+    "Gemini (gemini-3.5-flash-lite)": 2
    }
   }
  }
