@@ -1077,7 +1077,7 @@ def _euroleague_jogos(vale=600):
 def _euroleague_jogo(casa, fora, inicio):
     import contexto
     ini = datetime.fromisoformat(inicio.replace("Z", "+00:00"))
-    for g in _euroleague_jogos():
+    for g in _euroleague_jogos(55):   # o resultado sai logo depois do fim do jogo
         try:
             d = datetime.fromisoformat((g.get("utcDate") or g["date"]).replace("Z", "+00:00"))
             d = d if d.tzinfo else d.replace(tzinfo=timezone.utc)

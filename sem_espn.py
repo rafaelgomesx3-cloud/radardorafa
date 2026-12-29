@@ -118,7 +118,7 @@ def _ficha_futebol(i):
     f = next(iter(_tem(api_futebol.pegar("fixtures", True, id=i), "API-Football")), None)
     if not f:
         raise coletor.EmDescanso("jogo não achado no API-Football")
-    c, st = _comp(f), _estatisticas(f)
+    c, st = {**_comp(f), "date": f["fixture"]["date"]}, _estatisticas(f)
     time_ = {f"a{f['teams'][k]['id']}": f["teams"][k]["name"] for k in ("home", "away")}
     out = {"header": {"competitions": [c]}, "commentary": [], "gameInfo": {"officials": [{"displayName": f["fixture"]["referee"].split(",")[0]}] if f["fixture"].get("referee") else []},
            "boxscore": {"teams": [{"team": {"id": f"a{t}", "displayName": time_[f"a{t}"]}, "statistics": s} for t, s in st.items()]},
@@ -195,7 +195,10 @@ def _responder(url):
             return _tabela_futebol(slug), 3 * 3600
         if pagina == "summary" and (i := re.search(r"event=a(\d+)", q)):
             d = _ficha_futebol(int(i[1]))
-            return d, 1800 if d["header"]["competitions"][0]["status"]["type"]["completed"] else 60
+            c = d["header"]["competitions"][0]
+            # jogo que acabou agora: escanteios e chutes ainda podem ser corrigidos (aovivo._numeros_firmes lê de novo)
+            recente = datetime.now(timezone.utc) - datetime.fromisoformat(c["date"]) < timedelta(hours=3, minutes=15)
+            return d, 1800 if c["status"]["type"]["completed"] and not recente else 50
         if pagina == "scoreboard" and (d := re.search(r"dates=(\d{8})(?:&|$)", q)):
             return _dia_futebol(slug, d[1]), 600
         if pagina == "scoreboard" and (d := re.search(r"dates=(\d{4})(\d\d)(?:&|$)", q)):

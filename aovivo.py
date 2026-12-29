@@ -670,8 +670,25 @@ def salvar_av(plan):
     PLAN_AV_CSV.write_text("\ufeff" + "\n".join(linhas), encoding="utf-8")
 
 
-def liquidar_av(arq=None):
-    """Confere pela ESPN (grátis) o resultado das entradas ao vivo de jogos já terminados."""
+PERTO_DO_FIM = {"soccer": 105, "basketball_nba": 115, "basketball_euroleague": 95}   # minutos depois do início em que a conferência rápida começa a olhar
+_NUMEROS = {}   # aposta de escanteios ou chutes -> (relógio, resultado) da 1ª leitura depois do fim
+
+
+def _numeros_firmes(p, r):
+    """Escanteios e chutes ainda podem ser corrigidos logo depois do apito: na conferência rápida só valem com duas leituras iguais, 2 min ou mais entre elas."""
+    if p["mercado"].split("_")[0] not in ("escanteios", "chutes", "finalizacoes"):
+        return True
+    k = (p.get("evento_id"), p["mercado"], p["selecao"], p.get("detectada"))
+    t, antes = _NUMEROS.get(k, (0, None))
+    if antes != r:
+        _NUMEROS[k] = (time.monotonic(), r)
+        return False
+    return time.monotonic() - t >= 120
+
+
+def liquidar_av(arq=None, rapido=False):
+    """Confere o resultado das entradas ao vivo de jogos já terminados. rapido (pedido do usuário, 29/12/2026: "torne mais rápido o alerta de green ou red"):
+    de minuto em minuto, só a planilha dos alertas, a partir de PERTO_DO_FIM; o resultado continua valendo só com o jogo encerrado na fonte."""
     import analista
     from datetime import timedelta
     arq = arq or PLAN_AV
@@ -681,12 +698,15 @@ def liquidar_av(arq=None):
         if p["resultado"] != "pendente":
             continue
         ini = datetime.fromisoformat(p["inicio"].replace("Z", "+00:00"))
-        if agora < ini + timedelta(hours=2):
+        sk = p.get("sport_key", "")
+        if agora < ini + timedelta(minutes=PERTO_DO_FIM.get(sk.split("_")[0] if sk.startswith("soccer") else sk, 120) if rapido else 120):
             continue
         try:
             r = analista.resultado_espn(p)
         except Exception:
             r = None
+        if r and arq == PLAN_AV and agora < ini + timedelta(hours=4) and not _numeros_firmes(p, r):
+            continue
         if r:
             p["placar"], p["resultado"] = r
             p["lucro_unidade"] = bot.lucro_un(p["odd"], r[1])
@@ -2594,7 +2614,7 @@ def main(minutos):
         tirar_cantos_regra_antiga()
     except Exception as ex:
         print(f"tirar cantos da regra antiga: {type(ex).__name__} {ex}", flush=True)
-    ult_fav = ult_liq = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
+    ult_fav = ult_liq = ult_rap = ult_git = ult_fech = ult_disp = -1e9  # roda tudo já na 1ª volta (o relógio do runner começa perto de zero)
     ritmo_ant, pressa, dur, ult_tenis = None, False, 30.0, -1e9  # pressa: a Pinnacle acabou de renovar, a volta vai direto comparar (sincronia.py)
     while time.monotonic() < fim:
         coletor.RITMO.update(jogos=0, falha=False)
@@ -2621,7 +2641,15 @@ def main(minutos):
                     print(f"tênis liquidar: {ex}", flush=True)
             except Exception as e:
                 print(f"liquidar ao vivo: {e}", flush=True)
-            ult_liq = time.monotonic()
+            ult_liq = ult_rap = time.monotonic()
+        if not pressa and time.monotonic() - ult_rap > cfg.get("resultado_rapido_seg", 55):   # green/red logo depois do fim do jogo
+            try:
+                n = liquidar_av(rapido=True)
+                if n:
+                    print(f"{datetime.now(timezone.utc):%H:%M} conferência rápida: {n} resultado(s)", flush=True)
+            except Exception as e:
+                print(f"conferência rápida: {type(e).__name__} {e}", flush=True)
+            ult_rap = time.monotonic()
         if not pressa and time.monotonic() - ult_fav > 15 * 60:
             atualizar_favoritos(fav, cfg)
             for x in coletor.LIGAS_BASQ:  # agenda da NBA e da EuroLeague (1 consulta a cada 3 h por liga)

@@ -94,7 +94,7 @@ def _jogos(dias):
         return None
     _EST.update(seguidas=0, ate=0.0, motivo="")
     _contas()["ok"] += 1
-    _COPIA[dias] = (agora + (1800 if d and all(_fim(j) for j in d) else 120), d)
+    _COPIA[dias] = (agora + (1800 if d and all(_fim(j) for j in d) else 45), d)
     while len(_COPIA) > 20:
         _COPIA.pop(next(iter(_COPIA)))
     return d

@@ -120,7 +120,7 @@ class Euro(unittest.TestCase):
     def test_resultado(self):
         self.volta(30)
         g = {"played": True, "utcDate": f"{self.ini:%Y-%m-%dT%H:%M:%SZ}", "date": "", "local": {"club": {"name": CASA}, "score": 90, "partials": {}}, "road": {"club": {"name": FORA}, "score": 70, "partials": {}}}
-        with mock.patch.object(analista, "_euroleague_jogos", lambda: [g]):
+        with mock.patch.object(analista, "_euroleague_jogos", lambda *a: [g]):
             self.assertEqual(sem_preco.liquidar(datetime.now(timezone.utc) + timedelta(hours=3)), 4)
         self.assertEqual([r["resultado"] for r in sem_preco.ler()], ["ganhou", "perdeu", "ganhou", "perdeu"])
 
