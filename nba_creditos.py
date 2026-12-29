@@ -1,23 +1,24 @@
 """NBA ao vivo sem odds pagas (29/12/2026: o plano da balldontlie que traz odds não cabe no bolso do usuário; config "nba_creditos").
 
 Placar e relógio: balldontlie (lista de jogos, vale em qualquer plano). A nossa conta dá a odd justa e 1 crédito grátis da The Odds API busca a odd de 9 casas.
+DESDE 29/12/2026 A ODD VEM DA PROPLINE (propline.py, sem gastar crédito); a The Odds API só cobre buraco.
 Só TOTAL de pontos, aos 36, 39 e 42 minutos, até sair o alerta (mais uma aos 42 se nenhuma casa tinha preço). Medido em 577 jogos com a odd da Unibet
 (backtest/nba_creditos.py): 215 apostas, 65% de acerto, +46,8 un com 2,5 créditos por jogo, o mesmo que ler todo minuto; só aos 42' +29,6 com 1 crédito.
 A leitura dos 42' tem crédito garantido; as dos 36' e 39' usam a sobra. Handicap não paga o crédito. Pontos de um time: a fonte não traz.
 SEM CRÉDITO OU SEM PREÇO (usuário, 29/12/2026: "se der pra usar créditos use, se não você calcula a odd justa", "não podemos perder oportunidades"): aos 42' sai um
-alerta com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco.py). Jogo em que a casa tinha preço e não pagava não recebe esse alerta.
+alerta com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco.py). Só não sai se aos 42' a casa tinha preço novo e não pagava.
 Os créditos do mês são primeiro da NBA: a EuroLeague (el_vivo.py) para quando só resta a parte guardada aqui."""
 import calendar
 import math
 from datetime import datetime, timezone
 
-import analista
 import bot
 import coletor
 import el_vivo
 import nba_perfil
 import odd_propria
 import projecao
+import propline
 import sem_preco
 import turno
 
@@ -27,7 +28,6 @@ JOGOS_DIA = 7.5                     # média da temporada: 1.230 jogos em uns 16
 _ODDS = {"t": -1e9, "jogos": []}
 _LIDAS = {}                         # (jogo, marca) -> leituras feitas
 _FIM = set()
-_COM_PRECO = set()                  # jogos em que alguma casa já mostrou preço
 
 
 def _agora():
@@ -50,12 +50,11 @@ def projetar(cfg, casa, fora, dec, pc, pf):
         return None
 
 
-def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA):
+def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True):
     """((aposta, mensagem) ou None, quantos preços de casa vieram)."""
     casa, fora, soma, ops, vistas = e["homeName"], e["awayName"], sum(pts), [], 0
-    for nome, js in el_vivo._casas(_ODDS, SK, "totals", NOME, reserva):
-        g = next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)
-        for l, o in (g or {}).get("totals", {}).items():
+    for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, "totals", NOME, reserva):
+        for l, o in g["totals"].items():
             vistas += 1
             n = odd_propria.chance_basquete("total", soma, l, 4 * dec / TOT)
             p = odd_propria.mista(n, o["over"], o["under"])
@@ -114,7 +113,9 @@ def checar(cfg, avisados):
         turno.basquete(e["id"], dec, c.get("running"), TOT)
         m = next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
         ultima = m == MARCAS[-1]
-        if m is None or chave in avisados or e["id"] in _FIM or _LIDAS.get((e["id"], m), 0) >= (2 if ultima else 1):
+        livre = propline.ativa()     # com ela, olha até 3 vezes por marca enquanto o preço não vem; a última dos 42' já pode usar crédito
+        limite = 3 if livre else 2 if ultima else 1
+        if m is None or chave in avisados or e["id"] in _FIM or _LIDAS.get((e["id"], m), 0) >= limite:
             continue
         pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
         if not pts:                  # sem conta não se gasta crédito
@@ -122,15 +123,16 @@ def checar(cfg, avisados):
             print(f"NBA: {e['homeName']} x {e['awayName']} sem perfil dos times, sem alerta", flush=True)
             continue
         _LIDAS[e["id"], m] = _LIDAS.get((e["id"], m), 0) + 1
-        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()))
+        vez = _LIDAS[e["id"], m]
+        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), not livre or ultima and vez >= limite)
         if vistas:
-            _COM_PRECO.add(e["id"])
+            _LIDAS[e["id"], m] = 9     # esta marca já teve preço
         if al or ultima and vistas:
             _FIM.add(e["id"])
             avisados.append(chave)   # vale também para o próximo turno do monitor
         if al:
             out.append(al)
-        elif ultima and _LIDAS[e["id"], m] >= 2 and e["id"] not in _COM_PRECO:
+        elif ultima and vez >= limite and not vistas:   # odd atrasada ou sem odd: não segura o alerta (usuário, 29/12/2026)
             avisados.append(chave)
             sem_odd(cfg, e, dec, pc, pf, pts)
     return out

@@ -12,6 +12,7 @@ import balldontlie
 import coletor
 import nba_pre
 import ponte
+import propline
 
 LIGADO = [False]
 # BASQUETE NO MODELO ATUAL (pedido do usuário, 29/12/2026; config "basquete_atual"): NBA e EuroLeague seguem com a Unibet contra a Pinnacle, no pré e ao vivo, porque a regra
@@ -47,6 +48,7 @@ def ligar(cfg):
     PRE_NBA[0] = SO_PAGAS[0] and bool(cfg.get("nba_pre_oddspapi", False))
     EL_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("el_creditos", False))
     NBA_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("nba_creditos", False))
+    propline.LIGADA[0] = SO_PAGAS[0] and bool(cfg.get("propline", False))   # só o basquete
     if NBA_CREDITOS[0]:
         nba_pre.CASAS_PAPI[:] = cfg.get("nba_pre_casas", nba_pre.CASAS_PAPI)
     if SO_PAGAS[0]:

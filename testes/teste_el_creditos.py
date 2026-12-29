@@ -112,6 +112,15 @@ class Creditos(unittest.TestCase):
         self.assertEqual((self.pagas, len(self.sem)), ([], 1))               # uma vez por jogo, dos 33' em diante
         self.assertEqual({r["mercado"] for r in self.sem[0][0]}, {"spreads"})
 
+    def test_odd_atrasada_depois_nao_segura(self):
+        self.odd = (1.85, 1.95)
+        self.volta(30)
+        e._ODDS["resta"] = 5                                                 # daqui em diante não vem mais preço
+        with mock.patch.object(e, "_casas", lambda *a: []):
+            for d in (31, 32, 33, 34):
+                self.volta(d)
+        self.assertEqual(len(self.sem), 1)
+
     def test_com_preco_sem_valor_nao_sai(self):
         self.odd = (1.85, 1.95)
         for d in (30, 33, 35):

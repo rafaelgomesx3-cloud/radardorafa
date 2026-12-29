@@ -1,0 +1,157 @@
+"""PropLine (prop-line.com): fonte principal das odds do BASQUETE, pré-jogo e ao vivo (usuário, 29/12/2026: "tem que usar a propline", "limite essa chave ao basquete",
+"a Odds API para cobrir algum gap"). Plano grátis: 1.000 consultas por dia (zera às 21h de Brasília); uma consulta traz a liga inteira. Uso próprio liberado; não republicar.
+
+Cuidados medidos em 29/12/2026 com jogos reais:
+- o total de UM TIME (77,5) vem com o mesmo nome do total do JOGO (165,5): vale só a linha acima de PISO;
+- a mesma linha vem repetida, com preços de horas diferentes: vale a mais nova;
+- ao vivo o preço renova em uns 20 s a mais de 2 min: quem chama diz a idade máxima.
+Sem chave, com recusa ou com a cota no fim, casas() devolve None e quem chama usa a reserva (The Odds API, OddsPapi)."""
+import json
+import os
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+import coletor
+
+NOME, URL = "PropLine", "https://api.prop-line.com/v1/sports/"
+PISO = {"basketball_nba": 170, "basketball_euroleague": 125}      # total do jogo nunca é menor; total de um time nunca chega nisso
+CASAS = {"unibet": "Unibet", "betway": "Betway", "superbet_ro": "Superbet", "stoiximan": "Betano (Stoiximan)", "novibet": "Novibet", "marathon": "Marathonbet", "onexbet": "1xBet",
+         "tonybet": "TonyBet", "sportium": "Sportium"}            # tantas quantas eram na The Odds API: casa demais só aumenta a chance de pegar preço errado
+RESERVA = 20                      # consultas do dia que ficam sem usar
+LIGADA = [False]                  # config "propline" (fontes.ligar)
+VALE = 20                         # segundos de cada cópia
+_EST = {"ate": 0.0, "resta": None}
+_COPIA = {}
+
+
+def _agora():
+    return datetime.now(timezone.utc)
+
+
+def _chave():
+    return os.environ.get("PROPLINE_KEY", "").strip()
+
+
+def ativa():
+    return LIGADA[0] and bool(_chave()) and time.monotonic() >= _EST["ate"]
+
+
+def _abrir(rota, p):
+    req = urllib.request.Request(f"{URL}{rota}?{urllib.parse.urlencode(p)}", headers={"X-API-Key": _chave(), "User-Agent": "python", "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        return json.load(r), r.headers
+
+
+def _pegar(rota, **p):
+    """Resposta, ou None se não der. A chave vai no cabeçalho e nunca aparece no log."""
+    if not ativa():
+        return None
+    c, t = coletor._SAUDE.setdefault(NOME, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0}), time.monotonic()
+    try:
+        d, h = _abrir(rota, p)
+    except Exception as e:
+        cod = getattr(e, "code", None)
+        recusa = cod in (401, 403, 429)
+        c["recusas" if recusa else "falhas"] += 1
+        _EST["ate"] = t + (1800 if recusa else 60)
+        print(f"{NOME}: {type(e).__name__} {cod or ''}, usando a reserva por {30 if recusa else 1} min", flush=True)
+        return None
+    if str(h.get("x-daily-remaining") or "").isdigit():
+        _EST["resta"] = int(h["x-daily-remaining"])
+        if _EST["resta"] <= RESERVA:
+            _EST["ate"] = t + min(3600, float(h.get("ratelimit-reset") or 3600)) + 5
+            print(f"{NOME}: consultas do dia no fim, usando a reserva", flush=True)
+    c["ok"] += 1
+    return d if isinstance(d, list) else None
+
+
+def decimal(a):
+    """Odd americana -> decimal, ou None."""
+    try:
+        a = float(a)
+    except (TypeError, ValueError):
+        return None
+    return round(1 + (a / 100 if a > 0 else 100 / -a), 4) if abs(a) >= 100 else None
+
+
+def converter(eventos, sk, casa, agora, idade_max):
+    """{id: jogo} de uma casa, no formato de cobertura.converter."""
+    out = {}
+    for e in eventos:
+        if e.get("is_outright") or not e.get("home_team") or not e.get("away_team"):
+            continue
+        j = {"casa": e["home_team"], "fora": e["away_team"], "inicio": e["commence_time"], "h2h": {}, "totals": {}, "escanteios": {}, "spreads": {}, "parciais": {}, "btts": {}, "h2h_1t": {}, "spreads_1t": {}}
+        nova = {}                 # (mercado, linha) -> hora do preço que está valendo
+        for m in next((b.get("markets") or [] for b in e.get("bookmakers") or [] if b.get("key") == casa), []):
+            merc, os_ = m.get("key"), m.get("outcomes") or []
+            if merc not in ("h2h", "totals", "spreads") or m.get("period") or m.get("team") or m.get("suspended_at") or len(os_) != 2:
+                continue
+            try:
+                hora = datetime.fromisoformat(m["last_update"].replace("Z", "+00:00"))
+            except (KeyError, ValueError, AttributeError):
+                continue
+            if (agora - hora).total_seconds() > idade_max:
+                continue
+            lado = {("over" if merc == "totals" and o.get("name") == "Over" else "under" if merc == "totals" and o.get("name") == "Under" else o.get("side")): o for o in os_}
+            a, b = ("over", "under") if merc == "totals" else ("home", "away")
+            if set(lado) != {a, b}:
+                continue
+            x, y = decimal(lado[a].get("price")), decimal(lado[b].get("price"))
+            if not x or not y or not 1 < 1 / x + 1 / y < 1.2:      # margem impossível: preços de horas diferentes
+                continue
+            if merc == "h2h":
+                linha = None
+            else:
+                la, lb = lado[a].get("point"), lado[b].get("point")
+                if la is None or lb is None or (la != lb if merc == "totals" else la != -lb) or merc == "totals" and la < PISO.get(sk, 0):
+                    continue
+                linha = float(la) + 0.0
+            ordem = (hora, m.get("line_type") == "main")
+            if (merc, linha) in nova and nova[merc, linha] >= ordem:
+                continue
+            nova[merc, linha] = ordem
+            if linha is None:
+                j[merc] = {a: x, b: y}
+            else:
+                j[merc][linha] = {a: x, b: y}
+        if j["h2h"] or j["totals"] or j["spreads"]:
+            out[e["id"]] = j
+    return out
+
+
+def _odds(sk, mercados, casas):
+    if not sk.startswith("basketball_"):
+        raise ValueError("a PropLine é só do basquete")
+    k, t = (sk, mercados, tuple(casas)), time.monotonic()
+    if k in _COPIA and t - _COPIA[k][0] < VALE:
+        return _COPIA[k][1]
+    r = _pegar(f"{sk}/odds", markets=mercados, bookmakers=",".join(casas))
+    if r is not None:
+        _COPIA[k] = (t, r)
+    return r
+
+
+def casas(sk, mercado, idade_max):
+    """Ao vivo: [(casa, {id: jogo})] com o preço de agora dos jogos já começados. None = fora do ar (usar a reserva)."""
+    r, agora = _odds(sk, mercado, CASAS), _agora()
+    if r is None:
+        return None
+    vivos = [e for e in r if e.get("commence_time") and datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= agora]
+    return [(nome, converter(vivos, sk, k, agora, idade_max)) for k, nome in CASAS.items()]
+
+
+def pre(sk, idade_max=900):
+    """Antes do jogo: {id: (Pinnacle, {casa: mercados})} dos próximos 2 dias. None = fora do ar."""
+    r, agora = _odds(sk, "h2h,totals,spreads", ["pinnacle", *CASAS]), _agora()
+    if r is None:
+        return None
+    prox = [e for e in r if e.get("commence_time") and agora < datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= agora + timedelta(days=2)]
+    out = {i: (p, {}) for i, p in converter(prox, sk, "pinnacle", agora, idade_max).items()}
+    for k, nome in CASAS.items():
+        for i, m in converter(prox, sk, k, agora, idade_max).items():
+            if i in out:
+                out[i][1][nome] = {c: m[c] for c in ("totals", "spreads")}
+    return out

@@ -33,7 +33,7 @@ SEM_PRECO_DE = 33                # com os créditos: até aqui espera a odd da c
 _AGENDA = {"t": -1e9, "jogos": []}
 _VOLTA = {}                      # jogo -> relógio da próxima leitura
 _FEITAS = set()                  # (jogo, marca) resolvidas neste turno
-_COM_PRECO = set()               # jogos em que alguma casa já mostrou preço
+_COM_PRECO = set()               # jogos com preço novo de alguma casa na última leitura: odd atrasada não segura o alerta (usuário, 29/12/2026)
 _EST = {"falhas": 0, "ate": 0.0}
 
 
@@ -163,6 +163,15 @@ _ODDS = {"t": -1e9, "jogos": [], "resta": None}
 VALE_ODDS, PRECO_MAX, RESERVA = 20, 60, 5   # segundos da cópia; idade máxima do preço da casa; créditos que ficam
 
 
+def precos(casa, fora, credito, copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):
+    """[(casa de aposta, jogo)] de agora. Primeiro a PropLine (sobra consulta); a The Odds API só cobre buraco: PropLine fora do ar, ou sem este jogo com `credito`."""
+    import propline
+    acha = lambda lista: [(n, g) for n, js in lista for g in [next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)] if g and g.get(mercado)]
+    r = propline.casas(sk, mercado, PRECO_MAX)
+    out = acha(r) if r is not None else []
+    return out if out or r is not None and not credito else acha(_casas(copia, sk, mercado, nome, reserva))
+
+
 def _casas(copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):
     """[(casa, {id: jogo})] com o preço de agora de cada casa num mercado, por 1 crédito. [] sem crédito ou com falha. A NBA (nba_creditos.py) usa a mesma
     leitura com a cópia dela; o saldo é um só (_ODDS["resta"]), e a EuroLeague deixa a parte da NBA."""
@@ -204,9 +213,8 @@ def com_preco(cfg, jogo, dec, pc, pf):
     if not res:
         return None
     ops, vistas = [], 0
-    for nome, js in _casas():
-        g = next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)
-        for l, o in (g or {}).get("spreads", {}).items():
+    for nome, g in precos(casa, fora, dec >= SEM_PRECO_DE - 1):
+        for l, o in g["spreads"].items():
             vistas += 1
             p = odd_propria.mista(odd_propria.chance_basquete("hcp", res[0] - res[1], l, 4 * dec / TOT, True), o["home"], o["away"])
             ops += [(p * o["home"] - 1, f"{casa} {l:+g}", o["home"], p, nome), ((1 - p) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - p, nome)]
@@ -238,6 +246,7 @@ def _marca(dec):
 def checar(cfg, avisados=()):
     """Uma volta do monitor. Com os créditos, devolve [(aposta, mensagem)] para o caminho normal dos alertas; sem eles, os alertas sem preço saem direto, em planilha própria."""
     import fontes
+    import propline
     creditos, out = fontes.EL_CREDITOS[0], []
     t, agora = time.monotonic(), _agora()
     for j in agenda():
@@ -274,11 +283,14 @@ def checar(cfg, avisados=()):
                 continue
             if dec >= MARCAS[0][0] - .02 and minuto not in _FEITAS and abs(pc - pf) < 20:
                 _FEITAS.add(minuto)      # 1 leitura por minuto de jogo
+                _COM_PRECO.discard(cod)
                 x = com_preco(cfg, j, dec, pc, pf)
                 if x:
                     avisados.append(chave)
                     _FEITAS.add((cod, "fim"))
                     out.append(x)
+                elif dec < SEM_PRECO_DE - 1 and cod not in _COM_PRECO and propline.ativa():
+                    _FEITAS.discard(minuto)   # preço velho ou ainda sem preço: olha de novo na próxima volta, sem gastar crédito
                 elif dec >= SEM_PRECO_DE and cod not in _COM_PRECO and not sem_preco.ja(f"el{cod}-conta", "spreads"):
                     alertar(cfg, j, "conta", dec, pc, pf, "spreads")   # sem crédito ou sem preço: a nossa odd mínima, uma vez por jogo (usuário, 29/12/2026)
             _VOLTA[cod] = t + max(20, (MARCAS[0][0] - dec) * 60 - 2)

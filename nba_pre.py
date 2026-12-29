@@ -14,6 +14,7 @@ from pathlib import Path
 import bot
 import cobertura
 import coletor
+import propline
 
 ARQ = Path(__file__).resolve().parent / "dados" / "nba_pre.json"            # leituras do dia
 FECHAMENTO = ARQ.with_name("fechamento_pre.json")                         # odd justa perto do jogo (o monitor grava o dele em fechamento.json)
@@ -104,6 +105,14 @@ def _bdl(caminho):
 
 def _agenda_bdl(sk):
     import fontes
+    if sk == "basketball_euroleague" and fontes.PRE_NBA[0] and propline.ativa():   # só ela cobre o pré-jogo da EuroLeague
+        c = _AGENDA.get(sk)
+        if not c or time.monotonic() - c[0] > 1800:
+            r = propline._pegar(f"{sk}/events")
+            if r is None:
+                raise coletor.EmDescanso("PropLine sem a agenda agora")
+            c = _AGENDA[sk] = (time.monotonic(), [{**{k: e[k] for k in ("commence_time", "home_team", "away_team")}, "id": int(e["id"])} for e in r if e.get("away_team") and not e.get("is_outright")], 0)
+        return [e for e in c[1] if _ini(e["commence_time"]) > _agora()]
     if sk != "basketball_nba" or not fontes.PRE_NBA[0]:
         raise coletor.SemLeitura("pré-jogo desta liga sem fonte")
     c = _AGENDA.get(sk)
@@ -175,6 +184,26 @@ def _leitura_bdl(sk, v, agora):
     return jogos
 
 
+def _leitura_propline(sk, v, agora):
+    """Pinnacle e casas pela PropLine, numa consulta só. None = fora do ar ou sem estes jogos: quem chama usa o OddsPapi."""
+    from analista import casar
+    alvo, lidos = {e["id"]: e for e in agenda(sk) if e["id"] in v[1]}, propline.pre(sk)
+    jogos = {}
+    for i, e in alvo.items():
+        g = next((g for g in (lidos or {}).values() if abs((_ini(g[0]["inicio"]) - _ini(e["commence_time"])).total_seconds()) <= 3 * 3600
+                  and casar(e["home_team"], [g[0]["casa"]], .6) and casar(e["away_team"], [g[0]["fora"]], .6)), None)
+        if g:
+            jogos[i] = ({**g[0], "casa": e["home_team"], "fora": e["away_team"], "inicio": e["commence_time"]}, g[1])
+    if not jogos:
+        return None
+    casas, d = sorted({c for _, x in jogos.values() for c in x}), _ler()
+    d[sk] = {"dia": _dia(agora), "feitas": feitas(d, sk, agora) + [{"tipo": v[0], "em": agora.isoformat(timespec="seconds"), "jogos": v[1], "lidos": len(jogos), "casas": casas, "fonte": propline.NOME}]}
+    _gravar(d)
+    _LEIT[sk] = (time.monotonic(), jogos)
+    print(f"pré-jogo {sk}: leitura '{v[0]}', {len(jogos)} de {len(alvo)} jogo(s) com a Pinnacle; casas: {', '.join(casas) or 'nenhuma'} (PropLine, restam {propline._EST['resta']} consultas hoje)", flush=True)
+    return jogos
+
+
 def _leitura_papi(sk, v, agora):
     """Pinnacle e casas pelo OddsPapi. Sem a Pinnacle, as consultas das casas nem saem."""
     import os
@@ -227,7 +256,7 @@ def vez(sk, modo, agora=None):
     perto = [f for f in fs if f["tipo"] == "perto"]
     falta = lambda e: (_ini(e["commence_time"]) - agora).total_seconds() / 60
     import fontes
-    livres = (1 if fontes.NBA_CREDITOS[0] else PERTO_MAX[sk]) - len(perto)
+    livres = (1 if fontes.NBA_CREDITOS[0] and not propline.ativa() else PERTO_MAX[sk]) - len(perto)
     if not js:
         return None
     if modo == "escalacao" and sk == "basketball_nba":
@@ -283,6 +312,11 @@ def leitura(sk):
         raise coletor.SemLeitura("fora da vez")
     import fontes
     if fontes.SO_PAGAS[0]:
+        jogos = _leitura_propline(sk, v, agora) if propline.ativa() else None
+        if jogos:
+            return jogos
+        if sk != "basketball_nba":
+            raise coletor.SemLeitura("EuroLeague sem odds agora")
         return (_leitura_papi if fontes.NBA_CREDITOS[0] else _leitura_bdl)(sk, v, agora)
     if _AGENDA[sk][2] < CUSTO:
         print(f"pré-jogo {sk}: créditos da The Odds API acabaram", flush=True)

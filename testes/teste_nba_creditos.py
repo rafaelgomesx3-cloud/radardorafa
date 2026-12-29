@@ -28,7 +28,7 @@ C, F = "Toronto Raptors", "Denver Nuggets"
 
 class Base(unittest.TestCase):
     def setUp(self):
-        for x in (n._LIDAS, n._FIM, n._COM_PRECO, nba_pre._AGENDA, nba_pre._LEIT, balldontlie._FORA_DO_PLANO, fontes._COPIA):
+        for x in (n._LIDAS, n._FIM, nba_pre._AGENDA, nba_pre._LEIT, balldontlie._FORA_DO_PLANO, fontes._COPIA):
             x.clear()
             self.addCleanup(x.clear)
         n._ODDS.update(t=-1e9, jogos=[])
@@ -101,6 +101,13 @@ class Vivo(Base):
         self.assertEqual([r["selecao"].split()[0] for r in regs], ["Over", "Under"])
         for r in regs:
             self.assertGreaterEqual(r["prob"] * r["odd_minima"], 1.09)
+
+    def test_odd_atrasada_no_fim_nao_segura(self):
+        self.odd = (1.6, 2.3)
+        self.volta(36), self.volta(39)                                         # tinha preço, sem valor
+        self.velha = 300
+        self.volta(42), self.volta(42.3)
+        self.assertEqual(len(self.sem), 1)
 
     def test_sem_credito(self):
         el_vivo._ODDS["resta"] = 5
