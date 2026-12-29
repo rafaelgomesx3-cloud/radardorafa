@@ -51,6 +51,15 @@ TAXA_ACR = {"1T": .1175, "FT": .1325}  # chance por minuto anunciado: 1 - exp(-t
 EST_CONST = {79: 4.42, 80: 4.4, 81: 4.39, 82: 4.38, 83: 4.37, 84: 4.36, 85: 4.35, 86: 4.34, 87: 4.32, 88: 4.31, 89: 4.29, 90: 4.15}
 EST_PESOS = {"gols": .12, "amar": .15, "verm": .87, "d0": -.22, "d1": .41, "d3": -1.25}
 EST_BOM = 5.5
+# Sem a narração da ESPN (modelo de 30/12/2026): só gols, cartões, trocas e VAR do API-Football. 1.260 jogos, conferido na metade não usada: erro médio
+# 1,1 min (com a narração 0,84 e 0,97) e, nos previstos longos, placa média de 3,9 (1T) e 5,8 (FT). backtest/ajustar_acrescimo_api.py
+API_CONST = {"1T": {39: 1.56, 40: 1.54, 41: 1.51, 42: 1.48, 43: 1.45, 44: 1.42, 45: 0.92}, "FT": {84: 3.94, 85: 3.91, 86: 3.89, 87: 3.85, 88: 3.82, 89: 3.79, 90: 3.63}}
+API_PESOS = {"1T": {"subs": .95, "var": 1.67, "gols": .36, "amar": .17, "verm": .43, "d0": -.08, "d2": -.08},
+             "FT": {"subs": .09, "var": 1.16, "gols": .21, "amar": .09, "verm": .48, "d0": -.21, "d2": -.79}}
+API_LIGA = {"1T": {"arg.1": -.44, "bra.1": 1.52, "bra.2": 1.46, "eng.1": .32, "eng.2": .03, "esp.1": -.25, "fra.1": -.12, "ger.1": -.06, "ita.1": -.88, "mex.1": .82, "ned.1": -.92, "por.1": -.52,
+                   "uefa.champions": -1.05, "uefa.europa": -.66, "usa.1": .75},
+            "FT": {"arg.1": -.01, "bra.1": 1.25, "bra.2": 1.18, "eng.1": .57, "eng.2": .06, "esp.1": -.26, "fra.1": .33, "ger.1": -.88, "ita.1": -.59, "mex.1": .89, "ned.1": -1.1, "por.1": -.33,
+                   "uefa.champions": -1.11, "uefa.europa": -1.09, "usa.1": 1.11}}
 FILA = []      # entradas desta volta, à espera do envio
 NARRACAO = {}  # evento -> {"lances": [(tipo, minuto, minuto de acréscimo, segundo)], "placa": {"1T": (minutos, relógio em que foi vista)}}
 PERIODO = {"FIRST_HALF": "1T", "SECOND_HALF": "FT"}
@@ -93,6 +102,22 @@ def narracao(evento_id, comentarios):
     # sem faltas e chutes é só o resumo (quase sempre em Bélgica, Escócia e Turquia): não traz as paradas, não dá para prever
 
 
+def lances_api(evento_id, lances):
+    """Os lances do API-Football [(tipo, minuto, acréscimo, lado)] no lugar da narração. Não há placa nem paradas."""
+    NARRACAO.setdefault(evento_id, {"lances": [], "placa": {}}).update(lances=[(t, x, y, x * 60) for t, x, y, _ in lances], lida=True, api=True)
+
+
+def _acrescimo_api(v, tempo, lances):
+    T = v["min"] + 1
+    if T not in API_CONST[tempo]:
+        return None
+    ls = [l for l in lances if (0 if tempo == "1T" else 45) < l[1] <= T and not (tempo == "1T" and l[2])]
+    q, dif = lambda k: sum(l[0] == k for l in ls), abs(v["placar"][0] - v["placar"][1])
+    f = {"subs": len({l[1] for l in ls if l[0] == "sub"}), "var": q("var"), "gols": q("gol"), "amar": q("amar"), "verm": q("verm"), "d0": dif == 0, "d2": dif >= 2}
+    x = API_CONST[tempo][T] + sum(p * f[k] for k, p in API_PESOS[tempo].items()) + API_LIGA[tempo].get(_liga_espn(v["liga"]), 0)
+    return round(min(max(x, 0), 12), 1), "previsto"
+
+
 def acrescimo(v, tempo):
     """(minutos previstos ou anunciados, "previsto"|"anunciado"), ou None sem narração."""
     n = NARRACAO.get(v["id"])
@@ -100,6 +125,8 @@ def acrescimo(v, tempo):
         return None
     if tempo in n["placa"]:
         return n["placa"][tempo][0], "anunciado"
+    if n.get("api"):
+        return _acrescimo_api(v, tempo, n["lances"])
     T, ini = v["min"] + 1, 0 if tempo == "1T" else 45
     if not n.get("lida") or T not in ACR_CONST[tempo]:
         return None
@@ -172,7 +199,7 @@ def vale_ler(cfg, v, aberto=False, plan=()):
         return None
     if not v.get("cantos") or None in v["cantos"] or any(v.get("verm") or []) or abs(v["placar"][0] - v["placar"][1]) >= 3:
         return None  # avaliar() recusaria de qualquer jeito
-    if SPORT.get(v["liga"]) in SEM_NARRACAO:
+    if SPORT.get(v["liga"]) in SEM_NARRACAO and not NARRACAO.get(v["id"], {}).get("api"):
         return None
     if any(x["evento_id"] == f"k{v['id']}" and x["tempo"] == t and x.get("boa") for x in plan):
         return None  # já entrou neste tempo
@@ -313,6 +340,8 @@ def rodar(cfg, fotos, momento):
     import fonte_stats
     if fonte_stats.ligado(cfg):  # a ESPN só é lida na hora, e só se a odd puder pagar
         fonte_stats.paradas(cfg, fotos, ler())
+    if cfg.get("canto_limite_alerta", False) and coletor._novas():
+        alertas_sem_preco(cfg, fotos, momento)
     fotos = [(v, K) for v, K in fotos if K and na_janela(v)]
     if not fotos:
         return 0
@@ -340,6 +369,56 @@ def rodar(cfg, fotos, momento):
     return n
 
 
+def sem_preco(cfg, v, K, mom):
+    """1º tempo, em que o API-Football pode não trazer a linha: (linha, chance, odd mínima agora, {minuto: odd mínima depois}) ou None.
+    Mesmos critérios do canto limite; muda só que a odd quem confere é a pessoa."""
+    t = PERIODO.get(v.get("per"))
+    if t != "1T" or not na_janela(v) or not LER_DE[t] <= v["min"] <= LER_ATE[t] or tem_linha(v, K):
+        return None
+    if not v.get("cantos") or None in v["cantos"] or any(v.get("verm") or []) or abs(v["placar"][0] - v["placar"][1]) >= 3:
+        return None
+    acr = acrescimo(v, t)
+    if not acr or acr[0] < (cfg.get("canto_limite_acrescimo_min") or ACR_BOM)[t]:
+        return None
+    minima = lambda m: max(cfg.get("cantos_odd_minima", 1.57), (1 + cfg.get("canto_limite_ev_minimo", 0.05)) / chance(dict(v, min=m), t, mom)[0])
+    agora = minima(v["min"])
+    if agora > cfg.get("odd_maxima", 3.5):
+        return None
+    return sum(v["cantos"]) + 0.5, chance(v, t, mom)[0], agora, {m: minima(m) for m in range(v["min"] + 1, LER_ATE[t] + 1)}
+
+
+def alertas_sem_preco(cfg, fotos, momento):
+    """Envia os cantos do 1º tempo sem odd (sem_preco.py). Devolve quantos saíram."""
+    import bot
+    import sem_preco as sp
+    n = 0
+    for v, K in fotos:
+        try:
+            ident = f"k{v['id']}"
+            if sp.ja(ident, "escanteios_1t") or any(x["evento_id"] == ident and x["tempo"] == "1T" and x.get("boa") for x in ler()):
+                continue
+            v = dict(v, fav=favorito(v))
+            r = sem_preco(cfg, v, K, momento(v["id"]))
+            if not r:
+                continue
+            linha, p, minima, depois = r
+            casa, fora = v["jogo"].split(" x ", 1)
+            gc, gf = v["placar"]
+            reg = {"inicio": v["inicio"], "esporte": "Futebol", "liga": v["liga"], "sport_key": SPORT.get(v["liga"], ""), "evento_id": ident, "jogo": v["jogo"], "casa_time": casa,
+                   "fora_time": fora, "tipo": "Canto limite", "mercado": "escanteios_1t", "selecao": f"Over {linha:g}", "prob": round(p, 3), "odd_minima": round(minima, 2),
+                   "minuto": v["min"], "placar_alerta": f"{gc} x {gf}", "acrescimo": acrescimo(v, "1T")[0]}
+            txt = f"⏱️ acréscimo previsto: {reg['acrescimo']:.0f} min; {linha - .5:g} cantos até agora; chance {p:.0%}"
+            msg = [("", False), (f"🔴 🚩 Canto limite, SEM PREÇO · {bot.com_bandeira(v['liga'], SPORT.get(v['liga']))}", True), (f"{casa} {gc}x{gf} {fora} · {v['min']}'", False),
+                   (f"➡️ Over {linha:g} cantos no 1º tempo: entre só com odd {minima:.2f} ou maior", True)]
+            if depois:
+                msg.append(("Se demorar, a odd precisa ser maior: " + ", ".join(f"{m}' {o:.2f}" for m, o in depois.items()), False))
+            msg += [("Se sair canto antes de você entrar, não entre", False), (f"📌 {txt}", False)]
+            n += sp.enviar(cfg, reg, msg)
+        except Exception as ex:
+            print(f"canto sem preço: {type(ex).__name__} {ex}", flush=True)
+    return n
+
+
 def alertas(cfg, msg):
     """[(linha da planilha ao vivo, mensagem)] das entradas desta volta. Stake: 1/4 de Kelly até canto_limite_aposta_maxima_pct
     (metade do teto dos outros ao vivo: a chance vem de modelo próprio, sem o preço da Pinnacle para confirmar)."""
@@ -360,7 +439,7 @@ def alertas(cfg, msg):
         sel = f"{a['selecao']} cantos " + ("no 1º tempo" if a["tempo"] == "1T" else "no jogo")
         linha = {k: a[k] for k in ("detectada", "inicio", "esporte", "liga", "sport_key", "evento_id", "jogo", "casa_time", "fora_time",
                                    "selecao", "odd", "odd_justa", "ev", "minuto", "placar_alerta")}
-        linha.update(tipo="Canto limite", mercado="escanteios_1t" if a["tempo"] == "1T" else "escanteios", casa="Unibet (Kambi)",
+        linha.update(tipo="Canto limite", mercado="escanteios_1t" if a["tempo"] == "1T" else "escanteios", casa=coletor.casa_ao_vivo(),
                      stake=round(cfg["banca"] * frac, 2), stake_pct=round(frac, 4), idade_justa=None, momento=txt, placar="",
                      resultado="pendente", lucro=0.0, lucro_unidade=0.0)
         out.append((linha, msg(cfg, "🚩 Canto limite", a["liga"], a["casa_time"], gc, gf, a["fora_time"], a["minuto"], sel, a["odd"],

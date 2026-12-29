@@ -103,7 +103,8 @@ class Fontes(unittest.TestCase):
 
     def test_jogo_que_acabou_sai_do_pedido(self):
         self.jogos = [fixture(1575582, AGORA - timedelta(minutes=125), "FT", 90)]
-        self.assertEqual(coletor._json(aovivo.KAMBI_LIVE), {"events": []})
+        r = coletor._json(aovivo.KAMBI_LIVE)["events"][0]["liveData"]["matchClock"]      # aparece uma vez, parado: o resultado fica visto
+        self.assertEqual((r["minute"], r["running"]), (90, False))
         self.assertEqual(fontes.em_jogo(), [])
 
     def test_pinnacle_e_tenis_diretos_ficam_na_porta(self):

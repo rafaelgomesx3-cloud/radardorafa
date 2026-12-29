@@ -46,7 +46,7 @@ class Futebol(unittest.TestCase):
         r = lambda x: ponte.lista_futebol([x])["events"]
         self.assertEqual(r(jogo(short="HT", elapsed=45))[0]["liveData"]["matchClock"]["running"], False)
         self.assertEqual(r(jogo(elapsed=90, extra=3))[0]["liveData"]["matchClock"]["minute"], 93)
-        for s in ("NS", "FT", "ET", "P", "SUSP"):
+        for s in ("NS", "ET", "P", "SUSP"):
             self.assertEqual(r(jogo(short=s)), [])
         x = copy.deepcopy(FX)
         x["league"]["id"] = 999

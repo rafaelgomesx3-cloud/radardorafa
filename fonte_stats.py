@@ -29,7 +29,7 @@ COMPARA = ("chutes_c", "chutes_f", "gol_c", "gol_f")
 
 
 def ligado(cfg):
-    return cfg.get("stats_fonte", "espn") == "sportsapi" and sportsapi.disponivel()
+    return cfg.get("stats_fonte", "espn") == "sportsapi" and not coletor._novas() and sportsapi.disponivel()
 
 
 def _mais(campo, n=1):

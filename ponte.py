@@ -35,7 +35,8 @@ def _evento(i, casa, fora, inicio, sk, estado):
 
 
 # ---------------------------------------------------------------- futebol: lista ao vivo
-ROLANDO = {"1H": ("FIRST_HALF", True), "HT": ("FIRST_HALF", False), "2H": ("SECOND_HALF", True)}  # prorrogação e pênaltis: fora do método
+ROLANDO = {"1H": ("FIRST_HALF", True), "HT": ("FIRST_HALF", False), "2H": ("SECOND_HALF", True),
+           "FT": ("SECOND_HALF", False)}  # FT aparece uma vez, com o relógio parado: é o resultado visto. Prorrogação e pênaltis: fora do método
 ESTATS = {"chutes": "Total Shots", "gol": "Shots on Goal", "posse": "Ball Possession", "cantos": "Corner Kicks", "faltas": "Fouls",
           "defesas": "Goalkeeper Saves", "imped": "Offsides", "amar": "Yellow Cards", "verm": "Red Cards"}
 
@@ -74,7 +75,7 @@ def lista_futebol(fixtures):
         per, g = ROLANDO.get(st.get("short")), fx.get("goals") or {}
         if not sk or not per or st.get("elapsed") is None or g.get("home") is None or g.get("away") is None:
             continue
-        minuto = 45 if st["short"] == "HT" else int(st["elapsed"]) + int(st.get("extra") or 0)
+        minuto = 45 if st["short"] == "HT" else 90 if st["short"] == "FT" else int(st["elapsed"]) + int(st.get("extra") or 0)
         s, evs = estatisticas(fx), eventos(fx)
         lado = lambda l: {"corners": s.get(f"cantos_{l}"), "yellowCards": sum(e[0] == "amar" and e[3] == l for e in evs),
                           "redCards": max(int(s.get(f"verm_{l}") or 0), sum(e[0] == "verm" and e[3] == l for e in evs))}
@@ -97,9 +98,12 @@ def _oferta(i, rotulo, linha, over, under):
     return {"eventId": i, "criterion": {"label": rotulo}, "outcomes": [{"type": t, "line": round(linha * 1000), "odds": round(o * 1000), "status": "OPEN"} for t, o in lados]}
 
 
-def odds_futebol(x):
+def odds_futebol(x, placar=None):
     """Um item de /odds/live -> {"betOffers": [...]} da Kambi. Só linhas ,5 abertas com os dois lados; jogo parado ou bloqueado: nada."""
     st, i, por = x.get("status") or {}, x["fixture"]["id"], {}
+    dela = tuple((x.get("teams") or {}).get(k, {}).get("goals") for k in ("home", "away"))
+    if placar and None not in dela and dela != placar:
+        return {"betOffers": []}                 # preço de antes (ou depois) do gol: placares diferentes nas duas respostas
     if st.get("stopped") or st.get("blocked") or st.get("finished"):
         return {"betOffers": []}
     for m in x.get("odds") or []:

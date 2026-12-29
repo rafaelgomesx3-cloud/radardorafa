@@ -308,6 +308,11 @@ def _novas():
     return fontes if fontes.LIGADO[0] else None
 
 
+def casa_ao_vivo():
+    """De onde vem a odd ao vivo. O API-Football não diz de qual casa é."""
+    return "API-Football (confira na sua casa)" if _novas() else "Unibet (Kambi)"
+
+
 def _json(url, timeout=25):
     if url.startswith((PIN, KAMBI)) and (f := _novas()):  # nada sai para a Unibet nem para a Pinnacle
         if url not in LIDAS:

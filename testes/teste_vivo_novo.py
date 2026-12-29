@@ -1,0 +1,144 @@
+"""Futebol ao vivo do modelo de 30/12: só o API-Football. Gols pela nossa conta, canto limite com o acréscimo previsto pelos lances e alerta sem preço no 1º tempo."""
+import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import json
+import tempfile
+import unittest
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import api_futebol
+import aovivo
+import bot
+import canto_limite as cl
+import coletor
+import fontes
+import fotos_cantos
+import sem_preco
+
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False}
+AGORA = datetime.now(timezone.utc)
+V = {"id": 7, "liga": "Brasileirão Série A", "jogo": "A x B", "inicio": AGORA.isoformat(), "per": "FIRST_HALF", "min": 39, "placar": [1, 1], "corre": True, "cantos": [3, 2], "verm": [0, 0]}
+LANCES = [("gol", 10, 0, "c"), ("gol", 20, 0, "f"), ("var", 25, 0, "c"), ("amar", 30, 0, "f")]
+
+
+def odd(nome, linha, over, under):
+    return {"name": nome, "values": [{"value": "Over", "odd": str(over), "handicap": str(linha)}, {"value": "Under", "odd": str(under), "handicap": str(linha)}]}
+
+
+class Vivo(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        t = Path(self.tmp.name)
+        for x in (fontes._COPIA, fontes.VISTOS_FIM, coletor.LIDAS, aovivo.HIST, aovivo._K_VOLTA, cl.NARRACAO):
+            x.clear()
+        cl.FILA.clear()
+        fontes.ligar(CFG)
+        self.addCleanup(fontes.LIGADO.__setitem__, 0, False)
+        self.enviados, self.pedidos, self.fx, self.odds, self.gols_odds = [], [], None, [], None
+        self.avisados = []
+        self.fav = {"x": {"casa": "Casa Pia", "fora": "Famalicao", "liga": "Primeira Liga", "inicio": AGORA.isoformat(), "odd_casa": 2.5, "odd_fora": 2.8, "over25": .58}}
+        for m in (mock.patch.object(api_futebol, "pegar", self.api), mock.patch.object(urllib.request, "urlopen", side_effect=AssertionError("saiu para a internet")),
+                  mock.patch.object(sem_preco, "ARQ", t / "sp.json"), mock.patch.object(cl, "ARQ", t / "cl.json"), mock.patch.object(fotos_cantos, "PASTA", t),
+                  mock.patch.object(fotos_cantos, "salvar_placares", lambda a: None), mock.patch.object(cl, "FAV", self.fav), mock.patch.object(cl, "PERFIL", [None]),
+                  mock.patch.object(cl, "contexto_jogo", lambda v, t: []), mock.patch.object(bot, "enviar", lambda c, l, push=None: self.enviados.append("\n".join(x for x, _ in l)))):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def api(self, rota, essencial=False, **p):
+        self.pedidos.append(rota)
+        if rota == "fixtures":
+            return [self.fx] if "ids" in p or self.fx["fixture"]["date"].startswith(p["date"]) else []
+        if rota == "odds/live":
+            g = self.gols_odds or (self.fx["goals"]["home"], self.fx["goals"]["away"])
+            return [{"fixture": {"id": 7}, "status": {}, "teams": {"home": {"goals": g[0]}, "away": {"goals": g[1]}}, "odds": self.odds}]
+        self.fail(rota)
+
+    def jogo(self, minuto, gols=(1, 1), chutes=(5, 4), no_gol=(2, 1), cantos=(3, 2), short=None, eventos=()):
+        st = lambda i: [{"type": "Total Shots", "value": chutes[i]}, {"type": "Shots on Goal", "value": no_gol[i]}, {"type": "Corner Kicks", "value": cantos[i]}, {"type": "Goalkeeper Saves", "value": 1}]
+        self.fx = {"fixture": {"id": 7, "date": (AGORA - timedelta(minutes=minuto + 10)).strftime("%Y-%m-%dT%H:%M:%S+00:00"),
+                               "status": {"short": short or ("1H" if minuto <= 45 else "2H"), "elapsed": minuto, "extra": None}},
+                   "league": {"id": 94, "season": 2026}, "teams": {"home": {"id": 1, "name": "Casa Pia"}, "away": {"id": 2, "name": "Famalicao"}},
+                   "goals": {"home": gols[0], "away": gols[1]}, "statistics": [{"team": {"id": 1}, "statistics": st(0)}, {"team": {"id": 2}, "statistics": st(1)}],
+                   "events": [{"type": t, "detail": d, "team": {"id": 1}, "time": {"elapsed": m, "extra": None}} for t, d, m in eventos]}
+
+    def volta(self):
+        fontes._COPIA.clear()
+        coletor.LIDAS.clear()
+        aovivo._K_VOLTA.clear()
+        coletor.RITMO.update(jogos=0, falha=False)
+        return aovivo.checar(CFG, self.fav, self.avisados)
+
+    def test_gols_pela_nossa_conta(self):
+        self.jogo(50)
+        self.assertEqual(self.volta(), [])
+        self.assertNotIn("odds/live", self.pedidos)                  # sem pressão conhecida, não lê odds
+        self.jogo(60, chutes=(10, 7), no_gol=(4, 3), cantos=(5, 3))
+        p = aovivo.chance_mais(1, 60, .58)
+        self.odds = [odd("Over/Under Line", 2.5, round(1.12 / p, 2), 3.2)]
+        al = self.volta()
+        self.assertEqual([(a["selecao"], a["casa"], a["sem_pinnacle"]) for a, _ in al], [("Over 2.5", "API-Football (confira na sua casa)", True)])
+        self.assertFalse(coletor.RITMO["falha"])                     # a falta da Pinnacle não deixa o monitor lento
+        self.assertEqual(self.pedidos.count("odds/live"), 1)
+
+    def test_preco_de_antes_do_gol_nao_vale(self):
+        self.jogo(50)
+        self.volta()
+        self.jogo(60, chutes=(10, 7), no_gol=(4, 3))
+        self.odds, self.gols_odds = [odd("Over/Under Line", 2.5, 1.9, 1.9)], (1, 0)
+        self.assertEqual(self.volta(), [])
+
+    def test_canto_limite_no_fim(self):
+        """Acréscimo longo previsto pelos lances + odd que paga: entra. Sem os lances, não."""
+        ev = [("Var", "Goal cancelled", 60), ("Var", "Penalty confirmed", 70), ("Goal", "Normal Goal", 30), ("Goal", "Normal Goal", 72)]
+        for lances, sai in ((ev, 1), ([], 0)):
+            self.setUp()
+            for m in (75, 85):
+                self.jogo(m, cantos=(5, 4), eventos=lances)
+                self.odds = [odd("Asian Corners", 9.5, 1.60, 2.2)]
+                self.volta()
+                fotos_cantos.gravar(CFG, aovivo._K_VOLTA, lambda i: aovivo.kambi_totais_ao_vivo(i, foto=True), aovivo.momento)
+            al = cl.alertas(CFG, aovivo._msg)
+            self.assertEqual([(a["selecao"], a["odd"]) for a, _ in al], [("Over 9.5", 1.6)] * sai)
+        self.assertEqual(self.enviados, [])                          # no fim do jogo não há alerta sem preço
+
+    def test_primeiro_tempo_sem_preco(self):
+        cl.lances_api(7, LANCES)
+        n = [cl.alertas_sem_preco(CFG, [(dict(V, min=m), None)], lambda i: None) for m in (37, 38, 39)]
+        self.assertEqual(n, [0, 1, 0])                               # um por jogo, só na janela
+        self.assertIn("Over 5.5 cantos no 1º tempo: entre só com odd ", self.enviados[0])
+        p = sem_preco.ler()[0]
+        self.assertGreaterEqual(p["prob"] * p["odd_minima"], 1.045)
+        self.assertGreaterEqual(p["odd_minima"], 1.57)
+        depois = [float(x.split(" ")[1]) for x in self.enviados[0].split("maior: ")[1].split("\n")[0].split(", ")]
+        self.assertEqual(depois, sorted(depois))                     # quanto mais tarde, maior a odd pedida
+        self.assertNotIn("odd", p)                                   # sem odd de verdade não entra em conta de lucro
+
+    def test_sem_preco_segue_os_criterios(self):
+        cl.lances_api(7, LANCES)
+        com = {"escanteios_1t": {5.5: {"Over": 1.7, "Under": 2.0}}}
+        for v, K in ((dict(V, verm=[1, 0]), None), (dict(V, placar=[3, 0]), None), (dict(V, cantos=None), None), (dict(V, corre=False), None), (V, com), (dict(V, per="SECOND_HALF", min=85), None)):
+            self.assertIsNone(cl.sem_preco(CFG, v, K, None), v)
+        cl.lances_api(7, [])
+        self.assertIsNone(cl.sem_preco(CFG, dict(V, liga="Serie A"), None, None))   # acréscimo curto previsto
+
+    def test_resultado_do_sem_preco(self):
+        cl.lances_api(7, LANCES)
+        cl.alertas_sem_preco(CFG, [(V, None)], lambda i: None)
+        self.assertEqual(sem_preco.liquidar(AGORA + timedelta(hours=1), lambda p: ("1 x 1", "ganhou")), 0)
+        self.assertEqual(sem_preco.liquidar(AGORA + timedelta(hours=3), lambda p: ("1 x 1", "ganhou")), 1)
+        self.assertIn("1 de 1", sem_preco.resumo())
+
+    def test_modelo_antigo_nao_muda(self):
+        fontes.LIGADO[0] = False
+        cl.NARRACAO[7] = {"lances": [], "placa": {}, "lida": False}
+        self.assertIsNone(cl.acrescimo(V, "1T"))
+        with mock.patch.object(cl, "alertas_sem_preco", side_effect=AssertionError):
+            cl.rodar(CFG, [], lambda i: None)
+        self.assertEqual(coletor.casa_ao_vivo(), "Unibet (Kambi)")
+
+
+if __name__ == "__main__":
+    unittest.main()

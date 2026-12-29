@@ -44,6 +44,7 @@ import pausa as pausa_robos
 import placa
 import posse
 import sincronia
+import sem_preco
 import sombra_espn
 import fonte_stats
 import gols_fontes
@@ -188,7 +189,7 @@ def _virar_vizinhos(d):
 
 def _listas_juntas(cfg):
     """Futebol nosso e NBA/EuroLeague rolando ao mesmo tempo, e as duas listas seriam lidas agora: lê a lista única."""
-    if not cfg.get("vivo_lista_unica", False) or not any(_liga_de(e.get("event", {})) for e in _ULT_FUT) or agenda.pular_futebol(cfg):
+    if coletor._novas() or not cfg.get("vivo_lista_unica", False) or not any(_liga_de(e.get("event", {})) for e in _ULT_FUT) or agenda.pular_futebol(cfg):
         return
     ligas = {l: aovivo_nba.LIGAS_AV[l][1] for l, evs in aovivo_nba._ULTIMA.items() if evs and not sincronia.lista_vazia(aovivo_nba.LIGAS_AV[l][1])
              and not agenda.pular_basquete(cfg, f"basketball/{l}") and not economia.pula_basquete(cfg, l)}
@@ -299,7 +300,11 @@ def registrar_momento(e, liga_nome, minuto):
     h, a = st.get("home") or {}, st.get("away") or {}
     snap = {"cantos_c": h.get("corners"), "cantos_f": a.get("corners"), "verm_c": h.get("redCards", 0), "verm_f": a.get("redCards", 0)}
     try:
-        if fonte_stats.ligado(CFG_SOMBRA):  # SportsAPI primeiro, stats da Unibet para conferir, ESPN em último caso
+        if coletor._novas():  # modelo de 30/12: estatísticas e lances já vieram na lista (API-Football); nada da ESPN
+            snap.update({k: v for k, v in (e.get("_stats") or {}).items() if k.split("_")[0] not in ("cantos", "verm", "amar")})
+            canto_limite.lances_api(e["event"]["id"], e.get("_lances") or [])
+            esp = None
+        elif fonte_stats.ligado(CFG_SOMBRA):  # SportsAPI primeiro, stats da Unibet para conferir, ESPN em último caso
             sc = (e.get("liveData") or {}).get("score") or {}
             gols = [int(sc[k]) for k in ("home", "away") if str(sc.get(k, "")).isdigit()]
             uni = {"cantos_c": snap["cantos_c"], "cantos_f": snap["cantos_f"], "gols": sum(gols) if len(gols) == 2 else None,
@@ -632,7 +637,7 @@ def _linha(cfg, e, liga, tipo, mercado, selecao, odd, justa_p, evp, minuto, gc, 
     reg = {"detectada": datetime.now(timezone.utc).isoformat(), "inicio": ev["start"], "esporte": "Futebol", "liga": liga,
             "sport_key": SPORT.get(liga, ""), "evento_id": f"k{ev['id']}", "jogo": f"{ev['homeName']} x {ev['awayName']}",
             "casa_time": ev["homeName"], "fora_time": ev["awayName"], "tipo": tipo, "mercado": mercado, "selecao": selecao,
-            "casa": "Unibet (Kambi)", "odd": round(odd, 3), "odd_justa": round(1 / justa_p, 3), "ev": round(evp, 4),
+            "casa": coletor.casa_ao_vivo(), "odd": round(odd, 3), "odd_justa": round(1 / justa_p, 3), "ev": round(evp, 4),
             "stake": round(cfg["banca"] * frac, 2), "stake_pct": round(frac, 4), "minuto": minuto,
             "placar_alerta": f"{gc} x {gf}", "idade_justa": e.get("_idade"), "momento": _txt_momento(mom, ev["homeName"], ev["awayName"]),
             "pressao": _pressao(mom),
@@ -821,6 +826,15 @@ def checar(cfg, fav, avisados):
                 reais[1].extend(_escanteio_time(cfg, e, liga, casa, fora, gc, gf, minuto, mom, reais[0], fav))
             except Exception as ex:
                 print(f"escanteios do time: {type(ex).__name__} {ex}", flush=True)
+        if coletor._novas():  # sem Pinnacle ao vivo: gols pela nossa conta (_sem_pinnacle, _under_proprio e _limite_1t). A odd só é lida em jogo que pode alertar
+            corre = (live.get("matchClock") or {}).get("running") is not False
+            if reto and corre and abs(gc - gf) <= 2 and _minuto_totais(cfg, minuto) and any(momento_ok(mom, "gols", l) for l in ("Over", "Under")):
+                try:
+                    kambi_totais_ao_vivo(ev["id"])
+                except Exception as ex:
+                    print(f"odds ao vivo: {type(ex).__name__} {ex}", flush=True)
+                    coletor.RITMO["falha"] = True
+            continue
         if reto:  # jogo acompanhado de perto (chave paga): total de gols com preço atual
             relogio = live.get("matchClock") or {}
             P = acompanhar.futebol(cfg, SPORT.get(liga, ""), ev, gc, gf, minuto >= 45 and relogio.get("running") is False,
@@ -1936,7 +1950,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, sem_preco.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -2339,6 +2353,7 @@ def main(minutos):
                     liquidar_quase()
                     liquidar_av(barradas.ARQ)
                     canto_limite.liquidar()
+                    sem_preco.liquidar()
                     placa.liquidar()
                 except Exception as ex:
                     print(f"quase: {ex}", flush=True)

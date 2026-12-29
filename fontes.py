@@ -83,6 +83,11 @@ def _odds_vivo():
     return {x["fixture"]["id"]: x for x in r}
 
 
+def _placar(i):
+    f = next((f for f in _COPIA.get(("ao vivo",), (0, []))[1] if f["fixture"]["id"] == i), None)
+    return f and (f["goals"]["home"], f["goals"]["away"])
+
+
 def _proximos(sk):
     t = _agora()
     out = []
@@ -189,7 +194,7 @@ def responder(url):
                 return ponte.lista_futebol(_vivos())
             if cam.startswith("basketball/nba"):
                 return ponte.lista_nba(_nba())
-            return {"events": []}
+            raise coletor.EmDescanso("lista ao vivo sem fonte no modelo novo")  # lista vazia seria lida como "não há jogo"
         sk = SK_CAM.get(cam)
         if sk in ponte.LIGAS.values():
             return {"events": [{"event": e, "betOffers": []} for e in _proximos(sk)]}
@@ -201,6 +206,6 @@ def responder(url):
                 out += ponte.odds_nba(_nba_odds(i))["betOffers"]
                 continue
             vivas = _odds_vivo() if vivas is None else vivas
-            out += ponte.odds_futebol(vivas[i])["betOffers"] if i in vivas else []
+            out += ponte.odds_futebol(vivas[i], _placar(i))["betOffers"] if i in vivas else []
         return {"betOffers": out}
     raise coletor.EmDescanso("fonte desligada no modelo novo")
