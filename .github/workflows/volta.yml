@@ -3,8 +3,9 @@ name: Conferência da volta
 
 on:
   schedule:
-    - cron: "10,30,50 11 30 12 *"   # 30/12 às 8h10, 8h30 e 8h50 (Brasília); o GitHub costuma atrasar
-    - cron: "10,40 12-23 30 12 *"   # se não passou, tenta de novo até a noite
+    - cron: "40 12 30 12 *"         # 30/12 às 9h40 (Brasília); o GitHub costuma atrasar
+    - cron: "0,20,40 13 30 12 *"    # 10h, 10h20 e 10h40
+    - cron: "10,40 14-23 30 12 *"   # se não passou, tenta de novo até a noite
   workflow_dispatch:
     inputs:
       liberar:

@@ -158,7 +158,7 @@ def _sh(*a):
 
 
 def religar(sh=_sh):
-    """Pede a base de stats e o monitor. O monitor espera as 9h sozinho (pausa.py no workflow); se já há um esperando, não pede outro."""
+    """Pede a base de stats e o monitor. O monitor espera a hora da volta sozinho (pausa.py no workflow); se já há um esperando, não pede outro."""
     sh("gh", "workflow", "run", "base_stats.yml", "-f", "agora=true")
     r = sh("gh", "run", "list", "--workflow", "aovivo.yml", "-L", "10", "--json", "status", "-q", ".[].status")
     if r.returncode == 0 and any(x in ("in_progress", "queued", "pending", "waiting", "requested") for x in r.stdout.split()):
