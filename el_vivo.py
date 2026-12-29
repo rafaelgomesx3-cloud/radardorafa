@@ -169,9 +169,9 @@ def achar(lista, casa, fora, mercado):
     return [(n, g) for n, js in lista for g in [next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)] if g and g.get(mercado)]
 
 
-def precos(casa, fora, credito, copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None, vale=None):
+def precos(casa, fora, credito, copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None, vale=None, livre=True):
     """[(casa de aposta, jogo)] de agora (a da PropLine pode vir atrasada: propline.atrasada). Primeiro a PropLine (sobra consulta); a The Odds API só cobre buraco: PropLine fora do ar, ou sem este jogo com `credito`."""
-    r = propline.casas(sk, "spreads,totals", propline.ATRASO, vale)   # os dois mercados na mesma consulta
+    r = propline.casas(sk, "spreads,totals", propline.ATRASO, vale) if livre else None   # os dois mercados na mesma consulta
     out = achar(r, casa, fora, mercado) if r is not None else []
     return out if out or r is not None and not credito else achar(_casas(copia, sk, mercado, nome, reserva), casa, fora, mercado)
 

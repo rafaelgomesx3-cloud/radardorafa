@@ -17,6 +17,7 @@ from datetime import datetime, timezone
 import aovivo_nba
 import bot
 import coletor
+import cota_propline
 import el_vivo
 import linha_pre
 import nba_perfil
@@ -72,7 +73,7 @@ def _centro(cfg, e, merc, dec, pc, pf, pts=None):
     return r[0] - r[1] if r else None
 
 
-def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None):
+def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None, livre=True):
     """((aposta, mensagem) ou None, quantos preços novos de casa vieram)."""
     casa, fora, centro, ops, vistas = e["homeName"], e["awayName"], _centro(cfg, e, merc, dec, pc, pf, pts), [], 0
     if centro is None:
@@ -80,7 +81,7 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
     tot = merc == "totals"
     chance = lambda c, l, d: odd_propria.chance_basquete("total" if tot else "hcp", c, l, 4 * d / TOT)
     lados, pre = (("over", "Over"), ("under", "Under")) if tot else (("home", casa), ("away", fora)), None if tot else _pre(e)
-    for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale):
+    for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre):
         for l, o in g[merc].items():
             n, hora, (x, y) = chance(centro, l, dec), propline.atrasada(g, merc, l), (o[k] for k, _ in lados)
             a = b = p = odd_propria.mista(n, x, y)
@@ -180,9 +181,10 @@ def checar(cfg, avisados, por_jogo=None):
         propline.anotar(e["id"], dec, pc, pf)
         turno.basquete(e["id"], dec, c.get("running"), TOT)
         vivos.append((e, dec, pc, pf))
-    vale = None if any(RETA <= v[1] <= PONTOS[1] for v in vivos) else 55   # fora da reta final, uma consulta por minuto: as 1.000 do dia dão para a noite toda
+    passo = cota_propline.nba(fontes._nba(), {v[0]["id"]: v[1] for v in vivos}, (HANDICAP[0], RETA, PONTOS[1])) if vivos else None   # divide as 1.000 do dia (cota_propline.py)
+    vale = passo and passo[1 if any(RETA <= v[1] <= PONTOS[1] for v in vivos) else 0]
     for e, dec, pc, pf in vivos:
-        chave, i, livre = f"nba|{e['id']}|credito", e["id"], propline.ativa()
+        chave, i, livre = f"nba|{e['id']}|credito", e["id"], bool(passo) and propline.ativa()   # sem a PropLine, valem as MARCAS com os créditos da The Odds API
         if (por_jogo or {}).get(i, 0) >= int(cfg.get("basquete_max_jogo", 2)) or i in _FIM or not HANDICAP[0] - .02 <= dec <= HANDICAP[1]:
             continue
         reta, m = PONTOS[0] - .02 <= dec <= PONTOS[1], next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
@@ -206,7 +208,7 @@ def checar(cfg, avisados, por_jogo=None):
         if chave in avisados or not reta or not livre and _LIDAS.get((i, m), 0) >= limite:
             continue
         vez = _LIDAS[i, m] = _LIDAS.get((i, m), 0) + 1
-        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), not livre or ultima and vez == limite)
+        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), not livre or ultima and vez == limite, vale=vale, livre=livre)
         if vistas:
             _LIDAS[i, m] = 9         # esta marca já teve preço
         if al or ultima and vistas and not livre:
