@@ -49945,5 +49945,58 @@
   "linha_pre": 6.5,
   "linha_pre_fonte": "handicap pré-jogo",
   "filtro": "limite de apostas por jogo"
+ },
+ {
+  "detectada": "2026-12-29T20:16:26.586112+00:00",
+  "inicio": "2026-12-29T18:45:00Z",
+  "esporte": "Futebol",
+  "liga": "Primeira Liga",
+  "sport_key": "soccer_portugal_primeira_liga",
+  "evento_id": "k1575582",
+  "jogo": "Casa Pia x Famalicao",
+  "casa_time": "Casa Pia",
+  "fora_time": "Famalicao",
+  "tipo": "Over limite",
+  "mercado": "totals",
+  "selecao": "Over 3.5",
+  "casa": "API-Football (confira na sua casa)",
+  "odd": 2.0,
+  "odd_justa": 1.774,
+  "ev": 0.1272,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 73,
+  "placar_alerta": "1 x 2",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Casa Pia: 4 chutes, 0 no gol, 3 escanteios | Famalicao: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 0,
+   "cantos": 3.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    67.6,
+    32.4
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    4.0,
+    0
+   ],
+   "posse_jogo": [
+    55.0,
+    45.0
+   ]
+  },
+  "filtro": "over limite pela pressão, sem Pinnacle (teste)"
  }
 ]

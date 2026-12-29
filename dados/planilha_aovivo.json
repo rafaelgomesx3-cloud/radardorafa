@@ -5099,10 +5099,10 @@
    "gol": 2.0,
    "cantos": 0
   },
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0,
+  "placar": "0 x 1",
+  "resultado": "perdeu",
+  "lucro": -50.0,
+  "lucro_unidade": -1.0,
   "posse_efetiva": {
    "minutos": 10,
    "posse": [
@@ -5127,6 +5127,64 @@
   "sem_pinnacle": true,
   "ev_pinnacle": null,
   "chance_propria": 0.5521,
+  "criterio": 2,
+  "extra": false
+ },
+ {
+  "detectada": "2026-12-29T20:10:37.035622+00:00",
+  "inicio": "2026-12-29T19:45:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1563363",
+  "jogo": "Middlesbrough x Bolton",
+  "casa_time": "Middlesbrough",
+  "fora_time": "Bolton",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 0.5",
+  "casa": "API-Football (confira na sua casa)",
+  "odd": 1.727,
+  "odd_justa": 1.864,
+  "ev": -0.0735,
+  "stake": 25.0,
+  "stake_pct": 0.0025,
+  "minuto": 26,
+  "placar_alerta": "0 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Middlesbrough: 4 chutes, 1 no gol | Bolton: 2 chutes, 0 no gol",
+  "pressao": {
+   "chutes": 6.0,
+   "gol": 1.0,
+   "cantos": null
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    87.4,
+    12.6
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    4.0,
+    2.0
+   ],
+   "posse_jogo": [
+    73.0,
+    27.0
+   ]
+  },
+  "qualidade_1t": true,
+  "limite_1t": true,
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
   "criterio": 2,
   "extra": false
  }
