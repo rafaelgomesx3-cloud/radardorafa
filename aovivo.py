@@ -1346,6 +1346,9 @@ def gols_recentes(eid, minuto, gols, janela=15):
     return max(0, gols - (antes[-1] if antes else h[0][1]))
 
 
+SO_NOSSA = "valor só pela nossa conta, sem a odd da casa concordar"
+
+
 def _sem_pinnacle(cfg, d, fav, pin, avisados):
     """Trocação, favorito perdendo, over à frente ou over limite em que a Pinnacle não confirmou o valor (preço não bate, velho ou sem o jogo): alerta assim mesmo quando a odd
     paga a nossa conta (pedido do usuário, 26/12/2026: "se o preço da Pinnacle não bater, mas o jogo bater os critérios, pode alertar; nos dois
@@ -1408,7 +1411,9 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             continue
         g1 = no_gol_1t(ev["id"])
         for i, (tipo, motivo, linha, fav_sem_vencer) in enumerate(casos):
-            meio = i >= n_velhos
+            # modelo de 30/12 (pedido do usuário, 28/12/2026): todo Over precisa de valor na nossa conta junto com a odd da casa. Só pela nossa, perdeu nas
+            # odds reais (backtest/gols_odd_real.py: 21V 47D na bet365 e na Pinnacle): fica anotado
+            meio = i >= n_velhos or bool(coletor._novas())
             minimo = cfg.get("odd_propria_ev", 0.03) if meio else cfg.get("sem_pinnacle_ev", 0.05)
             k = kambi_totais_ao_vivo(ev["id"])["gols"].get(linha) or {}
             odd = k.get("Over", 0)
@@ -1421,6 +1426,8 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             valor = p * odd - 1
             if minimo <= valor <= cfg.get("ev_maximo", 0.15):
                 break
+            if meio and i < n_velhos and cfg.get("sem_pinnacle_ev", 0.05) <= propria * odd - 1 <= cfg.get("ev_maximo", 0.15):
+                quase(avisados, f"{chave}|{tipo}|so_nossa", _linha(cfg, e, liga, tipo, "totals", f"Over {linha:g}", odd, propria, propria * odd - 1, minuto, gc, gf, mom), SO_NOSSA)
         else:
             continue
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)

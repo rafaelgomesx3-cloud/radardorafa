@@ -83,6 +83,26 @@ class Vivo(unittest.TestCase):
         self.assertFalse(coletor.RITMO["falha"])                     # a falta da Pinnacle não deixa o monitor lento
         self.assertEqual(self.pedidos.count("odds/live"), 1)
 
+    def test_over_so_pela_nossa_conta_fica_anotado(self):
+        """Trocação, favorito perdendo, over à frente e over limite: valor de 5% só na nossa conta não alerta; com a odd da casa junto, alerta."""
+        self.fav["x"].update(odd_casa=1.6, odd_fora=5.0)                 # Casa Pia favorito e perdendo por 1
+        p, q = aovivo.chance_mais(1, 60, .58), []
+        with mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append((l["selecao"], m))):
+            for odd_over, odd_under, sai in ((1.07 / p, 2.4, 0), (1.14 / p, 2.3, 1)):
+                aovivo.HIST.clear()
+                self.avisados = []
+                self.jogo(50, gols=(0, 1))
+                self.volta()
+                self.jogo(60, gols=(0, 1), chutes=(10, 7), no_gol=(4, 3))
+                self.odds = [odd("Over/Under Line", 1.5, round(odd_over, 2), odd_under)]
+                al = self.volta()
+                if not sai:
+                    self.assertEqual(al, [])
+                    self.assertIn(("Over 1.5", aovivo.SO_NOSSA), q)
+                else:
+                    self.assertEqual([(a["selecao"], a["odd_propria"]) for a, _ in al], [("Over 1.5", True)])
+                    self.assertGreaterEqual(al[0][0]["ev"], .03)
+
     def test_preco_de_antes_do_gol_nao_vale(self):
         self.jogo(50)
         self.volta()
