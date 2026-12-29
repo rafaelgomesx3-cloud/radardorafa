@@ -278,40 +278,44 @@
    "poupadas": 0
   },
   "Unibet (Kambi)": {
-   "ok": 204,
+   "ok": 245,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "lista ao vivo basquete": 138,
+    "lista ao vivo basquete": 158,
     "odds em pacote": 10,
-    "lista ao vivo futebol": 3,
+    "lista ao vivo futebol": 4,
     "odds basquete (vagas cheias)": 1,
-    "odds basquete": 39,
+    "odds basquete": 58,
     "agenda futebol": 11,
-    "agenda basquete": 2
+    "agenda basquete": 2,
+    "lista tênis": 1
    },
    "alertas": {
     "Basquete, preço novo": 1
    }
   },
   "Pinnacle": {
-   "ok": 34,
+   "ok": 36,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "ESPN": {
-   "ok": 4,
+   "ok": 7,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "placar do dia": 4
-   }
+    "placar do dia": 5,
+    "ficha do jogo": 2
+   },
+   "repetidas": 1,
+   "do_disco": 1
   },
   "SportsAPI": {
-   "ok": 7,
+   "ok": 11,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
