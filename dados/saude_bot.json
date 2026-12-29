@@ -248,7 +248,7 @@
  },
  "2026-12-29": {
   "balldontlie": {
-   "ok": 18,
+   "ok": 19,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -283,17 +283,20 @@
    "poupadas": 0
   },
   "API-Football": {
-   "ok": 12,
+   "ok": 73,
    "recusas": 18,
    "falhas": 0,
    "poupadas": 102,
    "tipos": {
-    "fixtures": 12
+    "fixtures": 59,
+    "odds": 6,
+    "injuries": 6,
+    "standings": 2
    },
    "ultima": "29/12 11:17 plan"
   },
   "PropLine": {
-   "ok": 3,
+   "ok": 4,
    "recusas": 1,
    "falhas": 0,
    "poupadas": 0
