@@ -104,6 +104,28 @@ class Sombra(unittest.TestCase):
         c = reg["casas"]
         self.assertEqual((c["unibet"]["totals"]["principal"][3], c["betrivers"]["totals"]["na_unibet"][0::3], c["draftkings"]["totals"]["na_unibet"]), (80, [224.5, 20], None))
 
+    def test_candidatas_a_referencia(self):
+        p.ANOTA[0] = p.COM_CANDIDATAS[0] = True
+        self.addCleanup(p.COM_CANDIDATAS.__setitem__, 0, False)
+        nomes = [n for n, _ in p.casas(NBA, "spreads,totals", 90)]
+        self.assertEqual((len(self.pedidas), "pinnacle" in self.pedidas[0], nomes), (1, True, list(p.CASAS.values())))   # mesma consulta; o alerta segue com as mesmas casas
+
+    def test_candidata_com_erro_volta_para_a_lista_de_sempre(self):
+        p.ANOTA[0] = p.COM_CANDIDATAS[0] = True
+        self.addCleanup(p.COM_CANDIDATAS.__setitem__, 0, False)
+        bom = p._abrir
+
+        def abrir(r, q):
+            if "pinnacle" in q["bookmakers"]:
+                self.pedidas.append(q["bookmakers"])
+                raise urllib.error.HTTPError("x", 403, "x", {}, None)
+            return bom(r, q)
+        with mock.patch.object(p, "_abrir", abrir):
+            self.assertTrue(p.casas(NBA, "spreads,totals", 90))            # a mesma volta já tem preço
+            p._COPIA.clear()
+            self.assertTrue(p.casas(NBA, "spreads,totals", 90) and p.ativa())
+        self.assertEqual(["pinnacle" in x for x in self.pedidas], [True, False, False])
+
     def test_erro_na_anotacao_nao_derruba(self):
         p.ANOTA[0] = True
         with mock.patch.object(p.linhas_nba, "_principal", side_effect=ValueError):

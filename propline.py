@@ -27,6 +27,16 @@ CASAS = {"unibet": "Unibet", "betway": "Betway", "superbet_ro": "Superbet", "sto
 # SÓ ANOTADAS (usuário, 29/12/2026), na mesma consulta, sem mexer em alerta: DraftKings e FanDuel chegam em ~1 s (o mercado já mexeu?);
 # BetRivers e betPARX usam a plataforma da Unibet (o preço é igual ao dela? é mais novo?). Vai só para o repositório privado.
 SOMBRA = ["draftkings", "fanduel", "betrivers", "betparx"]
+# Candidatas a CASA REFERÊNCIA (usuário, 29/12/2026: "colete todos os dados possíveis e escolhemos a casa referência"): também só anotadas, na mesma consulta.
+# Se a consulta com elas falhar, refaz na hora com a lista de sempre e elas ficam fora até o fim do turno: os alertas não podem depender delas.
+CANDIDATAS = ["pinnacle", "circa", "betfair_ex", "caesars", "betmgm", "bovada", "betonlineag", "hardrock", "ballybet", "unibet_ro"]
+COM_CANDIDATAS = [False]          # config "propline_candidatas" (fontes.ligar)
+
+
+def _sombra():
+    return [*SOMBRA, *CANDIDATAS] if COM_CANDIDATAS[0] else SOMBRA
+
+
 ANOTA = [False]                   # config "propline_sombra" (fontes.ligar)
 _ANOTADA = {}                     # liga -> relógio da última anotação
 FORA = [0]                        # preços descartados porque a casa parou de oferecer
@@ -154,7 +164,7 @@ def anotar_sombra(sk, vivos, agora):
         return
     try:
         _ANOTADA[sk], fora, regs = t, FORA[0], {}
-        for k in [*CASAS, *SOMBRA]:
+        for k in [*CASAS, *_sombra()]:
             for i, g in converter(vivos, sk, k, agora, 900).items():
                 regs.setdefault(i, (g, {}))[1][k] = g
         FORA[0] = fora                # esta conta é só dos preços usados nos alertas
@@ -239,7 +249,14 @@ def _odds(sk, mercados, casas, vale=None):
     k, t = (sk, mercados, tuple(casas)), time.monotonic()
     if k in _COPIA and t - _COPIA[k][0] < (vale or VALE):
         return _COPIA[k][1]
+    ate = _EST["ate"]
     r = _pegar(f"{sk}/odds", markets=mercados, bookmakers=",".join(casas))
+    if r is None and COM_CANDIDATAS[0] and any(c in CANDIDATAS and c not in CASAS for c in casas) and t >= ate and len(casas) > len(CASAS) + 1:
+        COM_CANDIDATAS[0], _EST["ate"] = False, ate
+        print(f"{NOME}: consulta com as candidatas falhou, segue com a lista de sempre", flush=True)
+        casas = [c for c in casas if c not in CANDIDATAS]
+        k = (sk, mercados, tuple(casas))
+        r = _pegar(f"{sk}/odds", markets=mercados, bookmakers=",".join(casas))
     if r is not None:
         _COPIA[k] = (t, r)
     return r
@@ -248,14 +265,14 @@ def _odds(sk, mercados, casas, vale=None):
 def casas(sk, mercado, idade_max, vale=None):
     """Ao vivo: [(casa, {id: jogo})] com o preço de agora dos jogos já começados. None = fora do ar (usar a reserva)."""
     sombra = ANOTA[0] and bool(os.environ.get("LINHAS_PASTA"))
-    r, agora = _odds(sk, mercado, [*CASAS, *SOMBRA] if sombra else CASAS, vale), _agora()
+    r, agora = _odds(sk, mercado, [*CASAS, *_sombra()] if sombra else CASAS, vale), _agora()
     if r is None:
         return None
     vivos = [e for e in r if e.get("commence_time") and datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= agora]
     if sombra:
         anotar_sombra(sk, vivos, agora)
         fora = FORA[0]
-        fluxo.odds(sk, lambda: {k: converter(vivos, sk, k, agora, 900) for k in [*CASAS, *SOMBRA]}, agora)   # a conversão roda lá dentro: um erro dela não chega aqui
+        fluxo.odds(sk, lambda: {k: converter(vivos, sk, k, agora, 900) for k in [*CASAS, *_sombra()]}, agora)   # a conversão roda lá dentro: um erro dela não chega aqui
         FORA[0] = fora
     return [(nome, converter(vivos, sk, k, agora, idade_max)) for k, nome in CASAS.items()]
 

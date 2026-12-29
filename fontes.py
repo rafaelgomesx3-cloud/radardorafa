@@ -51,6 +51,7 @@ def ligar(cfg):
     NBA_CREDITOS[0] = SO_PAGAS[0] and bool(cfg.get("nba_creditos", False))
     propline.LIGADA[0] = SO_PAGAS[0] and bool(cfg.get("propline", False))   # só o basquete
     propline.ANOTA[0] = bool(cfg.get("propline_sombra", False))
+    propline.COM_CANDIDATAS[0] = bool(cfg.get("propline_candidatas", False))
     fluxo.LIGADO[0] = bool(cfg.get("fluxo_odds", True))
     propline.CONFERE[0] = cfg.get("sincronia_basquete_seg", 15)
     if NBA_CREDITOS[0]:
