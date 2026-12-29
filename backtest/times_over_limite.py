@@ -1,7 +1,6 @@
 """Times e contexto no over limite (pedido do usuário, 28/12/2026): o histórico do time NA FAIXA ajuda a prever mais um gol? E o placar com quem está atrás?
 Só usa jogos anteriores de cada time (sem olhar o futuro). Uso: python backtest/times_over_limite.py <radar-stats/dados/futebol/jogos>"""
 import json
-import math
 import sys
 from collections import defaultdict
 from pathlib import Path

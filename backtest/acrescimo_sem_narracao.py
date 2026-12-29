@@ -1,7 +1,6 @@
 """Dá para prever o acréscimo sem a narração da ESPN? Só com o que uma API de eventos traz: gols, cartões, trocas e VAR (sem o tempo parado por lesão).
 Pesos ajustados em metade dos jogos e usados na outra. Depois refaz o canto limite na odd real com a previsão nova.
 Uso: python backtest/acrescimo_sem_narracao.py <cantos_minuto.json> <radar-stats/dados/futebol/jogos> <parte1.json.gz> [parte2.json.gz] [--so-previsao]"""
-import collections
 import json
 import sys
 from pathlib import Path

@@ -2,7 +2,6 @@
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import tempfile
-import time
 import unittest
 import urllib.error
 from datetime import datetime, timedelta, timezone
@@ -12,7 +11,6 @@ from unittest import mock
 import analista
 import aovivo_nba
 import bot
-import coletor
 import el_vivo as e
 import fontes
 import linha_pre

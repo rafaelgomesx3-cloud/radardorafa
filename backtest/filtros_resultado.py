@@ -1,5 +1,4 @@
 import json,subprocess,collections as C,re,random,sys
-from datetime import datetime,timedelta
 sys.stdout.reconfigure(encoding='utf-8')
 g=lambda f: json.loads(subprocess.run(['git','show','origin/main:dados/'+f],capture_output=True).stdout.decode('utf-8'))
 S=C.defaultdict(list)

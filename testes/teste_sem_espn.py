@@ -5,7 +5,6 @@ import os
 import tempfile
 import unittest
 import urllib.error
-from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -14,7 +13,6 @@ import api_futebol
 import aviso_dono
 import balldontlie
 import base_stats
-import canto_limite
 import coletor
 import contexto
 import espn

@@ -2,7 +2,6 @@
 Vencedor = handicap zero: diferença projetada (placar + linha de antes do jogo) e o erro do handicap (odd_propria). Resultado com prorrogação.
 Uso: python backtest/vencedor_nba.py <temporada.json>"""
 import collections
-import json
 import math
 import sys
 from pathlib import Path

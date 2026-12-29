@@ -2,7 +2,6 @@
 Acréscimo previsto pela conta do modelo novo (só lances, sem narração). Uso: python backtest/cantos_regra.py tabela <pasta dados> <jogos> <parte 1|2>
                                                                                python backtest/cantos_regra.py regras <pasta dados> <casa>"""
 import functools
-import itertools
 import json
 import sys
 from collections import Counter

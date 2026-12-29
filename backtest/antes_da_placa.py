@@ -7,7 +7,6 @@ from pathlib import Path
 from statistics import fmean
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
-import canto_limite as cl  # noqa: E402
 import cantos_odd_real as co  # noqa: E402
 from acrescimo_sem_narracao import feats, hash_estavel, lances, resolver  # noqa: E402
 

@@ -86,7 +86,6 @@ class Pre(unittest.TestCase):
         self.assertEqual(self.pagas(), 0)
 
     def test_no_maximo_quatro_por_dia(self):
-        lidos = 0
         for modo, m in [("busca", -540), ("busca", -420), ("busca", -300)] + [("escalacao", x) for x in (-20, -10, 40, 100, 160, 165)]:
             self.t, n.MODO[0] = NOITE + timedelta(minutes=m), modo
             n._LEIT.clear()

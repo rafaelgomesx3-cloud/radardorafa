@@ -1,7 +1,6 @@
 """Favorito perdendo: vale apostar na vitória ou no empate dele? (pedido do usuário, 28/12/2026) Odds reais com o jogo rolando (bet365, Unibet, Pinnacle).
 Conta própria: gols que faltam (Poisson) pelas odds da Pinnacle antes do jogo e pelo tempo restante, com os ajustes medidos na outra metade dos jogos.
 1º: python backtest/favorito_perdendo_1x2.py tabela <pasta dados> <jogos> <1|2>  (um por parte, em paralelo)   2º: ... medir <pasta dados>"""
-import collections
 import json
 import math
 import sys

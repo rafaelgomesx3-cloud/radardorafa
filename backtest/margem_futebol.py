@@ -1,7 +1,6 @@
 """Margem pedida em cada mercado do futebol (pedido do usuário, 28/12/2026): odd da casa, odd justa, mínima pedida e lucro com margem de 0 a 10%, na odd real.
 1º (partes em paralelo): python backtest/margem_futebol.py tabela <pasta dados> <jogos> <1|2>    2º: ... medir <pasta dados> (usa também gols_odd_real_*.json)"""
 import json
-import random
 import sys
 from pathlib import Path
 from statistics import fmean

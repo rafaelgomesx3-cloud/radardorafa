@@ -52,6 +52,12 @@ class Fontes(unittest.TestCase):
             return [{"fixture": {"id": 1575582}, "status": {}, "odds": [{"name": "Over/Under Line", "values": v("2.5", "1.9", "1.9")}]}]
         self.fail(rota)
 
+    def test_nome_sem_importar_barra_a_publicacao(self):
+        """29/12/2026: bot.py usava fontes na rotina principal sem importar, e a busca do pré-jogo inteira cairia em silêncio."""
+        import checar
+        self.assertEqual(checar.soltos("def f():\n    return fontes.LIGADO[0]\n", "x"), ["fontes"])
+        self.assertEqual(checar.soltos("import fontes\ndef f(a):\n    global N\n    N = [i for i in a]\n    return fontes, N, len(a)\nf(1); print(N)\n", "x"), [])
+
     def test_botao(self):
         for v, liga in ((True, False), (None, False), (False, True)):
             fontes.ligar({"fontes_diretas": v})

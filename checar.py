@@ -2,11 +2,13 @@
 
 Confere o código, os dados, as rotinas do GitHub e se há chave exposta, e roda todos os testes de testes/ ao mesmo tempo.
 Não usa internet, não gasta cota e não grava em dados/. Sai com 1 se algo falhar (o GitHub e o .githooks/pre-push usam isso)."""
+import builtins
 import json
 import os
 import re
 import shutil
 import subprocess
+import symtable
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -24,12 +26,32 @@ def arquivos():
     return [RAIZ / f for f in r.stdout.splitlines() if (RAIZ / f).is_file()]
 
 
+def soltos(texto, nome):
+    """Nomes usados que ninguém define no arquivo (o erro só apareceria com o robô rodando). Não precisa do ruff, que não existe no PC."""
+    if "import *" in texto:
+        return []
+    topo, usados = symtable.symtable(texto, nome, "exec"), set()
+    conhece = {s.get_name() for s in topo.get_symbols() if s.is_assigned() or s.is_imported() or s.is_namespace()} | set(dir(builtins)) | {"__file__", "__name__", "__doc__", "__annotations__", "__conditional_annotations__"}
+
+    def ver(t):
+        for s in t.get_symbols():
+            if s.is_global() and s.is_assigned() or t is not topo and s.is_declared_global() and (s.is_assigned() or s.is_imported()):
+                conhece.add(s.get_name())
+            if s.is_referenced() and (t is topo or s.is_global()):
+                usados.add(s.get_name())
+        for f in t.get_children():
+            ver(f)
+    ver(topo)
+    return sorted(usados - conhece)
+
+
 def codigo(arqs):
     """Todo arquivo Python compila; com o ruff instalado, também nomes que não existem e outros erros (regras em ruff.toml)."""
     erros = []
     for f in (a for a in arqs if a.suffix == ".py"):
         try:
             compile(f.read_text(encoding="utf-8"), str(f), "exec")
+            erros += [f"{f.relative_to(RAIZ)}: usa {n} sem importar nem definir" for n in soltos(f.read_text(encoding="utf-8"), str(f))]
         except SyntaxError as e:
             erros.append(f"{f.relative_to(RAIZ)}:{e.lineno} {e.msg}")
     if shutil.which("ruff"):
