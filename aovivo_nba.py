@@ -396,7 +396,7 @@ def checar(cfg, avisados, por_jogo, liga="nba", sombra_de=None):
     if novas and novas.NBA_CREDITOS[0] and not sombra_de:   # sem odds pagas: total aos 42 minutos, com 1 crédito grátis
         import nba_creditos
         try:
-            return nba_creditos.checar(cfg, avisados)
+            return nba_creditos.checar(cfg, avisados, por_jogo)
         except coletor.SemLeitura:
             coletor.RITMO["falha"] = True
             return []

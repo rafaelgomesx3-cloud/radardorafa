@@ -6,12 +6,13 @@ import urllib.error
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
+import fontes
 import nba_pre
 import propline as p
 import teste_nba_creditos as base
 
 NBA, EL = "basketball_nba", "basketball_euroleague"
-C, F = base.C, base.F
+C, F, CFG = base.C, base.F, base.CFG
 z = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
 AG = datetime(2027, 1, 5, 23, 0, tzinfo=timezone.utc)
 
@@ -75,7 +76,7 @@ class ComChave(base.Vivo):
         self.idade = self.velha = 300
         for d in (42, 42.4, 42.8, 43.2):
             self.volta(d)
-        self.assertEqual((len(self.pl), len(self.pagas), len(self.sem)), (2, 1, 1))   # 2 olhadas grátis, 1 crédito na segunda, uma mensagem
+        self.assertEqual((len(self.pl), len(self.pagas), len(self.sem)), (4, 1, 1))   # olha a cada volta de graça, 1 crédito na segunda, uma mensagem
 
     def test_alerta_sem_gastar_credito(self):
         (a, _), = self.volta(42)
@@ -104,6 +105,70 @@ class ComChave(base.Vivo):
         n = base.n
         n._LIDAS.clear()
         self.assertEqual(self.atraso(196, 100), [])
+
+    def dois(self, hcp, preco=(-105, -115), total=(-110, -110)):
+        """Casa com total e handicap novos; o mandante era favorito por 6."""
+        agora = datetime.now(timezone.utc)
+        resp = [ev({"unibet": [mk("totals", 224.5, *total, agora=agora), mk("spreads", hcp, *preco, agora=agora)]}, agora - timedelta(hours=1))]
+        for m in (mock.patch.object(p, "_abrir", lambda r, q: (self.pl.append((r, q["markets"])), (resp, {}))[1]), mock.patch.object(base.n, "_pre", lambda e: 6.0)):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def joga(self, dec, pc, pf):
+        self.jogos = [self.jogo(1, dec, pc, pf)]
+        fontes._COPIA.clear()
+        al = base.aovivo_nba.checar(self.cfg, self.av, {})
+        self.t += 60
+        return al
+
+    def test_handicap_o_jogo_todo(self):
+        self.dois(-4.5, (100, -120))
+        self.assertEqual(self.joga(5, 12, 10), [])                             # antes dos 6 min não
+        (a, msg), = self.joga(20, 50, 46)
+        self.assertEqual((a["mercado"], a["selecao"], a["casa"], a["tipo"], a["minuto"]), ("spreads", f"{C} -4.5", "Unibet", "Handicap", "Q2 4:00"))
+        self.assertTrue(.04 <= a["ev"] <= .15)
+        self.assertIn("Handicap", msg[1][0])
+        self.assertEqual((self.joga(21, 52, 48), self.pagas), ([], []))        # um por jogo, sem crédito
+        self.assertEqual({m for _, m in self.pl}, {"spreads,totals"})
+
+    def test_total_segue_a_tabela(self):
+        self.dois(-6.5, total=(-105, -115))
+        self.av.append("nba|1|hcp")
+        (a, _), = self.joga(28, 72, 64)
+        self.assertEqual(a["selecao"], "Over 224.5")                           # Over desde os 24
+        self.av.remove("nba|1|credito")
+        self.assertEqual(self.joga(28, 66, 61), [])                            # Under só desde os 36
+        self.cfg["nba_filtro"] = {**CFG["nba_filtro"], "under_desde": 24}
+        self.assertEqual(self.joga(28, 66, 61)[0][0]["selecao"], "Under 224.5")
+
+    def test_zebra_ganhando_fica_fora(self):
+        self.dois(-3.5, (-115, -105))
+        self.cfg["nba_filtro"] = None
+        (a, _), = self.joga(20, 46, 50)
+        self.assertEqual(a["selecao"], f"{F} +3.5")                            # sem o filtro sairia
+        self.cfg["nba_filtro"] = CFG["nba_filtro"]
+        self.av.clear()
+        self.assertEqual(self.joga(20, 46, 50), [])
+
+    def test_pontos_de_um_time(self):
+        self.dois(-2.5, (-110, -110))
+        with mock.patch.object(base.aovivo_nba, "_time_sem_preco") as f:
+            self.joga(20, 50, 46)
+            f.assert_not_called()                                              # só dos 24 aos 44
+            self.joga(38, 90, 88)
+        of = f.call_args[0][4]
+        self.assertEqual((list(of["totals"]), list(of["spreads"]), sorted(of["totals"][224.5])), ([224.5], [-2.5], ["Over", "Under"]))
+
+    def test_linha_de_antes_do_jogo(self):
+        ini = datetime.now(timezone.utc) + timedelta(minutes=15)
+        resp = [ev({"pinnacle": [mk("spreads", -6.5, -110, -110, agora=datetime.now(timezone.utc))]}, ini)]
+        j = {**self.jogo(1, 1), "status_state": "pre", "datetime": z(ini), "period": 0}
+        fontes._PRE_LIDA[0] = -1e9
+        with mock.patch.object(fontes, "_nba", lambda: [j]), mock.patch.object(p, "_abrir", lambda r, q: (resp, {})), mock.patch.object(base.n.linha_pre, "guardar") as g, mock.patch.object(base.n.linha_pre, "pinnacle", lambda i: None):
+            fontes.pre_nba()
+            fontes.pre_nba()
+        g.assert_called_once()
+        self.assertEqual((g.call_args[0][0], list(g.call_args[0][2])), (1, [-6.5]))
 
     def test_buraco_coberto_pelo_credito(self):
         self.idade = 300

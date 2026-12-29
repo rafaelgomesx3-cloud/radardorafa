@@ -164,12 +164,16 @@ _ODDS = {"t": -1e9, "jogos": [], "resta": None}
 VALE_ODDS, PRECO_MAX, RESERVA = 20, 60, 5   # segundos da cópia; idade máxima do preço da casa; créditos que ficam
 
 
-def precos(casa, fora, credito, copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):
+def achar(lista, casa, fora, mercado):
+    """[(casa de aposta, jogo)] deste jogo, só de quem tem o mercado."""
+    return [(n, g) for n, js in lista for g in [next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)] if g and g.get(mercado)]
+
+
+def precos(casa, fora, credito, copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None, vale=None):
     """[(casa de aposta, jogo)] de agora (a da PropLine pode vir atrasada: propline.atrasada). Primeiro a PropLine (sobra consulta); a The Odds API só cobre buraco: PropLine fora do ar, ou sem este jogo com `credito`."""
-    acha = lambda lista: [(n, g) for n, js in lista for g in [next((g for g in js.values() if analista.casar(casa, [g["casa"]], .6) and analista.casar(fora, [g["fora"]], .6)), None)] if g and g.get(mercado)]
-    r = propline.casas(sk, mercado, propline.ATRASO)
-    out = acha(r) if r is not None else []
-    return out if out or r is not None and not credito else acha(_casas(copia, sk, mercado, nome, reserva))
+    r = propline.casas(sk, "spreads,totals", propline.ATRASO, vale)   # os dois mercados na mesma consulta
+    out = achar(r, casa, fora, mercado) if r is not None else []
+    return out if out or r is not None and not credito else achar(_casas(copia, sk, mercado, nome, reserva), casa, fora, mercado)
 
 
 def _casas(copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):

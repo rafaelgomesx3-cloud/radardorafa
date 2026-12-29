@@ -252,6 +252,7 @@ def _nba():
     return _copia(("NBA",), VALE["nba"], lambda: balldontlie.dia_ao_vivo(dia))
 
 
+_PRE_LIDA = [-1e9]
 _VEZ = {}                         # jogo -> relógio da última leitura das odds
 
 
@@ -269,8 +270,17 @@ def vez_nba(jogos):
 def pre_nba():
     """O handicap de antes do jogo (base da nossa conta do handicap ao vivo): uma leitura por jogo, nos 20 minutos antes de começar."""
     import linha_pre
-    if NBA_CREDITOS[0]:
-        return                        # sem odds no plano, e o total não usa a linha de antes
+    if NBA_CREDITOS[0]:               # a linha vem da PropLine: uma consulta serve a todos os jogos do horário, no máximo uma a cada 4 min
+        falta = [(j, i) for j in _nba() if j.get("datetime") for i in [datetime.fromisoformat(j["datetime"].replace("Z", "+00:00"))]
+                 if _agora() < i <= _agora() + timedelta(minutes=20) and linha_pre.pinnacle(j["id"]) is None]
+        if falta and time.monotonic() - _PRE_LIDA[0] > 240 and propline.ativa():
+            from analista import casar
+            _PRE_LIDA[0] = time.monotonic()
+            for p, _ in (propline.pre("basketball_nba") or {}).values():
+                for j, i in falta:
+                    if casar(j["home_team"]["full_name"], [p["casa"]], .6) and casar(j["visitor_team"]["full_name"], [p["fora"]], .6):
+                        linha_pre.guardar(j["id"], i, p["spreads"])
+        return
     t = _agora()
     for j in _nba():
         try:

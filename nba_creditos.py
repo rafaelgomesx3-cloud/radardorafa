@@ -4,7 +4,9 @@ Placar e relógio: balldontlie (lista de jogos, vale em qualquer plano). A nossa
 DESDE 29/12/2026 A ODD VEM DA PROPLINE (propline.py, sem gastar crédito); a The Odds API só cobre buraco.
 Só TOTAL de pontos, aos 36, 39 e 42 minutos, até sair o alerta (mais uma aos 42 se nenhuma casa tinha preço). Medido em 577 jogos com a odd da Unibet
 (backtest/nba_creditos.py): 215 apostas, 65% de acerto, +46,8 un com 2,5 créditos por jogo, o mesmo que ler todo minuto; só aos 42' +29,6 com 1 crédito.
-A leitura dos 42' tem crédito garantido; as dos 36' e 39' usam a sobra. Handicap não paga o crédito. Pontos de um time: a fonte não traz.
+A leitura dos 42' tem crédito garantido; as dos 36' e 39' usam a sobra. Handicap não paga o crédito.
+COM A PROPLINE (usuário, 29/12/2026: "quero continuar trabalhando os mercados de pontos e o handicap", "vamos nos prender ao tempo?"), todo minuto, mesmos 577 jogos:
+handicap dos 6 aos 44 min 233 apostas, 64%, +45,4 un; total dos 36 aos 44, 335, 60%, +46,2 (antes dos 36: 175, +5,5); pontos de um time dos 36 aos 44, 567, 57%, +37,7.
 SEM CRÉDITO OU SEM PREÇO (usuário, 29/12/2026: "se der pra usar créditos use, se não você calcula a odd justa", "não podemos perder oportunidades"): sai o alerta
 com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco.py): um aos 36 ou 39 e um aos 42. Só não sai se a casa tinha preço novo e não pagava.
 Os créditos do mês são primeiro da NBA: a EuroLeague (el_vivo.py) para quando só resta a parte guardada aqui."""
@@ -12,9 +14,11 @@ import calendar
 import math
 from datetime import datetime, timezone
 
+import aovivo_nba
 import bot
 import coletor
 import el_vivo
+import linha_pre
 import nba_perfil
 import odd_propria
 import projecao
@@ -24,10 +28,13 @@ import turno
 
 SK, NOME, TOT, QM = "basketball_nba", "NBA", 48, 12
 MARCAS, DURA = (36, 39, 42), 1.5     # minuto de jogo em que lê, e até quando essa leitura ainda vale
+# A tabela de 28-29/12/2026, que o usuário mandou seguir: Over do total e pontos de um time (só Over) desde os 24 min, Under desde os 36 (nba_filtro), handicap no jogo todo
+HANDICAP, PONTOS, RETA = (6, 44.02), (24, 44.02), 35
 JOGOS_DIA = 7.5                     # média da temporada: 1.230 jogos em uns 165 dias
 _ODDS = {"t": -1e9, "jogos": []}
 _LIDAS = {}                         # (jogo, marca) -> leituras feitas
 _FIM = set()
+_LOG = set()
 
 
 def _agora():
@@ -50,44 +57,83 @@ def projetar(cfg, casa, fora, dec, pc, pf):
         return None
 
 
-def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True):
-    """((aposta, mensagem) ou None, quantos preços de casa vieram)."""
-    casa, fora, soma, ops, vistas = e["homeName"], e["awayName"], sum(pts), [], 0
-    for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, "totals", NOME, reserva):
-        for l, o in g["totals"].items():
-            n, hora = odd_propria.chance_basquete("total", soma, l, 4 * dec / TOT), propline.atrasada(g, "totals", l)
-            a = b = p = odd_propria.mista(n, o["over"], o["under"])
+def _pre(e):
+    """Vantagem esperada do mandante antes do jogo: o handicap da Pinnacle guardado (fontes.pre_nba) ou a força dos times. None sem os dois."""
+    v = linha_pre.pinnacle(e["id"])
+    return v if v is not None else linha_pre.forca(e["homeName"], e["awayName"], "nba")
+
+
+def _centro(cfg, e, merc, dec, pc, pf, pts=None):
+    """O que a nossa conta espera no fim: soma dos pontos, ou vantagem do mandante. None se não der."""
+    pts = pts or projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
+    if not pts or merc == "totals":
+        return sum(pts) if pts else None
+    r = projecao.resultado(cfg, pc, pf, TOT - dec, TOT, _pre(e), pts)
+    return r[0] - r[1] if r else None
+
+
+def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None):
+    """((aposta, mensagem) ou None, quantos preços novos de casa vieram)."""
+    casa, fora, centro, ops, vistas = e["homeName"], e["awayName"], _centro(cfg, e, merc, dec, pc, pf, pts), [], 0
+    if centro is None:
+        return None, 0
+    tot = merc == "totals"
+    chance = lambda c, l, d: odd_propria.chance_basquete("total" if tot else "hcp", c, l, 4 * d / TOT)
+    lados, pre = (("over", "Over"), ("under", "Under")) if tot else (("home", casa), ("away", fora)), None if tot else _pre(e)
+    for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale):
+        for l, o in g[merc].items():
+            n, hora, (x, y) = chance(centro, l, dec), propline.atrasada(g, merc, l), (o[k] for k, _ in lados)
+            a = b = p = odd_propria.mista(n, x, y)
             if hora:                 # odd atrasada: o valor tem de existir também com o placar da hora dela
                 antes = propline.placar_em(e["id"], hora)
-                r = projetar(cfg, casa, fora, *antes) if antes else None
-                if not r:
+                c = _centro(cfg, e, merc, *antes) if antes else None
+                if c is None:
                     continue
-                x = odd_propria.mista(odd_propria.chance_basquete("total", sum(r), l, 4 * antes[0] / TOT), o["over"], o["under"])
-                a, b = min(p, x), max(p, x)
+                z = odd_propria.mista(chance(c, l, antes[0]), x, y)
+                a, b = min(p, z), max(p, z)
             else:
                 vistas += 1
-            ops += [(a * o["over"] - 1, "Over", l, o["over"], a, nome, n, hora), ((1 - b) * o["under"] - 1, "Under", l, o["under"], 1 - b, nome, 1 - n, hora)]
+            for (lado, rot), odd, q, nossa, hcp in ((lados[0], x, a, n, l), (lados[1], y, 1 - b, 1 - n, l if tot else -l)):
+                if not aovivo_nba.fora_do_filtro(cfg, "nba", dec, merc, rot if tot else lado, hcp, pc - pf, pre):
+                    ops.append((q * odd - 1, f"{rot} {l:g}" if tot else f"{rot} {hcp:+g}", odd, q, nome, nossa, hora, (centro - l) * (1 if lado == "over" else -1) if tot else None, aovivo_nba.destaque(cfg, "nba", dec, merc, rot if tot else lado, hcp)))
     minimo = cfg.get("nba_ev_rolando", .04)
-    ok = [x for x in ops if minimo <= x[0] <= cfg.get("ev_maximo", .15) and x[6] >= .5 and cfg.get("aovivo_odd_minima", 1.5) <= x[3] <= cfg.get("odd_maxima", 3.5)]
-    print(f"NBA: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {el_vivo._ODDS['resta']}", flush=True)
+    ok = [x for x in ops if minimo <= x[0] <= cfg.get("ev_maximo", .15) and x[5] >= .5 and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
+    if (e["id"], merc, int(dec)) not in _LOG:
+        _LOG.add((e["id"], merc, int(dec)))
+        print(f"NBA: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {'total' if tot else 'handicap'}: {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {el_vivo._ODDS['resta']}", flush=True)
     if not ok:
         return None, vistas
-    ev, lado, l, odd, p, nome, _, hora = max(ok, key=lambda x: (not x[7], x[0]))   # a odd de agora vem na frente da atrasada
+    ev, sel, odd, p, nome, _, hora, folga, estrela = max(ok, key=lambda x: (not x[6], x[0]))   # a odd de agora vem na frente da atrasada
     un = .5 if ev < .06 else 1.0 if ev < .10 else 1.5
-    stake, falta = un * cfg.get("unidade", 100), TOT - dec
-    quando = f"Q4 {int(falta)}:{int(falta % 1 * 60):02d}"
-    conta = f"projeção {soma:.0f} pontos ({casa} {pts[0]:.0f} x {pts[1]:.0f} {fora})"
+    stake, quando, tipo = un * cfg.get("unidade", 100), _quando(dec), "Total" if tot else "Handicap"
+    conta = f"projeção {sum(pts):.0f} pontos ({casa} {pts[0]:.0f} x {pts[1]:.0f} {fora})" if tot else f"projeção: {casa if centro >= 0 else fora} por {abs(centro):.0f}"
     linha = {"esporte": "Basquete", "detectada": _agora().isoformat(), "inicio": e["start"], "liga": NOME, "sport_key": SK, "evento_id": f"k{e['id']}", "jogo": f"{casa} x {fora}",
-             "casa_time": casa, "fora_time": fora, "tipo": "Total", "mercado": "totals", "selecao": f"{lado} {l:g}", "casa": nome, "odd": round(odd, 3), "odd_justa": round(1 / p, 3), "ev": round(ev, 4),
-             "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else None, "momento": conta, "placar": "",
-             "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "projecao": round(soma, 1), "folga": round((soma - l) * (1 if lado == "Over" else -1), 1),
-             "conta_propria": True, "nba_credito": True}
-    return (linha, [("", False), (f"🔴 🏀 Total de pontos · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
-                    (f"➡️ {lado} {l:g} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + minimo):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
-                    *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]), vistas
+             "casa_time": casa, "fora_time": fora, "tipo": tipo, "mercado": merc, "selecao": sel, "casa": nome, "odd": round(odd, 3), "odd_justa": round(1 / p, 3), "ev": round(ev, 4),
+             "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else None,
+             "momento": conta, "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "projecao": round(sum(pts), 1),
+             **({"folga": round(folga, 1)} if tot else {}), "conta_propria": True, "nba_credito": True}
+    return (linha, [("", False), (f"🔴 🏀 {'Total de pontos' if tot else 'Handicap'} · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
+                    (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + minimo):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+                    *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False), *([(estrela, False)] if estrela else [])]), vistas
 
 
-def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim"):
+def _quando(dec):
+    q = min(int(dec // QM) + 1, 4)
+    falta = q * QM - dec
+    return f"Q{q} {int(falta)}:{int(falta % 1 * 60):02d}"
+
+
+def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
+    """A PropLine não diz de qual time é o total: a linha sai do total e do handicap da casa, e o alerta traz a odd mínima. Um por jogo (aovivo_nba._time_sem_preco)."""
+    for _, g in el_vivo.precos(e["homeName"], e["awayName"], False, _ODDS, SK, "totals", NOME, None, vale) if propline.ativa() else ():
+        novo = {m: {l: o for l, o in g[m].items() if not propline.atrasada(g, m, l)} for m in ("totals", "spreads")}
+        if novo["totals"] and novo["spreads"]:
+            of = {"totals": {l: {"Over": o["over"], "Under": o["under"]} for l, o in novo["totals"].items()}, "spreads": novo["spreads"]}
+            return aovivo_nba._time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, pts, TOT, _quando(dec), sem_preco.enviar)
+    return False
+
+
+def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim", hcp=True):
     """Sem crédito ou sem preço: a odd mínima dos dois lados pela nossa conta. Um por jogo e vez. Devolve True se saiu."""
     casa, fora, soma = e["homeName"], e["awayName"], sum(pts)
     chance = lambda l: odd_propria.chance_basquete("total", soma, l, 4 * dec / TOT)
@@ -100,49 +146,75 @@ def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim"):
             txt.append((f"➡️ {lado}: " + " | ".join(f"{l:g} com {baixo(m):.2f}+" for l, m, _ in ls), True))
             l, m, p = min(ls, key=lambda x: abs(x[1] - 1.87))
             regs.append({**base, "selecao": f"{lado} {l:g}", "prob": round(p, 3), "odd_minima": baixo(m)})
+    d, pre = _centro(cfg, e, "spreads", dec, pc, pf, pts) if hcp else None, _pre(e)
+    if d is not None:                # handicap: só os lados que deram lucro no histórico
+        baseh = {**base, "tipo": "Handicap", "mercado": "spreads"}
+        for nome, lado, centro in ((casa, "home", d), (fora, "away", -d)):
+            ls = [x for x in el_vivo.linhas(lambda l, c=centro: odd_propria.chance_basquete("hcp", c, l, 4 * dec / TOT), -1) if not aovivo_nba.fora_do_filtro(cfg, "nba", dec, "spreads", lado, x[0], pc - pf, pre)]
+            if ls:
+                txt.append((f"➡️ {nome}: " + " | ".join(f"{l:+g} com {baixo(m):.2f}+" for l, m, _ in ls), True))
+                l, m, p = min(ls, key=lambda x: abs(x[1] - 1.87))
+                regs.append({**baseh, "selecao": f"{nome} {l:+g}", "prob": round(p, 3), "odd_minima": baixo(m)})
     if not regs:
         return False
-    return sem_preco.enviar(cfg, regs, [("", False), (f"🔴 🏀 Total de pontos · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · Q4 {int(TOT - dec)}:{int((TOT - dec) % 1 * 60):02d}", False),
-                                        ("Sem a odd da casa agora: entre só se a sua pagar a mínima", False), *txt, (f"📌 projeção {soma:.0f} pontos, pela nossa conta. No máximo 1 aposta. Vale com este placar", False)])
+    return sem_preco.enviar(cfg, regs, [("", False), (f"🔴 🏀 Pontos e handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · Q4 {int(TOT - dec)}:{int((TOT - dec) % 1 * 60):02d}", False),
+                                        ("Sem a odd da casa agora: entre só se a sua pagar a mínima", False), *txt, (f"📌 projeção {soma:.0f} pontos, pela nossa conta. No máximo 1 aposta por mercado. Vale com este placar", False)])
 
 
-def checar(cfg, avisados):
-    """Uma volta do monitor: [(aposta, mensagem)]."""
+def checar(cfg, avisados, por_jogo=None):
+    """Uma volta do monitor: [(aposta, mensagem)]. Com a PropLine, lê a cada volta: handicap o jogo todo, total e pontos de um time dos 24 aos 44 min (o Under só desde os 36).
+    Sem ela, só o total, nas MARCAS, com os créditos grátis."""
     import fontes
     import ponte
-    out = []
+    out, vivos = [], []
+    try:
+        fontes.pre_nba()             # o handicap da Pinnacle de antes do jogo, base da nossa conta
+    except Exception as ex:
+        print(f"NBA, linha de antes do jogo: {type(ex).__name__}", flush=True)
     for x in ponte.lista_nba(fontes._nba())["events"]:
-        e, ld = x["event"], x["liveData"]
-        c, s = ld["matchClock"], ld["score"]
-        dec, pc, pf, chave = c["minute"] + c["second"] / 60, int(s["home"]), int(s["away"]), f"nba|{e['id']}|credito"
+        e, c, s = x["event"], x["liveData"]["matchClock"], x["liveData"]["score"]
+        dec, pc, pf = c["minute"] + c["second"] / 60, int(s["home"]), int(s["away"])
         if str(c.get("periodId")) not in ("QUARTER1", "QUARTER2", "QUARTER3", "QUARTER4") or dec <= 0:
             continue
         coletor.RITMO["jogos"] += 1
         propline.anotar(e["id"], dec, pc, pf)
         turno.basquete(e["id"], dec, c.get("running"), TOT)
-        m = next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
-        ultima = m == MARCAS[-1]
-        livre = propline.ativa()     # com ela, olha 2 vezes por marca enquanto o preço não vem; a segunda dos 42' já pode usar crédito
-        limite = 2 if livre or ultima else 1
-        conta = f"nba|{e['id']}|conta|{'fim' if ultima else 'antes'}"
-        if m is None or chave in avisados or e["id"] in _FIM or _LIDAS.get((e["id"], m), 0) >= limite:
+        vivos.append((e, dec, pc, pf))
+    vale = None if any(RETA <= v[1] <= PONTOS[1] for v in vivos) else 55   # fora da reta final, uma consulta por minuto: as 1.000 do dia dão para a noite toda
+    for e, dec, pc, pf in vivos:
+        chave, i, livre = f"nba|{e['id']}|credito", e["id"], propline.ativa()
+        if (por_jogo or {}).get(i, 0) >= int(cfg.get("basquete_max_jogo", 2)) or i in _FIM or not HANDICAP[0] - .02 <= dec <= HANDICAP[1]:
+            continue
+        reta, m = PONTOS[0] - .02 <= dec <= PONTOS[1], next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
+        if not livre and m is None:
             continue
         pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
-        if not pts:                  # sem conta não se gasta crédito
-            _FIM.add(e["id"])
+        if not pts:                  # sem conta não se gasta consulta nem crédito
+            _FIM.add(i)
             print(f"NBA: {e['homeName']} x {e['awayName']} sem perfil dos times, sem alerta", flush=True)
             continue
-        _LIDAS[e["id"], m] = _LIDAS.get((e["id"], m), 0) + 1
-        vez = _LIDAS[e["id"], m]
-        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), not livre or ultima and vez >= limite)
+        if livre:
+            hcp = f"nba|{i}|hcp"
+            al = com_preco(cfg, e, dec, pc, pf, pts, credito=False, merc="spreads", vale=vale)[0] if hcp not in avisados else None
+            if al:
+                avisados.append(hcp)
+                out.append(al)
+            if reta:
+                pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale)
+        ultima = m == MARCAS[-1]
+        limite = 2 if livre or ultima else 1      # com a PropLine, a segunda olhada dos 42' sem preço já pode usar crédito
+        if chave in avisados or not reta or not livre and _LIDAS.get((i, m), 0) >= limite:
+            continue
+        vez = _LIDAS[i, m] = _LIDAS.get((i, m), 0) + 1
+        al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), not livre or ultima and vez == limite)
         if vistas:
-            _LIDAS[e["id"], m] = 9     # esta marca já teve preço
-        if al or ultima and vistas:
-            _FIM.add(e["id"])
+            _LIDAS[i, m] = 9         # esta marca já teve preço
+        if al or ultima and vistas and not livre:
             avisados.append(chave)   # vale também para o próximo turno do monitor
+        conta = f"nba|{i}|conta|{'fim' if ultima else 'antes'}"
         if al:
             out.append(al)
-        elif vez >= limite and not vistas and conta not in avisados:   # odd atrasada ou sem odd não segura o alerta: vale a nossa odd justa (usuário, 29/12/2026)
+        elif m and vez == limite and not vistas and conta not in avisados:   # odd atrasada ou sem odd não segura o alerta: vale a nossa odd justa (usuário, 29/12/2026)
             avisados.append(conta)   # até 2 por jogo: um aos 36 ou 39 e um aos 42, com o placar novo
-            sem_odd(cfg, e, dec, pc, pf, pts, "fim" if ultima else "antes")
+            sem_odd(cfg, e, dec, pc, pf, pts, "fim" if ultima else "antes", f"nba|{i}|hcp" not in avisados)
     return out

@@ -150,11 +150,11 @@ def converter(eventos, sk, casa, agora, idade_max):
     return out
 
 
-def _odds(sk, mercados, casas):
+def _odds(sk, mercados, casas, vale=None):
     if not sk.startswith("basketball_"):
         raise ValueError("a PropLine é só do basquete")
     k, t = (sk, mercados, tuple(casas)), time.monotonic()
-    if k in _COPIA and t - _COPIA[k][0] < VALE:
+    if k in _COPIA and t - _COPIA[k][0] < (vale or VALE):
         return _COPIA[k][1]
     r = _pegar(f"{sk}/odds", markets=mercados, bookmakers=",".join(casas))
     if r is not None:
@@ -162,9 +162,9 @@ def _odds(sk, mercados, casas):
     return r
 
 
-def casas(sk, mercado, idade_max):
+def casas(sk, mercado, idade_max, vale=None):
     """Ao vivo: [(casa, {id: jogo})] com o preço de agora dos jogos já começados. None = fora do ar (usar a reserva)."""
-    r, agora = _odds(sk, mercado, CASAS), _agora()
+    r, agora = _odds(sk, mercado, CASAS, vale), _agora()
     if r is None:
         return None
     vivos = [e for e in r if e.get("commence_time") and datetime.fromisoformat(e["commence_time"].replace("Z", "+00:00")) <= agora]
