@@ -617,8 +617,19 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
         if not livre(p) and not pos_esc(p):
             antes[dia_br(p)] = antes.get(dia_br(p), 0) + 1
 
+    # EXCEÇÃO (usuário, 29/12/2026): em dia com EuroLeague E NBA, até basquete_max_dia_duas no TOTAL, com as da escalação dentro
+    duas, teto_duas = {}, int(cfg.get("basquete_max_dia_duas", 0))
+
+    def dia_das_duas(d):
+        if d not in duas:
+            import nba_pre
+            duas[d] = teto_duas > 0 and len(nba_pre.ligas_do_dia(d, basq)) == len(nba_pre.LIGAS)
+        return duas[d]
+
     def tem_vaga(p):
         d = dia_br(p)
+        if dia_das_duas(d):
+            return dia.get(d, 0) < teto_duas
         return dia.get(d, 0) < teto_dia + extras if pos_esc(p) else antes.get(d, 0) < teto_dia
     disputa = [p for p in basq if livre(p)]
     # apostas anteriores à regra não têm ev_pinnacle: saem, e voltam na coleta se ainda valerem

@@ -74,6 +74,14 @@ def feitas(d, sk, agora):
     return x.get("feitas", []) if x.get("dia") == _dia(agora) else []
 
 
+def ligas_do_dia(dia, plan=()):
+    """Ligas de basquete com jogo no dia (Brasília), pelo que já se sabe: leituras do dia, agenda desta rodada e apostas da planilha. Não consulta nada."""
+    d = _ler()
+    return ({sk for sk in LIGAS if (d.get(sk) or {}).get("dia") == dia and any(f.get("jogos") for f in d[sk].get("feitas", []))}
+            | {sk for sk, c in _AGENDA.items() if any(_dia(_ini(e["commence_time"])) == dia for e in c[1])}
+            | {p["sport_key"] for p in plan if p.get("sport_key") in LIGAS and _dia(_ini(p["inicio"])) == dia})
+
+
 def agenda(sk):
     """Jogos que ainda não começaram (grátis)."""
     import fontes
