@@ -4695,7 +4695,7 @@
  {
   "esporte": "Basquete",
   "detectada": "2026-12-29T01:00:37.739409+00:00",
-  "inicio": "2026-12-29T00:30:00Z",
+  "inicio": "2026-12-29T00:42:00Z",
   "liga": "NBA",
   "sport_key": "basketball_nba",
   "evento_id": "k1028754260",
@@ -4785,6 +4785,53 @@
   "aceita_antiga": false,
   "aceita_nova": true,
   "regra_proj": "nova",
+  "extra": false
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2026-12-29T02:15:31.070258+00:00",
+  "inicio": "2026-12-29T00:42:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k1028754260",
+  "jogo": "Toronto Raptors x New Orleans Pelicans",
+  "casa_time": "Toronto Raptors",
+  "fora_time": "New Orleans Pelicans",
+  "tipo": "Total de pontos",
+  "mercado": "totals",
+  "selecao": "Over 206.5",
+  "casa": "Unibet (Kambi)",
+  "odd": 1.97,
+  "odd_justa": 1.845,
+  "ev": 0.0679,
+  "stake": 36.0,
+  "stake_pct": 0.0036,
+  "minuto": "Q3 4:04",
+  "placar_alerta": "78 x 56",
+  "idade_justa": 18,
+  "placar_pin": "igual",
+  "momento": "Ritmo: 202 pts/48min no jogo | projeção final Toronto Raptors 117 x 91 New Orleans Pelicans = 208 (pontos feitos + perfil por quarto) | Toronto Raptors costuma fazer 30 no Q3; New Orleans Pelicans costuma fazer 28 no Q3 | últimos 3 min: Toronto Raptors 4 x 0 New Orleans Pelicans | faltas: Ja'Kobe Walter (Toronto Raptors) 4 faltas",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "folga": 1.2,
+  "quartos": 2.66,
+  "proj_atual": [
+   117.0,
+   87.6
+  ],
+  "proj_nova": [
+   116.8,
+   91.0
+  ],
+  "folga_atual": -1.9,
+  "folga_nova": 1.2,
+  "passa_ev": true,
+  "aceita_antiga": false,
+  "aceita_nova": true,
+  "regra_proj": "nova",
+  "stake_kelly": 100.0,
   "extra": false
  }
 ]
