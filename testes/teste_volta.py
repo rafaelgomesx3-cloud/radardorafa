@@ -70,6 +70,15 @@ class Volta(unittest.TestCase):
         volta.main(FIM)
         self.assertEqual(["segue em pausa" in t for t, _ in self.cartas], [True, True, False])
 
+    def test_sem_hora_marcada_espera_a_ordem(self):
+        fim, saida = datetime(2027, 12, 31, 11, tzinfo=BR), self.arq.with_name("saida")
+        with mock.patch.object(pausa, "periodo", lambda: (INI, fim)), mock.patch.dict("os.environ", {"GITHUB_OUTPUT": str(saida)}):
+            volta.main(FIM)
+            self.assertGreater(pausa.resta(agora=FIM + timedelta(hours=5)), 0)     # aprovada, e mesmo assim em pausa
+        self.assertIn("espera a sua ordem", self.cartas[0][0])
+        self.assertEqual(saida.read_text(encoding="utf-8"), "passou=false\n")       # não pede monitor
+        self.assertEqual(pausa.resta(agora=FIM), 0)                                # o dono marcou a hora: a aprovação vale
+
     def test_dono_pode_liberar(self):
         self.falha = {"A"}
         with mock.patch.object(sys, "argv", ["volta.py", "--liberar"]):

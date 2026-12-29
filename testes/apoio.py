@@ -82,6 +82,7 @@ import espn  # noqa: E402
 import coletor  # noqa: E402
 
 coletor.LOTE[0] = False  # o pacote de odds da Unibet tem teste próprio; os outros trocam kambi_ofertas
+espn._CONFIG["v"] = False  # os testes não dependem do modelo ligado no config de verdade; os do modelo novo ligam fontes.LIGADO
 espn.DISCO[0] = None  # idem para a cópia em disco
 espn.PC[0] = False  # o limite do PC grava arquivo; os testes que precisam dele ligam por conta própria
 ferias.ARQ = RAIZ / "dados" / "nenhuma_liga_de_ferias.json"  # os testes não dependem das férias de hoje

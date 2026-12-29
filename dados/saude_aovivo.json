@@ -213,57 +213,112 @@
  },
  "2026-12-28": {
   "Unibet (Kambi)": {
-   "ok": 1498,
+   "ok": 1871,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "lista ao vivo basquete": 209,
-    "odds basquete": 49,
+    "lista ao vivo basquete": 467,
+    "odds basquete": 119,
     "odds basquete (vagas cheias)": 19,
     "cs2 (oculto, fora do total)": 66,
-    "lista ao vivo futebol": 619,
-    "agenda futebol": 107,
-    "agenda basquete": 18,
-    "lista tênis": 9,
-    "odds em pacote": 8,
+    "lista ao vivo futebol": 625,
+    "agenda futebol": 119,
+    "agenda basquete": 20,
+    "lista tênis": 10,
+    "odds em pacote": 32,
     "odds futebol": 460
+   },
+   "alertas": {
+    "Basquete, preço novo": 8
+   }
+  },
+  "Pinnacle": {
+   "ok": 221,
+   "recusas": 1,
+   "falhas": 0,
+   "poupadas": 0,
+   "ultima": "28/12 23:27 HTTP 401",
+   "quais": {
+    "/sports/4/matchups/live (sem cópia no cache)": 1
+   }
+  },
+  "SportsAPI": {
+   "ok": 412,
+   "recusas": 0,
+   "falhas": 1,
+   "poupadas": 0
+  },
+  "balldontlie": {
+   "ok": 16,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "ESPN": {
+   "ok": 203,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "tipos": {
+    "placar do dia": 55,
+    "ficha do jogo": 84,
+    "calendário do mês": 61,
+    "tabela": 3
+   },
+   "do_disco": 3,
+   "repetidas": 16
+  }
+ },
+ "2026-12-29": {
+  "balldontlie": {
+   "ok": 16,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "Unibet (Kambi)": {
+   "ok": 331,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "tipos": {
+    "lista ao vivo basquete": 223,
+    "odds em pacote": 10,
+    "lista ao vivo futebol": 8,
+    "odds basquete (vagas cheias)": 8,
+    "odds basquete": 68,
+    "agenda futebol": 11,
+    "agenda basquete": 2,
+    "lista tênis": 1
    },
    "alertas": {
     "Basquete, preço novo": 2
    }
   },
   "Pinnacle": {
-   "ok": 180,
-   "recusas": 0,
-   "falhas": 0,
-   "poupadas": 0
-  },
-  "SportsAPI": {
-   "ok": 391,
-   "recusas": 0,
-   "falhas": 1,
-   "poupadas": 0
-  },
-  "balldontlie": {
-   "ok": 13,
+   "ok": 46,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "ESPN": {
-   "ok": 198,
+   "ok": 11,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "placar do dia": 50,
-    "ficha do jogo": 84,
-    "calendário do mês": 61,
-    "tabela": 3
+    "placar do dia": 9,
+    "ficha do jogo": 2
    },
-   "do_disco": 2,
-   "repetidas": 16
+   "repetidas": 1,
+   "do_disco": 1
+  },
+  "SportsAPI": {
+   "ok": 14,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
   }
  }
 }

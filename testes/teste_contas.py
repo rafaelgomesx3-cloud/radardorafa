@@ -103,11 +103,12 @@ class Regras(unittest.TestCase):
     def test_pausa_programada(self):
         ini, fim = datetime.fromisoformat("2027-01-10T03:00-03:00"), datetime.fromisoformat("2027-01-11T04:30-03:00")
         antes, pausa.periodo = pausa.periodo, lambda: (ini, fim)
+        antes_cfg, pausa._config = pausa._config, dict  # sem a conferência da volta, que tem teste próprio (teste_volta.py)
         try:
             self.assertEqual([pausa.resta(0, t) > 0 for t in (ini - timedelta(minutes=1), ini, fim - timedelta(seconds=1), fim)], [False, True, True, False])
             self.assertGreater(pausa.resta(30, ini - timedelta(minutes=20)), 0)
         finally:
-            pausa.periodo = antes
+            pausa.periodo, pausa._config = antes, antes_cfg
 
 
 if __name__ == "__main__":

@@ -130,6 +130,13 @@ class Futebol(Base):
                 analista._get(u)
         self.assertEqual((self.saiu, espn.FALHAS[0] - antes), ([], 4))
 
+    def test_chave_do_config_desliga_sozinha(self):
+        """Programa que não leu a configuração (base_stats.py) também respeita a chave."""
+        fontes.LIGADO[0] = False
+        for texto, fora in (('{"fontes_diretas": false}', True), ('{"fontes_diretas": true}', False), ("{}", False)):
+            with mock.patch.dict(espn._CONFIG, clear=True), mock.patch.object(espn.Path, "read_text", lambda *a, **k: texto):
+                self.assertEqual(espn.desligada(), fora, texto)
+
     def test_no_radar_de_hoje_nada_muda(self):
         fontes.LIGADO[0] = False
         with mock.patch.dict(espn._CONFIG, {"v": False}), mock.patch.object(espn, "pegar", lambda u, a: a(u)):

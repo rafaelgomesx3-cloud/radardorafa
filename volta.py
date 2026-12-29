@@ -145,8 +145,15 @@ def conferir(antes, itens=None):
     return out
 
 
+def so_com_ordem(fim, agora):
+    """Pausa sem hora marcada (fim a mais de 1 dia): a conferência só informa; quem volta é o dono, mudando o "fim" no config."""
+    return fim - agora > timedelta(days=1)
+
+
 def carta(res, passou, fim, itens=None):
     linhas = [f"{'OK' if res[n]['ok'] else 'FALHOU'} - {n}: {res[n]['texto']}." for n, _, _ in itens or ITENS]
+    if passou and so_com_ordem(fim, datetime.now(timezone.utc)):
+        return "Fontes novas aprovadas: o radar segue em pausa e espera a sua ordem", " ".join(linhas)
     if passou:
         quando = f"às {fim.astimezone(timezone(timedelta(hours=-3))):%Hh%M}" if datetime.now(timezone.utc) < fim else "agora"
         return f"Conferência aprovada: o radar volta {quando}", " ".join(linhas)
@@ -194,8 +201,8 @@ def main(agora=None):
     pausa.VOLTA.write_text(json.dumps(novo, ensure_ascii=False, indent=1), encoding="utf-8")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-            f.write(f"passou={'true' if passou else 'false'}\n")
-    print("VOLTA LIBERADA" if passou else f"SEGUE EM PAUSA: {', '.join(falhas)}", flush=True)
+            f.write(f"passou={'true' if passou and not so_com_ordem(p[1], agora) else 'false'}\n")
+    print(("FONTES APROVADAS, ESPERANDO A ORDEM DO DONO" if so_com_ordem(p[1], agora) else "VOLTA LIBERADA") if passou else f"SEGUE EM PAUSA: {', '.join(falhas)}", flush=True)
 
 
 if __name__ == "__main__":
