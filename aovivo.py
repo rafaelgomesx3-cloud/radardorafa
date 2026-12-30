@@ -2832,7 +2832,7 @@ def main(minutos):
             canto_confere.conferir(cfg, [x[0] for x in cantos])
         except Exception as ex:
             print(f"canto, conferência: {type(ex).__name__}", flush=True)
-        salvar_movi(movi.rodada(cfg))  # a 2ª e a 3ª consulta à bet365 do que ela não confirmou
+        salvar_movi(movi.rodada(cfg))  # a 2ª consulta à bet365 do que ela não confirmou
         pinnodds.rodar(cfg, enviadas_volta)  # Pinnacle como referência dos alertas do basquete: só anota
         caca.rodar(cfg)  # NBA: a bet365 concorda com o valor que as outras casas mostram? Só anota
         sombra_nba.rodar(cfg)  # modelo novo da NBA: só anota

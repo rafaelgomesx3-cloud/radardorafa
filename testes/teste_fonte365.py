@@ -133,14 +133,28 @@ class Quando(Limpo, unittest.TestCase):
         fonte365.precos({"movi_fonte": True}, sk, 7, "Portland Trail Blazers", "Brooklyn Nets", merc, dec, melhor, **k)
         return len(self.lidas) - n
 
+    def gastar(self, resta):
+        c = movi.cota()
+        movi.ARQ.write_text(json.dumps({**c, "caca": c["pode"] - resta}), encoding="utf-8")
+        fonte365._LIDO.clear()
+
     def test_ritmo(self):
-        self.assertEqual([self.pede(.01, passa=21) for _ in range(3)], [1, 1, 1])                 # valor à vista: toda volta
+        self.assertEqual([self.pede(-.02, 28, passa=21) for _ in range(3)], [1, 1, 1])            # perto de ter valor: toda volta
         self.t += 500
-        self.assertEqual([self.pede(None, passa=25) for _ in range(4)], [1, 0, 1, 0])             # sem preço de casa: a cada 45 s
+        self.assertEqual([self.pede(-.03, 28), self.pede(None, 28)], [0, 0])                      # antes dos 36', longe do valor ou sem preço de casa: nada
+        self.assertEqual([self.pede(-.03, passa=21) for _ in range(3)], [1, 1, 1])                # dos 36', com cota sobrando: toda volta
+        self.gastar(30)
+        self.assertEqual(sum(self.pede(-.03, passa=21) for _ in range(12)), 2)                    # cota curta: de rotina, a cada 2 min
+        self.gastar(30)
+        self.assertEqual([self.pede(None, passa=25) for _ in range(4)], [1, 0, 1, 0])             # sem preço de casa no fim: a cada 45 s
+        self.assertEqual(self.pede(.01, passa=21), 1)                                             # valor à vista passa na frente
+
+    def test_euroleague(self):
+        self.d = resposta("POR Trail Blazers", "BKN Nets", "spreads", -4.5, 1.87, 1.87)
+        r = lambda melhor, **k: self.pede(melhor, 33, movi.EL, "spreads", **k)
+        self.assertEqual([r(None, passa=25) for _ in range(4)], [1, 0, 1, 0])
         self.t += 500
-        self.assertEqual(sum(self.pede(-.03, passa=21) for _ in range(12)), 2)                    # sem valor: só a rotina de 2 min
-        self.t += 500
-        self.assertEqual([self.pede(-.03, 28), self.pede(.01, 28)], [0, 1])                       # antes dos 36', nem a rotina
+        self.assertEqual(sum(r(-.05, passa=21) for _ in range(12)), 2)
 
     def test_fora_do_combinado_nunca(self):
         for k in ({"merc": "spreads"}, {"dec": 20}, {"dec": 45}, {"sk": movi.EL}, {"sk": movi.EL, "merc": "spreads", "dec": 25}):
@@ -151,11 +165,11 @@ class Quando(Limpo, unittest.TestCase):
 
     def test_cota(self):
         c = movi.cota()
-        for usadas, el_, sk, merc, dec, quer in ((c["pode"] - 1, 0, NBA, "totals", 40, 1), (c["pode"], 0, NBA, "totals", 40, 0), (50, 50, movi.EL, "spreads", 33, 0), (50, 50, NBA, "totals", 40, 1)):
+        for usadas, el_, sk, merc, dec, quer in ((c["pode"] - 1, 0, NBA, "totals", 40, 1), (c["pode"], 0, NBA, "totals", 40, 0), (55, 55, movi.EL, "spreads", 33, 0), (55, 55, NBA, "totals", 40, 1)):
             movi.ARQ.write_text(json.dumps({**c, "caca": usadas, "caca_el": el_}), encoding="utf-8")
             fonte365._LIDO.clear()
             self.assertEqual(self.pede(.05, dec, sk, merc, 60), quer, (usadas, sk))
-        self.assertEqual((movi.sobra(guarda=75), movi.sobra()), (False, True))                    # a caça em silêncio cede a vez
+        self.assertEqual((movi.sobra(guarda=c["pode"] - 10), movi.sobra()), (False, True))                    # a caça em silêncio cede a vez
 
 
 class Creditos(Limpo, unittest.TestCase):

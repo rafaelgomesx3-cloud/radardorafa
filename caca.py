@@ -65,7 +65,7 @@ def rodar(cfg):
             return 0
         r = _leitura()
         novas = [c for c in candidatas(r, vivos, propline._agora()) if t - _PERGUNTOU.get((c[0]["id"], c[2]), -1e9) >= MESMO] if r else []
-        if not novas or not movi.sobra(guarda=75 if cfg.get("movi_fonte", False) else 0):
+        if not novas or not movi.sobra(guarda=movi.cota()["pode"] - 10 if cfg.get("movi_fonte", False) else 0):
             return 0
         d = movi._ler(SK, caca=True)
         _ULT["t"] = t

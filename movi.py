@@ -3,9 +3,10 @@ valor"; o tempo entre elas ficou por minha conta). Plano grátis: 5.000 consulta
 EuroLeague ("ainda tem a euroleague"): nome da liga e dos times conferidos em 30/12/2026 nos 5 jogos do dia (APELIDO = o que não batia sozinho).
 Os intervalos e o mínimo foram medidos só na NBA.
 
-1ª consulta com o alerta pronto; ele sai na hora, confirmado ou não (usuário, 30/12/2026: "reduzir esse tempo pra pegar valor melhor"). Sem confirmar, a 2ª e a 3ª são
-DEPOIS do envio, a partir de 8 e de 20 s, nas voltas seguintes do monitor: se a bet365 passou a confirmar, vai um aviso curto. NÃO SEGURA alerta nenhum: diz na mensagem e marca na planilha (campo "movi"), para
+1ª consulta com o alerta pronto; ele sai na hora, confirmado ou não (usuário, 30/12/2026: "reduzir esse tempo pra pegar valor melhor"). Sem confirmar, a 2ª é
+DEPOIS do envio, a partir de 8 s, na volta seguinte do monitor: se a bet365 passou a confirmar, vai um aviso curto. NÃO SEGURA alerta nenhum: diz na mensagem e marca na planilha (campo "movi"), para
 medir quem ganha mais. Medido em 270 oportunidades não confirmadas de 29/12: aos 8 s ela confirma 30; com a de 20 s, 46.
+A 3ª saiu em 30/12/2026: refeito no ritmo real das voltas (18 e 36 s depois), de 31 não confirmados 5 viraram na 2ª e nenhum na 3ª.
 APOIO ("o the odds api fica no suporte tb"): se a MoviOdds não responde ou não tem o preço, 1 crédito da The Odds API e a mediana das outras casas, na NBA até a
 parte do dia (pode_apoio), na EuroLeague sem tocar na reserva da NBA (nba_creditos.guardar). Na NBA, também logo depois do envio quando a bet365 não confirma. Sem nada disso, o alerta sai como sempre.
 Mínimo de 3% (usuário: "não ficar trocando dinheiro com o mercado"): em 29/12, onde o mercado via 1 a 3%, o mesmo bilhete valia -2 a -4% de 1 a 3 min depois; onde bet365
@@ -30,12 +31,12 @@ import odd_propria
 NOME, URL, EL = "MoviOdds", "https://moviodds.com/odds?in_play=1&", "basketball_euroleague"
 LIGAS = {"basketball_nba": ("league=NBA", "NBA"), EL: ("league=Euroleague", "EuroLeague")}
 APELIDO = {"Armani Olimpia Milan": "Milano"}
-ESPERAS, PRAZO, VELHA = (8, 20), 3, 60      # segundos depois do envio: a partir de quando saem a 2ª e a 3ª, na volta seguinte do monitor; limite de cada resposta; sem ver o jogo há mais que isso, não vale
+ESPERAS, PRAZO, VELHA = (8,), 3, 60      # segundos depois do envio: a partir de quando sai a 2ª consulta, na volta seguinte do monitor; limite de cada resposta; sem ver o jogo há mais que isso, não vale
 # COTA (usuário, 30/12/2026: "não deixa sobrar créditos, não ultrapassando os 5 mil"). O site não diz quando a conta zera nem quanto resta: contamos aqui, em ciclos de 30
 # dias desde a criação da chave, com as ~900 da gravação de 29/12. A confirmação dos alertas vem primeiro; a sobra vai para a caça (caca.py), dividida pelos dias que faltam.
 ARQ = Path(__file__).resolve().parent / "dados" / "movi_cota.json"
 INICIO, JA, DIAS, LIMITE = datetime(2026, 12, 30, tzinfo=timezone.utc), 910, 30, 4900
-POR_DIA = 48                         # guardadas por dia para confirmar: ~14 alertas da NBA e 2 da EuroLeague x 3
+POR_DIA = 32                         # guardadas por dia para confirmar: ~14 alertas da NBA e 2 da EuroLeague x 2
 _EST = {"ate": 0.0}
 _FILA = []                           # [aposta, hora do envio, próxima consulta]
 _COPIA = {}                          # The Odds API: a mesma resposta serve por 20 s
@@ -286,7 +287,7 @@ def depois(cfg, enviadas):
 
 
 def rodada(cfg):
-    """Uma por volta do monitor, sem esperar parado (os outros jogos continuam sendo lidos): a 2ª e a 3ª consulta do que está na fila. Devolve as apostas que mudaram, para salvar."""
+    """Uma por volta do monitor, sem esperar parado (os outros jogos continuam sendo lidos): a 2ª consulta do que está na fila. Devolve as apostas que mudaram, para salvar."""
     mudou = []
     for item in list(_FILA):
         p, t, vez = item

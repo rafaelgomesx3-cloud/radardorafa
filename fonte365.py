@@ -4,8 +4,10 @@ valor 42 vezes e, 1 a 3 min depois, o bilhete valia -7,4% (no total, 26 vezes e 
 UMA NOITE SÓ na NBA: rever com os alertas reais.
 A conta é a mesma das outras casas (metade nossa, metade o preço da casa, mínimo e teto de sempre): ela só entra como mais uma casa em com_preco.
 
-QUANDO PERGUNTAR (a cota é a sobra da confirmação, ~85 por dia): quando a nossa conta já está no zero a zero ou melhor em alguma casa, a cada volta; sem preço de casa, a cada
-45 s; de rotina, a cada 2 min, só no fim do jogo. Simulado em 29/12 (2 h): os mesmos 4 alertas de perguntar sempre, com 49 consultas em vez de 206.
+QUANDO PERGUNTAR (a cota é a sobra da confirmação, ~100 por dia; usuário, 30/12/2026: "calibrar o uso ... ver o uso efetivo"). Medido em 29/12 com todas as casas da PropLine:
+- a nossa conta em -2% ou melhor em alguma casa: a cada volta. Em 2 h, 30 consultas e 2 alertas da bet365; só com 0% ou melhor, 14 e 1;
+- dos 36 aos 44 min: a cada volta se a cota do dia dá até o fim da noite (59 consultas, 3 alertas); senão, de rotina a cada 2 min;
+- nenhuma casa com preço, antes dos 36 min: NÃO pergunta. Eram 2 em cada 3 consultas (85 de 129 na noite) e nenhuma achou valor. Na EuroLeague (janela curta), a cada 45 s.
 
 A planilha e o log são públicos: ali vai a nossa odd MÍNIMA no lugar da odd dela (campo "odd_minima"); a de verdade sai só na mensagem e no repositório privado."""
 import time
@@ -20,6 +22,8 @@ FIM = 36                             # NBA: daqui em diante há consulta de roti
 PASSO, SEM, ROTINA = 13, 45, 120     # segundos entre consultas: com valor à vista; sem preço de casa; de rotina
 SERVE, RELE = 20, 45                 # a mesma resposta serve aos outros jogos da volta, e à conferência final do placar
 _LIDO = {}                           # liga -> (relógio, resposta, hora)
+PERTO = -.02                         # valor nas outras casas a partir do qual vale perguntar
+SOBRA = 40                           # dos 36 min em diante, toda volta só enquanto sobrar mais que isto no dia
 _EV = {}                             # (jogo, mercado) -> (relógio, melhor valor na bet365)
 _REAL = {}                           # (jogo, mercado, seleção) -> odd de verdade
 
@@ -35,10 +39,11 @@ def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
             if rele:
                 return []
             visto = _EV.get((jogo, merc))
-            if melhor is not None and melhor >= 0 or visto and t - visto[0] < 90 and visto[1] >= 0:
+            fim = sk != movi.EL and dec >= FIM
+            if melhor is not None and melhor >= PERTO or visto and t - visto[0] < 90 and visto[1] >= PERTO or fim and movi.sobra(sk, SOBRA):
                 cada = PASSO
             else:
-                cada = SEM if melhor is None else ROTINA if sk == movi.EL or dec >= FIM else 1e9
+                cada = SEM if melhor is None and (fim or sk == movi.EL) else ROTINA if fim or sk == movi.EL else 1e9
             if t - ult < cada or not movi.sobra(sk):
                 return []
             d, hora = movi._ler(sk, caca=True), movi._agora()

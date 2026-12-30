@@ -106,7 +106,7 @@ class Movi(unittest.TestCase):
         self.assertEqual(self.rodar(OSError())[1], MSG)                        # só 2 casas: não opina
 
     def test_depois_do_envio_sem_parar_o_monitor(self):
-        for fila, avisos, n in (([resp()], 1, 2), ([resp(250.5), resp()], 1, 3), ([resp(250.5)] * 2, 0, 3)):
+        for fila, avisos, n in (([resp()], 1, 2), ([resp(250.5)], 0, 2)):
             p, _ = self.rodar(resp(250.5), jogo="POR x BKN")
             self.fila, msgs, agora = list(fila), [], [1000.0]
             with mock.patch.object(bot, "enviar", lambda c, m, **k: msgs.append(m)), mock.patch.object(movi.time, "monotonic", lambda: agora[0]):
