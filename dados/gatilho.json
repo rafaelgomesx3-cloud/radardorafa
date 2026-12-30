@@ -77,14 +77,23 @@
  },
  "2026-12-30": {
   "chave grátis": {
-   "lidas": 21,
+   "lidas": 29,
    "leria": {
-    "primeira leitura": 4,
-    "segurança (1 por minuto)": 7,
+    "primeira leitura": 5,
+    "segurança (1 por minuto)": 10,
     "gol ou vermelho": 1
    },
-   "alertas": 0,
-   "em risco": []
+   "alertas": 1,
+   "em risco": [
+    {
+     "jogo": "Newcastle x Nottingham Forest",
+     "tipo": "Gols 1º tempo",
+     "selecao": "Over 1.5",
+     "odd": 1.5,
+     "minuto": 15,
+     "detectada": "2026-12-30T19:44:49.618751+00:00"
+    }
+   ]
   }
  }
 }

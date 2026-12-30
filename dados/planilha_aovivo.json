@@ -5803,5 +5803,62 @@
   "conta_propria": true,
   "nba_credito": true,
   "extra": false
+ },
+ {
+  "detectada": "2026-12-30T19:44:49.618751+00:00",
+  "inicio": "2026-12-30T19:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1557545",
+  "jogo": "Newcastle x Nottingham Forest",
+  "casa_time": "Newcastle",
+  "fora_time": "Nottingham Forest",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 1.5",
+  "casa": "bet365",
+  "odd": 1.5,
+  "odd_justa": 1.641,
+  "ev": -0.0857,
+  "stake": 25.0,
+  "stake_pct": 0.0025,
+  "minuto": 15,
+  "placar_alerta": "1 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Newcastle: 2 chutes, 2 no gol, 0 escanteios | Nottingham Forest: 5 chutes, 3 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 7.0,
+   "gol": 5.0,
+   "cantos": 1.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    41.5,
+    58.5
+   ],
+   "gol": [
+    2.0,
+    3.0
+   ],
+   "chutes": [
+    2.0,
+    5.0
+   ],
+   "posse_jogo": [
+    54.0,
+    46.0
+   ]
+  },
+  "qualidade_1t": true,
+  "limite_1t": true,
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
+  "extra": false
  }
 ]
