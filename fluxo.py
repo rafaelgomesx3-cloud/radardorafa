@@ -4,6 +4,7 @@ Os tipos de linha, com a hora em UTC:
   placar  leitura nova do placar: minuto de jogo e pontos
   odd     preço que MUDOU de hora na PropLine: casa, mercado, linha principal, as duas odds, hora do preço na casa (h) e quando o robô viu (t). t - h = atraso
   caca    odd que paga acima das outras casas e o que a bet365 dizia dela na hora (caca.py); bet365 = o mesmo, nos alertas (movi.py)
+  pinn, pinn_alerta  a Pinnacle do pinnodds.com: preço dos jogos, e o valor de cada alerta por ela
   leitura365  tudo o que veio em cada consulta à bet365, a liga inteira
   conta   aposta com valor no placar de agora: idade da odd, valor agora, valor com o placar da hora da odd e o que o robô fez (seguiu, atrasada sem placar, sem valor na hora)"""
 import json
@@ -86,6 +87,13 @@ def leitura365(sk, d):
     _gravar([{"tipo": "leitura365", "t": agora, "liga": sk, "casa": m["home"], "fora": m["away"], "visto": m.get("last_live_seen"), "servidor": d.get("server_time"),
               "odds": [[q.get("line"), q.get("side"), q.get("handicap"), q.get("odds_dec"), bool(q.get("suspended"))] for q in m.get("quotes") or [] if q.get("group_id") == "112"]}
              for m in d.get("matches") or [] if m.get("in_play")])
+
+
+@_seguro
+def pinn(regs):
+    """Pinnacle como referência (pinnodds.py): o preço de cada jogo e o valor dos alertas segundo ela."""
+    agora = _z(datetime.now(timezone.utc))
+    _gravar([{**r, "t": agora} for r in regs])
 
 
 @_seguro

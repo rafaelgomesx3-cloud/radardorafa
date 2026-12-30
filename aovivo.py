@@ -45,6 +45,7 @@ import movi
 import odd_alta
 import relogio
 import pausa as pausa_robos
+import pinnodds
 import placa
 import posse
 import sincronia
@@ -2727,6 +2728,7 @@ def main(minutos):
             avisar_fontes()
             guardar_no_github()
             ult_git = time.monotonic()
+        enviadas_volta = []
         t_volta, n_avisados = time.monotonic(), len(avisados)
         try:
             barradas.CANDS.clear()
@@ -2788,7 +2790,7 @@ def main(minutos):
                             quase(avisados, f"stats|{p['evento_id']}|{p['mercado']}|{p['selecao']}|{p.get('placar_alerta')}", p, fonte_stats.FILTRO)
                 except Exception as ex:
                     print(f"dúvida nas stats: {type(ex).__name__} {ex}", flush=True)
-            despachar(cfg, al, avisados)
+            enviadas_volta = despachar(cfg, al, avisados)
             if cfg.get("tenis_ativo", True) and time.monotonic() - ult_tenis > 25:  # ritmo de sempre, mesmo nas olhadas rápidas
                 ult_tenis = time.monotonic()
                 try:
@@ -2831,6 +2833,7 @@ def main(minutos):
         except Exception as ex:
             print(f"canto, conferência: {type(ex).__name__}", flush=True)
         salvar_movi(movi.rodada(cfg))  # a 2ª e a 3ª consulta à bet365 do que ela não confirmou
+        pinnodds.rodar(cfg, enviadas_volta)  # Pinnacle como referência dos alertas do basquete: só anota
         caca.rodar(cfg)  # NBA: a bet365 concorda com o valor que as outras casas mostram? Só anota
         sombra_nba.rodar(cfg)  # modelo novo da NBA: só anota
         if not cfg.get("so_fontes_pagas", False):  # o CS2 só tem fonte grátis
