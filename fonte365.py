@@ -81,7 +81,7 @@ def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
 
 def frente(cfg, sk, casa, fora, dec, pc, pf, qm):
     """(minutos, casa, visitante) do placar da bet365 quando ele está À FRENTE do nosso; senão None. Vem na mesma resposta da odd: nenhuma consulta a mais.
-    Medido na NBA em 29/12/2026: o nosso chega ~18 s depois do dela, e a linha já andou; com placar velho, metade do valor visto no handicap era falso (backtest/placar_atrasado.py)."""
+    Medido na NBA em 29/12/2026: o nosso chega ~18 s depois do dela, e a linha já andou; com placar velho, metade do valor visto no handicap era falso."""
     try:
         t, d, _ = _LIDO.get(sk, (-1e9, None, None))
         if not cfg.get("movi_placar", False) or not d or time.monotonic() - t > PLACAR:

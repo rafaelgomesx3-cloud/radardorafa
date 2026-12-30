@@ -103,7 +103,8 @@ class Nba(unittest.TestCase):
         for lado, h, dif, pre, fora in (("home", -5.5, 8, 6, False), ("away", -3.5, -5, 4, False),             # quem dá pontos: sempre
                                         ("away", 9.5, 10, 6, False), ("home", 9.5, -10, -6, False),              # zebra perdendo
                                         ("away", 2.5, -3, 6, True), ("home", 2.5, -3, 6, True), ("away", 9.5, 10, None, True)):   # zebra ganhando, favorito perdendo, sem linha
-            self.assertEqual(f(10, "spreads", lado, h, dif, pre), fora, (lado, h, dif, pre))
+            self.assertEqual(f(10, "spreads", lado, h, dif, pre), h > 0, (lado, h, dif, pre))                    # no ar: só quem dá pontos
+            self.assertEqual(f(10, "spreads", lado, h, dif, pre, cfg=dict(CFG, nba_filtro={**CFG["nba_filtro"], "zebra_perdendo": True})), fora, (lado, h, dif, pre))
         self.assertFalse(f(10, "totals", "Over", liga="euroleague"))
         self.assertFalse(f(10, "totals", "Over", cfg=dict(CFG, nba_filtro=None)))
         self.assertFalse(f(10, "pontos_time", "Under"))                                                         # tem a regra própria

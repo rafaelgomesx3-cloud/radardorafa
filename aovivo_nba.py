@@ -73,7 +73,9 @@ def fora_do_filtro(cfg, liga, dec, merc, lado, hcp=0, dif=0, pre=None):
     por jogo, e a que sai cedo toma a vaga da boa. Total: Over desde os 24 min, Under desde os 36. Handicap: quem dá pontos, ou a zebra que está perdendo.
     dif = placar do mandante menos o do visitante; pre = vantagem do mandante antes do jogo. Medido como o radar faz, 575 e 670 jogos com odd real
     (backtest/basquete_filtro.py), hoje -> filtro: total Unibet 496 apostas -4,0 un -> 400 +45,1; Pinnacle 637 +53,6 -> 538 +74,7; handicap Unibet 315 +31,0 ->
-    233 +45,4; Pinnacle 521 +50,0 -> 422 +71,0; lucro nas duas metades de todos. A faixa foi escolhida nestes jogos: rever com alertas reais. O resto fica anotado."""
+    233 +45,4; Pinnacle 521 +50,0 -> 422 +71,0; lucro nas duas metades de todos. A faixa foi escolhida nestes jogos: rever com alertas reais. O resto fica anotado.
+    SEM A ZEBRA desde 30/12/2026 (usuário: "esse handicap temos que aprimorar"; config zebra_perdendo): com a odd de 32 s e entrando 16 s depois, só quem dá pontos levou a Unibet
+    de -15,0 para +7,6 un (458 -> 328 alertas) e a Pinnacle de +12,0 para +30,0 (633 -> 558)."""
     f = cfg.get("nba_filtro")
     if liga != "nba" or not f:
         return False
