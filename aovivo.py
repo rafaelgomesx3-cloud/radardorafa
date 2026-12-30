@@ -706,7 +706,7 @@ def liquidar_av(arq=None, rapido=False):
             r = analista.resultado_espn(p)
         except Exception:
             r = None
-        if r and arq == PLAN_AV and agora < ini + timedelta(hours=4) and not _numeros_firmes(p, r):
+        if r and arq in (PLAN_AV, PLAN_SO) and agora < ini + timedelta(hours=4) and not _numeros_firmes(p, r):
             continue
         if r:
             p["placar"], p["resultado"] = r
@@ -2117,6 +2117,9 @@ def liquidar_quase():
 
 
 SAUDE = RAIZ / "dados" / "saude_aovivo.json"  # consultas aceitas e recusadas por fonte (risco de bloqueio)
+# Só Telegram (usuário, 29/12/2026: "não coloque na planilha, só alerte no telegram e depois se deu green ou red"): ligas da config "so_telegram".
+# Arquivo próprio: o site, o dashboard, o lucro e os tetos do futebol não leem; vale para o limite de apostas por jogo e para o green/red.
+PLAN_SO = RAIZ / "dados" / "planilha_so_telegram.json"
 PUSH_ESTADO = RAIZ / "dados" / "push_estado.json"  # resultados e contagens de greens/reds já enviados ao celular
 GREEN, RED = ("ganhou", "meia vitória"), ("perdeu", "meia derrota")
 
@@ -2147,7 +2150,7 @@ def telegram_resultados(cfg):
     if not cfg.get("telegram_resultados", True):
         return 0
     chave = lambda p: f"{p.get('evento_id')}|{p['mercado']}|{p['selecao']}|{p.get('detectada')}"
-    feitas = [p for p in _ler(PLAN_AV, []) + _ler(tenis.PLAN_AV, []) if p["resultado"] in GREEN + RED + ("anulada",)]
+    feitas = [p for p in _ler(PLAN_AV, []) + _ler(PLAN_SO, []) + _ler(tenis.PLAN_AV, []) if p["resultado"] in GREEN + RED + ("anulada",)]
     est = _ler(PUSH_ESTADO, None)
     if est is None:
         return 0  # push_resultados cria o arquivo na 1ª volta
@@ -2218,7 +2221,7 @@ _SALVA = [None]
 
 def hora_de_salvar(cfg, passou):
     """A cada 10 min, ou já no minuto seguinte quando sai alerta ou resultado (usuário, 29/12/2026: "a planilha dá pra atualizar mais rapidamente?")."""
-    agora = [(p.get("evento_id"), p.get("selecao"), p.get("detectada"), p.get("resultado")) for a in (PLAN_AV, tenis.PLAN_AV) for p in _ler(a, [])]
+    agora = [(p.get("evento_id"), p.get("selecao"), p.get("detectada"), p.get("resultado")) for a in (PLAN_AV, PLAN_SO, tenis.PLAN_AV) for p in _ler(a, [])]
     if passou > 10 * 60 or (agora != _SALVA[0] and passou > cfg.get("planilha_salvar_seg", 60)):
         _SALVA[0] = agora
         return True
@@ -2231,7 +2234,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, canto_confere.ARQ, sem_preco.ARQ, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, canto_confere.ARQ, sem_preco.ARQ, PLAN_SO, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -2505,7 +2508,7 @@ def despachar(cfg, al, avisados):
             aovivo_nba.quase(avisados, f"alta|{linha['evento_id']}|{linha['mercado']}|{linha['selecao']}", linha, odd_alta.FILTRO)
         except Exception as ex:
             print(f"quase entrada: {ex}", flush=True)
-    plan, pre, enviadas = _ler(PLAN_AV, []), bot.ler_planilha(), []
+    plan, pre, enviadas = _ler(PLAN_AV, []) + _ler(PLAN_SO, []), bot.ler_planilha(), []
     # basquete tem só 2 vagas por jogo no ao vivo: bot.escolher_basquete decide quais. Pré-jogo e ao vivo contam SEPARADOS
     # (usuário, 23/12/2026): aposta de pontos no pré-jogo não impede outra no ao vivo. (futebol e canto limite seguem na ordem em que vieram)
     basq = sorted((x for x in al if x[0].get("esporte") == "Basquete"), key=lambda x: -x[0]["ev"])
@@ -2557,7 +2560,7 @@ def despachar(cfg, al, avisados):
             print(f"limite de {n_max} linhas, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
             continue
         # equilíbrio de capital: pré-jogo + ao vivo do mesmo jogo somados não passam do teto por jogo
-        livre, qual = bot.livre_aovivo(cfg, linha, pre, plan)
+        livre, qual = bot.livre_aovivo(cfg, linha, pre, plan if linha.get("sport_key") in cfg.get("so_telegram", ()) else [p for p in plan if not p.get("so_telegram")])
         if livre < cfg.get("unidade", 100) * 0.2:
             print(f"teto {qual} atingido, sem alerta: {linha['jogo']} {linha['selecao']}", flush=True)
             if linha.get("esporte") == "Futebol":
@@ -2583,13 +2586,17 @@ def despachar(cfg, al, avisados):
             bot.enviar(cfg, linhas, push=4)
         if linha.get("esporte") == "Futebol":
             prioridade.marcar(linha, plan)
+        if linha.get("sport_key") in cfg.get("so_telegram", ()):
+            linha["so_telegram"] = True
         plan.append(linha)
         enviadas.append(linha)
         coletor.somar("alertas", f"{linha.get('esporte', 'outro')}, " + ("confirmação paga" if linha.get("confirmada") else "preço novo" if linha.get("idade_justa") is not None else "sem Pinnacle"))
         print(" | ".join(t for t, _ in linhas if t), flush=True)
     saiu = {(p["evento_id"], p["mercado"], p["selecao"]) for p in enviadas}
     devolver_vez(avisados, [p for p in pedidas if (p["evento_id"], p["mercado"], p["selecao"]) not in saiu], enviadas)
-    salvar_av(plan)
+    salvar_av([p for p in plan if not p.get("so_telegram")])
+    if any(p.get("so_telegram") for p in enviadas):
+        PLAN_SO.write_text(json.dumps([p for p in plan if p.get("so_telegram")], ensure_ascii=False, indent=1), encoding="utf-8")
     AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
     return enviadas
 
@@ -2641,6 +2648,7 @@ def main(minutos):
                 n = liquidar_av()
                 try:
                     liquidar_quase()
+                    liquidar_av(PLAN_SO)
                     liquidar_av(barradas.ARQ)
                     canto_limite.liquidar()
                     sem_preco.liquidar()
@@ -2660,7 +2668,7 @@ def main(minutos):
             ult_liq = ult_rap = time.monotonic()
         if not pressa and time.monotonic() - ult_rap > cfg.get("resultado_rapido_seg", 55):   # green/red logo depois do fim do jogo
             try:
-                n = liquidar_av(rapido=True)
+                n = liquidar_av(rapido=True) + (liquidar_av(PLAN_SO, rapido=True) or 0)
                 if n:
                     print(f"{datetime.now(timezone.utc):%H:%M} conferência rápida: {n} resultado(s)", flush=True)
             except Exception as e:
@@ -2708,7 +2716,7 @@ def main(minutos):
             if cfg.get("aovivo_nba", True):
                 try:
                     por_jogo_nba.clear()  # vagas usadas = o que está na planilha (vale entre turnos; alerta barrado não ocupa vaga)
-                    for p in _ler(PLAN_AV, []):
+                    for p in _ler(PLAN_AV, []) + _ler(PLAN_SO, []):
                         if p.get("esporte") == "Basquete" and str(p.get("evento_id", ""))[1:].isdigit():
                             i = int(p["evento_id"][1:])
                             por_jogo_nba[i] = por_jogo_nba.get(i, 0) + 1

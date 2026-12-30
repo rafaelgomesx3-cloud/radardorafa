@@ -79,7 +79,7 @@ class Conflitos(unittest.TestCase):
         for sombra, folga, aberta, sai, filtro in ((True, 12, [pre], 0, ["pontos contra o pré-jogo, folga boa (sombra)"]), (True, 2, [pre], 0, ["pontos contra o pré-jogo, folga pequena"]),
                                                    (True, 12, [], 1, []), (False, 12, [pre], 1, [])):
             env, notas = [], []
-            with tempfile.TemporaryDirectory() as t, mock.patch.multiple(aovivo, PLAN_AV=Path(t) / "a.json", PLAN_AV_CSV=Path(t) / "a.csv", AVISADOS=Path(t) / "v.json"), \
+            with tempfile.TemporaryDirectory() as t, mock.patch.multiple(aovivo, PLAN_AV=Path(t) / "a.json", PLAN_AV_CSV=Path(t) / "a.csv", PLAN_SO=Path(t) / "so.json", AVISADOS=Path(t) / "v.json"), \
                     mock.patch.object(aovivo_nba, "quase", lambda av, ch, l, f: notas.append(f)), mock.patch.object(bot, "ler_planilha", lambda: aberta), \
                     mock.patch.object(bot, "enviar", lambda c, l, push=None: env.append(l)):
                 saiu = aovivo.despachar(dict(real, aovivo_contra_pre_sombra=sombra), [(x("totals", "Over 231.5", minuto="Q2 5:00", folga=folga, quartos=1.5), [("m", True)])], [])

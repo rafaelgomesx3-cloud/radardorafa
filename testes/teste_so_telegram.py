@@ -1,0 +1,64 @@
+"""NBA só no Telegram: alerta e green/red saem, a planilha do site não recebe nada (usuário, 29/12/2026)."""
+import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import analista
+import aovivo
+import aovivo_nba
+import bot
+import tenis
+
+CFG = {**bot.carregar_config(), "so_telegram": ["basketball_nba"], "telegram_resultados": True}
+
+
+def aposta(sk, i="k1", **k):
+    ini = (datetime.now(timezone.utc) - timedelta(minutes=50)).isoformat().replace("+00:00", "Z")
+    basq = sk.startswith("basketball")
+    return {"evento_id": i, "sport_key": sk, "esporte": "Basquete" if basq else "Futebol", "liga": "NBA" if basq else "Premier League", "jogo": "A x B", "casa_time": "A", "fora_time": "B", "tipo": "Total", "mercado": "totals",
+            "selecao": "Over 210.5" if basq else "Over 2.5", "casa": "Betano", "odd": 1.9, "odd_justa": 1.8, "ev": .05, "stake": 50.0, "stake_pct": .005, "minuto": "Q3 9:00" if basq else 60, "placar_alerta": "60 x 50" if basq else "1 x 1",
+            "inicio": ini, "detectada": datetime.now(timezone.utc).isoformat(), "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, "projecao": 220.0, "folga": 9.0, "momento": "projeção", **k}
+
+
+class SoTelegram(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        p, self.msgs, self.tg = Path(d.name), [], []
+        self.av, self.so, self.est = p / "av.json", p / "so.json", p / "push.json"
+        self.est.write_text('{"resultados": [], "contagens": [], "telegram": []}', encoding="utf-8")
+        for alvo, nome, v in ((aovivo, "PLAN_AV", self.av), (aovivo, "PLAN_AV_CSV", p / "av.csv"), (aovivo, "PLAN_SO", self.so), (aovivo, "PLAN_QUASE", p / "q.json"), (aovivo_nba, "PLAN_QUASE", p / "q.json"), (aovivo, "AVISADOS", p / "a.json"), (aovivo, "PUSH_ESTADO", self.est),
+                              (tenis, "PLAN_AV", p / "t.json"), (bot, "ler_planilha", lambda *a: []), (bot, "enviar", lambda c, m, **k: self.msgs.append(m)), (bot, "enviar_telegram", lambda c, t, **k: self.tg.append(t))):
+            m = mock.patch.object(alvo, nome, v)
+            m.start()
+            self.addCleanup(m.stop)
+
+    def ler(self, a):
+        return json.loads(a.read_text(encoding="utf-8")) if a.exists() else []
+
+    def test_nba_alerta_e_nao_entra_na_planilha(self):
+        saiu = aovivo.despachar(CFG, [(aposta("basketball_nba"), [("nba", True)]), (aposta("soccer_epl", "k2"), [("fut", True)])], [])
+        self.assertEqual((len(saiu), len(self.msgs)), (2, 2))
+        self.assertEqual(([p["evento_id"] for p in self.ler(self.av)], [p["evento_id"] for p in self.ler(self.so)]), (["k2"], ["k1"]))
+        self.assertEqual(aovivo.despachar(CFG, [(aposta("basketball_nba", selecao="Under 210.5"), [("x", True)])], []), [])     # o lado oposto continua barrado
+        self.assertEqual(len(self.msgs), 2)
+
+    def test_green_no_telegram_sem_tocar_na_planilha(self):
+        self.so.write_text(json.dumps([aposta("basketball_nba", so_telegram=True, inicio=(datetime.now(timezone.utc) - timedelta(minutes=150)).isoformat())]), encoding="utf-8")
+        with mock.patch.object(analista, "resultado_espn", lambda p: ("112 x 111", "ganhou")), mock.patch.object(aovivo, "_numeros_firmes", lambda *a: True):
+            self.assertEqual(aovivo.liquidar_av(aovivo.PLAN_SO), 1)
+        self.assertEqual((aovivo.telegram_resultados(CFG), aovivo.telegram_resultados(CFG)), (1, 0))                                  # uma vez só
+        self.assertIn("GREEN", self.tg[0])
+        self.assertFalse(self.av.exists())
+
+    def test_sem_a_config_vai_para_a_planilha(self):
+        aovivo.despachar({**CFG, "so_telegram": []}, [(aposta("basketball_nba"), [("nba", True)])], [])
+        self.assertEqual((len(self.ler(self.av)), self.so.exists()), (1, False))
+
+
+if __name__ == "__main__":
+    unittest.main()
