@@ -82,7 +82,7 @@ class Sombra(unittest.TestCase):
         t = tempfile.TemporaryDirectory()
         self.addCleanup(t.cleanup)
         self.pasta, self.pedidas = t.name, []
-        limpa = lambda: (p._COPIA.clear(), p._ANOTADA.clear(), p._EST.update(ate=0.0, resta=None), p.LIGADA.__setitem__(0, False), p.ANOTA.__setitem__(0, False))
+        limpa = lambda: (p._COPIA.clear(), p._ANOTADA.clear(), p._EST.update(ate=0.0, resta=None), p.LIGADA.__setitem__(0, False), p.ANOTA.__setitem__(0, False), p._VOLTAM.__setitem__(0, 0.0))
         limpa()
         self.addCleanup(limpa)
         resp = [ev({"unibet": [mk("totals", 224.5, -110, -110, 80)], "betrivers": [mk("totals", 224.5, -115, -105, 20), mk("totals", 226.5, -110, -110, 20)], "draftkings": [mk("totals", 228.5, -110, -110, 1)]})]
@@ -124,7 +124,19 @@ class Sombra(unittest.TestCase):
             self.assertTrue(p.casas(NBA, "spreads,totals", 90))            # a mesma volta já tem preço
             p._COPIA.clear()
             self.assertTrue(p.casas(NBA, "spreads,totals", 90) and p.ativa())
-        self.assertEqual(["pinnacle" in x for x in self.pedidas], [True, False, False])
+            self.assertEqual(["pinnacle" in x for x in self.pedidas], [True, False, False])
+            p._VOLTAM[0] = 0.0                                              # passaram os 10 min: elas são pedidas de novo
+            p._COPIA.clear()
+            p.casas(NBA, "spreads,totals", 90)
+            self.assertIn("pinnacle", self.pedidas[3])
+
+    def test_espera_depois_da_falha(self):
+        """Servidor lento ou com erro: 20 s. Recusa da chave: 30 min."""
+        for erro, seg in ((TimeoutError(), 20), (urllib.error.HTTPError("x", 503, "x", {}, None), 20), (urllib.error.HTTPError("x", 400, "x", {}, None), 60), (urllib.error.HTTPError("x", 429, "x", {}, None), 1800)):
+            p._EST["ate"] = 0.0
+            with mock.patch.object(p, "_abrir", side_effect=erro):
+                self.assertIsNone(p._pegar("x"))
+            self.assertAlmostEqual(p._EST["ate"] - p.time.monotonic(), seg, delta=2)
 
     def test_erro_na_anotacao_nao_derruba(self):
         p.ANOTA[0] = True

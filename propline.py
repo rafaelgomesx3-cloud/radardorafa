@@ -28,13 +28,14 @@ CASAS = {"unibet": "Unibet", "betway": "Betway", "superbet_ro": "Superbet", "sto
 # BetRivers e betPARX usam a plataforma da Unibet (o preço é igual ao dela? é mais novo?). Vai só para o repositório privado.
 SOMBRA = ["draftkings", "fanduel", "betrivers", "betparx"]
 # Candidatas a CASA REFERÊNCIA (usuário, 29/12/2026: "colete todos os dados possíveis e escolhemos a casa referência"): também só anotadas, na mesma consulta.
-# Se a consulta com elas falhar, refaz na hora com a lista de sempre e elas ficam fora até o fim do turno: os alertas não podem depender delas.
+# Se a consulta com elas falhar, refaz na hora com a lista de sempre e elas ficam fora por 10 min: os alertas não podem depender delas.
 CANDIDATAS = ["pinnacle", "circa", "betfair_ex", "caesars", "betmgm", "bovada", "betonlineag", "hardrock", "ballybet", "unibet_ro"]
 COM_CANDIDATAS = [False]          # config "propline_candidatas" (fontes.ligar)
+SEM_ELAS, _VOLTAM = 600, [0.0]    # segundos fora depois de uma falha; relógio da volta
 
 
 def _sombra():
-    return [*SOMBRA, *CANDIDATAS] if COM_CANDIDATAS[0] else SOMBRA
+    return [*SOMBRA, *CANDIDATAS] if COM_CANDIDATAS[0] and time.monotonic() >= _VOLTAM[0] else SOMBRA
 
 
 ANOTA = [False]                   # config "propline_sombra" (fontes.ligar)
@@ -125,8 +126,9 @@ def _pegar(rota, **p):
         cod = getattr(e, "code", None)
         recusa = cod in (401, 403, 429)
         c["recusas" if recusa else "falhas"] += 1
-        _EST["ate"] = t + (1800 if recusa else 60)
-        print(f"{NOME}: {type(e).__name__} {cod or ''}, usando a reserva por {30 if recusa else 1} min", flush=True)
+        espera = 1800 if recusa else 20 if cod is None or cod >= 500 else 60   # servidor lento ou fora: ele volta em segundos (29/12/2026, 15 falhas seguidas na NBA)
+        _EST["ate"] = time.monotonic() + espera
+        print(f"{NOME}: {type(e).__name__} {cod or ''}, usando a reserva por {espera} s", flush=True)
         return None
     if str(h.get("x-daily-remaining") or "").isdigit():
         _EST["resta"] = int(h["x-daily-remaining"])
@@ -251,9 +253,9 @@ def _odds(sk, mercados, casas, vale=None):
         return _COPIA[k][1]
     ate = _EST["ate"]
     r = _pegar(f"{sk}/odds", markets=mercados, bookmakers=",".join(casas))
-    if r is None and COM_CANDIDATAS[0] and any(c in CANDIDATAS and c not in CASAS for c in casas) and t >= ate and len(casas) > len(CASAS) + 1:
-        COM_CANDIDATAS[0], _EST["ate"] = False, ate
-        print(f"{NOME}: consulta com as candidatas falhou, segue com a lista de sempre", flush=True)
+    if r is None and any(c in CANDIDATAS and c not in CASAS for c in casas) and t >= ate and len(casas) > len(CASAS) + 1:
+        _VOLTAM[0], _EST["ate"] = time.monotonic() + SEM_ELAS, ate
+        print(f"{NOME}: consulta com as candidatas falhou, segue com a lista de sempre por {SEM_ELAS // 60} min", flush=True)
         casas = [c for c in casas if c not in CANDIDATAS]
         k = (sk, mercados, tuple(casas))
         r = _pegar(f"{sk}/odds", markets=mercados, bookmakers=",".join(casas))
