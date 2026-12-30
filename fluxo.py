@@ -1,8 +1,9 @@
 """Registro do caminho das odds do basquete ao vivo (usuário, 29/12/2026: "monitore o fluxo de transmissão das odds, podemos calibrar amanhã"). SÓ ANOTA: não muda alerta,
 não faz consulta. Vai para o repositório PRIVADO, junto das linhas do basquete (LINHAS_PASTA/fluxo/AAAA-MM-DD/<rodada>.jsonl); sem a pasta (PC, testes) nada é gravado.
-Três tipos de linha, com a hora em UTC:
+Os tipos de linha, com a hora em UTC:
   placar  leitura nova do placar: minuto de jogo e pontos
   odd     preço que MUDOU de hora na PropLine: casa, mercado, linha principal, as duas odds, hora do preço na casa (h) e quando o robô viu (t). t - h = atraso
+  caca    odd que paga acima das outras casas e o que a bet365 dizia dela na hora (caca.py); bet365 = o mesmo, nos alertas (movi.py)
   conta   aposta com valor no placar de agora: idade da odd, valor agora, valor com o placar da hora da odd e o que o robô fez (seguiu, atrasada sem placar, sem valor na hora)"""
 import json
 import os
@@ -82,3 +83,9 @@ def bet365(linha, vez, preco, valor):
     """Consulta de confirmação do alerta (movi.py): o preço da bet365 fica só aqui, no privado."""
     _gravar([{"tipo": "bet365", "t": _z(datetime.now(timezone.utc)), "id": linha["evento_id"], "merc": linha["mercado"], "selecao": linha["selecao"], "casa": linha["casa"], "odd": linha["odd"],
               "vez": vez, "preco": preco, "valor": None if valor is None else round(valor, 4)}])
+
+
+@_seguro
+def caca(regs):
+    t = _z(datetime.now(timezone.utc))
+    _gravar([{"tipo": "caca", "t": t, **r} for r in regs])

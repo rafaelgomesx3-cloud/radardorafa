@@ -2,7 +2,10 @@
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import os
+import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from unittest import mock
 
 import aovivo
@@ -28,9 +31,11 @@ def resp(total=246.5, hcp=-10.5, visto="2026-12-30T04:57:20Z", susp=None, casa="
 
 class Movi(unittest.TestCase):
     def setUp(self):
-        self.fila, self.esperas, self.gravado, self.creditos, self.outras = [], [], [], [], []
-        movi._EST.update(feitas=0, ate=0.0)
-        for m in (mock.patch.dict(os.environ, {"MOVIODDS_KEY": "segredo"}), mock.patch.object(movi, "_abrir", self.abrir), mock.patch.object(movi.time, "sleep", self.esperas.append),
+        self.fila, self.esperas, self.gravado, self.creditos, self.outras, self.pedidas = [], [], [], [], [], []
+        movi._EST.update(ate=0.0)
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        for m in (mock.patch.object(movi, "ARQ", Path(d.name) / "c.json"), mock.patch.object(movi, "INICIO", datetime.now(timezone.utc) - timedelta(hours=1)), mock.patch.dict(os.environ, {"MOVIODDS_KEY": "segredo"}), mock.patch.object(movi, "_abrir", self.abrir), mock.patch.object(movi.time, "sleep", self.esperas.append),
                   mock.patch.object(fluxo, "bet365", lambda *a: self.gravado.append(a)), mock.patch.dict(coletor._SAUDE, {}, clear=True), mock.patch.object(el_vivo, "_casas", self.casas)):
             m.start()
             self.addCleanup(m.stop)
@@ -39,7 +44,8 @@ class Movi(unittest.TestCase):
         self.creditos.append(reserva)
         return [(n, {"1": {"casa": L["casa_time"], "fora": L["fora_time"], "totals": {l: {"over": 1.87, "under": 1.87}}}}) for n, l in self.outras]
 
-    def abrir(self):
+    def abrir(self, sk):
+        self.pedidas.append(sk)
         x = self.fila.pop(0)
         if isinstance(x, Exception):
             raise x
@@ -51,7 +57,7 @@ class Movi(unittest.TestCase):
 
     def test_confirmou_na_primeira_sai_na_hora(self):
         p, m = self.rodar(resp())
-        self.assertEqual((p["movi"]["confirma"], self.esperas, movi._EST["feitas"]), (True, [], 1))
+        self.assertEqual((p["movi"]["confirma"], self.esperas, movi.cota()["gastas"]), (True, [], movi.JA + 1))
         self.assertAlmostEqual(p["movi"]["valores"][0], .08, delta=.03)      # em 30/12, pela bet365 de verdade: +8,6%
         self.assertIn("✅", m[-1][0])
 
@@ -82,7 +88,8 @@ class Movi(unittest.TestCase):
         p, m = self.rodar(erro)
         self.assertEqual((m, "movi" in p, self.esperas), (MSG, False, []))
         self.assertEqual((self.rodar()[1], coletor._SAUDE[movi.NOME]["recusas"]), (MSG, 1))     # descansa: não tenta de novo
-        movi._EST.update(feitas=movi.TETO, ate=0.0)
+        movi._EST.update(ate=0.0)
+        movi.ARQ.write_text(json.dumps({**movi.cota(), "gastas": movi.LIMITE}), encoding="utf-8")
         self.assertEqual(self.rodar()[1], MSG)
         with mock.patch.dict(os.environ, {"MOVIODDS_KEY": ""}):
             self.assertEqual(self.rodar()[1], MSG)
@@ -92,11 +99,11 @@ class Movi(unittest.TestCase):
         p, m = self.rodar(OSError("fora do ar"))
         self.assertEqual((p["movi"]["fonte"], p["movi"]["confirma"], self.creditos), ("outras casas", True, [el_vivo.RESERVA + nba_creditos.guardar()]))
         self.assertIn("outras casas confirma", m[-1][0])
-        movi._EST.update(feitas=0, ate=0.0)
+        movi._EST.update(ate=0.0)
         self.rodar(resp(250.5), resp(250.5))
         self.assertEqual(len(self.creditos), 1)                                # a bet365 respondeu: nenhum crédito
         self.outras = self.outras[:4]
-        movi._EST.update(feitas=0, ate=0.0)
+        movi._EST.update(ate=0.0)
         self.assertEqual(self.rodar(OSError())[1], MSG)                        # só 2 casas: não opina
 
     def test_terceira_depois_do_envio(self):
@@ -110,19 +117,49 @@ class Movi(unittest.TestCase):
         movi.terceira(CFG, [p])                                                # confirmado na 1ª: não gasta mais
         self.assertEqual((len(p["movi"]["valores"]), self.fila), (1, []))
 
-    def test_so_nba_e_so_com_a_config(self):
-        self.assertEqual(self.rodar(sport_key="basketball_euroleague")[1], MSG)
+    def test_euroleague(self):
+        el = {"sport_key": movi.EL, "casa_time": "Virtus Bologna", "fora_time": "Real Madrid Baloncesto", "mercado": "spreads", "selecao": "Real Madrid Baloncesto -2.5", "odd": 1.9}
+        r = resp(hcp=6.5)
+        r["matches"].append({**r["matches"][0], "home": "Virtus Bologna", "away": "Real Madrid", "quotes": [{**q, "side": {"POR Trail Blazers": "Virtus Bologna", "BKN Nets": "Real Madrid"}.get(q["side"], q["side"])} for q in r["matches"][0]["quotes"]]})
+        p, _ = self.rodar(r, **el)
+        self.assertEqual((p["movi"]["confirma"], self.pedidas), (True, [movi.EL]))
+        for merc, sel in (("spreads", "Real Madrid Baloncesto -6.5"), ("totals", "Over 246.5"), ("totals", "Under 246.5")):   # mesma linha da bet365: metade de 1,90
+            linha = {**L, **el, "mercado": merc, "selecao": sel}
+            self.assertAlmostEqual(movi.valor(movi.centro(movi.preco(r, el["casa_time"], el["fora_time"], merc, movi.EL), linha), linha), -.05, places=6)
+        self.assertIsNone(movi.preco(resp(), el["casa_time"], el["fora_time"], "spreads", movi.EL))   # jogo errado não serve
+
+    def test_cota_usa_tudo_e_nunca_passa(self):
+        for alertas, minimo in ((48, 4850), (0, 4700), (150, 4850)):          # noite cheia, sem alerta nenhum, alerta demais
+            guardado = {"txt": "{}"}                                         # em memória: são milhares de contagens
+            arq = mock.Mock(read_text=lambda **k: guardado["txt"], write_text=lambda x, **k: guardado.update(txt=x))
+            with mock.patch.object(movi, "INICIO", datetime(2026, 12, 30, tzinfo=timezone.utc)), mock.patch.object(movi, "ARQ", arq):
+                for dia in range(30):
+                    with mock.patch.object(movi, "_agora", lambda d=dia: datetime(2026, 12, 30, 23, tzinfo=timezone.utc) + timedelta(days=d)):
+                        for _ in range(alertas):
+                            if movi.cota()["gastas"] < movi.LIMITE:
+                                movi._contar(False)
+                        for _ in range(5000):
+                            if not movi.sobra():
+                                break
+                            movi._contar(True)
+                total = json.loads(guardado["txt"])["gastas"]
+                self.assertTrue(minimo <= total <= movi.LIMITE, (alertas, total))
+                with mock.patch.object(movi, "_agora", lambda: datetime(2027, 1, 30, tzinfo=timezone.utc)):
+                    self.assertEqual(movi.cota()["gastas"], 0)                # ciclo novo
+
+    def test_so_basquete_e_so_com_a_config(self):
+        self.assertEqual(self.rodar(sport_key="soccer_epl")[1], MSG)
         self.assertEqual(movi.confirmar({}, dict(L), MSG), MSG)
-        self.assertEqual(movi._EST["feitas"], 0)
+        self.assertEqual(self.pedidas, [])
 
 
 class NoAlerta(base.SoTelegram):
     """O caminho inteiro (e os testes de antes, de novo): sai no Telegram com o aviso, mesmo sem confirmar."""
 
     def test_nao_confirmado_sai_e_o_preco_nao_fica_publico(self):
-        movi._EST.update(feitas=0, ate=0.0)
+        movi._EST.update(ate=0.0)
         p = base.aposta("basketball_nba", casa_time="Portland Trail Blazers", fora_time="Brooklyn Nets", selecao="Under 248.5", quartos=3.0)
-        with mock.patch.dict(os.environ, {"MOVIODDS_KEY": "x"}), mock.patch.object(movi, "_abrir", lambda: resp(251.5)), mock.patch.object(movi.time, "sleep", lambda s: None):
+        with mock.patch.dict(os.environ, {"MOVIODDS_KEY": "x"}), mock.patch.object(movi, "_abrir", lambda sk: resp(251.5)), mock.patch.object(movi, "ARQ", self.av.parent / "c.json"), mock.patch.object(movi.time, "sleep", lambda s: None):
             self.assertEqual(len(aovivo.despachar(CFG, [(p, [("nba", True)])], [])), 1)
         self.assertIn("não confirma", self.msgs[0][-1][0])
         salvo = self.ler(self.so)[0]

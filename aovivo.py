@@ -21,6 +21,7 @@ import acompanhar
 import aviso_dono
 import balldontlie
 import barradas
+import caca
 import canto_confere
 import canto_limite
 import confirmar
@@ -2235,7 +2236,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, canto_confere.ARQ, sem_preco.ARQ, PLAN_SO, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, canto_confere.ARQ, movi.ARQ, sem_preco.ARQ, PLAN_SO, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -2584,7 +2585,7 @@ def despachar(cfg, al, avisados):
             if linhas:
                 linhas = list(linhas) + [(bot.aviso_contra_pre(linha, contra), False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
-            linhas = movi.confirmar(cfg, linha, linhas)   # NBA: a bet365 confirma? Só avisa, não segura
+            linhas = movi.confirmar(cfg, linha, linhas)   # NBA e EuroLeague: a bet365 confirma? Só avisa, não segura
             bot.enviar(cfg, linhas, push=4)
         if linha.get("esporte") == "Futebol":
             prioridade.marcar(linha, plan)
@@ -2602,7 +2603,8 @@ def despachar(cfg, al, avisados):
     AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
     if any(p.get("movi") for p in enviadas):   # com tudo já enviado e salvo
         movi.terceira(cfg, enviadas)
-        PLAN_SO.write_text(json.dumps([p for p in plan if p.get("so_telegram")], ensure_ascii=False, indent=1), encoding="utf-8")
+        if any(p.get("so_telegram") for p in enviadas):
+            PLAN_SO.write_text(json.dumps([p for p in plan if p.get("so_telegram")], ensure_ascii=False, indent=1), encoding="utf-8")
         salvar_av([p for p in plan if not p.get("so_telegram")])
     return enviadas
 
@@ -2816,6 +2818,7 @@ def main(minutos):
             canto_confere.conferir(cfg, [x[0] for x in cantos])
         except Exception as ex:
             print(f"canto, conferência: {type(ex).__name__}", flush=True)
+        caca.rodar(cfg)  # NBA: a bet365 concorda com o valor que as outras casas mostram? Só anota
         sombra_nba.rodar(cfg)  # modelo novo da NBA: só anota
         if not cfg.get("so_fontes_pagas", False):  # o CS2 só tem fonte grátis
             cs2.em_paralelo(cfg)  # modo oculto: só anota

@@ -37,6 +37,7 @@ _ODDS = {"t": -1e9, "jogos": []}
 _LIDAS = {}                         # (jogo, marca) -> leituras feitas
 _FIM = set()
 _LOG = set()
+VIVOS = []                          # jogos desta volta, para a caça ao valor (caca.py)
 
 
 def _agora():
@@ -222,6 +223,7 @@ def checar(cfg, avisados, por_jogo=None):
         propline.anotar(e["id"], dec, pc, pf, fontes.nba_lida_ha())
         turno.basquete(e["id"], dec, c.get("running"), TOT)
         vivos.append((e, dec, pc, pf))
+    VIVOS[:] = vivos
     passo = cota_propline.nba(fontes._nba(), {v[0]["id"]: v[1] for v in vivos}, (HANDICAP[0], RETA, PONTOS[1])) if vivos else None   # divide as 1.000 do dia (cota_propline.py)
     vale = passo and passo[1 if any(RETA <= v[1] <= PONTOS[1] for v in vivos) else 0]
     for e, dec, pc, pf in vivos:
