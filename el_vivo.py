@@ -220,13 +220,23 @@ def _minimo(cfg, dec):
 
 
 def com_preco(cfg, jogo, dec, pc, pf, credito=True):
+    """_com_preco com o placar mais novo: o nosso ou o da bet365, quando ela está à frente."""
+    import fonte365
+
+    def conta(d, c, f, velho):
+        return _com_preco(cfg, jogo, d, c, f, credito, velho) if d <= MARCAS[-1][1] and abs(c - f) < 20 else None
+
+    return fonte365.com_placar(cfg, SK, f"el{jogo[0]}", *jogo[3:5], (dec, pc, pf), QM, conta)
+
+
+def _com_preco(cfg, jogo, dec, pc, pf, credito=True, velho=None):
     import cota_propline                     # aqui dentro: ele também importa este arquivo
     """(aposta, mensagem) se alguma casa paga 3 a 15% acima da nossa conta agora; senão None."""
     cod, _, ini, casa, fora = jogo
     res = _projetar(cfg, casa, fora, dec, pc, pf)
     if not res:
         return None
-    ops, vistas = [], 0
+    ops, vistas, res_velho = [], 0, _projetar(cfg, casa, fora, *velho) if velho else None
     q = lambda r, d, l: odd_propria.chance_basquete("hcp", r[0] - r[1], l, 4 * d / TOT, True)
     import fonte365
 
@@ -238,6 +248,9 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
         for l, o in g["spreads"].items():
             p, hora = odd_propria.mista(q(res, dec, l), o["home"], o["away"]), propline.atrasada(g, "spreads", l)
             a = b = p
+            if res_velho and nome != fonte365.NOME:
+                w = odd_propria.mista(q(res_velho, velho[0], l), o["home"], o["away"])
+                a, b = min(p, w), max(p, w)
             havia = True, True
             vistas += not hora and nome != fonte365.NOME
             conf = hora or propline.a_conferir(g, "spreads", l)
@@ -247,7 +260,7 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
                 x = odd_propria.mista(q(r, antes[0], l), o["home"], o["away"])
                 teto = cfg.get("ev_maximo", .15)
                 if hora:
-                    a, b = min(p, x), max(p, x)
+                    a, b = min(a, x), max(b, x)
                 elif cfg.get("el_sincronia", True):   # desligada em 29/12/2026: até 60 s ela cortava metade dos alertas e a odd não ficava mais firme (backtest/sincronia_el.py)
                     havia = propline.havia_valor(x, o["home"], teto), propline.havia_valor(1 - x, o["away"], teto)
             minimo_ = _minimo(cfg, dec)

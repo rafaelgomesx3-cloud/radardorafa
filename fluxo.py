@@ -84,9 +84,15 @@ def conta(jogo, dec, placar_, merc, selecao, casa, odd, hora_odd, ev_agora, ev_a
 def leitura365(sk, d):
     """Tudo o que veio numa consulta à bet365 (a liga inteira), para calibrar a conta depois (usuário, 30/12/2026: "vai gravando que sábado sentamos"). Nenhuma consulta a mais."""
     agora = _z(datetime.now(timezone.utc))
-    _gravar([{"tipo": "leitura365", "t": agora, "liga": sk, "casa": m["home"], "fora": m["away"], "visto": m.get("last_live_seen"), "servidor": d.get("server_time"),
+    _gravar([{"tipo": "leitura365", "t": agora, "liga": sk, "casa": m["home"], "fora": m["away"], "visto": m.get("last_live_seen"), "servidor": d.get("server_time"), "placar": m.get("score"), "relogio": m.get("clock"),
               "odds": [[q.get("line"), q.get("side"), q.get("handicap"), q.get("odds_dec"), bool(q.get("suspended"))] for q in m.get("quotes") or [] if q.get("group_id") == "112"]}
              for m in d.get("matches") or [] if m.get("in_play")])
+
+
+@_seguro
+def placar365(jogo, nosso, dela):
+    """A conta foi refeita com o placar da bet365, que estava à frente do nosso."""
+    _gravar([{"tipo": "placar365", "t": _z(datetime.now(timezone.utc)), "id": jogo, "nosso": nosso, "dela": dela}])
 
 
 @_seguro

@@ -110,6 +110,99 @@ class EL365(Limpo, el.Creditos):
         self.assertNotIn("2.35", json.dumps(p))
 
 
+def com_placar(d, placar, minuto=5, seg=54, **k):
+    d["matches"][0].update(score=placar, clock={"min": minuto, "sec": seg, "ticking": False, "ref": d["server_time"], **k})
+    return d
+
+
+class Placar(Limpo, unittest.TestCase):
+    """O placar da bet365 só entra quando está à frente do nosso; qualquer dúvida, vale o nosso."""
+    def setUp(self):
+        self.preparar()
+
+    def ve(self, placar, nosso=(42.0, 100, 98), cfg=True, passou=0, **k):
+        d = com_placar(resposta("POR Trail Blazers", "BKN Nets", "totals", 224.5, 1.9, 1.9, k.pop("idade", 4)), placar, **k)
+        fonte365._LIDO[NBA] = time.monotonic() - passou, d, None
+        return fonte365.frente({"movi_placar": cfg}, NBA, "Portland Trail Blazers", "Brooklyn Nets", *nosso, 12)
+
+    def test_a_frente(self):
+        self.assertEqual(self.ve("103-98", minuto=5, seg=30), (42.5, 103, 98))
+        self.assertEqual(self.ve("100-100", (35.9, 100, 98), minuto=11, seg=45), (36.25, 100, 100))      # virou o quarto antes do nosso
+        self.assertEqual(self.ve("103-98", minuto=9, seg=0), (42.0, 103, 98))                             # relógio que não encaixa: placar dela, minuto nosso
+        self.assertEqual(self.ve("103-98", minuto=None), (42.0, 103, 98))
+
+    def test_relogio_andando(self):
+        self.assertAlmostEqual(self.ve("103-98", minuto=5, seg=30, ticking=True, ref="2027-01-06T02:00:15Z")[0], 42.75)
+
+    def test_na_duvida_vale_o_nosso(self):
+        for p, k in (("100-98", {}), ("99-98", {}), ("98-103", {}), ("120-98", {}), ("", {}), (None, {}), ("x", {}), ("103-98", {"cfg": False}), ("103-98", {"passou": 70}), ("103-98", {"idade": 90})):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertIsNone(self.ve(p, **k), (p, k))
+
+
+class PlacarNBA(NBA365):
+    for _n in [x for x in dir(NBA365) if x.startswith("test_")]:
+        locals()[_n] = None
+
+    def com(self, pontos, minuto=5, seg=54, **k):
+        """Um alerta com o placar da bet365 `pontos` à frente do nosso, na casa e fora."""
+        import nba_creditos as n
+        visto, dentro = [], n._com_preco
+        def espia(cfg, e, d, c, f, *a, **kk):
+            visto.append((round(d, 2), c, f))
+            r = dentro(cfg, e, d, c, f, *a, **kk)
+            if len(visto) == 1 and self.d:
+                com_placar(self.d, f"{c + pontos[0]}-{f + pontos[1]}", minuto, seg)
+            return r
+        with mock.patch.object(n, "_com_preco", espia):
+            r = self.volta(42.1, **k)
+        return r, visto
+
+    def test_sem_placar_dela_o_under_sairia(self):
+        self.d = resposta("TOR Raptors", "DEN Nuggets", "totals", 228.5, 1.75, 2.08)
+        r, v = self.com((0, 0))
+        self.assertEqual(([p["selecao"] for p, _ in r], len(v)), (["Under 228.5"], 1))
+
+    def test_valor_falso_nao_sai(self):
+        self.d = resposta("TOR Raptors", "DEN Nuggets", "totals", 228.5, 1.75, 2.08)
+        r, v = self.com((2, 1))
+        self.assertEqual((r, v[1][1] - v[0][1], v[1][2] - v[0][2]), ([], 2, 1))
+
+    def test_nas_outras_casas_so_derruba(self):
+        """A odd da Unibet ainda não andou com a cesta: o placar novo sozinho não cria valor nela."""
+        self.d = resposta("TOR Raptors", "DEN Nuggets", "totals", 228.5, 1.75, 2.08)
+        r, v = self.com((2, 0))
+        self.assertEqual((r, len(v)), ([], 2))
+
+    def test_mensagem_com_o_placar_novo(self):
+        self.d = resposta("TOR Raptors", "DEN Nuggets", "totals", 226.5, 1.95, 1.87)
+        r, v = self.com((2, 0))
+        (p, msg), = r
+        c, f = v[-1][1:]
+        self.assertEqual((p["placar_alerta"], c - v[0][1]), (f"{c} x {f}", 2))
+        self.assertIn(f" {c}x{f} ", " ".join(t for t, _ in msg))
+        self.assertEqual(len(self.lidas), 1)                                   # nenhuma consulta a mais
+
+
+class PlacarEL(EL365):
+    test_handicap = None
+
+    def test_refaz_com_o_placar_dela(self):
+        self.preparar()
+        import el_vivo as e
+        dentro, visto = e._com_preco, []
+        def espia(cfg, j, d, c, f, *a):
+            visto.append((c, f))
+            r = dentro(cfg, j, d, c, f, *a)
+            com_placar(self.d, f"{visto[0][0]}-{visto[0][1] + 6}", 9, 50)
+            return r
+        self.odd, self.d = (2.12, 1.72), resposta("Real Madrid", "Dubai Basketball", "spreads", -4.5, 2.35, 1.62)
+        with mock.patch.object(e, "_com_preco", espia):
+            r = self.volta(30)
+        self.assertEqual((visto[1][1] - visto[0][1], len(visto), len(self.lidas)), (6, 2, 1))
+        self.assertNotIn("Real Madrid -4.5", [p["selecao"] for p, _ in r])     # com 6 pontos a mais do Dubai, o valor era falso
+
+
 class Gravacao(Limpo, unittest.TestCase):
     def test_guarda_a_liga_toda_no_privado(self):
         self.preparar()

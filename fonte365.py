@@ -21,6 +21,7 @@ JANELA = {("basketball_nba", "totals"): (23.98, 44.02), (movi.EL, "spreads"): (2
 FIM = 36                             # NBA: daqui em diante há consulta de rotina
 PASSO, SEM, ROTINA = 13, 45, 120     # segundos entre consultas: com valor à vista; sem preço de casa; de rotina
 SERVE, RELE = 20, 45                 # a mesma resposta serve aos outros jogos da volta, e à conferência final do placar
+PLACAR, SALTO = 60, 12               # o placar dela serve por até 60 s (à frente do nosso, é sempre mais novo); mais pontos que isto de diferença = erro
 _LIDO = {}                           # liga -> (relógio, resposta, hora)
 PERTO = -.02                         # valor nas outras casas a partir do qual vale perguntar
 SOBRA = 40                           # dos 36 min em diante, toda volta só enquanto sobrar mais que isto no dia
@@ -76,6 +77,52 @@ def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
     except Exception as ex:
         print(f"bet365 como fonte: {type(ex).__name__}", flush=True)       # sem detalhes: o log é público
         return []
+
+
+def frente(cfg, sk, casa, fora, dec, pc, pf, qm):
+    """(minutos, casa, visitante) do placar da bet365 quando ele está À FRENTE do nosso; senão None. Vem na mesma resposta da odd: nenhuma consulta a mais.
+    Medido na NBA em 29/12/2026: o nosso chega ~18 s depois do dela, e a linha já andou; com placar velho, metade do valor visto no handicap era falso (backtest/placar_atrasado.py)."""
+    try:
+        t, d, _ = _LIDO.get(sk, (-1e9, None, None))
+        if not cfg.get("movi_placar", False) or not d or time.monotonic() - t > PLACAR:
+            return None
+        j = next((m for m in d.get("matches") or [] if m.get("in_play") and movi._mesmo(sk, casa, m["home"]) and movi._mesmo(sk, fora, m["away"])), None)
+        if not j or not j.get("score") or not j.get("last_live_seen"):
+            return None
+        agora = movi._hora(d["server_time"])
+        if (agora - movi._hora(j["last_live_seen"])).total_seconds() > movi.VELHA:
+            return None
+        a, b = (int(x) for x in str(j["score"]).split("-"))
+        if a < pc or b < pf or not 0 < a + b - pc - pf <= SALTO:       # atrás, igual, com os times trocados ou longe demais: vale o nosso
+            return None
+        return _minuto(j.get("clock"), agora, dec, qm), a, b
+    except Exception as ex:
+        print(f"bet365, placar: {type(ex).__name__}", flush=True)
+        return None
+
+
+def _minuto(c, agora, dec, qm):
+    """O relógio dela diz quanto falta no quarto, sem dizer qual: vale o quarto que cai logo depois do nosso minuto. Se nenhum cai, fica o nosso minuto."""
+    try:
+        falta = c["min"] + c["sec"] / 60
+        if c.get("ticking") and c.get("ref"):
+            falta -= min(30, max(0, (agora - movi._hora(c["ref"])).total_seconds())) / 60
+        return next((x for x in (q * qm - max(0, falta) for q in range(1, 5)) if falta <= qm and dec <= x <= dec + 1.5), dec)
+    except (KeyError, TypeError, ValueError):
+        return dec
+
+
+def com_placar(cfg, sk, jogo, casa, fora, atual, qm, conta):
+    """conta(minutos, casa, visitante, velho) com o placar mais novo que houver: antes de fazer a conta e, se a consulta à bet365 saiu durante ela, de novo depois.
+    velho = o nosso placar, quando o dela está à frente: a odd das OUTRAS casas é mais velha que o placar dela, então o valor nelas tem de existir com os dois."""
+    novo = frente(cfg, sk, casa, fora, *atual, qm)
+    r = conta(*(novo or atual), atual if novo else None)
+    depois = frente(cfg, sk, casa, fora, *(novo or atual), qm)
+    if depois:
+        r = conta(*depois, atual)
+    if novo or depois:
+        fluxo.placar365(jogo, atual, depois or novo)
+    return r
 
 
 def anotar(jogo, merc, evs):

@@ -76,12 +76,23 @@ def _centro(cfg, e, merc, dec, pc, pf, pts=None):
     return r[0] - r[1] if r else None
 
 
-def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None, livre=True, so=None):
+def com_preco(cfg, e, dec, pc, pf, pts, *a, **k):
+    """_com_preco com o placar mais novo: o nosso ou o da bet365, quando ela está à frente."""
+    import fonte365
+
+    def conta(d, c, f, velho):
+        p = pts if (d, c, f) == (dec, pc, pf) else projetar(cfg, e["homeName"], e["awayName"], d, c, f) if d <= PONTOS[1] else None
+        return _com_preco(cfg, e, d, c, f, p, *a, velho=velho, **k) if p else (None, 0)
+
+    return fonte365.com_placar(cfg, SK, e["id"], e["homeName"], e["awayName"], (dec, pc, pf), QM, conta)
+
+
+def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None, livre=True, so=None, velho=None):
     """so = só esta seleção (a conferência final). ((aposta, mensagem) ou None, quantos preços novos de casa vieram)."""
     casa, fora, centro, ops, vistas = e["homeName"], e["awayName"], _centro(cfg, e, merc, dec, pc, pf, pts), [], 0
     if centro is None:
         return None, 0
-    tot = merc == "totals"
+    tot, centro_velho = merc == "totals", _centro(cfg, e, merc, *velho) if velho else None
     # Total: 5% (ok do usuário, 30/12/2026). 742 jogos, Unibet (backtest/preco_regra_no_ar.py): 4% 353 apostas +53,3 un (+3,5 entrando 30 s depois); 5% 320, +59,4 (+13,5). O handicap piora: segue em 4%.
     # LONGO PRAZO (usuário, 30/12/2026; backtest/preco_longo_prazo.py): antes dos 36 min, 8%. Valor pequeno e cedo gastava a única aposta do jogo num preço que não se segurava:
     # entrando 30 s depois, 173 apostas +11,5 un -> 146, +29,2; na hora, 363 +57,2 -> 340 +65,4. Melhor nas 4 fases da temporada; de 7% a 12% também melhora com atraso.
@@ -96,6 +107,9 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
         for l, o in g[merc].items():
             n, hora, (x, y) = chance(centro, l, dec), propline.atrasada(g, merc, l), (o[k] for k, _ in lados)
             a = b = p = odd_propria.mista(n, x, y)
+            if centro_velho is not None and nome != fonte365.NOME:
+                w = odd_propria.mista(chance(centro_velho, l, velho[0]), x, y)
+                a, b = min(p, w), max(p, w)
             havia = True, True
             vistas += not hora and nome != fonte365.NOME      # ela não tira a mensagem de "sem a odd da casa"
             conf = hora or propline.a_conferir(g, merc, l)
@@ -105,7 +119,7 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
                 z = odd_propria.mista(chance(c, l, antes[0]), x, y)
                 teto = cfg.get("ev_maximo", .15)
                 if hora:             # atrasada: a pior das duas contas; nova: basta que houvesse algum valor
-                    a, b = min(p, z), max(p, z)
+                    a, b = min(a, z), max(b, z)
                 else:
                     havia = propline.havia_valor(z, x, teto), propline.havia_valor(1 - z, y, teto)
             minimo_ = cfg.get("nba_ev_rolando", .04)     # no total, de 4 a 5% fica só anotado, para medir o corte
