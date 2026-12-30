@@ -50,6 +50,7 @@ import placa
 import posse
 import sincronia
 import revisao
+import segunda
 import sem_preco
 import sombra_espn
 import sombra_nba
@@ -2612,14 +2613,14 @@ def despachar(cfg, al, avisados):
     return enviadas
 
 
-def salvar_movi(mudou):
+def salvar_movi(mudou, campo="movi"):
     """Grava o que as consultas depois do envio disseram, sem mexer no resto da linha (o resultado pode ter entrado no meio)."""
     chave = lambda p: (p["evento_id"], p["mercado"], p["selecao"], p.get("detectada"))
-    novos = {chave(p): p["movi"] for p in mudou}
+    novos = {chave(p): p[campo] for p in mudou}
     for arq, gravar in ((PLAN_AV, salvar_av), (PLAN_SO, lambda x: PLAN_SO.write_text(json.dumps(x, ensure_ascii=False, indent=1), encoding="utf-8"))):
         plan = _ler(arq, []) if novos else []
         if any(chave(p) in novos for p in plan):
-            gravar([{**p, "movi": novos[chave(p)]} if chave(p) in novos else p for p in plan])
+            gravar([{**p, campo: novos[chave(p)]} if chave(p) in novos else p for p in plan])
 
 
 def tirar_cantos_regra_antiga():
@@ -2832,6 +2833,8 @@ def main(minutos):
             canto_confere.conferir(cfg, [x[0] for x in cantos])
         except Exception as ex:
             print(f"canto, conferência: {type(ex).__name__}", flush=True)
+        segunda.anotar(cfg, enviadas_volta)
+        salvar_movi(segunda.rodada(cfg, avisados), "segunda")  # handicap da NBA que não deu para pegar
         salvar_movi(movi.rodada(cfg))  # a 2ª consulta à bet365 do que ela não confirmou
         pinnodds.rodar(cfg, enviadas_volta)  # Pinnacle como referência dos alertas do basquete: só anota
         caca.rodar(cfg)  # NBA: a bet365 concorda com o valor que as outras casas mostram? Só anota

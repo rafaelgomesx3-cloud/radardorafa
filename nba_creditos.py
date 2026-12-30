@@ -38,6 +38,7 @@ _ODDS = {"t": -1e9, "jogos": []}
 _LIDAS = {}                         # (jogo, marca) -> leituras feitas
 _FIM = set()
 _LOG = set()
+VALE = [None]                       # segundos entre consultas à PropLine nesta volta, para a segunda chance (segunda.py)
 VIVOS = []                          # jogos desta volta, para a caça ao valor (caca.py)
 
 
@@ -250,6 +251,7 @@ def checar(cfg, avisados, por_jogo=None):
     VIVOS[:] = vivos
     passo = cota_propline.nba(fontes._nba(), {v[0]["id"]: v[1] for v in vivos}, (HANDICAP[0], RETA, PONTOS[1])) if vivos else None   # divide as 1.000 do dia (cota_propline.py)
     vale = passo and passo[1 if any(RETA <= v[1] <= PONTOS[1] for v in vivos) else 0]
+    VALE[0] = vale
     for e, dec, pc, pf in vivos:
         chave, i, livre = f"nba|{e['id']}|credito", e["id"], bool(passo) and propline.ativa()   # sem a PropLine, valem as MARCAS com os créditos da The Odds API
         if (por_jogo or {}).get(i, 0) >= int(cfg.get("basquete_max_jogo", 2)) or i in _FIM or not HANDICAP[0] - .02 <= dec <= HANDICAP[1]:
