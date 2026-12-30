@@ -5996,5 +5996,62 @@
    "avisou": true
   },
   "extra": false
+ },
+ {
+  "detectada": "2026-12-30T21:15:36.211151+00:00",
+  "inicio": "2026-12-30T19:45:00Z",
+  "esporte": "Futebol",
+  "liga": "Premiership (Escócia)",
+  "sport_key": "soccer_spl",
+  "evento_id": "k1556749",
+  "jogo": "Dundee Utd x Celtic",
+  "casa_time": "Dundee Utd",
+  "fora_time": "Celtic",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 3.5",
+  "casa": "bet365",
+  "odd": 1.533,
+  "odd_justa": 1.562,
+  "ev": -0.0184,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 70,
+  "placar_alerta": "1 x 2",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Dundee Utd: 0 chutes, 0 no gol, 0 escanteios | Celtic: 4 chutes, 2 no gol, 2 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 2.0,
+   "cantos": 2.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    84.0,
+    16.0
+   ],
+   "gol": [
+    0,
+    2.0
+   ],
+   "chutes": [
+    0,
+    4.0
+   ],
+   "posse_jogo": [
+    48.0,
+    52.0
+   ]
+  },
+  "limite_metodo": true,
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
+  "chance_propria": 0.6603,
+  "extra": false
  }
 ]
