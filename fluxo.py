@@ -75,3 +75,10 @@ def conta(jogo, dec, placar_, merc, selecao, casa, odd, hora_odd, ev_agora, ev_a
     agora = datetime.now(timezone.utc)
     _gravar([{"tipo": "conta", "t": _z(agora), "id": str(jogo), "min": round(dec, 2), "placar": list(placar_), "merc": merc, "selecao": selecao, "casa": casa, "odd": odd,
               "idade": round((agora - hora_odd).total_seconds()) if hora_odd else None, "ev": round(ev_agora, 4), "ev_antes": None if ev_antes is None else round(ev_antes, 4), "fez": fez}])
+
+
+@_seguro
+def bet365(linha, vez, preco, valor):
+    """Consulta de confirmação do alerta (movi.py): o preço da bet365 fica só aqui, no privado."""
+    _gravar([{"tipo": "bet365", "t": _z(datetime.now(timezone.utc)), "id": linha["evento_id"], "merc": linha["mercado"], "selecao": linha["selecao"], "casa": linha["casa"], "odd": linha["odd"],
+              "vez": vez, "preco": preco, "valor": None if valor is None else round(valor, 4)}])

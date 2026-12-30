@@ -77,6 +77,7 @@ jobs:
           AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
           PROPLINE_KEY: ${{ secrets.PROPLINE_KEY }}
+          MOVIODDS_KEY: ${{ secrets.MOVIODDS_KEY }}   # bet365, só para confirmar o alerta da NBA (movi.py)
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}   # futebol (modelo de 30/12, com fontes_diretas = false)
           BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}   # resultados da NBA
           SPORTSAPI_KEY: ${{ secrets.SPORTSAPI_KEY }}   # estatísticas do futebol ao vivo (só com stats_fonte = sportsapi)

@@ -40,6 +40,7 @@ import prioridade
 import fotos_cantos
 import odd_propria
 import linha_baixa
+import movi
 import odd_alta
 import relogio
 import pausa as pausa_robos
@@ -2583,6 +2584,7 @@ def despachar(cfg, al, avisados):
             if linhas:
                 linhas = list(linhas) + [(bot.aviso_contra_pre(linha, contra), False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
+            linhas = movi.confirmar(cfg, linha, linhas)   # NBA: a bet365 confirma? Só avisa, não segura
             bot.enviar(cfg, linhas, push=4)
         if linha.get("esporte") == "Futebol":
             prioridade.marcar(linha, plan)
