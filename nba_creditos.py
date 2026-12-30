@@ -219,11 +219,12 @@ def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
     # Unibet 26% -> 49%, Pinnacle 30% -> 44% (backtest/time_parado.py). Não gasta a vez do jogo: cada volta refaz a conta.
     if propline.parado_ha(e["id"]) < cfg.get("nba_relogio_parado", 0):
         return False
+    import pinnodds
     for _, g in el_vivo.precos(e["homeName"], e["awayName"], False, _ODDS, SK, "totals", NOME, None, vale) if propline.ativa() else ():
         novo = {m: {l: o for l, o in g[m].items() if not propline.atrasada(g, m, l)} for m in ("totals", "spreads")}
         if novo["totals"] and novo["spreads"]:
             of = {"totals": {l: {"Over": o["over"], "Under": o["under"]} for l, o in novo["totals"].items()}, "spreads": novo["spreads"]}
-            return aovivo_nba._time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, pts, TOT, _quando(dec), sem_preco.enviar)
+            return aovivo_nba._time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, pts, TOT, _quando(dec), lambda cfg_, reg, msg: pinnodds.pontos_do_time(cfg_, reg, msg, dec))
     return False
 
 

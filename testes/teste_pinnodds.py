@@ -270,6 +270,53 @@ class Junto(Pinn):
             x.join(5)
         self.assertEqual((self.volta(), len(self.alertas()), self.lidas), (1, 1, 1))                         # anotada na volta seguinte, sem repetir a consulta
 
+    def alerta(self, cfg=None, **k):
+        linha = {**L, **k}
+        with mock.patch.object(movi, "_chave", lambda: "x"), mock.patch.object(movi, "_olhar", lambda *a: (True, .05)):
+            return linha, movi.confirmar({**J, "pinn_alerta": True} if cfg is None else cfg, linha, [("alerta", True)])
+
+    def test_opina_no_alerta(self):
+        linha, msg = self.alerta()
+        self.assertEqual(([t for t, _ in msg][1:], linha["pinn"]), (["✅ A bet365 confirma o valor", "✅ A Pinnacle confirma o valor"], {"confirma": True}))
+        self.assertEqual((self.volta(1, [L]), self.lidas, len(self.alertas()), coletor._SAUDE[p.NOME]["ok"]), (1, 1, 1, 1))       # a anotação usa a mesma resposta
+        self.t, self.resp = self.t + 100, (quadro(252.5), "fresh", "0")
+        linha, msg = self.alerta()
+        self.assertEqual((msg[-1][0], linha["pinn"]["confirma"], len(msg)), ("⚠️ A Pinnacle não confirma o valor", False, 3))      # avisa, não barra
+
+    def test_sem_opiniao_o_alerta_sai_igual(self):
+        for resp in ((quadro(casa="Utah Jazz"), "fresh", "0"), (quadro(), "stale", None), (quadro(status="closed"), "fresh", "0"), OSError("fora")):
+            self.t += 100
+            self.resp = resp
+            p._PAR.clear()
+            with contextlib.redirect_stdout(io.StringIO()):
+                linha, msg = self.alerta()
+            self.assertEqual((len(msg), "pinn" in linha), (2, False), resp)
+        self.t += 100
+        p._PAR.clear()
+        linha, msg = self.alerta(J)
+        self.assertEqual((len(msg), "pinn" in linha), (2, False))                                            # desligada: só anota
+
+    def test_pontos_de_um_time_no_alerta(self):
+        import sem_preco
+        lado = lambda l: {str(l): {"points": l, "over": 1.9, "under": 1.9}}
+        for linha_dela, quer in ((120.5, "✅ A Pinnacle confirma o valor"), (112.5, "⚠️ A Pinnacle não confirma o valor"), (None, None)):
+            q = quadro()
+            if linha_dela:
+                q["events"][0]["periods"]["num_0"]["team_totals"] = {"home": lado(linha_dela), "away": lado(100.5)}
+            self.t, self.resp, saiu = self.t + 100, (q, "fresh", "0"), []
+            p._PAR.clear()
+            reg = {"casa_time": E["homeName"], "fora_time": E["awayName"], "selecao": f"{E['homeName']} Over 116.5", "odd_minima": 1.7}
+            with mock.patch.object(sem_preco, "enviar", lambda cfg, r, m: saiu.append(m) or True):
+                self.assertTrue(p.pontos_do_time({**J, "pinn_alerta": True}, reg, [("alerta", True)], 38))
+            self.assertEqual([t for t, _ in saiu[0]][1:], [quer] if quer else [])          # sem a opinião, o alerta sai igual
+
+    def test_lenta_segura_no_maximo_um_segundo(self):
+        self.lenta()
+        ini = time.perf_counter()
+        linha, msg = self.alerta()
+        self.assertTrue(.9 < time.perf_counter() - ini < 2)
+        self.assertEqual((len(msg), "pinn" in linha), (2, False))
+
     def test_nunca_respondeu(self):
         self.lenta()
         p.junto(J, True)

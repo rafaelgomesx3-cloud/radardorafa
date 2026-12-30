@@ -250,6 +250,16 @@ def _vale(cfg, linha):
 
 
 def confirmar(cfg, linha, linhas):
+    """A mensagem com o que a bet365 (ou as outras casas) e a Pinnacle acham do valor."""
+    if not _vale(cfg, linha):
+        return linhas
+    import pinnodds
+    out = _confirmar(cfg, linha, linhas)
+    p = pinnodds.opinar(cfg, linha)
+    return [*out, p] if p else out
+
+
+def _confirmar(cfg, linha, linhas):
     """A mensagem com o aviso da bet365 (ou das outras casas). Marca linha["movi"]. Um erro aqui nunca segura o alerta."""
     if not _vale(cfg, linha):
         return linhas

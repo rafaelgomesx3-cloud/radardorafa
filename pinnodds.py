@@ -6,18 +6,21 @@ Onde gasta: (1) em cada alerta da NBA e da EuroLeague, logo depois do envio e de
 para medir na calibragem quem erra menos: a Pinnacle daqui, a da PropLine (~28 s), a bet365 ou a nossa conta. Sem a chave PINNODDS_KEY não faz nada.
 JUNTO COM A BET365 (usuário, 30/12/2026: "sincronização do moviodds e a pinnodds"; config "pinn_junto"): a consulta sai no mesmo instante da consulta à bet365, em paralelo, para as
 duas odds serem do mesmo momento do jogo. Não deixa nenhuma mais nova e não gasta a mais. Ninguém espera por ela: o alerta sai igual, e a resposta é anotada no fim da volta.
+NO ALERTA (usuário, 30/12/2026: "a pinnodds já põe pra trabalhar"; config "pinn_alerta"): diz na mensagem se a Pinnacle confirma o valor. Só opina: não barra nem cria alerta, e
+o alerta espera por ela no máximo ESPERA segundos depois da resposta da bet365.
 DEMONSTRAÇÃO de 3 dias, sem o limite de 100, liberada à mão por eles (usuário: "são 3 dias de full demo", "depois limita-se a requisições"): config "pinn_demo_ate" com a hora em que ela
 acaba (UTC). Até lá lê a cada volta do monitor; depois volta sozinho às 100 por dia. Desligar: "pinn_sombra": false.
 PINNAPI (pinnapi.com, chave grátis criada por ele em 31/12/2026): mesmo formato, 150 consultas por dia. Com a chave PINNAPI_KEY ele ENTRA NO LUGAR do pinnodds.com; as cotas não se somam.
 RODADA CHEIA ("consulta inteligente, que mesmo com rodada cheia cubra toda rodada"): a rotina gasta mais na reta final e espaça o resto; faltando cota, espaça tudo por igual até o último jogo.
 ONDE FALTA ODD ("atuar nos mercados carentes de odd"): a rotina só sai (1) na reta final, onde ela é a única com a linha de PONTOS DE UM TIME (gravada como "time_casa" e "time_fora");
-(2) antes dela, só sem a PropLine, quando o handicap fica sem odd nenhuma; (3) na janela da EuroLeague. Continua só anotando."""
+(2) antes dela, só sem a PropLine, quando o handicap fica sem odd nenhuma; (3) na janela da EuroLeague. A opinião sai também no alerta de pontos de um time (pontos_do_time)."""
 import json
 import os
 import threading
 import time
 import urllib.request
 from datetime import datetime
+from statistics import NormalDist
 
 import coletor
 import fluxo
@@ -33,6 +36,7 @@ RETA, FINAL = 36, 90                 # minuto da NBA em que começa a reta final
 BASE = 420, 135                      # segundos garantidos até o último jogo (fora da reta, na reta): 12 jogos em 7 horários = 148 e 176 min de relógio, 99 consultas das 100 de rotina
 DEMO_DIA, DEMO_GERAL = 5000, 15      # na demonstração: teto nosso por dia, e uma consulta por volta (~18 s)
 _EST = {"ate": 0.0, "t": -1e9}
+ESPERA = 1.0
 CARONA, SERVE, DESISTE = 60, 20, 12   # segundos: quanto a rotina espera por uma consulta à bet365; a mesma resposta serve aos alertas da volta; sem resposta até aqui, falhou
 POUCAS = 10                          # restando isto no dia, a 2ª consulta do alerta não sai: fica para a 1ª dos próximos
 _FILA = []                           # [aposta, relógio do envio, vez]
@@ -135,9 +139,55 @@ def junto(cfg, alerta):
         usadas(1)
         _EST["t"] = t
         x = _PAR["x"] = {"t": t, "vivos": vivos}
-        threading.Thread(target=_buscar, args=(x,), daemon=True).start()
+        x["linha"] = threading.Thread(target=_buscar, args=(x,), daemon=True)
+        x["linha"].start()
     except Exception as ex:
         print(f"{NOME}: {type(ex).__name__}", flush=True)
+
+
+def opinar(cfg, linha):
+    """A linha da mensagem com a opinião da Pinnacle, ou None: não respondeu a tempo, não tem o jogo ou o quadro está velho. Marca linha["pinn"] para medir depois."""
+    try:
+        x = _PAR.get("x")
+        if not cfg.get("pinn_alerta", False) or not x or time.monotonic() - x["t"] >= SERVE:
+            return None
+        x["linha"].join(ESPERA)
+        j = _achar(_tratar(x) or [], linha["casa_time"], linha["fora_time"]) if "em" in x else None
+        c = j and j[1].get(linha["mercado"])
+        if not c:
+            return None
+        real = fonte_real(linha)
+        ok = movi.valor(movi.centro(c, real), real) >= cfg.get("movi_minimo", .03)
+        linha["pinn"] = {"confirma": ok}               # sem o número: a planilha é pública
+        return ("✅ A Pinnacle confirma o valor" if ok else "⚠️ A Pinnacle não confirma o valor", False)
+    except Exception as ex:
+        print(f"{NOME}, no alerta: {type(ex).__name__}", flush=True)
+        return None
+
+
+def pontos_do_time(cfg, reg, msg, dec):
+    """Alerta de PONTOS DE UM TIME (sai sem a odd da casa, com a mínima): a Pinnacle é a única com essa linha ao vivo, então diz se a odd mínima vale por ela. Só opina. Depois envia como sempre."""
+    import sem_preco
+    try:
+        if cfg.get("pinn_alerta", False):
+            junto(cfg, True)
+            x = _PAR.get("x")
+            if x and time.monotonic() - x["t"] < SERVE:
+                x["linha"].join(ESPERA)
+            j = _achar(_tratar(x) or [], reg["casa_time"], reg["fora_time"]) if x and "em" in x else None
+            nome, linha = reg["selecao"].rsplit(" Over ", 1)
+            c = j and j[1].get("time_casa" if nome == reg["casa_time"] else "time_fora")
+            if c:
+                import odd_propria
+                q = 4 * dec / nba_creditos.TOT
+                over = (1 / c[1]) / (1 / c[1] + 1 / c[2])
+                centro = c[0] + odd_propria.margem("time", q) * NormalDist().inv_cdf(over)
+                ok = odd_propria.chance_basquete("time", centro, float(linha), q) * reg["odd_minima"] >= 1
+                reg["pinn"] = {"confirma": ok}
+                msg = [*msg, ("✅ A Pinnacle confirma o valor" if ok else "⚠️ A Pinnacle não confirma o valor", False)]
+    except Exception as ex:
+        print(f"{NOME}, pontos do time: {type(ex).__name__}", flush=True)
+    return sem_preco.enviar(cfg, reg, msg)
 
 
 def ler(guarda, dia):
@@ -151,6 +201,13 @@ def ler(guarda, dia):
 
 
 def _tratar(x):
+    """O quadro da resposta, lido uma vez só (o alerta e a anotação usam o mesmo)."""
+    if "js" not in x:
+        x["js"] = _quadro(x)
+    return x["js"]
+
+
+def _quadro(x):
     s = coletor._SAUDE.setdefault(NOME, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
     if "r" in x:
         d, estado, idade = x["r"]
@@ -217,7 +274,7 @@ def rodar(cfg, enviadas=()):
         if par:                                                                # saiu junto com a da bet365
             del _PAR["x"]
             prontos = [x for x in _FILA if (par["t"] - x[1] >= DEPOIS if x[2] > 1 else x[1] - par["t"] < CARONA)]
-            js, vivos, lido = _tratar(dict(par)), par["vivos"], par.get("em")
+            js, vivos, lido = _tratar(par), par["vivos"], par.get("em")
         else:
             prontos = [x for x in _FILA if x[2] == 1 or t - x[1] >= DEPOIS]
             vivos = _vivos() if prontos or t - _EST["t"] >= (DEMO_GERAL if livre else _geral() + CARONA * bool(cfg.get("pinn_junto", False))) else []
