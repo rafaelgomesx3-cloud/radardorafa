@@ -4193,7 +4193,7 @@
   "extra": false,
   "odd_fech": 5.271,
   "clv": 0.0909,
-  "fech_min_antes": 6,
+  "fech_min_antes": 1,
   "clv_estimado": false
  },
  {
@@ -4273,7 +4273,11 @@
   "preco_pin": "copia",
   "stake_kelly": 73.58,
   "stake_pct": 0.0074,
-  "extra": false
+  "extra": false,
+  "odd_fech": 2.125,
+  "clv": 0.0447,
+  "fech_min_antes": 11,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1556748",
@@ -4312,7 +4316,11 @@
   "preco_pin": "copia",
   "stake_kelly": 83.9,
   "stake_pct": 0.0084,
-  "extra": true
+  "extra": true,
+  "odd_fech": 1.895,
+  "clv": 0.0449,
+  "fech_min_antes": 11,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1557541",
@@ -4354,7 +4362,7 @@
   "extra": false,
   "odd_fech": 1.498,
   "clv": 0.0214,
-  "fech_min_antes": 6,
+  "fech_min_antes": 1,
   "clv_estimado": false
  },
  {
