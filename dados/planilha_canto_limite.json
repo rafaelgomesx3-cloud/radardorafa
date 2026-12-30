@@ -233,5 +233,40 @@
    "briga contra o rebaixamento"
   ],
   "cantos": 10
+ },
+ {
+  "detectada": "2026-12-30T21:53:38+00:00",
+  "inicio": "2026-12-30T20:15:00Z",
+  "esporte": "Futebol",
+  "liga": "Primeira Liga",
+  "sport_key": "soccer_portugal_primeira_liga",
+  "evento_id": "k1575583",
+  "jogo": "Estoril x Alverca",
+  "casa_time": "Estoril",
+  "fora_time": "Alverca",
+  "mercado": "canto_limite",
+  "tempo": "FT",
+  "selecao": "Over 9.5",
+  "linha": 9.5,
+  "odd": 1.89,
+  "odd_justa": 1.236,
+  "prob": 0.809,
+  "ev": 0.529,
+  "motivo": "tempo que falta",
+  "minuto": 79,
+  "acrescimo": null,
+  "acrescimo_tipo": null,
+  "acrescimo_estimado": 4.3,
+  "boa": false,
+  "ev_alto": true,
+  "placar_alerta": "1 x 1",
+  "resultado": "pendente",
+  "lucro_unidade": 0.0,
+  "odd_origem": "atraso",
+  "odd_lida": 1.875,
+  "contexto": [
+   "briga contra o rebaixamento",
+   "sem narração, estimado menos de 5,5"
+  ]
  }
 ]
