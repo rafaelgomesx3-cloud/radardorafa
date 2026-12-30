@@ -229,6 +229,8 @@ def confirmar(cfg, linha, linhas):
         return linhas
     vs, minimo, fonte = [], cfg.get("movi_minimo", .03), "bet365"
     try:
+        import pinnodds
+        pinnodds.junto(cfg, True)         # a Pinnacle no mesmo instante, em paralelo: ninguém espera por ela
         if linha.get("odd_minima"):       # a própria bet365 gerou: quem confere são as outras casas; aqui só o que é de graça, para não atrasar
             import fonte365
             vs, fonte = [_gratis(fonte365.real(linha))], "outras casas"

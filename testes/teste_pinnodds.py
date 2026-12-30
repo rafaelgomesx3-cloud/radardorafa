@@ -5,6 +5,8 @@ import io
 import json
 import os
 import tempfile
+import threading
+import time
 import unittest
 import urllib.error
 from datetime import datetime, timezone
@@ -36,6 +38,7 @@ class Pinn(unittest.TestCase):
         self.t, self.regs, self.lidas, self.resp, self.agora = 1000.0, [], 0, (quadro(), "fresh", "2000"), datetime(2026, 12, 31, 1, 0, tzinfo=timezone.utc)
         p._EST.update(ate=0.0, t=-1e9)
         p._FILA.clear()
+        p._PAR.clear()
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
         for m in (mock.patch.object(movi, "ARQ", Path(d.name) / "c.json"), mock.patch.object(movi, "_agora", lambda: self.agora), mock.patch.dict(os.environ, {"PINNODDS_KEY": "segredo", "LINHAS_PASTA": "x"}),
@@ -119,6 +122,96 @@ class Pinn(unittest.TestCase):
         self.assertEqual(self.alertas()[0]["odd"], 1.99)                       # a conta usa a odd de verdade
         self.assertNotIn("1.99", movi.ARQ.read_text(encoding="utf-8"))
         self.assertEqual(json.loads(movi.ARQ.read_text(encoding="utf-8"))["pinn"], {"dia": "2026-12-31", "n": 1})
+
+
+J = {**CFG, "pinn_junto": True, "movi_confirma": True, "movi_fonte": True}
+
+
+class Junto(Pinn):
+    """As mesmas regras valem com a sincronização ligada (os testes de cima rodam de novo), e as dela."""
+    def volta(self, passa=18, enviadas=(), cfg=None):
+        return super().volta(passa, enviadas, {**CFG, "pinn_junto": True} if cfg is None else cfg)
+
+    def test_rotina_e_janela(self):
+        self.assertEqual([self.volta(), self.volta(230), self.volta(80)], [1, 0, 1])                         # espera até 1 min por uma carona; sem ela, vai sozinha
+
+    def par(self, alerta=True, cfg=J):
+        p.junto(cfg, alerta)
+        for x in [y for y in threading.enumerate() if y is not threading.main_thread()]:
+            x.join(5)
+
+    def test_uma_consulta_so_e_com_a_hora_certa(self):
+        self.par()
+        self.par()                                                                                         # segundo alerta na mesma volta: a mesma resposta
+        self.agora = datetime(2026, 12, 31, 1, 0, 9, tzinfo=timezone.utc)                                    # anotada 9 s depois
+        self.assertEqual((self.volta(9, [L, {**L, "selecao": "Under 249.5"}]), self.lidas, p.usadas()), (1, 1, 1))
+        a = self.alertas()
+        self.assertEqual([(r["vez"], r["junto"], r["lido"]) for r in a], [(1, True, "2026-12-31T01:00:00.000Z")] * 2)
+        self.assertEqual([r["min"] for r in self.regs if r["tipo"] == "pinn"], [36.0, 36.0])
+        self.assertEqual((self.volta(), self.volta(60), self.lidas), (0, 1, 2))                              # a 2ª, pouco mais de 1 min depois
+        self.assertEqual([(r["vez"], r["junto"]) for r in self.alertas()[2:]], [(2, False)] * 2)
+
+    def test_rotina_pega_carona(self):
+        self.par(False)
+        self.assertEqual((self.volta(1), self.lidas), (1, 1))
+        self.t += 200
+        self.par(False)
+        self.assertEqual(self.lidas, 1)                                                                    # ainda não deu a hora
+        self.t += 40
+        self.par(False)
+        self.assertEqual((self.volta(1), self.lidas), (1, 2))
+        p.usadas(p.DIA - p.ALERTAS)
+        self.t += 500
+        self.par(False)
+        self.assertEqual(self.lidas, 2)                                                                    # a parte dos alertas é só deles
+        self.par()
+        self.assertEqual(self.lidas, 3)
+
+    def lenta(self):
+        solta = threading.Event()
+        self.addCleanup(solta.set)
+        m = mock.patch.object(p, "_abrir", lambda: (solta.wait(5), self.abrir())[1])
+        m.start()
+        self.addCleanup(m.stop)
+        return solta
+
+    def test_alerta_nao_espera(self):
+        solta, ini = self.lenta(), time.perf_counter()
+        with mock.patch.object(movi, "_chave", lambda: "x"), mock.patch.object(movi, "_olhar", lambda *a: (True, .05)):
+            msg = movi.confirmar(J, {**L}, [("alerta", True)])
+        self.assertLess(time.perf_counter() - ini, 1)
+        self.assertEqual((len(msg), self.lidas), (2, 0))                                                    # saiu inteiro, com a Pinnacle ainda sem responder
+        self.assertEqual((self.volta(1, [L]), self.alertas()), (0, []))
+        solta.set()
+        for x in [y for y in threading.enumerate() if y is not threading.main_thread()]:
+            x.join(5)
+        self.assertEqual((self.volta(), len(self.alertas()), self.lidas), (1, 1, 1))                         # anotada na volta seguinte, sem repetir a consulta
+
+    def test_nunca_respondeu(self):
+        self.lenta()
+        p.junto(J, True)
+        self.assertEqual([self.volta(1, [L]), self.volta(18), self.volta(18)], [0, 0, 0])
+        self.assertEqual((coletor._SAUDE[p.NOME]["falhas"], p._PAR, p.usadas()), (1, {}, 1))                 # desiste e descansa 1 min
+
+    def test_erro_em_paralelo(self):
+        self.resp, saida = urllib.error.HTTPError("https://x?key=segredo", 429, "não", {}, None), io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            self.par()
+            self.assertEqual(self.volta(1, [L]), 0)
+            self.t += 100
+            self.par()
+        self.assertEqual((self.lidas, "segredo" in saida.getvalue()), (1, False))
+
+    def test_a_bet365_como_fonte_leva_a_pinnacle(self):
+        import fonte365
+        with mock.patch.dict(fonte365._LIDO, {}, clear=True), mock.patch.object(movi, "_chave", lambda: "x"), mock.patch.object(movi, "_ler", lambda *a, **k: None):
+            fonte365.precos(J, "basketball_nba", 1, E["homeName"], E["awayName"], "totals", 40, .01)
+        self.assertIn("x", p._PAR)
+
+    def test_desligada(self):
+        for cfg in ({**J, "pinn_junto": False}, {**J, "pinn_sombra": False}):
+            self.par(cfg=cfg)
+        self.assertEqual((self.lidas, p._PAR), (0, {}))
 
 
 if __name__ == "__main__":

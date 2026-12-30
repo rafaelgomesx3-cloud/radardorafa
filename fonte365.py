@@ -46,6 +46,8 @@ def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
                 cada = SEM if melhor is None and (fim or sk == movi.EL) else ROTINA if fim or sk == movi.EL else 1e9
             if t - ult < cada or not movi.sobra(sk):
                 return []
+            import pinnodds
+            pinnodds.junto(cfg, False)    # se já deu a hora da consulta de rotina à Pinnacle, ela sai junto
             d, hora = movi._ler(sk, caca=True), movi._agora()
             _LIDO[sk] = t, d, hora
             if d is None:

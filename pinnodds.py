@@ -4,10 +4,13 @@ a mesma fonte do site da Pinnacle, então pode sair do ar ou nunca confirmar a v
 
 Onde gasta: (1) em cada alerta da NBA e da EuroLeague, logo depois do envio e de novo 1 a 3 min depois (o mesmo bilhete ainda vale?); (2) a sobra, a cada 4 min com jogo na janela,
 para medir na calibragem quem erra menos: a Pinnacle daqui, a da PropLine (~28 s), a bet365 ou a nossa conta. Sem a chave PINNODDS_KEY não faz nada.
+JUNTO COM A BET365 (usuário, 30/12/2026: "sincronização do moviodds e a pinnodds"; config "pinn_junto"): a consulta sai no mesmo instante da consulta à bet365, em paralelo, para as
+duas odds serem do mesmo momento do jogo. Não deixa nenhuma mais nova e não gasta a mais. Ninguém espera por ela: o alerta sai igual, e a resposta é anotada no fim da volta.
 DEMONSTRAÇÃO de 3 dias, sem o limite de 100, liberada à mão por eles (usuário: "são 3 dias de full demo", "depois limita-se a requisições"): config "pinn_demo_ate" com a hora em que ela
 acaba (UTC). Até lá lê a cada volta do monitor; depois volta sozinho às 100 por dia. Desligar: "pinn_sombra": false."""
 import json
 import os
+import threading
 import time
 import urllib.request
 from datetime import datetime
@@ -23,7 +26,9 @@ DIA, ALERTAS = 95, 45                # consultas por dia deles (a folga cobre qu
 DEPOIS, GERAL, VELHA = 75, 240, 60   # segundos: do alerta à 2ª consulta; entre as de rotina; idade do quadro acima da qual eles mesmos mandam não usar
 DEMO_DIA, DEMO_GERAL = 5000, 15      # na demonstração: teto nosso por dia, e uma consulta por volta (~18 s)
 _EST = {"ate": 0.0, "t": -1e9}
+CARONA, SERVE, DESISTE = 60, 20, 12   # segundos: quanto a rotina espera por uma consulta à bet365; a mesma resposta serve aos alertas da volta; sem resposta até aqui, falhou
 _FILA = []                           # [aposta, relógio do envio, vez]
+_PAR = {}                            # "x": a consulta que saiu junto com a da bet365 e ainda não foi anotada
 MERC = {"totals": ("over", "under"), "spreads": ("home", "away")}
 
 
@@ -55,16 +60,55 @@ def demo(cfg):
         return False
 
 
+def _pode(guarda, dia):
+    return bool(_chave()) and time.monotonic() >= _EST["ate"] and usadas() < dia - guarda
+
+
+def _buscar(x):
+    """Só a rede: é a única parte que roda em paralelo. "em" é gravado por último e quer dizer "terminou"."""
+    try:
+        x["r"] = _abrir()
+    except Exception as ex:
+        x["erro"] = ex
+    x["em"] = movi._agora()
+
+
+def junto(cfg, alerta):
+    """Chamado logo antes de uma consulta à bet365: a da Pinnacle sai agora, em paralelo, e volta na hora. alerta = tem a parte guardada; senão é a de rotina, só se já deu a hora dela."""
+    try:
+        if not cfg.get("pinn_junto", False) or not cfg.get("pinn_sombra", False) or not os.environ.get("LINHAS_PASTA"):
+            return
+        t, x, livre = time.monotonic(), _PAR.get("x"), demo(cfg)
+        if x and t - x["t"] < SERVE or not alerta and t - _EST["t"] < (DEMO_GERAL if livre else GERAL) or not _pode(0 if alerta else ALERTAS, DEMO_DIA if livre else DIA):
+            return
+        vivos = _vivos()
+        if not alerta and not vivos:
+            return
+        usadas(1)
+        _EST["t"] = t
+        x = _PAR["x"] = {"t": t, "vivos": vivos}
+        threading.Thread(target=_buscar, args=(x,), daemon=True).start()
+    except Exception as ex:
+        print(f"{NOME}: {type(ex).__name__}", flush=True)
+
+
 def ler(guarda=0, dia=DIA):
     """[(jogo, {mercado: [linha, odd, odd]}, segundos desde a última mudança)] ou None. A chave vai no cabeçalho e nunca aparece no log."""
-    if not _chave() or time.monotonic() < _EST["ate"] or usadas() >= dia - guarda:
+    if not _pode(guarda, dia):
         return None
-    s = coletor._SAUDE.setdefault(NOME, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
     usadas(1)
-    try:
-        d, estado, idade = _abrir()
+    x = {}
+    _buscar(x)
+    return _tratar(x)
+
+
+def _tratar(x):
+    s = coletor._SAUDE.setdefault(NOME, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
+    if "r" in x:
+        d, estado, idade = x["r"]
         s["ok"] += 1
-    except Exception as ex:
+    else:
+        ex = x.get("erro") or TimeoutError()
         cod = getattr(ex, "code", None)
         s["recusas" if cod in (401, 403, 429) else "falhas"] += 1
         _EST["ate"] = time.monotonic() + (1800 if cod in (401, 403, 429) else 60)
@@ -72,7 +116,7 @@ def ler(guarda=0, dia=DIA):
         return None
     if estado != "fresh" or idade is not None and int(idade) > VELHA * 1000:
         return []
-    out, agora = [], movi._agora().timestamp()
+    out, agora = [], x["em"].timestamp()
     for j in d.get("events") or []:
         p = (j.get("periods") or {}).get("num_0") or {}
         if p.get("status") != "open" or j.get("special") or j.get("event_type") != "live":
@@ -86,12 +130,12 @@ def _achar(js, casa, fora):
     return next((x for x in js if analista.casar(casa, [x[0]["home"]], .6) and analista.casar(fora, [x[0]["away"]], .6)), None)
 
 
-def _anotar(js, vivos):
-    """O preço de todos os jogos nossos que vieram na consulta."""
+def _anotar(js, vivos, lido):
+    """O preço de todos os jogos nossos que vieram na consulta. lido = hora da resposta (a da gravação pode ser segundos depois)."""
     regs = []
     for i, casa, fora, dec, pc, pf in vivos:
         x = _achar(js, casa, fora)
-        regs += [{"tipo": "pinn", "id": str(i), "min": round(dec, 2), "placar": [pc, pf], "merc": m, "linha": p[0], "odds": p[1:], "mudou": x[2]} for m, p in (x[1] if x else {}).items()]
+        regs += [{"tipo": "pinn", "id": str(i), "min": round(dec, 2), "placar": [pc, pf], "merc": m, "linha": p[0], "odds": p[1:], "mudou": x[2], "lido": lido} for m, p in (x[1] if x else {}).items()]
     fluxo.pinn(regs)
 
 
@@ -115,15 +159,25 @@ def rodar(cfg, enviadas=()):
         t, livre = time.monotonic(), demo(cfg)
         _FILA.extend([p, t, 1] for p in enviadas if p.get("sport_key") in movi.LIGAS and p.get("mercado") in MERC)
         _FILA[:] = [x for x in _FILA if t - x[1] < 200]                        # passou da hora: a 2ª consulta já não serve
-        prontos = [x for x in _FILA if x[2] == 1 or t - x[1] >= DEPOIS]
-        vivos = _vivos() if prontos or t - _EST["t"] >= (DEMO_GERAL if livre else GERAL) else []
-        if not prontos and not vivos:
-            return 0
-        js = ler(0 if prontos else ALERTAS, DEMO_DIA if livre else DIA)
+        par = _PAR.get("x")
+        if par and "em" not in par and t - par["t"] < DESISTE:
+            return 0                                                           # ainda não respondeu: fica para a próxima volta, sem esperar
+        if par:                                                                # saiu junto com a da bet365
+            del _PAR["x"]
+            prontos = [x for x in _FILA if (par["t"] - x[1] >= DEPOIS if x[2] > 1 else x[1] - par["t"] < CARONA)]
+            js, vivos, lido = _tratar(dict(par)), par["vivos"], par.get("em")
+        else:
+            prontos = [x for x in _FILA if x[2] == 1 or t - x[1] >= DEPOIS]
+            vivos = _vivos() if prontos or t - _EST["t"] >= (DEMO_GERAL if livre else GERAL + CARONA * bool(cfg.get("pinn_junto", False))) else []
+            if not prontos and not vivos:
+                return 0
+            js = ler(0 if prontos else ALERTAS, DEMO_DIA if livre else DIA)
+            lido = movi._agora()
         if js is None:
             return 0
-        _EST["t"] = t
-        _anotar(js, vivos)
+        _EST["t"] = par["t"] if par else t
+        lido = f"{lido:%Y-%m-%dT%H:%M:%S.%f}"[:-3] + "Z"
+        _anotar(js, vivos, lido)
         regs = []
         for x in prontos:
             p, _, vez = x
@@ -131,7 +185,8 @@ def rodar(cfg, enviadas=()):
             j = _achar(js, p["casa_time"], p["fora_time"])
             c = j and j[1].get(p["mercado"])
             regs.append({"tipo": "pinn_alerta", "id": p["evento_id"], "merc": p["mercado"], "selecao": p["selecao"], "casa": p["casa"], "odd": real["odd"], "vez": vez,
-                         "preco": c, "mudou": j[2] if j else None, "valor": round(movi.valor(movi.centro(c, real), real), 4) if c else None})
+                         "preco": c, "mudou": j[2] if j else None, "valor": round(movi.valor(movi.centro(c, real), real), 4) if c else None,
+                         "lido": lido, "junto": bool(par)})
             x[2] += 1
         _FILA[:] = [x for x in _FILA if x[2] <= 2]
         fluxo.pinn(regs)
