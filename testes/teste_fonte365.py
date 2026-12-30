@@ -108,6 +108,16 @@ class EL365(Limpo, el.Creditos):
         self.assertNotIn("2.35", json.dumps(p))
 
 
+class Gravacao(Limpo, unittest.TestCase):
+    def test_guarda_a_liga_toda_no_privado(self):
+        self.preparar()
+        self.d, regs = resposta("TOR Raptors", "DEN Nuggets", "totals", 224.5, 1.95, 1.87), []
+        self.d["matches"] += resposta("POR Trail Blazers", "BKN Nets", "totals", 230.5, 1.9, 1.9)["matches"]
+        with mock.patch.object(fluxo, "_gravar", regs.extend), mock.patch.dict(os.environ, {"LINHAS_PASTA": "x"}):
+            movi._ler(NBA)
+        self.assertEqual([(r["casa"], r["odds"][0]) for r in regs], [("TOR Raptors", ["Total", "Over", 224.5, 1.95, False]), ("POR Trail Blazers", ["Total", "Over", 230.5, 1.9, False])])
+
+
 class Quando(Limpo, unittest.TestCase):
     """A cota só sai com valor à vista."""
     def setUp(self):

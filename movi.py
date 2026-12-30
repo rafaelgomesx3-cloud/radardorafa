@@ -97,7 +97,10 @@ def _ler(sk, caca=False):
     try:
         d = _abrir(sk)
         c["ok"] += 1
-        return d if isinstance(d, dict) else None
+        if not isinstance(d, dict):
+            return None
+        fluxo.leitura365(sk, d)
+        return d
     except Exception as e:
         cod = getattr(e, "code", None)
         recusa = cod in (401, 403, 429)
