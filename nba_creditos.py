@@ -81,6 +81,8 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
     if centro is None:
         return None, 0
     tot = merc == "totals"
+    # Total: 5% (ok do usuário, 30/12/2026). 742 jogos, Unibet (backtest/preco_regra_no_ar.py): 4% 353 apostas +53,3 un (+3,5 entrando 30 s depois); 5% 320, +59,4 (+13,5). O handicap piora: segue em 4%.
+    minimo = cfg.get("nba_total_ev", .05) if tot else cfg.get("nba_ev_rolando", .04)
     chance = lambda c, l, d: odd_propria.chance_basquete("total" if tot else "hcp", c, l, 4 * d / TOT)
     lados, pre = (("over", "Over"), ("under", "Under")) if tot else (("home", casa), ("away", fora)), None if tot else _pre(e)
     for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre):
@@ -99,18 +101,18 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
                     a, b = min(p, z), max(p, z)
                 else:
                     havia = propline.havia_valor(z, x, teto), propline.havia_valor(1 - z, y, teto)
-            minimo_ = cfg.get("nba_ev_rolando", .04)
+            minimo_ = cfg.get("nba_ev_rolando", .04)     # no total, de 4 a 5% fica só anotado, para medir o corte
             for k, (odd_, agora_, rot_) in enumerate(((x, p, f"{lados[0][1]} {l:g}"), (y, 1 - p, f"{lados[1][1]} {l if tot else -l:g}"))):
                 if agora_ * odd_ - 1 >= minimo_:
                     antes_ = None if c is None else (z if k == 0 else 1 - z) * odd_ - 1
                     fluxo.conta(e["id"], dec, (pc, pf), merc, rot_, nome, odd_, g.get("horas", {}).get((merc, l)), agora_ * odd_ - 1, antes_,
-                                "atrasada sem placar" if hora and c is None else "sem valor na hora" if (not havia[k] or hora and antes_ < minimo_) else "seguiu")
+                                "atrasada sem placar" if hora and c is None else "sem valor na hora" if (not havia[k] or hora and antes_ < minimo_) else
+                                "abaixo do mínimo do total" if agora_ * odd_ - 1 < minimo else "seguiu")
             if hora and c is None:   # atrasada e sem o placar daquela hora
                 continue
             for (lado, rot), odd, q, nossa, hcp, tinha in ((lados[0], x, a, n, l, havia[0]), (lados[1], y, 1 - b, 1 - n, l if tot else -l, havia[1])):
                 if tinha and not aovivo_nba.fora_do_filtro(cfg, "nba", dec, merc, rot if tot else lado, hcp, pc - pf, pre):
                     ops.append((q * odd - 1, f"{rot} {l:g}" if tot else f"{rot} {hcp:+g}", odd, q, nome, nossa, hora, (centro - l) * (1 if lado == "over" else -1) if tot else None, aovivo_nba.destaque(cfg, "nba", dec, merc, rot if tot else lado, hcp)))
-    minimo = cfg.get("nba_ev_rolando", .04)
     ok = [x for x in ops if minimo <= x[0] <= cfg.get("ev_maximo", .15) and x[5] >= .5 and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5) and so in (None, x[1])]
     if (e["id"], merc, int(dec)) not in _LOG:
         _LOG.add((e["id"], merc, int(dec)))

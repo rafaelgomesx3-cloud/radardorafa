@@ -79,7 +79,7 @@ class Vivo(Base):
         (p, msg), = self.volta(42.1)
         self.assertEqual(self.pagas, [("/sports/basketball_nba/odds", "totals")])
         self.assertEqual((p["selecao"], p["casa"], p["odd"], p["mercado"], p["evento_id"], p["idade_justa"]), ("Over 224.5", "Unibet", 1.95, "totals", "k1", None))
-        self.assertTrue(.04 <= p["ev"] <= .15)
+        self.assertTrue(.05 <= p["ev"] <= .15)
         self.assertIn("(Unibet)", "".join(t for t, _ in msg))
         n._FIM.clear(), n._LIDAS.clear()                                       # turno novo do monitor
         self.assertEqual((self.volta(42.8), len(self.pagas), self.sem), ([], 1, []))
@@ -207,6 +207,24 @@ class Pre(Base):
         with self.assertRaises(coletor.EmDescanso):
             nba_pre.leitura("basketball_nba")
         self.assertEqual([x for x in self.papi if x != "fixtures"], ["pinnacle"])
+
+
+class MinimoDoTotal(Vivo):
+    for _n in [n_ for n_ in dir(Vivo) if n_.startswith("test_")]:
+        locals()[_n] = None
+
+    def test_total_pede_5_e_anota_de_4_a_5(self):
+        def um(odd, cfg):
+            n._LIDAS.clear(), n._FIM.clear()
+            n._ODDS["t"] = -1e9
+            self.odd, self.av, feitos = (odd, 1.87), [], []
+            with mock.patch.object(n.fluxo, "conta", lambda *a: feitos.append(a[-1])), mock.patch.dict(self.cfg, cfg):
+                return self.volta(42.1), feitos
+        evs = {o / 100: al[0][0]["ev"] for o in range(170, 215) for al, _ in [um(o / 100, {"nba_total_ev": .04})] if al}
+        meio = [o for o, v in evs.items() if .041 < v < .049]
+        self.assertTrue(meio, evs)
+        al, feitos = um(meio[0], {})
+        self.assertEqual((al, "abaixo do mínimo do total" in feitos), ([], True))
 
 
 if __name__ == "__main__":
