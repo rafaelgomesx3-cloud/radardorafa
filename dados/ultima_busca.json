@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-30T15:02:14.059523+00:00",
  "demo": false,
- "eventos_analisados": 44,
+ "eventos_analisados": 58,
  "esportes": [],
  "apostas": [
   {
@@ -61,29 +61,29 @@
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Aberdeen média 6.4 cantos em casa, Motherwell média 6.0 cantos fora (BBC)",
-      "Total esperado de cantos ~12.4, acima dos limites de under analisados (BBC)",
-      "Ambas equipes lutam por pontos, o que costuma gerar mais finalizações e cantos (BBC)"
+      "Aberdeen e Motherwell estão empatados com 21 pontos na 20ª rodada da Premiership (ESPN).",
+      "Aberdeen apresenta média de 12,6 escanteios totais em casa e Motherwell 12,9 fora de casa (ESPN).",
+      "Não há desfalques confirmados nem dados de tempo/árbitro que alterem substancialmente a linha (ESPN/BBC)."
      ],
-     "analise": "Os dois times têm médias de cantos que somam cerca de 12,4 por partida, bem acima dos limites de under 9.5, 10.5 e 11. O contexto de luta por posição na tabela eleva a probabilidade de jogo aberto, aumentando ainda mais a expectativa de cantos. Não há desfalques confirmados que reduzam a produção ofensiva. Assim, as probabilidades de under apresentadas pelo mercado estão superestimadas.",
+     "analise": "Confronto direto entre equipes empatadas em pontos na tabela buscando aproximação do grupo de cima. Embora as médias de escanteios das equipes em casa e fora sejam elevadas (acima de 12 por jogo), o mercado sharp (Pinnacle) precifica as probabilidades de Under com margem de valor em relação às odds oferecidas pela Betano. Sem fatos novos de desfalques massivos ou alterações climáticas relevantes, mantém-se a probabilidade de mercado, validando o EV+ nas três linhas.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
+      "diferenca_tecnica": "pequena",
       "superior": "",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.92,
-     "prob_final": 0.3,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 9.5 tem probabilidade baixa; EV negativo",
-     "fato_contra": "Média de cantos esperada ~12.4 > 9.5 (BBC)",
+     "prob_final": 0.36,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.84,
+     "resumo": "Valor encontrado no Under 9.5 com EV+ de +5,1% perante a precificação da Pinnacle.",
+     "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-30T15:03:08.844229+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-30T18:19:39.854408+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
@@ -92,16 +92,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[alta] [29/12 | BBC] Aberdeen vs Motherwell LIVE - Scottish Premiership radio, text updates, team news, analysis, reaction & stats",
      "[média] [30/12 | Yahoo Sports] Aberdeen v Motherwell: Team news",
      "[média] [29/12 | Yahoo Sports] Johansson on Aberdeen, injuries and January transfer window",
      "[alta] [30/12 | BBC] Aberdeen v Motherwell: Pick of the stats",
      "[alta] [29/12 | BBC] Aberdeen: Knoester recovery and need for 'pace & technique'",
-     "[alta] [29/12 | BBC] Aberdeen fan's voice: Frick delivers 'deeply craved' three points",
      "[alta] [26/12 | Sky Sports] Martin O'Neill: Celtic manager reflects on draw with Motherwell and hints at January transfer plans | \"A few things in the pipeline\"",
      "[alta] [30/12 | BBC] Motherwell have turned a corner - Fadinger",
      "[alta] [29/12 | BBC] Motherwell: Johansson buoyed by defensive improvement",
      "[alta] [27/12 | BBC] Late chaos as Celtic rescue point against Motherwell",
-     "[alta] [26/12 | BBC] Celtic 1-1 Motherwell: What Alfred Johansson said"
+     "[alta] [26/12 | Sky Sports] Celtic 1-1 Motherwell | Scottish Premiership Highlights"
     ],
     "contexto_tabela": [
      "Aberdeen: 9º com 21 pts (rodada 20/22) - brigando por vaga (Promotion - Premiership (Championship Group)): 2 pts do 6º; na zona de rebaixamento, 2 pts para sair",
@@ -115,7 +115,9 @@
     "base_stats": [
      "Aberdeen em casa, últimos 10 (liga e copas): gols 0.8x1.4, chutes 14.6x14.9, no gol 4.0x4.8, escanteios 6.4x6.2, faltas 13.1x12.8, posse 47%",
      "Motherwell fora, últimos 10 (liga e copas): gols 1.3x1.8, chutes 13.8x18.8, no gol 5.1x6.3, escanteios 6.0x6.9, faltas 11.7x10.6, posse 52%"
-    ]
+    ],
+    "fonte": "API-Football (soccer/sco.1)",
+    "mudou_de": "NAO APOSTAR"
    },
    "ev_min_metodos": 0.0394
   },
@@ -176,29 +178,29 @@
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Aberdeen média 6.4 cantos em casa, Motherwell média 6.0 cantos fora (BBC)",
-      "Total esperado de cantos ~12.4, acima dos limites de under analisados (BBC)",
-      "Ambas equipes lutam por pontos, o que costuma gerar mais finalizações e cantos (BBC)"
+      "Aberdeen e Motherwell estão empatados com 21 pontos na 20ª rodada da Premiership (ESPN).",
+      "Aberdeen apresenta média de 12,6 escanteios totais em casa e Motherwell 12,9 fora de casa (ESPN).",
+      "Não há desfalques confirmados nem dados de tempo/árbitro que alterem substancialmente a linha (ESPN/BBC)."
      ],
-     "analise": "Os dois times têm médias de cantos que somam cerca de 12,4 por partida, bem acima dos limites de under 9.5, 10.5 e 11. O contexto de luta por posição na tabela eleva a probabilidade de jogo aberto, aumentando ainda mais a expectativa de cantos. Não há desfalques confirmados que reduzam a produção ofensiva. Assim, as probabilidades de under apresentadas pelo mercado estão superestimadas.",
+     "analise": "Confronto direto entre equipes empatadas em pontos na tabela buscando aproximação do grupo de cima. Embora as médias de escanteios das equipes em casa e fora sejam elevadas (acima de 12 por jogo), o mercado sharp (Pinnacle) precifica as probabilidades de Under com margem de valor em relação às odds oferecidas pela Betano. Sem fatos novos de desfalques massivos ou alterações climáticas relevantes, mantém-se a probabilidade de mercado, validando o EV+ nas três linhas.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
+      "diferenca_tecnica": "pequena",
       "superior": "",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.2,
-     "prob_final": 0.4,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 10.5 ainda abaixo da expectativa; EV negativo",
-     "fato_contra": "Média de cantos esperada ~12.4 > 10.5 (BBC)",
+     "prob_final": 0.475,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.15,
+     "resumo": "Aposta validada no Under 10.5 com EV+ de +4,5% sobre a odd 2.20.",
+     "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-30T15:03:08.844243+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-30T18:19:39.854424+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
@@ -207,16 +209,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[alta] [29/12 | BBC] Aberdeen vs Motherwell LIVE - Scottish Premiership radio, text updates, team news, analysis, reaction & stats",
      "[média] [30/12 | Yahoo Sports] Aberdeen v Motherwell: Team news",
      "[média] [29/12 | Yahoo Sports] Johansson on Aberdeen, injuries and January transfer window",
      "[alta] [30/12 | BBC] Aberdeen v Motherwell: Pick of the stats",
      "[alta] [29/12 | BBC] Aberdeen: Knoester recovery and need for 'pace & technique'",
-     "[alta] [29/12 | BBC] Aberdeen fan's voice: Frick delivers 'deeply craved' three points",
      "[alta] [26/12 | Sky Sports] Martin O'Neill: Celtic manager reflects on draw with Motherwell and hints at January transfer plans | \"A few things in the pipeline\"",
      "[alta] [30/12 | BBC] Motherwell have turned a corner - Fadinger",
      "[alta] [29/12 | BBC] Motherwell: Johansson buoyed by defensive improvement",
      "[alta] [27/12 | BBC] Late chaos as Celtic rescue point against Motherwell",
-     "[alta] [26/12 | BBC] Celtic 1-1 Motherwell: What Alfred Johansson said"
+     "[alta] [26/12 | Sky Sports] Celtic 1-1 Motherwell | Scottish Premiership Highlights"
     ],
     "contexto_tabela": [
      "Aberdeen: 9º com 21 pts (rodada 20/22) - brigando por vaga (Promotion - Premiership (Championship Group)): 2 pts do 6º; na zona de rebaixamento, 2 pts para sair",
@@ -230,167 +232,11 @@
     "base_stats": [
      "Aberdeen em casa, últimos 10 (liga e copas): gols 0.8x1.4, chutes 14.6x14.9, no gol 4.0x4.8, escanteios 6.4x6.2, faltas 13.1x12.8, posse 47%",
      "Motherwell fora, últimos 10 (liga e copas): gols 1.3x1.8, chutes 13.8x18.8, no gol 5.1x6.3, escanteios 6.0x6.9, faltas 11.7x10.6, posse 52%"
-    ]
+    ],
+    "fonte": "API-Football (soccer/sco.1)",
+    "mudou_de": "NAO APOSTAR"
    },
    "ev_min_metodos": 0.0435
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Premier League",
-   "jogo": "Aston Villa x Liverpool",
-   "inicio": "2026-12-30T20:15:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1557537",
-   "sport_key": "soccer_epl",
-   "casa_time": "Aston Villa",
-   "fora_time": "Liverpool",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 2.5",
-   "odd": 3.2,
-   "odd_justa": 3.064,
-   "prob": 0.3264,
-   "ev": 0.0444,
-   "stake": 50.51,
-   "stake_pct": 0.0051,
-   "unidades": 0.51,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 2.5": 1.44,
-     "Under 2.5": 2.88
-    },
-    "prob_justa": {
-     "Over 2.5": 0.6736,
-     "Under 2.5": 0.3264
-    },
-    "melhores": {
-     "Over 2.5": {
-      "odd": 1.44,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 2.5": {
-      "odd": 3.2,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.3264,
-    "p_modelo": 0.4205,
-    "p_final": 0.3546,
-    "ev_ajustado": 0.1348,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Muitos desfalques confirmados em ambos os times, incluindo titulares importantes como Van Dijk e Gakpo (Liverpool) e Lindelof e Onana (Aston Villa) – fonte: ESPN",
-      "Aston Villa tem média de 1.44 gols marcados em casa enquanto Liverpool tem 1.50 gols marcados fora – fonte: Base própria (ESPN)",
-      "Ambas equipes lutam por vaga na Europa, aumentando a importância do confronto – fonte: ESPN tabela"
-     ],
-     "analise": "O confronto entre Villa e Liverpool tem alta importância e equipes com médias de gols semelhantes, mas as ausências de vários titulares, sobretudo na defesa de Liverpool, reduzem o potencial de gols. O mercado subestima o Under 2.5, enquanto o Under 3.5 já parece seguro. Ambos os mercados apresentam EV positivo após ajuste pelos desfalques.",
-     "desfalques": {
-      "Aston Villa": [
-       "A. da Rocha",
-       "L. Goretzka",
-       "Joao Gomes",
-       "V. Lindelof",
-       "A. Onana"
-      ],
-      "Liverpool": [
-       "B. Barcola",
-       "C. Bradley",
-       "H. Ekitike",
-       "W. Endo",
-       "C. Gakpo",
-       "C. Gravenberch",
-       "M. Kerkez",
-       "A. Nallo",
-       "V. van Dijk"
-      ]
-     },
-     "desfalques_principais": {
-      "Liverpool": [
-       "C. Gakpo"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "pequena",
-      "superior": "",
-      "importancia": "alta"
-     },
-     "odd_analisada": 3.2,
-     "prob_final": 0.38,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.2,
-     "resumo": "Under 2.5 tem EV ~28% – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-30T15:02:51.143370+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Aston Villa: A. da Rocha - Out (Personal Reasons)",
-     "Aston Villa: L. Goretzka - Out (Muscle Injury)",
-     "Aston Villa: Joao Gomes - Out (Red Card)",
-     "Aston Villa: V. Lindelof - Out (Hamstring Injury)",
-     "Aston Villa: A. Onana - Out (Knee Injury - ACL)",
-     "Liverpool: B. Barcola - Out (Injury)",
-     "Liverpool: C. Bradley - Out (Knee Injury)",
-     "Liverpool: H. Ekitike - Out (Achilles Tendon Injury)",
-     "Liverpool: W. Endo - Out (Calf Injury)",
-     "Liverpool: C. Gakpo - Out (Injury)",
-     "Liverpool: R. Gravenberch - Out (Heel Injury)",
-     "Liverpool: M. Kerkez - Out (Yellow Cards)",
-     "Liverpool: A. Nallo - Out (Leg Injury)",
-     "Liverpool: V. van Dijk - Out (Knee Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.00 contra por jogo; xG 2.08 pró e 1.06 contra",
-     "Liverpool (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.98 pró e 1.38 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [30/12 | BBC] Aston Villa vs Liverpool: Premier League preview, team news, stats & head-to-head",
-     "[alta] [29/12 | ESPN Brasil] Aston Villa x Liverpool: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-     "[média] [30/12 | Yahoo] How to watch Aston Villa vs Liverpool in US and UK — TV channel, live stream, team news",
-     "[média] [29/12 | Yahoo Sports] Aston Villa vs. Liverpool: Premier League 2026-27 Preview & Team News",
-     "[média] [29/12 | Sports Illustrated] Aston Villa vs. Liverpool Predicted Lineups: Wirtz the Headline Return for Big Game",
-     "[alta] [30/12 | BBC] Liverpool news: Konate says reason for Reds exit 'not what the fans think'",
-     "[alta] [30/12 | BBC] New Titanic exhibition to open in Liverpool with rare artefacts",
-     "[baixa] [30/12 | Liverpool Echo] Exact date Liverpool to lose TJ Hughes after 100 years in city centre",
-     "[baixa] [30/12 | Liverpool Echo] Liverpool FC release fresh statement over ticketing changes",
-     "[baixa] [30/12 | Liverpool Echo] Legendary Liverpool brand Frocks closing after 53 years"
-    ],
-    "contexto_tabela": [
-     "Aston Villa: 6º com 28 pts (rodada 17/38) - brigando por vaga (Promotion - Europa League (League phase)): 2 pts do 5º",
-     "Liverpool: 5º com 30 pts (rodada 17/38) - defendendo a última vaga (Promotion - Europa League (League phase)), 2 pts à frente"
-    ],
-    "mando": [
-     "Aston Villa em casa (9 jogos): 1.44 gols feitos e 1.22 sofridos por jogo (no geral 1.82 x 1.35) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 44% dos jogos (marcou em 44%) | 31% dos gols feitos e 18% dos sofridos depois dos 75' (com acréscimos)",
-     "Liverpool fora de casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.41 x 1.00) | saiu atrás 3x: buscou 2 (virou 1) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 17% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Andrew Madley (11 jogos na temporada): 24.9 faltas, 4.1 cartões e 3.27 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
-    ],
-    "base_stats": [
-     "Aston Villa em casa, últimos 10 (liga e copas): gols 2.2x1.0, chutes 17.9x11.6, no gol 6.4x3.6, escanteios 6.9x4.7, faltas 10.6x13.7, posse 52%",
-     "Liverpool fora, últimos 10 (liga e copas): gols 2.1x1.3, chutes 17.5x14.6, no gol 5.4x4.8, escanteios 6.9x4.3, faltas 11.7x9.7, posse 56%"
-    ]
-   },
-   "ev_min_metodos": 0.033
   },
   {
    "esporte": "Futebol",
@@ -450,29 +296,29 @@
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Aberdeen média 6.4 cantos em casa, Motherwell média 6.0 cantos fora (BBC)",
-      "Total esperado de cantos ~12.4, acima dos limites de under analisados (BBC)",
-      "Ambas equipes lutam por pontos, o que costuma gerar mais finalizações e cantos (BBC)"
+      "Aberdeen e Motherwell estão empatados com 21 pontos na 20ª rodada da Premiership (ESPN).",
+      "Aberdeen apresenta média de 12,6 escanteios totais em casa e Motherwell 12,9 fora de casa (ESPN).",
+      "Não há desfalques confirmados nem dados de tempo/árbitro que alterem substancialmente a linha (ESPN/BBC)."
      ],
-     "analise": "Os dois times têm médias de cantos que somam cerca de 12,4 por partida, bem acima dos limites de under 9.5, 10.5 e 11. O contexto de luta por posição na tabela eleva a probabilidade de jogo aberto, aumentando ainda mais a expectativa de cantos. Não há desfalques confirmados que reduzam a produção ofensiva. Assim, as probabilidades de under apresentadas pelo mercado estão superestimadas.",
+     "analise": "Confronto direto entre equipes empatadas em pontos na tabela buscando aproximação do grupo de cima. Embora as médias de escanteios das equipes em casa e fora sejam elevadas (acima de 12 por jogo), o mercado sharp (Pinnacle) precifica as probabilidades de Under com margem de valor em relação às odds oferecidas pela Betano. Sem fatos novos de desfalques massivos ou alterações climáticas relevantes, mantém-se a probabilidade de mercado, validando o EV+ nas três linhas.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
+      "diferenca_tecnica": "pequena",
       "superior": "",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 1.95,
-     "prob_final": 0.45,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 11 não justificado pelos dados; EV negativo",
-     "fato_contra": "Média de cantos esperada ~12.4 > 11 (BBC)",
+     "prob_final": 0.531,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.92,
+     "resumo": "EV+ de +3,5% no Under 11.0 aproveitando o desajuste da odd em relação à casa de referência.",
+     "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-30T15:03:08.844249+00:00",
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2026-12-30T18:19:39.854431+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
@@ -481,16 +327,16 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[alta] [29/12 | BBC] Aberdeen vs Motherwell LIVE - Scottish Premiership radio, text updates, team news, analysis, reaction & stats",
      "[média] [30/12 | Yahoo Sports] Aberdeen v Motherwell: Team news",
      "[média] [29/12 | Yahoo Sports] Johansson on Aberdeen, injuries and January transfer window",
      "[alta] [30/12 | BBC] Aberdeen v Motherwell: Pick of the stats",
      "[alta] [29/12 | BBC] Aberdeen: Knoester recovery and need for 'pace & technique'",
-     "[alta] [29/12 | BBC] Aberdeen fan's voice: Frick delivers 'deeply craved' three points",
      "[alta] [26/12 | Sky Sports] Martin O'Neill: Celtic manager reflects on draw with Motherwell and hints at January transfer plans | \"A few things in the pipeline\"",
      "[alta] [30/12 | BBC] Motherwell have turned a corner - Fadinger",
      "[alta] [29/12 | BBC] Motherwell: Johansson buoyed by defensive improvement",
      "[alta] [27/12 | BBC] Late chaos as Celtic rescue point against Motherwell",
-     "[alta] [26/12 | BBC] Celtic 1-1 Motherwell: What Alfred Johansson said"
+     "[alta] [26/12 | Sky Sports] Celtic 1-1 Motherwell | Scottish Premiership Highlights"
     ],
     "contexto_tabela": [
      "Aberdeen: 9º com 21 pts (rodada 20/22) - brigando por vaga (Promotion - Premiership (Championship Group)): 2 pts do 6º; na zona de rebaixamento, 2 pts para sair",
@@ -504,51 +350,54 @@
     "base_stats": [
      "Aberdeen em casa, últimos 10 (liga e copas): gols 0.8x1.4, chutes 14.6x14.9, no gol 4.0x4.8, escanteios 6.4x6.2, faltas 13.1x12.8, posse 47%",
      "Motherwell fora, últimos 10 (liga e copas): gols 1.3x1.8, chutes 13.8x18.8, no gol 5.1x6.3, escanteios 6.0x6.9, faltas 11.7x10.6, posse 52%"
-    ]
+    ],
+    "fonte": "API-Football (soccer/sco.1)",
+    "mudou_de": "NAO APOSTAR"
    },
    "ev_min_metodos": 0.0281
   },
   {
    "esporte": "Futebol",
    "liga": "Premier League",
-   "jogo": "Aston Villa x Liverpool",
+   "jogo": "Ipswich x Chelsea",
    "inicio": "2026-12-30T20:15:00Z",
-   "casa": "Bet365",
+   "casa": "Betano",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1557537",
+   "evento_id": "k1557543",
    "sport_key": "soccer_epl",
-   "casa_time": "Aston Villa",
-   "fora_time": "Liverpool",
+   "casa_time": "Ipswich",
+   "fora_time": "Chelsea",
    "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Under 3.5",
-   "odd": 1.91,
-   "odd_justa": 1.866,
-   "prob": 0.5359,
-   "ev": 0.0235,
-   "stake": 64.53,
-   "stake_pct": 0.0065,
-   "unidades": 0.65,
+   "mercado": "gols_1t",
+   "selecao": "Under 1.5",
+   "odd": 1.55,
+   "odd_justa": 1.509,
+   "prob": 0.6626,
+   "ev": 0.027,
+   "stake": 122.93,
+   "stake_pct": 0.0123,
+   "unidades": 1.23,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 3.5": 2.08,
-     "Under 3.5": 1.81
+     "Over 1.5": 2.78,
+     "Under 1.5": 1.46
     },
+    "fator_ev": 1.0,
     "prob_justa": {
-     "Over 3.5": 0.4641,
-     "Under 3.5": 0.5359
+     "Over 1.5": 0.3374,
+     "Under 1.5": 0.6626
     },
     "melhores": {
-     "Over 3.5": {
-      "odd": 2.05,
+     "Over 1.5": {
+      "odd": 2.62,
       "casa": "Unibet (Kambi)"
      },
-     "Under 3.5": {
-      "odd": 1.91,
+     "Under 1.5": {
+      "odd": 1.55,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -557,217 +406,99 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0163,
    "analise": {
-    "p_mercado": 0.5359,
-    "p_modelo": 0.6446,
-    "p_final": 0.5685,
-    "ev_ajustado": 0.0858,
+    "p_mercado": 0.6626,
+    "p_modelo": null,
+    "p_final": 0.6626,
+    "ev_ajustado": 0.027,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Ipswich: D. Furlong - Out (Knee Injury)",
+     "Ipswich: E. Palacios - Out (Hamstring Injury)",
+     "Chelsea: A. Anselmino - Out (Thigh Injury)",
+     "Chelsea: E. Emegha - Out (Hamstring Injury)",
+     "Chelsea: J. Hato - Out (Back Injury)",
+     "Chelsea: R. James - Out (Knee Injury)",
+     "Chelsea: M. Palestra - Out (Injury)",
+     "Chelsea: Joao Pedro - Day-To-Day (Knee Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Ipswich: 20º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
+     "Chelsea: 8º com 26 pts (rodada 17/38) - brigando por vaga (Promotion - Europa League (League phase)): 4 pts do 5º"
+    ],
+    "mando": [
+     "Ipswich Town em casa (8 jogos): 1.00 gols feitos e 1.50 sofridos por jogo (no geral 1.06 x 2.06) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 38% dos jogos (marcou em 38%) | 38% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "Chelsea fora de casa (8 jogos): 1.75 gols feitos e 1.88 sofridos por jogo (no geral 1.94 x 1.76) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 38%) | 21% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Darren England (10 jogos na temporada): 21.9 faltas, 3.9 cartões e 2.40 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
+    ],
+    "base_stats": [
+     "Ipswich Town em casa, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.3x14.6, no gol 3.8x5.2, escanteios 3.0x4.4, faltas 10.1x13.0, posse 44%",
+     "Chelsea fora, últimos 8 (liga e copas): gols 1.75x1.88, chutes 12.5x11.8, no gol 4.2x5.6, escanteios 4.5x5.1, faltas 10.5x13.0, posse 54%"
+    ],
+    "xg": [
+     "Ipswich (últimos 6 jogos): 0.50 gols pró e 2.17 contra por jogo; xG 0.92 pró e 1.82 contra",
+     "Chelsea (últimos 6 jogos): 2.17 gols pró e 1.67 contra por jogo; xG 1.73 pró e 1.54 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [29/12 | ESPN Brasil] Ipswich Town x Chelsea: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
+     "[alta] [29/12 | ge] Ao vivo: Arsenal x Ipswich | Rodada 19 | Premier League",
+     "[alta] [29/12 | ge] Ao vivo: Ipswich x Chelsea | Rodada 18 | Premier League",
+     "[média] [30/12 | LANCE!] Ipswich Town x Chelsea: onde assistir ao jogo pela Premier League",
+     "[alta] [30/12 | BBC] Ipswich Town vs Chelsea: Premier League preview, team news, stats & head-to-head",
+     "[alta] [30/12 | The New York Times] Chelsea ban players and staff from playing Fantasy Premier League over team news leaks - The Athletic",
+     "[média] [30/12 | Yahoo Sports] Colwill, Palestra, Caicedo, Joao Pedro: Latest Chelsea Team News To Face Ipswich",
+     "[alta] [27/12 | ESPN Brasil] João Pedro brilha com hat-trick, comanda vitória do Chelsea sobre Coventry City e deixa campo lesionado",
+     "[baixa] [30/12 | Football London] Joao Pedro, Reece James, Marco Palestra - Chelsea injury news and return dates ahead of Ipswich"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Muitos desfalques confirmados em ambos os times, incluindo titulares importantes como Van Dijk e Gakpo (Liverpool) e Lindelof e Onana (Aston Villa) – fonte: ESPN",
-      "Aston Villa tem média de 1.44 gols marcados em casa enquanto Liverpool tem 1.50 gols marcados fora – fonte: Base própria (ESPN)",
-      "Ambas equipes lutam por vaga na Europa, aumentando a importância do confronto – fonte: ESPN tabela"
+      "Chelsea tem 5 titulares ausentes, incluindo o capitão Reece James (defesa)",
+      "Ipswich luta contra o rebaixamento (20º) e tem boa defesa em casa",
+      "Probabilidade de mercado 66.3% para Under 1.5, ajustada para ~60% pelos desfalques"
      ],
-     "analise": "O confronto entre Villa e Liverpool tem alta importância e equipes com médias de gols semelhantes, mas as ausências de vários titulares, sobretudo na defesa de Liverpool, reduzem o potencial de gols. O mercado subestima o Under 2.5, enquanto o Under 3.5 já parece seguro. Ambos os mercados apresentam EV positivo após ajuste pelos desfalques.",
+     "analise": "O Under 1.5 tem probabilidade de mercado alta, porém a ausência de vários titulares do Chelsea, sobretudo na defesa, eleva o risco de gols. Ipswich tem necessidade de ponto, mas sua defesa em casa não compensa a fragilidade ofensiva. O ajuste reduz a probabilidade para cerca de 60%, tornando a aposta desfavorável.",
      "desfalques": {
-      "Aston Villa": [
-       "A. da Rocha",
-       "L. Goretzka",
-       "Joao Gomes",
-       "V. Lindelof",
-       "A. Onana"
+      "Ipswich": [
+       "D. Furlong",
+       "E. Palacios"
       ],
-      "Liverpool": [
-       "B. Barcola",
-       "C. Bradley",
-       "H. Ekitike",
-       "W. Endo",
-       "C. Gakpo",
-       "C. Gravenberch",
-       "M. Kerkez",
-       "A. Nallo",
-       "V. van Dijk"
+      "Chelsea": [
+       "A. Anselmino",
+       "E. Emegha",
+       "J. Hato",
+       "R. James",
+       "M. Palestra"
       ]
      },
      "desfalques_principais": {
-      "Liverpool": [
-       "C. Gakpo"
+      "Chelsea": [
+       "R. James"
       ]
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "pequena",
-      "superior": "",
+      "diferenca_tecnica": "media",
+      "superior": "chelsea",
       "importancia": "alta"
      },
-     "odd_analisada": 1.91,
+     "odd_analisada": 1.55,
      "prob_final": 0.6,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.91,
-     "resumo": "Under 3.5 tem EV ~15% – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-30T15:02:51.143386+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Aston Villa: A. da Rocha - Out (Personal Reasons)",
-     "Aston Villa: L. Goretzka - Out (Muscle Injury)",
-     "Aston Villa: Joao Gomes - Out (Red Card)",
-     "Aston Villa: V. Lindelof - Out (Hamstring Injury)",
-     "Aston Villa: A. Onana - Out (Knee Injury - ACL)",
-     "Liverpool: B. Barcola - Out (Injury)",
-     "Liverpool: C. Bradley - Out (Knee Injury)",
-     "Liverpool: H. Ekitike - Out (Achilles Tendon Injury)",
-     "Liverpool: W. Endo - Out (Calf Injury)",
-     "Liverpool: C. Gakpo - Out (Injury)",
-     "Liverpool: R. Gravenberch - Out (Heel Injury)",
-     "Liverpool: M. Kerkez - Out (Yellow Cards)",
-     "Liverpool: A. Nallo - Out (Leg Injury)",
-     "Liverpool: V. van Dijk - Out (Knee Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.00 contra por jogo; xG 2.08 pró e 1.06 contra",
-     "Liverpool (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.98 pró e 1.38 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [30/12 | BBC] Aston Villa vs Liverpool: Premier League preview, team news, stats & head-to-head",
-     "[alta] [29/12 | ESPN Brasil] Aston Villa x Liverpool: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-     "[média] [30/12 | Yahoo] How to watch Aston Villa vs Liverpool in US and UK — TV channel, live stream, team news",
-     "[média] [29/12 | Yahoo Sports] Aston Villa vs. Liverpool: Premier League 2026-27 Preview & Team News",
-     "[média] [29/12 | Sports Illustrated] Aston Villa vs. Liverpool Predicted Lineups: Wirtz the Headline Return for Big Game",
-     "[alta] [30/12 | BBC] Liverpool news: Konate says reason for Reds exit 'not what the fans think'",
-     "[alta] [30/12 | BBC] New Titanic exhibition to open in Liverpool with rare artefacts",
-     "[baixa] [30/12 | Liverpool Echo] Exact date Liverpool to lose TJ Hughes after 100 years in city centre",
-     "[baixa] [30/12 | Liverpool Echo] Liverpool FC release fresh statement over ticketing changes",
-     "[baixa] [30/12 | Liverpool Echo] Legendary Liverpool brand Frocks closing after 53 years"
-    ],
-    "contexto_tabela": [
-     "Aston Villa: 6º com 28 pts (rodada 17/38) - brigando por vaga (Promotion - Europa League (League phase)): 2 pts do 5º",
-     "Liverpool: 5º com 30 pts (rodada 17/38) - defendendo a última vaga (Promotion - Europa League (League phase)), 2 pts à frente"
-    ],
-    "mando": [
-     "Aston Villa em casa (9 jogos): 1.44 gols feitos e 1.22 sofridos por jogo (no geral 1.82 x 1.35) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 44% dos jogos (marcou em 44%) | 31% dos gols feitos e 18% dos sofridos depois dos 75' (com acréscimos)",
-     "Liverpool fora de casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.41 x 1.00) | saiu atrás 3x: buscou 2 (virou 1) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 17% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Andrew Madley (11 jogos na temporada): 24.9 faltas, 4.1 cartões e 3.27 gols por jogo (liga: 23.4 / 4.4 / 2.79) - padrão"
-    ],
-    "base_stats": [
-     "Aston Villa em casa, últimos 10 (liga e copas): gols 2.2x1.0, chutes 17.9x11.6, no gol 6.4x3.6, escanteios 6.9x4.7, faltas 10.6x13.7, posse 52%",
-     "Liverpool fora, últimos 10 (liga e copas): gols 2.1x1.3, chutes 17.5x14.6, no gol 5.4x4.8, escanteios 6.9x4.3, faltas 11.7x9.7, posse 56%"
-    ]
-   },
-   "ev_min_metodos": 0.0213
-  },
-  {
-   "esporte": "Basquete",
-   "liga": "EuroLeague",
-   "jogo": "ASVEL Lyon-Villeurbanne x Olympiacos",
-   "inicio": "2026-12-30T19:00:00Z",
-   "casa": "Superbet",
-   "referencia": "Pinnacle 70% + perfil por quarto 30%",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1061941",
-   "sport_key": "basketball_euroleague",
-   "casa_time": "ASVEL Lyon-Villeurbanne",
-   "fora_time": "Olympiacos",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 168.5",
-   "odd": 1.7692,
-   "odd_justa": 1.729,
-   "prob": 0.5784,
-   "ev": 0.0233,
-   "stake": 75.86,
-   "stake_pct": 0.0076,
-   "unidades": 0.76,
-   "mercado_info": {
-    "referencia": "Pinnacle 70% + perfil por quarto 30%",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 168.5": 1.7812,
-     "Under 168.5": 2.1
-    },
-    "prob_justa": {
-     "Over 168.5": 0.5426,
-     "Under 168.5": 0.4574
-    },
-    "melhores": {
-     "Over 168.5": {
-      "odd": 1.7692,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 168.5": {
-      "odd": 1.9709,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "perfil_quartos": {
-     "pontos_esperados": 175.0,
-     "prob_over_perfil": 0.662
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_pinnacle": -0.04,
-   "analise": {
-    "p_mercado": 0.5426,
-    "p_modelo": null,
-    "p_final": 0.5426,
-    "ev_ajustado": -0.04,
-    "selo": "descartada",
-    "contexto_tabela": [
-     "LDLC ASVEL Villeurbanne: 20º na EuroLeague (4-15, 19/38 jogos)",
-     "Olympiacos Piraeus: 1º na EuroLeague (15-4, 19/38 jogos) - briga pelo mando nos playoffs (top 2)"
-    ],
-    "basq_quartos": [
-     "LDLC ASVEL Villeurbanne (em casa, 10 jogos): marca Q1 24.6 Q2 20.9 Q3 20.5 Q4 22.1 | sofre Q1 20.8 Q2 22.6 Q3 24.2 Q4 22.4 | melhor quarto Q1 (+3.8 de saldo), pior Q3 (-3.7) | 1º tempo 45.5 x 2º tempo 42.6 pts (liga: 43.4 x 43.1)",
-     "Olympiacos Piraeus (fora, 10 jogos): marca Q1 24.6 Q2 21.4 Q3 19.9 Q4 22.0 | sofre Q1 23.8 Q2 18.3 Q3 18.2 Q4 22.8 | melhor quarto Q2 (+3.1 de saldo), pior Q4 (-0.8) | 1º tempo 46.0 x 2º tempo 41.9 pts (liga: 43.4 x 43.1)"
-    ],
-    "basq_euroleague": [
-     "LDLC ASVEL Villeurbanne: 3-7 em casa | últimos 5: DDDDD",
-     "Olympiacos Piraeus: 8-2 fora | últimos 5: VDVVV",
-     "Árbitros: HORDOV, TOMISLAV , ATTARD, MANUEL, LUCOTTI, MATTEO"
-    ],
-    "base_stats": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [],
-    "parecer": {
-     "fatos_chave": [
-      "ASVEL tem recorde 3-7 em casa na EuroLeague",
-      "Olympiacos está 8-2 fora, liderando a tabela e buscando vaga nos playoffs",
-      "Média combinada de pontos por quarto dos dois times é 176, acima do total de 168.5"
-     ],
-     "analise": "ASVEL apresenta desempenho fraco em casa, enquanto Olympiacos tem forte campanha fora. As médias de pontuação por quarto indicam um total esperado acima de 168.5 pontos. Não há desfalques confirmados nem fatores externos que alterem significativamente a expectativa de gols. O mercado já precifica o over em 54,3%, resultando em EV negativo.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "olympiacos",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.7692,
-     "prob_final": 0.543,
      "veredito": "NAO APOSTAR",
      "odd_minima": 0.0,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "",
+     "resumo": "Desfalques importantes do Chelsea diminuem chance de menos de 1.5 gols; aposta não recomendada.",
+     "fato_contra": "Chelsea com 5 titulares fora, incluindo o capitão Reece James, reduz chance de Under 1.5 (fonte: ESPN, alta confiança)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-30T16:17:10.783011+00:00",
+    "analisado_em": "2026-12-30T18:17:00.004422+00:00",
     "com_escalacao": false
    }
   },
@@ -788,23 +519,23 @@
    "mercado": "gols_1t",
    "selecao": "Under 1.5",
    "odd": 1.53,
-   "odd_justa": 1.499,
-   "prob": 0.6669,
-   "ev": 0.0203,
-   "stake": 95.96,
-   "stake_pct": 0.0096,
-   "unidades": 0.96,
+   "odd_justa": 1.498,
+   "prob": 0.6675,
+   "ev": 0.0213,
+   "stake": 100.52,
+   "stake_pct": 0.0101,
+   "unidades": 1.01,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 1.5": 2.81,
+     "Over 1.5": 2.82,
      "Under 1.5": 1.45
     },
     "fator_ev": 1.0,
     "prob_justa": {
-     "Over 1.5": 0.3331,
-     "Under 1.5": 0.6669
+     "Over 1.5": 0.3325,
+     "Under 1.5": 0.6675
     },
     "melhores": {
      "Over 1.5": {
@@ -822,18 +553,18 @@
    "versao_modelo": "",
    "preco_pin": "copia",
    "analise": {
-    "p_mercado": 0.6669,
+    "p_mercado": 0.6675,
     "p_modelo": null,
-    "p_final": 0.6669,
-    "ev_ajustado": 0.0203,
+    "p_final": 0.6675,
+    "ev_ajustado": 0.0213,
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Arsenal lidera a Premier League com 38 pontos, enquanto o Fulham é o 18º com 13 pontos [alta - ESPN].",
-      "Fulham possui média de 2,00 gols sofridos por jogo em casa, e o Arsenal sofre 0,89 gol fora [alta - ESPN].",
-      "Árbitro Craig Pawson apita com média de 23,4 faltas e 2,44 gols por jogo na temporada [alta - football-data]."
+      "Fulham tem quatro titulares confirmados fora (Bobb, King, Lecomte, Sessegnon) – fonte ESPN (alta)",
+      "Arsenal tem boa defesa fora de casa, sofrendo apenas 0,89 gols por jogo – fonte ESPN (alta)",
+      "Fulham luta contra o rebaixamento, mas as ausências limitam seu ataque – fonte ESPN (alta)"
      ],
-     "analise": "O duelo coloca frente a frente o líder Arsenal e o Fulham na luta contra o rebaixamento, gerando alta necessidade de pontos para ambos. O Fulham tem apresentado jogos movimentados em casa, enquanto o Arsenal exibe solidez defensiva como visitante. A precificação no mercado Under 1.5 1T oferece valor suficiente na odd atual em relação ao preço justo da Pinnacle.",
+     "analise": "Com quatro desfalques importantes, o ataque do Fulham fica enfraquecido, enquanto o Arsenal costuma conceder poucos gols como visitante. Isso aumenta a probabilidade de menos de 1,5 gol no confronto, tornando a aposta com EV positivo.",
      "desfalques": {
       "Fulham": [
        "O. Bobb",
@@ -842,23 +573,27 @@
        "R. Sessegnon"
       ]
      },
-     "desfalques_principais": {},
+     "desfalques_principais": {
+      "Fulham": [
+       "R. Sessegnon"
+      ]
+     },
      "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
       "superior": "arsenal",
       "importancia": "alta"
      },
      "odd_analisada": 1.53,
-     "prob_final": 0.667,
+     "prob_final": 0.7,
      "veredito": "APOSTAR",
-     "odd_minima": 1.53,
-     "resumo": "Valor presente com EV de +2,0% para Under 1.5 no 1º tempo na odd 1.53.",
+     "odd_minima": 0.0,
+     "resumo": "Under 1.5 tem EV +7,1% – aproveite a odd 1.53",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2026-12-30T15:05:04.289715+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-30T18:19:57.513438+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
@@ -878,15 +613,15 @@
     "elo": [],
     "noticias": [
      "[alta] [30/12 | BBC] Fulham vs Arsenal: Premier League preview, team news, stats & head-to-head",
+     "[alta] [30/12 | Sky Sports] Fulham vs Arsenal LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
      "[alta] [29/12 | ESPN Brasil] Fulham x Arsenal: onde assistir ao vivo, horário, palpite e prováveis escalações de jogo da Premier League",
      "[média] [30/12 | Yahoo] Bukayo Saka injury news: Will Arsenal star play vs. Fulham?",
      "[média] [30/12 | The Independent] Fulham vs Arsenal betting preview: Prediction, tips & Line-ups",
-     "[baixa] [30/12 | Football London] Arsenal predicted line-up vs Fulham as Viktor Gyokeres starts in seven changes",
      "[média] [30/12 | The Telegraph] Bukayo Saka’s return can turbocharge Arsenal",
-     "[alta] [29/12 | BBC] Arsenal must use 'special talent' Dowman - Arteta",
+     "[alta] [30/12 | BBC] Fulham v Arsenal: Key stats and talking points",
+     "[alta] [29/12 | BBC] Max Dowman: Arsenal must use 'special talent', says Mikel Arteta",
      "[alta] [29/12 | BBC] Arsenal news: Emphasis on sales will continue",
-     "[alta] [29/12 | BBC] Arsenal: Youth, exits and a left-side issue - Gunners' transfer dilemmas",
-     "[alta] [29/12 | Sky Sports] Premier League talking points: Alvaro Arbeloa faces Arsenal test, Man Utd chase back-to-back wins and Liverpool visit Aston Villa"
+     "[alta] [29/12 | BBC] Arsenal: Youth, exits and a left-side issue - Gunners' transfer dilemmas"
     ],
     "contexto_tabela": [
      "Fulham: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
@@ -902,19 +637,20 @@
     "base_stats": [
      "Fulham em casa, últimos 10 (liga e copas): gols 1.1x1.7, chutes 15.8x12.5, no gol 5.4x4.5, escanteios 6.3x4.2, faltas 10.0x10.4, posse 61%",
      "Arsenal fora, últimos 10 (liga e copas): gols 1.5x1.3, chutes 11.7x13.1, no gol 4.3x3.3, escanteios 4.3x4.3, faltas 10.1x14.3, posse 59%"
-    ]
+    ],
+    "fonte": "API-Football (soccer/eng.1)"
    },
-   "ev_min_metodos": 0.0092
+   "ev_min_metodos": 0.0104
   }
  ],
  "cota_restante": null,
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-30T16:16:31.393693+00:00",
+  "rodou": "2026-12-30T18:16:27.698543+00:00",
   "revisao": true,
-  "analisadas": 7,
-  "confirmadas": 6,
-  "descartadas": 1
+  "analisadas": 5,
+  "confirmadas": 5,
+  "descartadas": 0
  }
 }
