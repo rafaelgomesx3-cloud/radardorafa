@@ -340,6 +340,7 @@ function cartaoNba(j) {
   const [g, p, parte] = relogioNba(j), c = j.casa, f = j.fora, tem = j.fase === "vivo" || j.fase === "fim", ant = plAntes[j.id];
   const apelido = n => /Trail Blazers$/.test(n) ? "Trail Blazers" : n.split(" ").pop(), cor = x => COR[x.sigla] || "#3a4048";
   const time = (x, y, cl, k) => `<div class="${cl}${tem && x.pts < y.pts ? " atras" : ""}"><div class="sg">${esc(x.sigla)}${cl === "t1" ? " · casa" : ""}</div>${tem ? `<div class="pt${ant && ant[k] < x.pts ? " up" : ""}">${esc(x.pts)}</div>` : ""}<div class="nt" title="${esc(x.nome)}">${esc(apelido(x.nome))}</div></div>`;
+  for (const x of [c, f]) x.q = x.q.map((v, i) => i < j.periodo ? v : null);   // quarto que não começou vem como 0
   const n = Math.max(4, ...[c, f].map(x => x.q.reduce((u, v, i) => v !== null ? i + 1 : u, 0))), ks = [...Array(n).keys()];
   const lin = (x, y) => `<span class="s">${esc(x.sigla)}</span>` + ks.map(i => `<span${x.q[i] !== null && x.q[i] > y.q[i] ? ' class="o"' : ""}>${esc(x.q[i] ?? "–")}</span>`).join("") + `<span class="z">${esc(x.pts)}</span>`;
   const total = c.pts + f.pts, dif = Math.abs(c.pts - f.pts);
