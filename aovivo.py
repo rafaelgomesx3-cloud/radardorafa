@@ -2600,6 +2600,10 @@ def despachar(cfg, al, avisados):
     if any(p.get("so_telegram") for p in enviadas):
         PLAN_SO.write_text(json.dumps([p for p in plan if p.get("so_telegram")], ensure_ascii=False, indent=1), encoding="utf-8")
     AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
+    if any(p.get("movi") for p in enviadas):   # com tudo já enviado e salvo
+        movi.terceira(cfg, enviadas)
+        PLAN_SO.write_text(json.dumps([p for p in plan if p.get("so_telegram")], ensure_ascii=False, indent=1), encoding="utf-8")
+        salvar_av([p for p in plan if not p.get("so_telegram")])
     return enviadas
 
 
