@@ -51,18 +51,17 @@
   .cel #dTab table { display:table; background:var(--card); border:1px solid var(--bd) } .cel #dTab thead { display:table-header-group } .cel #dTab tbody { display:table-row-group } .cel #dTab tr { display:table-row }
   .cel #dTab :is(th,td) { display:table-cell; padding:7px 6px; border-bottom:1px solid var(--bd); white-space:nowrap } .cel #dTab td.n { text-align:right }
   /* calendário do dashboard: resultado de cada dia; a cor nunca vem sozinha, o sinal está escrito */
-  .cal { background:var(--card); border:1px solid var(--bd); border-radius:14px; margin-bottom:14px; overflow:hidden }
-  .calc { display:flex; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; padding:16px 18px; border-bottom:1px solid var(--bd) }
-  .calc h2 { font-size:20px; line-height:1.2; margin:0 0 4px } .calc p { margin:0; color:var(--mut); font-size:13px }
-  .caln { display:flex; align-items:center; gap:8px } .caln b { min-width:142px; text-align:center; font-size:15px } .caln b::first-letter { text-transform:uppercase }
-  .caln button { width:40px; height:40px; border-radius:10px; border:1px solid var(--bd); background:var(--bg); color:var(--tx); font-size:20px; line-height:1; cursor:pointer } .caln button:hover:enabled { border-color:var(--ac) } .caln button:disabled { opacity:.35; cursor:default }
-  .calt { text-align:right; margin-top:6px } .calt b { font-size:24px; font-variant-numeric:tabular-nums } .calt small { display:block; color:var(--mut) }
-  .call { display:flex; flex-wrap:wrap; gap:6px 18px; padding:12px 18px 4px; font-size:12px; color:var(--mut) } .call i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px }
-  .calg { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; padding:10px 18px 18px } .calg .sem { text-align:center; font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--mut); padding:4px 0 }
-  .cald { min-height:74px; padding:8px 8px 7px 10px; border:1px solid var(--bd); border-left:4px solid var(--c,var(--mut)); border-radius:10px; background:var(--bg); display:flex; flex-direction:column; justify-content:space-between; outline-offset:2px; min-width:0 }
-  .cald span { font-weight:700; color:var(--mut) } .cald b { font-size:14px; color:var(--c,var(--mut)); font-variant-numeric:tabular-nums; white-space:nowrap }
+  .cal { background:var(--card); border:1px solid var(--bd); border-radius:8px; padding:10px 14px 12px; min-width:0; grid-row:span 2; display:flex; flex-direction:column }
+  .calc { display:flex; justify-content:space-between; align-items:center; gap:4px 12px; flex-wrap:wrap } .calc h2 { font-size:13px; margin:0 } .calc h2 span { font-weight:400; color:var(--mut) }
+  .caln { display:flex; align-items:center; gap:4px } .caln b { min-width:128px; text-align:center } .caln b::first-letter { text-transform:uppercase }
+  .caln button { width:30px; height:30px; border-radius:6px; border:1px solid var(--bd); background:var(--bg); color:var(--tx); font-size:17px; line-height:1; cursor:pointer } .caln button:hover:enabled { border-color:var(--ac) } .caln button:disabled { opacity:.35; cursor:default }
+  .calt { display:flex; align-items:baseline; gap:4px 10px; flex-wrap:wrap; margin:4px 0 6px } .calt b { font-size:18px; font-variant-numeric:tabular-nums } .calt small { color:var(--mut) }
+  .calg { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-template-rows:auto; grid-auto-rows:minmax(42px,1fr); gap:4px; flex:1 } .calg .sem { text-align:center; font-size:10px; font-weight:700; letter-spacing:.05em; color:var(--mut) }
+  .cald { padding:3px 5px 3px 6px; border:1px solid var(--bd); border-left:3px solid var(--c,var(--mut)); border-radius:6px; background:var(--bg); display:flex; flex-direction:column; justify-content:space-between; line-height:1.25; outline-offset:2px; min-width:0 }
+  .cald span { font-weight:600; font-size:11px; color:var(--mut) } .cald b { font-size:13px; color:var(--c,var(--mut)); font-variant-numeric:tabular-nums; white-space:nowrap }
   .cald:is(.fut,.fora) { border-left:1px solid var(--bd); background:none; opacity:.4 } .cald.hj { box-shadow:0 0 0 2px var(--ac) } .cald.hj span { color:var(--ac) }
-  @media (max-width:600px) { .calc { padding:14px 12px } .calc > div { width:100% } .calt { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px } .caln { width:100%; justify-content:space-between } .call { padding:10px 12px 2px } .calg { gap:4px; padding:8px 8px 12px } .cald { min-height:58px; padding:5px 3px 5px 5px; border-left-width:3px; border-radius:8px } .cald b { font-size:11px; letter-spacing:-.02em } .cald span { font-size:12px } }
+  .call { display:flex; flex-wrap:wrap; gap:2px 14px; margin-top:8px; font-size:11px; color:var(--mut) } .call i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px }
+  @media (max-width:600px) { .cal { padding:10px } .calg { gap:3px } .cald { padding:3px 2px 3px 4px } .cald b { font-size:11px; letter-spacing:-.02em } .caln button { width:40px; height:36px } }
   /* modo celular: botão no cabeçalho; cada aposta vira um cartão */
   .cel header { position:static; padding:12px; gap:8px } .cel h1 { margin:0 } .cel .geral { order:1; width:100% }
   .cel .acoes { flex-wrap:wrap; justify-content:flex-end } .cel #status { display:none }
@@ -102,13 +101,13 @@
       <select id="dPla" aria-label="Planilha do dashboard"><option value="">Todas as planilhas</option></select>
     </div>
     <div class="tiles" id="dTiles"></div>
-    <section class="cal" aria-labelledby="calT">
-      <div class="calc"><div><h2 id="calT">Resultado por dia</h2><p id="calQ"></p></div>
-        <div><div class="caln"><button id="calA" aria-label="Mês anterior">‹</button><b id="calM" aria-live="polite"></b><button id="calP" aria-label="Próximo mês">›</button></div><div class="calt" id="calS"></div></div></div>
-      <div class="call"><span><i style="background:var(--ok)"></i>Positivo</span><span><i style="background:var(--bad)"></i>Negativo</span><span><i style="background:var(--mut)"></i>Sem resultado</span><span><i style="background:var(--ac)"></i>Hoje</span></div>
-      <div class="calg" id="calG"></div>
-    </section>
     <div class="grs">
+      <section class="cal" aria-labelledby="calT">
+        <div class="calc"><h2 id="calT">Resultado por dia <span>(unidades)</span></h2><div class="caln"><button id="calA" aria-label="Mês anterior">‹</button><b id="calM" aria-live="polite"></b><button id="calP" aria-label="Próximo mês">›</button></div></div>
+        <div class="calt" id="calS"></div>
+        <div class="calg" id="calG"></div>
+        <div class="call"><span><i style="background:var(--ok)"></i>Positivo</span><span><i style="background:var(--bad)"></i>Negativo</span><span><i style="background:var(--mut)"></i>Sem resultado</span><span><i style="background:var(--ac)"></i>Hoje</span></div>
+      </section>
       <section class="gr"><h2>Lucro acumulado <span>(unidades)</span></h2><div id="gAcu"></div></section>
       <section class="gr"><h2>Lucro por dia <span>(unidades)</span></h2><div id="gDia"></div></section>
       <section class="gr"><h2>Lucro por planilha <span>(unidades; nº de apostas)</span></h2><div id="gPla"></div></section>
@@ -300,7 +299,6 @@ function calendario(ds) {  // um quadro por dia, com o lucro das apostas encerra
   const t = soma(ds.filter(d => dDia(d).startsWith(mes))), doMes = [...porD.values()].filter(g => g.nome.startsWith(mes)), cor = v => Math.abs(v) < .005 ? "" : v > 0 ? "ok" : "bad";
   const conta = (f, s) => { const n = doMes.filter(f).length; return `${n} dia${n === 1 ? "" : "s"} ${s}${n === 1 ? "" : "s"}`; };
   $("#calM").textContent = new Date(mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", {month: "long", year: "numeric", timeZone: "UTC"});
-  $("#calQ").textContent = `Lucro em unidades · ${dashEsp ? "só " + dashEsp.toLowerCase() : "todos os esportes"}${$("#dPla").value ? " · " + $("#dPla").value : ""}`;
   $("#calS").innerHTML = `<b class="${cor(t.un)}">${t.n ? un(t.un) + " un" : "—"}</b><small>${t.n ? conta(g => cor(g.un) === "ok", "positivo") + " · " + conta(g => cor(g.un) === "bad", "negativo") : "nenhuma aposta encerrada"}</small>`;
   $("#calA").disabled = mes <= prim; $("#calP").disabled = mes >= atual;
   $("#calA").onclick = () => { calMes = muda(-1); calendario(ds); }; $("#calP").onclick = () => { calMes = muda(1); calendario(ds); };
