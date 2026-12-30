@@ -2,7 +2,6 @@
 gol do fim de cada tempo, como no canto limite não cobra? (usuário, 29/12/2026: "faça o mesmo com o over limite de gols")
 Uso: python backtest/over_limite_atraso.py <pasta dados> <jogos> <parte 1|2> <ticks_cantos da parte> <saida>  |  ... medir <saidas>..."""
 import json
-import math
 import sys
 from pathlib import Path
 from statistics import fmean, median, pstdev

@@ -2,7 +2,6 @@
 Uso: python backtest/placa_curta_under.py <pasta dados>"""
 import json
 import sys
-from collections import defaultdict
 from pathlib import Path
 from statistics import fmean, pstdev
 

@@ -2,7 +2,7 @@
 Odd típica = mediana da outra metade dos jogos. Entra na odd REAL, só quando ela paga a mínima. Uso: python backtest/canto_odd_estimada.py <saidas de ticks_cantos.py>..."""
 import json
 import sys
-from statistics import fmean, median, pstdev, quantiles
+from statistics import median, pstdev, quantiles
 
 sys.stdout.reconfigure(encoding="utf-8")
 R = [r for a in sys.argv[1:] for r in json.load(open(a))]

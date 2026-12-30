@@ -6,7 +6,7 @@ import json
 import math
 import sys
 from pathlib import Path
-from statistics import NormalDist, fmean, median, pstdev
+from statistics import NormalDist, fmean
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))

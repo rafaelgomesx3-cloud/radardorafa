@@ -2,7 +2,6 @@
 faz com ele, e estimar a odd ajuda? (usuário, 29/12/2026). Uso: python backtest/over_limite_1t_atraso.py <pasta dados> <saidas de over_limite_atraso.py>..."""
 import json
 import sys
-from collections import Counter
 from pathlib import Path
 from statistics import fmean, median, pstdev
 
