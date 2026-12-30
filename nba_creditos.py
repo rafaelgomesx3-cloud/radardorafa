@@ -20,6 +20,7 @@ import coletor
 import cota_propline
 import el_vivo
 import fluxo
+import fonte365
 import linha_pre
 import nba_perfil
 import odd_propria
@@ -85,12 +86,16 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
     minimo = cfg.get("nba_total_ev", .05) if tot else cfg.get("nba_ev_rolando", .04)
     chance = lambda c, l, d: odd_propria.chance_basquete("total" if tot else "hcp", c, l, 4 * d / TOT)
     lados, pre = (("over", "Over"), ("under", "Under")) if tot else (("home", casa), ("away", fora)), None if tot else _pre(e)
-    for nome, g in el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre):
+    def todas():
+        yield from el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre)
+        yield from fonte365.precos(cfg, SK, e["id"], casa, fora, merc, dec, max((x[0] for x in ops), default=-1) if vistas else None, so is not None)   # por último: depende das outras
+
+    for nome, g in todas():
         for l, o in g[merc].items():
             n, hora, (x, y) = chance(centro, l, dec), propline.atrasada(g, merc, l), (o[k] for k, _ in lados)
             a = b = p = odd_propria.mista(n, x, y)
             havia = True, True
-            vistas += not hora
+            vistas += not hora and nome != fonte365.NOME      # ela não tira a mensagem de "sem a odd da casa"
             conf = hora or propline.a_conferir(g, merc, l)
             antes = propline.placar_em(e["id"], conf) if conf else None
             c = _centro(cfg, e, merc, *antes) if antes else None
@@ -113,6 +118,7 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
             for (lado, rot), odd, q, nossa, hcp, tinha in ((lados[0], x, a, n, l, havia[0]), (lados[1], y, 1 - b, 1 - n, l if tot else -l, havia[1])):
                 if tinha and not aovivo_nba.fora_do_filtro(cfg, "nba", dec, merc, rot if tot else lado, hcp, pc - pf, pre):
                     ops.append((q * odd - 1, f"{rot} {l:g}" if tot else f"{rot} {hcp:+g}", odd, q, nome, nossa, hora, (centro - l) * (1 if lado == "over" else -1) if tot else None, aovivo_nba.destaque(cfg, "nba", dec, merc, rot if tot else lado, hcp)))
+    fonte365.anotar(e["id"], merc, [x[0] for x in ops if x[4] == fonte365.NOME])
     ok = [x for x in ops if minimo <= x[0] <= cfg.get("ev_maximo", .15) and x[5] >= .5 and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5) and so in (None, x[1])]
     if (e["id"], merc, int(dec)) not in _LOG:
         _LOG.add((e["id"], merc, int(dec)))
@@ -128,7 +134,7 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
              "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else None,
              "momento": conta, "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "projecao": round(sum(pts), 1),
              **({"folga": round(folga, 1)} if tot else {}), "conta_propria": True, "nba_credito": True}
-    return (linha, [("", False), (f"🔴 🏀 {'Total de pontos' if tot else 'Handicap'} · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
+    return (fonte365.guardar(linha, minimo), [("", False), (f"🔴 🏀 {'Total de pontos' if tot else 'Handicap'} · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
                     (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + minimo):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                     *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False), *([(estrela, False)] if estrela else [])]), vistas
 

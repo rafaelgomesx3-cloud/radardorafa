@@ -221,12 +221,18 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
         return None
     ops, vistas = [], 0
     q = lambda r, d, l: odd_propria.chance_basquete("hcp", r[0] - r[1], l, 4 * d / TOT, True)
-    for nome, g in precos(casa, fora, credito and dec >= SEM_PRECO_DE - 1, vale=cota_propline.ritmo_el(_AGENDA["jogos"], _FEITAS)):
+    import fonte365
+
+    def todas():
+        yield from precos(casa, fora, credito and dec >= SEM_PRECO_DE - 1, vale=cota_propline.ritmo_el(_AGENDA["jogos"], _FEITAS))
+        yield from fonte365.precos(cfg, SK, f"el{cod}", casa, fora, "spreads", dec, max((x[0] for x in ops), default=-1) if vistas else None)
+
+    for nome, g in todas():
         for l, o in g["spreads"].items():
             p, hora = odd_propria.mista(q(res, dec, l), o["home"], o["away"]), propline.atrasada(g, "spreads", l)
             a = b = p
             havia = True, True
-            vistas += not hora
+            vistas += not hora and nome != fonte365.NOME
             conf = hora or propline.a_conferir(g, "spreads", l)
             antes = propline.placar_em(f"el{cod}", conf) if conf else None
             r = _projetar(cfg, casa, fora, *antes) if antes else None
@@ -248,6 +254,7 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
             ops += [z for z, tinha in zip([(a * o["home"] - 1, f"{casa} {l:+g}", o["home"], a, nome, hora), ((1 - b) * o["away"] - 1, f"{fora} {-l:+g}", o["away"], 1 - b, nome, hora)], havia) if tinha]
     if vistas:
         _COM_PRECO.add(cod)
+    fonte365.anotar(f"el{cod}", "spreads", [x[0] for x in ops if x[4] == fonte365.NOME])
     ok = [x for x in ops if cfg.get("el_gatilho_ev", .03) <= x[0] <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
     print(f"EuroLeague: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {_ODDS['resta']}", flush=True)
     if not ok:
@@ -262,7 +269,7 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
              "casa_time": casa, "fora_time": fora, "tipo": "Handicap", "mercado": "spreads", "selecao": sel, "casa": nome, "odd": round(odd, 3), "odd_justa": round(1 / p, 3), "ev": round(ev, 4),
              "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else 0, "momento": conta, "placar": "", "resultado": "pendente",
              "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "conta_el": True}
-    return linha, [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
+    return fonte365.guardar(linha, cfg.get("el_gatilho_ev", .03)), [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
                    (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + cfg.get('el_gatilho_ev', .03)):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                    *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]
 

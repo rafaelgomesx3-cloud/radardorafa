@@ -29,7 +29,7 @@ class Caca(unittest.TestCase):
         caca._ULT.update(lida=None, t=-1e9)
         caca._PERGUNTOU.clear()
         for m in (mock.patch.dict(os.environ, {"MOVIODDS_KEY": "x", "LINHAS_PASTA": "x"}), mock.patch.object(nba_creditos, "VIVOS", [(E, 36.0, 90, 88)]), mock.patch.dict(propline._COPIA, {}, clear=True),
-                  mock.patch.object(propline, "COM_CANDIDATAS", [True]), mock.patch.object(fluxo, "caca", self.regs.extend), mock.patch.object(movi, "sobra", lambda: self.pode),
+                  mock.patch.object(propline, "COM_CANDIDATAS", [True]), mock.patch.object(fluxo, "caca", self.regs.extend), mock.patch.object(movi, "sobra", lambda *a, **k: self.pode),
                   mock.patch.object(movi, "_ler", lambda sk, caca=False: (self.lidas.append(caca), teste_movi.resp())[1])):
             m.start()
             self.addCleanup(m.stop)

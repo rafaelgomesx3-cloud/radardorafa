@@ -2598,7 +2598,7 @@ def despachar(cfg, al, avisados):
         plan.append(linha)
         enviadas.append(linha)
         coletor.somar("alertas", f"{linha.get('esporte', 'outro')}, " + ("confirmação paga" if linha.get("confirmada") else "preço novo" if linha.get("idade_justa") is not None else "sem Pinnacle"))
-        print(" | ".join(t for t, _ in linhas if t), flush=True)
+        print(f"alerta com a odd da bet365: {linha['jogo']} {linha['selecao']}" if linha.get("odd_minima") else " | ".join(t for t, _ in linhas if t), flush=True)   # o log é público
     saiu = {(p["evento_id"], p["mercado"], p["selecao"]) for p in enviadas}
     devolver_vez(avisados, [p for p in pedidas if (p["evento_id"], p["mercado"], p["selecao"]) not in saiu], enviadas)
     salvar_av([p for p in plan if not p.get("so_telegram")])

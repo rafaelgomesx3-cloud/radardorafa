@@ -63,20 +63,21 @@ def cota():
         c = {"ciclo": f"{ini:%Y-%m-%d}", "gastas": 0 if n else JA}
     if c.get("dia") != dia:
         faltam = max(1, (ini + timedelta(days=DIAS) - agora).days + 1)
-        c.update(dia=dia, caca=0, apoio=0, pode=max(0, (LIMITE - c["gastas"] - POR_DIA * faltam) // faltam))
+        c.update(dia=dia, caca=0, caca_el=0, apoio=0, pode=max(0, (LIMITE - c["gastas"] - POR_DIA * faltam) // faltam))
     return c
 
 
-def sobra():
-    """Dá para gastar mais uma na caça hoje?"""
+def sobra(sk="basketball_nba", guarda=0):
+    """Dá para gastar mais uma, além da confirmação, hoje? A EuroLeague, que joga antes, fica no máximo com metade. guarda = o que esta conta deixa para os alertas."""
     c = cota()
-    return c["caca"] < c["pode"] and c["gastas"] < LIMITE - POR_DIA
+    return c["caca"] < c["pode"] - guarda and c["gastas"] < LIMITE - POR_DIA and (sk != EL or c.get("caca_el", 0) < c["pode"] / 2)
 
 
-def _contar(caca):
+def _contar(caca, sk="basketball_nba"):
     c = cota()
     c["gastas"] += 1
     c["caca"] += caca
+    c["caca_el"] = c.get("caca_el", 0) + (caca and sk == EL)
     ARQ.write_text(json.dumps(c), encoding="utf-8")
 
 
@@ -92,7 +93,7 @@ def _ler(sk, caca=False):
     if not _chave() or time.monotonic() < _EST["ate"] or cota()["gastas"] >= LIMITE:
         return None
     c = coletor._SAUDE.setdefault(NOME, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
-    _contar(caca)                    # antes de pedir: se o robô cair no meio, sobra conta a mais, nunca a menos
+    _contar(caca, sk)                    # antes de pedir: se o robô cair no meio, sobra conta a mais, nunca a menos
     try:
         d = _abrir(sk)
         c["ok"] += 1
@@ -119,7 +120,7 @@ def _mesmo(sk, nosso, deles):
 
 
 def preco(d, casa, fora, merc, sk="basketball_nba"):
-    """(linha, odd, odd) da bet365: Over/Under, ou mandante/visitante com a linha do mandante. None sem jogo, sem os dois lados ou suspensa."""
+    """(linha, odd, odd, idade em segundos) da bet365: Over/Under, ou mandante/visitante com a linha do mandante. None sem jogo, sem os dois lados ou suspensa."""
     j = next((m for m in d.get("matches") or [] if m.get("in_play") and _mesmo(sk, casa, m["home"]) and _mesmo(sk, fora, m["away"])), None)
     if not j or not j.get("last_live_seen") or not d.get("server_time") or (_hora(d["server_time"]) - _hora(j["last_live_seen"])).total_seconds() > VELHA:
         return None
@@ -131,12 +132,13 @@ def preco(d, casa, fora, merc, sk="basketball_nba"):
     if set(lados) != {"a", "b"}:
         return None
     (la, a), (lb, b) = lados["a"], lados["b"]
-    return (la, a, b) if la == (lb if tot else -lb) and 1 < 1 / a + 1 / b < 1.2 else None
+    idade = max(0.0, (_hora(d["server_time"]) - _hora(j["last_live_seen"])).total_seconds())
+    return (la, a, b, idade) if la == (lb if tot else -lb) and 1 < 1 / a + 1 / b < 1.2 else None
 
 
 def centro(p, linha):
     """O que esta casa espera no fim: soma dos pontos, ou vantagem do mandante."""
-    l, a, b = p
+    l, a, b = p[:3]
     tot, el = linha["mercado"] == "totals", linha["sport_key"] == EL
     tipo = "total" if tot else "hcp"
     # chance_basquete soma MAIS_EL, que corrige a NOSSA projeção: num preço de mercado, tira antes
@@ -183,6 +185,36 @@ def _apoio(linha):
     return round(valor(median(cs.values()), linha), 4) if len(cs) >= 3 else None
 
 
+def _gratis(linha):
+    """Valor pela mediana das outras casas na leitura da PropLine que o monitor já fez (até 60 s), sem gastar crédito; None com menos de 3 casas independentes."""
+    import consenso
+    import linhas_nba
+    import propline
+    sk, merc, cs, agora = linha["sport_key"], linha["mercado"], {}, propline._agora()
+    t, r = max(((v[0], v[1]) for k, v in propline._COPIA.items() if k[0] == sk), key=lambda x: x[0], default=(None, None))
+    if not r or time.monotonic() - t > 60:
+        return None
+    propria = consenso._grupo(next((k for k, n in propline.CASAS.items() if n == linha["casa"]), linha["casa"]))
+    antes = propline.FORA[0]
+    for k in [*propline.CASAS, *propline._sombra()]:
+        for g in propline.converter(r, sk, k, agora, 60).values():
+            p = linhas_nba._principal(g.get(merc), *(("over", "under") if merc == "totals" else ("home", "away")))
+            if p and consenso._grupo(k) != propria and analista.casar(linha["casa_time"], [g["casa"]], .6) and analista.casar(linha["fora_time"], [g["fora"]], .6):
+                cs[consenso._grupo(k)] = centro(p, linha)
+    propline.FORA[0] = antes         # esta conta é só dos preços usados nos alertas
+    return round(valor(median(cs.values()), linha), 4) if len(cs) >= 3 else None
+
+
+def _outras(cfg, linha):
+    """O que as outras casas acham. CRÉDITO SÓ NA DÚVIDA (usuário, 30/12/2026: "consulta inteligente com esses 15 créditos, não gastar à toa"): primeiro a PropLine, de graça;
+    a The Odds API entra na NBA se ela não tem 3 casas ou se o valor ficou entre zero e o mínimo."""
+    v = _gratis(linha)
+    if linha["sport_key"] == EL or not cfg.get("movi_apoio", False) or v is not None and not 0 <= v < cfg.get("movi_minimo", .03):
+        return v
+    pago = _apoio(linha)
+    return v if pago is None else pago
+
+
 def _vale(cfg, linha):
     return cfg.get("movi_confirma", False) and linha.get("sport_key") in LIGAS and linha.get("mercado") in ("totals", "spreads")
 
@@ -193,11 +225,17 @@ def confirmar(cfg, linha, linhas):
         return linhas
     vs, minimo, fonte = [], cfg.get("movi_minimo", .03), "bet365"
     try:
-        if _chave():
+        if linha.get("odd_minima"):       # a própria bet365 gerou: quem confere são as outras casas; aqui só o que é de graça, para não atrasar
+            import fonte365
+            vs, fonte = [_gratis(fonte365.real(linha))], "outras casas"
+            linha["movi"] = {"confirma": None, "fonte": fonte, "valores": []}
+        elif _chave():
             respondeu, v = _olhar(linha, 1)
             vs = [v] if respondeu else []
-        if not any(v is not None for v in vs) and cfg.get("movi_apoio", False):
-            v = _apoio(linha)
+        if not any(v is not None for v in vs) and not linha.get("odd_minima"):
+            v = _gratis(linha)
+            if v is None and (linha["sport_key"] == EL or cfg.get("movi_apoio", False)):
+                v = _apoio(linha)
             if v is not None:
                 vs, fonte = [v], "outras casas"
     except Exception as ex:
@@ -217,25 +255,29 @@ def pode_apoio():
     return usados < (16 if resta is None else (resta - el_vivo.RESERVA + usados) // dias)
 
 
-def _avisar(cfg, p, quem):
+def _avisar(cfg, p, quem, sinal="✅"):
     import bot
     if not p["movi"].get("avisou"):
         p["movi"]["avisou"] = True
-        bot.enviar(cfg, [(f"✅ {quem} agora o valor", True), (f"{p['jogo']}: {p['selecao']}. Entre só se a sua casa ainda pagar {p['odd']:.2f}", False)])
+        bot.enviar(cfg, [(f"{sinal} {quem} o valor", True), (f"{p['jogo']}: {p['selecao']}. Entre só se a sua casa ainda pagar {p['odd']:.2f}", False)])
 
 
 def depois(cfg, enviadas):
-    """Logo depois do envio, para o que a bet365 não confirmou: na NBA, 1 crédito da The Odds API mostra o que as outras casas acham; e entra na fila da bet365 (rodada)."""
+    """Logo depois do envio, para o que a bet365 não confirmou: o que as outras casas acham (_outras); e entra na fila da bet365 (rodada)."""
     for p in enviadas:
-        if not (_vale(cfg, p) and p.get("movi", {}).get("fonte") == "bet365" and not p["movi"]["confirma"]):
+        if not _vale(cfg, p) or not p.get("movi") or p["movi"]["confirma"] or not p.get("odd_minima") and p["movi"]["fonte"] != "bet365":
             continue
-        _FILA.append([p, time.monotonic(), 2])
+        if not p.get("odd_minima"):  # gerado pela bet365: perguntar a ela de novo não confirma nada
+            _FILA.append([p, time.monotonic(), 2])
         try:
-            v = _apoio(p) if cfg.get("movi_apoio", False) and p["sport_key"] != EL else None
+            import fonte365
+            v = _outras(cfg, fonte365.real(p))
             if v is not None:
                 p["movi"]["outras"] = v
                 if v >= cfg.get("movi_minimo", .03):
                     _avisar(cfg, p, "As outras casas confirmam")
+                elif p["movi"]["confirma"] is None:       # a mensagem saiu sem dizer nada sobre as outras casas
+                    _avisar(cfg, p, "As outras casas não confirmam", "⚠️")
         except Exception as ex:
             print(f"{NOME}, outras casas: {type(ex).__name__}", flush=True)
 

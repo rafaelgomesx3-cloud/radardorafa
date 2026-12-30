@@ -1,0 +1,233 @@
+"""bet365 como fonte de alerta: só no total da NBA e no handicap da EuroLeague, só com valor à vista, sem preço dela em lugar público, e crédito da The Odds API só na dúvida."""
+import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import contextlib
+import io
+import json
+import os
+import tempfile
+import time
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+import aovivo
+import bot
+import coletor
+import el_vivo
+import fluxo
+import fonte365
+import movi
+import nba_pre
+import propline
+import teste_caca
+import teste_el_creditos as el
+import teste_movi
+import teste_nba_creditos as nba
+import teste_so_telegram as so
+
+NBA = "basketball_nba"
+
+
+def resposta(casa, fora, merc, linha, a, b, idade=4):
+    t = datetime(2027, 1, 6, 2, 0, 30, tzinfo=timezone.utc)
+    lado = ("Over", "Under") if merc == "totals" else (casa, fora)
+    q = lambda s, h, o: {"group_id": "112", "line": "Total" if merc == "totals" else "Line", "side": s, "handicap": h, "odds_dec": o}
+    return {"server_time": t.isoformat(), "matches": [{"home": casa, "away": fora, "in_play": True, "last_live_seen": (t - timedelta(seconds=idade)).isoformat(),
+                                                       "quotes": [q(lado[0], linha, a), q(lado[1], linha if merc == "totals" else -linha, b)]}]}
+
+
+class Limpo:
+    """Estado limpo, cota própria e a bet365 de mentira."""
+    def preparar(self):
+        self.d, self.lidas, self.privado = None, [], []
+        for x in (fonte365._LIDO, fonte365._EV, fonte365._REAL, movi._FILA, movi._COPIA):
+            x.clear()
+        movi._EST.update(ate=0.0)
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        for m in (mock.patch.object(movi, "ARQ", Path(t.name) / "c.json"), mock.patch.object(movi, "INICIO", datetime.now(timezone.utc) - timedelta(hours=1)), mock.patch.dict(os.environ, {"MOVIODDS_KEY": "segredo"}),
+                  mock.patch.object(movi, "_abrir", self.abrir), mock.patch.object(fluxo, "bet365", lambda *a: self.privado.append(a)), mock.patch.dict(coletor._SAUDE, {}, clear=True)):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def abrir(self, sk):
+        self.lidas.append(sk)
+        return self.d
+
+
+class NBA365(Limpo, nba.Vivo):
+    for _n in [x for x in dir(nba.Vivo) if x.startswith("test_")]:
+        locals()[_n] = None
+
+    def setUp(self):
+        super().setUp()
+        self.preparar()
+        self.odd, self.d = (1.80, 1.95), resposta("TOR Raptors", "DEN Nuggets", "totals", 224.5, 1.95, 1.87)     # a Unibet paga pouco; a bet365 paga bem
+
+    def test_alerta_com_a_odd_fresca(self):
+        (p, msg), = self.volta(42.1)
+        txt = " ".join(t for t, _ in msg)
+        self.assertEqual((p["casa"], p["selecao"], self.lidas), ("bet365", "Over 224.5", [NBA]))
+        self.assertIn("@ 1.95 (bet365)", txt)                                  # no Telegram, a odd de verdade
+        self.assertNotIn("⏱️", txt)
+        self.assertTrue(p["odd_minima"] and p["odd"] < 1.95 and p["ev"] == self.cfg["nba_total_ev"], p)
+        self.assertNotIn("1.95", json.dumps(p))                                # na aposta que vai para o repositório público, não
+        self.assertEqual((fonte365.real(p)["odd"], self.privado[0][0]["odd"]), (1.95, 1.95))
+
+    def test_mesma_conta_e_mesmos_limites(self):
+        for a, b in ((1.80, 1.95), (3.4, 1.3)):                                # sem valor; e valor demais (acima de 15%)
+            self.d = resposta("TOR Raptors", "DEN Nuggets", "totals", 224.5, a, b)
+            self.assertEqual(self.volta(42.1), [])
+            for x in (nba.n._LIDAS, nba.n._FIM, fonte365._LIDO):
+                x.clear()
+
+    def test_desligada_ou_com_erro_nada_muda(self):
+        self.cfg["movi_fonte"] = False
+        self.assertEqual((self.volta(42.1), self.lidas), ([], []))
+        self.cfg["movi_fonte"], self.d = True, {"matches": 7}
+        nba.n._LIDAS.clear()
+        self.assertEqual(self.volta(42.1), [])
+
+    def test_a_melhor_odd_ganha(self):
+        self.odd = (2.0, 1.83)
+        (p, _), = self.volta(42.1)
+        self.assertEqual(p["casa"], "Unibet")
+
+
+class EL365(Limpo, el.Creditos):
+    for _n in [x for x in dir(el.Creditos) if x.startswith("test_")]:
+        locals()[_n] = None
+
+    def test_handicap(self):
+        self.preparar()
+        self.odd, self.d = (2.12, 1.72), resposta("Real Madrid", "Dubai Basketball", "spreads", -4.5, 2.35, 1.62)
+        (p, msg), = self.volta(30)
+        self.assertEqual((p["casa"], p["selecao"], self.lidas, p["odd_minima"]), ("bet365", "Real Madrid -4.5", [movi.EL], True))
+        self.assertIn("@ 2.35 (bet365)", " ".join(t for t, _ in msg))
+        self.assertNotIn("2.35", json.dumps(p))
+
+
+class Quando(Limpo, unittest.TestCase):
+    """A cota só sai com valor à vista."""
+    def setUp(self):
+        self.preparar()
+        self.t, self.d = 1000.0, resposta("POR Trail Blazers", "BKN Nets", "totals", 224.5, 1.87, 1.87)
+        m = mock.patch.object(fonte365.time, "monotonic", lambda: self.t)
+        m.start()
+        self.addCleanup(m.stop)
+
+    def pede(self, melhor, dec=40, sk=NBA, merc="totals", passa=18, **k):
+        n = len(self.lidas)
+        self.t += passa
+        fonte365.precos({"movi_fonte": True}, sk, 7, "Portland Trail Blazers", "Brooklyn Nets", merc, dec, melhor, **k)
+        return len(self.lidas) - n
+
+    def test_ritmo(self):
+        self.assertEqual([self.pede(.01, passa=21) for _ in range(3)], [1, 1, 1])                 # valor à vista: toda volta
+        self.t += 500
+        self.assertEqual([self.pede(None, passa=25) for _ in range(4)], [1, 0, 1, 0])             # sem preço de casa: a cada 45 s
+        self.t += 500
+        self.assertEqual(sum(self.pede(-.03, passa=21) for _ in range(12)), 2)                    # sem valor: só a rotina de 2 min
+        self.t += 500
+        self.assertEqual([self.pede(-.03, 28), self.pede(.01, 28)], [0, 1])                       # antes dos 36', nem a rotina
+
+    def test_fora_do_combinado_nunca(self):
+        for k in ({"merc": "spreads"}, {"dec": 20}, {"dec": 45}, {"sk": movi.EL}, {"sk": movi.EL, "merc": "spreads", "dec": 25}):
+            self.assertEqual(self.pede(.05, passa=60, **k), 0, k)
+
+    def test_uma_resposta_serve_a_todos_e_a_conferencia(self):
+        self.assertEqual([self.pede(.05), self.pede(.05, passa=1), self.pede(.05, passa=20, rele=True), self.pede(.05, passa=60, rele=True)], [1, 0, 0, 0])
+
+    def test_cota(self):
+        c = movi.cota()
+        for usadas, el_, sk, merc, dec, quer in ((c["pode"] - 1, 0, NBA, "totals", 40, 1), (c["pode"], 0, NBA, "totals", 40, 0), (50, 50, movi.EL, "spreads", 33, 0), (50, 50, NBA, "totals", 40, 1)):
+            movi.ARQ.write_text(json.dumps({**c, "caca": usadas, "caca_el": el_}), encoding="utf-8")
+            fonte365._LIDO.clear()
+            self.assertEqual(self.pede(.05, dec, sk, merc, 60), quer, (usadas, sk))
+        self.assertEqual((movi.sobra(guarda=75), movi.sobra()), (False, True))                    # a caça em silêncio cede a vez
+
+
+class Creditos(Limpo, unittest.TestCase):
+    """Os ~15 créditos por dia: primeiro as casas de graça, crédito só na dúvida."""
+    L = {**teste_movi.L, "jogo": "POR x BKN", "odd_justa": 1.7, "ev": .06}
+    CFG = {**teste_movi.CFG, "movi_fonte": True}
+
+    def setUp(self):
+        self.preparar()
+        self.creditos, self.outras, self.msgs = [], [], []
+        for m in (mock.patch.object(nba_pre, "_chave", lambda: "x"), mock.patch.object(el_vivo, "_casas", self.casas), mock.patch.dict(propline._COPIA, {}, clear=True), mock.patch.object(propline, "COM_CANDIDATAS", [True]),
+                  mock.patch.object(bot, "enviar", lambda c, m, **k: self.msgs.append(m[0][0]))):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def casas(self, *a):
+        self.creditos.append(1)
+        return [(n, {"1": {"casa": self.L["casa_time"], "fora": self.L["fora_time"], "totals": {l: {"over": 1.87, "under": 1.87}}}}) for n, l in self.outras]
+
+    def gratis(self, linha):
+        js = teste_caca.jogos(linha)
+        for b in js[0]["bookmakers"]:
+            b["markets"][0]["outcomes"] = [{**o, "point": linha} for o in b["markets"][0]["outcomes"]]
+        propline._COPIA[NBA, "x", ()] = (time.monotonic(), js)
+
+    def alerta(self):
+        self.msgs.clear(), self.creditos.clear()
+        movi._COPIA.clear()
+        p = fonte365.guardar({**self.L, "casa": "bet365"}, .05)
+        linhas = movi.confirmar(self.CFG, p, [("alerta", True)])
+        movi.depois(self.CFG, [p])
+        return p, [t for t, _ in linhas[1:]], len(self.creditos)
+
+    def test_casas_gratis_resolvem_sem_gastar(self):
+        for linha, sinal in ((246.5, "✅"), (250.5, "⚠️")):
+            self.gratis(linha)
+            p, extra, gastos = self.alerta()
+            self.assertEqual((sinal in extra[0], gastos, self.msgs, self.lidas, movi._FILA), (True, 0, [], [], []), linha)    # nem pergunta à bet365 sobre ela mesma
+
+    def test_na_duvida_gasta_um(self):
+        self.outras = [("A", 245.5), ("B", 246.5), ("C", 246.5)]
+        meio = next(x / 2 for x in range(486, 500) for v in [self.valor_gratis(x / 2)] if 0 <= v < .03)
+        self.gratis(meio)
+        p, extra, gastos = self.alerta()
+        self.assertEqual((gastos, "⚠️" in extra[0], self.msgs), (1, True, ["✅ As outras casas confirmam o valor"]))
+
+    def valor_gratis(self, linha):
+        self.gratis(linha)
+        return movi._gratis(self.L)
+
+    def test_sem_casa_gratis_gasta_um_e_avisa(self):
+        for ls, quer in ((246.5, "✅ As outras casas confirmam o valor"), (252.5, "⚠️ As outras casas não confirmam o valor")):
+            self.outras = [(n, ls) for n in "ABC"]
+            _, extra, gastos = self.alerta()
+            self.assertEqual((extra, gastos, self.msgs), ([], 1, [quer]))
+
+    def test_euroleague_nunca_gasta_credito(self):
+        self.assertIsNone(movi._outras(self.CFG, {**self.L, "sport_key": movi.EL}))
+        self.assertEqual(self.creditos, [])
+
+    def test_alerta_comum_tambem_olha_o_gratis_antes(self):
+        self.gratis(250.5)
+        p = {**self.L, "movi": {"confirma": False, "fonte": "bet365", "valores": [-.02]}}
+        movi.depois(self.CFG, [p])
+        self.assertEqual((self.creditos, self.msgs, p["movi"]["outras"] < 0, len(movi._FILA)), ([], [], True, 1))
+
+
+class Publico(Limpo, so.SoTelegram):
+    for _n in [x for x in dir(so.SoTelegram) if x.startswith("test_")]:
+        locals()[_n] = None
+
+    def test_nem_planilha_nem_log_mostram_a_odd(self):
+        self.preparar()
+        p = fonte365.guardar({**so.aposta(NBA), "casa": "bet365", "odd": 1.937, "odd_justa": 1.8}, .05)
+        saida = io.StringIO()
+        with contextlib.redirect_stdout(saida):
+            enviadas = aovivo.despachar({**so.CFG, "movi_apoio": False}, [(p, [("➡️ Over 210.5 @ 1.937 (bet365)", True)])], [])
+        self.assertEqual(len(enviadas), 1)
+        self.assertIn("1.937", str(self.msgs))
+        self.assertNotIn("1.937", saida.getvalue() + self.so.read_text(encoding="utf-8"))
+        self.assertEqual(self.ler(self.so)[0]["odd"], 1.89)
+
+
+if __name__ == "__main__":
+    unittest.main()

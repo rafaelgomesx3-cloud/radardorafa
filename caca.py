@@ -2,6 +2,7 @@
 "oportunidade + valor"). Gasta a sobra da MoviOdds (movi.py) onde ela mais separa valor real de falso: quando a Unibet, a Betano ou a Betway pagam MINIMO ou mais acima do
 preço das outras casas (consenso.py), pergunta à bet365 na mesma hora. Medido em 29/12 (4 jogos com a bet365), pelo preço do mercado 1 a 3 min depois: nas de 5% ou mais,
 +6,0% quando ela concorda e +1,7% quando não; nas de 1 a 3%, prejuízo dos dois jeitos: ali não se gasta.
+Com a bet365 como fonte de alerta (fonte365.py), sobram para cá só as 10 primeiras consultas do dia.
 SÓ ANOTA, no repositório privado (fluxo.py, tipo "caca"). Nenhum alerta muda. Serve para decidir se o mercado passa a gerar alertas. Desligar: "caca_sombra": false.
 As odds são as que o monitor já leu da PropLine: nenhuma consulta a mais nela."""
 import os
@@ -64,7 +65,7 @@ def rodar(cfg):
             return 0
         r = _leitura()
         novas = [c for c in candidatas(r, vivos, propline._agora()) if t - _PERGUNTOU.get((c[0]["id"], c[2]), -1e9) >= MESMO] if r else []
-        if not novas or not movi.sobra():
+        if not novas or not movi.sobra(guarda=75 if cfg.get("movi_fonte", False) else 0):
             return 0
         d = movi._ler(SK, caca=True)
         _ULT["t"] = t
