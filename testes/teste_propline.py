@@ -294,6 +294,7 @@ class ComChave(base.Vivo):
         self.assertEqual({m for _, m in self.pl}, {"spreads,totals"})
 
     def test_total_segue_a_tabela(self):
+        self.cfg["nba_total_ev_cedo"] = 0                                      # aqui só a tabela de minutos; o mínimo de 8% tem teste próprio
         self.dois(-6.5, total=(-105, -115))
         self.av.append("nba|1|hcp")
         (a, _), = self.joga(28, 72, 64)

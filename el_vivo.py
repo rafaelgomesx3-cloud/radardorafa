@@ -212,6 +212,13 @@ def _casas(copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):
     return o["jogos"]
 
 
+def _minimo(cfg, dec):
+    """Valor mínimo do handicap: 3% dos 30 aos 33 min, 5% dali em diante (longo prazo, 30/12/2026, backtest/preco_longo_prazo.py, 302 jogos, Unibet: 162 apostas +19,4 un -> 143, +30,8;
+    entrando 30 s depois, -3,4 -> +1,6; a bet365 também melhora)."""
+    v = cfg.get("el_gatilho_ev", .03)
+    return max(v, cfg.get("el_gatilho_ev_fim", 0)) if dec >= 33.98 else v
+
+
 def com_preco(cfg, jogo, dec, pc, pf, credito=True):
     import cota_propline                     # aqui dentro: ele também importa este arquivo
     """(aposta, mensagem) se alguma casa paga 3 a 15% acima da nossa conta agora; senão None."""
@@ -243,7 +250,7 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
                     a, b = min(p, x), max(p, x)
                 elif cfg.get("el_sincronia", True):   # desligada em 29/12/2026: até 60 s ela cortava metade dos alertas e a odd não ficava mais firme (backtest/sincronia_el.py)
                     havia = propline.havia_valor(x, o["home"], teto), propline.havia_valor(1 - x, o["away"], teto)
-            minimo_ = cfg.get("el_gatilho_ev", .03)
+            minimo_ = _minimo(cfg, dec)
             for k, (odd_, agora_, rot_) in enumerate(((o["home"], p, f"{casa} {l:+g}"), (o["away"], 1 - p, f"{fora} {-l:+g}"))):
                 if agora_ * odd_ - 1 >= minimo_:
                     antes_ = None if not r else (x if k == 0 else 1 - x) * odd_ - 1
@@ -255,7 +262,7 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
     if vistas:
         _COM_PRECO.add(cod)
     fonte365.anotar(f"el{cod}", "spreads", [x[0] for x in ops if x[4] == fonte365.NOME])
-    ok = [x for x in ops if cfg.get("el_gatilho_ev", .03) <= x[0] <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
+    ok = [x for x in ops if _minimo(cfg, dec) <= x[0] <= cfg.get("ev_maximo", .15) and cfg.get("aovivo_odd_minima", 1.5) <= x[2] <= cfg.get("odd_maxima", 3.5)]
     print(f"EuroLeague: {casa} {pc}x{pf} {fora}, {dec:.1f} min | {vistas} preço(s) de casa, melhor valor {max((x[0] for x in ops), default=0):+.1%} | créditos: {_ODDS['resta']}", flush=True)
     if not ok:
         return None
@@ -269,8 +276,8 @@ def com_preco(cfg, jogo, dec, pc, pf, credito=True):
              "casa_time": casa, "fora_time": fora, "tipo": "Handicap", "mercado": "spreads", "selecao": sel, "casa": nome, "odd": round(odd, 3), "odd_justa": round(1 / p, 3), "ev": round(ev, 4),
              "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else 0, "momento": conta, "placar": "", "resultado": "pendente",
              "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "conta_el": True}
-    return fonte365.guardar(linha, cfg.get("el_gatilho_ev", .03)), [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
-                   (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + cfg.get('el_gatilho_ev', .03)):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+    return fonte365.guardar(linha, _minimo(cfg, dec)), [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
+                   (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + _minimo(cfg, dec)):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
                    *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]
 
 

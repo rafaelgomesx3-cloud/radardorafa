@@ -263,7 +263,12 @@ def pode_apoio(sk="basketball_nba"):
     dia = lambda x: (x - timedelta(hours=3)).date()
     joga = len({dia(j[2]) for j in el_vivo._AGENDA["jogos"] if dia(d) <= dia(j[2]) and (j[2].year, j[2].month) == (d.year, d.month)})
     el = min(tem * PARTE_ODDS_EL, TETO_EL * joga)
-    return m < (el // joga if joga else 0) if sk == EL else n < (tem - el) // dias
+    if sk == EL:
+        return m < (el // joga if joga else 0)
+    # "As sobras do dia da EuroLeague, tudo para a NBA" (usuário, 30/12/2026): acabados os jogos dela hoje, o que ela não usou é da NBA (a sobra da bet365 já é uma conta só)
+    hoje = [j[2] for j in el_vivo._AGENDA["jogos"] if dia(j[2]) == dia(d)]
+    acabou = hoje and all(d - x > timedelta(hours=2, minutes=30) for x in hoje)
+    return n < (tem - el) // dias + (max(0, el // joga - m) if acabou and joga else 0)
 
 
 def _avisar(cfg, p, quem, sinal="✅"):

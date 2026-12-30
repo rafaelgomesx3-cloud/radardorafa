@@ -226,6 +226,20 @@ class MinimoDoTotal(Vivo):
         al, feitos = um(meio[0], {})
         self.assertEqual((al, "abaixo do mínimo do total" in feitos), ([], True))
 
+    def test_antes_dos_36_pede_8(self):
+        ev = {"id": 1, "homeName": C, "awayName": F, "start": "2027-01-06T00:00:00Z"}
+        def um(odd, dec, cfg):
+            g = {"casa": C, "fora": F, "totals": {224.5: {"over": odd, "under": 1.87}}, "horas": {("totals", 224.5): datetime.now(timezone.utc)}}
+            with mock.patch.object(el_vivo, "precos", lambda *a, **k: [("Unibet", g)]):
+                r = n.com_preco({**self.cfg, "movi_fonte": False, **cfg}, ev, dec, 60, 58, (113.5, 112.5))[0]
+            return [r] if r else []
+        def faixa(dec, cfg):
+            return {o: al[0][0]["ev"] for o in range(150, 260, 2) for al in [um(o / 100, dec, cfg)] if al}
+        livre, no_ar = faixa(30, {"nba_total_ev_cedo": 0}), faixa(30, {"nba_total_ev_cedo": .08})
+        self.assertTrue(any(v < .08 for v in livre.values()) and no_ar, (livre, no_ar))
+        self.assertEqual(no_ar, {o: v for o, v in livre.items() if v >= .08})
+        self.assertEqual(faixa(42.1, {"nba_total_ev_cedo": .08}), faixa(42.1, {"nba_total_ev_cedo": 0}))          # reta final: nada muda
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -159,6 +159,22 @@ class Movi(unittest.TestCase):
             movi.ARQ.write_text(json.dumps({**c, "apoio": 0}), encoding="utf-8")
             self.assertFalse(movi.pode_apoio())
 
+    def test_sobra_da_euroleague_vai_para_a_nba(self):
+        jogos = [(1, 2026, datetime(2027, 1, 1, 19, tzinfo=timezone.utc), "A", "B"), (2, 2026, datetime(2027, 1, 8, 19, tzinfo=timezone.utc), "A", "B")]
+        agora = [datetime(2027, 1, 1, 20, tzinfo=timezone.utc)]
+        with mock.patch.dict(el_vivo._ODDS, {"resta": 500}), mock.patch.object(movi, "_agora", lambda: agora[0]), mock.patch.dict(el_vivo._AGENDA, {"jogos": jogos}):
+            c = movi.cota()
+            def nba(n, m):
+                el_vivo._ODDS["resta"] = 505 - n - m
+                movi.ARQ.write_text(json.dumps({**c, "apoio": n, "apoio_el": m}), encoding="utf-8")
+                return movi.pode_apoio()
+            self.assertEqual((nba(14, 3), nba(15, 3)), (True, False))          # EuroLeague ainda jogando: só a parte da NBA
+            agora[0] = datetime(2027, 1, 1, 22, tzinfo=timezone.utc)
+            self.assertEqual((nba(28, 3), nba(29, 3)), (True, False))          # acabou: 15 + os 14 que ela não usou
+            agora[0] = datetime(2027, 1, 3, 1, tzinfo=timezone.utc)
+            c = {**c, "dia": "2027-01-02"}
+            self.assertFalse(nba(17, 0))                                       # dia sem EuroLeague: a parte da NBA
+
     def test_grava_so_o_campo_movi(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(aovivo, "PLAN_SO", Path(d) / "so.json"), mock.patch.object(aovivo, "PLAN_AV", Path(d) / "av.json"):
             aovivo.PLAN_SO.write_text(json.dumps([{**L, "resultado": "ganhou"}, {**L, "evento_id": "k2"}]), encoding="utf-8")

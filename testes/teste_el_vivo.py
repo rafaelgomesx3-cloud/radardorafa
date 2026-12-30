@@ -156,5 +156,12 @@ class Resto(unittest.TestCase):
         self.assertEqual({k[0] for k in fora}, {10, 11})
 
 
+class Minimo(unittest.TestCase):
+    def test_sobe_dos_34_em_diante(self):
+        cfg = {"el_gatilho_ev": .03, "el_gatilho_ev_fim": .05}
+        self.assertEqual([e._minimo(cfg, d) for d in (30, 33.9, 34, 37)], [.03, .03, .05, .05])
+        self.assertEqual(e._minimo({}, 36), .03)
+
+
 if __name__ == "__main__":
     unittest.main()

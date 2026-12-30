@@ -83,7 +83,9 @@ def com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, m
         return None, 0
     tot = merc == "totals"
     # Total: 5% (ok do usuário, 30/12/2026). 742 jogos, Unibet (backtest/preco_regra_no_ar.py): 4% 353 apostas +53,3 un (+3,5 entrando 30 s depois); 5% 320, +59,4 (+13,5). O handicap piora: segue em 4%.
-    minimo = cfg.get("nba_total_ev", .05) if tot else cfg.get("nba_ev_rolando", .04)
+    # LONGO PRAZO (usuário, 30/12/2026; backtest/preco_longo_prazo.py): antes dos 36 min, 8%. Valor pequeno e cedo gastava a única aposta do jogo num preço que não se segurava:
+    # entrando 30 s depois, 173 apostas +11,5 un -> 146, +29,2; na hora, 363 +57,2 -> 340 +65,4. Melhor nas 4 fases da temporada; de 7% a 12% também melhora com atraso.
+    minimo = (max(cfg.get("nba_total_ev", .05), cfg.get("nba_total_ev_cedo", 0)) if dec < 35.98 else cfg.get("nba_total_ev", .05)) if tot else cfg.get("nba_ev_rolando", .04)
     chance = lambda c, l, d: odd_propria.chance_basquete("total" if tot else "hcp", c, l, 4 * d / TOT)
     lados, pre = (("over", "Over"), ("under", "Under")) if tot else (("home", casa), ("away", fora)), None if tot else _pre(e)
     def todas():
