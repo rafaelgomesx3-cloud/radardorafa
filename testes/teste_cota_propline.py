@@ -1,11 +1,16 @@
 """Trava das 1.000 consultas por dia da PropLine: guarda a EuroLeague, desacelera a NBA e passa para a The Odds API (29/12/2026)."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
+import time
 import unittest
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
+import aovivo
+import coletor
 import cota_propline as c
 import el_vivo
+import fontes
+import nba_creditos
 import propline
 import teste_propline as base
 
@@ -22,12 +27,15 @@ def el(n, ini=NOITE + timedelta(hours=17, minutes=40)):
 class Contas(unittest.TestCase):
     def test_guarda_so_a_euroleague_que_falta(self):
         self.assertEqual(c.guardado(el(5), set(), NOITE), 145)
+        self.assertEqual((c.guardado_max(el(5), set(), NOITE), c.guardado_max(el(1) + el(1), set(), NOITE)), (295, 75))                          # mesmo horário: a mesma consulta serve aos dois
         self.assertEqual(c.guardado(el(5), {(0, "fim")}, NOITE), 120)
         self.assertEqual(c.guardado(el(5, NOITE + timedelta(days=1)), set(), NOITE), 0)       # depois da virada: outra cota
         self.assertEqual(c.guardado(el(1, NOITE - timedelta(hours=5)), set(), NOITE), 0)
 
-    def test_rodada_cheia_das_duas_cabe_no_ritmo_normal(self):
-        self.assertEqual(c.passos(990, c.guardado(el(5), set(), NOITE), *c.falta(CHEIA, NOITE, *FAIXA)), (c.FORA, c.RETA))
+    def test_rodada_cheia_das_duas_desce_um_degrau_de_cada_vez(self):
+        self.assertEqual(c.passos(990, c.guardado(el(5), set(), NOITE), *c.falta(CHEIA, NOITE, *FAIXA), c.guardado_max(el(5), set(), NOITE)), (c.FORA, 20))                # 12 jogos + 5 da EuroLeague: ritmo normal
+        self.assertEqual(c.passos(990, 20, *c.falta(CHEIA, NOITE, *FAIXA)), (30, 15))
+        self.assertEqual(c.passos(990, 0, *c.falta(CHEIA[:6], NOITE, *FAIXA)), c.RAPIDO)            # noite comum: ritmo máximo
 
     def test_aperta_primeiro_fora_da_reta(self):
         fora, reta = c.falta(CHEIA, NOITE, *FAIXA)
@@ -52,20 +60,42 @@ class Contas(unittest.TestCase):
             self.assertGreaterEqual(usadas, 165, resta)
 
 
+class Euroleague(unittest.TestCase):
+    def test_maximo_enquanto_couber(self):
+        with mock.patch.object(c, "_agora", lambda: NOITE):
+            for resta, quer in ((None, 15), (900, 15), (295, 15), (290, 40)):
+                with mock.patch.dict(propline._EST, {"resta": resta}):
+                    self.assertEqual(c.ritmo_el(el(5), set()), quer, resta)
+
+
 class Volta(unittest.TestCase):
     def test_erro_na_conta_nao_derruba(self):
         with mock.patch.object(c, "falta", side_effect=ValueError):
             self.assertEqual(c.nba([], {1: 30}, FAIXA), (c.FORA, c.RETA))
 
     def test_so_a_reta_final(self):
-        self.assertEqual(c.passos(500, 0, 0, 60), (c.FORA, c.RETA))
+        self.assertEqual(c.passos(500, 0, 0, 60), c.RAPIDO)
+        self.assertEqual(c.passos(205, 0, 0, 60), (c.FORA, c.RETA))
         self.assertEqual(c.passos(120, 0, 0, 60), (c.FORA, 36))
 
     def test_jogo_no_intervalo_conta(self):
         ini = (NOITE - timedelta(minutes=65)).isoformat()
-        with mock.patch.object(c, "_agora", lambda: NOITE), mock.patch.object(c, "passos", side_effect=lambda r, g, f, n: (f, n)):
+        with mock.patch.object(c, "_agora", lambda: NOITE), mock.patch.object(c, "passos", side_effect=lambda r, g, f, n, m: (f, n)):
             f, n = c.nba([{"id": 1, "datetime": ini, "status_state": "in"}, {"id": 2, "datetime": ini, "status_state": "post"}], {}, FAIXA)
         self.assertTrue(30 < f < 45 and 20 < n < 30, (f, n))
+
+
+class Pausa(unittest.TestCase):
+    def test_volta_curta_so_com_a_nba_na_janela(self):
+        cfg = {"aovivo_pausa_seg": 60, "aovivo_pausa_jogo_seg": 30, "nba_pausa_seg": 15}
+        for liga, dec, quer in ((True, 30, 15), (True, 3, 30), (True, 46, 30), (False, 30, 30)):
+            with mock.patch.dict(coletor.RITMO, {"jogos": 1, "falha": False}), mock.patch.object(fontes, "NBA_CREDITOS", [liga]), mock.patch.object(fontes, "janela_canto", lambda: False), \
+                    mock.patch.object(nba_creditos, "VIVOS", [({"id": 1}, dec, 50, 50)]):
+                self.assertEqual(aovivo.pausa(cfg), quer, (liga, dec))
+        with mock.patch.dict(coletor.RITMO, {"jogos": 1, "falha": False}), mock.patch.object(el_vivo, "NA_JANELA", [time.monotonic()]), mock.patch.object(fontes, "janela_canto", lambda: False):
+            self.assertEqual(aovivo.pausa(cfg), 15)                            # EuroLeague dos 30 aos 37 min
+        with mock.patch.dict(coletor.RITMO, {"jogos": 1, "falha": True}), mock.patch.object(nba_creditos, "VIVOS", [({"id": 1}, 30, 50, 50)]):
+            self.assertEqual(aovivo.pausa(cfg), 60)                            # fonte falhando: não insiste
 
 
 class NoMonitor(base.ComChave):

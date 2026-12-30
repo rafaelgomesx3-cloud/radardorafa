@@ -3,15 +3,16 @@ valor"; o tempo entre elas ficou por minha conta). Plano grátis: 5.000 consulta
 EuroLeague ("ainda tem a euroleague"): nome da liga e dos times conferidos em 30/12/2026 nos 5 jogos do dia (APELIDO = o que não batia sozinho).
 Os intervalos e o mínimo foram medidos só na NBA.
 
-1ª consulta com o alerta pronto: confirmou, ele sai na hora. Não confirmou, a 2ª é 8 s depois e ele sai de qualquer jeito. Ainda sem confirmar, a 3ª ("3 consultas cabe
-no plano grátis") é 12 s depois do ENVIO, para não atrasar o alerta: se a bet365 passou a confirmar, vai um aviso curto. NÃO SEGURA alerta nenhum: diz na mensagem e marca
-na planilha (campo "movi"), para medir quem ganha mais. Medido em 270 oportunidades não confirmadas de 29/12: a 2ª confirma 30; com a 3ª aos 20 s, 46.
-APOIO ("o the odds api fica no suporte tb"): se a MoviOdds não responde ou não tem o preço, 1 crédito da The Odds API e a mediana das outras casas, sem tocar na reserva
-da NBA (nba_creditos.guardar). Sem nada disso, o alerta sai como sempre.
+1ª consulta com o alerta pronto; ele sai na hora, confirmado ou não (usuário, 30/12/2026: "reduzir esse tempo pra pegar valor melhor"). Sem confirmar, a 2ª e a 3ª são
+DEPOIS do envio, a partir de 8 e de 20 s, nas voltas seguintes do monitor: se a bet365 passou a confirmar, vai um aviso curto. NÃO SEGURA alerta nenhum: diz na mensagem e marca na planilha (campo "movi"), para
+medir quem ganha mais. Medido em 270 oportunidades não confirmadas de 29/12: aos 8 s ela confirma 30; com a de 20 s, 46.
+APOIO ("o the odds api fica no suporte tb"): se a MoviOdds não responde ou não tem o preço, 1 crédito da The Odds API e a mediana das outras casas, na NBA até a
+parte do dia (pode_apoio), na EuroLeague sem tocar na reserva da NBA (nba_creditos.guardar). Na NBA, também logo depois do envio quando a bet365 não confirma. Sem nada disso, o alerta sai como sempre.
 Mínimo de 3% (usuário: "não ficar trocando dinheiro com o mercado"): em 29/12, onde o mercado via 1 a 3%, o mesmo bilhete valia -2 a -4% de 1 a 3 min depois; onde bet365
 e outras casas viam 3% ou mais, +4% (só 4 jogos).
 A bet365 NÃO se mexe antes das outras casas: aqui ela é um preço fresco (~4 s), não um sinal.
 A planilha é pública: guarda só o valor calculado; a linha e as odds da bet365 vão para o repositório privado (fluxo.py)."""
+import calendar
 import gzip
 import json
 import os
@@ -29,13 +30,14 @@ import odd_propria
 NOME, URL, EL = "MoviOdds", "https://moviodds.com/odds?in_play=1&", "basketball_euroleague"
 LIGAS = {"basketball_nba": ("league=NBA", "NBA"), EL: ("league=Euroleague", "EuroLeague")}
 APELIDO = {"Armani Olimpia Milan": "Milano"}
-ESPERA, DEPOIS, PRAZO, VELHA = 8, 12, 5, 60      # segundos: da 1ª à 2ª; da 2ª à 3ª; limite de cada resposta; sem ver o jogo há mais que isso, não vale
+ESPERAS, PRAZO, VELHA = (8, 20), 3, 60      # segundos depois do envio: a partir de quando saem a 2ª e a 3ª, na volta seguinte do monitor; limite de cada resposta; sem ver o jogo há mais que isso, não vale
 # COTA (usuário, 30/12/2026: "não deixa sobrar créditos, não ultrapassando os 5 mil"). O site não diz quando a conta zera nem quanto resta: contamos aqui, em ciclos de 30
 # dias desde a criação da chave, com as ~900 da gravação de 29/12. A confirmação dos alertas vem primeiro; a sobra vai para a caça (caca.py), dividida pelos dias que faltam.
 ARQ = Path(__file__).resolve().parent / "dados" / "movi_cota.json"
 INICIO, JA, DIAS, LIMITE = datetime(2026, 12, 30, tzinfo=timezone.utc), 910, 30, 4900
 POR_DIA = 48                         # guardadas por dia para confirmar: ~14 alertas da NBA e 2 da EuroLeague x 3
 _EST = {"ate": 0.0}
+_FILA = []                           # [aposta, hora do envio, próxima consulta]
 _COPIA = {}                          # The Odds API: a mesma resposta serve por 20 s
 _N = NormalDist()
 
@@ -61,7 +63,7 @@ def cota():
         c = {"ciclo": f"{ini:%Y-%m-%d}", "gastas": 0 if n else JA}
     if c.get("dia") != dia:
         faltam = max(1, (ini + timedelta(days=DIAS) - agora).days + 1)
-        c.update(dia=dia, caca=0, pode=max(0, (LIMITE - c["gastas"] - POR_DIA * faltam) // faltam))
+        c.update(dia=dia, caca=0, apoio=0, pode=max(0, (LIMITE - c["gastas"] - POR_DIA * faltam) // faltam))
     return c
 
 
@@ -161,12 +163,19 @@ def _olhar(linha, vez):
 
 
 def _apoio(linha):
-    """Valor pela mediana das outras casas na The Odds API (1 crédito), ou None: sem crédito fora da reserva da NBA ou com menos de 3 casas."""
+    """Valor pela mediana das outras casas na The Odds API (1 crédito), ou None: sem crédito para hoje ou com menos de 3 casas."""
     import el_vivo
     import linhas_nba
     import nba_creditos
-    merc, cs = linha["mercado"], {}
-    for casa, g in el_vivo.achar(el_vivo._casas(_COPIA.setdefault((linha["sport_key"], merc), {"t": -1e9, "jogos": []}), linha["sport_key"], merc, LIGAS[linha["sport_key"]][1], el_vivo.RESERVA + nba_creditos.guardar()), linha["casa_time"], linha["fora_time"], merc):
+    import nba_pre
+    merc, cs, nba = linha["mercado"], {}, linha["sport_key"] != EL
+    if nba:
+        if not nba_pre._chave() or not pode_apoio():
+            return None
+        c = cota()
+        c["apoio"] = c.get("apoio", 0) + 1
+        ARQ.write_text(json.dumps(c), encoding="utf-8")
+    for casa, g in el_vivo.achar(el_vivo._casas(_COPIA.setdefault((linha["sport_key"], merc), {"t": -1e9, "jogos": []}), linha["sport_key"], merc, LIGAS[linha["sport_key"]][1], el_vivo.RESERVA + (0 if nba else nba_creditos.guardar())), linha["casa_time"], linha["fora_time"], merc):
         p = linhas_nba._principal(g[merc], *(("over", "under") if merc == "totals" else ("home", "away")))
         marca = casa.split(" (")[0]                  # Unibet e Unibet (Suécia) dão o mesmo preço: um voto só
         if p and marca != linha["casa"]:
@@ -184,44 +193,72 @@ def confirmar(cfg, linha, linhas):
         return linhas
     vs, minimo, fonte = [], cfg.get("movi_minimo", .03), "bet365"
     try:
-        for vez in (1, 2) if _chave() else ():
-            if vez > 1:
-                time.sleep(ESPERA)
-            respondeu, v = _olhar(linha, vez)
-            if not respondeu:
-                break
-            vs.append(v)
-            if v is not None and v >= minimo:
-                break
+        if _chave():
+            respondeu, v = _olhar(linha, 1)
+            vs = [v] if respondeu else []
         if not any(v is not None for v in vs) and cfg.get("movi_apoio", False):
             v = _apoio(linha)
             if v is not None:
                 vs, fonte = [v], "outras casas"
     except Exception as ex:
         print(f"{NOME}: {type(ex).__name__}, alerta segue", flush=True)
-    bons = [v for v in vs if v is not None]
-    if not bons:
+    if not vs or vs[0] is None:
         return linhas
-    ok, quem = bons[-1] >= minimo, "A bet365" if fonte == "bet365" else "O preço das outras casas"
+    ok, quem = vs[0] >= minimo, "A bet365" if fonte == "bet365" else "O preço das outras casas"
     linha["movi"] = {"confirma": ok, "fonte": fonte, "valores": vs}
     return [*linhas, (f"✅ {quem} confirma o valor" if ok else f"⚠️ {quem} não confirma o valor", False)]
 
 
-def terceira(cfg, enviadas):
-    """Depois do envio: a 3ª consulta dos alertas que a bet365 não confirmou. Avisa só se ela passou a confirmar."""
-    alvo = [p for p in enviadas if _vale(cfg, p) and p.get("movi", {}).get("fonte") == "bet365" and not p["movi"]["confirma"]]
-    if not alvo:
-        return
+def pode_apoio():
+    """Cabe mais um crédito da The Odds API na NBA hoje? O saldo dividido pelos dias até a renovação, no dia 1º (usuário, 30/12/2026: "em torno de 17 créditos por dia", "pode usar na NBA")."""
+    import el_vivo
+    d, usados, resta = _agora(), cota().get("apoio", 0), el_vivo._ODDS["resta"]
+    dias = calendar.monthrange(d.year, d.month)[1] - d.day + 1
+    return usados < (16 if resta is None else (resta - el_vivo.RESERVA + usados) // dias)
+
+
+def _avisar(cfg, p, quem):
     import bot
-    try:
-        time.sleep(DEPOIS)
-        for p in alvo:
-            _, v = _olhar(p, 3)
-            if v is None:
-                continue
-            p["movi"]["valores"].append(v)
-            p["movi"]["terceira"] = v >= cfg.get("movi_minimo", .03)      # à parte: "confirma" é o que se sabia na hora do alerta
-            if p["movi"]["terceira"]:
-                bot.enviar(cfg, [("✅ A bet365 agora confirma o valor", True), (f"{p['jogo']}: {p['selecao']}. Entre só se a sua casa ainda pagar {p['odd']:.2f}", False)])
-    except Exception as ex:
-        print(f"{NOME}, 3ª consulta: {type(ex).__name__}", flush=True)
+    if not p["movi"].get("avisou"):
+        p["movi"]["avisou"] = True
+        bot.enviar(cfg, [(f"✅ {quem} agora o valor", True), (f"{p['jogo']}: {p['selecao']}. Entre só se a sua casa ainda pagar {p['odd']:.2f}", False)])
+
+
+def depois(cfg, enviadas):
+    """Logo depois do envio, para o que a bet365 não confirmou: na NBA, 1 crédito da The Odds API mostra o que as outras casas acham; e entra na fila da bet365 (rodada)."""
+    for p in enviadas:
+        if not (_vale(cfg, p) and p.get("movi", {}).get("fonte") == "bet365" and not p["movi"]["confirma"]):
+            continue
+        _FILA.append([p, time.monotonic(), 2])
+        try:
+            v = _apoio(p) if cfg.get("movi_apoio", False) and p["sport_key"] != EL else None
+            if v is not None:
+                p["movi"]["outras"] = v
+                if v >= cfg.get("movi_minimo", .03):
+                    _avisar(cfg, p, "As outras casas confirmam")
+        except Exception as ex:
+            print(f"{NOME}, outras casas: {type(ex).__name__}", flush=True)
+
+
+def rodada(cfg):
+    """Uma por volta do monitor, sem esperar parado (os outros jogos continuam sendo lidos): a 2ª e a 3ª consulta do que está na fila. Devolve as apostas que mudaram, para salvar."""
+    mudou = []
+    for item in list(_FILA):
+        p, t, vez = item
+        if time.monotonic() - t < ESPERAS[vez - 2]:
+            continue
+        item[2] += 1
+        try:
+            _, v = _olhar(p, vez)
+            if v is not None:
+                p["movi"]["valores"].append(v)
+                p["movi"]["depois"] = v >= cfg.get("movi_minimo", .03)     # à parte: "confirma" é o que se sabia na hora do alerta
+                mudou.append(p)
+                if p["movi"]["depois"]:
+                    item[2] = 9
+                    _avisar(cfg, p, "A bet365 confirma")
+        except Exception as ex:
+            print(f"{NOME}, depois do envio: {type(ex).__name__}", flush=True)
+        if item[2] > len(ESPERAS) + 1:
+            _FILA.remove(item)
+    return mudou

@@ -1,4 +1,4 @@
-"""bet365 confirmando o alerta da NBA: 2 consultas antes e 1 depois do envio, só avisa, nunca segura, e o preço dela não vai para a planilha pública."""
+"""bet365 confirmando o alerta da NBA: 1 consulta antes e até 2 depois do envio, só avisa, nunca segura, e o preço dela não vai para a planilha pública."""
 import apoio  # noqa: F401 (isolamento: vem antes de tudo)
 import json
 import os
@@ -14,7 +14,7 @@ import coletor
 import el_vivo
 import fluxo
 import movi
-import nba_creditos
+import nba_pre
 import teste_so_telegram as base
 
 CFG = {**base.CFG, "movi_confirma": True, "movi_minimo": .03, "movi_apoio": True}
@@ -33,9 +33,10 @@ class Movi(unittest.TestCase):
     def setUp(self):
         self.fila, self.esperas, self.gravado, self.creditos, self.outras, self.pedidas = [], [], [], [], [], []
         movi._EST.update(ate=0.0)
+        movi._FILA.clear()
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
-        for m in (mock.patch.object(movi, "ARQ", Path(d.name) / "c.json"), mock.patch.object(movi, "INICIO", datetime.now(timezone.utc) - timedelta(hours=1)), mock.patch.dict(os.environ, {"MOVIODDS_KEY": "segredo"}), mock.patch.object(movi, "_abrir", self.abrir), mock.patch.object(movi.time, "sleep", self.esperas.append),
+        for m in (mock.patch.object(movi, "ARQ", Path(d.name) / "c.json"), mock.patch.object(movi, "INICIO", datetime.now(timezone.utc) - timedelta(hours=1)), mock.patch.dict(os.environ, {"MOVIODDS_KEY": "segredo"}), mock.patch.object(movi, "_abrir", self.abrir), mock.patch.object(nba_pre, "_chave", lambda: "x"), mock.patch.object(movi.time, "sleep", self.esperas.append),
                   mock.patch.object(fluxo, "bet365", lambda *a: self.gravado.append(a)), mock.patch.dict(coletor._SAUDE, {}, clear=True), mock.patch.object(el_vivo, "_casas", self.casas)):
             m.start()
             self.addCleanup(m.stop)
@@ -61,11 +62,9 @@ class Movi(unittest.TestCase):
         self.assertAlmostEqual(p["movi"]["valores"][0], .08, delta=.03)      # em 30/12, pela bet365 de verdade: +8,6%
         self.assertIn("✅", m[-1][0])
 
-    def test_segunda_consulta_confirma_ou_nao(self):
-        p, _ = self.rodar(resp(250.5), resp())
-        self.assertEqual((p["movi"]["confirma"], len(p["movi"]["valores"]), self.esperas), (True, 2, [movi.ESPERA]))
-        p, m = self.rodar(resp(250.5), resp(250.5))
-        self.assertIs(p["movi"]["confirma"], False)
+    def test_nao_confirmado_sai_sem_esperar(self):
+        p, m = self.rodar(resp(250.5))
+        self.assertEqual((p["movi"]["confirma"], self.esperas, len(self.pedidas)), (False, [], 1))
         self.assertEqual((len(m), "⚠️" in m[-1][0]), (2, True))                # avisa, não segura
 
     def test_lados_e_handicap(self):
@@ -97,36 +96,58 @@ class Movi(unittest.TestCase):
     def test_apoio_da_the_odds_api(self):
         self.outras = [("Betano", 260.5), ("Unibet", 246.5), ("Unibet (Suécia)", 246.5), ("Betway", 245.5), ("Coolbet", 246.5)]      # a casa do alerta não julga a si mesma
         p, m = self.rodar(OSError("fora do ar"))
-        self.assertEqual((p["movi"]["fonte"], p["movi"]["confirma"], self.creditos), ("outras casas", True, [el_vivo.RESERVA + nba_creditos.guardar()]))
+        self.assertEqual((p["movi"]["fonte"], p["movi"]["confirma"], self.creditos), ("outras casas", True, [el_vivo.RESERVA]))
         self.assertIn("outras casas confirma", m[-1][0])
         movi._EST.update(ate=0.0)
-        self.rodar(resp(250.5), resp(250.5))
+        self.rodar(resp(250.5))
         self.assertEqual(len(self.creditos), 1)                                # a bet365 respondeu: nenhum crédito
         self.outras = self.outras[:4]
         movi._EST.update(ate=0.0)
         self.assertEqual(self.rodar(OSError())[1], MSG)                        # só 2 casas: não opina
 
-    def test_terceira_depois_do_envio(self):
-        for total, avisos in ((246.5, 1), (250.5, 0)):
-            p, _ = self.rodar(resp(250.5), resp(250.5), jogo="POR x BKN")
-            self.fila, msgs = [resp(total)], []
-            with mock.patch.object(bot, "enviar", lambda c, m, **k: msgs.append(m)):
-                movi.terceira(CFG, [p])
-            self.assertEqual((len(msgs), p["movi"]["confirma"], p["movi"]["terceira"], len(p["movi"]["valores"])), (avisos, False, bool(avisos), 3))
+    def test_depois_do_envio_sem_parar_o_monitor(self):
+        for fila, avisos, n in (([resp()], 1, 2), ([resp(250.5), resp()], 1, 3), ([resp(250.5)] * 2, 0, 3)):
+            p, _ = self.rodar(resp(250.5), jogo="POR x BKN")
+            self.fila, msgs, agora = list(fila), [], [1000.0]
+            with mock.patch.object(bot, "enviar", lambda c, m, **k: msgs.append(m)), mock.patch.object(movi.time, "monotonic", lambda: agora[0]):
+                movi.depois(CFG, [p])
+                self.assertEqual(movi.rodada(CFG), [])                         # cedo demais: segue lendo os jogos
+                for _ in range(3):
+                    agora[0] += 18
+                    movi.rodada(CFG)
+            self.assertEqual((len(msgs), p["movi"]["confirma"], p["movi"]["depois"], len(p["movi"]["valores"]), self.esperas, movi._FILA), (avisos, False, bool(avisos), n, [], []))
         p, _ = self.rodar(resp())
-        movi.terceira(CFG, [p])                                                # confirmado na 1ª: não gasta mais
-        self.assertEqual((len(p["movi"]["valores"]), self.fila), (1, []))
+        movi.depois(CFG, [p])                                                  # confirmado na 1ª: não gasta mais
+        self.assertEqual(movi._FILA, [])
 
-    def test_euroleague(self):
-        el = {"sport_key": movi.EL, "casa_time": "Virtus Bologna", "fora_time": "Real Madrid Baloncesto", "mercado": "spreads", "selecao": "Real Madrid Baloncesto -2.5", "odd": 1.9}
-        r = resp(hcp=6.5)
-        r["matches"].append({**r["matches"][0], "home": "Virtus Bologna", "away": "Real Madrid", "quotes": [{**q, "side": {"POR Trail Blazers": "Virtus Bologna", "BKN Nets": "Real Madrid"}.get(q["side"], q["side"])} for q in r["matches"][0]["quotes"]]})
-        p, _ = self.rodar(r, **el)
-        self.assertEqual((p["movi"]["confirma"], self.pedidas), (True, [movi.EL]))
-        for merc, sel in (("spreads", "Real Madrid Baloncesto -6.5"), ("totals", "Over 246.5"), ("totals", "Under 246.5")):   # mesma linha da bet365: metade de 1,90
-            linha = {**L, **el, "mercado": merc, "selecao": sel}
-            self.assertAlmostEqual(movi.valor(movi.centro(movi.preco(r, el["casa_time"], el["fora_time"], merc, movi.EL), linha), linha), -.05, places=6)
-        self.assertIsNone(movi.preco(resp(), el["casa_time"], el["fora_time"], "spreads", movi.EL))   # jogo errado não serve
+    def test_outras_casas_quando_a_bet365_nao_confirma(self):
+        self.outras, msgs = [("A", 245.5), ("B", 246.5), ("C", 246.5)], []
+        with mock.patch.object(bot, "enviar", lambda c, m, **k: msgs.append(m)):
+            p, _ = self.rodar(resp(250.5), jogo="POR x BKN")
+            movi.depois(CFG, [p])
+            self.assertEqual((len(msgs), p["movi"]["outras"] > .03, movi.cota()["apoio"], len(self.creditos)), (1, True, 1, 1))
+            p, _ = self.rodar(resp(250.5), sport_key=movi.EL)
+            movi.depois(CFG, [p])                                              # EuroLeague: os créditos são da NBA
+        self.assertEqual((len(msgs), len(self.creditos)), (1, 1))
+
+    def test_creditos_divididos_pelos_dias(self):
+        with mock.patch.object(movi, "INICIO", datetime(2026, 12, 30, tzinfo=timezone.utc)), mock.patch.dict(el_vivo._ODDS, {"resta": 500}), \
+                mock.patch.object(movi, "_agora", lambda: datetime(2027, 1, 1, 15, tzinfo=timezone.utc)):
+            c = movi.cota()
+            for usados, quer in ((0, True), (14, True), (15, False)):          # (500 - 5) / 31 dias = 15
+                movi.ARQ.write_text(json.dumps({**c, "apoio": usados}), encoding="utf-8")
+                el_vivo._ODDS["resta"] = 500 - usados
+                self.assertEqual(movi.pode_apoio(), quer, usados)
+            el_vivo._ODDS["resta"] = el_vivo.RESERVA
+            movi.ARQ.write_text(json.dumps({**c, "apoio": 0}), encoding="utf-8")
+            self.assertFalse(movi.pode_apoio())
+
+    def test_grava_so_o_campo_movi(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(aovivo, "PLAN_SO", Path(d) / "so.json"), mock.patch.object(aovivo, "PLAN_AV", Path(d) / "av.json"):
+            aovivo.PLAN_SO.write_text(json.dumps([{**L, "resultado": "ganhou"}, {**L, "evento_id": "k2"}]), encoding="utf-8")
+            aovivo.salvar_movi([{**L, "movi": {"depois": True}}])
+            a, b = json.loads(aovivo.PLAN_SO.read_text(encoding="utf-8"))
+        self.assertEqual((a["resultado"], a["movi"], "movi" in b), ("ganhou", {"depois": True}, False))
 
     def test_cota_usa_tudo_e_nunca_passa(self):
         for alertas, minimo in ((48, 4850), (0, 4700), (150, 4850)):          # noite cheia, sem alerta nenhum, alerta demais

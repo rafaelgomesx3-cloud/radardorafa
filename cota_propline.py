@@ -1,7 +1,7 @@
 """Trava das 1.000 consultas por dia da PropLine (usuário, 29/12/2026). O dia dela vira às 21h de Brasília: a NBA da noite e a EuroLeague da tarde SEGUINTE
 dividem a mesma cota. Regras, refeitas a cada volta com o que a PropLine diz que resta:
-1. a parte da EuroLeague fica guardada (25 por jogo que ainda falta antes da virada + 20 do pré-jogo);
-2. com folga, o ritmo da NBA não muda;
+1. a parte da EuroLeague fica guardada (25 por jogo que ainda falta antes da virada + 20 do pré-jogo; 55 por horário para a NBA poder ir no máximo);
+2. a NBA vai no ritmo MÁXIMO; só desce um degrau (DEGRAUS) quando a cota não dá para o resto da noite;
 3. com pouca cota, espaça primeiro fora da reta final (até 4 min) e só depois a reta (dos 35 aos 44 min, até 60 s);
 4. sobrando só a parte guardada, a NBA passa para os créditos grátis da The Odds API (nba_creditos.MARCAS) e, sem eles, para a odd mínima da nossa conta.
 Nada aqui consulta a internet."""
@@ -10,8 +10,13 @@ from datetime import datetime, timedelta, timezone
 
 import propline
 
-POR_JOGO_EL, PRE = 25, 20
-FORA, FORA_MAX, RETA, RETA_MAX = 55, 240, 20, 60      # segundos entre consultas
+POR_JOGO_EL, MAX_EL, PRE = 25, 55, 20     # MAX_EL: dos 30 aos 37 min são ~17 min de relógio, uma consulta a cada ~18 s; jogos no mesmo horário dividem a mesma
+FORA, FORA_MAX, RETA, RETA_MAX = 55, 240, 20, 60      # segundos entre consultas: ritmo normal
+# MÁXIMO (usuário, 30/12/2026: "reduzir esse tempo", "calcular no momento quase que exato", "se são 1000 consultas não tem por que espaçar"): uma consulta por volta do monitor
+# (~18 s) no jogo inteiro, contra ~66 s e ~33 s na reta de antes. Só se as 1.000 não dão para o resto da noite desce um degrau, sempre poupando a reta final.
+# Cada degrau: (segundos fora da reta, na reta), e o que isso vira na prática com voltas de 18 s.
+DEGRAUS = (((15, 15), (18, 18)), ((30, 15), (36, 18)), ((FORA, 15), (72, 18)))
+RAPIDO = DEGRAUS[0][0]
 _DITO = [None]
 
 
@@ -26,8 +31,24 @@ def virada(agora):
 
 def guardado(jogos_el, feitos, agora):
     """Consultas que a NBA não pode usar. jogos_el = el_vivo._AGENDA["jogos"]; feitos = el_vivo._FEITAS."""
-    n = sum(1 for j in jogos_el if agora - timedelta(hours=2, minutes=30) <= j[2] < virada(agora) and (j[0], "fim") not in feitos)
+    n = len(_faltam_el(jogos_el, feitos, agora))
     return n * POR_JOGO_EL + PRE if n else 0
+
+
+def _faltam_el(jogos_el, feitos, agora):
+    return [j[2] for j in jogos_el if agora - timedelta(hours=2, minutes=30) <= j[2] < virada(agora) and (j[0], "fim") not in feitos]
+
+
+def guardado_max(jogos_el, feitos, agora):
+    """O que a EuroLeague gasta no ritmo máximo."""
+    n = len(set(_faltam_el(jogos_el, feitos, agora)))
+    return n * MAX_EL + PRE if n else 0
+
+
+def ritmo_el(jogos_el, feitos):
+    """Segundos entre consultas da EuroLeague na janela: o máximo, se a cota dá para os jogos que faltam até a virada; senão, o ritmo econômico."""
+    r = propline._EST["resta"]
+    return 15 if r is None or r - propline.RESERVA >= len(set(_faltam_el(jogos_el, feitos, _agora()))) * MAX_EL else 40
 
 
 def relogio(dec):
@@ -47,13 +68,16 @@ def falta(comecos, agora, de, reta, ate):
     return len(rolando - reta_), len(reta_)
 
 
-def passos(resta, guarda, fora, na_reta):
+def passos(resta, guarda, fora, na_reta, guarda_max=None):
     """(segundos fora da reta, segundos na reta), ou None = a NBA não usa mais a PropLine hoje. resta None = ainda não se sabe: ritmo normal."""
     if resta is None:
         return FORA, RETA
     livres = resta - propline.RESERVA - guarda
     if livres <= 0:
         return None
+    for p, (a, b) in DEGRAUS:
+        if resta - propline.RESERVA - max(guarda, guarda_max or 0) >= fora * 60 / a + na_reta * 60 / b:
+            return p
     sobra = livres - na_reta * 60 / RETA
     pf = FORA if not fora or sobra >= fora * 60 / FORA else min(FORA_MAX, fora * 60 / max(sobra, 1))
     sobra = livres - fora * 60 / pf
@@ -87,8 +111,8 @@ def _nba(jogos, vivos, faixa):
         elif ini > agora - timedelta(minutes=20):    # ainda não começou (ou está atrasado)
             comecos.append(max(ini, agora))
     guarda = guardado(el_vivo._AGENDA["jogos"], el_vivo._FEITAS, agora)
-    p = passos(propline._EST["resta"], guarda, *falta(comecos, agora, *faixa))
-    estado = "normal" if p == (FORA, RETA) else "créditos" if p is None else "devagar"
+    p = passos(propline._EST["resta"], guarda, *falta(comecos, agora, *faixa), guardado_max(el_vivo._AGENDA["jogos"], el_vivo._FEITAS, agora))
+    estado = f"degrau {p}" if p in [x[0] for x in DEGRAUS] else "normal" if p == (FORA, RETA) else "créditos" if p is None else "devagar"
     if vivos and estado != _DITO[0]:
         _DITO[0] = estado
         print(f"cota da PropLine: restam {propline._EST['resta']}, guardadas {guarda} para a EuroLeague; NBA "

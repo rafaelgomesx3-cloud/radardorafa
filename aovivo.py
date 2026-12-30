@@ -2490,9 +2490,13 @@ def pausa(cfg):
     (não insiste em fonte que pode estar limitando)."""
     normal = cfg.get("aovivo_pausa_seg", 60)
     if coletor.RITMO["jogos"] and not coletor.RITMO["falha"]:
+        import el_vivo
         import fontes
+        import nba_creditos
         if coletor._novas() and fontes.janela_canto():      # canto limite: a linha fecha antes da placa
             return cfg.get("canto_pausa_seg", 15)
+        if time.monotonic() - el_vivo.NA_JANELA[0] < 45 or fontes.NBA_CREDITOS[0] and any(nba_creditos.HANDICAP[0] <= v[1] <= nba_creditos.HANDICAP[1] for v in nba_creditos.VIVOS):
+            return cfg.get("nba_pausa_seg", 15)             # a odd que envelhece é o que mais come o lucro (usuário, 30/12/2026: "reduzir esse tempo")
         return max(20, min(normal, cfg.get("aovivo_pausa_jogo_seg", 30)))
     return normal
 
@@ -2602,11 +2606,19 @@ def despachar(cfg, al, avisados):
         PLAN_SO.write_text(json.dumps([p for p in plan if p.get("so_telegram")], ensure_ascii=False, indent=1), encoding="utf-8")
     AVISADOS.write_text(json.dumps(avisados[-2000:]), encoding="utf-8")
     if any(p.get("movi") for p in enviadas):   # com tudo já enviado e salvo
-        movi.terceira(cfg, enviadas)
-        if any(p.get("so_telegram") for p in enviadas):
-            PLAN_SO.write_text(json.dumps([p for p in plan if p.get("so_telegram")], ensure_ascii=False, indent=1), encoding="utf-8")
-        salvar_av([p for p in plan if not p.get("so_telegram")])
+        movi.depois(cfg, enviadas)
+        salvar_movi([p for p in enviadas if "outras" in p.get("movi", {})])
     return enviadas
+
+
+def salvar_movi(mudou):
+    """Grava o que as consultas depois do envio disseram, sem mexer no resto da linha (o resultado pode ter entrado no meio)."""
+    chave = lambda p: (p["evento_id"], p["mercado"], p["selecao"], p.get("detectada"))
+    novos = {chave(p): p["movi"] for p in mudou}
+    for arq, gravar in ((PLAN_AV, salvar_av), (PLAN_SO, lambda x: PLAN_SO.write_text(json.dumps(x, ensure_ascii=False, indent=1), encoding="utf-8"))):
+        plan = _ler(arq, []) if novos else []
+        if any(chave(p) in novos for p in plan):
+            gravar([{**p, "movi": novos[chave(p)]} if chave(p) in novos else p for p in plan])
 
 
 def tirar_cantos_regra_antiga():
@@ -2818,6 +2830,7 @@ def main(minutos):
             canto_confere.conferir(cfg, [x[0] for x in cantos])
         except Exception as ex:
             print(f"canto, conferência: {type(ex).__name__}", flush=True)
+        salvar_movi(movi.rodada(cfg))  # a 2ª e a 3ª consulta à bet365 do que ela não confirmou
         caca.rodar(cfg)  # NBA: a bet365 concorda com o valor que as outras casas mostram? Só anota
         sombra_nba.rodar(cfg)  # modelo novo da NBA: só anota
         if not cfg.get("so_fontes_pagas", False):  # o CS2 só tem fonte grátis

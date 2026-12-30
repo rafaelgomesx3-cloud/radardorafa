@@ -33,6 +33,7 @@ MARCAS = ((30, 33), (33, 37))    # 30' = pausa do fim do 3º quarto
 FOLGA, TETO = 1.10, 1.30
 SEM_PRECO_DE = 32                # com os créditos: até aqui espera a odd da casa; depois, sem nenhuma, sai a odd mínima
 _AGENDA = {"t": -1e9, "jogos": []}
+NA_JANELA = [-1e9]              # relógio da última vez com jogo na janela: o monitor dá voltas curtas (aovivo.pausa)
 _VOLTA = {}                      # jogo -> relógio da próxima leitura
 _FEITAS = set()                  # (jogo, marca) resolvidas neste turno
 _COM_PRECO = set()               # jogos com preço novo de alguma casa na última leitura: odd atrasada não segura o alerta (usuário, 29/12/2026)
@@ -211,7 +212,8 @@ def _casas(copia=None, sk=SK, mercado="spreads", nome=NOME, reserva=None):
     return o["jogos"]
 
 
-def com_preco(cfg, jogo, dec, pc, pf):
+def com_preco(cfg, jogo, dec, pc, pf, credito=True):
+    import cota_propline                     # aqui dentro: ele também importa este arquivo
     """(aposta, mensagem) se alguma casa paga 3 a 15% acima da nossa conta agora; senão None."""
     cod, _, ini, casa, fora = jogo
     res = _projetar(cfg, casa, fora, dec, pc, pf)
@@ -219,7 +221,7 @@ def com_preco(cfg, jogo, dec, pc, pf):
         return None
     ops, vistas = [], 0
     q = lambda r, d, l: odd_propria.chance_basquete("hcp", r[0] - r[1], l, 4 * d / TOT, True)
-    for nome, g in precos(casa, fora, dec >= SEM_PRECO_DE - 1):
+    for nome, g in precos(casa, fora, credito and dec >= SEM_PRECO_DE - 1, vale=cota_propline.ritmo_el(_AGENDA["jogos"], _FEITAS)):
         for l, o in g["spreads"].items():
             p, hora = odd_propria.mista(q(res, dec, l), o["home"], o["away"]), propline.atrasada(g, "spreads", l)
             a = b = p
@@ -308,10 +310,14 @@ def checar(cfg, avisados=()):
             if chave in avisados:
                 _FEITAS.add((cod, "fim"))
                 continue
-            if dec >= MARCAS[0][0] - .02 and minuto not in _FEITAS and abs(pc - pf) < 20:
-                _FEITAS.add(minuto)      # 1 leitura por minuto de jogo
-                _COM_PRECO.discard(cod)
-                x = com_preco(cfg, j, dec, pc, pf)
+            novo, livre = minuto not in _FEITAS, propline.ativa()
+            if dec >= MARCAS[0][0] - .02:
+                NA_JANELA[0] = t
+            if dec >= MARCAS[0][0] - .02 and (novo or livre) and abs(pc - pf) < 20:
+                _FEITAS.add(minuto)      # crédito da The Odds API: 1 leitura por minuto de jogo. PropLine: toda volta (usuário, 30/12/2026: "não tem por que espaçar")
+                if novo:
+                    _COM_PRECO.discard(cod)
+                x = com_preco(cfg, j, dec, pc, pf, novo)
                 if x:
                     avisados.append(chave)
                     _FEITAS.add((cod, "fim"))
@@ -320,7 +326,7 @@ def checar(cfg, avisados=()):
                     _FEITAS.discard(minuto)   # preço velho ou ainda sem preço: olha de novo na próxima volta, sem gastar crédito
                 elif dec >= SEM_PRECO_DE and cod not in _COM_PRECO and not sem_preco.ja(f"el{cod}-conta", "spreads"):
                     alertar(cfg, j, "conta", dec, pc, pf, "spreads")   # sem crédito ou sem preço: a nossa odd mínima, uma vez por jogo (usuário, 29/12/2026)
-            _VOLTA[cod] = t + max(20, (MARCAS[0][0] - dec) * 60 - 2)
+            _VOLTA[cod] = t + max(13 if livre else 20, (MARCAS[0][0] - dec) * 60 - 2)
             continue
         m = _marca(dec)
         if m and (cod, m) not in _FEITAS:
