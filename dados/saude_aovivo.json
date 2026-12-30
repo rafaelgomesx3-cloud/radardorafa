@@ -356,7 +356,7 @@
  },
  "2026-12-30": {
   "balldontlie": {
-   "ok": 1253,
+   "ok": 1273,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -368,13 +368,15 @@
    "poupadas": 0
   },
   "API-Football": {
-   "ok": 98,
+   "ok": 129,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "odds": 64,
-    "fixtures": 34
+    "odds": 65,
+    "fixtures": 54,
+    "odds/live": 9,
+    "standings": 1
    }
   },
   "Unibet (Kambi)": {
