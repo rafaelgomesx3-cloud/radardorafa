@@ -72,6 +72,15 @@ class Pinn(unittest.TestCase):
         self.volta(enviadas=[L])
         self.assertAlmostEqual(self.alertas()[0]["valor"], movi.valor(movi.centro((246.5, 1.9, 1.9), L), L), places=3)
 
+    def test_nomes_da_euroleague(self):
+        for nosso, deles in (("Armani Olimpia Milan", ("Olimpia Milano", "EA7 Emporio Armani Milano", "Milano", "Emporio Armani Milan", "Olimpia Milan")),
+                             ("Crvena Zvezda Meridianbet Belgrade", ("Crvena Zvezda", "KK Crvena Zvezda", "Red Star Belgrade")), ("FC Bayern Munich", ("Bayern Munchen", "Bayern Munich"))):
+            for x in deles:
+                self.assertTrue(movi.mesmo_time(nosso, x), x)
+        for nosso in movi.APELIDO:
+            for x in ("Partizan Belgrade", "Virtus Bologna", "Paris Basketball", "Real Madrid", "Maccabi Tel Aviv", "Besiktas", "Olympiacos"):
+                self.assertFalse(movi.mesmo_time(nosso, x), (nosso, x))
+
     def test_rotina_e_janela(self):
         self.assertEqual([self.volta(), self.volta(), self.volta(230)], [1, 0, 1])
         with mock.patch.object(nba_creditos, "VIVOS", [(E, 3.0, 9, 8)]):

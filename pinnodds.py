@@ -15,7 +15,6 @@ import time
 import urllib.request
 from datetime import datetime
 
-import analista
 import coletor
 import fluxo
 import linhas_nba
@@ -140,7 +139,7 @@ def _tratar(x):
 
 
 def _achar(js, casa, fora):
-    return next((x for x in js if analista.casar(casa, [x[0]["home"]], .6) and analista.casar(fora, [x[0]["away"]], .6)), None)
+    return next((x for x in js if movi.mesmo_time(casa, x[0]["home"]) and movi.mesmo_time(fora, x[0]["away"])), None)
 
 
 def _anotar(js, vivos, lido):

@@ -30,7 +30,7 @@ import odd_propria
 
 NOME, URL, EL = "MoviOdds", "https://moviodds.com/odds?in_play=1&", "basketball_euroleague"
 LIGAS = {"basketball_nba": ("league=NBA", "NBA"), EL: ("league=Euroleague", "EuroLeague")}
-APELIDO = {"Armani Olimpia Milan": "Milano"}
+APELIDO = {"Armani Olimpia Milan": ("Milano", "Olimpia Milan", "Armani Milan"), "Crvena Zvezda Meridianbet Belgrade": ("Crvena Zvezda", "Red Star")}      # outros nomes do mesmo time
 ESPERAS, PRAZO, VELHA = (8,), 3, 60      # segundos depois do envio: a partir de quando sai a 2ª consulta, na volta seguinte do monitor; limite de cada resposta; sem ver o jogo há mais que isso, não vale
 # COTA (usuário, 30/12/2026: "não deixa sobrar créditos, não ultrapassando os 5 mil"). O site não diz quando a conta zera nem quanto resta: contamos aqui, em ciclos de 30
 # dias desde a criação da chave, com as ~900 da gravação de 29/12. A confirmação dos alertas vem primeiro; a sobra vai para a caça (caca.py), dividida pelos dias que faltam.
@@ -121,8 +121,13 @@ def _apelido(nome):
     return nome.split(" ", 1)[-1].strip().lower()        # "POR Trail Blazers" -> "trail blazers"
 
 
+def mesmo_time(nosso, deles):
+    """Pelo nosso nome ou por um dos outros nomes do time (APELIDO). Quem chama confere sempre os DOIS times do jogo."""
+    return any(analista.casar(n, [deles], .6) for n in (nosso, *APELIDO.get(nosso, ())))
+
+
 def _mesmo(sk, nosso, deles):
-    return bool(analista.casar(APELIDO.get(nosso, nosso), [deles], .6)) if sk == EL else nosso.lower().endswith(_apelido(deles))
+    return mesmo_time(nosso, deles) if sk == EL else nosso.lower().endswith(_apelido(deles))
 
 
 def preco(d, casa, fora, merc, sk="basketball_nba"):
