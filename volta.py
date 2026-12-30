@@ -150,7 +150,7 @@ ITENS = [("Modelo novo", modelo, True), ("API-Football", api_football, True), ("
 def _itens():
     """Com "so_fontes_pagas", só as fontes pagas são conferidas."""
     import fontes
-    return [x for x in ITENS if x[2] or not fontes.SO_PAGAS[0] or x[0] == "OddsPapi" and fontes.PRE_NBA[0] or x[0] == "EuroLeague" and fontes.EL_CREDITOS[0]]
+    return [x for x in ITENS if x[2] or not fontes.SO_PAGAS[0] or x[0] == "OddsPapi" and fontes.PRE_NBA[0] and os.environ.get("ODDSPAPI_KEY") or x[0] == "EuroLeague" and fontes.EL_CREDITOS[0]]
 
 
 def conferir(antes, itens=None):
