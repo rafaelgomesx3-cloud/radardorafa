@@ -1,6 +1,6 @@
 """bet365 pela MoviOdds (moviodds.com), só para CONFIRMAR o alerta da NBA e da EuroLeague ao vivo (usuário, 30/12/2026: "perto do alerta fazer umas 2 consultas da moviodds, pra confirmar o
 valor"; o tempo entre elas ficou por minha conta). Plano grátis: 5.000 consultas por mês; uma traz a liga toda. Uso próprio.
-EuroLeague ("ainda tem a euroleague"): pede o basquete todo que está rolando, porque o nome da liga na lista deles não foi conferido, e acha o jogo pelos dois times.
+EuroLeague ("ainda tem a euroleague"): nome da liga e dos times conferidos em 30/12/2026 nos 5 jogos do dia (APELIDO = o que não batia sozinho).
 Os intervalos e o mínimo foram medidos só na NBA.
 
 1ª consulta com o alerta pronto: confirmou, ele sai na hora. Não confirmou, a 2ª é 8 s depois e ele sai de qualquer jeito. Ainda sem confirmar, a 3ª ("3 consultas cabe
@@ -27,7 +27,8 @@ import fluxo
 import odd_propria
 
 NOME, URL, EL = "MoviOdds", "https://moviodds.com/odds?in_play=1&", "basketball_euroleague"
-LIGAS = {"basketball_nba": ("league=NBA", "NBA"), EL: ("sport=basketball", "EuroLeague")}
+LIGAS = {"basketball_nba": ("league=NBA", "NBA"), EL: ("league=Euroleague", "EuroLeague")}
+APELIDO = {"Armani Olimpia Milan": "Milano"}
 ESPERA, DEPOIS, PRAZO, VELHA = 8, 12, 5, 60      # segundos: da 1ª à 2ª; da 2ª à 3ª; limite de cada resposta; sem ver o jogo há mais que isso, não vale
 # COTA (usuário, 30/12/2026: "não deixa sobrar créditos, não ultrapassando os 5 mil"). O site não diz quando a conta zera nem quanto resta: contamos aqui, em ciclos de 30
 # dias desde a criação da chave, com as ~900 da gravação de 29/12. A confirmação dos alertas vem primeiro; a sobra vai para a caça (caca.py), dividida pelos dias que faltam.
@@ -112,7 +113,7 @@ def _apelido(nome):
 
 
 def _mesmo(sk, nosso, deles):
-    return bool(analista.casar(nosso, [deles], .6)) if sk == EL else nosso.lower().endswith(_apelido(deles))
+    return bool(analista.casar(APELIDO.get(nosso, nosso), [deles], .6)) if sk == EL else nosso.lower().endswith(_apelido(deles))
 
 
 def preco(d, casa, fora, merc, sk="basketball_nba"):

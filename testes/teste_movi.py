@@ -147,6 +147,12 @@ class Movi(unittest.TestCase):
                 with mock.patch.object(movi, "_agora", lambda: datetime(2027, 1, 30, tzinfo=timezone.utc)):
                     self.assertEqual(movi.cota()["gastas"], 0)                # ciclo novo
 
+    def test_nomes_da_euroleague(self):
+        for nosso, deles in (("Anadolu Efes Istanbul", "Anadolu Efes"), ("FC Barcelona", "Barcelona"), ("FC Bayern Munich", "Bayern Munich"), ("Besiktas Fuzul Istanbul", "Besiktas"),
+                             ("LDLC ASVEL Villeurbanne", "Asvel Lyon-Villeurbanne"), ("Olympiacos Piraeus", "Olympiacos"), ("Virtus Bologna", "Virtus Bologna"), ("Armani Olimpia Milan", "Milano"),
+                             ("Paris Basketball", "Paris"), ("Crvena Zvezda Meridianbet Belgrade", "Crvena Zvezda")):
+            self.assertTrue(movi._mesmo(movi.EL, nosso, deles), (nosso, deles))
+
     def test_so_basquete_e_so_com_a_config(self):
         self.assertEqual(self.rodar(sport_key="soccer_epl")[1], MSG)
         self.assertEqual(movi.confirmar({}, dict(L), MSG), MSG)
