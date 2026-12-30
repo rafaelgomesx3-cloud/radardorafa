@@ -89,6 +89,42 @@ async function planilha(rota) {
   } catch (e) { return null; }
 }
 
+// Aba Placares (usuário, 29/12/2026): placar da NBA pela balldontlie. A chave nunca sai daqui. O robô usa a mesma chave (60 por minuto no total), por isso a
+// leitura é repartida entre quem está com a aba aberta: no máximo 1 a cada 6 s com jogo rolando, 30 s depois de uma falha, 1 min sem jogo.
+const NBA = { d: null }, COFRE = "https://radardorafa.pages.dev/_interno/placar-nba";
+const acabou = j => /final|post/i.test(`${j.status_state || ""} ${j.status || ""}`);
+const rolando = j => j.period >= 1 && !acabou(j);
+function enxuto(j) {
+  const lado = l => ({ nome: j[l + "_team"]?.full_name || "", sigla: j[l + "_team"]?.abbreviation || "", pts: j[l + "_team_score"] ?? null,
+    q: ["q1", "q2", "q3", "q4", "ot1", "ot2", "ot3"].map(k => j[`${l}_${k}`] ?? null) });
+  return { id: j.id, inicio: j.datetime || null, fase: /postpon|cancel/i.test(`${j.status_state || ""} ${j.status || ""}`) ? "adiado" : acabou(j) ? "fim" : rolando(j) ? "vivo" : "antes",
+    periodo: j.period || 0, relogio: String(j.time || ""), status: String(j.status || ""), casa: lado("home"), fora: lado("visitor") };
+}
+async function placarNba(waitUntil) {
+  if (!DADOS.nba) return null;
+  const agora = Date.now(), dia = new Date(agora - 8 * 3600 * 1000).toISOString().slice(0, 10), cofre = globalThis.caches?.default;  // o dia vira às 5h de Brasília
+  let d = NBA.d;
+  try {
+    const c = cofre && await cofre.match(COFRE), x = c && await c.json();
+    if (x && (!d || x.tentou > d.tentou)) d = x;
+  } catch (e) {}
+  if (d && d.dia !== dia) d = null;
+  if (d && agora - d.tentou < d.espera) return d;
+  try {
+    const r = await fetch(`https://api.balldontlie.io/v1/games?dates[]=${dia}&per_page=100`, { headers: { Authorization: DADOS.nba, Accept: "application/json" }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const jogos = (await r.json()).data.map(enxuto);
+    const perto = jogos.some(j => j.fase === "antes" && new Date(j.inicio) - agora < 5 * 60 * 1000);
+    d = { dia, lida: agora, tentou: agora, espera: jogos.some(j => j.fase === "vivo") ? 6000 : perto ? 15000 : 60000, jogos };
+  } catch (e) {
+    console.log("placar da NBA: " + (/^HTTP \d+$/.test(e.message) ? e.message : e.name));
+    d = { dia, lida: d?.lida ?? null, tentou: agora, espera: 30000, jogos: d?.jogos ?? null };  // segue com a última leitura; a página diz a idade
+  }
+  NBA.d = d;
+  if (cofre) waitUntil(cofre.put(COFRE, new Response(JSON.stringify(d), { headers: { "Cache-Control": "public, max-age=3600" } })).catch(() => {}));
+  return d;
+}
+
 export async function onRequest({ request, next, env, waitUntil }) {
   const rota = new URL(request.url).pathname;
   if (!DADOS.segredo) return new Response("Site em manutenção.", { status: 503, headers: BASE });  // sem cadastro, fecha: nunca abre
@@ -100,6 +136,11 @@ export async function onRequest({ request, next, env, waitUntil }) {
   }
   const robo = request.headers.get("X-Robo"), s = robo ? null : await sessao(request);
   if (s || (robo && igual(robo, await hmac("robo")))) {
+    if (rota === "/placar.json") {
+      const p = await placarNba(waitUntil), r = p?.jogos ? json({ ha: Math.round((Date.now() - p.lida) / 1000), jogos: p.jogos }, 200) : json({ erro: "placar" }, 503);
+      if (s && !s.longa) for (const c of await cookies(s.login, s.u, false)) r.headers.append("Set-Cookie", c);
+      return r;
+    }
     const d = PLANILHAS.includes(rota) ? await planilha(rota) : null;
     const a = d ? new Response(d, { headers: { "Content-Type": "application/json" } }) : await next(), r = new Response(a.body, a);
     if (PLANILHAS.includes(rota)) r.headers.set("X-Dados", d ? "github" : "copia");
