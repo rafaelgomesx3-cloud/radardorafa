@@ -106,8 +106,8 @@ def medir(arq, el):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     if sys.argv[1] == "preparar":
-        import basquete_odd_real as b
-        J, fora = b.preparar(sys.argv[3], sys.argv[4:])
+        import basquete_odd_real as real
+        J, fora = real.preparar(sys.argv[3], sys.argv[4:])
         pickle.dump(J, open(sys.argv[2], "wb"))
         print(len(J), dict(fora))
     else:
