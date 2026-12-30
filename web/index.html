@@ -50,6 +50,19 @@
   .cel #bDash { grid-row:1 / 3 }
   .cel #dTab table { display:table; background:var(--card); border:1px solid var(--bd) } .cel #dTab thead { display:table-header-group } .cel #dTab tbody { display:table-row-group } .cel #dTab tr { display:table-row }
   .cel #dTab :is(th,td) { display:table-cell; padding:7px 6px; border-bottom:1px solid var(--bd); white-space:nowrap } .cel #dTab td.n { text-align:right }
+  /* calendário do dashboard: resultado de cada dia; a cor nunca vem sozinha, o sinal está escrito */
+  .cal { background:var(--card); border:1px solid var(--bd); border-radius:14px; margin-bottom:14px; overflow:hidden }
+  .calc { display:flex; justify-content:space-between; gap:12px 20px; flex-wrap:wrap; padding:16px 18px; border-bottom:1px solid var(--bd) }
+  .calc h2 { font-size:20px; line-height:1.2; margin:0 0 4px } .calc p { margin:0; color:var(--mut); font-size:13px }
+  .caln { display:flex; align-items:center; gap:8px } .caln b { min-width:142px; text-align:center; font-size:15px } .caln b::first-letter { text-transform:uppercase }
+  .caln button { width:40px; height:40px; border-radius:10px; border:1px solid var(--bd); background:var(--bg); color:var(--tx); font-size:20px; line-height:1; cursor:pointer } .caln button:hover:enabled { border-color:var(--ac) } .caln button:disabled { opacity:.35; cursor:default }
+  .calt { text-align:right; margin-top:6px } .calt b { font-size:24px; font-variant-numeric:tabular-nums } .calt small { display:block; color:var(--mut) }
+  .call { display:flex; flex-wrap:wrap; gap:6px 18px; padding:12px 18px 4px; font-size:12px; color:var(--mut) } .call i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px }
+  .calg { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; padding:10px 18px 18px } .calg .sem { text-align:center; font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--mut); padding:4px 0 }
+  .cald { min-height:74px; padding:8px 8px 7px 10px; border:1px solid var(--bd); border-left:4px solid var(--c,var(--mut)); border-radius:10px; background:var(--bg); display:flex; flex-direction:column; justify-content:space-between; outline-offset:2px; min-width:0 }
+  .cald span { font-weight:700; color:var(--mut) } .cald b { font-size:14px; color:var(--c,var(--mut)); font-variant-numeric:tabular-nums; white-space:nowrap }
+  .cald:is(.fut,.fora) { border-left:1px solid var(--bd); background:none; opacity:.4 } .cald.hj { box-shadow:0 0 0 2px var(--ac) } .cald.hj span { color:var(--ac) }
+  @media (max-width:600px) { .calc { padding:14px 12px } .calc > div { width:100% } .calt { display:flex; justify-content:space-between; align-items:baseline; margin-top:10px } .caln { width:100%; justify-content:space-between } .call { padding:10px 12px 2px } .calg { gap:4px; padding:8px 8px 12px } .cald { min-height:58px; padding:5px 3px 5px 5px; border-left-width:3px; border-radius:8px } .cald b { font-size:11px; letter-spacing:-.02em } .cald span { font-size:12px } }
   /* modo celular: botão no cabeçalho; cada aposta vira um cartão */
   .cel header { position:static; padding:12px; gap:8px } .cel h1 { margin:0 } .cel .geral { order:1; width:100% }
   .cel .acoes { flex-wrap:wrap; justify-content:flex-end } .cel #status { display:none }
@@ -89,6 +102,12 @@
       <select id="dPla" aria-label="Planilha do dashboard"><option value="">Todas as planilhas</option></select>
     </div>
     <div class="tiles" id="dTiles"></div>
+    <section class="cal" aria-labelledby="calT">
+      <div class="calc"><div><h2 id="calT">Resultado por dia</h2><p id="calQ"></p></div>
+        <div><div class="caln"><button id="calA" aria-label="Mês anterior">‹</button><b id="calM" aria-live="polite"></b><button id="calP" aria-label="Próximo mês">›</button></div><div class="calt" id="calS"></div></div></div>
+      <div class="call"><span><i style="background:var(--ok)"></i>Positivo</span><span><i style="background:var(--bad)"></i>Negativo</span><span><i style="background:var(--mut)"></i>Sem resultado</span><span><i style="background:var(--ac)"></i>Hoje</span></div>
+      <div class="calg" id="calG"></div>
+    </section>
     <div class="grs">
       <section class="gr"><h2>Lucro acumulado <span>(unidades)</span></h2><div id="gAcu"></div></section>
       <section class="gr"><h2>Lucro por dia <span>(unidades)</span></h2><div id="gDia"></div></section>
@@ -273,12 +292,38 @@ function porDia(alvo, dias, acumulado) {  // linha (acumulado) ou colunas (cada 
   alvo.querySelectorAll(".alvo").forEach(r => { const d = dias[r.dataset.i];
     dica(r, un(acumulado ? d.acu : d.un) + " un", [ddmm(d.dia) + (acumulado ? " · total até o dia" : ""), ...(acumulado ? [`no dia: ${un(d.un)} un`] : []), ...(d.n ? linhasDica(d) : ["nenhuma aposta encerrada"])]); });
 }
+let calMes = "";    // "" = mês atual; senão "AAAA-MM"
+function calendario(ds) {  // um quadro por dia, com o lucro das apostas encerradas; tem mês próprio, não segue o filtro de período
+  const hoje = somaDias(0), atual = hoje.slice(0, 7), mes = calMes || atual, porD = new Map(grupos(ds, dDia).map(g => [g.nome, g]));
+  const espera = new Map(); ds.forEach(d => { if (d.p.resultado === "pendente") espera.set(dDia(d), (espera.get(dDia(d)) || 0) + 1); });
+  const prim = [...porD.keys()].filter(Boolean).sort()[0]?.slice(0, 7) || atual, muda = n => { const d = new Date(mes + "-15T12:00:00Z"); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 7); };
+  const t = soma(ds.filter(d => dDia(d).startsWith(mes))), doMes = [...porD.values()].filter(g => g.nome.startsWith(mes)), cor = v => Math.abs(v) < .005 ? "" : v > 0 ? "ok" : "bad";
+  const conta = (f, s) => { const n = doMes.filter(f).length; return `${n} dia${n === 1 ? "" : "s"} ${s}${n === 1 ? "" : "s"}`; };
+  $("#calM").textContent = new Date(mes + "-15T12:00:00Z").toLocaleDateString("pt-BR", {month: "long", year: "numeric", timeZone: "UTC"});
+  $("#calQ").textContent = `Lucro em unidades · ${dashEsp ? "só " + dashEsp.toLowerCase() : "todos os esportes"}${$("#dPla").value ? " · " + $("#dPla").value : ""}`;
+  $("#calS").innerHTML = `<b class="${cor(t.un)}">${t.n ? un(t.un) + " un" : "—"}</b><small>${t.n ? conta(g => cor(g.un) === "ok", "positivo") + " · " + conta(g => cor(g.un) === "bad", "negativo") : "nenhuma aposta encerrada"}</small>`;
+  $("#calA").disabled = mes <= prim; $("#calP").disabled = mes >= atual;
+  $("#calA").onclick = () => { calMes = muda(-1); calendario(ds); }; $("#calP").onclick = () => { calMes = muda(1); calendario(ds); };
+  const g = $("#calG"); g.innerHTML = ["DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SÁB"].map(s => `<div class="sem">${s}</div>`).join("");
+  const d = new Date(mes + "-01T12:00:00Z"); d.setUTCDate(1 - d.getUTCDay());
+  for (let i = 0; i % 7 || d.toISOString().slice(0, 7) <= mes; i++, d.setUTCDate(d.getUTCDate() + 1)) {
+    const dia = d.toISOString().slice(0, 10), c = document.createElement("div"), n = document.createElement("span"), fora = dia.slice(0, 7) !== mes;
+    c.className = "cald" + (fora ? " fora" : dia > hoje ? " fut" : "") + (dia === hoje && !fora ? " hj" : ""); n.textContent = +dia.slice(8); c.append(n); g.append(c);
+    if (fora) { c.setAttribute("aria-hidden", "true"); continue; }
+    const x = porD.get(dia), pend = espera.get(dia), falta = pend ? [`${pend} aguardando resultado`] : [];
+    if (x) {
+      const v = document.createElement("b"), k = cor(x.un); v.textContent = un(x.un); c.append(v); for (let casas = 1; casas >= 0 && v.scrollWidth > v.clientWidth; casas--) v.textContent = (x.un > 0 ? "+" : "−") + Math.abs(x.un).toFixed(casas).replace(".", ","); if (k) c.style.setProperty("--c", `var(--${k})`);
+      dica(c, un(x.un) + " un", [ddmm(dia), ...linhasDica(x), ...falta]);
+    } else if (dia <= hoje || pend) dica(c, ddmm(dia), pend ? falta : ["nenhuma aposta encerrada"]);
+  }
+}
 let dashEsp = "";   // "" = todos; senão só este esporte
 function dash() {
   const doEsp = dashDados.filter(d => !dashEsp || espDe(d.p) === dashEsp);
   const sp = $("#dPla"), at = sp.value, nomes = [...new Set(doEsp.map(plaDe))];
   sp.innerHTML = '<option value="">Todas as planilhas</option>' + nomes.map(n => `<option>${esc(n)}</option>`).join(""); sp.value = nomes.includes(at) ? at : "";
   if ($("#dash").classList.contains("hid")) return;
+  calendario(doEsp.filter(d => !sp.value || plaDe(d) === sp.value));
   const per = +$("#dPer").value, ini = per ? somaDias(1 - per) : "", ds = doEsp.filter(d => (!sp.value || plaDe(d) === sp.value) && (!ini || (per === 1 ? dDia(d) === ini : dDia(d) >= ini)));
   const t = soma(ds), clv = ds.map(d => d.p.clv).filter(c => typeof c === "number"), cm = clv.length ? clv.reduce((a, b) => a + b, 0) / clv.length : null;
   const porD = new Map(grupos(ds, dDia).map(g => [g.nome, g])), chaves = [...porD.keys()].sort(), dias = [];
