@@ -67,7 +67,8 @@ def _olhar(x, e, precos, pc, pf):
             x["pagou"] |= _na_linha(casa, x["u"], l, o) >= x["minima"] - .005
 
 
-def _mensagem(cfg, x, linha, linhas):
+def _mensagem(cfg, linha, linhas):
+    """O mesmo modelo do alerta (usuário, 30/12/2026: "mande só o alerta"); só o título diz que é a segunda chance."""
     un = linha["stake"] / cfg.get("unidade", 100)
     out = []
     for t, b in linhas:
@@ -76,7 +77,7 @@ def _mensagem(cfg, x, linha, linhas):
         elif t.startswith("EV"):
             t = re.sub(r"· [^·]*R\$ ?[\d.,]+.*$", f"· {un:.2g} un = R$ {linha['stake']:.0f}", t)
         out.append((t, b))
-    return [*out, (f"❗ Só se você NÃO entrou antes neste jogo ({x['u']['selecao']} @ {x['u']['odd']:.2f} já não pagava a mínima)", True)]
+    return out
 
 
 def rodada(cfg, avisados):
@@ -99,7 +100,7 @@ def rodada(cfg, avisados):
                 continue
             linha, linhas = al
             linha["stake"] = min(linha["stake"], x["p"]["stake"])      # a vaga é a mesma: nunca mais que a primeira
-            bot.enviar(cfg, movi.confirmar(cfg, linha, _mensagem(cfg, x, linha, linhas)), push=4)
+            bot.enviar(cfg, movi.confirmar(cfg, linha, _mensagem(cfg, linha, linhas)), push=4)
             p, vezes = x["p"], x["vezes"] + 1
             p.setdefault("segunda", []).append({k: linha[k] for k in ("detectada", "selecao", "casa", "odd", "odd_justa", "ev", "minuto", "placar_alerta")})
             _guardar(cfg, e["id"], p, linha, vezes)

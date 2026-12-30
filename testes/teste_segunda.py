@@ -31,7 +31,7 @@ class Segunda(_VIVO[0]):
     def primeiro(self):
         """O alerta normal, já enviado."""
         self.dois(-4.5, (100, -120))
-        (a, _), = self.joga(20, 50, 46)
+        (a, self.msg1), = self.joga(20, 50, 46)
         segunda.anotar(self.cfg, [a])
         return a
 
@@ -56,7 +56,7 @@ class Segunda(_VIVO[0]):
         self.assertEqual(self.depois(viu=self.SUMIU), [a])
         txt = "\n".join(t for t, _ in self.msgs[-1])
         self.assertIn("🔁 🏀 Segunda chance · Handicap", txt)
-        self.assertIn(f"NÃO entrou antes neste jogo ({C} -4.5 @ 2.00", txt)
+        self.assertEqual(len(self.msgs[-1]), len(self.msg1))                   # o mesmo modelo do alerta, sem linha a mais
         self.assertNotIn("🔴", txt)
         self.assertEqual([(s["selecao"], s["odd"]) for s in a["segunda"]], [(f"{C} -4.5", 2.0)])        # na planilha, dentro da primeira
 
