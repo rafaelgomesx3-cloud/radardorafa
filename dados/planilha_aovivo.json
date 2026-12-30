@@ -5898,5 +5898,63 @@
    ]
   },
   "extra": false
+ },
+ {
+  "detectada": "2026-12-30T20:58:53.404870+00:00",
+  "inicio": "2026-12-30T19:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1557544",
+  "jogo": "Manchester United x Sunderland",
+  "casa_time": "Manchester United",
+  "fora_time": "Sunderland",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "bet365",
+  "odd": 1.8,
+  "odd_justa": 1.83,
+  "ev": -0.0167,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 70,
+  "placar_alerta": "2 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Manchester United: 3 chutes, 2 no gol, 1 escanteios | Sunderland: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 2.0,
+   "cantos": 1.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    71.0,
+    29.0
+   ],
+   "gol": [
+    2.0,
+    0
+   ],
+   "chutes": [
+    3.0,
+    1.0
+   ],
+   "posse_jogo": [
+    65.0,
+    35.0
+   ]
+  },
+  "contexto_over": 2,
+  "limite_metodo": true,
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
+  "chance_propria": 0.5662,
+  "extra": false
  }
 ]

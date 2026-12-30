@@ -77,14 +77,14 @@
  },
  "2026-12-30": {
   "chave grátis": {
-   "lidas": 940,
+   "lidas": 1121,
    "leria": {
     "primeira leitura": 13,
-    "segurança (1 por minuto)": 255,
-    "gol ou vermelho": 17,
-    "minuto do canto limite": 233
+    "segurança (1 por minuto)": 295,
+    "gol ou vermelho": 18,
+    "minuto do canto limite": 261
    },
-   "alertas": 1,
+   "alertas": 2,
    "em risco": [
     {
      "jogo": "Newcastle x Nottingham Forest",
@@ -93,6 +93,14 @@
      "odd": 1.5,
      "minuto": 15,
      "detectada": "2026-12-30T19:44:49.618751+00:00"
+    },
+    {
+     "jogo": "Manchester United x Sunderland",
+     "tipo": "Gols",
+     "selecao": "Over 2.5",
+     "odd": 1.8,
+     "minuto": 70,
+     "detectada": "2026-12-30T20:58:53.404870+00:00"
     }
    ]
   }
