@@ -56,9 +56,9 @@ def relogio(dec):
     return dec * 58 / 24 if dec <= 24 else 73 + (dec - 24) * 67 / 24
 
 
-def falta(comecos, agora, de, reta, ate):
+def falta(comecos, agora, de, reta, ate, vira=None):
     """(minutos de relógio fora da reta final, minutos na reta) até a virada, com qualquer jogo rolando. comecos = [início estimado de cada jogo]."""
-    fim = min(1440, int((virada(agora) - agora).total_seconds() // 60))
+    fim = min(1440, int(((vira or virada(agora)) - agora).total_seconds() // 60))
     a, b, c, rolando, reta_ = relogio(de), relogio(reta), relogio(ate), set(), set()
     for i in comecos:
         idade = (agora - i).total_seconds() / 60
@@ -85,6 +85,31 @@ def passos(resta, guarda, fora, na_reta, guarda_max=None):
     return round(pf), round(pr)
 
 
+def freio(resta, fora, na_reta, base):
+    """NÃO PODE FALTAR (usuário, 30/12/2026: "um aperto não tem problema, não pode faltar"). (segundos fora da reta, na reta): o menor intervalo permitido agora, para as fontes de
+    cota pequena (bet365 e PinnOdds). base = intervalo garantido até o fim do último jogo de hoje. Sobrando mais que isso: (0, 0), sem freio. Faltando: espaça por igual o que resta."""
+    precisa = fora * 60 / base[0] + na_reta * 60 / base[1]
+    if resta > precisa + 1:
+        return 0, 0
+    aperto = max(1, precisa / max(resta, .5))
+    return base[0] * aperto, base[1] * aperto
+
+
+def resta_hoje(faixa, vira=None):
+    """falta() com os jogos da NBA de hoje, pelo placar que o monitor já leu (nenhuma consulta)."""
+    import fontes
+    import nba_creditos
+    agora = _agora()
+    jogos = (fontes._COPIA.get(("NBA",)) or (0, []))[1]
+    return falta(comecos_nba(jogos, {v[0]["id"]: v[1] for v in nba_creditos.VIVOS}, agora), agora, *faixa, vira)
+
+
+def minutos_el():
+    """Minutos de relógio da janela da EuroLeague (30 a 37 min) que ainda faltam hoje: ~17 por horário."""
+    import el_vivo
+    return 17 * len(set(_faltam_el(el_vivo._AGENDA["jogos"], el_vivo._FEITAS, _agora())))
+
+
 def nba(jogos, vivos, faixa):
     """_nba, sem nunca derrubar o monitor: com erro na conta, ritmo normal."""
     try:
@@ -94,10 +119,9 @@ def nba(jogos, vivos, faixa):
         return FORA, RETA
 
 
-def _nba(jogos, vivos, faixa):
-    """passos() desta volta. jogos = lista crua do dia; vivos = {id: minuto de jogo}; faixa = (de, reta, até) em minutos de jogo."""
-    import el_vivo
-    agora, comecos = _agora(), []
+def comecos_nba(jogos, vivos, agora):
+    """Início estimado de cada jogo que ainda rola ou vai começar."""
+    comecos = []
     for j in jogos or []:
         if j.get("id") in vivos:
             comecos.append(agora - timedelta(minutes=relogio(vivos[j["id"]])))
@@ -110,6 +134,14 @@ def _nba(jogos, vivos, faixa):
             comecos.append(ini)
         elif ini > agora - timedelta(minutes=20):    # ainda não começou (ou está atrasado)
             comecos.append(max(ini, agora))
+    return comecos
+
+
+def _nba(jogos, vivos, faixa):
+    """passos() desta volta. jogos = lista crua do dia; vivos = {id: minuto de jogo}; faixa = (de, reta, até) em minutos de jogo."""
+    import el_vivo
+    agora = _agora()
+    comecos = comecos_nba(jogos, vivos, agora)
     guarda = guardado(el_vivo._AGENDA["jogos"], el_vivo._FEITAS, agora)
     p = passos(propline._EST["resta"], guarda, *falta(comecos, agora, *faixa), guardado_max(el_vivo._AGENDA["jogos"], el_vivo._FEITAS, agora))
     estado = f"degrau {p}" if p in [x[0] for x in DEGRAUS] else "normal" if p == (FORA, RETA) else "créditos" if p is None else "devagar"

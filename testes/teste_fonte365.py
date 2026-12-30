@@ -14,8 +14,10 @@ from unittest import mock
 import aovivo
 import bot
 import coletor
+import cota_propline
 import el_vivo
 import fluxo
+import fontes
 import fonte365
 import movi
 import nba_pre
@@ -148,6 +150,20 @@ class Quando(Limpo, unittest.TestCase):
         self.gastar(30)
         self.assertEqual([self.pede(None, passa=25) for _ in range(4)], [1, 0, 1, 0])             # sem preço de casa no fim: a cada 45 s
         self.assertEqual(self.pede(.01, passa=21), 1)                                             # valor à vista passa na frente
+
+    def test_nao_pode_faltar(self):
+        """Cota curta e muito jogo pela frente: aperta, mas sobra até o fim."""
+        agora = movi._agora()
+        jogos = [{"id": i, "status_state": "pre", "datetime": f"{agora + timedelta(minutes=30 * i):%Y-%m-%dT%H:%M:%SZ}"} for i in range(1, 6)]
+        with mock.patch.dict(fontes._COPIA, {("NBA",): (0, jogos)}):
+            self.assertEqual(fonte365._freio(NBA, 40), 0)                                         # cota inteira: sem freio
+            self.gastar(20)
+            a, b = fonte365._freio(NBA, 30), fonte365._freio(NBA, 40)
+            self.assertTrue(a > 480 and b > 120, (a, b))
+            self.assertEqual(self.pede(.03, passa=21), 1)
+            self.assertEqual([self.pede(.03, passa=21) for _ in range(4)], [0] * 4)               # valor à vista também espera a vez
+        with mock.patch.object(cota_propline, "resta_hoje", side_effect=KeyError), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(fonte365._freio(NBA, 40), 0)                                         # erro na conta nunca para as consultas
 
     def test_euroleague(self):
         self.d = resposta("POR Trail Blazers", "BKN Nets", "spreads", -4.5, 1.87, 1.87)

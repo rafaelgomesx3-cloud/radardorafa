@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest import mock
 
 import coletor
+import cota_propline
 import el_vivo
 import fluxo
 import movi
@@ -83,6 +84,14 @@ class Pinn(unittest.TestCase):
         self.assertEqual(self.volta(300, [L]), 0)
         self.agora = datetime(2027, 1, 1, 0, 1, tzinfo=timezone.utc)           # vira à meia-noite UTC
         self.assertEqual(p.usadas(), 0)
+
+    def test_nao_pode_faltar(self):
+        with mock.patch.object(cota_propline, "resta_hoje", lambda *a: (200, 100)):
+            self.assertEqual(p._geral(), 360)                                  # 50 consultas para 5 h: uma a cada 6 min
+            p.usadas(30)
+            self.assertEqual(p._geral(), 900)
+        p.usadas(p.DIA - p.POUCAS - 1 - 30)
+        self.assertEqual([self.volta(300, [L]), self.volta(80), self.volta(18, [L])], [1, 0, 1])                # restam poucas: a 2ª cede a vez à 1ª do próximo
 
     def test_demonstracao_acaba_sozinha(self):
         cfg = {**CFG, "pinn_demo_ate": "2027-01-02T01:00:00Z"}

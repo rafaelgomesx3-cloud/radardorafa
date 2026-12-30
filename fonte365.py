@@ -24,8 +24,24 @@ SERVE, RELE = 20, 45                 # a mesma resposta serve aos outros jogos d
 _LIDO = {}                           # liga -> (relógio, resposta, hora)
 PERTO = -.02                         # valor nas outras casas a partir do qual vale perguntar
 SOBRA = 40                           # dos 36 min em diante, toda volta só enquanto sobrar mais que isto no dia
+BASE, BASE_EL = (480, 120), 60       # NÃO PODE FALTAR: intervalo garantido até o último jogo do dia (NBA: dos 24 aos 36 min, dos 36 aos 44; EuroLeague)
 _EV = {}                             # (jogo, mercado) -> (relógio, melhor valor na bet365)
 _REAL = {}                           # (jogo, mercado, seleção) -> odd de verdade
+
+
+def _freio(sk, dec):
+    """Menor intervalo permitido agora para a cota do dia chegar ao último jogo. Com erro na conta, sem freio."""
+    import cota_propline as q
+    try:
+        c = movi.cota()
+        if sk == movi.EL:
+            return q.freio(min(c["pode"] * movi.PARTE_EL - c.get("caca_el", 0), c["pode"] - c["caca"]), 0, q.minutos_el(), (BASE_EL, BASE_EL))[1]
+        agora = movi._agora()
+        vira = (agora - timedelta(hours=12)).replace(hour=12, minute=0, second=0, microsecond=0) + timedelta(days=1)      # o dia desta cota vira às 9h de Brasília
+        return q.freio(c["pode"] - c["caca"], *q.resta_hoje((JANELA[sk, "totals"][0], FIM, JANELA[sk, "totals"][1]), vira), BASE)[dec >= FIM]
+    except Exception as ex:
+        print(f"bet365, freio da cota: {type(ex).__name__}", flush=True)
+        return 0
 
 
 def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
@@ -44,7 +60,7 @@ def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
                 cada = PASSO
             else:
                 cada = SEM if melhor is None and (fim or sk == movi.EL) else ROTINA if fim or sk == movi.EL else 1e9
-            if t - ult < cada or not movi.sobra(sk):
+            if t - ult < cada or not movi.sobra(sk) or t - ult < _freio(sk, dec):
                 return []
             import pinnodds
             pinnodds.junto(cfg, False)    # se já deu a hora da consulta de rotina à Pinnacle, ela sai junto

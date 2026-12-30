@@ -127,8 +127,25 @@ class Movi(unittest.TestCase):
             movi.depois(CFG, [p])
             self.assertEqual((len(msgs), p["movi"]["outras"] > .03, movi.cota()["apoio"], len(self.creditos)), (1, True, 1, 1))
             p, _ = self.rodar(resp(250.5), sport_key=movi.EL)
-            movi.depois(CFG, [p])                                              # EuroLeague: os créditos são da NBA
-        self.assertEqual((len(msgs), len(self.creditos)), (1, 1))
+            movi.depois(CFG, [p])                                              # sem jogo da EuroLeague na agenda, nenhum crédito é dela
+            self.assertEqual((len(msgs), len(self.creditos), movi._FILA), (1, 1, [movi._FILA[0]]))
+            with mock.patch.dict(el_vivo._AGENDA, {"jogos": [(1, 2026, movi._agora(), "A", "B")]}):
+                p, _ = self.rodar(resp(250.5), sport_key=movi.EL, jogo="A x B")
+                movi.depois(CFG, [p])
+        self.assertEqual((len(msgs), len(self.creditos), movi.cota()["apoio_el"], len(movi._FILA)), (2, 2, 1, 1))     # 2ª opinião pelos créditos: não volta à bet365
+
+    def test_quarenta_por_cento_da_euroleague(self):
+        dia = lambda d: (d, 2026, datetime(2027, 1, d, 19, tzinfo=timezone.utc), "A", "B")
+        limite = lambda sk: next(n for n in range(99) if movi.ARQ.write_text(json.dumps({**c, "apoio_el" if sk == movi.EL else "apoio": n}), encoding="utf-8") and (
+            el_vivo._ODDS.update(resta=self.saldo - n), not movi.pode_apoio(sk))[1])
+        with mock.patch.dict(el_vivo._ODDS, {"resta": 500}), mock.patch.object(movi, "_agora", lambda: datetime(2027, 1, 1, 15, tzinfo=timezone.utc)):
+            c = movi.cota()
+            for jogos, saldo, quer in ((range(1, 13), 505, (16, 9)),           # 12 dias de EuroLeague: 200 créditos dela, 300 da NBA em 31 dias
+                                       ((1, 1, 2), 505, (17, 15)),             # só 2 dias: o que não cabe volta para a NBA
+                                       ((), 505, (0, 16)), (range(1, 13), 5, (0, 0))):
+                self.saldo = saldo
+                with mock.patch.dict(el_vivo._AGENDA, {"jogos": [dia(d) for d in jogos]}):
+                    self.assertEqual((limite(movi.EL), limite("basketball_nba")), quer, (jogos, saldo))
 
     def test_creditos_divididos_pelos_dias(self):
         with mock.patch.object(movi, "INICIO", datetime(2026, 12, 30, tzinfo=timezone.utc)), mock.patch.dict(el_vivo._ODDS, {"resta": 500}), \

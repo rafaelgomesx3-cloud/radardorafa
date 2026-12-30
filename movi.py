@@ -8,7 +8,7 @@ DEPOIS do envio, a partir de 8 s, na volta seguinte do monitor: se a bet365 pass
 medir quem ganha mais. Medido em 270 oportunidades não confirmadas de 29/12: aos 8 s ela confirma 30; com a de 20 s, 46.
 A 3ª saiu em 30/12/2026: refeito no ritmo real das voltas (18 e 36 s depois), de 31 não confirmados 5 viraram na 2ª e nenhum na 3ª.
 APOIO ("o the odds api fica no suporte tb"): se a MoviOdds não responde ou não tem o preço, 1 crédito da The Odds API e a mediana das outras casas, na NBA até a
-parte do dia (pode_apoio), na EuroLeague sem tocar na reserva da NBA (nba_creditos.guardar). Na NBA, também logo depois do envio quando a bet365 não confirma. Sem nada disso, o alerta sai como sempre.
+parte do dia (pode_apoio), 40% deles da EuroLeague (PARTE_ODDS_EL). Também logo depois do envio quando a bet365 não confirma. Sem nada disso, o alerta sai como sempre.
 Mínimo de 3% (usuário: "não ficar trocando dinheiro com o mercado"): em 29/12, onde o mercado via 1 a 3%, o mesmo bilhete valia -2 a -4% de 1 a 3 min depois; onde bet365
 e outras casas viam 3% ou mais, +4% (só 4 jogos).
 A bet365 NÃO se mexe antes das outras casas: aqui ela é um preço fresco (~4 s), não um sinal.
@@ -37,6 +37,8 @@ ESPERAS, PRAZO, VELHA = (8,), 3, 60      # segundos depois do envio: a partir de
 ARQ = Path(__file__).resolve().parent / "dados" / "movi_cota.json"
 INICIO, JA, DIAS, LIMITE = datetime(2026, 12, 30, tzinfo=timezone.utc), 910, 30, 4900
 POR_DIA = 32                         # guardadas por dia para confirmar: ~14 alertas da NBA e 2 da EuroLeague x 2
+# "Jogue 40% da cota do The Odds API para a EuroLeague, pra dar uma folga pra bet" (usuário, 30/12/2026): lá a 2ª opinião vem dos créditos e a bet365 fica com 1/3 da sobra, não metade.
+PARTE_EL, PARTE_ODDS_EL, TETO_EL = 1 / 3, .4, 17      # da sobra da bet365; dos créditos que restam no mês; créditos por dia de EuroLeague (o que não couber volta para a NBA)
 _EST = {"ate": 0.0}
 _FILA = []                           # [aposta, hora do envio, próxima consulta]
 _COPIA = {}                          # The Odds API: a mesma resposta serve por 20 s
@@ -69,9 +71,9 @@ def cota():
 
 
 def sobra(sk="basketball_nba", guarda=0):
-    """Dá para gastar mais uma, além da confirmação, hoje? A EuroLeague, que joga antes, fica no máximo com metade. guarda = o que esta conta deixa para os alertas."""
+    """Dá para gastar mais uma, além da confirmação, hoje? A EuroLeague, que joga antes, fica no máximo com PARTE_EL. guarda = o que esta conta deixa para os alertas."""
     c = cota()
-    return c["caca"] < c["pode"] - guarda and c["gastas"] < LIMITE - POR_DIA and (sk != EL or c.get("caca_el", 0) < c["pode"] / 2)
+    return c["caca"] < c["pode"] - guarda and c["gastas"] < LIMITE - POR_DIA and (sk != EL or c.get("caca_el", 0) < c["pode"] * PARTE_EL)
 
 
 def _contar(caca, sk="basketball_nba"):
@@ -172,16 +174,14 @@ def _apoio(linha):
     """Valor pela mediana das outras casas na The Odds API (1 crédito), ou None: sem crédito para hoje ou com menos de 3 casas."""
     import el_vivo
     import linhas_nba
-    import nba_creditos
     import nba_pre
-    merc, cs, nba = linha["mercado"], {}, linha["sport_key"] != EL
-    if nba:
-        if not nba_pre._chave() or not pode_apoio():
-            return None
-        c = cota()
-        c["apoio"] = c.get("apoio", 0) + 1
-        ARQ.write_text(json.dumps(c), encoding="utf-8")
-    for casa, g in el_vivo.achar(el_vivo._casas(_COPIA.setdefault((linha["sport_key"], merc), {"t": -1e9, "jogos": []}), linha["sport_key"], merc, LIGAS[linha["sport_key"]][1], el_vivo.RESERVA + (0 if nba else nba_creditos.guardar())), linha["casa_time"], linha["fora_time"], merc):
+    merc, cs, conta = linha["mercado"], {}, "apoio_el" if linha["sport_key"] == EL else "apoio"
+    if not nba_pre._chave() or not pode_apoio(linha["sport_key"]):
+        return None
+    c = cota()
+    c[conta] = c.get(conta, 0) + 1
+    ARQ.write_text(json.dumps(c), encoding="utf-8")
+    for casa, g in el_vivo.achar(el_vivo._casas(_COPIA.setdefault((linha["sport_key"], merc), {"t": -1e9, "jogos": []}), linha["sport_key"], merc, LIGAS[linha["sport_key"]][1], el_vivo.RESERVA), linha["casa_time"], linha["fora_time"], merc):
         p = linhas_nba._principal(g[merc], *(("over", "under") if merc == "totals" else ("home", "away")))
         marca = casa.split(" (")[0]                  # Unibet e Unibet (Suécia) dão o mesmo preço: um voto só
         if p and marca != linha["casa"]:
@@ -211,9 +211,9 @@ def _gratis(linha):
 
 def _outras(cfg, linha):
     """O que as outras casas acham. CRÉDITO SÓ NA DÚVIDA (usuário, 30/12/2026: "consulta inteligente com esses 15 créditos, não gastar à toa"): primeiro a PropLine, de graça;
-    a The Odds API entra na NBA se ela não tem 3 casas ou se o valor ficou entre zero e o mínimo."""
+    a The Odds API entra se ela não tem 3 casas ou se o valor ficou entre zero e o mínimo."""
     v = _gratis(linha)
-    if linha["sport_key"] == EL or not cfg.get("movi_apoio", False) or v is not None and not 0 <= v < cfg.get("movi_minimo", .03):
+    if not cfg.get("movi_apoio", False) or v is not None and not 0 <= v < cfg.get("movi_minimo", .03):
         return v
     pago = _apoio(linha)
     return v if pago is None else pago
@@ -240,7 +240,7 @@ def confirmar(cfg, linha, linhas):
             vs = [v] if respondeu else []
         if not any(v is not None for v in vs) and not linha.get("odd_minima"):
             v = _gratis(linha)
-            if v is None and (linha["sport_key"] == EL or cfg.get("movi_apoio", False)):
+            if v is None and cfg.get("movi_apoio", False):
                 v = _apoio(linha)
             if v is not None:
                 vs, fonte = [v], "outras casas"
@@ -253,12 +253,17 @@ def confirmar(cfg, linha, linhas):
     return [*linhas, (f"✅ {quem} confirma o valor" if ok else f"⚠️ {quem} não confirma o valor", False)]
 
 
-def pode_apoio():
-    """Cabe mais um crédito da The Odds API na NBA hoje? O saldo dividido pelos dias até a renovação, no dia 1º (usuário, 30/12/2026: "em torno de 17 créditos por dia", "pode usar na NBA")."""
+def pode_apoio(sk="basketball_nba"):
+    """Cabe mais um crédito da The Odds API nesta liga hoje? 40% do que resta é da EuroLeague, dividido pelos dias em que ela joga até a renovação; o resto, da NBA. O saldo dividido pelos dias até a renovação, no dia 1º (usuário, 30/12/2026: "em torno de 17 créditos por dia", "pode usar na NBA")."""
     import el_vivo
-    d, usados, resta = _agora(), cota().get("apoio", 0), el_vivo._ODDS["resta"]
+    d, c, resta = _agora(), cota(), el_vivo._ODDS["resta"]
+    n, m = c.get("apoio", 0), c.get("apoio_el", 0)
     dias = calendar.monthrange(d.year, d.month)[1] - d.day + 1
-    return usados < (16 if resta is None else (resta - el_vivo.RESERVA + usados) // dias)
+    tem = 16 * dias if resta is None else max(0, resta - el_vivo.RESERVA + n + m)
+    dia = lambda x: (x - timedelta(hours=3)).date()
+    joga = len({dia(j[2]) for j in el_vivo._AGENDA["jogos"] if dia(d) <= dia(j[2]) and (j[2].year, j[2].month) == (d.year, d.month)})
+    el = min(tem * PARTE_ODDS_EL, TETO_EL * joga)
+    return m < (el // joga if joga else 0) if sk == EL else n < (tem - el) // dias
 
 
 def _avisar(cfg, p, quem, sinal="✅"):
@@ -273,7 +278,7 @@ def depois(cfg, enviadas):
     for p in enviadas:
         if not _vale(cfg, p) or not p.get("movi") or p["movi"]["confirma"] or not p.get("odd_minima") and p["movi"]["fonte"] != "bet365":
             continue
-        if not p.get("odd_minima"):  # gerado pela bet365: perguntar a ela de novo não confirma nada
+        if not p.get("odd_minima") and (p["sport_key"] != EL or not cfg.get("movi_apoio", False)):  # na EuroLeague, a 2ª opinião é a das outras casas; gerado pela bet365: perguntar a ela de novo não confirma nada
             _FILA.append([p, time.monotonic(), 2])
         try:
             import fonte365

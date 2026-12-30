@@ -20,6 +20,7 @@ import coletor
 import fluxo
 import linhas_nba
 import movi
+import nba_creditos
 
 NOME, URL, PRAZO = "PinnOdds", "https://pinnodds.com/kit/v1/markets?sport_id=3&event_type=live", 4
 DIA, ALERTAS = 95, 45                # consultas por dia deles (a folga cobre queda no meio), e quantas ficam guardadas para os alertas
@@ -27,6 +28,7 @@ DEPOIS, GERAL, VELHA = 75, 240, 60   # segundos: do alerta à 2ª consulta; entr
 DEMO_DIA, DEMO_GERAL = 5000, 15      # na demonstração: teto nosso por dia, e uma consulta por volta (~18 s)
 _EST = {"ate": 0.0, "t": -1e9}
 CARONA, SERVE, DESISTE = 60, 20, 12   # segundos: quanto a rotina espera por uma consulta à bet365; a mesma resposta serve aos alertas da volta; sem resposta até aqui, falhou
+POUCAS = 10                          # restando isto no dia, a 2ª consulta do alerta não sai: fica para a 1ª dos próximos
 _FILA = []                           # [aposta, relógio do envio, vez]
 _PAR = {}                            # "x": a consulta que saiu junto com a da bet365 e ainda não foi anotada
 MERC = {"totals": ("over", "under"), "spreads": ("home", "away")}
@@ -64,6 +66,17 @@ def _pode(guarda, dia):
     return bool(_chave()) and time.monotonic() >= _EST["ate"] and usadas() < dia - guarda
 
 
+def _geral():
+    """Segundos entre as de rotina: 4 min, ou mais se a parte delas não chegaria ao último jogo de hoje."""
+    import cota_propline as q
+    try:
+        fora, reta = q.resta_hoje((nba_creditos.HANDICAP[0], 36, nba_creditos.HANDICAP[1]))
+        return max(GERAL, q.freio(DIA - ALERTAS - usadas(), fora + q.minutos_el(), reta, (GERAL, GERAL))[0])
+    except Exception as ex:
+        print(f"{NOME}, freio da cota: {type(ex).__name__}", flush=True)
+        return GERAL
+
+
 def _buscar(x):
     """Só a rede: é a única parte que roda em paralelo. "em" é gravado por último e quer dizer "terminou"."""
     try:
@@ -79,7 +92,7 @@ def junto(cfg, alerta):
         if not cfg.get("pinn_junto", False) or not cfg.get("pinn_sombra", False) or not os.environ.get("LINHAS_PASTA"):
             return
         t, x, livre = time.monotonic(), _PAR.get("x"), demo(cfg)
-        if x and t - x["t"] < SERVE or not alerta and t - _EST["t"] < (DEMO_GERAL if livre else GERAL) or not _pode(0 if alerta else ALERTAS, DEMO_DIA if livre else DIA):
+        if x and t - x["t"] < SERVE or not alerta and t - _EST["t"] < (DEMO_GERAL if livre else _geral()) or not _pode(0 if alerta else ALERTAS, DEMO_DIA if livre else DIA):
             return
         vivos = _vivos()
         if not alerta and not vivos:
@@ -141,7 +154,6 @@ def _anotar(js, vivos, lido):
 
 def _vivos():
     import el_vivo
-    import nba_creditos
     import propline
     out = [(e["id"], e["homeName"], e["awayName"], dec, pc, pf) for e, dec, pc, pf in nba_creditos.VIVOS if nba_creditos.HANDICAP[0] <= dec <= nba_creditos.HANDICAP[1]]
     for j in el_vivo._AGENDA["jogos"]:
@@ -159,6 +171,8 @@ def rodar(cfg, enviadas=()):
         t, livre = time.monotonic(), demo(cfg)
         _FILA.extend([p, t, 1] for p in enviadas if p.get("sport_key") in movi.LIGAS and p.get("mercado") in MERC)
         _FILA[:] = [x for x in _FILA if t - x[1] < 200]                        # passou da hora: a 2ª consulta já não serve
+        if not livre and usadas() >= DIA - POUCAS:
+            _FILA[:] = [x for x in _FILA if x[2] == 1]
         par = _PAR.get("x")
         if par and "em" not in par and t - par["t"] < DESISTE:
             return 0                                                           # ainda não respondeu: fica para a próxima volta, sem esperar
@@ -168,7 +182,7 @@ def rodar(cfg, enviadas=()):
             js, vivos, lido = _tratar(dict(par)), par["vivos"], par.get("em")
         else:
             prontos = [x for x in _FILA if x[2] == 1 or t - x[1] >= DEPOIS]
-            vivos = _vivos() if prontos or t - _EST["t"] >= (DEMO_GERAL if livre else GERAL + CARONA * bool(cfg.get("pinn_junto", False))) else []
+            vivos = _vivos() if prontos or t - _EST["t"] >= (DEMO_GERAL if livre else _geral() + CARONA * bool(cfg.get("pinn_junto", False))) else []
             if not prontos and not vivos:
                 return 0
             js = ler(0 if prontos else ALERTAS, DEMO_DIA if livre else DIA)
