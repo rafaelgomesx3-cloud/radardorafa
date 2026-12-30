@@ -60,8 +60,7 @@ def gerar_modulo():
     except ValueError:
         d = {}
     limpo = {"segredo": d.get("segredo", ""), "usuarios": d.get("usuarios", {}),
-             "aviso": {"chave": os.environ.get("RESEND_KEY", "").strip(), "email": os.environ.get("AVISO_EMAIL", "").strip()},
-             "nba": os.environ.get("BALLDONTLIE_KEY", "").strip()}     # aba Placares: a chave fica só no servidor (functions/_middleware.js)
+             "aviso": {"chave": os.environ.get("RESEND_KEY", "").strip(), "email": os.environ.get("AVISO_EMAIL", "").strip()}}
     MODULO.write_text("export default " + json.dumps(limpo) + ";\n", encoding="utf-8")
     print(f"login do site: {len(limpo['usuarios'])} usuário(s)" if limpo["segredo"] else "login do site: SEM CADASTRO, site fechado")
     print("aviso de primeiro acesso: " + ("ligado" if all(limpo["aviso"].values()) else "desligado (faltam RESEND_KEY e AVISO_EMAIL)"))

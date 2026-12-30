@@ -43,20 +43,5 @@ try {
   assert.equal((await pedir(trocada, "/", { headers: { Cookie: c } })).status, 401, "senha trocada derruba a sessão");
   assert.equal((await pedir(await carregar("c", {}), "/")).status, 503, "sem cadastro o site fecha");
   assert.equal(saiu, 0, "conteúdo saiu sem sessão válida");
-  // aba Placares: só com login, sem a chave na resposta, e a segunda página aberta não gasta outra consulta
-  const semRede = globalThis.fetch;
-  let lidas = 0;
-  globalThis.fetch = async (u, o) => { lidas++; assert.equal(o.headers.Authorization, "CHAVE-NBA");
-    return new Response(JSON.stringify({ data: [{ id: 1, datetime: "2026-12-30T00:00:00.000Z", status: "3rd Qtr", status_state: "in_progress", period: 3, time: "Q3 5:21", home_team: { full_name: "Atlanta Hawks", abbreviation: "ATL" },
-      visitor_team: { full_name: "Chicago Bulls", abbreviation: "CHI" }, home_team_score: 80, visitor_team_score: 77, home_q1: 30, visitor_q1: 25 }] })); };
-  const n = await carregar("d", { segredo: "segredo-de-teste", usuarios, nba: "CHAVE-NBA" });
-  assert.equal((await pedir(n, "/placar.json")).status, 401);
-  assert.equal(lidas, 0, "sem login não consulta");
-  const pl = await pedir(n, "/placar.json", { headers: { Cookie: c } }), txt = await pl.text(), j = JSON.parse(txt).jogos[0];
-  assert.deepEqual([pl.status, txt.includes("CHAVE"), j.fase, j.casa.sigla, j.casa.pts, j.fora.q[0]], [200, false, "vivo", "ATL", 80, 25]);
-  await pedir(n, "/placar.json", { headers: { Cookie: c } });
-  assert.equal(lidas, 1);
-  globalThis.fetch = semRede;
-  assert.equal((await pedir(f, "/placar.json", { headers: { Cookie: c } })).status, 503, "sem chave, só a aba fica sem dado");
   console.log("TUDO OK");
 } finally { rmSync(pasta, { recursive: true, force: true }); }

@@ -177,7 +177,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           USUARIOS_SITE: ${{ secrets.USUARIOS_SITE }}   # login do site (usuarios_site.py)
           RESEND_KEY: ${{ secrets.RESEND_KEY }}         # e-mail no primeiro acesso de cada usuário
-          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}   # aba Placares da NBA
           AVISO_EMAIL: ${{ secrets.AVISO_EMAIL }}
         run: |
           python usuarios_site.py --gerar-modulo
