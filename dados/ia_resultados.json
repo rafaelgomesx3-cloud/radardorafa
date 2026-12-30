@@ -1330,5 +1330,17 @@
  "[[\"2026-12-30\", \"cov\", \"bre\"], \"escanteios\", \"Over 10.5\"]": {
   "placar": "1 x 3 | escanteios: 11",
   "resultado": "ganhou"
+ },
+ "[[\"2026-12-30\", \"abe\", \"mot\"], \"escanteios\", \"Under 11.5\"]": {
+  "placar": "1 x 1 | escanteios: 11",
+  "resultado": "ganhou"
+ },
+ "[[\"2026-12-30\", \"dun\", \"cel\"], \"escanteios\", \"Over 12.5\"]": {
+  "placar": "1 x 2 | escanteios: 12",
+  "resultado": "perdeu"
+ },
+ "[[\"2026-12-30\", \"abe\", \"mot\"], \"escanteios\", \"Under 9.5\"]": {
+  "placar": "1 x 1 | escanteios: 11",
+  "resultado": "perdeu"
  }
 }
