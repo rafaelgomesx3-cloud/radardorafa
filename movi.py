@@ -4,7 +4,7 @@ EuroLeague ("ainda tem a euroleague"): nome da liga e dos times conferidos em 30
 Os intervalos e o mínimo foram medidos só na NBA.
 
 1ª consulta com o alerta pronto; ele sai na hora, confirmado ou não (usuário, 30/12/2026: "reduzir esse tempo pra pegar valor melhor"). Sem confirmar, a 2ª é
-DEPOIS do envio, a partir de 8 s, na volta seguinte do monitor: se a bet365 passou a confirmar, vai um aviso curto. NÃO SEGURA alerta nenhum: diz na mensagem e marca na planilha (campo "movi"), para
+DEPOIS do envio, a partir de 8 s, na volta seguinte do monitor: o resultado fica só na planilha; nenhuma 2ª mensagem vai ao Telegram (usuário, 30/12/2026: "não precisa", "fica muito extensa a msg"). NÃO SEGURA alerta nenhum: diz na mensagem e marca na planilha (campo "movi"), para
 medir quem ganha mais. Medido em 270 oportunidades não confirmadas de 29/12: aos 8 s ela confirma 30; com a de 20 s, 46.
 A 3ª saiu em 30/12/2026: refeito no ritmo real das voltas (18 e 36 s depois), de 31 não confirmados 5 viraram na 2ª e nenhum na 3ª.
 APOIO ("o the odds api fica no suporte tb"): se a MoviOdds não responde ou não tem o preço, 1 crédito da The Odds API e a mediana das outras casas, na NBA até a
@@ -276,13 +276,6 @@ def pode_apoio(sk="basketball_nba"):
     return n < (tem - el) // dias + (max(0, el // joga - m) if acabou and joga else 0)
 
 
-def _avisar(cfg, p, quem, sinal="✅"):
-    import bot
-    if not p["movi"].get("avisou"):
-        p["movi"]["avisou"] = True
-        bot.enviar(cfg, [(f"{sinal} {quem} o valor", True), (f"{p['jogo']}: {p['selecao']}. Entre só se a sua casa ainda pagar {p['odd']:.2f}", False)])
-
-
 def depois(cfg, enviadas):
     """Logo depois do envio, para o que a bet365 não confirmou: o que as outras casas acham (_outras); e entra na fila da bet365 (rodada)."""
     for p in enviadas:
@@ -295,10 +288,6 @@ def depois(cfg, enviadas):
             v = _outras(cfg, fonte365.real(p))
             if v is not None:
                 p["movi"]["outras"] = v
-                if v >= cfg.get("movi_minimo", .03):
-                    _avisar(cfg, p, "As outras casas confirmam")
-                elif p["movi"]["confirma"] is None:       # a mensagem saiu sem dizer nada sobre as outras casas
-                    _avisar(cfg, p, "As outras casas não confirmam", "⚠️")
         except Exception as ex:
             print(f"{NOME}, outras casas: {type(ex).__name__}", flush=True)
 
@@ -319,7 +308,6 @@ def rodada(cfg):
                 mudou.append(p)
                 if p["movi"]["depois"]:
                     item[2] = 9
-                    _avisar(cfg, p, "A bet365 confirma")
         except Exception as ex:
             print(f"{NOME}, depois do envio: {type(ex).__name__}", flush=True)
         if item[2] > len(ESPERAS) + 1:

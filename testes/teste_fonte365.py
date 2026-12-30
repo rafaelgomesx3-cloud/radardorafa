@@ -230,17 +230,17 @@ class Creditos(Limpo, unittest.TestCase):
         meio = next(x / 2 for x in range(486, 500) for v in [self.valor_gratis(x / 2)] if 0 <= v < .03)
         self.gratis(meio)
         p, extra, gastos = self.alerta()
-        self.assertEqual((gastos, "⚠️" in extra[0], self.msgs), (1, True, ["✅ As outras casas confirmam o valor"]))
+        self.assertEqual((gastos, "⚠️" in extra[0], self.msgs, p["movi"]["outras"] >= .03), (1, True, [], True))
 
     def valor_gratis(self, linha):
         self.gratis(linha)
         return movi._gratis(self.L)
 
-    def test_sem_casa_gratis_gasta_um_e_avisa(self):
-        for ls, quer in ((246.5, "✅ As outras casas confirmam o valor"), (252.5, "⚠️ As outras casas não confirmam o valor")):
+    def test_sem_casa_gratis_gasta_um_e_so_anota(self):
+        for ls, quer in ((246.5, True), (252.5, False)):
             self.outras = [(n, ls) for n in "ABC"]
-            _, extra, gastos = self.alerta()
-            self.assertEqual((extra, gastos, self.msgs), ([], 1, [quer]))
+            p, extra, gastos = self.alerta()
+            self.assertEqual((extra, gastos, self.msgs, p["movi"]["outras"] >= .03), ([], 1, [], quer))
 
     def test_euroleague_nunca_gasta_credito(self):
         self.assertIsNone(movi._outras(self.CFG, {**self.L, "sport_key": movi.EL}))

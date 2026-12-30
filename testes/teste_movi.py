@@ -106,7 +106,7 @@ class Movi(unittest.TestCase):
         self.assertEqual(self.rodar(OSError())[1], MSG)                        # só 2 casas: não opina
 
     def test_depois_do_envio_sem_parar_o_monitor(self):
-        for fila, avisos, n in (([resp()], 1, 2), ([resp(250.5)], 0, 2)):
+        for fila, virou, n in (([resp()], True, 2), ([resp(250.5)], False, 2)):
             p, _ = self.rodar(resp(250.5), jogo="POR x BKN")
             self.fila, msgs, agora = list(fila), [], [1000.0]
             with mock.patch.object(bot, "enviar", lambda c, m, **k: msgs.append(m)), mock.patch.object(movi.time, "monotonic", lambda: agora[0]):
@@ -115,7 +115,7 @@ class Movi(unittest.TestCase):
                 for _ in range(3):
                     agora[0] += 18
                     movi.rodada(CFG)
-            self.assertEqual((len(msgs), p["movi"]["confirma"], p["movi"]["depois"], len(p["movi"]["valores"]), self.esperas, movi._FILA), (avisos, False, bool(avisos), n, [], []))
+            self.assertEqual((len(msgs), p["movi"]["confirma"], p["movi"]["depois"], len(p["movi"]["valores"]), self.esperas, movi._FILA), (0, False, virou, n, [], []))
         p, _ = self.rodar(resp())
         movi.depois(CFG, [p])                                                  # confirmado na 1ª: não gasta mais
         self.assertEqual(movi._FILA, [])
@@ -125,14 +125,14 @@ class Movi(unittest.TestCase):
         with mock.patch.object(bot, "enviar", lambda c, m, **k: msgs.append(m)):
             p, _ = self.rodar(resp(250.5), jogo="POR x BKN")
             movi.depois(CFG, [p])
-            self.assertEqual((len(msgs), p["movi"]["outras"] > .03, movi.cota()["apoio"], len(self.creditos)), (1, True, 1, 1))
+            self.assertEqual((len(msgs), p["movi"]["outras"] > .03, movi.cota()["apoio"], len(self.creditos)), (0, True, 1, 1))
             p, _ = self.rodar(resp(250.5), sport_key=movi.EL)
             movi.depois(CFG, [p])                                              # sem jogo da EuroLeague na agenda, nenhum crédito é dela
-            self.assertEqual((len(msgs), len(self.creditos), movi._FILA), (1, 1, [movi._FILA[0]]))
+            self.assertEqual((len(msgs), len(self.creditos), movi._FILA), (0, 1, [movi._FILA[0]]))
             with mock.patch.dict(el_vivo._AGENDA, {"jogos": [(1, 2026, movi._agora(), "A", "B")]}):
                 p, _ = self.rodar(resp(250.5), sport_key=movi.EL, jogo="A x B")
                 movi.depois(CFG, [p])
-        self.assertEqual((len(msgs), len(self.creditos), movi.cota()["apoio_el"], len(movi._FILA)), (2, 2, 1, 1))     # 2ª opinião pelos créditos: não volta à bet365
+        self.assertEqual((len(msgs), len(self.creditos), movi.cota()["apoio_el"], len(movi._FILA)), (0, 2, 1, 1))     # 2ª opinião pelos créditos: não volta à bet365
 
     def test_quarenta_por_cento_da_euroleague(self):
         dia = lambda d: (d, 2026, datetime(2027, 1, d, 19, tzinfo=timezone.utc), "A", "B")
