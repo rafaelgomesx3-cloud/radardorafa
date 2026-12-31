@@ -1,8 +1,9 @@
 """ESTATÍSTICAS DE CANTOS ao vivo pela MoviOdds (plano Lite), usuário, 31/12/2026: "pode programar no pc com o teto de 500 pro futebol", "sem prejudicar o basket?".
 SÓ ANOTA: nenhum alerta muda. Serve para comparar com a nossa fonte: quem vê o canto antes e se os números batem. A odd de cantos NÃO vem neste plano.
 
-Uma consulta traz TODOS os jogos ao vivo: cantos de cada time com o minuto, ataques, ataques perigosos, chutes e posse. Sai a cada PASSO segundos e só com jogo das ligas do
-monitor nas janelas de canto (30' ao fim do 1º tempo; 65' ao fim do jogo). Conta de um sábado cheio: ~335 consultas a cada 90 s.
+Uma consulta traz TODOS os jogos ao vivo: cantos de cada time com o minuto, ataques, ataques perigosos, chutes e posse. Só com jogo das ligas do monitor. Usuário, 31/12/2026: "tem que ser inteligente, sem
+excessos": a cada PERTO segundos nos minutos da aposta de escanteio (38 a 44 e 83 a 89) e a cada ANTES nos que vêm antes (30 a 37 e 75 a 82), que o estudo de ataques perigosos -> canto
+(12/01/2027) precisa ver. Fora disso (acréscimo, 65 a 74) não pergunta. Conta do primeiro dia: nba-calibragem/movi_cantos_uso.py. O que o futebol não gasta é do basquete.
 COTA (movi.py): no máximo movi.TETO_FUT por dia. O futebol joga antes do basquete no mesmo dia da cota (9h às 9h de Brasília): sem o teto, poderia deixar a noite da NBA sem a reserva.
 A consulta anda em paralelo: o monitor, que também faz a NBA, nunca espera por ela. Uma recusa aqui para só o futebol.
 
@@ -22,16 +23,19 @@ import vivo
 
 URL, PRAZO = "https://moviodds.com/odds?sport=soccer&in_play=1&stats=1", 10
 NOME = "MoviOdds (cantos)"
-PASSO = 90                                          # segundos entre consultas
-JANELA = {"FIRST_HALF": 30, "SECOND_HALF": 65}      # minuto em que começa a valer, até o fim do tempo
+PERTO, ANTES = 90, 180                              # segundos entre consultas: nos minutos da aposta; nos que vêm antes
+JANELA = {"FIRST_HALF": (30, 38, 44), "SECOND_HALF": (75, 83, 89)}      # começa; aposta de escanteio (um pouco antes de fontes.janela_canto); a linha fecha
 CAMPOS = {"cantos": "corners", "ataques": "attacks", "perigosos": "dangerous_attacks", "chutes": "shots", "gol": "shots_on_target", "posse": "possession"}
 MARCAS = ("(W)", "Women", "U19", "U20", "U21", "U23", "II", "Reserves")      # feminino, base e time B só casam com o mesmo
 _EST = {"t": -1e9, "ate": 0.0, "fio": None}
 
 
 def na_janela(per, minuto, corre):
-    ini = JANELA.get(str(per or "").upper())
-    return ini is not None and corre is not False and minuto is not None and minuto >= ini
+    """Segundos entre consultas neste minuto, ou None fora da janela."""
+    j = JANELA.get(str(per or "").upper())
+    if j is None or corre is False or minuto is None or not j[0] <= minuto <= j[2]:
+        return None
+    return PERTO if minuto >= j[1] else ANTES
 
 
 def _abrir():
@@ -89,16 +93,18 @@ def _buscar(jogos):
 def rodar(cfg, eventos, liga_de, historico):
     """Uma vez por volta do futebol. eventos = a lista ao vivo; liga_de(evento) = nome da liga do monitor ou None; historico = aovivo.HIST (os nossos números). Nunca derruba o monitor."""
     try:
-        if not cfg.get("cantos_movi", False) or not movi._chave() or time.monotonic() < max(_EST["ate"], _EST["t"] + PASSO) or _EST["fio"] and _EST["fio"].is_alive():
+        if not cfg.get("cantos_movi", False) or not movi._chave() or time.monotonic() < max(_EST["ate"], _EST["t"] + PERTO) or _EST["fio"] and _EST["fio"].is_alive():
             return False
-        jogos = []
+        jogos, passo = [], ANTES
         for e in eventos:
             ev, rel, pl = e.get("event") or {}, (e.get("liveData") or {}).get("matchClock") or {}, (e.get("liveData") or {}).get("score") or {}
-            if liga_de(ev) and na_janela(rel.get("periodId"), rel.get("minute"), rel.get("running")):
+            p = na_janela(rel.get("periodId"), rel.get("minute"), rel.get("running")) if liga_de(ev) else None
+            if p:
+                passo = min(passo, p)
                 nosso = (historico.get(ev["id"]) or [(None, {})])[-1][1]
                 jogos.append({"id": ev["id"], "liga": liga_de(ev), "casa": ev["homeName"], "fora": ev["awayName"], "min": rel["minute"], "placar": [pl.get("home"), pl.get("away")],
                               "nosso": [nosso.get("cantos_c"), nosso.get("cantos_f")]})
-        if not jogos or not movi.gastar_futebol():      # conta antes de pedir, como no basquete
+        if not jogos or time.monotonic() < _EST["t"] + passo or not movi.gastar_futebol():      # conta antes de pedir, como no basquete
             return False
         _EST["t"] = time.monotonic()
         _EST["fio"] = threading.Thread(target=_buscar, args=(jogos,), daemon=True)
