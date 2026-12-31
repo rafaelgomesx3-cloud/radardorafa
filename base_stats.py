@@ -26,6 +26,7 @@ import espn
 PASTA = Path(os.environ.get("STATS_PASTA") or Path(__file__).resolve().parent.parent / "radar-stats" / "dados")
 API = "https://site.api.espn.com/apis/site/v2/sports/"
 INICIO_FUT = "202606"  # primeiro mês guardado do futebol
+PAUSA_FUT = 2  # segundos entre as ligas no API-Football: 5 de uma vez passavam do limite dele e as últimas ligas ficavam sem atualizar (31/12/2026)
 _MEM = {}
 
 
@@ -352,12 +353,14 @@ def atualizar_fut(hoje, rel):
     pedidos = [(l, m) for l in ligas_fut() for m in _meses_a_buscar(INICIO_FUT, rel["meses"].setdefault(l, []), hoje)]
 
     def um(p):
+        if espn.desligada():
+            time.sleep(PAUSA_FUT)
         try:
             return p, _baixar(f"{API}soccer/{p[0]}/scoreboard?dates={p[1]}&limit=1000").get("events", []), None
         except Exception as e:
             return p, [], f"{type(e).__name__} {getattr(e, 'code', '')}".strip()
     novos, tot = {}, 0
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(1 if espn.desligada() else 5) as ex:
         for (l, m), evs, erro in ex.map(um, pedidos):
             if erro:
                 rel["falhas"].append(f"{l} {m}: {erro}")
