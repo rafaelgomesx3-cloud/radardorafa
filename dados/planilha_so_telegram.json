@@ -319,9 +319,11 @@
    "confirma": false,
    "fonte": "bet365",
    "valores": [
+    -0.03,
     -0.03
    ],
-   "outras": -0.0477
+   "outras": -0.0477,
+   "depois": false
   },
   "so_telegram": true
  },
@@ -362,6 +364,50 @@
    "fonte": "bet365",
    "valores": [
     0.051
+   ]
+  },
+  "so_telegram": true
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2026-12-31T04:17:23.346756+00:00",
+  "inicio": "2026-12-31T02:00:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k21718395",
+  "jogo": "Utah Jazz x New York Knicks",
+  "casa_time": "Utah Jazz",
+  "fora_time": "New York Knicks",
+  "tipo": "Total",
+  "mercado": "totals",
+  "selecao": "Under 227.5",
+  "casa": "bet365",
+  "odd": 1.89,
+  "odd_justa": 1.801,
+  "ev": 0.05,
+  "stake": 91.1,
+  "stake_pct": 0.0091,
+  "minuto": "Q4 9:40",
+  "placar_alerta": "91 x 90",
+  "idade_justa": null,
+  "momento": "projeção 225 pontos (Utah Jazz 113 x 112 New York Knicks)",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "quartos": 3.19,
+  "projecao": 224.9,
+  "folga": 2.6,
+  "conta_propria": true,
+  "nba_credito": true,
+  "odd_minima": true,
+  "correndo": true,
+  "stake_kelly": 100.0,
+  "movi": {
+   "confirma": true,
+   "fonte": "outras casas",
+   "valores": [
+    0.0628
    ]
   },
   "so_telegram": true
