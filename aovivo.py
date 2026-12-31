@@ -24,6 +24,7 @@ import barradas
 import caca
 import canto_confere
 import canto_limite
+import cantos_movi
 import confirmar
 import bot
 import agenda
@@ -1170,6 +1171,7 @@ def checar(cfg, fav, avisados):
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
     barradas.FILA += [x[0] for x in sombra[1]]
     barradas.CANDS += [x for x in sombra[1] if x[0]["tipo"] != linha_baixa.TIPO]  # a Pinnacle não tem essa linha: não gasta crédito
+    cantos_movi.rodar(cfg, d.get("events", []), _liga_de, HIST)  # estatísticas de cantos da bet365: só anota, em paralelo
     return reais[1]
 
 

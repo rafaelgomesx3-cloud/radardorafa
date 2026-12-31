@@ -37,10 +37,10 @@ def _freio(sk, dec):
     try:
         c = movi.cota()
         if sk == movi.EL:
-            return q.freio(min(c["pode"] * movi.PARTE_EL - c.get("caca_el", 0), c["pode"] - c["caca"]), 0, q.minutos_el(), (BASE_EL, BASE_EL))[1]
+            return q.freio(min(c["pode"] * movi.PARTE_EL - c.get("caca_el", 0), c["pode"] - c["caca"], movi.livres(c)), 0, q.minutos_el(), (BASE_EL, BASE_EL))[1]
         agora = movi._agora()
         vira = (agora - timedelta(hours=12)).replace(hour=12, minute=0, second=0, microsecond=0) + timedelta(days=1)      # o dia desta cota vira às 9h de Brasília
-        return q.freio(c["pode"] - c["caca"], *q.resta_hoje((JANELA[sk, "totals"][0], FIM, JANELA[sk, "totals"][1]), vira), BASE)[dec >= FIM]
+        return q.freio(min(c["pode"] - c["caca"], movi.livres(c)), *q.resta_hoje((JANELA[sk, "totals"][0], FIM, JANELA[sk, "totals"][1]), vira), BASE)[dec >= FIM]
     except Exception as ex:
         print(f"bet365, freio da cota: {type(ex).__name__}", flush=True)
         return 0

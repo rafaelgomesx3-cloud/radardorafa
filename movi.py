@@ -38,6 +38,7 @@ ESPERAS, PRAZO, VELHA = (8,), 3, 60      # segundos depois do envio: a partir de
 ARQ = Path(__file__).resolve().parent / "dados" / "movi_cota.json"
 INICIO, JA, DIAS, LIMITE = datetime(2026, 12, 31, 12, tzinfo=timezone.utc), 0, 1, 950
 POR_DIA = 100                        # guardadas por dia para confirmar os alertas
+TETO_FUT = 500                       # do mesmo dia, no máximo isto para os cantos do futebol (cantos_movi.py; usuário, 31/12/2026): sobram sempre 450 para o basquete
 # "Jogue 40% da cota do The Odds API para a EuroLeague, pra dar uma folga pra bet" (usuário, 30/12/2026): lá a 2ª opinião vem dos créditos e a bet365 fica com 1/3 da sobra, não metade.
 PARTE_EL, PARTE_ODDS_EL, TETO_EL = 1 / 3, .4, 17      # da sobra da bet365; dos créditos que restam no mês; créditos por dia de EuroLeague (o que não couber volta para a NBA)
 _EST = {"ate": 0.0}
@@ -55,7 +56,7 @@ def _agora():
 
 
 def cota():
-    """{"ciclo", "gastas", "dia", "caca" (hoje), "pode" (caça de hoje)}. O dia vira às 9h de Brasília, para não cortar a noite ao meio."""
+    """{"ciclo", "gastas" (basquete), "fut" (futebol), "dia", "caca" (hoje), "pode" (caça de hoje)}. O dia vira às 9h de Brasília, para não cortar a noite ao meio."""
     agora = _agora()
     n = max(0, (agora - INICIO).days // DIAS)
     ini, dia = INICIO + timedelta(days=DIAS * n), f"{agora - timedelta(hours=12):%Y-%m-%d}"
@@ -68,13 +69,29 @@ def cota():
     if c.get("dia") != dia:
         faltam = max(1, (ini + timedelta(days=DIAS) - agora).days + 1)
         c.update(dia=dia, caca=0, caca_el=0, apoio=0, pode=max(0, (LIMITE - c["gastas"] - POR_DIA * faltam) // faltam))
+    c.setdefault("fut", 0)
     return c
+
+
+def livres(c):
+    """Quantas ainda cabem hoje além das guardadas para confirmar, já descontado o que o futebol gastou."""
+    return LIMITE - POR_DIA - c["gastas"] - c["fut"]
+
+
+def gastar_futebol():
+    """Conta uma consulta dos cantos, se couber no teto dele e no do dia. Não mexe na conta do basquete."""
+    c = cota()
+    if c["fut"] >= TETO_FUT or livres(c) <= 0:
+        return False
+    c["fut"] += 1
+    ARQ.write_text(json.dumps(c), encoding="utf-8")
+    return True
 
 
 def sobra(sk="basketball_nba", guarda=0):
     """Dá para gastar mais uma, além da confirmação, hoje? A EuroLeague, que joga antes, fica no máximo com PARTE_EL. guarda = o que esta conta deixa para os alertas."""
     c = cota()
-    return c["caca"] < c["pode"] - guarda and c["gastas"] < LIMITE - POR_DIA and (sk != EL or c.get("caca_el", 0) < c["pode"] * PARTE_EL)
+    return c["caca"] < c["pode"] - guarda and livres(c) > 0 and (sk != EL or c.get("caca_el", 0) < c["pode"] * PARTE_EL)
 
 
 def _contar(caca, sk="basketball_nba"):
@@ -97,7 +114,7 @@ def _ler(sk, caca=False, direto=True):
     d = movi_ws.resposta(sk) if direto else None
     if d:
         return d
-    if not _chave() or time.monotonic() < _EST["ate"] or cota()["gastas"] >= LIMITE:
+    if not _chave() or time.monotonic() < _EST["ate"] or livres(cota()) <= -POR_DIA:
         return None
     c = coletor._SAUDE.setdefault(NOME, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})
     _contar(caca, sk)                    # antes de pedir: se o robô cair no meio, sobra conta a mais, nunca a menos
