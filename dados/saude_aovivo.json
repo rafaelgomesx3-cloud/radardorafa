@@ -427,13 +427,13 @@
    }
   },
   "balldontlie": {
-   "ok": 216,
+   "ok": 234,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "PropLine": {
-   "ok": 138,
+   "ok": 150,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -451,10 +451,19 @@
    "poupadas": 0
   },
   "PinnOdds": {
-   "ok": 8,
+   "ok": 10,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
+  },
+  "Unibet (Kambi)": {
+   "ok": 0,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "alertas": {
+    "Basquete, sem Pinnacle": 2
+   }
   }
  }
 }
