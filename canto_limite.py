@@ -353,8 +353,9 @@ def avaliar(cfg, v, K, mom, plan):
     boa = bool(acr and acr[0] >= (cfg.get("canto_limite_acrescimo_min") or ACR_BOM)[tempo])  # bom acréscimo: esta pode alertar
     alto = ev > cfg.get("desajuste_ev_maximo", 0.25)  # EV acima do teto do projeto: só anota, para medir
     # fim do jogo: acima do teto também alerta, com aviso (ok do usuário, 31/12/2026). 850 jogos, odd real: bet365 28 ap 75% +18,2 un (metades +8,3/+9,9; 30 s depois +10,4),
-    # Unibet 4 de 4. No 1º tempo não: 30 s depois 42% de acerto.
-    boa = boa and (not alto or tempo == "FT" and bool(cfg.get("canto_fim_sem_teto", False)))
+    # Unibet 4 de 4. 1º tempo ("pode alertar se estiver dentro do método e da rentabilidade aceitável"): só com odd até canto_1t_sem_teto_odd_max. Até 2,20: bet365 4 de 4, Unibet 2 de 3;
+    # sem a linha na fonte (odd típica) saiu canto em 10 de 10. Acima de 2,20 segue só anotada: bet365 30 s depois 9 ap, -3,3 un. Amostra pequena: rever.
+    boa = boa and (not alto or (bool(cfg.get("canto_fim_sem_teto", False)) if tempo == "FT" else odd <= cfg.get("canto_1t_sem_teto_odd_max", 0)))
     if any(x["evento_id"] == ident and x["tempo"] == tempo and (x.get("boa") or not boa) for x in plan):
         return None  # a anotada sem bom acréscimo não ocupa a vaga da boa
     casa, fora = v["jogo"].split(" x ", 1)

@@ -1,4 +1,4 @@
-"""Canto limite: no fim do jogo o valor acima de 25% alerta, com aviso; no 1º tempo só anota."""
+"""Canto limite: no fim do jogo o valor acima de 25% alerta, com aviso; no 1º tempo, só com odd até 2,20."""
 import json
 import sys
 import unittest
@@ -26,9 +26,13 @@ class SemTeto(unittest.TestCase):
         a = self.avaliar("FT", 2.67)
         self.assertTrue(a["boa"] and a["ev_alto"])
 
-    def test_primeiro_tempo_acima_do_teto_so_anota(self):
-        a = self.avaliar("1T", 2.67)
-        self.assertTrue(a["ev_alto"] and not a["boa"])
+    def test_primeiro_tempo_acima_do_teto_so_com_odd_ate_220(self):
+        for odd, prob, boa in ((2.05, .65, True), (2.2, .6, True), (2.25, .6, False), (2.67, .5, False)):
+            a = self.avaliar("1T", odd, prob)
+            self.assertTrue(a["ev_alto"])
+            self.assertEqual(a["boa"], boa, odd)
+        self.assertFalse(self.avaliar("1T", 2.05, .65, acr=2.9)["boa"])          # acréscimo curto
+        self.assertFalse(self.avaliar("1T", 2.05, .65, canto_1t_sem_teto_odd_max=0)["boa"])
 
     def test_limites_que_continuam(self):
         self.assertIsNone(self.avaliar("FT", 3.6))                              # odd acima de 3,50
