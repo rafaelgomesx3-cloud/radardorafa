@@ -1,0 +1,30 @@
+name: Ver estatística ao vivo de uma liga
+
+on:
+  workflow_dispatch:   # só quando pedido: mostra no log o que o API-Football manda dos jogos em andamento (1 ou 2 pedidos)
+    inputs:
+      liga:
+        description: "Número da liga no API-Football (307 = Liga Saudita)"
+        required: false
+        default: "307"
+
+permissions:
+  contents: read
+
+jobs:
+  ver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Perguntar ao API-Football
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          LIGA: ${{ inputs.liga }}
+        run: python ver_ao_vivo.py "$LIGA"
