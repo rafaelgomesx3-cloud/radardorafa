@@ -183,11 +183,11 @@ class Movi(unittest.TestCase):
         self.assertEqual((a["resultado"], a["movi"], "movi" in b), ("ganhou", {"depois": True}, False))
 
     def test_cota_usa_tudo_e_nunca_passa(self):
-        for alertas, minimo in ((48, 4850), (0, 4700), (150, 4850)):          # noite cheia, sem alerta nenhum, alerta demais
+        for alertas, minimo in ((48, 840), (100, 850), (150, 850), (2000, 950)):      # noite comum, cheia, alerta demais, disparada
             guardado = {"txt": "{}"}                                         # em memória: são milhares de contagens
             arq = mock.Mock(read_text=lambda **k: guardado["txt"], write_text=lambda x, **k: guardado.update(txt=x))
-            with mock.patch.object(movi, "INICIO", datetime(2026, 12, 30, tzinfo=timezone.utc)), mock.patch.object(movi, "ARQ", arq):
-                for dia in range(30):
+            with mock.patch.object(movi, "INICIO", datetime(2026, 12, 30, 12, tzinfo=timezone.utc)), mock.patch.object(movi, "ARQ", arq):
+                for dia in range(3):
                     with mock.patch.object(movi, "_agora", lambda d=dia: datetime(2026, 12, 30, 23, tzinfo=timezone.utc) + timedelta(days=d)):
                         for _ in range(alertas):
                             if movi.cota()["gastas"] < movi.LIMITE:
@@ -196,10 +196,12 @@ class Movi(unittest.TestCase):
                             if not movi.sobra():
                                 break
                             movi._contar(True)
-                total = json.loads(guardado["txt"])["gastas"]
-                self.assertTrue(minimo <= total <= movi.LIMITE, (alertas, total))
-                with mock.patch.object(movi, "_agora", lambda: datetime(2027, 1, 30, tzinfo=timezone.utc)):
-                    self.assertEqual(movi.cota()["gastas"], 0)                # ciclo novo
+                    total = json.loads(guardado["txt"])["gastas"]             # de um dia só: não junta com o de ontem
+                    self.assertTrue(minimo <= total <= movi.LIMITE, (alertas, total))
+                guardado["txt"] = json.dumps({**json.loads(guardado["txt"]), "pinn": {"n": 7}})
+                with mock.patch.object(movi, "_agora", lambda: datetime(2027, 1, 30, 13, tzinfo=timezone.utc)):
+                    c = movi.cota()
+                self.assertEqual((c["gastas"], c["pinn"]), (0, {"n": 7}))      # dia novo, sem zerar a conta da PinnOdds
 
     def test_nomes_da_euroleague(self):
         for nosso, deles in (("Anadolu Efes Istanbul", "Anadolu Efes"), ("FC Barcelona", "Barcelona"), ("FC Bayern Munich", "Bayern Munich"), ("Besiktas Fuzul Istanbul", "Besiktas"),

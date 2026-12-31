@@ -33,11 +33,11 @@ NOME, URL, EL = "MoviOdds", "https://moviodds.com/odds?in_play=1&", "basketball_
 LIGAS = {"basketball_nba": ("league=NBA", "NBA"), EL: ("league=Euroleague", "EuroLeague")}
 APELIDO = {"Armani Olimpia Milan": ("Milano", "Olimpia Milan", "Armani Milan"), "Crvena Zvezda Meridianbet Belgrade": ("Crvena Zvezda", "Red Star")}      # outros nomes do mesmo time
 ESPERAS, PRAZO, VELHA = (8,), 3, 60      # segundos depois do envio: a partir de quando sai a 2ª consulta, na volta seguinte do monitor; limite de cada resposta; sem ver o jogo há mais que isso, não vale
-# COTA (usuário, 30/12/2026: "não deixa sobrar créditos, não ultrapassando os 5 mil"). O site não diz quando a conta zera nem quanto resta: contamos aqui, em ciclos de 30
-# dias desde a criação da chave, com as ~900 da gravação de 29/12. A confirmação dos alertas vem primeiro; a sobra vai para a caça (caca.py), dividida pelos dias que faltam.
+# COTA: plano Lite desde 31/12/2026, 1.000 consultas por dia ("pode gastar os 1000"). O preço vem pela ligação direta (movi_ws.py), que não gasta: isto é a reserva para
+# quando ela cai. O site não diz a que horas o dia vira: contamos das 9h às 9h de Brasília e paramos antes dos 1.000. A confirmação dos alertas vem primeiro.
 ARQ = Path(__file__).resolve().parent / "dados" / "movi_cota.json"
-INICIO, JA, DIAS, LIMITE = datetime(2026, 12, 30, tzinfo=timezone.utc), 910, 30, 4900
-POR_DIA = 32                         # guardadas por dia para confirmar: ~14 alertas da NBA e 2 da EuroLeague x 2
+INICIO, JA, DIAS, LIMITE = datetime(2026, 12, 31, 12, tzinfo=timezone.utc), 0, 1, 950
+POR_DIA = 100                        # guardadas por dia para confirmar os alertas
 # "Jogue 40% da cota do The Odds API para a EuroLeague, pra dar uma folga pra bet" (usuário, 30/12/2026): lá a 2ª opinião vem dos créditos e a bet365 fica com 1/3 da sobra, não metade.
 PARTE_EL, PARTE_ODDS_EL, TETO_EL = 1 / 3, .4, 17      # da sobra da bet365; dos créditos que restam no mês; créditos por dia de EuroLeague (o que não couber volta para a NBA)
 _EST = {"ate": 0.0}
@@ -64,7 +64,7 @@ def cota():
     except (OSError, ValueError):
         c = {}
     if c.get("ciclo") != f"{ini:%Y-%m-%d}":
-        c = {"ciclo": f"{ini:%Y-%m-%d}", "gastas": 0 if n else JA}
+        c = {"ciclo": f"{ini:%Y-%m-%d}", "gastas": 0 if n else JA, **{k: c[k] for k in ("pinn",) if k in c}}      # a conta da PinnOdds mora no mesmo arquivo
     if c.get("dia") != dia:
         faltam = max(1, (ini + timedelta(days=DIAS) - agora).days + 1)
         c.update(dia=dia, caca=0, caca_el=0, apoio=0, pode=max(0, (LIMITE - c["gastas"] - POR_DIA * faltam) // faltam))

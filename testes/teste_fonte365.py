@@ -274,7 +274,8 @@ class Quando(Limpo, unittest.TestCase):
 
     def test_cota(self):
         c = movi.cota()
-        for usadas, el_, sk, merc, dec, quer in ((c["pode"] - 1, 0, NBA, "totals", 40, 1), (c["pode"], 0, NBA, "totals", 40, 0), (55, 55, movi.EL, "spreads", 33, 0), (55, 55, NBA, "totals", 40, 1)):
+        terco = int(c["pode"] * movi.PARTE_EL) + 1
+        for usadas, el_, sk, merc, dec, quer in ((c["pode"] - 1, 0, NBA, "totals", 40, 1), (c["pode"], 0, NBA, "totals", 40, 0), (terco, terco, movi.EL, "spreads", 33, 0), (terco, terco, NBA, "totals", 40, 1)):
             movi.ARQ.write_text(json.dumps({**c, "caca": usadas, "caca_el": el_}), encoding="utf-8")
             fonte365._LIDO.clear()
             self.assertEqual(self.pede(.05, dec, sk, merc, 60), quer, (usadas, sk))

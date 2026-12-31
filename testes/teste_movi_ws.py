@@ -112,6 +112,26 @@ class Direta(unittest.TestCase):
             w.ligar(CFG)
             t.assert_called_once()
 
+    def test_acorda_quando_a_linha_muda_com_o_relogio_parado(self):
+        self.foto()
+        w._MUDOU.clear()
+        relogio = w._J["7"]["st"]["clock"]
+        dorme = []
+        with mock.patch.object(w.time, "sleep", dorme.append):
+            relogio["ticking"] = True
+            w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", 1.8)]})
+            self.assertFalse(w.dormir(5.05))                                   # correndo: a trava seguraria, não adianta
+            relogio["ticking"] = False
+            w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", None, suspended=True)]})
+            self.assertFalse(w.dormir(5.05))                                   # suspensa não é preço
+            w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", 1.9)]})
+            self.assertTrue(w.dormir(15))
+            self.assertFalse(w.dormir(5.05))                                   # uma mudança acorda uma vez só
+            self.assertEqual(dorme, [5] * 4)
+            w._EST["fio"] = None
+            w.dormir(15)
+            self.assertEqual(dorme[-1], 15)                                    # sem a ligação direta, a espera de sempre
+
     def test_recusa_nao_insiste(self):
         e = Exception()
         e.response = mock.Mock(status_code=403)

@@ -15,6 +15,7 @@ URL, GRUPO = "wss://moviodds.com/ws", "112"         # 112 = linha principal com 
 LIGAS = {"basketball_nba": "NBA", "basketball_euroleague": "Euroleague"}
 MUDA, NOMES_CADA, LIMITE_CALADO = 35, 120, 45       # s: idade máxima da última leitura de um jogo; entre consultas de nomes; sem mensagem nenhuma = ligação morta
 RECUA = (3, 6, 12, 24, 30)                          # espera entre tentativas, como pede a documentação
+_MUDOU = threading.Event()                          # preço novo com o relógio parado: vale refazer a conta já
 _J, _NOMES, _TR = {}, {}, threading.RLock()         # jogo -> preços e placar; jogo -> (liga, mandante, visitante)
 _EST = {"fio": None, "ouviu": -1e9, "nomes": {}, "parar": False, "recusada": False}
 
@@ -63,6 +64,21 @@ def tratar(m):
         j["q"].update({chave(q): q for q in m.get("quotes") or []})
         h = m.get("server_time") if tipo == "delta" else (m.get("group_status") or {}).get(GRUPO, {}).get("polled_at")
         j["visto"] = h or j["visto"]
+        c = (j["st"] or {}).get("clock")
+        if tipo == "delta" and c and not c.get("ticking") and any(q.get("line") in ("Line", "Total") and not q.get("suspended") for q in m.get("quotes") or []):
+            _MUDOU.set()
+
+
+def dormir(seg, minimo=5):
+    """A espera entre duas voltas do monitor. Acorda antes se a bet365 mudar a linha com o relógio parado, que é quando o alerta pode sair (config "nba_relogio_parado").
+    Com o jogo correndo não adianta acordar: a trava seguraria. Nunca menos que `minimo`; sem a ligação direta, a espera de sempre. Devolve se acordou antes."""
+    if seg <= minimo or not viva():
+        time.sleep(seg)
+        return False
+    time.sleep(minimo)
+    antes = _MUDOU.wait(seg - minimo)
+    _MUDOU.clear()
+    return antes
 
 
 def _relogio(c):

@@ -2855,7 +2855,7 @@ def main(minutos):
             espera, pressa = sincronia.espera(cfg, espera, dur)
         if turno.trocar(cfg, (time.monotonic() - comeco) / 60):  # hora boa para passar o lugar ao próximo turno (turno.py)
             break
-        time.sleep(espera)
+        movi.movi_ws.dormir(espera)      # a linha da bet365 mudou com o relógio parado: a conta é refeita já. As outras fontes têm cópia com prazo (fontes.VALE): não gasta mais
     else:
         turno.no_limite(cfg)
     salvar_saude()  # o fim do turno também entra no commit do workflow
