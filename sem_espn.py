@@ -98,11 +98,14 @@ def _evento(f):
 
 
 def _mes_futebol(slug, ano, mes, completo):
+    import ponte
     liga = _ligas().get(slug)
     if not liga:
         raise coletor.EmDescanso(f"{slug}: liga sem fonte no modelo novo")
     fim = datetime(ano + mes // 12, mes % 12 + 1, 1) - timedelta(days=1)
     fs = _tem(api_futebol.pegar("fixtures", league=liga, season=_temporada(slug, ano, mes), **{"from": f"{ano}-{mes:02d}-01", "to": f"{fim:%Y-%m-%d}"}), "API-Football")
+    if fs and not ponte.liga(fs[0]):
+        raise coletor.EmDescanso(f"{slug}: o número {liga} é de outra liga no API-Football")
     prontos = [f["fixture"]["id"] for f in fs if f["fixture"]["status"]["short"] in FIM] if completo else []
     cheios = {f["fixture"]["id"]: f for f in _tem(api_futebol.ao_vivo(prontos), "API-Football")} if prontos else {}
     return {"events": [_evento(cheios.get(f["fixture"]["id"], f)) for f in fs]}

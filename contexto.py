@@ -45,6 +45,8 @@ def achar(nome, opcoes):
     """Casamento estrito: todas as palavras de um nome aparecem (ou começam) no outro; evita Atlético x Real Madrid."""
     import difflib
     import nomes
+    if (certo := nomes.saudita(nome, opcoes)) is not False:
+        return certo
     certo = next((o for o in opcoes if nomes.par(analista._norm(nome), analista._norm(o))), None)
     if certo:
         return certo

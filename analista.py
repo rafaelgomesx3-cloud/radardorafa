@@ -44,6 +44,7 @@ ESPN = {"soccer_epl": "soccer/eng.1", "soccer_efl_champ": "soccer/eng.2", "socce
         "soccer_portugal_taca": "soccer/por.taca.portugal", "soccer_netherlands_knvb_beker": "soccer/ned.cup",
         "soccer_brazil_copa_do_brasil": "soccer/bra.copa_do_brazil",  # copas da Bélgica e da Turquia: a ESPN não tem
         "soccer_mexico_ligamx": "soccer/mex.1", "soccer_uefa_europa_conference_league": "soccer/uefa.europa.conf",
+        "soccer_saudi_arabia_pro_league": "soccer/ksa.1",
         "basketball_nba": "basketball/nba", "mma_mixed_martial_arts": "mma/ufc"}
 FD = {"soccer_epl": "E0", "soccer_efl_champ": "E1", "soccer_spain_la_liga": "SP1", "soccer_italy_serie_a": "I1",
       "soccer_germany_bundesliga": "D1", "soccer_france_ligue_one": "F1", "soccer_portugal_primeira_liga": "P1",
@@ -102,6 +103,8 @@ def casar(nome, opcoes, minimo=0.6):
     if not opcoes:
         return None
     import nomes as nomes_
+    if (certo := nomes_.saudita(nome, opcoes)) is not False:
+        return certo
     alvo = ALIAS.get(_norm(nome), _norm(nome))
     tok = lambda s: {t for t in _norm(s).split() if t not in STOP} or set(_norm(s).split())
     melhor, nota = None, 0.0

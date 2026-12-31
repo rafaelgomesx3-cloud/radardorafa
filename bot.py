@@ -37,7 +37,8 @@ PAIS_LIGA = {"soccer_epl": "gb-eng", "soccer_efl_champ": "gb-eng", "soccer_spl":
              "basketball_euroleague": "eu", "soccer_germany_bundesliga2": "de", "soccer_fa_cup": "gb-eng", "soccer_england_efl_cup": "gb-eng",
              "soccer_spain_copa_del_rey": "es", "soccer_italy_coppa_italia": "it", "soccer_germany_dfb_pokal": "de",
              "soccer_france_coupe_de_france": "fr", "soccer_portugal_taca": "pt", "soccer_netherlands_knvb_beker": "nl",
-             "soccer_brazil_copa_do_brasil": "br", "soccer_belgium_cup": "be", "soccer_turkey_cup": "tr"}
+             "soccer_brazil_copa_do_brasil": "br", "soccer_belgium_cup": "be", "soccer_turkey_cup": "tr",
+             "soccer_saudi_arabia_pro_league": "sa"}
 
 
 def com_bandeira(liga, sport_key):

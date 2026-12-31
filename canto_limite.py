@@ -186,7 +186,8 @@ def na_janela(v):
 # mínimo de 1,57 antes dos 38' e dos 84' do relógio, e o mercado já estava fechado em todas as leituras dos 43' e dos 88' em diante
 LER_DE, LER_ATE = {"1T": 38, "FT": 83}, {"1T": 42, "FT": 87}
 # a ESPN só dá o resumo: sem paradas não há previsão de acréscimo, e sem ela nunca alerta (só anotava)
-SEM_NARRACAO = {"soccer_belgium_first_div", "soccer_belgium_cup", "soccer_spl", "soccer_turkey_super_league", "soccer_turkey_cup", "soccer_germany_bundesliga2"}
+SEM_NARRACAO = {"soccer_belgium_first_div", "soccer_belgium_cup", "soccer_spl", "soccer_turkey_super_league", "soccer_turkey_cup", "soccer_germany_bundesliga2",
+                "soccer_saudi_arabia_pro_league"}
 
 
 def vale_ler(cfg, v, aberto=False, plan=()):

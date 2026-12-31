@@ -14,7 +14,16 @@ LIGAS = {39: "soccer_epl", 40: "soccer_efl_champ", 140: "soccer_spain_la_liga", 
          848: "soccer_uefa_europa_conference_league", 13: "soccer_conmebol_copa_libertadores", 79: "soccer_germany_bundesliga2", 45: "soccer_fa_cup",
          48: "soccer_england_efl_cup", 143: "soccer_spain_copa_del_rey", 137: "soccer_italy_coppa_italia", 81: "soccer_germany_dfb_pokal",
          66: "soccer_france_coupe_de_france", 96: "soccer_portugal_taca", 90: "soccer_netherlands_knvb_beker", 73: "soccer_brazil_copa_do_brasil",
-         147: "soccer_belgium_cup", 206: "soccer_turkey_cup"}
+         147: "soccer_belgium_cup", 206: "soccer_turkey_cup", 307: "soccer_saudi_arabia_pro_league"}
+PAIS = {307: "saudi"}  # número que não deu para conferir na documentação (31/12/2026): a liga só vale se o país vier igual
+
+
+def liga(f):
+    """A nossa liga deste jogo do API-Football, ou None."""
+    l = f["league"]
+    return LIGAS.get(l["id"]) if PAIS.get(l["id"], "") in str(l.get("country")).lower() else None
+
+
 CAMINHO = {l[3]: l[2] for l in coletor.LIGAS + coletor.LIGAS_BASQ}
 PINNACLE = "Pinnacle"
 # 1xBet, Dafabet e SBO ficam fora da odd de aposta: a 1xBet oscila ou para (usuário, 28/12/2026)
@@ -71,7 +80,7 @@ def lista_futebol(fixtures):
     """fixtures (com lances e estatísticas) -> {"events": [...]} como a lista ao vivo da Kambi."""
     out = []
     for fx in fixtures:
-        sk, st = LIGAS.get(fx["league"]["id"]), fx["fixture"]["status"]
+        sk, st = liga(fx), fx["fixture"]["status"]
         per, g = ROLANDO.get(st.get("short")), fx.get("goals") or {}
         if not sk or not per or st.get("elapsed") is None or g.get("home") is None or g.get("away") is None:
             continue

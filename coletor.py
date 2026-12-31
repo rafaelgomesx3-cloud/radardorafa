@@ -45,6 +45,7 @@ LIGAS = [
     ("Europa League", 2630, "football/europa_league", "soccer_uefa_europa_league", None),
     ("Conference League", 214101, "football/conference_league", "soccer_uefa_europa_conference_league", None),
     ("Libertadores", 1875, "football/copa_libertadores", "soccer_conmebol_copa_libertadores", None),
+    ("Liga Saudita", 10419, "football/saudi_arabia/professional_league", "soccer_saudi_arabia_pro_league", None),  # 31/12/2026, pedido do usuário
     # 22/12/2026: 2ª divisão alemã e copas dos 10 países de liga mais forte (no fim: as ligas principais são coletadas antes)
     ("2. Bundesliga", 1843, "football/germany/2__bundesliga", "soccer_germany_bundesliga2", "D2"),
     ("FA Cup", 1979, "football/england/fa_cup", "soccer_fa_cup", None),
@@ -61,7 +62,7 @@ LIGAS = [
 ]
 # copas nacionais: param por semanas, e a Pinnacle responde 401 para liga parada. Várias recusas seguidas ligariam a pausa de
 # proteção e tirariam as ligas principais do ar; por isso o monitor só consulta a Pinnacle se a Unibet tiver jogo perto.
-COPAS = {l[3] for l in LIGAS[21:]}
+COPAS = {l[3] for l in LIGAS[[l[3] for l in LIGAS].index("soccer_fa_cup"):]}
 SO_COM_JOGO = COPAS | {"soccer_germany_bundesliga2"}
 SEM_ODDS_API = {"soccer_portugal_taca", "soccer_netherlands_knvb_beker", "soccer_brazil_copa_do_brasil", "soccer_belgium_cup", "soccer_turkey_cup"}
 _COM_JOGO = {}  # caminho na Kambi -> (hora, inícios dos jogos)

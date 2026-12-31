@@ -123,7 +123,7 @@ def _copia(k, vale, buscar):
 # ---------------------------------------------------------------- futebol
 def agenda(dia):
     """Jogos das nossas ligas no dia (UTC): um pedido traz o mundo inteiro."""
-    return _copia(("agenda", dia), VALE["agenda"], lambda: (lambda r: None if r is None else [f for f in r if f["league"]["id"] in ponte.LIGAS])(
+    return _copia(("agenda", dia), VALE["agenda"], lambda: (lambda r: None if r is None else [f for f in r if ponte.liga(f)])(
         api_futebol.pegar("fixtures", True, date=dia)))
 
 

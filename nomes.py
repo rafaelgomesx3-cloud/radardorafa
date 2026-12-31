@@ -14,6 +14,30 @@ MINUTOS, DIF_CHANCE = 15, 0.08
 FIXOS = (("Athletic Bilbao", "Athletic Club"), ("1. FC Köln", "FC Cologne"), ("Rennes", "Stade Rennais"), ("Nacional Madeira", "C.D. Nacional"),
          ("KRC Genk", "Racing Genk"), ("SK Beveren", "Waasland-Beveren"), ("Sporting de Charleroi", "Royal Charleroi SC"),
          ("Hearts", "Heart of Midlothian"), ("Olympiakos Piraeus", "Olympiacos"))  # 27/12/2026
+# Liga Saudita (31/12/2026): quase todo clube começa com "Al" e a semelhança confunde (a Unibet escreve "Al Feiha" e casava com Al Fateh; "Al-Nassr Riyadh" virava
+# Al Riyadh). Aqui vale só a palavra própria do clube, com as grafias da Unibet, bet365, Pinnacle, ESPN e API-Football. Cidade fica por último: há Nassr, Hilal e Shabab de Riyadh
+SAUDITAS = {"hilal": "hilal", "nassr": "nassr", "nasr": "nassr", "ittihad": "ittihad", "ahli": "ahli", "ettifaq": "ettifaq", "ittifaq": "ettifaq", "etifaq": "ettifaq", "fateh": "fateh",
+            "fath": "fateh", "fayha": "fayha", "feiha": "fayha", "faiha": "fayha", "taawoun": "taawoun", "taawon": "taawoun", "taawun": "taawoun", "taawn": "taawoun", "shabab": "shabab",
+            "khaleej": "khaleej", "khalij": "khaleej", "qadsiah": "qadsiah", "qadisiya": "qadsiah", "qadisiyah": "qadsiah", "qadsiya": "qadsiah", "qadisiyyah": "qadsiah", "qadisiyya": "qadsiah",
+            "hazem": "hazem", "hazm": "hazem", "kholood": "kholood", "khulood": "kholood", "kholoud": "kholood", "faisaly": "faisaly", "diriyah": "diriyah", "draih": "diriyah",
+            "deriyah": "diriyah", "diraiyah": "diriyah", "diriyya": "diriyah", "neom": "neom", "abha": "abha", "damac": "damac", "dhamk": "damac", "okhdood": "okhdood", "akhdoud": "okhdood",
+            "ukhdood": "okhdood", "najma": "najma", "najmah": "najma", "raed": "raed", "wehda": "wehda", "wahda": "wehda", "orobah": "orobah", "orubah": "orobah", "riyadh": "riyadh"}
+
+
+def _clube(nome):
+    from analista import _norm
+    cs = [SAUDITAS[t] for t in _norm(nome).replace("'", "").split() if t in SAUDITAS]
+    return next((c for c in cs if c != "riyadh"), cs[0] if cs else None)
+
+
+def saudita(nome, opcoes):
+    """Clube saudita: a opção do MESMO clube, ou None se ela não está na lista (nunca o mais parecido). False = não é clube saudita: segue a regra comum."""
+    c = _clube(nome)
+    if not c:
+        return False
+    return next((o for o in opcoes if _clube(o) == c), None)
+
+
 CATEGORIAS = ("(W)", "U19", "U20", "U21", "U23", "II", "Reserves", "Women")
 
 
