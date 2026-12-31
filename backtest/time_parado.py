@@ -1,5 +1,5 @@
 """Over de pontos de um time (NBA): a odd ainda paga a minima depois? com e sem relogio parado. Odd da casa 32 s velha, placar 20 s velho."""
-import sys,bisect,json
+import sys,bisect
 from pathlib import Path
 R = str(Path(__file__).resolve().parents[1])
 sys.path[:0]=[R,R+"/backtest"]
