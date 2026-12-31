@@ -56,6 +56,7 @@ import sem_preco
 import sombra_espn
 import sombra_nba
 import fonte_stats
+import gol_odd
 import gols_fontes
 import turno
 import futebol_perfil
@@ -216,6 +217,10 @@ def _kambi_totais_ao_vivo(evento_id):
     """Linhas ao vivo da Kambi: {"gols": {linha: {Over, Under}}, "escanteios": {...}} (jogo inteiro) e "gols_1t"."""
     d = sincronia.ler_junto(sincronia.url_jogo(evento_id), [sincronia.url_jogo(i) for i in _VIZINHOS if i != evento_id])
     _LIDOS_FUT.add(evento_id)
+    return _totais_da_resposta(d)
+
+
+def _totais_da_resposta(d):
     out = {"gols": {}, "escanteios": {}, "gols_1t": {}, "escanteios_1t": {}, "escanteios_time": {}}
     for b in d.get("betOffers", []):
         rot = b.get("criterion", {}).get("label") or ""
@@ -1169,6 +1174,7 @@ def checar(cfg, fav, avisados):
         _janela_limite(cfg, d, fav, reais[0], reais[1])  # por último: quem já teve alerta com valor não repete
     except Exception as ex:
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
+    _anotar_gols(cfg, d, fav, reais[0])
     barradas.FILA += [x[0] for x in sombra[1]]
     barradas.CANDS += [x for x in sombra[1] if x[0]["tipo"] != linha_baixa.TIPO]  # a Pinnacle não tem essa linha: não gasta crédito
     cantos_movi.rodar(cfg, d.get("events", []), _liga_de, HIST)  # estatísticas de cantos da bet365: só anota, em paralelo
@@ -1778,6 +1784,45 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
                   (f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}).{mais}" + (f" Odd lida agora: {lida:.2f}." if lida else " Sem odd na fonte: confira na sua casa."), False),
                   (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra, (capital, False), ("⚠️ Abaixo da odd mínima, não entre: é aviso, não é aposta recomendada", False)], push=3))
     return n
+
+
+def _anotar_gols(cfg, d, fav, avisados):
+    """Odd de mais um gol dos 70 aos 80' e o que segurou o alerta (gol_odd.py). Só anota, depois das regras: não mexe em _K_VOLTA nem em avisados."""
+    if not coletor._novas() or not gol_odd.ligada():
+        return
+    for e in d.get("events", []):
+        try:
+            ev, live = e.get("event", {}), e.get("liveData") or {}
+            liga, relogio, placar = _liga_de(ev), live.get("matchClock") or {}, live.get("score") or {}
+            minuto = relogio.get("minute")
+            if (not liga or minuto is None or relogio.get("running") is False or str(relogio.get("periodId", "")).upper() == "FIRST_HALF"
+                    or not cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80)):
+                continue
+            gc, gf, casa, fora = int(placar.get("home")), int(placar.get("away")), ev.get("homeName"), ev.get("awayName")
+            pre, mom = _odds_pre(fav, casa, fora), momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
+            o25 = (pre or {}).get("over25")
+            o25 = o25 if o25 and 0 < o25 < 1 else None
+            lado, _, igual = lado_favorito(cfg, pre, gc, gf, SPORT.get(liga, ""), casa, fora) if pre else (None, None, False)
+            atras = "casa" if gc < gf else "fora" if gf < gc else None
+            p = favorito_atras_preco(cfg, chance_mais(1, minuto, o25), atras, lado, igual) if o25 else None
+            piso, folga = cfg.get("aovivo_odd_minima", 1.5), cfg.get("janela_folga", 0.12)
+            minima = max(piso, odd_de_entrada(p, cfg.get("odd_propria_ev", 0.03))) if p else None
+            try:
+                gols = (_K_VOLTA.get(ev["id"]) or _totais_da_resposta(coletor._novas().gols_guardados(ev["id"], gol_odd.VALE)))["gols"]
+            except coletor.EmDescanso:
+                gols = {}
+            agora = gols.get(gc + gf + 0.5) or {}
+            odd = agora.get("Over") if len(agora) == 2 else None
+            alertou = f"{ev['id']}|janela|totals" in avisados or f"{ev['id']}|gols|Over|{gc}-{gf}" in avisados
+            pressao = bool(mom and (intensidade_forte(cfg, mom) or momento_ok(mom, "gols", "Over")))
+            gol_odd.gravar({"id": ev["id"], "liga": SPORT.get(liga, ""), "jogo": f"{casa} x {fora}", "min": minuto, "placar": [gc, gf], "linha": gc + gf + 0.5,
+                            "odd": odd, "under": agora.get("Under"), "linhas": {f"{l:g}": [x.get("Over"), x.get("Under")] for l, x in sorted(gols.items())},
+                            "chance": round(p, 4) if p else None, "minima": minima, "menor": round(max(piso, minima * (1 - folga)), 3) if minima else None,
+                            "pressao": _pressao(mom), "minutos": mom["minutos"] if mom else None, "favorito_atras": bool(atras and atras == lado and not igual),
+                            "motivo": gol_odd.motivo(alertou, abs(gc - gf), mom, o25, pressao, favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf), odd, minima, folga,
+                                                     piso, cfg.get("odd_maxima", 3.5))})
+        except Exception as ex:  # sem detalhes: o log é público, e a anotação nunca derruba o monitor
+            print(f"odd de gol dos 70 aos 80: {type(ex).__name__}", flush=True)
 
 
 def _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, propria, agora, menor, base, extra, avisados):

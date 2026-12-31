@@ -1,0 +1,50 @@
+"""Odd de "mais um gol" dos 70 aos 80 minutos, com o motivo de não ter saído alerta (pedido do usuário, 31/12/2026: "pode gravar a odd de gol dos 70 aos 80").
+SÓ ANOTA: roda depois das regras, não cria nem corta alerta. Vai para o repositório PRIVADO (LINHAS_PASTA/gols_70_80/AAAA-MM-DD/<rodada>.jsonl); sem a pasta
+(bot, PC, testes) nada é lido nem gravado. A odd vem da resposta que o monitor já guarda (uma consulta serve a todos os jogos); só pede outra se ela tiver mais de 60 s."""
+import json
+import os
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+VALE = 60          # segundos: idade máxima da resposta aproveitada
+_ULT = {}          # jogo -> último registro, sem a hora: repetição não entra
+
+
+def ligada():
+    return bool(os.environ.get("LINHAS_PASTA"))
+
+
+def motivo(alertou, dif, mom, over25, pressao, favorito, odd, minima, folga, piso=1.5, teto=3.5):
+    """O primeiro filtro da regra (aovivo._janela_limite) que segura o alerta, na mesma ordem dela."""
+    if alertou:
+        return "já alertou"
+    if dif > 2:
+        return "diferença de 3 ou mais gols"
+    if not mom:
+        return "sem estatística dos últimos minutos"
+    if mom["verm_c"] or mom["verm_f"]:
+        return "expulsão"
+    if not over25:
+        return "sem odd de antes do jogo"
+    if not pressao and not favorito:
+        return "pressão"
+    if not odd:
+        return "sem odd na fonte"
+    if odd < max(piso, minima * (1 - folga)):
+        return "odd baixa"
+    if odd > min(teto, minima * (1 + folga)):
+        return "odd alta demais"
+    return "outro: valor alto demais, aposta aberta no jogo ou limite de 4 abertos"
+
+
+def gravar(reg, agora=None):
+    """Uma linha por jogo sempre que minuto, placar, odd ou motivo muda."""
+    if not ligada() or _ULT.get(reg["id"]) == reg:
+        return 0
+    agora = agora or datetime.now(timezone.utc)
+    arq = Path(os.environ["LINHAS_PASTA"]) / "gols_70_80" / f"{agora - timedelta(hours=3):%Y-%m-%d}" / f"{os.environ.get('GITHUB_RUN_ID') or 'local'}.jsonl"
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    with arq.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps({"t": f"{agora:%Y-%m-%dT%H:%M:%SZ}", **reg}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    _ULT[reg["id"]] = dict(reg)
+    return 1
