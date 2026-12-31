@@ -305,6 +305,9 @@ def pode_pagar(cfg, v, K, plan):
 # +4,5% (fim) em 60 s, 850 jogos (backtest/ticks_cantos.py). Sem a linha na fonte, no 1T vale a odd típica da Unibet no minuto (backtest/canto_odd_estimada.py).
 SOBE = {"1T": .00128, "FT": .00075}                  # alta por segundo de atraso
 TIPICA = {38: 1.58, 39: 1.70, 40: 1.85, 41: 2.05}
+# 31/12/2026 (usuário: "pq quase não sai alerta de cantos?"): a API-Football não trouxe a linha do 1º tempo em nenhum dos 28 jogos de 29 e 30/12, e a típica pedia 10%. Com 5%
+# (config canto_tipica_ev_minimo), em 850 jogos com odd real: Unibet 17 -> 33 alertas, saiu canto em 65% -> 73%; bet365 26 -> 39, 62% -> 69%. Fim do jogo com acréscimo previsto de
+# 4,5 em vez de 5 (canto_limite_acrescimo_min): bet365 49 -> 80 apostas, 69% nos dois; Unibet 26 -> 43, 77% -> 70%; as duas metades no lucro. Abaixo de 3 no 1º tempo o acerto cai a 60%: não mexer.
 
 
 def odd_agora(cfg, v, K, tempo, linha):
