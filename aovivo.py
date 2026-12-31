@@ -2694,6 +2694,63 @@ def tirar_cantos_regra_antiga():
     return len(sai)
 
 
+def _vagas_nba(por_jogo):
+    """Vagas usadas = o que está na planilha (vale entre turnos; alerta barrado não ocupa vaga)."""
+    por_jogo.clear()
+    for p in _ler(PLAN_AV, []) + _ler(PLAN_SO, []):
+        if p.get("esporte") == "Basquete" and str(p.get("evento_id", ""))[1:].isdigit():
+            i = int(p["evento_id"][1:])
+            por_jogo[i] = por_jogo.get(i, 0) + 1
+
+
+_FRENTE = {"n": 0, "nba": 0.0, "fila": 0.0, "maior": 0.0, "log": None}
+
+
+def nba_na_frente(cfg, avisados, por_jogo):
+    """NBA conferida e enviada no começo da volta, antes das tarefas de rotina e de todo o futebol (usuário, 31/12/2026: "não tem como chegar mais rápido?"). Mesma regra, mesma odd mínima.
+    30 s de atraso levam 40% do lucro do total (+64,4 -> +39,0 un em 725 jogos; nba-calibragem/total_cedo.py). Devolve as apostas enviadas, ou None = não conferiu: vale o lugar de sempre."""
+    import nba_creditos
+    if not cfg.get("nba_frente", False) or not cfg.get("aovivo_nba", True) or not nba_creditos.VIVOS:      # VIVOS = rolando na volta passada
+        return None
+    t, antes = time.monotonic(), len(avisados)
+    try:
+        _vagas_nba(por_jogo)
+        al = aovivo_nba.checar(cfg, avisados, por_jogo)
+        _FRENTE.update(n=_FRENTE["n"] + 1, nba=_FRENTE["nba"] + time.monotonic() - t)
+        if not al:
+            return []
+        planilha = [p for p in _ler(PLAN_AV, []) if p.get("confirmada")]
+        al = [x for x in al if not confirmar.repetida(x[0], planilha)]
+        try:
+            al, segura = sincronia.reconferir(cfg, al)
+            if segura:
+                sincronia.liberar(avisados, antes, segura)
+                sincronia.anotar_seguradas(avisados, segura, quase)
+        except Exception as ex:
+            print(f"reconferência Unibet: {type(ex).__name__}", flush=True)
+        saiu = despachar(cfg, al, avisados)
+    except Exception as ex:
+        print(f"NBA na frente: {type(ex).__name__}, vai no lugar de sempre", flush=True)
+        return None
+    try:
+        for m in (economia, sombra_espn, gatilho):     # só anotam: depois do envio
+            m.conferir([x[0] for x in al])
+    except Exception as ex:
+        print(f"NBA na frente, anotação: {type(ex).__name__}", flush=True)
+    return saiu
+
+
+def _ganho_frente(fila):
+    """fila = segundos entre o fim da conta da NBA e a hora em que ela sairia no lugar antigo. No log, a cada 10 min."""
+    _FRENTE.update(fila=_FRENTE["fila"] + fila, maior=max(_FRENTE["maior"], fila))
+    if _FRENTE["log"] is None:
+        _FRENTE["log"] = time.monotonic()
+    elif time.monotonic() - _FRENTE["log"] > 600 and _FRENTE["n"]:
+        n = _FRENTE["n"]
+        print(f"NBA na frente: {n} voltas, conta em {_FRENTE['nba'] / n:.1f} s; a fila de antes custaria {_FRENTE['fila'] / n:.1f} s a mais (maior {_FRENTE['maior']:.0f} s)", flush=True)
+        _FRENTE.update(n=0, nba=0.0, fila=0.0, maior=0.0, log=time.monotonic())
+
+
 def main(minutos):
     sys.stdout.reconfigure(encoding="utf-8")
     if pausa_robos.resta(15):
@@ -2718,6 +2775,8 @@ def main(minutos):
         coletor.RITMO.update(jogos=0, falha=False)
         sincronia.nova_volta()
         turno.comecar()
+        frente = nba_na_frente(cfg, avisados, por_jogo_nba)     # None = não conferiu
+        t_frente = time.monotonic()
         if not pressa and time.monotonic() - ult_liq > 15 * 60:
             try:
                 n = liquidar_av()
@@ -2782,7 +2841,7 @@ def main(minutos):
             avisar_fontes()
             guardar_no_github()
             ult_git = time.monotonic()
-        enviadas_volta = []
+        enviadas_volta = list(frente or [])
         t_volta, n_avisados = time.monotonic(), len(avisados)
         try:
             barradas.CANDS.clear()
@@ -2791,14 +2850,11 @@ def main(minutos):
             acompanhar.marcar(al)
             if cfg.get("aovivo_nba", True):
                 try:
-                    por_jogo_nba.clear()  # vagas usadas = o que está na planilha (vale entre turnos; alerta barrado não ocupa vaga)
-                    for p in _ler(PLAN_AV, []) + _ler(PLAN_SO, []):
-                        if p.get("esporte") == "Basquete" and str(p.get("evento_id", ""))[1:].isdigit():
-                            i = int(p["evento_id"][1:])
-                            por_jogo_nba[i] = por_jogo_nba.get(i, 0) + 1
+                    _vagas_nba(por_jogo_nba)
                     coletor.CHEIOS.clear()
                     coletor.CHEIOS.update(str(i) for i, n in por_jogo_nba.items() if n >= int(cfg.get("basquete_max_jogo", 2)))
-                    al += aovivo_nba.checar(cfg, avisados, por_jogo_nba)
+                    if frente is None:
+                        al += aovivo_nba.checar(cfg, avisados, por_jogo_nba)
                     if cfg.get("aovivo_euroleague", True):
                         al += aovivo_nba.checar(cfg, avisados, por_jogo_nba, "euroleague")
                         al += el_gatilho.checar(cfg, aovivo_nba._ULTIMA.get("euroleague"), avisados, _ler(PLAN_AV, []))  # handicap pela nossa conta, dos 30 aos 37 min
@@ -2844,7 +2900,9 @@ def main(minutos):
                             quase(avisados, f"stats|{p['evento_id']}|{p['mercado']}|{p['selecao']}|{p.get('placar_alerta')}", p, fonte_stats.FILTRO)
                 except Exception as ex:
                     print(f"dúvida nas stats: {type(ex).__name__} {ex}", flush=True)
-            enviadas_volta = despachar(cfg, al, avisados)
+            if frente is not None:
+                _ganho_frente(time.monotonic() - t_frente)
+            enviadas_volta += despachar(cfg, al, avisados)
             if cfg.get("tenis_ativo", True) and time.monotonic() - ult_tenis > 25:  # ritmo de sempre, mesmo nas olhadas rápidas
                 ult_tenis = time.monotonic()
                 try:
