@@ -429,13 +429,13 @@
    }
   },
   "balldontlie": {
-   "ok": 2297,
+   "ok": 2303,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "PropLine": {
-   "ok": 353,
+   "ok": 354,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -453,7 +453,7 @@
    "poupadas": 0
   },
   "PinnOdds": {
-   "ok": 21,
+   "ok": 23,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -464,11 +464,18 @@
    "falhas": 0,
    "poupadas": 0,
    "alertas": {
-    "Basquete, sem Pinnacle": 5
+    "Basquete, sem Pinnacle": 5,
+    "Basquete, preço novo": 1
    }
   },
   "MoviOdds (cantos)": {
    "ok": 129,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "The Odds API (NBA)": {
+   "ok": 1,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
