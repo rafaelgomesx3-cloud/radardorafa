@@ -307,7 +307,7 @@ SOBE = {"1T": .00128, "FT": .00075}                  # alta por segundo de atras
 TIPICA = {38: 1.58, 39: 1.70, 40: 1.85, 41: 2.05}
 # 31/12/2026 (usuário: "pq quase não sai alerta de cantos?"): a API-Football não trouxe a linha do 1º tempo em nenhum dos 28 jogos de 29 e 30/12, e a típica pedia 10%. Com 5%
 # (config canto_tipica_ev_minimo), em 850 jogos com odd real: Unibet 17 -> 33 alertas, saiu canto em 65% -> 73%; bet365 26 -> 39, 62% -> 69%. Fim do jogo com acréscimo previsto de
-# 4,5 em vez de 5 (canto_limite_acrescimo_min): bet365 49 -> 80 apostas, 69% nos dois; Unibet 26 -> 43, 77% -> 70%; as duas metades no lucro. Abaixo de 3 no 1º tempo o acerto cai a 60%: não mexer.
+# 4,5 em vez de 5 (canto_limite_acrescimo_min), com o teto de 25%: bet365 34 -> 58 apostas, 68% -> 66%; Unibet 24 -> 39, 75% -> 67%. Abaixo de 3 no 1º tempo o acerto cai a 60%: não mexer.
 
 
 def odd_agora(cfg, v, K, tempo, linha):
@@ -352,7 +352,9 @@ def avaliar(cfg, v, K, mom, plan):
     est = None if acr else estimado(v, tempo)
     boa = bool(acr and acr[0] >= (cfg.get("canto_limite_acrescimo_min") or ACR_BOM)[tempo])  # bom acréscimo: esta pode alertar
     alto = ev > cfg.get("desajuste_ev_maximo", 0.25)  # EV acima do teto do projeto: só anota, para medir
-    boa = boa and not alto
+    # fim do jogo: acima do teto também alerta, com aviso (ok do usuário, 31/12/2026). 850 jogos, odd real: bet365 28 ap 75% +18,2 un (metades +8,3/+9,9; 30 s depois +10,4),
+    # Unibet 4 de 4. No 1º tempo não: 30 s depois 42% de acerto.
+    boa = boa and (not alto or tempo == "FT" and bool(cfg.get("canto_fim_sem_teto", False)))
     if any(x["evento_id"] == ident and x["tempo"] == tempo and (x.get("boa") or not boa) for x in plan):
         return None  # a anotada sem bom acréscimo não ocupa a vaga da boa
     casa, fora = v["jogo"].split(" x ", 1)
@@ -520,6 +522,8 @@ def alertas(cfg, msg):
         acr = f"⏱️ acréscimo {a['acrescimo_tipo']}: {a['acrescimo']:.0f} min"
         extra = "; quem perde por 1 pressiona" if a["motivo"].startswith("quem") else ""
         txt = f"{acr}; {a['linha'] - 0.5:g} cantos até agora{extra}; chance {a['prob']:.0%}" + (f"; {', '.join(a['contexto'])}" if a.get("contexto") else "")
+        if a.get("ev_alto"):
+            txt += "; ⚠️ valor muito alto: confira a linha e a odd na casa antes de entrar"
         sel = f"{a['selecao']} cantos " + ("no 1º tempo" if a["tempo"] == "1T" else "no jogo")
         linha = {k: a[k] for k in ("detectada", "inicio", "esporte", "liga", "sport_key", "evento_id", "jogo", "casa_time", "fora_time",
                                    "selecao", "odd", "odd_justa", "ev", "minuto", "placar_alerta")}
@@ -528,6 +532,8 @@ def alertas(cfg, msg):
                      resultado="pendente", lucro=0.0, lucro_unidade=0.0)
         if a.get("odd_origem"):                       # a mensagem não diz (pedido do usuário); a planilha guarda, para o lucro ser conferido à parte
             linha.update(odd_origem=a["odd_origem"], odd_lida=a.get("odd_lida"))
+        if a.get("ev_alto"):
+            linha["ev_alto"] = True                   # para conferir o lucro destas à parte
         if a["motivo"].startswith("quem"):
             linha["contexto_canto"] = 1
         if coletor._novas():
