@@ -220,12 +220,16 @@ def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
     if propline.parado_ha(e["id"]) < cfg.get("nba_relogio_parado", 0):
         return False
     import pinnodds
-    for _, g in el_vivo.precos(e["homeName"], e["awayName"], False, _ODDS, SK, "totals", NOME, None, vale) if propline.ativa() else ():
+    casa, fora = e["homeName"], e["awayName"]
+    sair = lambda of, casas: aovivo_nba._time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, pts, TOT, _quando(dec), sem_preco.enviar, casas,
+                                                         lambda: pinnodds.time_agora(cfg, e["id"], casa, fora, dec, not casas))
+    for _, g in el_vivo.precos(casa, fora, False, _ODDS, SK, "totals", NOME, None, vale) if vale and propline.ativa() else ():
         novo = {m: {l: o for l, o in g[m].items() if not propline.atrasada(g, m, l)} for m in ("totals", "spreads")}
         if novo["totals"] and novo["spreads"]:
             of = {"totals": {l: {"Over": o["over"], "Under": o["under"]} for l, o in novo["totals"].items()}, "spreads": novo["spreads"]}
-            return aovivo_nba._time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, pts, TOT, _quando(dec), lambda cfg_, reg, msg: pinnodds.pontos_do_time(cfg_, reg, msg, dec))
-    return False
+            return sair(of, None)
+    dela = pinnodds.time_antes(casa, fora, dec) if cfg.get("pinn_time", False) else None      # sem a PropLine, a própria Pinnacle acha o candidato
+    return sair(None, dela) if dela else False
 
 
 def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim", hcp=True):
@@ -298,6 +302,9 @@ def checar(cfg, avisados, por_jogo=None):
             continue
         reta, m = PONTOS[0] - .02 <= dec <= PONTOS[1], next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
         if not livre and (m is None or _LIDAS.get((i, m), 0) >= (2 if m == MARCAS[-1] else 1)):      # fora da marca, ou marca já lida
+            pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf) if reta else None
+            if pts:
+                pontos_de_um_time(cfg, e, dec, pc, pf, pts, None)
             al = so_bet365(cfg, e, dec, pc, pf, avisados) if reta and chave not in avisados else None
             if al:
                 avisados.append(chave)

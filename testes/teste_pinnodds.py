@@ -40,6 +40,8 @@ class Pinn(unittest.TestCase):
         p._EST.update(ate=0.0, t=-1e9)
         p._FILA.clear()
         p._PAR.clear()
+        p._ULTIMO[:] = [-1e9, None]
+        p._PEDIU.clear()
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
         for m in (mock.patch.object(movi, "ARQ", Path(d.name) / "c.json"), mock.patch.object(movi, "_agora", lambda: self.agora), mock.patch.dict(os.environ, {"PINNODDS_KEY": "segredo", "PINNAPI_KEY": "", "LINHAS_PASTA": "x"}),
@@ -296,19 +298,65 @@ class Junto(Pinn):
         linha, msg = self.alerta(J)
         self.assertEqual((len(msg), "pinn" in linha), (2, False))                                            # desligada: só anota
 
-    def test_pontos_de_um_time_no_alerta(self):
-        import sem_preco
-        lado = lambda l: {str(l): {"points": l, "over": 1.9, "under": 1.9}}
-        for linha_dela, quer in ((120.5, "✅ A Pinnacle confirma o valor"), (112.5, "⚠️ A Pinnacle não confirma o valor"), (None, None)):
-            q = quadro()
-            if linha_dela:
-                q["events"][0]["periods"]["num_0"]["team_totals"] = {"home": lado(linha_dela), "away": lado(100.5)}
-            self.t, self.resp, saiu = self.t + 100, (q, "fresh", "0"), []
-            p._PAR.clear()
-            reg = {"casa_time": E["homeName"], "fora_time": E["awayName"], "selecao": f"{E['homeName']} Over 116.5", "odd_minima": 1.7}
-            with mock.patch.object(sem_preco, "enviar", lambda cfg, r, m: saiu.append(m) or True):
-                self.assertTrue(p.pontos_do_time({**J, "pinn_alerta": True}, reg, [("alerta", True)], 38))
-            self.assertEqual([t for t, _ in saiu[0]][1:], [quer] if quer else [])          # sem a opinião, o alerta sai igual
+    def quadro_time(self, casa, fora=100.5):
+        q, lado = quadro(), lambda l: {str(l): {"points": l, "over": 1.9, "under": 1.9}}
+        q["events"][0]["periods"]["num_0"]["team_totals"] = {"home": lado(casa), "away": lado(fora)}
+        return q, "fresh", "0"
+
+    def time(self, proj=(122, 100), of=True, casas=None, cfg=None, dec=38):
+        import aovivo_nba
+        cfg, saiu = {**J, "pinn_time": True, "nba_time_over": [36, 44]} if cfg is None else cfg, []
+        of = {"totals": {220.0: {"Over": 1.9, "Under": 1.9}}, "spreads": {-12.0: {"home": 1.9, "away": 1.9}}} if of else None      # estimada: 116 x 104
+        with mock.patch.object(aovivo_nba.sem_preco, "ja", lambda *a: False):
+            aovivo_nba._time_sem_preco(cfg, {**E, "start": "2026-12-31T00:00:00Z"}, "NBA", "basketball_nba", of, dec, 90, 80, proj, 48, "Q4", lambda c, r, m: saiu.append((r, m)) or True, casas,
+                                       lambda: p.time_agora(cfg, E["id"], E["homeName"], E["awayName"], dec, not casas))
+        return saiu
+
+    def limpa(self):
+        p._ULTIMO[:] = [-1e9, None]
+        p._PEDIU.clear()
+        p._PAR.clear()
+        self.t += 1000
+
+    def test_a_linha_real_dela_entra_na_conta(self):
+        self.limpa()
+        (r, _), = self.time(cfg={**J, "nba_time_over": [36, 44]})
+        self.assertEqual((r["selecao"], self.lidas), (f"{E['homeName']} Over 116.5", 0))              # desligada: a estimada de sempre
+        for dela, quer in ((114.5, "Over 114.5"), (121.5, None)):                                     # ela espera menos: linha certa; ela já está na nossa projeção: não há valor
+            self.limpa()
+            self.resp = self.quadro_time(dela)
+            saiu = self.time()
+            self.assertEqual([r["selecao"][-10:] for r, _ in saiu], [quer] if quer else [])
+            self.assertFalse(any("Pinnacle" in x for _, m in saiu for x, _ in m))                     # sem aviso na mensagem
+
+    def test_sem_valor_nela_nao_gasta_uma_por_volta(self):
+        self.limpa()
+        self.resp = self.quadro_time(121.5)
+        for passa, quer in ((0, 1), (25, 1), (25, 1), (25, 2)):
+            self.t += passa
+            self.assertEqual((self.time(), self.lidas), ([], quer))
+
+    def test_sem_resposta_vale_a_estimada(self):
+        for resp in (OSError("fora"), (quadro(), "fresh", "0"), (quadro(), "stale", None)):
+            self.limpa()
+            p._EST["ate"] = 0.0
+            self.resp = resp
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(len(self.time()), 1, resp)
+                self.limpa()
+                p._EST["ate"] = 0.0
+                self.assertEqual(self.time(of=False, casas=(116, 104)), [])                           # só com leitura antiga dela, sem a nova não sai
+
+    def test_sem_a_propline_ela_acha_sozinha(self):
+        self.limpa()
+        self.resp = self.quadro_time(114.5)
+        p._tratar({"r": self.resp, "em": self.agora, "t": self.t})
+        self.t += 100
+        c = p.time_antes(E["homeName"], E["awayName"], 38)
+        self.assertEqual([round(x, 1) for x in c], [114.5, 100.5])
+        self.assertEqual((len(self.time(of=False, casas=c)), self.lidas), (1, 1))                     # confirmada com uma leitura nova
+        self.t += 200
+        self.assertIsNone(p.time_antes(E["homeName"], E["awayName"], 38))
 
     def test_lenta_segura_no_maximo_um_segundo(self):
         self.lenta()

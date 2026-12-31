@@ -349,27 +349,38 @@ def _nossa(cfg, e, of, dec, pc, pf, QM, TOT):
     return P
 
 
-def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento_txt, enviar=None):
+def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento_txt, enviar=None, casas=None, fresca=None):
     """Pontos de um time, só Over, na janela nba_time_over: dos 36 aos 44 min desde 31/12/2026 (era 24; nas 742 simulações, a linha dita acertou 56% antes dos 36 e 70% depois). Nenhuma fonte traz essa odd: a linha da casa sai do total e do handicap dela, e o alerta diz a
     odd mínima: uma linha e uma odd só (usuário, 31/12/2026: "só quero uma odd no alerta"). Um por jogo, no time com mais valor. Um erro aqui não derruba os outros alertas.
-    Desde 29/12/2026 SÓ ANOTA (nba_sem_odd: false; o usuário não quer alerta sem a odd da casa)."""
+    Desde 29/12/2026 SÓ ANOTA (nba_sem_odd: false; o usuário não quer alerta sem a odd da casa).
+    casas = (pontos do mandante, do visitante) já sabidos, no lugar da estimativa; fresca() = os mesmos, da Pinnacle agora: havendo candidato, a conta é refeita com eles (pinnodds.time_agora);
+    None = sem resposta, vale o que havia; False = não mandar agora."""
     try:
         if not pontos or not dentro(cfg, "nba_time_over", "nba", dec) or sem_preco.ja(f"k{e['id']}", "pontos_time"):
             return False
         meio = lambda ls, a, b: min((l for l, o in ls.items() if len(o) == 2), key=lambda l: abs(ls[l][a] - ls[l][b]), default=None)
-        t, h = meio(of["totals"], "Over", "Under"), meio(of["spreads"], "home", "away")
-        if t is None or h is None:
-            return False
+        if not casas:
+            t, h = meio(of["totals"], "Over", "Under"), meio(of["spreads"], "home", "away")
+            if t is None or h is None:
+                return False
+            casas = (t - h) / 2, (t + h) / 2
         def minima(centro, casa, linha):
             u = odd_propria.chance_basquete("time", casa, linha, 4 * dec / tot)
             p = odd_propria.mista(odd_propria.chance_basquete("time", centro, linha, 4 * dec / tot), 1 / u, 1 / (1 - u))
             return FOLGA_SEM_PRECO / p, p
-        op = []
-        for nome, centro, casa in ((e["homeName"], pontos[0], (t - h) / 2), (e["awayName"], pontos[1], (t + h) / 2)):
-            linha = casa // 1 + .5
-            m, p = minima(centro, casa, linha)
-            if m <= ODD_COMUM and centro > linha:
-                op.append((m, p, nome, linha, centro, casa))
+        def escolher(casas):
+            op = []
+            for nome, centro, casa in ((e["homeName"], pontos[0], casas[0]), (e["awayName"], pontos[1], casas[1])):
+                linha = casa // 1 + .5
+                m, p = minima(centro, casa, linha)
+                if m <= ODD_COMUM and centro > linha:
+                    op.append((m, p, nome, linha, centro, casa))
+            return op
+        op = escolher(casas)
+        novas = fresca() if op and fresca else None
+        if novas is False:
+            return False
+        op = escolher(novas) if novas else op
         if not op:
             return False
         m, p, nome, linha, centro, casa = min(op)

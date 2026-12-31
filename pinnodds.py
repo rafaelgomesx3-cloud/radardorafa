@@ -7,13 +7,13 @@ para medir na calibragem quem erra menos: a Pinnacle daqui, a da PropLine (~28 s
 JUNTO COM A BET365 (usuário, 30/12/2026: "sincronização do moviodds e a pinnodds"; config "pinn_junto"): a consulta sai no mesmo instante da consulta à bet365, em paralelo, para as
 duas odds serem do mesmo momento do jogo. Não deixa nenhuma mais nova e não gasta a mais. Ninguém espera por ela: o alerta sai igual, e a resposta é anotada no fim da volta.
 NO ALERTA (usuário, 30/12/2026: "a pinnodds já põe pra trabalhar"; config "pinn_alerta"): diz na mensagem se a Pinnacle confirma o valor. Só opina: não barra nem cria alerta, e
-o alerta espera por ela no máximo ESPERA segundos depois da resposta da bet365.
+o alerta espera por ela no máximo ESPERA segundos depois da resposta da bet365. DESLIGADO em 31/12/2026 ("não precisa de aviso de Pinnacle, preciso da precisão").
 DEMONSTRAÇÃO de 3 dias, sem o limite de 100, liberada à mão por eles (usuário: "são 3 dias de full demo", "depois limita-se a requisições"): config "pinn_demo_ate" com a hora em que ela
 acaba (UTC). Até lá lê a cada volta do monitor; depois volta sozinho às 100 por dia. Desligar: "pinn_sombra": false.
 PINNAPI (pinnapi.com, chave grátis criada por ele em 31/12/2026): mesmo formato, 150 consultas por dia. Com a chave PINNAPI_KEY ele ENTRA NO LUGAR do pinnodds.com; as cotas não se somam.
 RODADA CHEIA ("consulta inteligente, que mesmo com rodada cheia cubra toda rodada"): a rotina gasta mais na reta final e espaça o resto; faltando cota, espaça tudo por igual até o último jogo.
 ONDE FALTA ODD ("atuar nos mercados carentes de odd"): a rotina só sai (1) na reta final, onde ela é a única com a linha de PONTOS DE UM TIME (gravada como "time_casa" e "time_fora");
-(2) antes dela, só sem a PropLine, quando o handicap fica sem odd nenhuma; (3) na janela da EuroLeague. A opinião sai também no alerta de pontos de um time (pontos_do_time)."""
+(2) antes dela, só sem a PropLine, quando o handicap fica sem odd nenhuma; (3) na janela da EuroLeague. A linha dela entra na conta de pontos de um time (time_agora)."""
 import json
 import os
 import threading
@@ -37,6 +37,9 @@ BASE = 420, 135                      # segundos garantidos até o último jogo (
 DEMO_DIA, DEMO_GERAL = 5000, 15      # na demonstração: teto nosso por dia, e uma consulta por volta (~18 s)
 _EST = {"ate": 0.0, "t": -1e9}
 ESPERA = 1.0
+ESPERA_TIME, REPETE, ANTIGA = 2.0, 60, 180      # segundos: pontos de um time espera a resposta; entre consultas do mesmo jogo sem valor; leitura que ainda serve para achar candidato
+_ULTIMO = [-1e9, None]               # (relógio, quadro) da última resposta boa
+_PEDIU = {}
 CARONA, SERVE, DESISTE = 60, 20, 12   # segundos: quanto a rotina espera por uma consulta à bet365; a mesma resposta serve aos alertas da volta; sem resposta até aqui, falhou
 POUCAS = 10                          # restando isto no dia, a 2ª consulta do alerta não sai: fica para a 1ª dos próximos
 _FILA = []                           # [aposta, relógio do envio, vez]
@@ -165,29 +168,49 @@ def opinar(cfg, linha):
         return None
 
 
-def pontos_do_time(cfg, reg, msg, dec):
-    """Alerta de PONTOS DE UM TIME (sai sem a odd da casa, com a mínima): a Pinnacle é a única com essa linha ao vivo, então diz se a odd mínima vale por ela. Só opina. Depois envia como sempre."""
-    import sem_preco
+def _centros(js, casa, fora, dec):
+    """(pontos do mandante, do visitante) que a Pinnacle espera no fim, sem a margem dela, ou None."""
+    import odd_propria
+    j = _achar(js or [], casa, fora)
+    cs = [j[1].get(k) for k in ("time_casa", "time_fora")] if j else [None]
+    if not all(cs):
+        return None
+    m = odd_propria.margem("time", 4 * dec / nba_creditos.TOT)
+    return tuple(l + m * NormalDist().inv_cdf((1 / a) / (1 / a + 1 / b)) for l, a, b in cs)
+
+
+def time_antes(casa, fora, dec):
+    """A última leitura, de até ANTIGA segundos: só para saber se há candidato quando a PropLine não responde. Quem decide é time_agora."""
+    return _centros(_ULTIMO[1], casa, fora, dec) if time.monotonic() - _ULTIMO[0] <= ANTIGA else None
+
+
+def time_agora(cfg, jogo, casa, fora, dec, tem_outra):
+    """PRECISÃO nos PONTOS DE UM TIME da NBA (usuário, 31/12/2026: "não precisa de aviso, preciso da precisão dela"): a linha real da Pinnacle no lugar da estimada pelo total e handicap.
+    725 jogos, apostando na Unibet dos 36 aos 44 min: 155 apostas +36,5 un com a casa na conta, 168 e +45,5 com a Pinnacle (nba-calibragem/peso_pinnacle.py). No total e no handicap ela não
+    melhorou a conta de hoje, por isso não entra neles. None = não respondeu: vale a estimada (tem_outra); False = não mandar agora."""
+    nada = None if tem_outra else False
     try:
-        if cfg.get("pinn_alerta", False):
-            junto(cfg, True)
+        if not cfg.get("pinn_time", False) or not _chave():
+            return nada
+        t = time.monotonic()
+        if t - _ULTIMO[0] >= SERVE:
+            if t - _PEDIU.get(jogo, -1e9) < REPETE and _PEDIU.get((jogo, "ok")):
+                return False                    # ela acabou de responder que não há valor: não gasta outra consulta por volta
+            _PEDIU[jogo], _PEDIU[jogo, "ok"] = t, False
+            junto({**cfg, "pinn_junto": True}, True)
             x = _PAR.get("x")
-            if x and time.monotonic() - x["t"] < SERVE:
-                x["linha"].join(ESPERA)
-            j = _achar(_tratar(x) or [], reg["casa_time"], reg["fora_time"]) if x and "em" in x else None
-            nome, linha = reg["selecao"].rsplit(" Over ", 1)
-            c = j and j[1].get("time_casa" if nome == reg["casa_time"] else "time_fora")
-            if c:
-                import odd_propria
-                q = 4 * dec / nba_creditos.TOT
-                over = (1 / c[1]) / (1 / c[1] + 1 / c[2])
-                centro = c[0] + odd_propria.margem("time", q) * NormalDist().inv_cdf(over)
-                ok = odd_propria.chance_basquete("time", centro, float(linha), q) * reg["odd_minima"] >= 1
-                reg["pinn"] = {"confirma": ok}
-                msg = [*msg, ("✅ A Pinnacle confirma o valor" if ok else "⚠️ A Pinnacle não confirma o valor", False)]
+            if not x or t - x["t"] >= SERVE:
+                return nada
+            x["linha"].join(ESPERA_TIME)
+            if "em" not in x:
+                return nada
+            _tratar(x)
+        c = _centros(_ULTIMO[1], casa, fora, dec) if t - _ULTIMO[0] < SERVE else None
+        _PEDIU[jogo, "ok"] = bool(c)
+        return c or nada
     except Exception as ex:
         print(f"{NOME}, pontos do time: {type(ex).__name__}", flush=True)
-    return sem_preco.enviar(cfg, reg, msg)
+        return nada
 
 
 def ler(guarda, dia):
@@ -204,6 +227,8 @@ def _tratar(x):
     """O quadro da resposta, lido uma vez só (o alerta e a anotação usam o mesmo)."""
     if "js" not in x:
         x["js"] = _quadro(x)
+        if x["js"]:
+            _ULTIMO[:] = x.get("t", time.monotonic()), x["js"]
     return x["js"]
 
 
