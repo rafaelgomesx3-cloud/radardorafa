@@ -417,18 +417,18 @@
  },
  "2026-12-31": {
   "API-Football": {
-   "ok": 71,
+   "ok": 94,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "fixtures": 46,
-    "odds": 24,
+    "fixtures": 66,
+    "odds": 27,
     "standings": 1
    }
   },
   "balldontlie": {
-   "ok": 877,
+   "ok": 897,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -465,6 +465,12 @@
    "alertas": {
     "Basquete, sem Pinnacle": 4
    }
+  },
+  "MoviOdds (cantos)": {
+   "ok": 3,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
   }
  }
 }
