@@ -101,7 +101,8 @@ def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, 
     chance = lambda c, l, d: odd_propria.chance_basquete("total" if tot else "hcp", c, l, 4 * d / TOT)
     lados, pre = (("over", "Over"), ("under", "Under")) if tot else (("home", casa), ("away", fora)), None if tot else _pre(e)
     def todas():
-        yield from el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre)
+        if livre or credito:         # nenhum dos dois = só a bet365 (so_bet365)
+            yield from el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre)
         yield from fonte365.precos(cfg, SK, e["id"], casa, fora, merc, dec, max((x[0] for x in ops), default=-1) if vistas else None, so is not None)   # por último: depende das outras
 
     for nome, g in todas():
@@ -255,6 +256,17 @@ def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim", hcp=True):
                             manda=cfg.get("sem_odd_varias", False))      # traz os dois lados e várias odds: só anota (usuário, 31/12/2026: "não precisa várias odds")
 
 
+def so_bet365(cfg, e, dec, pc, pf, avisados):
+    """PropLine sem cota ou fora do ar: o total pela bet365 a cada volta, não só nas MARCAS (usuário, 31/12/2026: "gasta toda cota na NBA", "e o moviodds?"). A ligação direta não gasta
+    cota; sem ela, as consultas da MoviOdds, no ritmo de fonte365. Nunca usa crédito da The Odds API. Mesma conta e mesmos limites. O handicap fica fora: a bet365 não serve de fonte nele."""
+    pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
+    al = com_preco(cfg, e, dec, pc, pf, pts, credito=False, livre=False, so_casa=fonte365.NOME)[0] if pts else None
+    if not al or segurar(cfg, al, e, pc, pf, "totals", avisados):
+        return None
+    al = confirmar(cfg, al, e, dec, pc, pf, "totals", False, False, avisados, fonte365.NOME)
+    return al if al and not segurar(cfg, al, e, pc, pf, "totals", avisados) else None
+
+
 def checar(cfg, avisados, por_jogo=None):
     """Uma volta do monitor: [(aposta, mensagem)]. Com a PropLine, lê a cada volta: handicap o jogo todo, total dos 24 aos 44 min (o Under só desde os 36), pontos de um time dos 36 aos 44.
     Sem ela, só o total, nas MARCAS, com os créditos grátis."""
@@ -284,7 +296,11 @@ def checar(cfg, avisados, por_jogo=None):
         if (por_jogo or {}).get(i, 0) >= int(cfg.get("basquete_max_jogo", 2)) or i in _FIM or not HANDICAP[0] - .02 <= dec <= HANDICAP[1]:
             continue
         reta, m = PONTOS[0] - .02 <= dec <= PONTOS[1], next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
-        if not livre and m is None:
+        if not livre and (m is None or _LIDAS.get((i, m), 0) >= (2 if m == MARCAS[-1] else 1)):      # fora da marca, ou marca já lida
+            al = so_bet365(cfg, e, dec, pc, pf, avisados) if reta and chave not in avisados else None
+            if al:
+                avisados.append(chave)
+                out.append(al)
             continue
         pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
         if not pts:                  # sem conta não se gasta consulta nem crédito

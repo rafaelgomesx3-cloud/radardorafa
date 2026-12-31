@@ -346,7 +346,7 @@ class ComChave(base.Vivo):
         self.assertEqual((len(self.pl), len(self.pagas), p.ativa()), (1, 1, False))
 
     def test_cota_no_fim(self):
-        with mock.patch.object(p, "_abrir", lambda r, q: ([], {"x-daily-remaining": "20", "ratelimit-reset": "100"})):
+        with mock.patch.object(p, "_abrir", lambda r, q: ([], {"x-daily-remaining": str(p.RESERVA), "ratelimit-reset": "100"})):
             p.casas(NBA, "totals", 60)
         self.assertFalse(p.ativa())
 

@@ -39,11 +39,11 @@ class Contas(unittest.TestCase):
 
     def test_aperta_primeiro_fora_da_reta(self):
         fora, reta = c.falta(CHEIA, NOITE, *FAIXA)
-        a, b = c.passos(145 + 20 + reta * 3 + 30, 145, fora, reta)
+        a, b = c.passos(145 + propline.RESERVA + reta * 3 + 30, 145, fora, reta)
         self.assertTrue(c.FORA < a <= c.FORA_MAX and b == c.RETA, (a, b))
-        a, b = c.passos(145 + 20 + reta * 2, 145, fora, reta)
+        a, b = c.passos(145 + propline.RESERVA + reta * 2, 145, fora, reta)
         self.assertTrue(a == c.FORA_MAX and c.RETA < b <= c.RETA_MAX, (a, b))
-        self.assertIsNone(c.passos(165, 145, fora, reta))
+        self.assertIsNone(c.passos(145 + propline.RESERVA, 145, fora, reta))
         self.assertEqual(c.passos(None, 145, fora, reta), (c.FORA, c.RETA))
 
     def test_simulada_nunca_toca_na_parte_da_euroleague(self):
@@ -57,13 +57,13 @@ class Contas(unittest.TestCase):
                     usadas -= 1
                     prox = t + timedelta(seconds=p[1 if any(i >= c.relogio(35) for i in roda) else 0])
                 t += timedelta(seconds=20)
-            self.assertGreaterEqual(usadas, 165, resta)
+            self.assertGreaterEqual(usadas, 145 + propline.RESERVA, resta)
 
 
 class Euroleague(unittest.TestCase):
     def test_maximo_enquanto_couber(self):
         with mock.patch.object(c, "_agora", lambda: NOITE):
-            for resta, quer in ((None, 15), (900, 15), (295, 15), (290, 40)):
+            for resta, quer in ((None, 15), (900, 15), (275 + propline.RESERVA, 15), (270 + propline.RESERVA, 40)):
                 with mock.patch.dict(propline._EST, {"resta": resta}):
                     self.assertEqual(c.ritmo_el(el(5), set()), quer, resta)
 
@@ -75,8 +75,8 @@ class Volta(unittest.TestCase):
 
     def test_so_a_reta_final(self):
         self.assertEqual(c.passos(500, 0, 0, 60), c.RAPIDO)
-        self.assertEqual(c.passos(205, 0, 0, 60), (c.FORA, c.RETA))
-        self.assertEqual(c.passos(120, 0, 0, 60), (c.FORA, 36))
+        self.assertEqual(c.passos(185 + propline.RESERVA, 0, 0, 60), (c.FORA, c.RETA))
+        self.assertEqual(c.passos(100 + propline.RESERVA, 0, 0, 60), (c.FORA, 36))
 
     def test_jogo_no_intervalo_conta(self):
         ini = (NOITE - timedelta(minutes=65)).isoformat()
@@ -106,7 +106,7 @@ class NoMonitor(base.ComChave):
     def test_passa_para_a_the_odds_api(self):
         agora = datetime.now(timezone.utc)
         with mock.patch.dict(el_vivo._AGENDA, {"jogos": [(9, 2026, agora, "A", "B")], "t": 1e9}), mock.patch.object(c, "virada", lambda a: a + timedelta(hours=5)):
-            propline._EST["resta"] = 60
+            propline._EST["resta"] = 45 + propline.RESERVA
             (a, _), = self.volta(42)
             self.assertEqual((self.pl, len(self.pagas), a["odd"]), ([], 1, 1.95))
             self.assertTrue(propline.ativa())                                  # para a EuroLeague ela segue ligada

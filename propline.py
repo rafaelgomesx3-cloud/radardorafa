@@ -41,7 +41,7 @@ def _sombra():
 ANOTA = [False]                   # config "propline_sombra" (fontes.ligar)
 _ANOTADA = {}                     # liga -> relógio da última anotação
 FORA = [0]                        # preços descartados porque a casa parou de oferecer
-RESERVA = 20                      # consultas do dia que ficam sem usar
+RESERVA = 2                       # consultas do dia que ficam sem usar (eram 20; usuário, 31/12/2026: "gasta toda cota na NBA"): evita a recusa por cota no zero
 LIGADA = [False]                  # config "propline" (fontes.ligar)
 VALE = 20                         # segundos de cada cópia
 _EST = {"ate": 0.0, "resta": None}

@@ -97,6 +97,51 @@ class NBA365(Limpo, nba.Vivo):
         self.assertEqual(p["casa"], "Unibet")
 
 
+class SemPropLine(NBA365):
+    """A PropLine acabou: a bet365 segue olhando o total a cada volta, sem crédito da The Odds API."""
+    for _n in [x for x in dir(NBA365) if x.startswith("test_")]:
+        locals()[_n] = None
+
+    def setUp(self):
+        super().setUp()
+        m = mock.patch.object(fonte365, "_direta", self.direta)
+        m.start()
+        self.addCleanup(m.stop)
+
+    def direta(self, sk):
+        if self.d:
+            fonte365._LIDO[sk] = time.monotonic(), self.d, datetime.now(timezone.utc)
+        return bool(self.d)
+
+    def test_alerta_fora_das_marcas(self):
+        for dec in (30, 38):                                                   # antes dos 36 e entre duas marcas
+            self.av.clear()
+            achou = [self.preco(o, dec) for o in (1.75, 1.85, 1.95, 2.05, 2.15, 2.3)]
+            self.assertIn(1, achou, dec)
+        self.assertEqual((self.pagas, self.lidas), ([], []))                   # nem crédito nem consulta
+
+    def preco(self, over, dec):
+        self.av.clear()
+        linha = round(sum(nba.n.projetar(self.cfg, nba.C, nba.F, dec, 100, 98))) - .5      # perto da nossa projeção
+        self.d = resposta("TOR Raptors", "DEN Nuggets", "totals", linha, over, 1.7)
+        r = self.volta(dec)
+        self.assertTrue(all(p["casa"] == "bet365" and p["mercado"] == "totals" for p, _ in r))
+        return len(r)
+
+    def test_um_por_jogo(self):
+        over = next(o for o in (1.75, 1.85, 1.95, 2.05, 2.15, 2.3) if self.preco(o, 38))
+        self.assertTrue(over and self.av)
+        self.assertEqual(self.volta(38.3), [])
+
+    def test_sem_preco_dela_nao_gasta_nem_alerta(self):
+        self.d = None
+        self.assertEqual((self.volta(30), self.volta(38), self.pagas), ([], [], []))
+
+    def test_espera_o_relogio_como_sempre(self):
+        with mock.patch.object(nba.n, "segurar", lambda *a: True):
+            self.assertEqual([self.preco(o, 38) for o in (1.85, 1.95, 2.05, 2.15)], [0] * 4)
+
+
 class EL365(Limpo, el.Creditos):
     for _n in [x for x in dir(el.Creditos) if x.startswith("test_")]:
         locals()[_n] = None
