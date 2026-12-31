@@ -103,7 +103,7 @@ def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, 
     def todas():
         if livre or credito:         # nenhum dos dois = só a bet365 (so_bet365)
             yield from el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre)
-        yield from fonte365.precos(cfg, SK, e["id"], casa, fora, merc, dec, max((x[0] for x in ops), default=-1) if vistas else None, so is not None)   # por último: depende das outras
+        yield from fonte365.precos(cfg, SK, e["id"], casa, fora, merc, dec, max((x[0] for x in ops), default=-1) if vistas else None, so is not None, not livre and not credito)   # por último: depende das outras
 
     for nome, g in todas():
         if so_casa and nome != so_casa:

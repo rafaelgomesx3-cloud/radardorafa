@@ -128,6 +128,23 @@ class SemPropLine(NBA365):
         self.assertTrue(all(p["casa"] == "bet365" and p["mercado"] == "totals" for p, _ in r))
         return len(r)
 
+    def test_sem_a_ligacao_direta_pergunta_antes_dos_36(self):
+        with mock.patch.object(fonte365, "_direta", lambda sk: False):
+            for fut, gastas, quer in ((0, 0, 1), (500, 0, 1), (0, movi.LIMITE - movi.POR_DIA, 0)):      # futebol parado ou no teto: ainda há cota; dia gasto: não
+                fonte365._LIDO.clear()
+                self.lidas.clear()
+                c = movi.cota()
+                c.update(fut=fut, gastas=gastas)
+                movi.ARQ.write_text(json.dumps(c), encoding="utf-8")
+                self.volta(30)
+                self.assertEqual((len(self.lidas), self.pagas), (quer, []), (fut, gastas))
+
+    def test_o_que_o_futebol_nao_usa_e_do_basquete(self):
+        c = movi.cota()
+        for fut in (0, 133, movi.TETO_FUT):
+            self.assertEqual(movi.livres({**c, "fut": fut, "gastas": 0}), movi.LIMITE - movi.POR_DIA - fut)
+        self.assertEqual(c["pode"], movi.LIMITE - movi.POR_DIA)                # o limite próprio do basquete não desconta o teto do futebol
+
     def test_um_por_jogo(self):
         over = next(o for o in (1.75, 1.85, 1.95, 2.05, 2.15, 2.3) if self.preco(o, 38))
         self.assertTrue(over and self.av)

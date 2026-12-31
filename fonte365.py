@@ -66,8 +66,9 @@ def ainda_paga(linha, ate):
         return False
 
 
-def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
-    """[(bet365, jogo)] no formato das outras casas, ou []. melhor = maior valor que a nossa conta achou nas outras (None = nenhuma tinha preço)."""
+def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False, sozinha=False):
+    """[(bet365, jogo)] no formato das outras casas, ou []. melhor = maior valor que a nossa conta achou nas outras (None = nenhuma tinha preço).
+    sozinha = a PropLine acabou e só há ela: pergunta também antes dos 36 min, com a cota que o futebol não usou (usuário, 31/12/2026: "não segurar"); _freio ainda guarda o fim da noite."""
     j = JANELA.get((sk, merc))
     if not cfg.get("movi_fonte", False) or not movi._chave() or not j or not j[0] <= dec <= j[1]:
         return []
@@ -83,7 +84,7 @@ def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
             if melhor is not None and melhor >= PERTO or visto and t - visto[0] < 90 and visto[1] >= PERTO or fim and movi.sobra(sk, SOBRA):
                 cada = PASSO
             else:
-                cada = SEM if melhor is None and (fim or sk == movi.EL) else ROTINA if fim or sk == movi.EL else 1e9
+                cada = SEM if melhor is None and (fim or sozinha or sk == movi.EL) else ROTINA if fim or sk == movi.EL else 1e9
             if t - ult < cada or not movi.sobra(sk) or t - ult < _freio(sk, dec):
                 return []
             import pinnodds
