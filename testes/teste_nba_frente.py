@@ -91,7 +91,13 @@ class Frente(base.SoTelegram):
         with contextlib.redirect_stdout(io.StringIO()) as s:
             with mock.patch.object(aovivo.coletor, "_SAUDE", {}) as saude:
                 aovivo._ganho_frente(12)
-        self.assertEqual(saude["Unibet (Kambi)"]["nba_frente"], {"até 12 s": 1})
+                self.assertEqual(saude["Unibet (Kambi)"]["nba_frente"], {"até 12 s": 1})
+                arq = self.av.with_name("saude.json")
+                aovivo.coletor.guardar_saude(arq)         # em 31/12/2026 este campo derrubava a gravação do arquivo inteiro
+                aovivo._ganho_frente(12)
+                aovivo.coletor.guardar_saude(arq)
+        (dia,), = [json.loads(arq.read_text(encoding="utf-8")).values()]
+        self.assertEqual(dia["Unibet (Kambi)"]["nba_frente"], {"até 12 s": 2})
         self.assertIn("4 voltas, conta em 0.5 s; a fila de antes custaria 3.0 s a mais (maior 12 s)", s.getvalue())
 
 

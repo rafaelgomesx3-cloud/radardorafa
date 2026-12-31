@@ -426,7 +426,7 @@ def guardar_saude(arq):
     for f, c in _SAUDE.items():
         d = dia.setdefault(f, {})
         for k, v in list(c.items()):
-            if k in ("quais", "tipos", "alertas"):
+            if isinstance(v, dict):         # "quais", "tipos", "alertas", "nba_frente"
                 for q, n in list(v.items()):
                     d.setdefault(k, {})[q] = d.get(k, {}).get(q, 0) + n
             else:
