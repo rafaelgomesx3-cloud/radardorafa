@@ -2743,6 +2743,7 @@ def nba_na_frente(cfg, avisados, por_jogo):
 def _ganho_frente(fila):
     """fila = segundos entre o fim da conta da NBA e a hora em que ela sairia no lugar antigo. No log, a cada 10 min."""
     _FRENTE.update(fila=_FRENTE["fila"] + fila, maior=max(_FRENTE["maior"], fila))
+    coletor.somar("nba_frente", next((f"até {s} s" for s in (1, 2, 3, 5, 8, 12, 20, 30, 60) if fila <= s), "mais de 60 s"))      # saude_aovivo.json: dá para ler com o turno rodando
     if _FRENTE["log"] is None:
         _FRENTE["log"] = time.monotonic()
     elif time.monotonic() - _FRENTE["log"] > 600 and _FRENTE["n"]:

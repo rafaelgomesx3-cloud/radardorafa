@@ -89,7 +89,9 @@ class Frente(base.SoTelegram):
     def test_mede_o_ganho(self):
         aovivo._FRENTE.update(n=4, nba=2.0, fila=0.0, maior=0.0, log=-1e9)
         with contextlib.redirect_stdout(io.StringIO()) as s:
-            aovivo._ganho_frente(12)
+            with mock.patch.object(aovivo.coletor, "_SAUDE", {}) as saude:
+                aovivo._ganho_frente(12)
+        self.assertEqual(saude["Unibet (Kambi)"]["nba_frente"], {"até 12 s": 1})
         self.assertIn("4 voltas, conta em 0.5 s; a fila de antes custaria 3.0 s a mais (maior 12 s)", s.getvalue())
 
 
