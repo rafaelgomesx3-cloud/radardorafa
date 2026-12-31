@@ -20,11 +20,11 @@ def resumo(fx):
 
 
 def main(liga):
-    lista = api_futebol.pegar("fixtures", True, live=str(liga))
+    lista = api_futebol.pegar("fixtures", True, live="all")      # uma liga só ele recusa
     if lista is None:
-        sys.exit("sem resposta do API-Football (chave, limite ou falha)")
-    ids = [f["fixture"]["id"] for f in lista if ponte.liga(f)]
-    print(f"liga {liga}: {len(lista)} jogo(s) rolando, {len(ids)} da nossa lista", flush=True)
+        sys.exit(f"sem resposta do API-Football: {api_futebol._EST.get('motivo', 'falha ou sem chave')}")
+    ids = [f["fixture"]["id"] for f in lista if f["league"]["id"] == liga and ponte.liga(f)]
+    print(f"{len(lista)} jogos rolando no mundo, {len(ids)} da liga {liga}", flush=True)
     cheios = api_futebol.ao_vivo(ids) if ids else []
     if cheios is None:
         sys.exit("a lista veio, mas a ficha dos jogos não")
