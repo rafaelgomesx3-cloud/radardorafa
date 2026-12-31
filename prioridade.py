@@ -11,9 +11,10 @@ FILTRO_TETO = "teto de exposição (futebol)"
 # Campeonatos com mais gol na faixa do over limite, do maior para o menor (pedido do usuário, 28/12/2026: "quando for alertar dê prioridade a eles").
 # backtest/campeonatos_over_limite.py: esta temporada junto com 5 antigas; só entra liga com 80+ jogos e acima da média (média 50,7% no 1º tempo e
 # 51,8% no 2º; a primeira tem 55% e 56%). A diferença é pequena e a odd já a conhece: muda a ordem e o aviso, nunca o valor nem corta alerta.
+# Conferida em 31/12/2026: mesma ordem. Entra a Saudita no fim da lista (450 jogos em 2 temporadas: 52,2% e 53,8%, médias 51,0% e 51,9%).
 OVER_LIMITE = {
-    "1T": ("soccer_germany_bundesliga", "soccer_netherlands_eredivisie", "soccer_usa_mls", "soccer_spl", "soccer_belgium_first_div", "soccer_germany_bundesliga2", "soccer_uefa_europa_league"),
-    "2T": ("soccer_germany_bundesliga", "soccer_netherlands_eredivisie", "soccer_usa_mls", "soccer_mexico_ligamx", "soccer_uefa_europa_league", "soccer_germany_bundesliga2", "soccer_uefa_champs_league"),
+    "1T": ("soccer_germany_bundesliga", "soccer_netherlands_eredivisie", "soccer_usa_mls", "soccer_spl", "soccer_belgium_first_div", "soccer_germany_bundesliga2", "soccer_uefa_europa_league", "soccer_saudi_arabia_pro_league"),
+    "2T": ("soccer_germany_bundesliga", "soccer_netherlands_eredivisie", "soccer_usa_mls", "soccer_mexico_ligamx", "soccer_uefa_europa_league", "soccer_germany_bundesliga2", "soccer_uefa_champs_league", "soccer_saudi_arabia_pro_league"),
 }
 
 
@@ -30,8 +31,10 @@ def campeonato_over(l):
 # Campeonatos em que mais sai o canto que falta (pedido do usuário, 29/12/2026: "faça o mesmo com os cantos limite"). backtest/cantos_classifica.py, 1.228
 # jogos desta temporada: 38-42' (média 50%) e 83-87' (média 66%). Só ligas acima da média com 60+ jogos; a maior parte vem do acréscimo longo, que a
 # conta já usa. Muda a ordem e o aviso, nunca o valor, e não corta alerta. A fama do TIME não se repete (correlação 0,07 e 0,02) e fica fora.
-CANTO_LIMITE = {"1T": ("soccer_brazil_campeonato", "soccer_mexico_ligamx", "soccer_germany_bundesliga", "soccer_uefa_champs_league", "soccer_france_ligue_one"),
-                "2T": ("soccer_mexico_ligamx", "soccer_brazil_campeonato")}
+# Refeita em 31/12/2026 com 1.946 jogos (ESPN até 08/10, MoviOdds depois): 60+ jogos e 1 ponto acima da média já com o desconto do acaso. Saem Champions e França (1º tempo)
+# e o Brasileirão (fim); entra a MLS no fim. A Saudita está acima nos dois tempos, mas só com 56 jogos: rever em 12/01/2027.
+CANTO_LIMITE = {"1T": ("soccer_brazil_campeonato", "soccer_mexico_ligamx", "soccer_germany_bundesliga"),
+                "2T": ("soccer_mexico_ligamx", "soccer_usa_mls")}
 
 
 def campeonato_canto(l):

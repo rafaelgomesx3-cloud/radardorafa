@@ -69,9 +69,9 @@ class Prioridade(unittest.TestCase):
 
     def test_ordem_dos_cantos_limite(self):
         c = lambda ev, sk="soccer_epl", **k: (dict(ap("escanteios", ev, **k), tipo="Canto limite", sport_key=sk), [("x", True)])
-        al = [c(.12), c(.06, "soccer_mexico_ligamx"), c(.05, contexto_canto=1), c(.09, "soccer_brazil_campeonato")]
+        al = [c(.12), c(.06, "soccer_mexico_ligamx"), c(.05, contexto_canto=1), c(.09, "soccer_usa_mls")]
         out = pr.ordenar(al)
-        self.assertEqual([l["ev"] for l, _ in out], [.05, .06, .09, .12])    # contexto, campeonato (México antes do Brasil no fim), valor
+        self.assertEqual([l["ev"] for l, _ in out], [.05, .06, .09, .12])    # contexto, campeonato (México antes da MLS no fim), valor
         self.assertIn("muitos cantos", out[1][1][-1][0])
         self.assertEqual(len(out[3][1]), 1)
         gol = (ap("totals", .20), [("x", True)])

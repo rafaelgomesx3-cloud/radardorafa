@@ -57,11 +57,14 @@ API_CONST = {"1T": {39: 1.56, 40: 1.54, 41: 1.51, 42: 1.48, 43: 1.45, 44: 1.42, 
 API_PESOS = {"1T": {"subs": .95, "var": 1.67, "gols": .36, "amar": .17, "verm": .43, "d0": -.08, "d2": -.08},
              "FT": {"subs": .09, "var": 1.16, "gols": .21, "amar": .09, "verm": .48, "d0": -.21, "d2": -.79}}
 # Liga Saudita (31/12/2026, ok do usuário): sem placa nos dados; estimada em 450 jogos pelo que acontece no tempo extra, com 15 ligas de placa conhecida: 1º tempo
-# 3,0 a 3,4 min (previsto sem ajuste: 2,24). Entra +0,6, abaixo da menor estimativa. O 2º tempo fica na média. Rever em 04/01/2027
+# 3,0 a 3,4 min (previsto sem ajuste: 2,24). Entra +0,6, abaixo da menor estimativa. Rever em 04/01/2027
+# Todos os campeonatos (31/12/2026, pedido do usuário), fim do jogo: duas fontes separadas, com reta nas ligas de placa conhecida (erro de 0,25 min em liga não vista): relógio
+# final da ESPN (1.927 jogos) e último lance da MoviOdds (1.450). Entra o menor ajuste das duas: Escócia -0,8, Conference -0,6, Saudita +0,4. 2. Bundesliga (-0,7) e Bélgica (-0,3) também são
+# mais curtas, mas nos 23 jogos que o ajuste tiraria saiu canto em 19: ficam como estão até a revisão de 04/01/2027. Copas: a fonte não anota o acréscimo em muitas. 1º tempo: não muda.
 API_LIGA = {"1T": {"arg.1": -.44, "bra.1": 1.52, "bra.2": 1.46, "eng.1": .32, "eng.2": .03, "esp.1": -.25, "fra.1": -.12, "ger.1": -.06, "ita.1": -.88, "mex.1": .82, "ned.1": -.92, "por.1": -.52,
                    "uefa.champions": -1.05, "uefa.europa": -.66, "usa.1": .75, "ksa.1": .6},
             "FT": {"arg.1": -.01, "bra.1": 1.25, "bra.2": 1.18, "eng.1": .57, "eng.2": .06, "esp.1": -.26, "fra.1": .33, "ger.1": -.88, "ita.1": -.59, "mex.1": .89, "ned.1": -1.1, "por.1": -.33,
-                   "uefa.champions": -1.11, "uefa.europa": -1.09, "usa.1": 1.11}}
+                   "uefa.champions": -1.11, "uefa.europa": -1.09, "usa.1": 1.11, "sco.1": -.8, "uefa.europa.conf": -.6, "ksa.1": .4}}
 FILA = []      # entradas desta volta, à espera do envio
 NARRACAO = {}  # evento -> {"lances": [(tipo, minuto, minuto de acréscimo, segundo)], "placa": {"1T": (minutos, relógio em que foi vista)}}
 PERIODO = {"FIRST_HALF": "1T", "SECOND_HALF": "FT"}

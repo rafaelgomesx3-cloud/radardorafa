@@ -43,7 +43,7 @@ class Saudita(unittest.TestCase):
         v = lambda liga, m: {"min": m, "liga": liga, "placar": [1, 0]}
         p = lambda liga, m, t: cl._acrescimo_api(v(liga, m), t, [("gol", 10, 0, 600)])[0]
         self.assertAlmostEqual(p("Liga Saudita", 39, "1T") - p("Série sem ajuste", 39, "1T"), .6, 1)
-        self.assertEqual(p("Liga Saudita", 85, "FT"), p("Série sem ajuste", 85, "FT"))
+        self.assertAlmostEqual(p("Liga Saudita", 85, "FT") - p("Série sem ajuste", 85, "FT"), .4, 1)
 
     def test_outras_ligas_nao_mudam(self):
         self.assertEqual(analista.casar("Wolverhampton", ["Wolves", "Watford"]), "Wolves")
