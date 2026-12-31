@@ -92,6 +92,9 @@ class Direta(unittest.TestCase):
         w.resposta(NBA)
         w.resposta(NBA)
         self.assertEqual(self.comum, [NBA])
+        w._EST["nomes"][NBA] = time.monotonic() - 200, {"9"}                    # já procurado: é de outra liga
+        w.resposta(NBA)
+        self.assertEqual(self.comum, [NBA])
 
     def test_pedaco_sem_foto_e_mensagem_estranha(self):
         w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", 1.8)]})
@@ -99,8 +102,8 @@ class Direta(unittest.TestCase):
         w.tratar({"type": "error", "error": "x"})
         self.assertIsNone(w.resposta(NBA))
 
-    def test_desligada_por_padrao(self):
-        self.assertIs(json.loads((Path(w.__file__).parent / "config.json").read_text(encoding="utf-8"))["movi_direto"], False)
+    def test_ligada_so_com_a_chave_da_config(self):
+        self.assertIs(json.loads((Path(w.__file__).parent / "config.json").read_text(encoding="utf-8"))["movi_direto"], True)
         w._EST["fio"] = None
         with mock.patch.object(w.threading, "Thread") as t:
             w.ligar({**CFG, "movi_direto": False})

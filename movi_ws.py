@@ -1,5 +1,5 @@
 """LIGAÇÃO DIRETA com a bet365 pela MoviOdds (WebSocket; plano Lite ou maior), usuário, 30/12/2026: "não dá pra gente ficar nesse atraso de envio de odds", "o segredo tá no cálculo da
-odd justa sincronizado com o moviodds". DESLIGADA (config "movi_direto"): o plano grátis não tem WebSocket.
+odd justa sincronizado com o moviodds". LIGADA em 31/12/2026 com o Lite dele ("coloca logo pra rodar"); config "movi_direto". Só UMA conexão por vez: gravar no PC derruba a do robô.
 O preço chega sozinho quando muda e fica na memória com o placar e o relógio do mesmo jogo: a odd justa e a odd da casa saem da mesma leitura, sem gastar a cota de consultas.
 resposta(sk) devolve o MESMO formato da consulta comum (movi._ler); caiu, atrasou ou veio incompleta = None, e o robô segue pela consulta comum.
 Mensagens: moviodds.com/doc. Formato conferido com 4 jogos da NBA em 31/12/2026 (Lite).
@@ -9,9 +9,11 @@ import threading
 import time
 from datetime import datetime, timezone
 
+import fluxo
+
 URL, GRUPO = "wss://moviodds.com/ws", "112"         # 112 = linha principal com o jogo rolando
 LIGAS = {"basketball_nba": "NBA", "basketball_euroleague": "Euroleague"}
-MUDA, NOMES_CADA, LIMITE_CALADO = 25, 120, 45       # s: idade máxima da última leitura de um jogo; entre consultas de nomes; sem mensagem nenhuma = ligação morta
+MUDA, NOMES_CADA, LIMITE_CALADO = 35, 120, 45       # s: idade máxima da última leitura de um jogo; entre consultas de nomes; sem mensagem nenhuma = ligação morta
 RECUA = (3, 6, 12, 24, 30)                          # espera entre tentativas, como pede a documentação
 _J, _NOMES, _TR = {}, {}, threading.RLock()         # jogo -> preços e placar; jogo -> (liga, mandante, visitante)
 _EST = {"fio": None, "ouviu": -1e9, "nomes": {}, "parar": False, "recusada": False}
@@ -73,11 +75,12 @@ def _relogio(c):
     return {"min": m, "sec": s, "ticking": bool(c.get("ticking")), "ref": c.get("ref")}
 
 
-def _nomear(sk):
-    """Nome dos times dos jogos novos: gasta uma consulta comum, no máximo uma a cada NOMES_CADA segundos."""
-    if time.monotonic() - _EST["nomes"].get(sk, -1e9) < NOMES_CADA:
+def _nomear(sk, falta):
+    """Nome dos times dos jogos novos: gasta uma consulta comum, no máximo uma a cada NOMES_CADA segundos. Jogo que não apareceu (é de outra liga) só é procurado de novo 10 min depois."""
+    hora, vistos = _EST["nomes"].get(sk, (-1e9, set()))
+    if time.monotonic() - hora < (600 if falta <= vistos else NOMES_CADA):
         return
-    _EST["nomes"][sk] = time.monotonic()
+    _EST["nomes"][sk] = time.monotonic(), falta
     import movi
     d = movi._ler(sk, direto=False)
     with _TR:
@@ -94,9 +97,9 @@ def resposta(sk):
     if not viva():
         return None
     with _TR:
-        falta = any(f not in _NOMES for f in _J)
+        falta = {f for f in _J if f not in _NOMES}
     if falta:
-        _nomear(sk)
+        _nomear(sk, falta)
     agora, ms = _agora(), []
     with _TR:
         for f, j in _J.items():
@@ -122,7 +125,9 @@ def _uma(chave):
         print("bet365 direta: ligada", flush=True)
         while not _EST["parar"]:
             try:
-                tratar(json.loads(w.recv(timeout=15)))
+                m = json.loads(w.recv(timeout=15))
+                tratar(m)
+                fluxo.direta(m)
             except TimeoutError:
                 w.send('{"op":"ping"}')             # o "pong" conta como sinal de vida
                 if time.monotonic() - _EST["ouviu"] > LIMITE_CALADO:

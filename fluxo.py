@@ -5,6 +5,7 @@ Os tipos de linha, com a hora em UTC:
   odd     preço que MUDOU de hora na PropLine: casa, mercado, linha principal, as duas odds, hora do preço na casa (h) e quando o robô viu (t). t - h = atraso
   caca    odd que paga acima das outras casas e o que a bet365 dizia dela na hora (caca.py); bet365 = o mesmo, nos alertas (movi.py)
   pinn, pinn_alerta  a Pinnacle do pinnodds.com: preço dos jogos, e o valor de cada alerta por ela
+  direta, direta_placar  cada mudança de preço e de placar que a ligação direta com a bet365 empurrou (movi_ws.py)
   leitura365  tudo o que veio em cada consulta à bet365, a liga inteira
   conta   aposta com valor no placar de agora: idade da odd, valor agora, valor com o placar da hora da odd e o que o robô fez (seguiu, atrasada sem placar, sem valor na hora)"""
 import json
@@ -78,6 +79,21 @@ def conta(jogo, dec, placar_, merc, selecao, casa, odd, hora_odd, ev_agora, ev_a
     agora = datetime.now(timezone.utc)
     _gravar([{"tipo": "conta", "t": _z(agora), "id": str(jogo), "min": round(dec, 2), "placar": list(placar_), "merc": merc, "selecao": selecao, "casa": casa, "odd": odd,
               "idade": round((agora - hora_odd).total_seconds()) if hora_odd else None, "ev": round(ev_agora, 4), "ev_antes": None if ev_antes is None else round(ev_antes, 4), "fez": fez}])
+
+
+@_seguro
+def direta(m):
+    """Cada mudança de preço e de placar da ligação direta com a bet365 (movi_ws.py), com a hora em que chegou: mede o atraso de verdade."""
+    f, agora = str(m.get("fixture") or ""), _z(datetime.now(timezone.utc))
+    if m.get("type") in ("snapshot", "delta"):
+        _gravar([{"tipo": "direta", "t": agora, "id": f, "foto": m["type"] == "snapshot", "odds": [[q.get("line"), q.get("side"), q.get("handicap"), q.get("odds_dec"), bool(q.get("suspended")), q.get("ts")]
+                                                                                                    for q in m.get("quotes") or []]}])
+    elif m.get("type") == "stats":
+        s = m.get("stats") or {}
+        p = [(s.get(x) or {}).get("points") for x in ("home", "away")]
+        if _VISTO.get(("direta", f)) != p:
+            _VISTO["direta", f] = p
+            _gravar([{"tipo": "direta_placar", "t": agora, "id": f, "placar": p, "relogio": s.get("clock"), "quarto": s.get("period")}])
 
 
 @_seguro
