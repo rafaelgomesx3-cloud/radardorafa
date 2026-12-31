@@ -330,7 +330,25 @@
  },
  "2026-12-31": {
   "balldontlie": {
-   "ok": 7,
+   "ok": 8,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "API-Football": {
+   "ok": 23,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "tipos": {
+    "fixtures": 20,
+    "odds": 1,
+    "injuries": 1,
+    "standings": 1
+   }
+  },
+  "PropLine": {
+   "ok": 1,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
