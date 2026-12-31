@@ -417,17 +417,18 @@
  },
  "2026-12-31": {
   "API-Football": {
-   "ok": 50,
+   "ok": 71,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "fixtures": 26,
-    "odds": 24
+    "fixtures": 46,
+    "odds": 24,
+    "standings": 1
    }
   },
   "balldontlie": {
-   "ok": 858,
+   "ok": 877,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -445,7 +446,7 @@
    "poupadas": 0
   },
   "EuroLeague (site oficial)": {
-   "ok": 7,
+   "ok": 8,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
