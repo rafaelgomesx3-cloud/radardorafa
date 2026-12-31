@@ -184,6 +184,24 @@ def confirmar(cfg, al, e, dec, pc, pf, merc, credito, livre, avisados):
     return r
 
 
+def segurar(cfg, al, e, pc, pf, merc, avisados):
+    """True = o valor existe, mas o jogo está correndo: espera o relógio parar (config "nba_relogio_parado", em segundos; 0 desliga). Não gasta a vez do jogo: cada volta refaz a conta.
+    Usuário, 30/12/2026: "vamos calibrar, deixar perto dos 100%", "temos que passar confiança pros usuários". Com o jogo correndo, a odd some antes de a pessoa abrir a casa.
+    Temporada 2025/26 (backtest/pega_parado.py), odd ainda lá 32 s depois, antes -> com 32 s de relógio parado: handicap Unibet 27% -> 40%, Pinnacle 30% -> 41%; total 34% -> 54% e
+    45% -> 58%. Lucro de quem entra pela mensagem: handicap +1,5 -> +9,0 un e +20,8 -> +43,4; total +8,0 -> +0,5 (±20) e +8,9 -> +49,8. Sai 1 em cada 4 alertas.
+    Noites reais de 29 e 30/12 (existia_parado.py): 30 s depois ainda pagava em 9 de 10 com o relógio parado e em 14 de 31 andando. Na EuroLeague não melhorou o lucro: fica de fora."""
+    pede = cfg.get("nba_relogio_parado", 0)
+    ha = propline.parado_ha(e["id"])
+    if not pede or ha >= pede and al[0]["placar_alerta"] == f"{pc} x {pf}":      # placar da bet365 à frente do nosso = o jogo andou
+        return False
+    print(f"NBA: {al[0]['jogo']} {al[0]['selecao']} espera o relógio parar ({ha:.0f} s)", flush=True)
+    try:
+        aovivo_nba.quase(avisados, f"relogio|{e['id']}|{merc}|{al[0]['selecao'].rsplit(' ', 1)[0]}", al[0], "esperando o relógio parar")
+    except Exception as ex:
+        print(f"quase entrada: {type(ex).__name__}", flush=True)
+    return True
+
+
 def _quando(dec):
     q = min(int(dec // QM) + 1, 4)
     falta = q * QM - dec
@@ -267,8 +285,9 @@ def checar(cfg, avisados, por_jogo=None):
         if livre:
             hcp = f"nba|{i}|hcp"
             al = com_preco(cfg, e, dec, pc, pf, pts, credito=False, merc="spreads", vale=vale)[0] if hcp not in avisados else None
+            al = al if al and not segurar(cfg, al, e, pc, pf, "spreads", avisados) else None
             al = al and confirmar(cfg, al, e, dec, pc, pf, "spreads", False, True, avisados)
-            if al:
+            if al and not segurar(cfg, al, e, pc, pf, "spreads", avisados):       # a releitura pode mostrar que o jogo voltou
                 avisados.append(hcp)
                 out.append(al)
             if reta:
@@ -281,7 +300,10 @@ def checar(cfg, avisados, por_jogo=None):
         credito = not livre or ultima and vez == limite
         al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), credito, vale=vale, livre=livre)
         if al:
-            al = confirmar(cfg, al, e, dec, pc, pf, "totals", credito, livre, avisados)
+            espera = livre and segurar(cfg, al, e, pc, pf, "totals", avisados)
+            al = None if espera else confirmar(cfg, al, e, dec, pc, pf, "totals", credito, livre, avisados)
+            if al and livre and segurar(cfg, al, e, pc, pf, "totals", avisados):
+                al = None
             if not al and livre:     # o placar mudou agora: a próxima volta refaz tudo, sem perder a vez
                 _LIDAS[i, m] = vez - 1
                 continue

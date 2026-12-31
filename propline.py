@@ -72,6 +72,15 @@ def anotar(jogo, dec, pc, pf, ha=0.0):
     fluxo.placar(jogo, hora, dec, pc, pf)
 
 
+def parado_ha(jogo):
+    """Há quantos segundos, pelas leituras do robô, o relógio e o placar do jogo não mudam."""
+    v = _PLACAR.get(jogo, [])
+    k = len(v) - 1
+    while k > 0 and v[k - 1][1:] == v[-1][1:]:
+        k -= 1
+    return (v[-1][0] - v[k][0]).total_seconds() if v else 0.0
+
+
 def placar_em(jogo, hora):
     """(minutos, casa, visitante) que o robô via na hora da odd (a leitura mais perto, a até 40 s), ou None."""
     p = min(_PLACAR.get(jogo, []), key=lambda x: abs((x[0] - hora).total_seconds()), default=None)
