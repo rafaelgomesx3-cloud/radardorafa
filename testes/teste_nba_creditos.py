@@ -21,7 +21,7 @@ import nba_pre
 import oddspapi
 import sem_preco
 
-CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "so_fontes_pagas": True, "nba_pre_oddspapi": True, "el_creditos": True, "nba_creditos": True}
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "so_fontes_pagas": True, "nba_pre_oddspapi": True, "el_creditos": True, "nba_creditos": True, "sem_odd_varias": True}
 z = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
 C, F = "Toronto Raptors", "Denver Nuggets"
 

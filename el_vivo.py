@@ -158,7 +158,7 @@ def alertar(cfg, jogo, marca, dec, pc, pf, so=None):
         return False
     msg += [(f"No máximo 1 aposta por mercado. Odd {TETO / FOLGA - 1:.0%} acima da mínima ou mais: desconfie, a linha pode estar velha", False),
             ("Vale só com este placar. Se mudou, não entre", False)]
-    return sem_preco.enviar(cfg, regs, msg)
+    return sem_preco.enviar(cfg, regs, msg, manda=cfg.get("sem_odd_varias", False))      # vários mercados e odds na mesma mensagem: só anota (usuário, 31/12/2026)
 
 
 # ---------------------------------------------------------------- com a odd das casas (The Odds API, créditos grátis)

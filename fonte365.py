@@ -54,6 +54,18 @@ def _direta(sk):
     return bool(d)
 
 
+def ainda_paga(linha, ate):
+    """O preço da ligação direta, lido há no máximo `ate` segundos, ainda é o do alerta de total? Mesma linha, sem suspensão e pagando a mínima."""
+    try:
+        d = movi_ws.resposta(linha["sport_key"]) if ate and linha["casa"] == NOME and linha["mercado"] == "totals" else None
+        p = d and movi.preco(d, linha["casa_time"], linha["fora_time"], "totals", linha["sport_key"])
+        lado, l = linha["selecao"].split()
+        return bool(p) and p[3] <= ate and p[0] == float(l) and p[1 if lado == "Over" else 2] >= linha["odd"]
+    except Exception as ex:
+        print(f"bet365, ainda paga: {type(ex).__name__}", flush=True)
+        return False
+
+
 def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
     """[(bet365, jogo)] no formato das outras casas, ou []. melhor = maior valor que a nossa conta achou nas outras (None = nenhuma tinha preço)."""
     j = JANELA.get((sk, merc))

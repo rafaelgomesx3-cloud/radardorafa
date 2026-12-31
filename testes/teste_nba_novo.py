@@ -164,6 +164,7 @@ class Nba(unittest.TestCase):
         self.rodar()
         self.assertEqual(len(self.enviados), 1)
         self.assertIn(f"{CASA} Over 107.5 pontos: entre só com odd 1.", self.enviados[0])
+        self.assertEqual(len(__import__("re").findall(r"\d\.\d\d", self.enviados[0])), 1)      # uma odd só
         p = sem_preco.ler()[0]
         self.assertGreaterEqual(p["prob"] * p["odd_minima"], 1.09)
         self.assertNotIn("odd", p)

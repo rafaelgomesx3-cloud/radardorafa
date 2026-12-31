@@ -36,7 +36,7 @@ class Creditos(unittest.TestCase):
         self.ini, self.relogio, self.av = datetime.now(timezone.utc) - timedelta(minutes=80), 1000.0, []
         self.placar, self.pagas, self.odd, self.velha, self.resta, self.erro = (30, 61, 58), [], (2.35, 1.62), 10, 300, None
         jogos = [{"gameCode": 195 + i, "season": {"year": 2026}, "utcDate": z(self.ini), "played": False, "local": {"club": {"name": c}}, "road": {"club": {"name": f}}} for i, (c, f) in enumerate(TIMES)]
-        for m in (mock.patch.object(analista, "_euroleague_jogos", lambda: jogos[:self.n]), mock.patch.object(analista, "_get", self.site), mock.patch.object(bot, "_get", self.api), mock.patch.object(e.sem_preco, "enviar", lambda c, r, m: self.sem.append((r, m)) or True), mock.patch.object(e.sem_preco, "ja", lambda *a: bool(self.sem)), mock.patch.dict(os.environ, {"ODDS_API_KEY": "x"}),
+        for m in (mock.patch.object(analista, "_euroleague_jogos", lambda: jogos[:self.n]), mock.patch.object(analista, "_get", self.site), mock.patch.object(bot, "_get", self.api), mock.patch.object(e.sem_preco, "enviar", lambda c, r, m, manda=True: self.sem.append((r, m)) or True), mock.patch.object(e.sem_preco, "ja", lambda *a: bool(self.sem)), mock.patch.dict(os.environ, {"ODDS_API_KEY": "x"}),
                   mock.patch.object(nba_perfil, "esperado_time", lambda *a, **k: 20.0), mock.patch.object(linha_pre, "forca", lambda c, f: 6.0), mock.patch.object(e.time, "monotonic", lambda: self.relogio)):
             m.start()
             self.addCleanup(m.stop)

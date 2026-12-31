@@ -17,7 +17,7 @@ import linha_pre
 import nba_perfil
 import sem_preco
 
-CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False, "so_fontes_pagas": False}
+CFG = {**json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8")), "fontes_diretas": False, "basquete_atual": False, "so_fontes_pagas": False, "sem_odd_varias": True}
 CASA, FORA = "Real Madrid", "Dubai Basketball"
 
 
@@ -57,6 +57,13 @@ class Euro(unittest.TestCase):
             self.resp = cab(minuto, a, b, **mais)
         self.assertEqual(aovivo_nba.checar(CFG, [], {}, "euroleague"), [])
         self.relogio += depois
+
+    def test_varias_odds_nao_vao_ao_telegram(self):
+        self.assertIs(json.loads((apoio.RAIZ / "config.json").read_text(encoding="utf-8"))["sem_odd_varias"], False)      # usuário, 31/12/2026: "não precisa várias odds"
+        with mock.patch.dict(CFG, {"sem_odd_varias": False}):
+            self.volta(30)
+            self.volta(30)
+        self.assertEqual((self.msgs, len(sem_preco.ler())), ([], 4))           # só anotado, para medir
 
     def test_fim_do_terceiro_quarto(self):
         self.volta(30)

@@ -351,7 +351,7 @@ def _nossa(cfg, e, of, dec, pc, pf, QM, TOT):
 
 def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento_txt, enviar=None):
     """Pontos de um time, só Over, dos 24 aos 44 min. Nenhuma fonte traz essa odd: a linha da casa sai do total e do handicap dela, e o alerta diz a
-    odd mínima. Um por jogo, no time com mais valor. Um erro aqui não derruba os outros alertas.
+    odd mínima: uma linha e uma odd só (usuário, 31/12/2026: "só quero uma odd no alerta"). Um por jogo, no time com mais valor. Um erro aqui não derruba os outros alertas.
     Desde 29/12/2026 SÓ ANOTA (nba_sem_odd: false; o usuário não quer alerta sem a odd da casa)."""
     try:
         if not pontos or not dentro(cfg, "nba_time_over", "nba", dec) or sem_preco.ja(f"k{e['id']}", "pontos_time"):
@@ -373,13 +373,11 @@ def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento
         if not op:
             return False
         m, p, nome, linha, centro, casa = min(op)
-        outras = [(linha + d, max(1.5, minima(centro, casa, linha + d)[0])) for d in (-2, -1, 1, 2)]
         reg = {"inicio": e["start"], "esporte": "Basquete", "liga": nome_liga, "sport_key": sk, "evento_id": f"k{e['id']}", "jogo": f"{e['homeName']} x {e['awayName']}", "casa_time": e["homeName"],
                "fora_time": e["awayName"], "tipo": "Pontos do time", "mercado": "pontos_time", "selecao": f"{nome} Over {linha:g}", "prob": round(p, 3), "odd_minima": round(max(1.5, m), 2),
                "minuto": round(dec, 1), "placar_alerta": f"{pc} x {pf}", "projecao": round(centro, 1)}
-        return (enviar or partial(sem_preco.enviar, manda=cfg.get("nba_sem_odd", False)))(cfg, reg, [("", False), (f"🔴 🏀 Pontos do time, SEM PREÇO · {bot.com_bandeira(nome_liga, sk)}", True), (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
+        return (enviar or partial(sem_preco.enviar, manda=cfg.get("nba_sem_odd", False)))(cfg, reg, [("", False), (f"🔴 🏀 Pontos do time · {bot.com_bandeira(nome_liga, sk)}", True), (f"{e['homeName']} {pc}x{pf} {e['awayName']} · {momento_txt}", False),
                                            (f"➡️ {nome} Over {linha:g} pontos: entre só com odd {max(1.5, m):.2f} ou maior", True),
-                                           ("Se a sua casa tiver outra linha: " + ", ".join(f"Over {l:g} com {o:.2f}+" for l, o in outras if o <= cfg.get("odd_maxima", 3.5)), False),
                                            (f"📌 projeção {nome} {centro:.0f} pontos; chance {p:.0%}", False)])
     except Exception as ex:
         print(f"pontos do time sem preço: {type(ex).__name__} {ex}", flush=True)

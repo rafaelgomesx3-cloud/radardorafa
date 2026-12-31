@@ -88,8 +88,8 @@ def com_preco(cfg, e, dec, pc, pf, pts, *a, **k):
     return fonte365.com_placar(cfg, SK, e["id"], e["homeName"], e["awayName"], (dec, pc, pf), QM, conta)
 
 
-def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None, livre=True, so=None, velho=None):
-    """so = só esta seleção (a conferência final). ((aposta, mensagem) ou None, quantos preços novos de casa vieram)."""
+def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, merc="totals", vale=None, livre=True, so=None, velho=None, so_casa=None):
+    """so = só esta seleção (a conferência final); so_casa = só o preço desta casa. ((aposta, mensagem) ou None, quantos preços novos de casa vieram)."""
     casa, fora, centro, ops, vistas = e["homeName"], e["awayName"], _centro(cfg, e, merc, dec, pc, pf, pts), [], 0
     if centro is None:
         return None, 0
@@ -105,6 +105,8 @@ def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, 
         yield from fonte365.precos(cfg, SK, e["id"], casa, fora, merc, dec, max((x[0] for x in ops), default=-1) if vistas else None, so is not None)   # por último: depende das outras
 
     for nome, g in todas():
+        if so_casa and nome != so_casa:
+            continue
         for l, o in g[merc].items():
             n, hora, (x, y) = chance(centro, l, dec), propline.atrasada(g, merc, l), (o[k] for k, _ in lados)
             a = b = p = odd_propria.mista(n, x, y)
@@ -156,7 +158,7 @@ def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, 
                     *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False), *([(estrela, False)] if estrela else [])]), vistas
 
 
-def confirmar(cfg, al, e, dec, pc, pf, merc, credito, livre, avisados):
+def confirmar(cfg, al, e, dec, pc, pf, merc, credito, livre, avisados, so_casa=None):
     """Última conferência: relê o placar e refaz a conta com as mesmas odds. Só segue a aposta que ainda tem valor, já com o placar novo na mensagem.
     Sem resposta do placar, segue como estava: a conta já foi feita com a última leitura."""
     import fontes
@@ -174,7 +176,7 @@ def confirmar(cfg, al, e, dec, pc, pf, merc, credito, livre, avisados):
         return al
     propline.anotar(e["id"], *novo, fontes.nba_lida_ha())
     pts = projetar(cfg, e["homeName"], e["awayName"], *novo) if novo[0] <= PONTOS[1] else None
-    r = com_preco(cfg, e, *novo, pts, credito=credito, merc=merc, vale=600, livre=livre, so=al[0]["selecao"])[0] if pts else None
+    r = com_preco(cfg, e, *novo, pts, credito=credito, merc=merc, vale=600, livre=livre, so=al[0]["selecao"], so_casa=so_casa)[0] if pts else None
     if not r:
         print(f"NBA, conferência final: {al[0]['jogo']} {al[0]['selecao']} @ {al[0]['odd']} segurada, o placar foi de {pc}x{pf} para {novo[1]}x{novo[2]}", flush=True)
         try:
@@ -192,6 +194,8 @@ def segurar(cfg, al, e, pc, pf, merc, avisados):
     Noites reais de 29 e 30/12 (existia_parado.py): 30 s depois ainda pagava em 9 de 10 com o relógio parado e em 14 de 31 andando. Na EuroLeague não melhorou o lucro: fica de fora."""
     pede = cfg.get("nba_relogio_parado", 0)
     ha = propline.parado_ha(e["id"])
+    if merc == "totals" and pede and fonte365.ainda_paga(al[0], cfg.get("nba_total365_correndo", 0)):
+        return False                 # bet365 direta: preço, placar e relógio de agora (usuário, 31/12/2026: "tira só do total da NBA")
     if not pede or ha >= pede and al[0]["placar_alerta"] == f"{pc} x {pf}":      # placar da bet365 à frente do nosso = o jogo andou
         return False
     print(f"NBA: {al[0]['jogo']} {al[0]['selecao']} espera o relógio parar ({ha:.0f} s)", flush=True)
@@ -247,7 +251,8 @@ def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim", hcp=True):
     if not regs:
         return False
     return sem_preco.enviar(cfg, regs, [("", False), (f"🔴 🏀 Pontos e handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · Q4 {int(TOT - dec)}:{int((TOT - dec) % 1 * 60):02d}", False),
-                                        ("Sem a odd da casa agora: entre só se a sua pagar a mínima", False), *txt, (f"📌 projeção {soma:.0f} pontos, pela nossa conta. No máximo 1 aposta por mercado. Vale com este placar", False)])
+                                        ("Sem a odd da casa agora: entre só se a sua pagar a mínima", False), *txt, (f"📌 projeção {soma:.0f} pontos, pela nossa conta. No máximo 1 aposta por mercado. Vale com este placar", False)],
+                            manda=cfg.get("sem_odd_varias", False))      # traz os dois lados e várias odds: só anota (usuário, 31/12/2026: "não precisa várias odds")
 
 
 def checar(cfg, avisados, por_jogo=None):
@@ -304,8 +309,14 @@ def checar(cfg, avisados, por_jogo=None):
         credito = not livre or ultima and vez == limite
         al, vistas = com_preco(cfg, e, dec, pc, pf, pts, el_vivo.RESERVA + (0 if ultima else guardar()), credito, vale=vale, livre=livre)
         if al:
-            espera = livre and segurar(cfg, al, e, pc, pf, "totals", avisados)
-            al = None if espera else confirmar(cfg, al, e, dec, pc, pf, "totals", credito, livre, avisados)
+            espera, so365 = livre and segurar(cfg, al, e, pc, pf, "totals", avisados), None
+            if espera and al[0]["casa"] != fonte365.NOME and cfg.get("nba_total365_correndo", 0):      # a melhor é de outra casa e tem de esperar: a da bet365 pode sair já
+                outra = com_preco(cfg, e, dec, pc, pf, pts, credito=False, vale=vale, so_casa=fonte365.NOME)[0]
+                if outra and not segurar(cfg, outra, e, pc, pf, "totals", avisados):
+                    al, espera = outra, False
+            if not espera and al[0]["casa"] == fonte365.NOME:
+                so365 = fonte365.NOME        # a conferência final não troca de casa
+            al = None if espera else confirmar(cfg, al, e, dec, pc, pf, "totals", credito, livre, avisados, so365)
             if al and livre and segurar(cfg, al, e, pc, pf, "totals", avisados):
                 al = None
             if not al and livre:     # o placar mudou agora: a próxima volta refaz tudo, sem perder a vez
@@ -315,6 +326,9 @@ def checar(cfg, avisados, por_jogo=None):
             _LIDAS[i, m] = 9         # esta marca já teve preço
         if al or ultima and vistas and not livre:
             avisados.append(chave)   # vale também para o próximo turno do monitor
+        if al and livre and propline.parado_ha(i) < cfg.get("nba_relogio_parado", 0):
+            al[0]["correndo"] = True         # para medir separado
+            al[1].append(("⏱️ Jogo correndo: entre só se ainda pagar a mínima", False))
         conta = f"nba|{i}|conta|{'fim' if ultima else 'antes'}"
         if al:
             out.append(al)

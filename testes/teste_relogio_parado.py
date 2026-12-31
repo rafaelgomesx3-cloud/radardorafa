@@ -80,6 +80,43 @@ class Parado(tp.ComChave):
             vai()
             f.assert_called_once()
 
+    def direta(self, over=1.95, idade=1, linha=224.5, viva=True, ate=5):
+        """O jogo 1 correndo, com a ligação direta da bet365 de pé."""
+        self.cfg.update(movi_fonte=True, nba_total365_correndo=ate)
+        z = lambda s=0: (datetime.now(timezone.utc) - timedelta(seconds=s)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        q = lambda s, o: {"group_id": "112", "line": "Total", "side": s, "handicap": str(linha), "odds_dec": o}
+        d = lambda sk: {"server_time": z(), "matches": [{"home": "TOR Raptors", "away": "DEN Nuggets", "in_play": True, "last_live_seen": z(idade), "quotes": [q("Over", over), q("Under", 1.85)]}]} if viva else None
+        n.fonte365._LIDO.clear()
+        self.addCleanup(n.fonte365._LIDO.clear)
+        for m in (mock.patch.object(n.fonte365.movi_ws, "resposta", d), mock.patch.object(n.fonte365.movi, "_chave", lambda: "x"), mock.patch.object(n.fonte365.movi, "_abrir", lambda sk: {"matches": []}),
+                  mock.patch.object(n.fonte365.movi, "_contar", lambda *a: None)):
+            m.start()
+            self.addCleanup(m.stop)
+        self.leu((36, 41.4, 98, 98), (18, 41.7, 100, 98))
+        return self.volta(42)
+
+    def test_total_da_bet365_direta_nao_espera(self):
+        (a, msg), = self.direta()
+        self.assertEqual((a["selecao"], a["casa"], a["correndo"]), ("Over 224.5", "bet365", True))
+        self.assertIn("Jogo correndo", msg[-1][0])
+        self.assertEqual(self.volta(42), [])                                   # uma aposta, um alerta
+
+    def test_total_da_bet365_espera_se_o_preco_nao_e_de_agora(self):
+        self.assertEqual(self.direta(idade=20), [])
+
+    def test_total_espera_sem_a_ligacao_direta(self):
+        self.assertEqual(self.direta(viva=False), [])
+
+    def test_total_da_bet365_espera_se_desligado(self):
+        self.assertEqual(self.direta(ate=0, idade=0), [])
+
+    def test_ainda_paga(self):
+        self.direta()
+        al = {"sport_key": "basketball_nba", "casa": "bet365", "mercado": "totals", "casa_time": "Toronto Raptors", "fora_time": "Denver Nuggets", "selecao": "Over 224.5", "odd": 1.9}
+        f = n.fonte365.ainda_paga
+        self.assertEqual([f(al, 5), f({**al, "odd": 1.96}, 5), f({**al, "selecao": "Over 223.5"}, 5), f({**al, "casa": "Unibet"}, 5), f({**al, "mercado": "spreads"}, 5), f(al, 0)],
+                         [True, False, False, False, False, False])
+
     def test_parado_ha(self):
         self.assertEqual(p.parado_ha(9), 0)
         self.leu((90, 42, 1, 1), (60, 41, 1, 1), (40, 42, 1, 1), (10, 42, 1, 1), jogo=9)

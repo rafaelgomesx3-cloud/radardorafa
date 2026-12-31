@@ -119,15 +119,18 @@ class Direta(unittest.TestCase):
         dorme = []
         with mock.patch.object(w.time, "sleep", dorme.append):
             relogio["ticking"] = True
+            hcp = q("CHI Bulls", 1.8, -2.5, line="Line")
+            w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [hcp]})
+            self.assertFalse(w.dormir(5.05))                                   # handicap com o jogo correndo: a trava seguraria, não adianta
             w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", 1.8)]})
-            self.assertFalse(w.dormir(5.05))                                   # correndo: a trava seguraria, não adianta
+            self.assertTrue(w.dormir(15))                                      # o total não espera o relógio
             relogio["ticking"] = False
             w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", None, suspended=True)]})
             self.assertFalse(w.dormir(5.05))                                   # suspensa não é preço
             w.tratar({"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", 1.9)]})
             self.assertTrue(w.dormir(15))
             self.assertFalse(w.dormir(5.05))                                   # uma mudança acorda uma vez só
-            self.assertEqual(dorme, [5] * 4)
+            self.assertEqual(dorme, [5] * 5)
             w._EST["fio"] = None
             w.dormir(15)
             self.assertEqual(dorme[-1], 15)                                    # sem a ligação direta, a espera de sempre
