@@ -146,7 +146,7 @@ class Pinn(unittest.TestCase):
         for alertas in (0, 20):
             p._EST.update(t=-1e9, ate=0.0)
             movi.ARQ.unlink(missing_ok=True)
-            vistos, maior, ultima, n = {}, 0, None, 0
+            vistos, n = {}, 0
             self.agora = ini
             with mock.patch.dict(os.environ, {"PINNAPI_KEY": "outra"}), mock.patch.object(p, "_vivos", lambda: vivos), \
                     mock.patch.object(cota_propline, "resta_hoje", lambda faixa: cota_propline.falta([j for j in jogos if (self.agora - j).total_seconds() < 9600], self.agora, *faixa)):
