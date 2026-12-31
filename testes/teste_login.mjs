@@ -24,7 +24,7 @@ const cookie = r => r.headers.getSetCookie().find(c => c.startsWith("radar=")).s
 try {
   const usuarios = { ana: { h: sha("chave-ana"), v: "1", nome: "Ana" }, velho: { h: sha("chave-velho"), v: "1", exp: Date.now() - 1000 } };
   const f = await carregar("a", { segredo: "segredo-de-teste", usuarios });
-  for (const rota of ["/", "/index.html", "/planilha.json", "/planilha_aovivo.json", "/bandeiras/br.svg"]) assert.equal((await pedir(f, rota)).status, 401, rota);
+  for (const rota of ["/", "/index.html", "/planilha.json", "/planilha_aovivo.json", "/planilha_so_telegram.json", "/planilha_sem_preco.json", "/bandeiras/br.svg"]) assert.equal((await pedir(f, rota)).status, 401, rota);
   assert.equal((await entrar(f, "ana", "errada")).status, 401);
   assert.equal((await entrar(f, "ninguem", "chave-ana")).status, 401);
   assert.equal((await entrar(f, "velho", "chave-velho")).status, 403);

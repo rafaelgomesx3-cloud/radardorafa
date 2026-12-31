@@ -10,7 +10,7 @@ from pathlib import Path
 
 SITE = "https://radardorafa.pages.dev/"
 ARQS = ("index.html", "versao.txt")
-PLANILHAS = ("planilha.json", "planilha_aovivo.json")  # vêm do GitHub na hora do acesso (functions/_middleware.js)
+PLANILHAS = ("planilha.json", "planilha_aovivo.json", "planilha_so_telegram.json", "planilha_sem_preco.json")  # vêm do GitHub na hora do acesso (functions/_middleware.js)
 
 
 def _robo():

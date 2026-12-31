@@ -79,7 +79,7 @@ async function entrar(request, env, waitUntil) {
 
 // As planilhas mudam dezenas de vezes por dia, e o plano grátis fala em 500 publicações por mês. Por isso elas vêm do repositório na
 // hora do acesso (cópia de até 1 min na Cloudflare); se o GitHub falhar, vale a cópia que foi junto na última publicação.
-const PLANILHAS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo"].map(n => `/${n}.json`);
+const PLANILHAS = ["planilha", "planilha_aovivo", "planilha_tenis", "planilha_tenis_aovivo", "planilha_so_telegram", "planilha_sem_preco"].map(n => `/${n}.json`);
 async function planilha(rota) {
   try {
     const r = await fetch("https://raw.githubusercontent.com/rafaelgomesx3-cloud/radardorafa/main/dados" + rota,

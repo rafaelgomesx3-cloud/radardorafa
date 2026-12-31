@@ -161,7 +161,19 @@ const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>
 const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", "A"); return !v ? "-" : v.includes("NAO") ? "NAO" : "APOSTAR"; };
 
 const _lidas = {};  // a mesma planilha pedida duas vezes na mesma atualização vira um acesso só
-function lerArq(nome) {
+function lerArq(nome) { return nome === "planilha_aovivo" ? comNba() : umArq(nome); }
+// NBA ao vivo (usuário, 31/12/2026: "pode mostrar no site"): fica em arquivos próprios (o robô não a mistura nos limites do futebol) e a página junta.
+// Pontos de um time sai sem a odd da casa: mostra a odd mínima e conta no acerto, mas não no lucro (stake 0).
+async function comNba() {
+  const lista = n => umArq(n).then(r => r.ok ? r.json() : []).catch(() => []);
+  const [r, so, sem] = await Promise.all([umArq("planilha_aovivo"), lista("planilha_so_telegram"), lista("planilha_sem_preco")]);
+  if (!r.ok) return r;
+  const time = sem.filter(p => p.mercado === "pontos_time" && p.esporte === "Basquete")
+    .map(p => ({...p, odd: p.odd_minima, odd_minima: true, sem_odd: true, casa: "", ev: null, stake: 0, lucro: 0, lucro_unidade: 0, minuto: Math.floor(p.minuto)}));
+  const tudo = [...await r.json(), ...so, ...time].sort((a, b) => new Date(a.detectada) - new Date(b.detectada));
+  return new Response(JSON.stringify(tudo), {headers: {"Content-Type": "application/json"}});
+}
+function umArq(nome) {
   const m = _lidas[nome];
   if (!m || Date.now() - m.t > 5000) _lidas[nome] = {t: Date.now(), p: fetch(nome + ".json", {cache: "no-store"})};
   return _lidas[nome].p.then(r => r.clone());
@@ -390,7 +402,7 @@ function render() {
       + ` (${comClv.filter(p => p.clv > 0).length}/${comClv.length})`]] : [])]
     .map(([l, v]) => `<div class="tile"${l === "CLV médio" ? ' title="Média da odd anotada contra a odd justa da Pinnacle no fechamento. Entre parênteses: quantas bateram o fechamento. É o melhor sinal de valor em amostra pequena."' : ""}><span class="mut">${l}</span><b>${esc(v)}</b></div>`).join("");
   const linhas = base.filter(p => !fr || p.resultado === fr).slice().reverse();
-  const res = p => `<td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${brl(p.lucro)}</td>`;
+  const res = p => `<td class="${VIT.includes(p.resultado) ? "ok" : DER.includes(p.resultado) ? "bad" : "mut"}">${esc(p.resultado)}</td><td class="n ${p.lucro > 0 ? "ok" : p.lucro < 0 ? "bad" : ""}">${p.sem_odd ? '<span class="mut" title="Sem a odd da casa: conta no acerto, não no lucro">—</span>' : brl(p.lucro)}</td>`;
   const sel = p => `${esc(p.selecao === "Draw" ? "Empate" : p.selecao)}${p.extra ? ' <span class="pill" title="Linha extra: mesma aposta em outra linha do jogo, fora das estatísticas">extra</span>' : ""}<small>${esc(mercNome(p.mercado))}</small>`;
   const clvTd = p => typeof p.clv === "number" ? `<td class="n ${p.clv > 0 ? "ok" : p.clv < 0 ? "bad" : ""}" title="Fechamento Pinnacle (justa): ${p.odd_fech.toFixed(2)}${p.fech_min_antes != null ? ", " + p.fech_min_antes + " min antes" : ""}${p.clv_estimado ? ". Estimado: a linha exata saiu do ar" : ""}">${p.clv_estimado ? "≈ " : ""}${(p.clv > 0 ? "+" : "") + pct(p.clv)}</td>` : `<td class="n mut">—</td>`;
   if (modo === "aovivo") {
@@ -398,7 +410,7 @@ function render() {
     $("#pb").innerHTML = linhas.length ? linhas.map(p => `<tr><td>${hora(p.detectada)}</td><td class="mut">${ligaTd(p)}</td>
       <td class="jg" title="${esc((p.momento || "").replace(/^Momento /, ""))}">${esc(p.jogo)}${p.tipo && p.tipo.toLowerCase() !== mercNome(p.mercado).toLowerCase() ? ` <span class="pill">${esc(p.tipo)}</span>` : ""}</td>
       <td class="ap">${sel(p)}</td><td class="cs">${esc(casaNome(p) || "—")}</td>
-      <td class="n">${p.odd.toFixed(2)}</td><td class="n">${pct(p.ev)}</td><td class="n">${brl(p.stake)}</td>
+      <td class="n"${p.odd_minima === true ? ' title="Odd mínima do alerta: entre só se a sua casa pagar isso ou mais"' : ""}>${p.odd_minima === true ? "mín. " : ""}${p.odd.toFixed(2)}</td><td class="n">${p.sem_odd ? "—" : pct(p.ev)}</td><td class="n">${p.sem_odd ? "—" : brl(p.stake)}</td>
       <td class="en">${esc(minNome(p))}<small>${esc(p.placar_alerta)}</small></td><td title="${esc(p.placar)}">${esc(String(p.placar || "").split(" | ")[0])}</td>${res(p)}</tr>`).join("")
       : `<tr><td colspan="12" class="mut">${fd === "hoje" ? "Nenhuma entrada ao vivo hoje com esses filtros. Para ver outros dias, use o filtro de dias." : "Nenhuma entrada ao vivo com esses filtros."}</td></tr>`;
     return;
