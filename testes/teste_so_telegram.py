@@ -31,7 +31,7 @@ class SoTelegram(unittest.TestCase):
         p, self.msgs, self.tg = Path(d.name), [], []
         self.av, self.so, self.est = p / "av.json", p / "so.json", p / "push.json"
         self.est.write_text('{"resultados": [], "contagens": [], "telegram": []}', encoding="utf-8")
-        for alvo, nome, v in ((aovivo, "PLAN_AV", self.av), (aovivo, "PLAN_AV_CSV", p / "av.csv"), (aovivo, "PLAN_SO", self.so), (aovivo, "PLAN_QUASE", p / "q.json"), (aovivo_nba, "PLAN_QUASE", p / "q.json"), (aovivo, "AVISADOS", p / "a.json"), (aovivo, "PUSH_ESTADO", self.est),
+        for alvo, nome, v in ((aovivo, "PLAN_AV", self.av), (aovivo, "PLAN_AV_CSV", p / "av.csv"), (aovivo.sem_preco, "ARQ", p / "sem.json"), (aovivo, "PLAN_SO", self.so), (aovivo, "PLAN_QUASE", p / "q.json"), (aovivo_nba, "PLAN_QUASE", p / "q.json"), (aovivo, "AVISADOS", p / "a.json"), (aovivo, "PUSH_ESTADO", self.est),
                               (tenis, "PLAN_AV", p / "t.json"), (bot, "ler_planilha", lambda *a: []), (bot, "enviar", lambda c, m, **k: self.msgs.append(m)), (bot, "enviar_telegram", lambda c, t, **k: self.tg.append(t))):
             m = mock.patch.object(alvo, nome, v)
             m.start()
@@ -54,6 +54,15 @@ class SoTelegram(unittest.TestCase):
         self.assertEqual((aovivo.telegram_resultados(CFG), aovivo.telegram_resultados(CFG)), (1, 0))                                  # uma vez só
         self.assertIn("GREEN", self.tg[0])
         self.assertFalse(self.av.exists())
+
+    def test_pontos_de_um_time_recebe_green(self):
+        """Sem a odd da casa: o aviso diz a odd mínima; os de antes de 31/12/2026 à tarde não saem de uma vez."""
+        r = {k: v for k, v in aposta("basketball_nba", mercado="pontos_time", selecao="B Over 108.5", placar="93 x 115 | time: 115", resultado="ganhou").items() if k not in ("odd", "stake", "lucro")}
+        regs = [{**r, "odd_minima": 1.83, "detectada": d, "evento_id": d} for d in ("2026-12-31T04:26:00+00:00", "2026-12-31T20:01:59+00:00")]
+        with mock.patch.object(aovivo.sem_preco, "ler", lambda: regs):
+            self.assertEqual((aovivo.telegram_resultados(CFG), aovivo.telegram_resultados(CFG)), (1, 0))
+        self.assertIn("mínima 1.83", self.tg[0])
+        self.assertIn("GREEN", self.tg[0])
 
     def test_sem_a_config_vai_para_a_planilha(self):
         aovivo.despachar({**CFG, "so_telegram": []}, [(aposta("basketball_nba"), [("nba", True)])], [])

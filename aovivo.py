@@ -2189,10 +2189,16 @@ def _aviso_resultado(ps, rotulo, maximo):
         ic = "✅ GREEN" if p["resultado"] in GREEN else "❌ RED" if p["resultado"] in RED else "➖ ANULADA"
         sel = "Empate" if p["selecao"] == "Draw" else p["selecao"]
         merc = "" if p["mercado"] in ("h2h", "totals", "spreads") else bot.MERCADOS_PT.get(p["mercado"], p["mercado"]) + ": "
-        linhas.append((f"{ic} · {merc}{sel} @ {p['odd']:.2f}", False))
+        odd = f"{p['odd']:.2f}" if p.get("odd") else f"mínima {p['odd_minima']:.2f}"
+        linhas.append((f"{ic} · {merc}{sel} @ {odd}", False))
     if len(ps) > maximo:
         linhas.append((f"+{len(ps) - maximo} no site", False))
     return linhas
+
+
+def _sem_odd_enviados():
+    """Alertas sem a odd da casa (pontos de um time, canto limite): saíam no Telegram e nunca recebiam o green/red (visto em 31/12/2026). Só os daquele dia em diante, para não mandar os antigos de uma vez."""
+    return [p for p in sem_preco.ler() if p["detectada"] >= "2026-12-31T18:00"]
 
 
 def telegram_resultados(cfg):
@@ -2201,7 +2207,7 @@ def telegram_resultados(cfg):
     if not cfg.get("telegram_resultados", True):
         return 0
     chave = lambda p: f"{p.get('evento_id')}|{p['mercado']}|{p['selecao']}|{p.get('detectada')}"
-    feitas = [p for p in _ler(PLAN_AV, []) + _ler(PLAN_SO, []) + _ler(tenis.PLAN_AV, []) if p["resultado"] in GREEN + RED + ("anulada",)]
+    feitas = [p for p in _ler(PLAN_AV, []) + _ler(PLAN_SO, []) + _ler(tenis.PLAN_AV, []) + _sem_odd_enviados() if p["resultado"] in GREEN + RED + ("anulada",)]
     est = _ler(PUSH_ESTADO, None)
     if est is None:
         return 0  # push_resultados cria o arquivo na 1ª volta
