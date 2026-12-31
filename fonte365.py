@@ -15,6 +15,7 @@ from datetime import timedelta
 
 import fluxo
 import movi
+import movi_ws
 
 NOME = "bet365"
 JANELA = {("basketball_nba", "totals"): (23.98, 44.02), (movi.EL, "spreads"): (29.98, 37)}
@@ -45,12 +46,22 @@ def _freio(sk, dec):
         return 0
 
 
+def _direta(sk):
+    """Com a ligação direta (movi_ws.py), a leitura de agora, sem intervalo nem cota: preço, placar e relógio juntos. Diz se há."""
+    d = movi_ws.resposta(sk)
+    if d:
+        _LIDO[sk] = time.monotonic(), d, movi._agora()
+    return bool(d)
+
+
 def precos(cfg, sk, jogo, casa, fora, merc, dec, melhor, rele=False):
     """[(bet365, jogo)] no formato das outras casas, ou []. melhor = maior valor que a nossa conta achou nas outras (None = nenhuma tinha preço)."""
     j = JANELA.get((sk, merc))
     if not cfg.get("movi_fonte", False) or not movi._chave() or not j or not j[0] <= dec <= j[1]:
         return []
     try:
+        if time.monotonic() - _LIDO.get(sk, (-1e9,))[0] > 3:      # até 3 s: a mesma leitura que deu o placar da conta
+            _direta(sk)
         t, (ult, d, hora) = time.monotonic(), _LIDO.get(sk, (-1e9, None, None))
         if t - ult > (RELE if rele else SERVE) or d is None:
             if rele:
@@ -83,6 +94,7 @@ def frente(cfg, sk, casa, fora, dec, pc, pf, qm):
     """(minutos, casa, visitante) do placar da bet365 quando ele está À FRENTE do nosso; senão None. Vem na mesma resposta da odd: nenhuma consulta a mais.
     Medido na NBA em 29/12/2026: o nosso chega ~18 s depois do dela, e a linha já andou; com placar velho, metade do valor visto no handicap era falso."""
     try:
+        _direta(sk)
         t, d, _ = _LIDO.get(sk, (-1e9, None, None))
         if not cfg.get("movi_placar", False) or not d or time.monotonic() - t > PLACAR:
             return None

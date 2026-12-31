@@ -26,6 +26,7 @@ from statistics import NormalDist, median
 import analista
 import coletor
 import fluxo
+import movi_ws
 import odd_propria
 
 NOME, URL, EL = "MoviOdds", "https://moviodds.com/odds?in_play=1&", "basketball_euroleague"
@@ -91,8 +92,11 @@ def _abrir(sk):
         return json.loads(gzip.decompress(b) if r.headers.get("Content-Encoding") == "gzip" else b)
 
 
-def _ler(sk, caca=False):
-    """A resposta, ou None. A chave vai no cabeçalho e nunca aparece no log."""
+def _ler(sk, caca=False, direto=True):
+    """A resposta, ou None. A chave vai no cabeçalho e nunca aparece no log. Com a ligação direta de pé (movi_ws.py), vem da memória e não gasta a cota."""
+    d = movi_ws.resposta(sk) if direto else None
+    if d:
+        return d
     if not _chave() or time.monotonic() < _EST["ate"] or cota()["gastas"] >= LIMITE:
         return None
     c = coletor._SAUDE.setdefault(NOME, {"ok": 0, "recusas": 0, "falhas": 0, "poupadas": 0})

@@ -2835,6 +2835,7 @@ def main(minutos):
             print(f"canto, conferência: {type(ex).__name__}", flush=True)
         segunda.anotar(cfg, enviadas_volta)
         salvar_movi(segunda.rodada(cfg, avisados), "segunda")  # handicap da NBA que não deu para pegar
+        movi.movi_ws.ligar(cfg)       # bet365 direta (config "movi_direto"): preço, placar e relógio na hora
         salvar_movi(movi.rodada(cfg))  # a 2ª consulta à bet365 do que ela não confirmou
         pinnodds.rodar(cfg, enviadas_volta)  # Pinnacle como referência dos alertas do basquete: só anota
         caca.rodar(cfg)  # NBA: a bet365 concorda com o valor que as outras casas mostram? Só anota
