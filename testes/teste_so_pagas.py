@@ -56,7 +56,7 @@ class SoPagas(unittest.TestCase):
     def test_as_pagas_seguem(self):
         for u in ("https://v3.football.api-sports.io/fixtures", "https://api.balldontlie.io/v1/games", "https://www.football-data.co.uk/mmz4281/2627/E0.csv"):
             fontes.cortar(u)
-        self.assertEqual((fontes.LIGADO[0], fontes.BASQ_ATUAL[0], self.cfg["aovivo_euroleague"], self.cfg["nba_ev_rolando"], self.cfg["nba_time_over"], self.cfg["aovivo_confirma_dia"]), (True, False, False, .04, [24, 44], 0))
+        self.assertEqual((fontes.LIGADO[0], fontes.BASQ_ATUAL[0], self.cfg["aovivo_euroleague"], self.cfg["nba_ev_rolando"], self.cfg["nba_time_over"], self.cfg["aovivo_confirma_dia"]), (True, False, False, .04, [36, 44], 0))
         self.assertEqual([x[0] for x in volta._itens()], ["Modelo novo", "API-Football", "balldontlie"])
 
     def test_a_config_publicada(self):

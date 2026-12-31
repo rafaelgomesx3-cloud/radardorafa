@@ -31,7 +31,7 @@ import turno
 
 SK, NOME, TOT, QM = "basketball_nba", "NBA", 48, 12
 MARCAS, DURA = (36, 39, 42), 1.5     # minuto de jogo em que lê, e até quando essa leitura ainda vale
-# A tabela de 28-29/12/2026, que o usuário mandou seguir: Over do total e pontos de um time (só Over) desde os 24 min, Under desde os 36 (nba_filtro), handicap no jogo todo
+# A tabela de 28-29/12/2026, que o usuário mandou seguir: Over do total e pontos de um time (só Over) desde os 24 min, Under desde os 36 (nba_filtro), handicap no jogo todo. Pontos de um time: só dos 36 aos 44 desde 31/12/2026 (config nba_time_over_novo)
 HANDICAP, PONTOS, RETA = (6, 44.02), (24, 44.02), 35
 JOGOS_DIA = 7.5                     # média da temporada: 1.230 jogos em uns 165 dias
 _ODDS = {"t": -1e9, "jogos": []}
@@ -256,7 +256,7 @@ def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim", hcp=True):
 
 
 def checar(cfg, avisados, por_jogo=None):
-    """Uma volta do monitor: [(aposta, mensagem)]. Com a PropLine, lê a cada volta: handicap o jogo todo, total e pontos de um time dos 24 aos 44 min (o Under só desde os 36).
+    """Uma volta do monitor: [(aposta, mensagem)]. Com a PropLine, lê a cada volta: handicap o jogo todo, total dos 24 aos 44 min (o Under só desde os 36), pontos de um time dos 36 aos 44.
     Sem ela, só o total, nas MARCAS, com os créditos grátis."""
     import fontes
     import ponte

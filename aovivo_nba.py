@@ -60,7 +60,7 @@ def dentro(cfg, chave, liga, dec):
 
 def fora_da_janela(cfg, liga, dec, merc, lado):
     """Pontos de um time na NBA: só o Over, na janela nba_time_over. Contra a Pinnacle ao vivo, dos 36 aos 44 min: dos 24 aos 35 não deu lucro e tomava a vaga do
-    total de pontos (742 jogos com odd real, backtest/nba_ajustes_atual.py; ok do usuário em 29/12/2026). Pela nossa conta, dos 24 aos 44. O resto é só anotado."""
+    total de pontos (742 jogos com odd real, backtest/nba_ajustes_atual.py; ok do usuário em 29/12/2026). Pela nossa conta (sem a odd da casa) também dos 36 aos 44, desde 31/12/2026. O resto é só anotado."""
     d = dentro(cfg, "nba_time_over", liga, dec)
     return merc == "pontos_time" and d is not None and not (d and lado == "Over")
 
@@ -350,7 +350,7 @@ def _nossa(cfg, e, of, dec, pc, pf, QM, TOT):
 
 
 def _time_sem_preco(cfg, e, nome_liga, sk, of, dec, pc, pf, pontos, tot, momento_txt, enviar=None):
-    """Pontos de um time, só Over, dos 24 aos 44 min. Nenhuma fonte traz essa odd: a linha da casa sai do total e do handicap dela, e o alerta diz a
+    """Pontos de um time, só Over, na janela nba_time_over: dos 36 aos 44 min desde 31/12/2026 (era 24; nas 742 simulações, a linha dita acertou 56% antes dos 36 e 70% depois). Nenhuma fonte traz essa odd: a linha da casa sai do total e do handicap dela, e o alerta diz a
     odd mínima: uma linha e uma odd só (usuário, 31/12/2026: "só quero uma odd no alerta"). Um por jogo, no time com mais valor. Um erro aqui não derruba os outros alertas.
     Desde 29/12/2026 SÓ ANOTA (nba_sem_odd: false; o usuário não quer alerta sem a odd da casa)."""
     try:

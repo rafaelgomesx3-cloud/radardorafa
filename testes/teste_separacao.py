@@ -68,7 +68,7 @@ class Porta(unittest.TestCase):
         self.assertEqual((c["nba_ev_rolando"], c["nba_time_over"], c["tenis_ativo"], c["aovivo_confirma_futebol"], c["aovivo_confirma_dia"]), (.06, [36, 44], False, 0, BASE["aovivo_confirma_dia"]))
         c = {**CFG, "basquete_atual": False}
         fontes.ligar(c)
-        self.assertEqual((c["nba_ev_rolando"], c["nba_time_over"], c["aovivo_confirma_dia"]), (.04, [24, 44], 0))
+        self.assertEqual((c["nba_ev_rolando"], c["nba_time_over"], c["aovivo_confirma_dia"]), (.04, [36, 44], 0))
 
     def test_pontos_de_um_time_so_dos_36(self):
         fora = lambda t, lado="Over": n.fora_da_janela(CFG, "nba", t, "pontos_time", lado)
