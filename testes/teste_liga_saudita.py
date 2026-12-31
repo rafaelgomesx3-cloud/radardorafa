@@ -38,6 +38,13 @@ class Saudita(unittest.TestCase):
                     if a is not b:
                         self.assertFalse([(x, y) for x in a for y in b if casar(x, [y])])
 
+    def test_acrescimo_do_primeiro_tempo(self):
+        import canto_limite as cl
+        v = lambda liga, m: {"min": m, "liga": liga, "placar": [1, 0]}
+        p = lambda liga, m, t: cl._acrescimo_api(v(liga, m), t, [("gol", 10, 0, 600)])[0]
+        self.assertAlmostEqual(p("Liga Saudita", 39, "1T") - p("Série sem ajuste", 39, "1T"), .6, 1)
+        self.assertEqual(p("Liga Saudita", 85, "FT"), p("Série sem ajuste", 85, "FT"))
+
     def test_outras_ligas_nao_mudam(self):
         self.assertEqual(analista.casar("Wolverhampton", ["Wolves", "Watford"]), "Wolves")
         self.assertEqual(analista.casar("Real Madrid", ["Real Madrid CF", "Atletico Madrid"]), "Real Madrid CF")
