@@ -417,18 +417,19 @@
  },
  "2026-12-31": {
   "API-Football": {
-   "ok": 280,
+   "ok": 312,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "fixtures": 248,
+    "fixtures": 272,
     "odds": 31,
-    "standings": 1
+    "standings": 1,
+    "odds/live": 8
    }
   },
   "balldontlie": {
-   "ok": 1118,
+   "ok": 1141,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -446,7 +447,7 @@
    "poupadas": 0
   },
   "EuroLeague (site oficial)": {
-   "ok": 8,
+   "ok": 9,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -467,7 +468,7 @@
    }
   },
   "MoviOdds (cantos)": {
-   "ok": 33,
+   "ok": 40,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
