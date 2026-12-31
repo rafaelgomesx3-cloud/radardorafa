@@ -39,7 +39,7 @@ class Direta(unittest.TestCase):
         return {"server_time": z(), "matches": [{"id": "8", "home": "UTA Jazz", "away": "NY Knicks", "in_play": True, "last_live_seen": z(), "quotes": []}]}
 
     def foto(self, jogo="7", visto=0, pontos=(67, 66)):
-        w.tratar({"type": "snapshot", "fixture": jogo, "polled_at": z(visto), "quotes": [q("Over", 1.87), q("Under", 1.87)]})
+        w.tratar({"type": "snapshot", "fixture": jogo, "polled_at": z(), "group_status": {"112": {"polled_at": z(visto)}}, "quotes": [q("Over", 1.87), q("Under", 1.87)]})
         w.tratar({"type": "stats", "fixture": jogo, "server_time": z(), "stats": {"home": {"points": pontos[0]}, "away": {"points": pontos[1]},
                   "clock": {"minute": 7, "second": 18, "ref_minute": 7, "ref_second": 18, "ref": z(), "ticking": False, "counts_down": True, "period": 3}}})
 
@@ -75,6 +75,8 @@ class Direta(unittest.TestCase):
         self.foto(visto=60)
         self.assertIsNone(w.resposta(NBA))
         w.tratar({"type": "polled", "fixtures": {"7": z()}})
+        self.assertIsNone(w.resposta(NBA))                                     # releu o jogo, não o preço
+        w.tratar({"type": "polled", "fixtures": {"7": z()}, "groups": {"7": {"112": z()}}})
         self.assertIsNotNone(w.resposta(NBA))
         w.tratar({"type": "lagged", "dropped": 3})
         self.assertIsNone(w.resposta(NBA))

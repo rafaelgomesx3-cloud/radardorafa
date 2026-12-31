@@ -2,7 +2,7 @@
 odd justa sincronizado com o moviodds". DESLIGADA (config "movi_direto"): o plano grátis não tem WebSocket.
 O preço chega sozinho quando muda e fica na memória com o placar e o relógio do mesmo jogo: a odd justa e a odd da casa saem da mesma leitura, sem gastar a cota de consultas.
 resposta(sk) devolve o MESMO formato da consulta comum (movi._ler); caiu, atrasou ou veio incompleta = None, e o robô segue pela consulta comum.
-Formato das mensagens: moviodds.com/doc, lido em 30/12/2026. NÃO TESTADO com o servidor de verdade: snapshot e relógio seguem a documentação, que não traz exemplo completo.
+Mensagens: moviodds.com/doc. Formato conferido com 4 jogos da NBA em 31/12/2026 (Lite).
 Os preços não trazem o nome dos times: uma consulta comum liga o número do jogo aos nomes. O preço da bet365 nunca vai para o log, que é público."""
 import json
 import threading
@@ -31,9 +31,9 @@ def tratar(m):
         _EST["ouviu"] = time.monotonic()
         tipo, f = m.get("type"), str(m.get("fixture") or "")
         if tipo == "polled":
-            for i, h in (m.get("fixtures") or {}).items():
-                if str(i) in _J:
-                    _J[str(i)]["visto"] = h
+            for i, g in (m.get("groups") or {}).items():       # a hora do MERCADO; a do jogo ("fixtures") anda mesmo sem reler o preço
+                if str(i) in _J and g.get(GRUPO):
+                    _J[str(i)]["visto"] = g[GRUPO]
             return
         if tipo in ("lagged", "resync"):            # perdeu mensagens: nada vale até a foto nova de cada jogo
             for j in _J.values():
@@ -59,7 +59,7 @@ def tratar(m):
         if tipo == "snapshot":
             j["q"] = {}
         j["q"].update({chave(q): q for q in m.get("quotes") or []})
-        h = m.get("polled_at") or (m.get("server_time") if tipo == "delta" else None)
+        h = m.get("server_time") if tipo == "delta" else (m.get("group_status") or {}).get(GRUPO, {}).get("polled_at")
         j["visto"] = h or j["visto"]
 
 
