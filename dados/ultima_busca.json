@@ -1,51 +1,159 @@
 {
  "atualizado": "2026-12-31T09:01:08.431139+00:00",
  "demo": false,
- "eventos_analisados": 2,
+ "eventos_analisados": 4,
  "esportes": [],
  "apostas": [
   {
    "esporte": "Futebol",
-   "liga": "Taça de Portugal",
-   "jogo": "Felgueiras 1932 x Estrela",
-   "inicio": "2026-12-31T11:00:00Z",
-   "casa": "William Hill",
+   "liga": "Liga Saudita",
+   "jogo": "Al Kholood x Al-Hazm",
+   "inicio": "2026-12-31T15:10:00Z",
+   "casa": "Bet365",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1651280",
-   "sport_key": "soccer_portugal_taca",
-   "casa_time": "Felgueiras 1932",
-   "fora_time": "Estrela",
+   "evento_id": "k1603121",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al Kholood",
+   "fora_time": "Al-Hazm",
    "origem": "coletor",
-   "mercado": "gols_1t",
-   "selecao": "Under 0.5",
-   "odd": 3.0,
-   "odd_justa": 2.912,
-   "prob": 0.3434,
-   "ev": 0.0302,
-   "stake": 37.78,
-   "stake_pct": 0.0038,
-   "unidades": 0.38,
+   "mercado": "escanteios",
+   "selecao": "Under 10",
+   "odd": 2.02,
+   "odd_justa": 1.93,
+   "prob": 0.5181,
+   "ev": 0.0412,
+   "stake": 100.92,
+   "stake_pct": 0.0101,
+   "unidades": 1.01,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 0.5": 1.46,
-     "Under 0.5": 2.69
+     "Over 10": 1.96,
+     "Under 10": 1.83
     },
-    "fator_ev": 1.0,
     "prob_justa": {
-     "Over 0.5": 0.6566,
-     "Under 0.5": 0.3434
+     "Over 10": 0.4819,
+     "Under 10": 0.5181
     },
     "melhores": {
-     "Over 0.5": {
-      "odd": 1.47,
+     "Over 10": {
+      "odd": 1.78,
       "casa": "Unibet (Kambi)"
      },
-     "Under 0.5": {
-      "odd": 3.0,
+     "Under 10": {
+      "odd": 2.02,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "fator_ev": 0.8835
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0394,
+   "analise": {
+    "p_mercado": 0.5181,
+    "p_modelo": null,
+    "p_final": 0.5181,
+    "ev_ajustado": 0.0412,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al Kholood: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 0 pts do 7º",
+     "Al-Hazm: 14º com 13 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona"
+    ],
+    "mando": [
+     "Al Kholood em casa (7 jogos): 1.71 gols feitos e 2.14 sofridos por jogo (no geral 1.69 x 2.00) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 86% dos jogos (marcou em 43%) | 33% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hazem fora de casa (8 jogos): 1.75 gols feitos e 2.00 sofridos por jogo (no geral 1.38 x 1.94) | saiu atrás 5x: buscou 0 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 25%) | 21% dos gols feitos e 19% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Kholood em casa, últimos 7 (liga e copas): gols 1.71x2.14, chutes 12.3x14.3, no gol 4.3x5.1, escanteios 4.4x6.7, faltas 13.6x13.3, posse 41%",
+     "Al Hazem fora, últimos 8 (liga e copas): gols 1.75x2.0, chutes 10.1x13.9, no gol 3.0x5.9, escanteios 3.2x5.5, faltas 14.1x13.4, posse 42%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [29/12 | Diario AS] Al Kholood vs Al Hazem: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [28/12 | Transfermarkt] Al Kholood - Al Hazem prediction & tips 31.12.2026"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Média de escanteios de Al Kholood em casa: 4.4 (fonte alta)",
+      "Média de escanteios de Al Hazem fora: 5.5 (fonte alta)",
+      "Ambas equipes precisam de pontos: Al Kholood luta por vaga, Al Hazem luta contra rebaixamento (fonte alta)"
+     ],
+     "analise": "Al Kholood tem ligeira vantagem em casa e as médias de escanteios indicam cerca de 9,9 cantos por partida, ligeiramente abaixo de 10. O jogo é importante para ambos, o que pode gerar ritmo ofensivo, mas as estatísticas de cantos favorecem o Under. Não há desfalques relevantes nem fatores externos que alterem a expectativa.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.02,
+     "prob_final": 0.518,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.97,
+     "resumo": "Under 10 cantos a 2.02 tem EV +4,6% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-31T14:17:15.821730+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al Kholood x Al-Hazm",
+   "inicio": "2026-12-31T15:10:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603121",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al Kholood",
+   "fora_time": "Al-Hazm",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Under 9.5",
+   "odd": 2.25,
+   "odd_justa": 2.183,
+   "prob": 0.4582,
+   "ev": 0.0309,
+   "stake": 61.85,
+   "stake_pct": 0.0062,
+   "unidades": 0.62,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 9.5": 1.75,
+     "Under 9.5": 2.05
+    },
+    "prob_justa": {
+     "Over 9.5": 0.5418,
+     "Under 9.5": 0.4582
+    },
+    "melhores": {
+     "Over 9.5": {
+      "odd": 1.65,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 9.5": {
+      "odd": 2.25,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -54,74 +162,180 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0281,
    "analise": {
-    "p_mercado": 0.3434,
+    "p_mercado": 0.4582,
     "p_modelo": null,
-    "p_final": 0.3434,
-    "ev_ajustado": 0.0302,
+    "p_final": 0.4582,
+    "ev_ajustado": 0.0309,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al Kholood: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 0 pts do 7º",
+     "Al-Hazm: 14º com 13 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona"
+    ],
+    "mando": [
+     "Al Kholood em casa (7 jogos): 1.71 gols feitos e 2.14 sofridos por jogo (no geral 1.69 x 2.00) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 86% dos jogos (marcou em 43%) | 33% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hazem fora de casa (8 jogos): 1.75 gols feitos e 2.00 sofridos por jogo (no geral 1.38 x 1.94) | saiu atrás 5x: buscou 0 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 25%) | 21% dos gols feitos e 19% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Kholood em casa, últimos 7 (liga e copas): gols 1.71x2.14, chutes 12.3x14.3, no gol 4.3x5.1, escanteios 4.4x6.7, faltas 13.6x13.3, posse 41%",
+     "Al Hazem fora, últimos 8 (liga e copas): gols 1.75x2.0, chutes 10.1x13.9, no gol 3.0x5.9, escanteios 3.2x5.5, faltas 14.1x13.4, posse 42%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [29/12 | Diario AS] Al Kholood vs Al Hazem: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [28/12 | Transfermarkt] Al Kholood - Al Hazem prediction & tips 31.12.2026"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Prob. de mercado (Shin) 34.3% para Under 0.5 (alta)",
-      "Prob. de mercado (Shin) 32.0% para Draw (alta)",
-      "Estrela sofre em média 2.11 gols por jogo fora de casa (alta)"
+      "Média de escanteios de Al Kholood em casa: 4.4 (fonte alta)",
+      "Média de escanteios de Al Hazem fora: 5.5 (fonte alta)",
+      "Ambas equipes precisam de pontos: Al Kholood luta por vaga, Al Hazem luta contra rebaixamento (fonte alta)"
      ],
-     "analise": "Felgueiras 1932 e Estrela se enfrentam na Taça de Portugal sem informações de desfalques ou mudanças táticas relevantes. O árbitro não tem histórico que indique ritmo de jogo diferente. O mercado mostra baixa probabilidade de gols (34,3% para menos de 0,5) e boa chance de empate (32%).",
+     "analise": "Al Kholood tem ligeira vantagem em casa e as médias de escanteios indicam cerca de 9,9 cantos por partida, ligeiramente abaixo de 10. O jogo é importante para ambos, o que pode gerar ritmo ofensivo, mas as estatísticas de cantos favorecem o Under. Não há desfalques relevantes nem fatores externos que alterem a expectativa.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
       "diferenca_tecnica": "sem dado",
       "superior": "",
-      "importancia": "sem dado"
+      "importancia": "media"
      },
-     "odd_analisada": 3.0,
-     "prob_final": 0.343,
+     "odd_analisada": 2.25,
+     "prob_final": 0.458,
      "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Under 0.5 tem EV +3% (prob 34,3% x odd 3,0) – aposta recomendada.",
+     "odd_minima": 2.23,
+     "resumo": "Under 9.5 cantos a 2.25 tem EV +3,0% – aposta recomendada.",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-31T09:01:33.919697+00:00",
-    "com_escalacao": false,
+    "analisado_em": "2026-12-31T14:17:15.821750+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Ittihad FC x Al Taawon",
+   "inicio": "2026-12-31T17:00:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603120",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Ittihad FC",
+   "fora_time": "Al Taawon",
+   "origem": "coletor",
+   "mercado": "spreads_1t",
+   "selecao": "Al-Ittihad FC -0.25",
+   "odd": 1.72,
+   "odd_justa": 1.667,
+   "prob": 0.5997,
+   "ev": 0.0259,
+   "stake": 90.07,
+   "stake_pct": 0.009,
+   "unidades": 0.9,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Ittihad FC -0.25": 1.6,
+     "Al Taawon +0.25": 2.35
+    },
+    "fator_ev": 0.8224,
+    "prob_justa": {
+     "Al-Ittihad FC -0.25": 0.5997,
+     "Al Taawon +0.25": 0.4003
+    },
+    "melhores": {
+     "Al-Ittihad FC -0.25": {
+      "odd": 1.72,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al Taawon +0.25": {
+      "odd": 2.23,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0192,
+   "analise": {
+    "p_mercado": 0.5997,
+    "p_modelo": null,
+    "p_final": 0.5997,
+    "ev_ajustado": 0.0259,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [],
     "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Ittihad FC: 5º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (Qualification))",
+     "Al Taawon: 16º com 12 pts (rodada 16/34) - na zona de rebaixamento, 1 pts para sair"
+    ],
+    "mando": [
+     "Al Ittihad em casa (8 jogos): 2.00 gols feitos e 1.25 sofridos por jogo (no geral 1.94 x 1.12) | saiu atrás 3x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 62%) | 31% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Taawoun fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.69 x 1.50) | saiu atrás 7x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 33% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Ittihad em casa, últimos 8 (liga e copas): gols 2.0x1.25, chutes 17.4x12.6, no gol 5.8x4.0, escanteios 6.0x5.0, faltas 12.0x11.1, posse 51%",
+     "Al Taawoun fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.1x12.2, no gol 2.9x4.8, escanteios 5.0x4.8, faltas 11.1x12.9, posse 52%"
+    ],
     "xg": [],
     "elo": [],
-    "noticias": [
-     "[alta] [31/12 | ESPN] Felgueiras vs. Estrela (31 Dec, 2026) Live Score",
-     "[baixa] [30/12 | Transfermarkt] FC Felgueiras Youth 17",
-     "[baixa] [27/12 | Transfermarkt] Match Centre - FC Felgueiras 1932 : Académica Coimbra",
-     "[alta] [31/12 | ge] Nos pênaltis, Desportiva vence Estrela do Norte e conquista Troféu Camilo Cola",
-     "[média] [30/12 | A Bola] Estrela da Amadora: não há volta a dar e Pepa quer reação",
-     "[média] [30/12 | A Bola] Oficial: Robinho anuncia saída do Estrela da Amadora",
-     "[média] [30/12 | Record] Robinho anuncia saída do Estrela da Amadora para regressar ao Brasil",
-     "[alta] [28/12 | ge] Estrela do Norte confirma jogo contra a Desportiva pelo Troféu Camilo Cola"
-    ],
-    "contexto_tabela": [],
-    "mando": [],
-    "arbitro": [
-     "Árbitro: C. Macedo (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Estrela fora, últimos 9 (liga e copas): gols 1.56x2.11, chutes 10.9x12.9, no gol 3.1x5.2, escanteios 3.0x4.9, faltas 11.6x12.9, posse 49%"
-    ]
-   },
-   "ev_min_metodos": 0.0167
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Ittihad forte em casa (2.0 gols marcados e 1.25 sofridos) – ESPN [alta]",
+      "Al-Taawoun fraco fora (0.75 gols marcados) – ESPN [alta]",
+      "Al-Taawoon luta contra rebaixamento (12 pts, 16º) – ESPN [alta]"
+     ],
+     "analise": "Al-Ittihad tem vantagem clara em casa, boa produção de gols e costuma marcar nos minutos finais, enquanto Al-Taawoon tem baixa ofensiva e precisa de ponto para sair da zona de queda. Não há desfalques relevantes nem mudanças táticas que alterem o cenário. O mercado já reflete a superioridade do mandante, resultando em probabilidade de 60% para a linha -0.25.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "media",
+      "superior": "al-ittihad fc",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.72,
+     "prob_final": 0.6,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.72,
+     "resumo": "Aposta recomendada: Al-Ittihad -0.25 (odd 1.72) com EV +3.2%.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-31T14:17:31.897957+00:00",
+    "com_escalacao": false
+   }
   }
  ],
  "cota_restante": null,
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-31T10:16:09.352250+00:00",
+  "rodou": "2026-12-31T14:16:52.671189+00:00",
   "revisao": true,
-  "analisadas": 1,
-  "confirmadas": 1,
+  "analisadas": 3,
+  "confirmadas": 3,
   "descartadas": 0
  }
 }
