@@ -1,7 +1,7 @@
 {
  "atualizado": "2026-12-31T09:01:08.431139+00:00",
  "demo": false,
- "eventos_analisados": 1,
+ "eventos_analisados": 2,
  "esportes": [],
  "apostas": [
   {
@@ -41,7 +41,7 @@
     },
     "melhores": {
      "Over 0.5": {
-      "odd": 1.5,
+      "odd": 1.47,
       "casa": "Unibet (Kambi)"
      },
      "Under 0.5": {
@@ -54,38 +54,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0167,
    "analise": {
     "p_mercado": 0.3434,
     "p_modelo": null,
     "p_final": 0.3434,
     "ev_ajustado": 0.0302,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/por.taca.portugal)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [],
-    "mando": [],
-    "arbitro": [
-     "Árbitro: C. Macedo (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Estrela fora, últimos 9 (liga e copas): gols 1.56x2.11, chutes 10.9x12.9, no gol 3.1x5.2, escanteios 3.0x4.9, faltas 11.6x12.9, posse 49%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | ESPN] Felgueiras vs. Estrela (31 Dec, 2026) Live Score",
-     "[baixa] [30/12 | Transfermarkt] FC Felgueiras Youth 17",
-     "[baixa] [27/12 | Transfermarkt] Match Centre - FC Felgueiras 1932 : Académica Coimbra",
-     "[alta] [31/12 | ge] Nos pênaltis, Desportiva vence Estrela do Norte e conquista Troféu Camilo Cola",
-     "[média] [30/12 | A Bola] Estrela da Amadora: não há volta a dar e Pepa quer reação",
-     "[média] [30/12 | A Bola] Oficial: Robinho anuncia saída do Estrela da Amadora",
-     "[média] [30/12 | Record] Robinho anuncia saída do Estrela da Amadora para regressar ao Brasil",
-     "[alta] [28/12 | ge] Estrela do Norte confirma jogo contra a Desportiva pelo Troféu Camilo Cola"
-    ],
     "parecer": {
      "fatos_chave": [
       "Prob. de mercado (Shin) 34.3% para Under 0.5 (alta)",
@@ -111,84 +85,11 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2026-12-31T09:01:33.919697+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Taça de Portugal",
-   "jogo": "Felgueiras 1932 x Estrela",
-   "inicio": "2026-12-31T11:00:00Z",
-   "casa": "Marathonbet",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1651280",
-   "sport_key": "soccer_portugal_taca",
-   "casa_time": "Felgueiras 1932",
-   "fora_time": "Estrela",
-   "origem": "coletor",
-   "mercado": "h2h",
-   "selecao": "Draw",
-   "odd": 3.22,
-   "odd_justa": 3.129,
-   "prob": 0.3196,
-   "ev": 0.0292,
-   "stake": 32.92,
-   "stake_pct": 0.0033,
-   "unidades": 0.33,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Felgueiras 1932": 3.51,
-     "Draw": 2.99,
-     "Estrela": 2.35
-    },
-    "prob_justa": {
-     "Felgueiras 1932": 0.2706,
-     "Draw": 0.3196,
-     "Estrela": 0.4097
-    },
-    "melhores": {
-     "Felgueiras 1932": {
-      "odd": 3.4,
-      "casa": "Unibet (Kambi)"
-     },
-     "Draw": {
-      "odd": 3.22,
-      "casa": "Unibet (Kambi)"
-     },
-     "Estrela": {
-      "odd": 2.25,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.0283,
-   "analise": {
-    "p_mercado": 0.3196,
-    "p_modelo": null,
-    "p_final": 0.3196,
-    "ev_ajustado": 0.0292,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/por.taca.portugal)",
+    "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [],
     "escalacoes": [],
-    "contexto_tabela": [],
-    "mando": [],
-    "arbitro": [
-     "Árbitro: C. Macedo (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Estrela fora, últimos 9 (liga e copas): gols 1.56x2.11, chutes 10.9x12.9, no gol 3.1x5.2, escanteios 3.0x4.9, faltas 11.6x12.9, posse 49%"
-    ],
     "xg": [],
     "elo": [],
     "noticias": [
@@ -201,43 +102,26 @@
      "[média] [30/12 | Record] Robinho anuncia saída do Estrela da Amadora para regressar ao Brasil",
      "[alta] [28/12 | ge] Estrela do Norte confirma jogo contra a Desportiva pelo Troféu Camilo Cola"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Prob. de mercado (Shin) 34.3% para Under 0.5 (alta)",
-      "Prob. de mercado (Shin) 32.0% para Draw (alta)",
-      "Estrela sofre em média 2.11 gols por jogo fora de casa (alta)"
-     ],
-     "analise": "Felgueiras 1932 e Estrela se enfrentam na Taça de Portugal sem informações de desfalques ou mudanças táticas relevantes. O árbitro não tem histórico que indique ritmo de jogo diferente. O mercado mostra baixa probabilidade de gols (34,3% para menos de 0,5) e boa chance de empate (32%).",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "sem dado"
-     },
-     "odd_analisada": 3.22,
-     "prob_final": 0.32,
-     "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Draw tem EV +3% (prob 32% x odd 3,22) – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-31T09:01:33.919712+00:00",
-    "com_escalacao": false
-   }
+    "contexto_tabela": [],
+    "mando": [],
+    "arbitro": [
+     "Árbitro: C. Macedo (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Estrela fora, últimos 9 (liga e copas): gols 1.56x2.11, chutes 10.9x12.9, no gol 3.1x5.2, escanteios 3.0x4.9, faltas 11.6x12.9, posse 49%"
+    ]
+   },
+   "ev_min_metodos": 0.0167
   }
  ],
  "cota_restante": null,
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-31T09:01:08.438474+00:00",
-  "revisao": false,
-  "analisadas": 2,
-  "confirmadas": 2,
+  "rodou": "2026-12-31T10:16:09.352250+00:00",
+  "revisao": true,
+  "analisadas": 1,
+  "confirmadas": 1,
   "descartadas": 0
  }
 }
