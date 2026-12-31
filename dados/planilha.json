@@ -4531,7 +4531,11 @@
   "preco_pin": "copia",
   "stake_kelly": 61.85,
   "stake_pct": 0.0062,
-  "extra": true
+  "extra": true,
+  "odd_fech": 2.183,
+  "clv": 0.0307,
+  "fech_min_antes": 3,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1603121",
@@ -4570,6 +4574,10 @@
   "preco_pin": "copia",
   "stake_kelly": 100.92,
   "stake_pct": 0.0101,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.93,
+  "clv": 0.0466,
+  "fech_min_antes": 3,
+  "clv_estimado": false
  }
 ]
