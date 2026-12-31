@@ -36,7 +36,8 @@ class SemTeto(unittest.TestCase):
 
     def test_limites_que_continuam(self):
         self.assertIsNone(self.avaliar("FT", 3.6))                              # odd acima de 3,50
-        self.assertFalse(self.avaliar("FT", 2.67, acr=4.4)["boa"])              # acréscimo curto
+        self.assertTrue(self.avaliar("FT", 2.67, acr=4.0)["boa"])               # mínimo de 4 no fim (decisão do usuário, 31/12/2026)
+        self.assertFalse(self.avaliar("FT", 2.67, acr=3.9)["boa"])              # acréscimo curto
         self.assertFalse(self.avaliar("FT", 2.67, canto_fim_sem_teto=False)["boa"])
 
     def test_mensagem_avisa_so_quando_o_valor_e_alto(self):

@@ -314,6 +314,7 @@ TIPICA = {38: 1.58, 39: 1.70, 40: 1.85, 41: 2.05}
 # 31/12/2026 (usuário: "pq quase não sai alerta de cantos?"): a API-Football não trouxe a linha do 1º tempo em nenhum dos 28 jogos de 29 e 30/12, e a típica pedia 10%. Com 5%
 # (config canto_tipica_ev_minimo), em 850 jogos com odd real: Unibet 17 -> 33 alertas, saiu canto em 65% -> 73%; bet365 26 -> 39, 62% -> 69%. Fim do jogo com acréscimo previsto de
 # 4,5 em vez de 5 (canto_limite_acrescimo_min), com o teto de 25%: bet365 34 -> 58 apostas, 68% -> 66%; Unibet 24 -> 39, 75% -> 67%. Abaixo de 3 no 1º tempo o acerto cai a 60%: não mexer.
+# 31/12/2026, decisão do usuário: 4 no fim. Na odd real: bet365 80 -> 103 apostas, +23 -> +45 un; Unibet 43 -> 57, +9 -> +3. Não provado: rever em 04/01/2027.
 
 
 def odd_agora(cfg, v, K, tempo, linha):
