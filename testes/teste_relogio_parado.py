@@ -69,6 +69,17 @@ class Parado(tp.ComChave):
             self.assertEqual(self.volta(42), [])
         self.assertEqual(self.av, [])
 
+    def test_over_de_um_time_tambem_espera(self):
+        preco = {"totals": {224.5: {"over": 1.9, "under": 1.9}}, "spreads": {-2.5: {"home": 1.9, "away": 1.9}}, "horas": {}}
+        vai = lambda: n.pontos_de_um_time(self.cfg, {"id": 1, "homeName": "A", "awayName": "B"}, 28.7, 67, 66, (109, 108), 60)
+        with mock.patch.object(aovivo_nba, "_time_sem_preco") as f, mock.patch.object(n.el_vivo, "precos", lambda *a, **k: [("Unibet", preco)]):
+            self.leu((36, 28.2, 64, 66), (0, 28.7, 67, 66))                    # Bulls x Celtics de 30/12: a cesta acabou de cair
+            self.assertFalse(vai())
+            f.assert_not_called()
+            self.leu((36, 28.7, 67, 66), (0, 28.7, 67, 66))
+            vai()
+            f.assert_called_once()
+
     def test_parado_ha(self):
         self.assertEqual(p.parado_ha(9), 0)
         self.leu((90, 42, 1, 1), (60, 41, 1, 1), (40, 42, 1, 1), (10, 42, 1, 1), jogo=9)

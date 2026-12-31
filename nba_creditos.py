@@ -210,6 +210,10 @@ def _quando(dec):
 
 def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
     """A PropLine não diz de qual time é o total: a linha sai do total e do handicap da casa, e o alerta traz a odd mínima. Um por jogo (aovivo_nba._time_sem_preco)."""
+    # espera o relógio parar, como o total e o handicap (usuário, 30/12/2026, Bulls Over 103.5 com o jogo correndo). Temporada, a linha ainda pagava a mínima 32 s depois:
+    # Unibet 26% -> 49%, Pinnacle 30% -> 44% (backtest/time_parado.py). Não gasta a vez do jogo: cada volta refaz a conta.
+    if propline.parado_ha(e["id"]) < cfg.get("nba_relogio_parado", 0):
+        return False
     for _, g in el_vivo.precos(e["homeName"], e["awayName"], False, _ODDS, SK, "totals", NOME, None, vale) if propline.ativa() else ():
         novo = {m: {l: o for l, o in g[m].items() if not propline.atrasada(g, m, l)} for m in ("totals", "spreads")}
         if novo["totals"] and novo["spreads"]:
