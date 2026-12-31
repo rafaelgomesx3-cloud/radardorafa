@@ -7,7 +7,11 @@ para medir na calibragem quem erra menos: a Pinnacle daqui, a da PropLine (~28 s
 JUNTO COM A BET365 (usuário, 30/12/2026: "sincronização do moviodds e a pinnodds"; config "pinn_junto"): a consulta sai no mesmo instante da consulta à bet365, em paralelo, para as
 duas odds serem do mesmo momento do jogo. Não deixa nenhuma mais nova e não gasta a mais. Ninguém espera por ela: o alerta sai igual, e a resposta é anotada no fim da volta.
 DEMONSTRAÇÃO de 3 dias, sem o limite de 100, liberada à mão por eles (usuário: "são 3 dias de full demo", "depois limita-se a requisições"): config "pinn_demo_ate" com a hora em que ela
-acaba (UTC). Até lá lê a cada volta do monitor; depois volta sozinho às 100 por dia. Desligar: "pinn_sombra": false."""
+acaba (UTC). Até lá lê a cada volta do monitor; depois volta sozinho às 100 por dia. Desligar: "pinn_sombra": false.
+PINNAPI (pinnapi.com, chave grátis criada por ele em 31/12/2026): mesmo formato, 150 consultas por dia. Com a chave PINNAPI_KEY ele ENTRA NO LUGAR do pinnodds.com; as cotas não se somam.
+RODADA CHEIA ("consulta inteligente, que mesmo com rodada cheia cubra toda rodada"): a rotina gasta mais na reta final e espaça o resto; faltando cota, espaça tudo por igual até o último jogo.
+ONDE FALTA ODD ("atuar nos mercados carentes de odd"): a rotina só sai (1) na reta final, onde ela é a única com a linha de PONTOS DE UM TIME (gravada como "time_casa" e "time_fora");
+(2) antes dela, só sem a PropLine, quando o handicap fica sem odd nenhuma; (3) na janela da EuroLeague. Continua só anotando."""
 import json
 import os
 import threading
@@ -21,9 +25,12 @@ import linhas_nba
 import movi
 import nba_creditos
 
-NOME, URL, PRAZO = "PinnOdds", "https://pinnodds.com/kit/v1/markets?sport_id=3&event_type=live", 4
-DIA, ALERTAS = 95, 45                # consultas por dia deles (a folga cobre queda no meio), e quantas ficam guardadas para os alertas
+NOME, ROTA, PRAZO = "PinnOdds", "/kit/v1/markets?sport_id=3&event_type=live", 4
+SITES = (("PINNAPI_KEY", "https://pinnapi.com", 145), ("PINNODDS_KEY", "https://pinnodds.com", 95))      # vale o primeiro com chave; consultas por dia
+ALERTAS = 45                         # consultas do dia guardadas para os alertas
 DEPOIS, GERAL, VELHA = 75, 240, 60   # segundos: do alerta à 2ª consulta; entre as de rotina; idade do quadro acima da qual eles mesmos mandam não usar
+RETA, FINAL = 36, 90                 # minuto da NBA em que começa a reta final; segundos entre as de rotina nela, se a cota sobra
+BASE = 420, 135                      # segundos garantidos até o último jogo (fora da reta, na reta): 12 jogos em 7 horários = 148 e 176 min de relógio, 99 consultas das 100 de rotina
 DEMO_DIA, DEMO_GERAL = 5000, 15      # na demonstração: teto nosso por dia, e uma consulta por volta (~18 s)
 _EST = {"ate": 0.0, "t": -1e9}
 CARONA, SERVE, DESISTE = 60, 20, 12   # segundos: quanto a rotina espera por uma consulta à bet365; a mesma resposta serve aos alertas da volta; sem resposta até aqui, falhou
@@ -33,8 +40,17 @@ _PAR = {}                            # "x": a consulta que saiu junto com a da b
 MERC = {"totals": ("over", "under"), "spreads": ("home", "away")}
 
 
+def _site():
+    """(chave, endereço, consultas por dia) do serviço em uso, ou ("", "", 0)."""
+    return next(((k, url, dia) for nome, url, dia in SITES if (k := os.environ.get(nome, "").strip())), ("", "", 0))
+
+
 def _chave():
-    return os.environ.get("PINNODDS_KEY", "").strip()
+    return _site()[0]
+
+
+def _dia():
+    return _site()[2]
 
 
 def usadas(mais=0):
@@ -48,9 +64,16 @@ def usadas(mais=0):
 
 
 def _abrir():
-    req = urllib.request.Request(URL, headers={"x-portal-apikey": _chave(), "User-Agent": "python-client"})
+    chave, url, _ = _site()
+    req = urllib.request.Request(url + ROTA, headers={"x-portal-apikey": chave, "User-Agent": "python-client"})
     with urllib.request.urlopen(req, timeout=PRAZO) as r:
-        return json.loads(r.read()), r.headers.get("X-Data-Status"), r.headers.get("X-Data-Age-Ms")
+        return estado(json.loads(r.read()), r.headers)
+
+
+def estado(d, cab):
+    """(resposta, "fresh" ou outro, idade em ms). O pinnodds.com diz no cabeçalho; o pinnapi.com, no campo "stale". Sem nenhum dos dois, não vale."""
+    s = cab.get("X-Data-Status") or {False: "fresh", True: "stale"}.get(d.get("stale"))
+    return d, s, cab.get("X-Data-Age-Ms")
 
 
 def demo(cfg):
@@ -65,12 +88,25 @@ def _pode(guarda, dia):
     return bool(_chave()) and time.monotonic() >= _EST["ate"] and usadas() < dia - guarda
 
 
+def _carente(v):
+    """Este jogo está num momento em que falta odd nas outras fontes?"""
+    import propline
+    return str(v[0]).startswith("el") or v[3] >= RETA or nba_creditos.VALE[0] is None or not propline.ativa()
+
+
+def _na_reta():
+    return any(str(v[0]).startswith("el") or v[3] >= RETA for v in _vivos())        # a janela da EuroLeague (30 a 37) já é a hora da aposta
+
+
 def _geral():
-    """Segundos entre as de rotina: 4 min, ou mais se a parte delas não chegaria ao último jogo de hoje."""
+    """Segundos entre as de rotina: 4 min, 90 s na reta final; mais que isso se a parte delas não chegaria ao último jogo de hoje."""
     import cota_propline as q
+    import propline
     try:
-        fora, reta = q.resta_hoje((nba_creditos.HANDICAP[0], 36, nba_creditos.HANDICAP[1]))
-        return max(GERAL, q.freio(DIA - ALERTAS - usadas(), fora + q.minutos_el(), reta, (GERAL, GERAL))[0])
+        fora, reta = q.resta_hoje((nba_creditos.HANDICAP[0], RETA, nba_creditos.HANDICAP[1]))
+        fora = fora if nba_creditos.VALE[0] is None or not propline.ativa() else 0      # com a PropLine de pé, fora da reta não se gasta
+        i = _na_reta()
+        return max((GERAL, FINAL)[i], q.freio(_dia() - ALERTAS - usadas(), fora, reta + q.minutos_el(), BASE)[i])
     except Exception as ex:
         print(f"{NOME}, freio da cota: {type(ex).__name__}", flush=True)
         return GERAL
@@ -91,10 +127,10 @@ def junto(cfg, alerta):
         if not cfg.get("pinn_junto", False) or not cfg.get("pinn_sombra", False) or not os.environ.get("LINHAS_PASTA"):
             return
         t, x, livre = time.monotonic(), _PAR.get("x"), demo(cfg)
-        if x and t - x["t"] < SERVE or not alerta and t - _EST["t"] < (DEMO_GERAL if livre else _geral()) or not _pode(0 if alerta else ALERTAS, DEMO_DIA if livre else DIA):
+        if x and t - x["t"] < SERVE or not alerta and t - _EST["t"] < (DEMO_GERAL if livre else _geral()) or not _pode(0 if alerta else ALERTAS, DEMO_DIA if livre else _dia()):
             return
         vivos = _vivos()
-        if not alerta and not vivos:
+        if not alerta and not any(map(_carente, vivos)):
             return
         usadas(1)
         _EST["t"] = t
@@ -104,7 +140,7 @@ def junto(cfg, alerta):
         print(f"{NOME}: {type(ex).__name__}", flush=True)
 
 
-def ler(guarda=0, dia=DIA):
+def ler(guarda, dia):
     """[(jogo, {mercado: [linha, odd, odd]}, segundos desde a última mudança)] ou None. A chave vai no cabeçalho e nunca aparece no log."""
     if not _pode(guarda, dia):
         return None
@@ -134,6 +170,9 @@ def _tratar(x):
         if p.get("status") != "open" or j.get("special") or j.get("event_type") != "live":
             continue
         ms = {m: x for m, lados in MERC.items() if (x := linhas_nba._principal({float(l): o for l, o in (p.get(m) or {}).items()}, *lados))}
+        for lado, nome in (("home", "time_casa"), ("away", "time_fora")):
+            if x := linhas_nba._principal({float(l): o for l, o in ((p.get("team_totals") or {}).get(lado) or {}).items()}, "over", "under"):
+                ms[nome] = x
         out.append((j, ms, round(agora - j["updated_at"] / 1000, 1) if j.get("updated_at") else None))
     return out
 
@@ -170,7 +209,7 @@ def rodar(cfg, enviadas=()):
         t, livre = time.monotonic(), demo(cfg)
         _FILA.extend([p, t, 1] for p in enviadas if p.get("sport_key") in movi.LIGAS and p.get("mercado") in MERC)
         _FILA[:] = [x for x in _FILA if t - x[1] < 200]                        # passou da hora: a 2ª consulta já não serve
-        if not livre and usadas() >= DIA - POUCAS:
+        if not livre and usadas() >= _dia() - POUCAS:
             _FILA[:] = [x for x in _FILA if x[2] == 1]
         par = _PAR.get("x")
         if par and "em" not in par and t - par["t"] < DESISTE:
@@ -182,9 +221,9 @@ def rodar(cfg, enviadas=()):
         else:
             prontos = [x for x in _FILA if x[2] == 1 or t - x[1] >= DEPOIS]
             vivos = _vivos() if prontos or t - _EST["t"] >= (DEMO_GERAL if livre else _geral() + CARONA * bool(cfg.get("pinn_junto", False))) else []
-            if not prontos and not vivos:
+            if not prontos and not any(map(_carente, vivos)):
                 return 0
-            js = ler(0 if prontos else ALERTAS, DEMO_DIA if livre else DIA)
+            js = ler(0 if prontos else ALERTAS, DEMO_DIA if livre else _dia())
             lido = movi._agora()
         if js is None:
             return 0

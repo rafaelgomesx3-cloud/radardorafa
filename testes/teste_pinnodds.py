@@ -9,7 +9,7 @@ import threading
 import time
 import unittest
 import urllib.error
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -42,7 +42,7 @@ class Pinn(unittest.TestCase):
         p._PAR.clear()
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
-        for m in (mock.patch.object(movi, "ARQ", Path(d.name) / "c.json"), mock.patch.object(movi, "_agora", lambda: self.agora), mock.patch.dict(os.environ, {"PINNODDS_KEY": "segredo", "LINHAS_PASTA": "x"}),
+        for m in (mock.patch.object(movi, "ARQ", Path(d.name) / "c.json"), mock.patch.object(movi, "_agora", lambda: self.agora), mock.patch.dict(os.environ, {"PINNODDS_KEY": "segredo", "PINNAPI_KEY": "", "LINHAS_PASTA": "x"}),
                   mock.patch.object(p, "_abrir", self.abrir), mock.patch.object(p.time, "monotonic", lambda: self.t), mock.patch.object(fluxo, "_gravar", self.regs.extend), mock.patch.dict(coletor._SAUDE, {}, clear=True),
                   mock.patch.object(nba_creditos, "VIVOS", [(E, 36.0, 90, 88)]), mock.patch.dict(el_vivo._AGENDA, {"jogos": []})):
             m.start()
@@ -87,28 +87,91 @@ class Pinn(unittest.TestCase):
             self.assertEqual(self.volta(500), 0)                               # começo do jogo: não gasta
 
     def test_cem_por_dia(self):
-        p.usadas(p.DIA - p.ALERTAS)
+        p.usadas(p._dia() - p.ALERTAS)
         self.assertEqual((self.volta(), self.volta(enviadas=[L])), (0, 1))     # a rotina para antes; o alerta ainda tem a parte dele
-        p.usadas(p.DIA)
+        p.usadas(p._dia())
         self.assertEqual(self.volta(300, [L]), 0)
         self.agora = datetime(2027, 1, 1, 0, 1, tzinfo=timezone.utc)           # vira à meia-noite UTC
         self.assertEqual(p.usadas(), 0)
 
     def test_nao_pode_faltar(self):
         with mock.patch.object(cota_propline, "resta_hoje", lambda *a: (200, 100)):
-            self.assertEqual(p._geral(), 360)                                  # 50 consultas para 5 h: uma a cada 6 min
+            precisa = 200 * 60 / 420 + 100 * 60 / 135
+            self.assertAlmostEqual(p._geral(), 135 * precisa / 50)             # 50 consultas não dão no ritmo garantido: espaça por igual
             p.usadas(30)
-            self.assertEqual(p._geral(), 900)
-        p.usadas(p.DIA - p.POUCAS - 1 - 30)
+            self.assertAlmostEqual(p._geral(), 135 * precisa / 20)
+        p.usadas(p._dia() - p.POUCAS - 1 - 30)
         self.assertEqual([self.volta(300, [L]), self.volta(80), self.volta(18, [L])], [1, 0, 1])                # restam poucas: a 2ª cede a vez à 1ª do próximo
+
+    def test_pinnapi_entra_no_lugar(self):
+        with mock.patch.dict(os.environ, {"PINNAPI_KEY": "outra"}):
+            self.assertEqual(p._site(), ("outra", "https://pinnapi.com", 145))
+            p.usadas(144)
+            self.assertEqual((p._pode(0, p._dia()), p.usadas(1), p._pode(0, p._dia())), (True, 145, False))      # as duas cotas não se somam
+        self.assertEqual(p._site()[1:], ("https://pinnodds.com", 95))
+
+    def test_idade_nos_dois_formatos(self):
+        for d, cab, quer in (({}, {"X-Data-Status": "fresh", "X-Data-Age-Ms": "9"}, ("fresh", "9")), ({"stale": False}, {}, ("fresh", None)), ({"stale": True}, {}, ("stale", None)), ({}, {}, (None, None))):
+            self.assertEqual(p.estado(d, cab)[1:], quer)
+        self.resp = p.estado({**quadro(), "stale": False}, {})
+        self.assertEqual(self.volta(enviadas=[L]), 1)
+        self.assertGreater(self.alertas()[0]["valor"], .03)
+
+    def test_so_onde_falta_odd(self):
+        import propline
+        with mock.patch.object(propline, "ativa", lambda: True), mock.patch.object(nba_creditos, "VALE", [15]):
+            for dec, quer in ((30.0, 0), (36.0, 1)):                           # antes da reta final a PropLine já cobre
+                with mock.patch.object(nba_creditos, "VIVOS", [(E, dec, 90, 88)]):
+                    self.assertEqual(self.volta(500), quer, dec)
+            with mock.patch.object(nba_creditos, "VIVOS", [(E, 30.0, 90, 88)]):
+                self.assertEqual(self.volta(500, [L]), 1)                      # o alerta é conferido em qualquer minuto
+                nba_creditos.VALE[0] = None                                    # a cota da PropLine acabou: o handicap fica sem odd
+                self.assertEqual(self.volta(500), 1)
+
+    def test_pontos_de_um_time(self):
+        q = quadro()
+        lado = lambda l: {str(x): {"points": x, "over": o, "under": u} for x, o, u in ((l, 1.9, 1.83), (l + 1, 2.06, 1.7))}
+        q["events"][0]["periods"]["num_0"]["team_totals"] = {"home": lado(125.5), "away": lado(110.5)}
+        self.resp = (q, "fresh", "0")
+        self.volta()
+        self.assertEqual({r["merc"]: [r["linha"], r["odds"]] for r in self.regs if r["merc"].startswith("time")}, {"time_casa": [125.5, [1.9, 1.83]], "time_fora": [110.5, [1.9, 1.83]]})
+
+    def test_rodada_cheia_chega_ao_ultimo_jogo(self):
+        """12 jogos em 7 horários, uma volta do monitor a cada 18 s, com e sem alertas: nenhum jogo fica sem leitura na reta final."""
+        ini = datetime(2026, 12, 30, 0, 5, tzinfo=timezone.utc)
+        jogos = [ini + timedelta(minutes=m) for m in (0, 0, 30, 30, 60, 60, 90, 120, 150, 180, 210, 210)]
+        relogio = lambda m: next((d / 10 for d in range(0, 481) if cota_propline.relogio(d / 10) >= m), 48.1)
+        for alertas in (0, 20):
+            p._EST.update(t=-1e9, ate=0.0)
+            movi.ARQ.unlink(missing_ok=True)
+            vistos, maior, ultima, n = {}, 0, None, 0
+            self.agora = ini
+            with mock.patch.dict(os.environ, {"PINNAPI_KEY": "outra"}), mock.patch.object(p, "_vivos", lambda: vivos), \
+                    mock.patch.object(cota_propline, "resta_hoje", lambda faixa: cota_propline.falta([j for j in jogos if (self.agora - j).total_seconds() < 9600], self.agora, *faixa)):
+                while self.agora < ini + timedelta(hours=6, minutes=10):
+                    decs = [(i, relogio((self.agora - j).total_seconds() / 60)) for i, j in enumerate(jogos) if self.agora >= j]
+                    vivos = [(i, "a", "b", d, 0, 0) for i, d in decs if 6 <= d <= 44.02]
+                    manda = [L] if alertas and n % (1230 // alertas) == 7 and vivos else []
+                    antes = self.lidas
+                    self.volta(18, manda)
+                    if self.lidas > antes:
+                        for v in vivos:
+                            if v[3] >= 36:
+                                vistos[v[0]] = vistos.get(v[0], 0) + 1
+                    self.agora += timedelta(seconds=18)
+                    n += 1
+                usadas = p.usadas()
+            self.assertEqual(len(vistos), 12, (alertas, vistos))
+            self.assertGreaterEqual(min(vistos.values()), 5, (alertas, vistos))
+            self.assertLessEqual(usadas, 145)
 
     def test_demonstracao_acaba_sozinha(self):
         cfg = {**CFG, "pinn_demo_ate": "2027-01-02T01:00:00Z"}
-        p.usadas(p.DIA)
+        p.usadas(p._dia())
         self.assertEqual([self.volta(cfg=cfg) for _ in range(3)], [1, 1, 1])   # a cada volta, passando das 100
         self.agora = datetime(2027, 1, 2, 1, 0, 1, tzinfo=timezone.utc)
         self.assertEqual([self.volta(cfg=cfg), self.volta(240, cfg=cfg), self.volta(cfg=cfg)], [0, 1, 0])   # acabou: ritmo de 4 min
-        p.usadas(p.DIA)
+        p.usadas(p._dia())
         self.assertEqual(self.volta(300, [L], cfg), 0)
         for ruim in (None, "amanhã", 5):
             self.assertFalse(p.demo({"pinn_demo_ate": ruim}))
@@ -151,7 +214,8 @@ class Junto(Pinn):
         return super().volta(passa, enviadas, {**CFG, "pinn_junto": True} if cfg is None else cfg)
 
     def test_rotina_e_janela(self):
-        self.assertEqual([self.volta(), self.volta(230), self.volta(80)], [1, 0, 1])                         # espera até 1 min por uma carona; sem ela, vai sozinha
+        with mock.patch.object(nba_creditos, "VIVOS", [(E, 30.0, 90, 88)]):
+            self.assertEqual([self.volta(), self.volta(230), self.volta(80)], [1, 0, 1])                     # espera até 1 min por uma carona; sem ela, vai sozinha
 
     def par(self, alerta=True, cfg=J):
         p.junto(cfg, alerta)
@@ -170,6 +234,7 @@ class Junto(Pinn):
         self.assertEqual([(r["vez"], r["junto"]) for r in self.alertas()[2:]], [(2, False)] * 2)
 
     def test_rotina_pega_carona(self):
+        nba_creditos.VIVOS[:] = [(E, 30.0, 90, 88)]
         self.par(False)
         self.assertEqual((self.volta(1), self.lidas), (1, 1))
         self.t += 200
@@ -178,7 +243,7 @@ class Junto(Pinn):
         self.t += 40
         self.par(False)
         self.assertEqual((self.volta(1), self.lidas), (1, 2))
-        p.usadas(p.DIA - p.ALERTAS)
+        p.usadas(p._dia() - p.ALERTAS)
         self.t += 500
         self.par(False)
         self.assertEqual(self.lidas, 2)                                                                    # a parte dos alertas é só deles
