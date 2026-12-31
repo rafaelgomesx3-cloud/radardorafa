@@ -34,7 +34,7 @@ def enviar(cfg, reg, msg, push=4, manda=True):
     regs = reg if isinstance(reg, list) else [reg]
     if any(ja(r["evento_id"], r["mercado"]) for r in regs):
         return False
-    _salvar(ler() + [{**r, "detectada": datetime.now(timezone.utc).isoformat(timespec="seconds"), "casa": CASA, "sem_preco": True, "resultado": "pendente"} for r in regs])
+    _salvar(ler() + [{**r, "detectada": datetime.now(timezone.utc).isoformat(timespec="seconds"), "casa": CASA, "sem_preco": True, "resultado": "pendente", **({} if manda else {"so_anotado": True})} for r in regs])
     if manda:
         bot.enviar(cfg, msg, push=push)
     return True

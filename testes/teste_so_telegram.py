@@ -64,6 +64,20 @@ class SoTelegram(unittest.TestCase):
         self.assertIn("mínima 1.83", self.tg[0])
         self.assertIn("GREEN", self.tg[0])
 
+    def test_so_anotado_nao_vira_green_nem_red(self):
+        """O que foi só anotado para medir (os dois lados do total, por exemplo) nunca foi alerta: nada sai no grupo."""
+        r = {**aposta("basketball_nba", resultado="pendente"), "odd_minima": 1.86}
+        with mock.patch.object(aovivo.sem_preco.bot, "enviar", lambda *a, **k: None):
+            aovivo.sem_preco.enviar(CFG, [{**r, "evento_id": "k1-fim"}, {**r, "evento_id": "k1-fim", "selecao": "Under 214.5"}], [], manda=False)
+            aovivo.sem_preco.enviar(CFG, {**r, "evento_id": "k2", "mercado": "pontos_time"}, [], manda=False)
+            aovivo.sem_preco.enviar(CFG, {**r, "evento_id": "k3", "mercado": "pontos_time", "selecao": "B Over 108.5"}, [])
+        plan = [{**p, "resultado": "ganhou", "placar": "93 x 115"} for p in aovivo.sem_preco.ler()]
+        antigas = [{k: v for k, v in p.items() if k != "so_anotado"} for p in plan[:2]]       # gravadas antes da marca
+        with mock.patch.object(aovivo.sem_preco, "ler", lambda: plan + antigas):
+            self.assertEqual(aovivo.telegram_resultados(CFG), 1)
+        self.assertEqual((len(plan), len(self.tg)), (4, 1))
+        self.assertIn("B Over 108.5", self.tg[0])
+
     def test_sem_a_config_vai_para_a_planilha(self):
         aovivo.despachar({**CFG, "so_telegram": []}, [(aposta("basketball_nba"), [("nba", True)])], [])
         self.assertEqual((len(self.ler(self.av)), self.so.exists()), (1, False))

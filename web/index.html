@@ -168,7 +168,7 @@ async function comNba() {
   const lista = n => umArq(n).then(r => r.ok ? r.json() : []).catch(() => []);
   const [r, so, sem] = await Promise.all([umArq("planilha_aovivo"), lista("planilha_so_telegram"), lista("planilha_sem_preco")]);
   if (!r.ok) return r;
-  const time = sem.filter(p => p.mercado === "pontos_time" && p.esporte === "Basquete")
+  const time = sem.filter(p => p.mercado === "pontos_time" && p.esporte === "Basquete" && !p.so_anotado)
     .map(p => ({...p, odd: p.odd_minima, odd_minima: true, sem_odd: true, casa: "", ev: null, stake: 0, lucro: 0, lucro_unidade: 0, minuto: Math.floor(p.minuto)}));
   const tudo = [...await r.json(), ...so, ...time].sort((a, b) => new Date(a.detectada) - new Date(b.detectada));
   return new Response(JSON.stringify(tudo), {headers: {"Content-Type": "application/json"}});

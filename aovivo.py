@@ -2197,8 +2197,9 @@ def _aviso_resultado(ps, rotulo, maximo):
 
 
 def _sem_odd_enviados():
-    """Alertas sem a odd da casa (pontos de um time, canto limite): saíam no Telegram e nunca recebiam o green/red (visto em 31/12/2026). Só os daquele dia em diante, para não mandar os antigos de uma vez."""
-    return [p for p in sem_preco.ler() if p["detectada"] >= "2026-12-31T18:00"]
+    """Alertas sem a odd da casa (pontos de um time, canto limite): saíam no Telegram e nunca recebiam o green/red (visto em 31/12/2026). Só os daquele dia em diante, para não mandar os antigos de uma vez.
+    O que foi só anotado, para medir, nunca foi alerta e não tem resultado a avisar: na 1ª versão, 7 linhas dessas saíram no grupo (31/12/2026). No basquete só pontos de um time é enviado."""
+    return [p for p in sem_preco.ler() if p["detectada"] >= "2026-12-31T18:00" and not p.get("so_anotado") and (p["esporte"] != "Basquete" or p["mercado"] == "pontos_time")]
 
 
 def telegram_resultados(cfg):
