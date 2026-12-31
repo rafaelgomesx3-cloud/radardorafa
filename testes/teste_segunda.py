@@ -21,6 +21,7 @@ class Segunda(_VIVO[0]):
 
     def setUp(self):
         super().setUp()
+        self.cfg = {**self.cfg, "nba_segunda_chance": True}                    # desligada no config; aqui só para testar o código
         segunda._J.clear()
         self.addCleanup(segunda._J.clear)
         self.msgs = []

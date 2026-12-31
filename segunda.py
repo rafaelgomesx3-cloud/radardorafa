@@ -1,4 +1,6 @@
-"""SEGUNDA CHANCE do handicap da NBA (usuário, 30/12/2026: "pode programar a segunda chance"). O preço da casa anda rápido: muitas vezes o alerta chega e ela já não paga a mínima.
+"""DESLIGADA em 30/12/2026 (usuário: "tira essa segunda chance", "não existe apostar no mesmo mercado 2x"): uma aposta, um alerta. Não religar sem ele pedir.
+
+SEGUNDA CHANCE do handicap da NBA (usuário, 30/12/2026: "pode programar a segunda chance"). O preço da casa anda rápido: muitas vezes o alerta chega e ela já não paga a mínima.
 Se isso acontece e o valor volta para o MESMO time, sai outra mensagem, no máximo MAX por jogo contando a primeira, ESPERA segundos depois da anterior.
 Temporada 2025/26 (backtest/segunda_chance.py; só quem dá pontos; odd com 32 s, entrada até 48 s depois, com o placar da mensagem): só o 1º alerta, Unibet +1,5 un e
 Pinnacle +20,8; até 3, +6,4 (±10 de diferença) e +52,3 (±20), com o dobro de mensagens. No total de pontos não ajudou: fica de fora.
