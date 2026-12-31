@@ -1,7 +1,7 @@
 {
- "atualizado": "2026-12-31T09:01:08.431139+00:00",
+ "atualizado": "2026-12-31T15:01:13.610397+00:00",
  "demo": false,
- "eventos_analisados": 4,
+ "eventos_analisados": 11,
  "esportes": [],
  "apostas": [
   {
@@ -65,7 +65,10 @@
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [],
-    "escalacoes": [],
+    "escalacoes": [
+     "Al Kholood (titulares confirmados): Hamed Abdullah Yousef, Ramzi Solan, S. Cissé, Mansour Camara, S. Pinas, Abdulrahman Al Dosari, J. Buckley, Iker Kortajarena, Muhammad Sawan, J. Domingues, Coba",
+     "Al-Hazm (titulares confirmados): Ibrahim Zaid, Saud Al Rashed, Sultan Tanker, Abdulrahman Al-Dakheel, Ahmed Al Nakhli, Ahmed Al Shamrani, M. Konaté, A. Bah, A. Sayoud, Afimico Pululu, E. Acolatse"
+    ],
     "contexto_tabela": [
      "Al Kholood: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 0 pts do 7º",
      "Al-Hazm: 14º com 13 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona"
@@ -87,29 +90,161 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Média de escanteios de Al Kholood em casa: 4.4 (fonte alta)",
-      "Média de escanteios de Al Hazem fora: 5.5 (fonte alta)",
-      "Ambas equipes precisam de pontos: Al Kholood luta por vaga, Al Hazem luta contra rebaixamento (fonte alta)"
+      "Al Kholood tem média de 4.4 escanteios em casa (ESPN)",
+      "Al Hazem registra 5.5 escanteios fora (ESPN)",
+      "Al Kholood luta por vaga de promoção enquanto Al Hazem tenta fugir do rebaixamento (ESPN)"
      ],
-     "analise": "Al Kholood tem ligeira vantagem em casa e as médias de escanteios indicam cerca de 9,9 cantos por partida, ligeiramente abaixo de 10. O jogo é importante para ambos, o que pode gerar ritmo ofensivo, mas as estatísticas de cantos favorecem o Under. Não há desfalques relevantes nem fatores externos que alterem a expectativa.",
+     "analise": "Ambos os times apresentam boa produção de escanteios, mas a soma média (≈9.9) indica maior chance de ficar abaixo de 10. O jogo tem importância alta para os dois, sem desfalques confirmados, favorecendo as linhas de Under.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
       "diferenca_tecnica": "sem dado",
       "superior": "",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.02,
      "prob_final": 0.518,
      "veredito": "APOSTAR",
-     "odd_minima": 1.97,
-     "resumo": "Under 10 cantos a 2.02 tem EV +4,6% – aposta recomendada.",
+     "odd_minima": 0.0,
+     "resumo": "Under 10 escanteios a 2.02 tem EV +4.6% – aposta recomendada",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-31T14:17:15.821730+00:00",
+    "analisado_em": "2026-12-31T15:01:40.725162+00:00",
+    "com_escalacao": true
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x LA Clippers",
+   "inicio": "2026-12-31T20:00:00Z",
+   "casa": "Novibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718399",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "LA Clippers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 230.5",
+   "odd": 1.8696,
+   "odd_justa": 1.798,
+   "prob": 0.5563,
+   "ev": 0.04,
+   "stake": 115.01,
+   "stake_pct": 0.0115,
+   "unidades": 1.15,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 230.5": 2.02,
+     "Under 230.5": 1.8403
+    },
+    "prob_justa": {
+     "Over 230.5": 0.4758,
+     "Under 230.5": 0.5242
+    },
+    "melhores": {
+     "Over 230.5": {
+      "odd": 2.02,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 230.5": {
+      "odd": 1.8696,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 224.8,
+     "prob_over_perfil": 0.3688
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.02,
+   "analise": {
+    "p_mercado": 0.5242,
+    "p_modelo": null,
+    "p_final": 0.5242,
+    "ev_ajustado": -0.02,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (volta prevista: 2027-01-06)",
+     "Cleveland Cavaliers: Jaylon Tyson - Out (volta prevista: 2027-01-07)",
+     "Cleveland Cavaliers: Zack Austin - Out",
+     "Cleveland Cavaliers: Norchad Omier - Out",
+     "Cleveland Cavaliers: Ernest Udeh, Jr. - Out",
+     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
+     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
+     "LA Clippers: Darius Garland - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Nick Martinelli - Out",
+     "LA Clippers: Baba Miller - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Keaton Wagler - Questionable (volta prevista: 2026-12-31)"
+    ],
+    "basq_principais": [
+     "Cleveland Cavaliers: Donovan Mitchell (25.0 pontos), James Harden (19.2 pontos; 6.7 assistências), Jarrett Allen (8.4 rebotes)",
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 18 jogos): marca Q1 29.9 Q2 28.6 Q3 29.3 Q4 28.2 | sofre Q1 28.6 Q2 28.4 Q3 27.5 Q4 29.8 | melhor quarto Q3 (+1.8 de saldo), pior Q4 (-1.6) | 1º tempo 58.5 x 2º tempo 57.5 pts (liga: 56.3 x 55.7)",
+     "LA Clippers (fora, 16 jogos): marca Q1 26.1 Q2 26.4 Q3 26.6 Q4 25.3 | sofre Q1 26.6 Q2 26.6 Q3 31.9 Q4 29.2 | melhor quarto Q2 (-0.2 de saldo), pior Q3 (-5.3) | 1º tempo 52.6 x 2º tempo 51.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Cleveland Cavaliers, últimos 10: 5V, ritmo 100.2 (temporada 101.4), ataque 113.9 (113.8), defesa 116.5 (115.0) por 100 posses, eFG 56.5% (sofre 57.3%), total médio 230.8 pts",
+     "LA Clippers, últimos 10: 1V, ritmo 101.5 (temporada 100.9), ataque 104.6 (107.0), defesa 116.3 (114.5) por 100 posses, eFG 50.7% (sofre 55.9%), total médio 226.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Sports Illustrated] Darius Garland Returns to Cleveland: Reflecting on His Cavaliers Legacy",
+     "[média] [31/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Cavaliers Game",
+     "[média] [31/12 | Yahoo] Cavs' Old Friend Scheduled to Return to Cleveland On New Years Eve",
+     "[média] [30/12 | Yahoo Sports] Darius Garland could miss his return to Cleveland",
+     "[alta] [31/12 | ESPN] Clippers vs. Cavaliers (Dec 31, 2026) Odds and Spread",
+     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
+     "[alta] [28/12 | ESPN Brasil] Tyrese Maxey anota 39 pontos, e Philadelphia 76ers vence o LA Clippers; VEJA os melhores momentos"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland em dúvida para o jogo contra sua ex-equipe segundo Yahoo Sports [média]",
+      "Bradley Beal desfalque confirmado pelo lado dos Clippers [alta]"
+     ],
+     "analise": "O Cleveland Cavaliers recebe o LA Clippers em um confronto com linhas de totais em torno de 230 pontos. As defesas recentes de ambas as equipes têm apresentado fragilidades, mas as probabilidades combinadas das casas apontam EV negativo para todas as opções de Under analisadas. Sem margem de valor suficiente frente ao mercado eficiente da Pinnacle, a recomendação é de ficar fora.",
+     "desfalques": {
+      "Cleveland Cavaliers": [
+       "Nae'Qwan Tomlin"
+      ],
+      "LA Clippers": [
+       "Bradley Beal"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.8696,
+     "prob_final": 0.524,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.95,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-31T15:03:31.804961+00:00",
     "com_escalacao": false
    }
   },
@@ -173,7 +308,10 @@
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [],
-    "escalacoes": [],
+    "escalacoes": [
+     "Al Kholood (titulares confirmados): Hamed Abdullah Yousef, Ramzi Solan, S. Cissé, Mansour Camara, S. Pinas, Abdulrahman Al Dosari, J. Buckley, Iker Kortajarena, Muhammad Sawan, J. Domingues, Coba",
+     "Al-Hazm (titulares confirmados): Ibrahim Zaid, Saud Al Rashed, Sultan Tanker, Abdulrahman Al-Dakheel, Ahmed Al Nakhli, Ahmed Al Shamrani, M. Konaté, A. Bah, A. Sayoud, Afimico Pululu, E. Acolatse"
+    ],
     "contexto_tabela": [
      "Al Kholood: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 0 pts do 7º",
      "Al-Hazm: 14º com 13 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona"
@@ -195,30 +333,30 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Média de escanteios de Al Kholood em casa: 4.4 (fonte alta)",
-      "Média de escanteios de Al Hazem fora: 5.5 (fonte alta)",
-      "Ambas equipes precisam de pontos: Al Kholood luta por vaga, Al Hazem luta contra rebaixamento (fonte alta)"
+      "Al Kholood tem média de 4.4 escanteios em casa (ESPN)",
+      "Al Hazem registra 5.5 escanteios fora (ESPN)",
+      "Al Kholood luta por vaga de promoção enquanto Al Hazem tenta fugir do rebaixamento (ESPN)"
      ],
-     "analise": "Al Kholood tem ligeira vantagem em casa e as médias de escanteios indicam cerca de 9,9 cantos por partida, ligeiramente abaixo de 10. O jogo é importante para ambos, o que pode gerar ritmo ofensivo, mas as estatísticas de cantos favorecem o Under. Não há desfalques relevantes nem fatores externos que alterem a expectativa.",
+     "analise": "Ambos os times apresentam boa produção de escanteios, mas a soma média (≈9.9) indica maior chance de ficar abaixo de 10. O jogo tem importância alta para os dois, sem desfalques confirmados, favorecendo as linhas de Under.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
       "diferenca_tecnica": "sem dado",
       "superior": "",
-      "importancia": "media"
+      "importancia": "alta"
      },
      "odd_analisada": 2.25,
      "prob_final": 0.458,
      "veredito": "APOSTAR",
-     "odd_minima": 2.23,
-     "resumo": "Under 9.5 cantos a 2.25 tem EV +3,0% – aposta recomendada.",
+     "odd_minima": 0.0,
+     "resumo": "Under 9.5 escanteios a 2.25 tem EV +3.0% – aposta recomendada",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-31T14:17:15.821750+00:00",
-    "com_escalacao": false
+    "analisado_em": "2026-12-31T15:01:40.725181+00:00",
+    "com_escalacao": true
    }
   },
   {
@@ -301,29 +439,811 @@
     "noticias": [],
     "parecer": {
      "fatos_chave": [
-      "Al-Ittihad forte em casa (2.0 gols marcados e 1.25 sofridos) – ESPN [alta]",
-      "Al-Taawoun fraco fora (0.75 gols marcados) – ESPN [alta]",
-      "Al-Taawoon luta contra rebaixamento (12 pts, 16º) – ESPN [alta]"
+      "Al-Ittihad marca 2.0 gols por jogo em casa (ESPN)",
+      "Al-Taawun tem apenas 0.75 gols por jogo fora (ESPN)",
+      "Al-Taawun está na zona de rebaixamento, precisa de pontos (ESPN)"
      ],
-     "analise": "Al-Ittihad tem vantagem clara em casa, boa produção de gols e costuma marcar nos minutos finais, enquanto Al-Taawoon tem baixa ofensiva e precisa de ponto para sair da zona de queda. Não há desfalques relevantes nem mudanças táticas que alterem o cenário. O mercado já reflete a superioridade do mandante, resultando em probabilidade de 60% para a linha -0.25.",
+     "analise": "Al-Ittihad tem clara vantagem em casa e enfrenta um Al-Taawun vulnerável fora, além da urgência do adversário que pode não ser suficiente para impedir a vitória do mandante.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "sem dado",
+      "superior": "al-ittihad fc",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.72,
+     "prob_final": 0.62,
+     "veredito": "APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Al-Ittihad tem forte vantagem em casa contra Al-Taawun vulnerável fora; aposta no spread -0.25 com EV +6,6%.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-31T15:01:57.504201+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x LA Clippers",
+   "inicio": "2026-12-31T20:00:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718399",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "LA Clippers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 229.5",
+   "odd": 1.9259,
+   "odd_justa": 1.877,
+   "prob": 0.5326,
+   "ev": 0.0258,
+   "stake": 69.66,
+   "stake_pct": 0.007,
+   "unidades": 0.7,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 229.5": 1.9346,
+     "Under 229.5": 1.9346
+    },
+    "prob_justa": {
+     "Over 229.5": 0.5,
+     "Under 229.5": 0.5
+    },
+    "melhores": {
+     "Over 229.5": {
+      "odd": 1.9804,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 229.5": {
+      "odd": 1.9259,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 224.8,
+     "prob_over_perfil": 0.3912
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0371,
+   "analise": {
+    "p_mercado": 0.5,
+    "p_modelo": null,
+    "p_final": 0.5,
+    "ev_ajustado": -0.0371,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (volta prevista: 2027-01-06)",
+     "Cleveland Cavaliers: Jaylon Tyson - Out (volta prevista: 2027-01-07)",
+     "Cleveland Cavaliers: Zack Austin - Out",
+     "Cleveland Cavaliers: Norchad Omier - Out",
+     "Cleveland Cavaliers: Ernest Udeh, Jr. - Out",
+     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
+     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
+     "LA Clippers: Darius Garland - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Nick Martinelli - Out",
+     "LA Clippers: Baba Miller - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Keaton Wagler - Questionable (volta prevista: 2026-12-31)"
+    ],
+    "basq_principais": [
+     "Cleveland Cavaliers: Donovan Mitchell (25.0 pontos), James Harden (19.2 pontos; 6.7 assistências), Jarrett Allen (8.4 rebotes)",
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 18 jogos): marca Q1 29.9 Q2 28.6 Q3 29.3 Q4 28.2 | sofre Q1 28.6 Q2 28.4 Q3 27.5 Q4 29.8 | melhor quarto Q3 (+1.8 de saldo), pior Q4 (-1.6) | 1º tempo 58.5 x 2º tempo 57.5 pts (liga: 56.3 x 55.7)",
+     "LA Clippers (fora, 16 jogos): marca Q1 26.1 Q2 26.4 Q3 26.6 Q4 25.3 | sofre Q1 26.6 Q2 26.6 Q3 31.9 Q4 29.2 | melhor quarto Q2 (-0.2 de saldo), pior Q3 (-5.3) | 1º tempo 52.6 x 2º tempo 51.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Cleveland Cavaliers, últimos 10: 5V, ritmo 100.2 (temporada 101.4), ataque 113.9 (113.8), defesa 116.5 (115.0) por 100 posses, eFG 56.5% (sofre 57.3%), total médio 230.8 pts",
+     "LA Clippers, últimos 10: 1V, ritmo 101.5 (temporada 100.9), ataque 104.6 (107.0), defesa 116.3 (114.5) por 100 posses, eFG 50.7% (sofre 55.9%), total médio 226.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Sports Illustrated] Darius Garland Returns to Cleveland: Reflecting on His Cavaliers Legacy",
+     "[média] [31/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Cavaliers Game",
+     "[média] [31/12 | Yahoo] Cavs' Old Friend Scheduled to Return to Cleveland On New Years Eve",
+     "[média] [30/12 | Yahoo Sports] Darius Garland could miss his return to Cleveland",
+     "[alta] [31/12 | ESPN] Clippers vs. Cavaliers (Dec 31, 2026) Odds and Spread",
+     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
+     "[alta] [28/12 | ESPN Brasil] Tyrese Maxey anota 39 pontos, e Philadelphia 76ers vence o LA Clippers; VEJA os melhores momentos"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland em dúvida para o jogo contra sua ex-equipe segundo Yahoo Sports [média]",
+      "Bradley Beal desfalque confirmado pelo lado dos Clippers [alta]"
+     ],
+     "analise": "O Cleveland Cavaliers recebe o LA Clippers em um confronto com linhas de totais em torno de 230 pontos. As defesas recentes de ambas as equipes têm apresentado fragilidades, mas as probabilidades combinadas das casas apontam EV negativo para todas as opções de Under analisadas. Sem margem de valor suficiente frente ao mercado eficiente da Pinnacle, a recomendação é de ficar fora.",
+     "desfalques": {
+      "Cleveland Cavaliers": [
+       "Nae'Qwan Tomlin"
+      ],
+      "LA Clippers": [
+       "Bradley Beal"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.9259,
+     "prob_final": 0.5,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.05,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-31T15:03:31.804981+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Oklahoma City Thunder x Miami Heat",
+   "inicio": "2027-01-01T01:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718404",
+   "sport_key": "basketball_nba",
+   "casa_time": "Oklahoma City Thunder",
+   "fora_time": "Miami Heat",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 230.5",
+   "odd": 1.7874,
+   "odd_justa": 1.744,
+   "prob": 0.5733,
+   "ev": 0.0248,
+   "stake": 78.62,
+   "stake_pct": 0.0079,
+   "unidades": 0.79,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 230.5": 2.16,
+     "Under 230.5": 1.7353
+    },
+    "prob_justa": {
+     "Over 230.5": 0.4433,
+     "Under 230.5": 0.5567
+    },
+    "melhores": {
+     "Over 230.5": {
+      "odd": 2.15,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 230.5": {
+      "odd": 1.7874,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 225.7,
+     "prob_over_perfil": 0.3878
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.005,
+   "analise": {
+    "p_mercado": 0.5567,
+    "p_modelo": null,
+    "p_final": 0.5567,
+    "ev_ajustado": -0.005,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Oklahoma City Thunder: Cason Wallace - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Jalen Williams - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Chet Holmgren - Out (volta prevista: 2027-01-07)",
+     "Oklahoma City Thunder: Thomas Sorber - Out (volta prevista: 2027-01-31)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (volta prevista: 2027-10-01)",
+     "Miami Heat: Tre Donaldson - Out",
+     "Miami Heat: Vladislav Goldin - Out"
+    ],
+    "basq_principais": [
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)",
+     "Miami Heat: Giannis Antetokounmpo (27.2 pontos; 12.4 rebotes), Bam Adebayo (19.2 pontos), Davion Mitchell (8.7 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Oklahoma City Thunder (em casa, 14 jogos): marca Q1 28.8 Q2 27.0 Q3 30.6 Q4 27.6 | sofre Q1 26.6 Q2 26.3 Q3 27.9 Q4 27.6 | melhor quarto Q3 (+2.7 de saldo), pior Q4 (+0.0) | 1º tempo 55.8 x 2º tempo 58.3 pts (liga: 56.3 x 55.7)",
+     "Miami Heat (fora, 15 jogos): marca Q1 30.5 Q2 29.0 Q3 24.8 Q4 25.9 | sofre Q1 29.7 Q2 31.3 Q3 28.3 Q4 28.5 | melhor quarto Q1 (+0.7 de saldo), pior Q3 (-3.5) | 1º tempo 59.5 x 2º tempo 50.7 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Oklahoma City Thunder, últimos 10: 8V, ritmo 97.0 (temporada 99.9), ataque 119.1 (113.6), defesa 111.9 (110.3) por 100 posses, eFG 56.4% (sofre 53.0%), total médio 224.0 pts",
+     "Miami Heat, últimos 10: 5V, ritmo 102.2 (temporada 103.3), ataque 109.2 (113.0), defesa 115.9 (113.4) por 100 posses, eFG 54.0% (sofre 55.4%), total médio 230.0 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Yahoo Sports] What channel is Thunder vs Heat on TV tonight? Time, NBA schedule, injury report",
+     "[média] [30/12 | Yahoo] How To Watch Miami Heat At Oklahoma City Thunder, Lineups, Injuries, Betting Lines",
+     "[média] [30/12 | Sports Illustrated] OKC Thunder Announce Starting Lineup vs. Milwaukee Bucks",
+     "[média] [29/12 | Yahoo Sports] Oklahoma City Thunder Announce Injury Report vs. Milwaukee Bucks (Dec. 29)",
+     "[alta] [30/12 | Reuters] SGA scores 40 points, Thunder beat Bucks",
+     "[média] [30/12 | Yahoo Sports] Cooper Flagg Injury Update After Leaving Late in Mavericks' Win Over Miami Heat",
+     "[média] [29/12 | Yahoo Sports] Miami Heat-Dallas Mavericks Injury Report",
+     "[alta] [30/12 | Reuters] Cooper Flagg posts monster triple-double, Mavs roll past Heat",
+     "[alta] [30/12 | ge] Cooper Flagg consegue seu 2º triplo-duplo da carreira e comanda Mavericks na vitória contra Miami",
+     "[alta] [30/12 | The New York Times] Giannis and Heat ‘totally discombobulated’ in loss to Mavericks, their fourth in a row"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Oklahoma City Thunder com múltiplos desfalques importantes incluindo Chet Holmgren e Jalen Williams [alta, ESPN]",
+      "Miami Heat em sequência de quatro derrotas seguidas e desempenho recente abaixo da média [alta, The New York Times]"
+     ],
+     "analise": "O Oklahoma City Thunder apresenta desfalques importantes no garentel e rotação, mas mantém Shai Gilgeous-Alexander em grande fase. O Miami Heat vem de quatro derrotas consecutivas com problemas defensivos evidentes. A linha de totais em 230.5 reflete ritmos moderados recentes de ambas as equipes.",
+     "desfalques": {
+      "Oklahoma City Thunder": [
+       "Chet Holmgren",
+       "Jalen Williams",
+       "Ajay Mitchell"
+      ]
+     },
+     "desfalques_principais": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "oklahoma city thunder",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.7874,
+     "prob_final": 0.557,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.85,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-31T15:04:06.690204+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x LA Clippers",
+   "inicio": "2026-12-31T20:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718399",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "LA Clippers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 227.5",
+   "odd": 2.1,
+   "odd_justa": 2.054,
+   "prob": 0.4869,
+   "ev": 0.0226,
+   "stake": 51.29,
+   "stake_pct": 0.0051,
+   "unidades": 0.51,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 227.5": 1.7692,
+     "Under 227.5": 2.11
+    },
+    "prob_justa": {
+     "Over 227.5": 0.5456,
+     "Under 227.5": 0.4544
+    },
+    "melhores": {
+     "Over 227.5": {
+      "odd": 1.7812,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 227.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 224.8,
+     "prob_over_perfil": 0.437
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0459,
+   "analise": {
+    "p_mercado": 0.4544,
+    "p_modelo": null,
+    "p_final": 0.4544,
+    "ev_ajustado": -0.0459,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (volta prevista: 2027-01-06)",
+     "Cleveland Cavaliers: Jaylon Tyson - Out (volta prevista: 2027-01-07)",
+     "Cleveland Cavaliers: Zack Austin - Out",
+     "Cleveland Cavaliers: Norchad Omier - Out",
+     "Cleveland Cavaliers: Ernest Udeh, Jr. - Out",
+     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
+     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
+     "LA Clippers: Darius Garland - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Nick Martinelli - Out",
+     "LA Clippers: Baba Miller - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Keaton Wagler - Questionable (volta prevista: 2026-12-31)"
+    ],
+    "basq_principais": [
+     "Cleveland Cavaliers: Donovan Mitchell (25.0 pontos), James Harden (19.2 pontos; 6.7 assistências), Jarrett Allen (8.4 rebotes)",
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 18 jogos): marca Q1 29.9 Q2 28.6 Q3 29.3 Q4 28.2 | sofre Q1 28.6 Q2 28.4 Q3 27.5 Q4 29.8 | melhor quarto Q3 (+1.8 de saldo), pior Q4 (-1.6) | 1º tempo 58.5 x 2º tempo 57.5 pts (liga: 56.3 x 55.7)",
+     "LA Clippers (fora, 16 jogos): marca Q1 26.1 Q2 26.4 Q3 26.6 Q4 25.3 | sofre Q1 26.6 Q2 26.6 Q3 31.9 Q4 29.2 | melhor quarto Q2 (-0.2 de saldo), pior Q3 (-5.3) | 1º tempo 52.6 x 2º tempo 51.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Cleveland Cavaliers, últimos 10: 5V, ritmo 100.2 (temporada 101.4), ataque 113.9 (113.8), defesa 116.5 (115.0) por 100 posses, eFG 56.5% (sofre 57.3%), total médio 230.8 pts",
+     "LA Clippers, últimos 10: 1V, ritmo 101.5 (temporada 100.9), ataque 104.6 (107.0), defesa 116.3 (114.5) por 100 posses, eFG 50.7% (sofre 55.9%), total médio 226.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Sports Illustrated] Darius Garland Returns to Cleveland: Reflecting on His Cavaliers Legacy",
+     "[média] [31/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Cavaliers Game",
+     "[média] [31/12 | Yahoo] Cavs' Old Friend Scheduled to Return to Cleveland On New Years Eve",
+     "[média] [30/12 | Yahoo Sports] Darius Garland could miss his return to Cleveland",
+     "[alta] [31/12 | ESPN] Clippers vs. Cavaliers (Dec 31, 2026) Odds and Spread",
+     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
+     "[alta] [28/12 | ESPN Brasil] Tyrese Maxey anota 39 pontos, e Philadelphia 76ers vence o LA Clippers; VEJA os melhores momentos"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland em dúvida para o jogo contra sua ex-equipe segundo Yahoo Sports [média]",
+      "Bradley Beal desfalque confirmado pelo lado dos Clippers [alta]"
+     ],
+     "analise": "O Cleveland Cavaliers recebe o LA Clippers em um confronto com linhas de totais em torno de 230 pontos. As defesas recentes de ambas as equipes têm apresentado fragilidades, mas as probabilidades combinadas das casas apontam EV negativo para todas as opções de Under analisadas. Sem margem de valor suficiente frente ao mercado eficiente da Pinnacle, a recomendação é de ficar fora.",
+     "desfalques": {
+      "Cleveland Cavaliers": [
+       "Nae'Qwan Tomlin"
+      ],
+      "LA Clippers": [
+       "Bradley Beal"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.454,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.25,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-31T15:03:31.804989+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x LA Clippers",
+   "inicio": "2026-12-31T20:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718399",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "LA Clippers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 231.5",
+   "odd": 1.7692,
+   "odd_justa": 1.73,
+   "prob": 0.5779,
+   "ev": 0.0224,
+   "stake": 72.82,
+   "stake_pct": 0.0073,
+   "unidades": 0.73,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 231.5": 2.11,
+     "Under 231.5": 1.7692
+    },
+    "prob_justa": {
+     "Over 231.5": 0.4544,
+     "Under 231.5": 0.5456
+    },
+    "melhores": {
+     "Over 231.5": {
+      "odd": 2.12,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 231.5": {
+      "odd": 1.7692,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 224.8,
+     "prob_over_perfil": 0.3469
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0346,
+   "analise": {
+    "p_mercado": 0.5456,
+    "p_modelo": null,
+    "p_final": 0.5456,
+    "ev_ajustado": -0.0346,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (volta prevista: 2027-01-06)",
+     "Cleveland Cavaliers: Jaylon Tyson - Out (volta prevista: 2027-01-07)",
+     "Cleveland Cavaliers: Zack Austin - Out",
+     "Cleveland Cavaliers: Norchad Omier - Out",
+     "Cleveland Cavaliers: Ernest Udeh, Jr. - Out",
+     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
+     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
+     "LA Clippers: Darius Garland - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Nick Martinelli - Out",
+     "LA Clippers: Baba Miller - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Keaton Wagler - Questionable (volta prevista: 2026-12-31)"
+    ],
+    "basq_principais": [
+     "Cleveland Cavaliers: Donovan Mitchell (25.0 pontos), James Harden (19.2 pontos; 6.7 assistências), Jarrett Allen (8.4 rebotes)",
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 18 jogos): marca Q1 29.9 Q2 28.6 Q3 29.3 Q4 28.2 | sofre Q1 28.6 Q2 28.4 Q3 27.5 Q4 29.8 | melhor quarto Q3 (+1.8 de saldo), pior Q4 (-1.6) | 1º tempo 58.5 x 2º tempo 57.5 pts (liga: 56.3 x 55.7)",
+     "LA Clippers (fora, 16 jogos): marca Q1 26.1 Q2 26.4 Q3 26.6 Q4 25.3 | sofre Q1 26.6 Q2 26.6 Q3 31.9 Q4 29.2 | melhor quarto Q2 (-0.2 de saldo), pior Q3 (-5.3) | 1º tempo 52.6 x 2º tempo 51.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Cleveland Cavaliers, últimos 10: 5V, ritmo 100.2 (temporada 101.4), ataque 113.9 (113.8), defesa 116.5 (115.0) por 100 posses, eFG 56.5% (sofre 57.3%), total médio 230.8 pts",
+     "LA Clippers, últimos 10: 1V, ritmo 101.5 (temporada 100.9), ataque 104.6 (107.0), defesa 116.3 (114.5) por 100 posses, eFG 50.7% (sofre 55.9%), total médio 226.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Sports Illustrated] Darius Garland Returns to Cleveland: Reflecting on His Cavaliers Legacy",
+     "[média] [31/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Cavaliers Game",
+     "[média] [31/12 | Yahoo] Cavs' Old Friend Scheduled to Return to Cleveland On New Years Eve",
+     "[média] [30/12 | Yahoo Sports] Darius Garland could miss his return to Cleveland",
+     "[alta] [31/12 | ESPN] Clippers vs. Cavaliers (Dec 31, 2026) Odds and Spread",
+     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
+     "[alta] [28/12 | ESPN Brasil] Tyrese Maxey anota 39 pontos, e Philadelphia 76ers vence o LA Clippers; VEJA os melhores momentos"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland em dúvida para o jogo contra sua ex-equipe segundo Yahoo Sports [média]",
+      "Bradley Beal desfalque confirmado pelo lado dos Clippers [alta]"
+     ],
+     "analise": "O Cleveland Cavaliers recebe o LA Clippers em um confronto com linhas de totais em torno de 230 pontos. As defesas recentes de ambas as equipes têm apresentado fragilidades, mas as probabilidades combinadas das casas apontam EV negativo para todas as opções de Under analisadas. Sem margem de valor suficiente frente ao mercado eficiente da Pinnacle, a recomendação é de ficar fora.",
+     "desfalques": {
+      "Cleveland Cavaliers": [
+       "Nae'Qwan Tomlin"
+      ],
+      "LA Clippers": [
+       "Bradley Beal"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.7692,
+     "prob_final": 0.546,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.95,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-31T15:03:31.804975+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New Orleans Pelicans x Los Angeles Lakers",
+   "inicio": "2027-01-01T01:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718403",
+   "sport_key": "basketball_nba",
+   "casa_time": "New Orleans Pelicans",
+   "fora_time": "Los Angeles Lakers",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "New Orleans Pelicans +14.5",
+   "odd": 1.7092,
+   "odd_justa": 1.673,
+   "prob": 0.5976,
+   "ev": 0.0214,
+   "stake": 75.55,
+   "stake_pct": 0.0076,
+   "unidades": 0.76,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "New Orleans Pelicans +14.5": 1.625,
+     "Los Angeles Lakers -14.5": 2.38
+    },
+    "prob_justa": {
+     "New Orleans Pelicans +14.5": 0.5976,
+     "Los Angeles Lakers -14.5": 0.4024
+    },
+    "melhores": {
+     "New Orleans Pelicans +14.5": {
+      "odd": 1.7092,
+      "casa": "Unibet (Kambi)"
+     },
+     "Los Angeles Lakers -14.5": {
+      "odd": 2.28,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": 0.0214,
+   "ev_min_metodos": 0.0157,
+   "analise": {
+    "p_mercado": 0.5976,
+    "p_modelo": null,
+    "p_final": 0.5976,
+    "ev_ajustado": 0.0214,
+    "selo": "confirmada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "New Orleans Pelicans: Saddiq Bey - Day-To-Day (volta prevista: 2026-12-31)",
+     "New Orleans Pelicans: Michael Porter Jr. - Day-To-Day (volta prevista: 2026-12-31)",
+     "Los Angeles Lakers: Cameron Carr - Probable (volta prevista: 2026-12-31)",
+     "Los Angeles Lakers: Quentin Grimes - Available",
+     "Los Angeles Lakers: Adou Thiero - Available"
+    ],
+    "basq_principais": [
+     "New Orleans Pelicans: Zion Williamson (22.7 pontos), Jeremiah Fears (15.2 pontos; 5.2 assistências), Yves Missi (7.5 rebotes)",
+     "Los Angeles Lakers: Luka Doncic (36.0 pontos; 7.8 assistências), Austin Reaves (25.1 pontos), Walker Kessler (11.3 rebotes)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "New Orleans Pelicans (em casa, 19 jogos): marca Q1 27.5 Q2 27.8 Q3 27.9 Q4 26.8 | sofre Q1 29.3 Q2 27.7 Q3 28.0 Q4 30.6 | melhor quarto Q2 (+0.1 de saldo), pior Q4 (-3.8) | 1º tempo 55.3 x 2º tempo 54.7 pts (liga: 56.3 x 55.7)",
+     "Los Angeles Lakers (fora, 16 jogos): marca Q1 31.7 Q2 29.7 Q3 26.9 Q4 28.1 | sofre Q1 26.7 Q2 26.9 Q3 28.6 Q4 28.4 | melhor quarto Q1 (+5.0 de saldo), pior Q3 (-1.8) | 1º tempo 61.4 x 2º tempo 54.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "New Orleans Pelicans, últimos 10: 1V, ritmo 100.5 (temporada 102.0), ataque 103.1 (107.6), defesa 110.8 (114.0) por 100 posses, eFG 48.5% (sofre 54.2%), total médio 214.9 pts",
+     "Los Angeles Lakers, últimos 10: 7V, ritmo 100.7 (temporada 101.1), ataque 115.2 (115.3), defesa 113.2 (110.8) por 100 posses, eFG 56.2% (sofre 55.5%), total médio 230.0 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [30/12 | NBA.com] Pelicans vs. Pistons: Injury Report, Game Preview 12/30/2026",
+     "[média] [30/12 | Yahoo] Detroit Pistons Vs. New Orleans Pelicans Injury Report: Duren Available",
+     "[alta] [31/12 | NBA.com] Photos: Greivis Vasquez | 25 Seasons of Pelicans Basketball",
+     "[alta] [31/12 | NBA.com] New Orleans Pelicans vs Detroit Pistons Dec 30, 2026 Game Details",
+     "[alta] [31/12 | NBA.com] New Orleans Pelicans Best Plays vs. Detroit Pistons",
+     "[média] [31/12 | Yahoo Sports] Lakers release injury report for Thursday's game versus Pelicans",
+     "[média] [30/12 | Yahoo Sports] “That’s Dirty Man” – Lakers Fans Bash Alperen Sengun For Allegedly Targeting Luka Doncic’s Injury Right Quad",
+     "[alta] [31/12 | ESPN Brasil] Marcelinho Huertas relembra última temporada de Kobe nos Lakers e aponta maior diferença entre NBA e EuroLeague",
+     "[alta] [31/12 | ESPN] Los Angeles Lakers 2026-27 NBA Regular Season Stats",
+     "[alta] [30/12 | NBA.com] Houston Rockets Best Plays vs. Los Angeles Lakers"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Lakers marcam em média 116.4 pts fora vs 110.0 pts dos Pelicans em casa (NBA.com)",
+      "Pelicans têm Saddiq Bey e Michael Porter Jr. como Day‑To‑Day, não confirmados (ESPN)",
+      "Lakers apresentam ataque 115.2 e eFG 56.2% vs Pelicans 103.1 e eFG 48.5% (ESPN)"
+     ],
+     "analise": "Os Pelicans recebem +14.5 pontos contra um Lakers que costuma superar sua marca em casa em cerca de 6 pontos. Mesmo com dois jogadores em Day‑To‑Day, a diferença de eficiência favorece o Lakers, mas a margem do spread ainda gera alta probabilidade de cobertura. A probabilidade de mercado de 59.8% resulta em EV de +2.2% na odd 1.7092.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
       "diferenca_tecnica": "media",
-      "superior": "al-ittihad fc",
-      "importancia": "media"
+      "superior": "los angeles lakers",
+      "importancia": "sem dado"
      },
-     "odd_analisada": 1.72,
-     "prob_final": 0.6,
+     "odd_analisada": 1.7092,
+     "prob_final": 0.598,
      "veredito": "APOSTAR",
-     "odd_minima": 1.72,
-     "resumo": "Aposta recomendada: Al-Ittihad -0.25 (odd 1.72) com EV +3.2%.",
+     "odd_minima": 1.706,
+     "resumo": "Probabilidade de cobertura 59.8% (marginal), EV +2.2% – APOSTAR",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2026-12-31T15:03:50.227204+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Cleveland Cavaliers x LA Clippers",
+   "inicio": "2026-12-31T20:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718399",
+   "sport_key": "basketball_nba",
+   "casa_time": "Cleveland Cavaliers",
+   "fora_time": "LA Clippers",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 228.5",
+   "odd": 2.0,
+   "odd_justa": 1.959,
+   "prob": 0.5105,
+   "ev": 0.021,
+   "stake": 52.45,
+   "stake_pct": 0.0052,
+   "unidades": 0.52,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 228.5": 1.8475,
+     "Under 228.5": 2.01
+    },
+    "prob_justa": {
+     "Over 228.5": 0.5219,
+     "Under 228.5": 0.4781
+    },
+    "melhores": {
+     "Over 228.5": {
+      "odd": 1.8696,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 228.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 224.8,
+     "prob_over_perfil": 0.414
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0438,
+   "analise": {
+    "p_mercado": 0.4781,
+    "p_modelo": null,
+    "p_final": 0.4781,
+    "ev_ajustado": -0.0438,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Cleveland Cavaliers: Nae'Qwan Tomlin - Out (volta prevista: 2027-01-06)",
+     "Cleveland Cavaliers: Jaylon Tyson - Out (volta prevista: 2027-01-07)",
+     "Cleveland Cavaliers: Zack Austin - Out",
+     "Cleveland Cavaliers: Norchad Omier - Out",
+     "Cleveland Cavaliers: Ernest Udeh, Jr. - Out",
+     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
+     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
+     "LA Clippers: Darius Garland - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Nick Martinelli - Out",
+     "LA Clippers: Baba Miller - Questionable (volta prevista: 2026-12-31)",
+     "LA Clippers: Keaton Wagler - Questionable (volta prevista: 2026-12-31)"
+    ],
+    "basq_principais": [
+     "Cleveland Cavaliers: Donovan Mitchell (25.0 pontos), James Harden (19.2 pontos; 6.7 assistências), Jarrett Allen (8.4 rebotes)",
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Cleveland Cavaliers (em casa, 18 jogos): marca Q1 29.9 Q2 28.6 Q3 29.3 Q4 28.2 | sofre Q1 28.6 Q2 28.4 Q3 27.5 Q4 29.8 | melhor quarto Q3 (+1.8 de saldo), pior Q4 (-1.6) | 1º tempo 58.5 x 2º tempo 57.5 pts (liga: 56.3 x 55.7)",
+     "LA Clippers (fora, 16 jogos): marca Q1 26.1 Q2 26.4 Q3 26.6 Q4 25.3 | sofre Q1 26.6 Q2 26.6 Q3 31.9 Q4 29.2 | melhor quarto Q2 (-0.2 de saldo), pior Q3 (-5.3) | 1º tempo 52.6 x 2º tempo 51.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Cleveland Cavaliers, últimos 10: 5V, ritmo 100.2 (temporada 101.4), ataque 113.9 (113.8), defesa 116.5 (115.0) por 100 posses, eFG 56.5% (sofre 57.3%), total médio 230.8 pts",
+     "LA Clippers, últimos 10: 1V, ritmo 101.5 (temporada 100.9), ataque 104.6 (107.0), defesa 116.3 (114.5) por 100 posses, eFG 50.7% (sofre 55.9%), total médio 226.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Sports Illustrated] Darius Garland Returns to Cleveland: Reflecting on His Cavaliers Legacy",
+     "[média] [31/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Cavaliers Game",
+     "[média] [31/12 | Yahoo] Cavs' Old Friend Scheduled to Return to Cleveland On New Years Eve",
+     "[média] [30/12 | Yahoo Sports] Darius Garland could miss his return to Cleveland",
+     "[alta] [31/12 | ESPN] Clippers vs. Cavaliers (Dec 31, 2026) Odds and Spread",
+     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
+     "[alta] [28/12 | ESPN Brasil] Tyrese Maxey anota 39 pontos, e Philadelphia 76ers vence o LA Clippers; VEJA os melhores momentos"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Darius Garland em dúvida para o jogo contra sua ex-equipe segundo Yahoo Sports [média]",
+      "Bradley Beal desfalque confirmado pelo lado dos Clippers [alta]"
+     ],
+     "analise": "O Cleveland Cavaliers recebe o LA Clippers em um confronto com linhas de totais em torno de 230 pontos. As defesas recentes de ambas as equipes têm apresentado fragilidades, mas as probabilidades combinadas das casas apontam EV negativo para todas as opções de Under analisadas. Sem margem de valor suficiente frente ao mercado eficiente da Pinnacle, a recomendação é de ficar fora.",
+     "desfalques": {
+      "Cleveland Cavaliers": [
+       "Nae'Qwan Tomlin"
+      ],
+      "LA Clippers": [
+       "Bradley Beal"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 2.0,
+     "prob_final": 0.478,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.15,
+     "resumo": "sem valor nesta odd",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-31T14:17:31.897957+00:00",
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2026-12-31T15:03:31.804985+00:00",
     "com_escalacao": false
    }
   }
@@ -332,10 +1252,10 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-31T14:16:52.671189+00:00",
-  "revisao": true,
-  "analisadas": 3,
-  "confirmadas": 3,
-  "descartadas": 0
+  "rodou": "2026-12-31T15:01:13.619726+00:00",
+  "revisao": false,
+  "analisadas": 10,
+  "confirmadas": 4,
+  "descartadas": 6
  }
 }
