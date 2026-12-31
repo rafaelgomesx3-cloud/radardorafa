@@ -34,7 +34,7 @@ class Base(unittest.TestCase):
         n._ODDS.update(t=-1e9, jogos=[])
         el_vivo._ODDS.update(t=-1e9, jogos=[], resta=None)
         self.addCleanup(lambda: el_vivo._ODDS.update(t=-1e9, jogos=[], resta=None))
-        self.cfg = {**CFG, "nba_relogio_parado": 0}      # esperar o relógio parar tem teste próprio (teste_relogio_parado.py)
+        self.cfg = {**CFG, "nba_relogio_parado": 0, "nba_hcp_creditos": False}      # esperar o relógio parar tem teste próprio (teste_relogio_parado.py)
         fontes.ligar(self.cfg)
         self.addCleanup(lambda: [x.__setitem__(0, False) for x in (fontes.LIGADO, fontes.SO_PAGAS, fontes.PRE_NBA, fontes.EL_CREDITOS, fontes.NBA_CREDITOS, oddspapi.LIBERADO)])
         self.addCleanup(nba_pre.MODO.__setitem__, 0, None)
@@ -207,6 +207,69 @@ class Pre(Base):
         with self.assertRaises(coletor.EmDescanso):
             nba_pre.leitura("basketball_nba")
         self.assertEqual([x for x in self.papi if x != "fixtures"], ["pinnacle"])
+
+
+class HandicapComCredito(Vivo):
+    """Sem a PropLine, o handicap com a The Odds API, só com o relógio parado (usuário, 31/12/2026)."""
+    locals().update({t: None for t in dir(Vivo) if t.startswith("test")})      # os do total já rodam em Vivo
+    def setUp(self):
+        super().setUp()
+        self.cfg = {**self.cfg, "nba_relogio_parado": 30, "nba_hcp_creditos": True}
+        n._ODDS_H.update(t=-1e9, jogos=[])
+        n._HCP.update(t=-1e9, dia=None, pode=0, n=0)
+        self.parado, self.resta, self.hcp = 40, 48, 2.05
+        for m in (mock.patch.object(n.propline, "parado_ha", lambda i: self.parado), mock.patch.object(n, "_agora", lambda: datetime(2026, 12, 31, 23, tzinfo=timezone.utc)),
+                  mock.patch.object(n, "_centro", lambda cfg, e, merc, *a: 0.0 if merc == "totals" else 6.0), mock.patch.object(aovivo_nba, "fora_do_filtro", lambda *a: False)):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def api(self, cam, p):
+        fontes.cortar(f"{bot.API}{cam}")
+        self.pagas.append(p["markets"])
+        self.resta -= 1
+        agora = datetime.now(timezone.utc)
+        mk = [{"key": "spreads", "last_update": z(agora - timedelta(seconds=10)), "outcomes": [{"name": C, "point": -4.5, "price": self.hcp}, {"name": F, "point": 4.5, "price": 1.77}]}] if p["markets"] == "spreads" else []
+        return [{"id": "a", "commence_time": "2027-01-06T00:00:00Z", "home_team": C, "away_team": F, "bookmakers": [{"key": "unibet_nl", "markets": mk}]}], str(self.resta), "0"
+
+    def test_alerta_com_a_odd_da_casa_uma_vez(self):
+        (p, msg), = self.volta(20)
+        self.assertEqual((p["mercado"], p["selecao"], p["odd"], self.pagas), ("spreads", f"{C} -4.5", 2.05, ["spreads"]))
+        self.assertIn("Handicap", msg[1][0])
+        self.t += 100
+        self.assertEqual((self.volta(20), self.pagas), ([], ["spreads"]))                         # já saiu: nem pergunta
+
+    def test_so_com_o_relogio_parado(self):
+        self.parado = 14
+        self.assertEqual((self.volta(20), self.pagas), ([], []))
+
+    def test_uma_por_minuto_e_um_credito_para_todos(self):
+        self.hcp = 1.80
+        for _ in range(4):                    # voltas de 30 em 30 s
+            self.volta(20, 22)
+        self.assertEqual(self.pagas, ["spreads"] * 2)
+
+    def test_deixa_os_creditos_do_total(self):
+        self.hcp, guarda = 1.80, el_vivo.RESERVA + n.guardar()
+        self.resta = guarda + 4               # último dia do mês: gasta tudo o que não é do total
+        for _ in range(20):
+            self.volta(20)
+            self.t += 60
+        self.assertEqual(self.resta, guarda)
+
+    def test_divide_pelos_dias_que_faltam(self):
+        self.hcp, el_vivo._ODDS["resta"] = 1.80, 300
+        self.resta = 300
+        with mock.patch.object(n, "_agora", lambda: datetime(2027, 1, 12, 23, tzinfo=timezone.utc)):
+            pode = (300 - el_vivo.RESERVA - n.guardar()) // 20
+            for _ in range(20):
+                self.volta(20)
+                self.t += 60
+        self.assertEqual((len(self.pagas), pode > 3), (pode, True))
+
+    def test_com_a_propline_nao_gasta(self):
+        with mock.patch.object(n.propline, "ativa", lambda: True), mock.patch.object(n.cota_propline, "nba", lambda *a: (55, 20)), mock.patch.object(n.propline, "casas", lambda *a, **k: []):
+            self.volta(20)
+        self.assertEqual(self.pagas, [])
 
 
 class MinimoDoTotal(Vivo):

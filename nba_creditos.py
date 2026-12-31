@@ -12,6 +12,7 @@ com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco
 Os créditos do mês são primeiro da NBA: a EuroLeague (el_vivo.py) para quando só resta a parte guardada aqui."""
 import calendar
 import math
+import time
 from datetime import datetime, timezone
 
 import aovivo_nba
@@ -35,6 +36,8 @@ MARCAS, DURA = (36, 39, 42), 1.5     # minuto de jogo em que lê, e até quando 
 HANDICAP, PONTOS, RETA = (6, 44.02), (24, 44.02), 35
 JOGOS_DIA = 7.5                     # média da temporada: 1.230 jogos em uns 165 dias
 _ODDS = {"t": -1e9, "jogos": []}
+_ODDS_H = {"t": -1e9, "jogos": []}   # a do handicap: cada mercado é uma consulta
+_HCP = {"t": -1e9, "dia": None, "pode": 0, "n": 0}
 _LIDAS = {}                         # (jogo, marca) -> leituras feitas
 _FIM = set()
 _LOG = set()
@@ -102,7 +105,7 @@ def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, 
     lados, pre = (("over", "Over"), ("under", "Under")) if tot else (("home", casa), ("away", fora)), None if tot else _pre(e)
     def todas():
         if livre or credito:         # nenhum dos dois = só a bet365 (so_bet365)
-            yield from el_vivo.precos(casa, fora, credito, _ODDS, SK, merc, NOME, reserva, vale, livre)
+            yield from el_vivo.precos(casa, fora, credito, _ODDS if tot else _ODDS_H, SK, merc, NOME, reserva, vale, livre)
         yield from fonte365.precos(cfg, SK, e["id"], casa, fora, merc, dec, max((x[0] for x in ops), default=-1) if vistas else None, so is not None, not livre and not credito)   # por último: depende das outras
 
     for nome, g in todas():
@@ -272,6 +275,28 @@ def so_bet365(cfg, e, dec, pc, pf, avisados):
     return al if al and not segurar(cfg, al, e, pc, pf, "totals", avisados) else None
 
 
+def hcp_creditos(cfg, e, dec, pc, pf, avisados):
+    """PropLine sem cota ou fora do ar: o handicap com os créditos da The Odds API (usuário, 31/12/2026: "usa a the odds api"). Antes ficava parado até as 21h.
+    Só pergunta com o relógio parado há 30 s: antes disso o alerta de handicap não pode sair (segurar). 1 crédito traz todos os jogos; uma consulta por minuto, no máximo.
+    Os créditos do total (guardar) não entram; o resto é dividido pelos dias até renovar, e no último dia do mês vai tudo."""
+    pede = cfg.get("nba_relogio_parado", 0)
+    if not cfg.get("nba_hcp_creditos", False) or propline.parado_ha(e["id"]) < pede:
+        return None
+    t, d, reserva, resta = time.monotonic(), _agora().date(), el_vivo.RESERVA + guardar(), el_vivo._ODDS["resta"]
+    if t - _ODDS_H["t"] >= el_vivo.VALE_ODDS:        # a cópia de 20 s serve aos outros jogos sem gastar
+        if resta is not None and _HCP["dia"] != d:
+            _HCP.update(dia=d, n=0, pode=max(0, resta - reserva) // (calendar.monthrange(d.year, d.month)[1] - d.day + 1))
+        if t - _HCP["t"] < 60 or resta is not None and _HCP["n"] >= _HCP["pode"]:
+            return None
+        _HCP.update(t=t, n=_HCP["n"] + (resta is not None))
+    pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
+    al = com_preco(cfg, e, dec, pc, pf, pts, reserva, livre=False, merc="spreads")[0] if pts else None
+    if not al or segurar(cfg, al, e, pc, pf, "spreads", avisados):
+        return None
+    al = confirmar(cfg, al, e, dec, pc, pf, "spreads", True, False, avisados)
+    return al if al and not segurar(cfg, al, e, pc, pf, "spreads", avisados) else None
+
+
 def checar(cfg, avisados, por_jogo=None):
     """Uma volta do monitor: [(aposta, mensagem)]. Com a PropLine, lê a cada volta: handicap o jogo todo, total dos 24 aos 44 min (o Under só desde os 36), pontos de um time dos 36 aos 44.
     Sem ela, só o total, nas MARCAS, com os créditos grátis."""
@@ -301,6 +326,11 @@ def checar(cfg, avisados, por_jogo=None):
         if (por_jogo or {}).get(i, 0) >= int(cfg.get("basquete_max_jogo", 2)) or i in _FIM or not HANDICAP[0] - .02 <= dec <= HANDICAP[1]:
             continue
         reta, m = PONTOS[0] - .02 <= dec <= PONTOS[1], next((m for m in MARCAS if m - .02 <= dec <= m + DURA), None)
+        if not livre and f"nba|{i}|hcp" not in avisados:
+            al = hcp_creditos(cfg, e, dec, pc, pf, avisados)
+            if al:
+                avisados.append(f"nba|{i}|hcp")
+                out.append(al)
         if not livre and (m is None or _LIDAS.get((i, m), 0) >= (2 if m == MARCAS[-1] else 1)):      # fora da marca, ou marca já lida
             pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf) if reta else None
             if pts:
