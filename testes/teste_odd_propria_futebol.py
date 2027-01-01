@@ -7,7 +7,7 @@ import aovivo
 import odd_propria
 import teste_favorito_atras as base  # o módulo, para não repetir os testes dele aqui
 
-CFG, MORNO = base.CFG, base.MORNO
+CFG, MORNO = dict(base.CFG, futebol_under_vivo=True), base.MORNO   # o under ao vivo está desligado no ar; a regra dele segue testada
 
 FORTE = dict(MORNO, chutes_c=4, chutes_f=0, gol_c=2)
 
@@ -50,7 +50,7 @@ class OddPropriaFutebol(unittest.TestCase):
 
     def under(self, **k):
         """Jogo morno, 1 a 0 aos 58', chance de Over 2.5 de 55% antes do jogo."""
-        a = self.rodar(**{"mom": MORNO, "kambi": 1.5, "mais": {1.5: {"Over": 1.42, "Under": 3.5}, 2.5: {"Over": 2.7, "Under": 1.72}}, **k})
+        a = self.rodar(**{"cfg": CFG, "mom": MORNO, "kambi": 1.5, "mais": {1.5: {"Over": 1.42, "Under": 3.5}, 2.5: {"Over": 2.7, "Under": 1.72}}, **k})
         return [x for x, _ in a if x["selecao"].startswith("Under")]
 
     def test_under_sem_a_pinnacle(self):
@@ -71,6 +71,27 @@ class OddPropriaFutebol(unittest.TestCase):
             return [x["selecao"] for x, _ in a], t.q
         self.assertEqual(ver(dict(CFG, under_propria=False)), (["Under 1.5"], []))                    # antes: alertava
         self.assertEqual(ver(CFG), ([], [("Under 1.5", "under pela Pinnacle: agora vale a nossa conta")]))
+
+    def test_under_desligado_ao_vivo(self):
+        """Pedido do usuário, 01/01/2027: under no futebol só no pré-jogo. Nem a nossa conta, nem a Pinnacle, nem a última porta; o over e o basquete seguem."""
+        ar = dict(CFG, futebol_under_vivo=False)
+        self.assertIs(base.CFG.get("futebol_under_vivo"), False)                               # é o que está no ar
+        self.assertEqual(self.under(cfg=ar), [])
+        for propria in (True, False):
+            t = base.FavoritoAtras()
+            a = t.rodar(odd=2.4, placar=(1, 0), pin=(2.25, 1.70), kambi=1.92, mom=MORNO, cfg=dict(ar, under_propria=propria))
+            self.assertEqual(([x["selecao"] for x, _ in a], t.q), ([], []))
+        self.assertEqual([x["selecao"] for x, _ in self.rodar(cfg=ar)], ["Over 1.5"])
+
+    def test_ultima_porta(self):
+        vistos = []
+        def para(cfg, al):
+            vistos.extend((x["esporte"], x["selecao"]) for x, _ in al)
+            raise StopIteration
+        al = [({"esporte": e, "selecao": s}, []) for e, s in (("Futebol", "Under 2.5"), ("Futebol", "Arsenal Under 4.5"), ("Futebol", "Over 2.5"), ("Basquete", "Under 210.5"))]
+        with mock.patch.object(aovivo.odd_alta, "separar", para), self.assertRaises(StopIteration):
+            aovivo.despachar(dict(CFG, futebol_under_vivo=False), al, [])
+        self.assertEqual(vistos, [("Futebol", "Over 2.5"), ("Basquete", "Under 210.5")])
 
     def test_mista_mais_exigente_que_a_nossa(self):
         self.assertLess(odd_propria.mista(.6, 1.87, 1.87) * 1.87 - 1, .6 * 1.87 - 1)

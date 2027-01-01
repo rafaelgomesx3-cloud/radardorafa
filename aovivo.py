@@ -862,7 +862,7 @@ def checar(cfg, fav, avisados):
                 print(f"escanteios do time: {type(ex).__name__} {ex}", flush=True)
         if coletor._novas():  # sem Pinnacle ao vivo: gols pela nossa conta (_sem_pinnacle, _under_proprio e _limite_1t). A odd só é lida em jogo que pode alertar
             corre = (live.get("matchClock") or {}).get("running") is not False
-            if reto and corre and abs(gc - gf) <= 2 and _minuto_totais(cfg, minuto) and any(momento_ok(mom, "gols", l) for l in ("Over", "Under")):
+            if reto and corre and abs(gc - gf) <= 2 and _minuto_totais(cfg, minuto) and any(momento_ok(mom, "gols", l) for l in (("Over", "Under") if cfg.get("futebol_under_vivo", True) else ("Over",))):
                 try:
                     kambi_totais_ao_vivo(ev["id"])
                 except Exception as ex:
@@ -1028,6 +1028,8 @@ def checar(cfg, fav, avisados):
                     if abs(kp["Over"] - justa["Over"]) > cfg.get("aovivo_divergencia_max", 0.10):
                         continue  # um dos lados atrasado/suspenso
                     for lado, odd in k.items():
+                        if lado == "Under" and not cfg.get("futebol_under_vivo", True):
+                            continue  # under no futebol só no pré-jogo (pedido do usuário, 01/01/2027): nem alerta nem anota
                         if campo == "gols" and lado == "Over" and linha not in K15["gols"]:
                             continue
                         evp = justa[lado] * odd - 1
@@ -1495,7 +1497,7 @@ def _under_proprio(cfg, d, fav, avisados):
     under pode vir de outro lugar"). As travas do Under seguem: jogo morno agora, sem expulsão, até 1 gol de diferença e, dos 60' em diante, ninguém
     que precise do resultado empatando ou perdendo. Só jogo que esta volta já leu na Unibet: nenhuma consulta nova. Desligar: "under_propria": false."""
     out = []
-    if not cfg.get("under_propria", False):
+    if not cfg.get("under_propria", False) or not cfg.get("futebol_under_vivo", True):
         return out
     for e in d.get("events", []):
         ev, live = e.get("event", {}), e.get("liveData") or {}
@@ -2566,6 +2568,8 @@ def despachar(cfg, al, avisados):
     if not al:
         return []
     pedidas = [x[0] for x in al]
+    if not cfg.get("futebol_under_vivo", True):   # última porta: under no futebol só no pré-jogo (pedido do usuário, 01/01/2027)
+        al = [x for x in al if not (x[0].get("esporte") == "Futebol" and re.search(r"\bUnder\b", x[0]["selecao"]))]
     al, altas = odd_alta.separar(cfg, al)
     for linha, _ in altas:
         print(f"{odd_alta.FILTRO}, sem alerta: {linha['jogo']} {linha['selecao']} @ {linha['odd']}", flush=True)

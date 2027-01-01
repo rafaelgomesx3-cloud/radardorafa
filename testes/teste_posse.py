@@ -9,7 +9,7 @@ import aovivo
 import coletor
 import posse
 
-CFG = dict(json.load(open("config.json", encoding="utf-8")), escanteios_total_ao_vivo=True)  # mercado encerrado em 28/12/2026: aqui só serve de exemplo de quase entrada
+CFG = dict(json.load(open("config.json", encoding="utf-8")), escanteios_total_ao_vivo=True, futebol_under_vivo=True)  # desligados no ar (28/12/2026 e 01/01/2027): aqui só servem de exemplo de quase entrada
 ST = (datetime.now(timezone.utc) - timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
 CASA, FORA = "Arsenal", "Chelsea"
 
