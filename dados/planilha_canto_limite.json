@@ -332,14 +332,15 @@
   "boa": true,
   "ev_alto": true,
   "placar_alerta": "0 x 1",
-  "resultado": "pendente",
-  "lucro_unidade": 0.0,
+  "resultado": "perdeu",
+  "lucro_unidade": -1.0,
   "odd_origem": "atraso",
   "odd_lida": 1.8,
   "contexto": [
    "disputa de título",
    "times ofensivos"
   ],
-  "alertada": true
+  "alertada": true,
+  "cantos": 6
  }
 ]
