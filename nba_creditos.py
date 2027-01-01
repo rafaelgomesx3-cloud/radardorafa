@@ -303,6 +303,7 @@ def checar(cfg, avisados, por_jogo=None):
     import fontes
     import ponte
     out, vivos = [], []
+    cota_propline.renovar()
     try:
         fontes.pre_nba()             # o handicap da Pinnacle de antes do jogo, base da nossa conta
     except Exception as ex:

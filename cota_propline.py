@@ -18,10 +18,25 @@ FORA, FORA_MAX, RETA, RETA_MAX = 55, 240, 20, 60      # segundos entre consultas
 DEGRAUS = (((15, 15), (18, 18)), ((30, 15), (36, 18)), ((FORA, 15), (72, 18)))
 RAPIDO = DEGRAUS[0][0]
 _DITO = [None]
+_DIA = [None]                      # dia (UTC) da última volta
 
 
 def _agora():
     return datetime.now(timezone.utc)
+
+
+def renovar():
+    """Cota nova: esquece o saldo velho. Sem isto, um turno que zerava a PropLine antes das 21h seguia com "restam 1" até acabar e nunca mais perguntava (31/12/2026, Kings x Nets,
+    o 2º tempo inteiro sem ela). Nos créditos da The Odds API é igual na virada do mês. Dois minutos de folga para o relógio deles."""
+    d = (_agora() - timedelta(minutes=2)).date()
+    antes, _DIA[0] = _DIA[0], d
+    if antes is None or antes == d:
+        return
+    propline._EST.update(resta=None, ate=0.0)
+    if (antes.year, antes.month) != (d.year, d.month):
+        import el_vivo
+        el_vivo._ODDS["resta"] = None
+    print("cota nova da PropLine: saldo de ontem esquecido", flush=True)
 
 
 def virada(agora):

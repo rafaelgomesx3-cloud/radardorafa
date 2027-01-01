@@ -111,6 +111,28 @@ class NoMonitor(base.ComChave):
             self.assertEqual((self.pl, len(self.pagas), a["odd"]), ([], 1, 1.95))
             self.assertTrue(propline.ativa())                                  # para a EuroLeague ela segue ligada
 
+    def test_cota_nova_as_21h_volta_para_a_propline(self):
+        h, mes = [datetime(2026, 12, 30, 23, 50, tzinfo=timezone.utc)], el_vivo._ODDS["resta"]
+        self.addCleanup(lambda: (c._DIA.__setitem__(0, None), el_vivo._ODDS.update(resta=mes)))
+        c._DIA[0] = None
+        with mock.patch.object(c, "_agora", lambda: h[0]):
+            propline._EST["resta"], el_vivo._ODDS["resta"] = 1, 17
+            self.volta(42)
+            self.assertEqual((self.pl, propline._EST["resta"]), ([], 1))       # cota no fim: não pergunta
+            h[0] = datetime(2026, 12, 31, 0, 1, tzinfo=timezone.utc)
+            c.renovar()
+            self.assertEqual(propline._EST["resta"], 1)                        # folga de dois minutos
+            h[0] = datetime(2026, 12, 31, 0, 3, tzinfo=timezone.utc)
+            propline._EST["ate"] = time.monotonic() + 999
+            c.renovar()
+            self.assertTrue(propline.ativa())
+            self.assertEqual((propline._EST["resta"], el_vivo._ODDS["resta"] is None), (None, False))
+            self.volta(42)
+            self.assertEqual(len(self.pl), 1)
+            el_vivo._ODDS["resta"], h[0] = 17, datetime(2027, 1, 1, 0, 3, tzinfo=timezone.utc)
+            c.renovar()
+            self.assertIsNone(el_vivo._ODDS["resta"])                          # mês novo: créditos novos
+
     def test_com_folga_segue_na_propline(self):
         propline._EST["resta"] = 900
         self.assertEqual((len(self.volta(42)), len(self.pl), self.pagas), (1, 1, []))
