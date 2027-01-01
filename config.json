@@ -349,6 +349,9 @@
   "cantos_movi": true,
   "canto_confere_creditos": 10,
   "futebol_max_dia": 7,
+  "futebol_fim_semana": {"manha": 5, "tarde": 5, "noite": 3},
+  "futebol_meio_semana": {"tarde": 5, "noite": 3, "noite_desde": 17, "jogos_min": 8},
+  "futebol_vagas_liga": {"soccer_saudi_arabia_pro_league": 3},
   "linhas_max_por_aposta": 2,
   "linhas_max_mercados": ["spreads", "gols_time", "gols_1t", "spreads_1t"],
   "linhas_max_esportes": [

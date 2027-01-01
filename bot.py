@@ -655,24 +655,68 @@ def mais_fortes_basquete(plan, cfg, agora=None, rodada=None):
     return [p for p in plan if id(p) not in ids], {(p["evento_id"], p["mercado"], p["selecao"]) for p in cortar}
 
 
+def jogos_futebol_dia(dia):
+    """Quantos jogos das nossas ligas o robô conhece no dia (dados/favoritos.json), sem consulta."""
+    try:
+        return sum(bool(v.get("inicio")) and dia_br(v) == dia for v in json.loads((Path(__file__).resolve().parent / "dados" / "favoritos.json").read_text(encoding="utf-8")).values())
+    except (OSError, ValueError, AttributeError):
+        return 0
+
+
+def vagas_futebol(cfg, dia):
+    """({período: vagas}, hora em que começa a noite) do dia, ou (None, 18) = vale futebol_max_dia. Sábado e domingo: futebol_fim_semana.
+    Terça e quarta CHEIAS (usuário, 01/01/2027: "5 de tarde e 3 a noite"): futebol_meio_semana. Cheia = jogos_min jogos ou mais, as rodadas de Champions (9 por dia; as comuns têm até 5).
+    Elas jogam às 14h45 e às 17h de Brasília: ali a noite começa às 17h, senão as 3 vagas nunca seriam usadas. O que vier de manhã conta na tarde."""
+    semana, meio = datetime.fromisoformat(dia).weekday(), cfg.get("futebol_meio_semana")
+    if semana >= 5 and cfg.get("futebol_fim_semana"):
+        return cfg["futebol_fim_semana"], 18
+    if semana in (1, 2) and meio and jogos_futebol_dia(dia) >= meio["jogos_min"]:
+        return {"tarde": meio["tarde"], "noite": meio["noite"]}, meio["noite_desde"]
+    return None, 18
+
+
 def mais_fortes_futebol(plan, cfg, agora):
     """Futebol pré-jogo no modelo de 30/12/2026: futebol_max_dia apostas por dia, pelo EV. Só a registrada nesta rodada disputa vaga: a que já está no
-    site fica. De 20 a 28/12/2026 o dia mais cheio teve 7: o teto não teria cortado nenhuma. Devolve (plano, chaves cortadas)."""
+    site fica. De 20 a 28/12/2026 o dia mais cheio teve 7: o teto não teria cortado nenhuma. Devolve (plano, chaves cortadas).
+    Sábado e domingo (usuário, 01/01/2027: "5 de manhã, 5 de tarde e 3 à noite"): futebol_fim_semana = máximo por período, não meta. Vaga que sobra
+    fica vazia ("não passe pra tarde"). As que passam das 7 de sempre ficam marcadas (alem_das_7), para medir separado.
+    Liga Saudita (usuário, 01/01/2027: "até 3 tips pre live da arábia, com as regras atuais"): vagas próprias por dia (futebol_vagas_liga), não usa as das outras."""
     import fontes
     if not fontes.LIGADO[0] or not cfg.get("futebol_max_dia"):
         return plan, set()
-    fut = [p for p in plan if p.get("esporte") == "Futebol"]
     nova = lambda p: p["resultado"] == "pendente" and p.get("registrada") == agora.isoformat()
-    dia, fora = {}, []
+    proprias = cfg.get("futebol_vagas_liga") or {}
+    fut = [p for p in plan if p.get("esporte") == "Futebol"]
+    comum, dia, usadas, fora = int(cfg["futebol_max_dia"]), {}, {}, []
+    regra = {d: vagas_futebol(cfg, d) for d in {dia_br(p) for p in fut}}
+
+    def periodo(p):
+        h, (vagas, noite) = (datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) - timedelta(hours=3)).hour, regra[dia_br(p)]
+        return "noite" if h >= noite else "manha" if h < 12 and "manha" in (vagas or ()) else "tarde"
+
+    def entra(p):
+        d = dia_br(p)
+        if p.get("sport_key") in proprias:
+            usadas[d, p["sport_key"]] = usadas.get((d, p["sport_key"]), 0) + 1
+            return
+        dia[d] = dia.get(d, 0) + 1
+        usadas[d, periodo(p)] = usadas.get((d, periodo(p)), 0) + 1
+        if nova(p) and dia[d] > comum:
+            p["alem_das_7"] = True
     for p in sorted(fut, key=lambda p: (nova(p), -(p.get("ev_ajustado") or p["ev"]))):
         d = dia_br(p)
-        if nova(p) and dia.get(d, 0) >= int(cfg["futebol_max_dia"]):
+        vagas = regra[d][0]
+        if not nova(p):
+            entra(p)
+        elif p.get("sport_key") in proprias:
+            (fora.append if usadas.get((d, p["sport_key"]), 0) >= proprias[p["sport_key"]] else entra)(p)
+        elif usadas.get((d, periodo(p)), 0) >= vagas[periodo(p)] if vagas else dia.get(d, 0) >= comum:
             fora.append(p)
         else:
-            dia[d] = dia.get(d, 0) + 1
+            entra(p)
     if fora:
         anotar_cortadas(fora, "vagas do dia")
-        print(f"Futebol: {len(fora)} aposta(s) além das {cfg['futebol_max_dia']} do dia, só anotada(s)")
+        print(f"Futebol: {len(fora)} aposta(s) além das vagas do dia, só anotada(s)")
     ids = {id(p) for p in fora}
     return [p for p in plan if id(p) not in ids], {(p["evento_id"], p["mercado"], p["selecao"]) for p in fora}
 

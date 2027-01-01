@@ -163,6 +163,46 @@ class Resto(unittest.TestCase):
         self.assertEqual({k[0] for k in fora}, {10, 11})
 
 
+    def test_fim_de_semana_por_periodo(self):
+        """5 de manhã, 5 à tarde e 3 à noite no sábado e no domingo; a vaga que sobra fica vazia (usuário, 01/01/2027)."""
+        agora, cfg = datetime.now(timezone.utc), {"futebol_max_dia": 7, "futebol_fim_semana": {"manha": 5, "tarde": 5, "noite": 3}, "futebol_meio_semana": {"tarde": 5, "noite": 3, "noite_desde": 17, "jogos_min": 8}}
+        horas = {"manha": "12:00", "tarde": "17:00", "noite": "23:00"}
+
+        def roda(dia, **n):
+            plan = [{"esporte": "Futebol", "evento_id": f"{k}{i}", "mercado": "totals", "selecao": "Over 2.5", "inicio": f"2027-01-{dia}T{h}:00Z", "resultado": "pendente", "ev": (50 - i) / 1000 + b,
+                     "registrada": agora.isoformat()} for k, h, b in (("manha", horas["manha"], 0), ("tarde", horas["tarde"], .1), ("noite", horas["noite"], 0)) for i in range(n.get(k, 0))]
+            fica, _ = bot.mais_fortes_futebol(plan, cfg, agora)
+            return [sum(p["evento_id"].startswith(k) for p in fica) for k in ("manha", "tarde", "noite")], sum(bool(p.get("alem_das_7")) for p in fica)
+        self.addCleanup(fontes.LIGADO.__setitem__, 0, False)
+        fontes.LIGADO[0] = True
+        cheia = [True]
+        with mock.patch.object(bot, "anotar_cortadas", lambda ps, m: None), mock.patch.object(bot, "jogos_futebol_dia", lambda d: 9 if cheia[0] else 4):
+            self.assertEqual(roda("02", manha=8, tarde=26, noite=6), ([5, 5, 3], 6))      # a tarde, com valor maior, não toma as vagas das outras
+            self.assertEqual(roda("02", manha=2, tarde=26), ([2, 5, 0], 0))               # sem jogo à noite, as 3 não passam para a tarde
+            self.assertEqual(roda("03", manha=1, tarde=3), ([1, 3, 0], 0))                # não completa com nada
+            self.assertEqual(roda("04", tarde=10), ([0, 7, 0], 0))                        # segunda: as 7 de sempre
+            horas.update(tarde="17:45", noite="20:00")                                    # Champions: 14h45 e 17h de Brasília
+            self.assertEqual([roda(d, tarde=9, noite=9)[0] for d in ("19", "20", "21")], [[0, 5, 3], [0, 5, 3], [0, 7, 0]])     # terça, quarta e quinta
+            self.assertEqual(roda("19", manha=4, tarde=3)[0], [2, 3, 0])                  # a manhã conta na tarde
+            cheia[0] = False
+            self.assertEqual(roda("19", tarde=9, noite=9)[0], [0, 7, 0])                  # terça comum: as 7 de sempre
+
+
+    def test_arabia_tem_3_vagas_proprias(self):
+        """Até 3 por dia, sem usar as vagas das outras ligas (usuário, 01/01/2027). A que já está no site conta e fica."""
+        agora, sa = datetime.now(timezone.utc), "soccer_saudi_arabia_pro_league"
+        ap = lambda i, ev, sk, reg=None: {"esporte": "Futebol", "sport_key": sk, "evento_id": i, "mercado": "totals", "selecao": "Over 2.5", "inicio": "2027-01-04T13:00:00Z", "resultado": "pendente", "ev": ev,
+                                          "registrada": reg or agora.isoformat()}
+        plan = [ap(i, .03, "soccer_epl") for i in range(8)] + [ap("sa1", .05, sa), ap("sa2", .02, sa), ap("sa3", .04, sa), ap("antes", .02, sa, "antes")]
+        self.addCleanup(fontes.LIGADO.__setitem__, 0, False)
+        fontes.LIGADO[0] = True
+        with mock.patch.object(bot, "anotar_cortadas", lambda ps, m: None):
+            fica, fora = bot.mais_fortes_futebol(plan, {"futebol_max_dia": 7, "futebol_vagas_liga": {sa: 3}}, agora)
+        self.assertEqual([p["evento_id"] for p in fica], [*range(7), "sa1", "sa3", "antes"])
+        self.assertEqual({k[0] for k in fora}, {7, "sa2"})
+        self.assertFalse(any(p.get("alem_das_7") for p in fica))
+
+
 class Minimo(unittest.TestCase):
     def test_sobe_dos_34_em_diante(self):
         cfg = {"el_gatilho_ev": .03, "el_gatilho_ev_fim": .05}
