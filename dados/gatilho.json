@@ -120,15 +120,24 @@
  },
  "2027-01-01": {
   "chave grátis": {
-   "lidas": 443,
+   "lidas": 573,
    "leria": {
     "primeira leitura": 13,
-    "segurança (1 por minuto)": 152,
-    "gol ou vermelho": 12,
-    "minuto do canto limite": 107
+    "segurança (1 por minuto)": 198,
+    "gol ou vermelho": 13,
+    "minuto do canto limite": 139
    },
-   "alertas": 1,
-   "em risco": []
+   "alertas": 3,
+   "em risco": [
+    {
+     "jogo": "Birmingham x Portsmouth",
+     "tipo": "Gols",
+     "selecao": "Under 2.5",
+     "odd": 2.625,
+     "minuto": 29,
+     "detectada": "2027-01-01T15:29:18.848626+00:00"
+    }
+   ]
   }
  }
 }
