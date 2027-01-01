@@ -495,8 +495,9 @@
    "poupadas": 0,
    "nba_frente": {
     "até 5 s": 9,
-    "até 1 s": 730,
-    "até 2 s": 4
+    "até 1 s": 782,
+    "até 2 s": 4,
+    "até 3 s": 1
    },
    "alertas": {
     "Basquete, sem Pinnacle": 2,
@@ -504,13 +505,13 @@
    }
   },
   "balldontlie": {
-   "ok": 2097,
+   "ok": 2134,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "PropLine": {
-   "ok": 298,
+   "ok": 299,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -522,25 +523,31 @@
    "poupadas": 0
   },
   "API-Football": {
-   "ok": 1925,
+   "ok": 1926,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "fixtures": 1244,
+    "fixtures": 1245,
     "odds": 130,
     "odds/live": 547,
     "standings": 4
    }
   },
   "EuroLeague (site oficial)": {
-   "ok": 7,
+   "ok": 8,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "MoviOdds (cantos)": {
    "ok": 100,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "MoviOdds": {
+   "ok": 1,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
