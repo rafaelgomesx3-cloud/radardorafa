@@ -775,6 +775,18 @@ def chave_fech(p):
     return f"{p.get('evento_id')}|{p['mercado']}|{p['selecao']}"
 
 
+FECH_PRECO_MAX = 60                       # minutos antes do jogo: preço mais velho que isto não é fechamento
+FECH_FONTE_NOVA = "2026-12-29T12"         # desde aqui o futebol vem da API-Football, que relê as odds a cada ~4 h
+
+
+def fechamento_vale(p, f):
+    """O preço guardado é mesmo de perto do jogo? No futebol desde 29/12/2026 só se a hora da fonte provar: sem ela o "fechamento" repetia o preço do alerta
+    (10 de 24 iguais, contra 4 de 60 antes) e o CLV virava cópia do valor anotado."""
+    if p.get("esporte") != "Futebol" or "preco_min" not in f and f.get("capturada", "") < FECH_FONTE_NOVA:
+        return True
+    return f.get("preco_min") is not None and f["preco_min"] <= FECH_PRECO_MAX
+
+
 def aplicar_fechamento(plan):
     """CLV: compara a odd anotada com a odd justa da Pinnacle no fechamento (capturada pelo monitor ao vivo ~10 min
     antes do jogo). clv = odd anotada / odd justa de fechamento - 1. CLV positivo de forma consistente é o melhor sinal,
@@ -789,7 +801,12 @@ def aplicar_fechamento(plan):
         pass
     for p in plan:
         f = fech.get(chave_fech(p))
-        if f and f.get("odd_justa"):
+        if f and not fechamento_vale(p, f):
+            for k in ("odd_fech", "clv", "fech_min_antes", "clv_estimado"):
+                p.pop(k, None)
+            p["fech_velho"] = True
+        elif f and f.get("odd_justa"):
+            p.pop("fech_velho", None)
             p["odd_fech"] = f["odd_justa"]
             p["clv"] = round(p["odd"] / f["odd_justa"] - 1, 4)
             p["fech_min_antes"] = f.get("min_antes")

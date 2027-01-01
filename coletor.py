@@ -1341,6 +1341,17 @@ def prob_fechamento(p, pj):
     return _shin({"Over": lados["over"], "Under": lados["under"]})[lado_ou]
 
 
+def _idade_preco(pj, ini):
+    """Quantos minutos antes do jogo a fonte leu este preço (futebol, API-Football). Medido em 01/01/2027: ela só relê a cada ~4 h, e a captura a 1 minuto do
+    jogo trazia preço de horas antes. Sem a hora (Pinnacle direta, basquete), nada é anotado."""
+    if "em" not in pj:
+        return {}
+    try:
+        return {"preco_min": round((ini - datetime.fromisoformat(pj["em"].replace("Z", "+00:00"))).total_seconds() / 60)}
+    except (AttributeError, TypeError, ValueError):
+        return {"preco_min": None}
+
+
 def fechamento(apostas):
     """Odd justa da Pinnacle agora (perto do início) para cada aposta: {chave: {odd_justa, prob, capturada, min_antes}}."""
     from analista import casar
@@ -1385,7 +1396,7 @@ def fechamento(apostas):
         if pr and 0 < pr < 1:
             out[bot.chave_fech(p)] = {"odd_justa": round(1 / pr, 3), "prob": round(pr, 4), "capturada": agora.isoformat(timespec="seconds"),
                                       "min_antes": round((ini - agora).total_seconds() / 60),
-                                      **({"linha_ref": ref} if ref is not None else {})}
+                                      **({"linha_ref": ref} if ref is not None else {}), **_idade_preco(pj, ini)}
     return out
 
 

@@ -182,6 +182,9 @@ def _placar(i):
     return f and (f["goals"]["home"], f["goals"]["away"])
 
 
+PRECO_EM = {}     # jogo -> hora em que a fonte leu as odds de antes do jogo (ela só relê a cada ~4 h): o CLV precisa saber
+
+
 def _proximos(sk):
     t = _agora()
     out = []
@@ -200,6 +203,7 @@ def _pre(sk):
             r = _copia(("pré", sk, d), VALE["pre"], lambda f=f, d=d: api_futebol.pegar("odds", league=f["league"]["id"], season=f["league"]["season"], date=d))
             cantos_pre.anotar(sk, r, times={j["fixture"]["id"]: [j["teams"]["home"]["name"], j["teams"]["away"]["name"]] for j in agenda(d)})
             out.update({x["fixture"]["id"]: ponte.pre_futebol(x) for x in r})
+            PRECO_EM.update({x["fixture"]["id"]: x.get("update") for x in r})
     return out
 
 
@@ -211,7 +215,7 @@ def pinnacle(liga_id):
     if sk not in ponte.LIGAS.values():
         raise coletor.EmDescanso("sem fonte da Pinnacle para esta liga")
     pre = _pre(sk)
-    return {e["id"]: {"casa": e["homeName"], "fora": e["awayName"], "inicio": e["start"], **pre[e["id"]][0]} for e in _proximos(sk) if (pre.get(e["id"]) or (None,))[0]}
+    return {e["id"]: {"casa": e["homeName"], "fora": e["awayName"], "inicio": e["start"], "em": PRECO_EM.get(e["id"]), **pre[e["id"]][0]} for e in _proximos(sk) if (pre.get(e["id"]) or (None,))[0]}
 
 
 def coerente(l, ls, pin):
