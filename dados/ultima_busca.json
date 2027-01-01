@@ -1,7 +1,7 @@
 {
  "atualizado": "2027-01-01T15:00:51.845840+00:00",
  "demo": false,
- "eventos_analisados": 9,
+ "eventos_analisados": 12,
  "esportes": [],
  "apostas": [
   {
@@ -54,37 +54,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0618,
    "analise": {
     "p_mercado": 0.6344,
     "p_modelo": null,
     "p_final": 0.6344,
     "ev_ajustado": 0.071,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -110,8 +85,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807486+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0618
   },
   {
    "esporte": "Futebol",
@@ -163,37 +162,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0665,
    "analise": {
     "p_mercado": 0.5,
     "p_modelo": null,
     "p_final": 0.5,
     "ev_ajustado": 0.0665,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -219,8 +193,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807500+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0665
   },
   {
    "esporte": "Futebol",
@@ -272,37 +270,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0519,
    "analise": {
     "p_mercado": 0.6366,
     "p_modelo": null,
     "p_final": 0.6366,
     "ev_ajustado": 0.0631,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -328,8 +301,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807505+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0519
   },
   {
    "esporte": "Futebol",
@@ -381,37 +378,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0487,
    "analise": {
     "p_mercado": 0.373,
     "p_modelo": null,
     "p_final": 0.373,
     "ev_ajustado": 0.0558,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -437,8 +409,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807509+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0487
   },
   {
    "esporte": "Futebol",
@@ -490,37 +486,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0484,
    "analise": {
     "p_mercado": 0.4266,
     "p_modelo": null,
     "p_final": 0.4266,
     "ev_ajustado": 0.0514,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -546,8 +517,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807512+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0484
   },
   {
    "esporte": "Futebol",
@@ -599,37 +594,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0312,
    "analise": {
     "p_mercado": 0.6723,
     "p_modelo": null,
     "p_final": 0.6723,
     "ev_ajustado": 0.0402,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -655,8 +625,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807516+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0312
   },
   {
    "esporte": "Futebol",
@@ -708,37 +702,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0365,
    "analise": {
     "p_mercado": 0.5232,
     "p_modelo": null,
     "p_final": 0.5232,
     "ev_ajustado": 0.0382,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -764,8 +733,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807519+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0365
   },
   {
    "esporte": "Basquete",
@@ -824,43 +817,6 @@
     "p_final": 0.5456,
     "ev_ajustado": 0.0372,
     "selo": "confirmada",
-    "fonte": "balldontlie",
-    "lesoes": [
-     "Toronto Raptors: Trayce Jackson-Davis - Out (volta prevista: 2027-01-05)",
-     "Toronto Raptors: Kawhi Leonard - Out (volta prevista: 2027-02-26)",
-     "Toronto Raptors: Scottie Barnes - Out (volta prevista: 2027-01-05)",
-     "Toronto Raptors: Immanuel Quickley - Questionable (volta prevista: 2027-01-01)",
-     "Toronto Raptors: Jakob Poeltl - Questionable (volta prevista: 2027-01-01)",
-     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
-     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
-     "LA Clippers: Baba Miller - Day-To-Day (volta prevista: 2027-01-01)"
-    ],
-    "basq_principais": [
-     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.7 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.3 rebotes)",
-     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
-    ],
-    "contexto_tabela": [],
-    "basq_quartos": [
-     "Toronto Raptors (em casa, 17 jogos): marca Q1 29.6 Q2 26.3 Q3 29.9 Q4 24.6 | sofre Q1 25.9 Q2 27.5 Q3 26.5 Q4 25.3 | melhor quarto Q1 (+3.7 de saldo), pior Q2 (-1.2) | 1º tempo 55.9 x 2º tempo 54.5 pts (liga: 56.3 x 55.7)",
-     "LA Clippers (fora, 17 jogos): marca Q1 26.0 Q2 27.2 Q3 26.4 Q4 26.1 | sofre Q1 27.1 Q2 26.8 Q3 32.2 Q4 29.5 | melhor quarto Q2 (+0.4 de saldo), pior Q3 (-5.8) | 1º tempo 53.2 x 2º tempo 52.4 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Toronto Raptors, últimos 10: 4V, ritmo 98.7 (temporada 99.3), ataque 104.9 (110.8), defesa 110.3 (111.4) por 100 posses, eFG 47.5% (sofre 56.2%), total médio 212.5 pts",
-     "LA Clippers, últimos 10: 1V, ritmo 101.1 (temporada 100.9), ataque 105.9 (107.4), defesa 117.5 (115.0) por 100 posses, eFG 51.4% (sofre 56.5%), total médio 228.2 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[média] [01/01 | Sports Illustrated] Raptors vs. Clippers: Ingram and Dick Return to Toronto",
-     "[média] [30/12 | Yahoo Sports] Injury Report: Washington Wizards vs. Toronto Raptors",
-     "[média] [28/12 | Sports Illustrated] Scottie Barnes Injury Return Timeline Rests On How Raptors Finish 2026",
-     "[alta] [01/01 | NBA.com] Toronto Raptors vs New York Knicks Feb 4, 2027 Game Summary",
-     "[alta] [31/12 | NBA.com] Toronto Raptors vs Indiana Pacers Feb 28, 2027 Game Summary",
-     "[alta] [31/12 | ESPN Brasil] Clippers x Cavaliers (31 de dez, 2026) Ao vivo",
-     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
-     "[alta] [29/12 | ESPN Brasil] Spurs 118-99 Clippers (2 de abr, 2026) Placar final",
-     "[alta] [29/12 | ESPN Brasil] Cavaliers 135-123 Clippers (31 de dez, 2026) Placar final"
-    ],
     "parecer": {
      "fatos_chave": [
       "Scottie Barnes (líder em pontos do Toronto com 28.0) está confirmado fora; Quickley e Poeltl constam como dúvidas [alta]",
@@ -900,7 +856,43 @@
     },
     "ia": "Gemini (gemini-3.6-flash)",
     "analisado_em": "2027-01-01T15:02:21.468722+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "lesoes": [
+     "Toronto Raptors: Trayce Jackson-Davis - Out (volta prevista: 2027-01-05)",
+     "Toronto Raptors: Kawhi Leonard - Out (volta prevista: 2027-02-26)",
+     "Toronto Raptors: Scottie Barnes - Out (volta prevista: 2027-01-05)",
+     "Toronto Raptors: Immanuel Quickley - Questionable (volta prevista: 2027-01-01)",
+     "Toronto Raptors: Jakob Poeltl - Questionable (volta prevista: 2027-01-01)",
+     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
+     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
+     "LA Clippers: Baba Miller - Day-To-Day (volta prevista: 2027-01-01)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [01/01 | Sports Illustrated] Raptors vs. Clippers: Ingram and Dick Return to Toronto",
+     "[média] [30/12 | Yahoo Sports] Injury Report: Washington Wizards vs. Toronto Raptors",
+     "[média] [28/12 | Sports Illustrated] Scottie Barnes Injury Return Timeline Rests On How Raptors Finish 2026",
+     "[alta] [01/01 | NBA.com] Toronto Raptors vs New York Knicks Feb 4, 2027 Game Summary",
+     "[alta] [31/12 | NBA.com] Toronto Raptors vs Indiana Pacers Feb 28, 2027 Game Summary",
+     "[alta] [31/12 | ESPN Brasil] Clippers x Cavaliers (31 de dez, 2026) Ao vivo",
+     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
+     "[alta] [29/12 | ESPN Brasil] Spurs 118-99 Clippers (2 de abr, 2026) Placar final",
+     "[alta] [29/12 | ESPN Brasil] Cavaliers 135-123 Clippers (31 de dez, 2026) Placar final"
+    ],
+    "basq_principais": [
+     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.7 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.3 rebotes)",
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Toronto Raptors (em casa, 17 jogos): marca Q1 29.6 Q2 26.3 Q3 29.9 Q4 24.6 | sofre Q1 25.9 Q2 27.5 Q3 26.5 Q4 25.3 | melhor quarto Q1 (+3.7 de saldo), pior Q2 (-1.2) | 1º tempo 55.9 x 2º tempo 54.5 pts (liga: 56.3 x 55.7)",
+     "LA Clippers (fora, 17 jogos): marca Q1 26.0 Q2 27.2 Q3 26.4 Q4 26.1 | sofre Q1 27.1 Q2 26.8 Q3 32.2 Q4 29.5 | melhor quarto Q2 (+0.4 de saldo), pior Q3 (-5.8) | 1º tempo 53.2 x 2º tempo 52.4 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Toronto Raptors, últimos 10: 4V, ritmo 98.7 (temporada 99.3), ataque 104.9 (110.8), defesa 110.3 (111.4) por 100 posses, eFG 47.5% (sofre 56.2%), total médio 212.5 pts",
+     "LA Clippers, últimos 10: 1V, ritmo 101.1 (temporada 100.9), ataque 105.9 (107.4), defesa 117.5 (115.0) por 100 posses, eFG 51.4% (sofre 56.5%), total médio 228.2 pts"
+    ]
    }
   },
   {
@@ -959,37 +951,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0274,
    "analise": {
     "p_mercado": 0.4321,
     "p_modelo": null,
     "p_final": 0.4321,
     "ev_ajustado": 0.0369,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -1015,8 +982,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807523+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0274
   },
   {
    "esporte": "Futebol",
@@ -1073,37 +1064,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0116,
    "analise": {
     "p_mercado": 0.558,
     "p_modelo": null,
     "p_final": 0.558,
     "ev_ajustado": 0.0268,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -1129,8 +1095,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807526+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0116
   },
   {
    "esporte": "Futebol",
@@ -1181,37 +1171,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0211,
    "analise": {
     "p_mercado": 0.4242,
     "p_modelo": null,
     "p_final": 0.4242,
     "ev_ajustado": 0.0267,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -1237,8 +1202,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807529+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0211
   },
   {
    "esporte": "Basquete",
@@ -1297,46 +1286,6 @@
     "p_final": 0.5491,
     "ev_ajustado": 0.0266,
     "selo": "confirmada",
-    "fonte": "balldontlie",
-    "lesoes": [
-     "Houston Rockets: Tari Eason - Questionable (volta prevista: 2027-01-01)",
-     "Houston Rockets: Julian Phillips - Out (volta prevista: 2027-01-02)",
-     "Dallas Mavericks: Dereck Lively II - Out (volta prevista: 2027-01-04)",
-     "Dallas Mavericks: Jett Howard - Out (volta prevista: 2027-01-04)",
-     "Dallas Mavericks: P.J. Washington - Out (volta prevista: 2027-01-04)",
-     "Dallas Mavericks: Kyrie Irving - Out (volta prevista: 2027-01-02)",
-     "Dallas Mavericks: Tobi Lawal - Out (volta prevista: 2027-01-02)",
-     "Dallas Mavericks: Cooper Flagg - Doubtful (volta prevista: 2027-01-01)",
-     "Dallas Mavericks: Daniel Gafford - Doubtful (volta prevista: 2027-01-01)",
-     "Dallas Mavericks: Caleb Martin - Doubtful (volta prevista: 2027-01-01)"
-    ],
-    "basq_principais": [
-     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
-     "Dallas Mavericks: Cooper Flagg (27.6 pontos; 8.2 assistências; 6.9 rebotes), Kyrie Irving (19.4 pontos)"
-    ],
-    "contexto_tabela": [],
-    "basq_quartos": [
-     "Houston Rockets (em casa, 17 jogos): marca Q1 30.4 Q2 29.8 Q3 27.8 Q4 28.4 | sofre Q1 26.9 Q2 24.5 Q3 27.5 Q4 28.6 | melhor quarto Q2 (+5.3 de saldo), pior Q4 (-0.2) | 1º tempo 60.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)",
-     "Dallas Mavericks (fora, 14 jogos): marca Q1 28.5 Q2 27.0 Q3 29.3 Q4 28.5 | sofre Q1 28.8 Q2 30.8 Q3 30.4 Q4 26.2 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-3.8) | 1º tempo 55.5 x 2º tempo 57.8 pts (liga: 56.3 x 55.7)"
-    ],
-    "base_stats": [
-     "Houston Rockets, últimos 10: 4V, ritmo 101.4 (temporada 100.0), ataque 112.8 (117.2), defesa 110.1 (109.9) por 100 posses, eFG 53.0% (sofre 53.0%), total médio 226.1 pts",
-     "Dallas Mavericks, últimos 10: 8V, ritmo 98.0 (temporada 100.4), ataque 123.2 (114.0), defesa 112.4 (111.0) por 100 posses, eFG 58.3% (sofre 54.5%), total médio 230.8 pts"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | NBA.com] Mavericks-Rockets preview: Flagg avoided major injury in scary collision | Dallas Mavericks",
-     "[média] [01/01 | Yahoo Sports] Mavericks Announce Cooper Flagg's Injury Status for Rockets Game",
-     "[média] [31/12 | Yahoo Sports] More concerning injury updates come amid Cooper Flagg’s status vs. Rockets",
-     "[média] [31/12 | Yahoo] Warriors share immediate Brandin Podziemski injury update after leaving Rockets game",
-     "[média] [31/12 | Sports Illustrated] Rockets make call on Sengun, rest Durant at Golden State Warriors: Preview, Starters, Injuries, How to Watch",
-     "[média] [31/12 | Yahoo Sports] Mavericks Make Kyrie Irving Announcement Amid Cooper Flagg Injury Concern",
-     "[média] [31/12 | Yahoo Sports] Mavericks’ Kyrie Irving gets injury update after Cooper Flagg news",
-     "[média] [31/12 | Yahoo Sports] Mavericks Get Concerning Cooper Flagg Injury Update After Historic Night",
-     "[média] [30/12 | Yahoo Sports] Cooper Flagg Concerning Injury: What’s The Best And Worst Case Scenarios on Mavericks Star?",
-     "[média] [29/12 | Yahoo Sports] Kyrie Irving Headlines Dallas Mavericks Injury Report vs. Heat"
-    ],
     "parecer": {
      "fatos_chave": [
       "Mavericks com 4 titulares principais fora (Irving, Washington, Lively II, Howard) – ESPN lesões [alta]",
@@ -1373,7 +1322,46 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:02:39.344959+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "lesoes": [
+     "Houston Rockets: Tari Eason - Questionable (volta prevista: 2027-01-01)",
+     "Houston Rockets: Julian Phillips - Out (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Dereck Lively II - Out (volta prevista: 2027-01-04)",
+     "Dallas Mavericks: Jett Howard - Out (volta prevista: 2027-01-04)",
+     "Dallas Mavericks: P.J. Washington - Out (volta prevista: 2027-01-04)",
+     "Dallas Mavericks: Kyrie Irving - Out (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Tobi Lawal - Out (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Cooper Flagg - Doubtful (volta prevista: 2027-01-01)",
+     "Dallas Mavericks: Daniel Gafford - Doubtful (volta prevista: 2027-01-01)",
+     "Dallas Mavericks: Caleb Martin - Doubtful (volta prevista: 2027-01-01)"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | NBA.com] Mavericks-Rockets preview: Flagg avoided major injury in scary collision | Dallas Mavericks",
+     "[média] [01/01 | Yahoo Sports] Mavericks Announce Cooper Flagg's Injury Status for Rockets Game",
+     "[média] [31/12 | Yahoo Sports] More concerning injury updates come amid Cooper Flagg’s status vs. Rockets",
+     "[média] [31/12 | Yahoo] Warriors share immediate Brandin Podziemski injury update after leaving Rockets game",
+     "[média] [31/12 | Sports Illustrated] Rockets make call on Sengun, rest Durant at Golden State Warriors: Preview, Starters, Injuries, How to Watch",
+     "[média] [31/12 | Yahoo Sports] Mavericks Make Kyrie Irving Announcement Amid Cooper Flagg Injury Concern",
+     "[média] [31/12 | Yahoo Sports] Mavericks’ Kyrie Irving gets injury update after Cooper Flagg news",
+     "[média] [31/12 | Yahoo Sports] Mavericks Get Concerning Cooper Flagg Injury Update After Historic Night",
+     "[média] [30/12 | Yahoo Sports] Cooper Flagg Concerning Injury: What’s The Best And Worst Case Scenarios on Mavericks Star?",
+     "[média] [29/12 | Yahoo Sports] Kyrie Irving Headlines Dallas Mavericks Injury Report vs. Heat"
+    ],
+    "basq_principais": [
+     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
+     "Dallas Mavericks: Cooper Flagg (27.6 pontos; 8.2 assistências; 6.9 rebotes), Kyrie Irving (19.4 pontos)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Houston Rockets (em casa, 17 jogos): marca Q1 30.4 Q2 29.8 Q3 27.8 Q4 28.4 | sofre Q1 26.9 Q2 24.5 Q3 27.5 Q4 28.6 | melhor quarto Q2 (+5.3 de saldo), pior Q4 (-0.2) | 1º tempo 60.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)",
+     "Dallas Mavericks (fora, 14 jogos): marca Q1 28.5 Q2 27.0 Q3 29.3 Q4 28.5 | sofre Q1 28.8 Q2 30.8 Q3 30.4 Q4 26.2 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-3.8) | 1º tempo 55.5 x 2º tempo 57.8 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Houston Rockets, últimos 10: 4V, ritmo 101.4 (temporada 100.0), ataque 112.8 (117.2), defesa 110.1 (109.9) por 100 posses, eFG 53.0% (sofre 53.0%), total médio 226.1 pts",
+     "Dallas Mavericks, últimos 10: 8V, ritmo 98.0 (temporada 100.4), ataque 123.2 (114.0), defesa 112.4 (111.0) por 100 posses, eFG 58.3% (sofre 54.5%), total médio 230.8 pts"
+    ]
    }
   },
   {
@@ -1425,53 +1413,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0111,
    "analise": {
     "p_mercado": 0.3016,
     "p_modelo": 0.4042,
     "p_final": 0.3324,
     "ev_ajustado": 0.13,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Burnley: B. Amos - Out (Inactive)",
-     "Burnley: M. Obafemi - Out (Inactive)",
-     "Burnley: S. Sambo - Out (Inactive)",
-     "Burnley: R. Hatate - Out (Inactive)",
-     "Sheffield Utd: T. Chong - Out (Inactive)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Burnley: 22º com 20 pts (rodada 24/46) - na zona de rebaixamento, 1 pts para sair",
-     "Sheffield Utd: 9º com 36 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
-    ],
-    "mando": [
-     "Burnley em casa (12 jogos): 1.25 gols feitos e 1.50 sofridos por jogo (no geral 1.33 x 1.88) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)",
-     "Sheffield United fora de casa (12 jogos): 1.42 gols feitos e 1.58 sofridos por jogo (no geral 1.50 x 1.17) | saiu atrás 9x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 17%) | 18% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Adam Herczeg (9 jogos na temporada): 24.1 faltas, 4.0 cartões e 3.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.5, chutes 14.0x13.8, no gol 3.8x5.2, escanteios 5.1x4.9, faltas 10.9x11.0, posse 52%",
-     "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.9x11.7, no gol 3.9x3.8, escanteios 4.4x5.4, faltas 10.0x12.0, posse 47%"
-    ],
-    "xg": [
-     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
-     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Burnley v Sheffield United: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
-     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
-     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
-     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
-     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
-     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
-    ],
     "parecer": {
      "fatos_chave": [
       "Médias de gols por jogo baixas (Burnley 1.2/1.5, Sheffield 1.3/1.7) – fonte alta",
@@ -1507,8 +1454,48 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:02:59.368590+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Burnley: B. Amos - Out (Inactive)",
+     "Burnley: M. Obafemi - Out (Inactive)",
+     "Burnley: S. Sambo - Out (Inactive)",
+     "Burnley: R. Hatate - Out (Inactive)",
+     "Sheffield Utd: T. Chong - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
+     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Burnley v Sheffield United: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
+     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
+     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
+     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
+     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
+     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
+    ],
+    "contexto_tabela": [
+     "Burnley: 22º com 20 pts (rodada 24/46) - na zona de rebaixamento, 1 pts para sair",
+     "Sheffield Utd: 9º com 36 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
+    ],
+    "mando": [
+     "Burnley em casa (12 jogos): 1.25 gols feitos e 1.50 sofridos por jogo (no geral 1.33 x 1.88) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)",
+     "Sheffield United fora de casa (12 jogos): 1.42 gols feitos e 1.58 sofridos por jogo (no geral 1.50 x 1.17) | saiu atrás 9x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 17%) | 18% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Adam Herczeg (9 jogos na temporada): 24.1 faltas, 4.0 cartões e 3.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.5, chutes 14.0x13.8, no gol 3.8x5.2, escanteios 5.1x4.9, faltas 10.9x11.0, posse 52%",
+     "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.9x11.7, no gol 3.9x3.8, escanteios 4.4x5.4, faltas 10.0x12.0, posse 47%"
+    ]
+   },
+   "ev_min_metodos": 0.0111
   },
   {
    "esporte": "Futebol",
@@ -1560,37 +1547,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0102,
    "analise": {
     "p_mercado": 0.3301,
     "p_modelo": null,
     "p_final": 0.3301,
     "ev_ajustado": 0.0233,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
-     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
-    ],
-    "mando": [
-     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
-     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
@@ -1616,8 +1578,32 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:01:24.807532+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ]
+   },
+   "ev_min_metodos": 0.0102
   },
   {
    "esporte": "Futebol",
@@ -1669,53 +1655,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.018,
    "analise": {
     "p_mercado": 0.5433,
     "p_modelo": null,
     "p_final": 0.5433,
     "ev_ajustado": 0.0201,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Burnley: B. Amos - Out (Inactive)",
-     "Burnley: M. Obafemi - Out (Inactive)",
-     "Burnley: S. Sambo - Out (Inactive)",
-     "Burnley: R. Hatate - Out (Inactive)",
-     "Sheffield Utd: T. Chong - Out (Inactive)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Burnley: 22º com 20 pts (rodada 24/46) - na zona de rebaixamento, 1 pts para sair",
-     "Sheffield Utd: 9º com 36 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
-    ],
-    "mando": [
-     "Burnley em casa (12 jogos): 1.25 gols feitos e 1.50 sofridos por jogo (no geral 1.33 x 1.88) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)",
-     "Sheffield United fora de casa (12 jogos): 1.42 gols feitos e 1.58 sofridos por jogo (no geral 1.50 x 1.17) | saiu atrás 9x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 17%) | 18% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Adam Herczeg (9 jogos na temporada): 24.1 faltas, 4.0 cartões e 3.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.5, chutes 14.0x13.8, no gol 3.8x5.2, escanteios 5.1x4.9, faltas 10.9x11.0, posse 52%",
-     "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.9x11.7, no gol 3.9x3.8, escanteios 4.4x5.4, faltas 10.0x12.0, posse 47%"
-    ],
-    "xg": [
-     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
-     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Burnley v Sheffield United: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
-     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
-     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
-     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
-     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
-     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
-    ],
     "parecer": {
      "fatos_chave": [
       "Médias de gols por jogo baixas (Burnley 1.2/1.5, Sheffield 1.3/1.7) – fonte alta",
@@ -1751,16 +1696,56 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T15:02:59.368604+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Burnley: B. Amos - Out (Inactive)",
+     "Burnley: M. Obafemi - Out (Inactive)",
+     "Burnley: S. Sambo - Out (Inactive)",
+     "Burnley: R. Hatate - Out (Inactive)",
+     "Sheffield Utd: T. Chong - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
+     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Burnley v Sheffield United: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
+     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
+     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
+     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
+     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
+     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
+    ],
+    "contexto_tabela": [
+     "Burnley: 22º com 20 pts (rodada 24/46) - na zona de rebaixamento, 1 pts para sair",
+     "Sheffield Utd: 9º com 36 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
+    ],
+    "mando": [
+     "Burnley em casa (12 jogos): 1.25 gols feitos e 1.50 sofridos por jogo (no geral 1.33 x 1.88) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)",
+     "Sheffield United fora de casa (12 jogos): 1.42 gols feitos e 1.58 sofridos por jogo (no geral 1.50 x 1.17) | saiu atrás 9x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 17%) | 18% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Adam Herczeg (9 jogos na temporada): 24.1 faltas, 4.0 cartões e 3.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.5, chutes 14.0x13.8, no gol 3.8x5.2, escanteios 5.1x4.9, faltas 10.9x11.0, posse 52%",
+     "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.9x11.7, no gol 3.9x3.8, escanteios 4.4x5.4, faltas 10.0x12.0, posse 47%"
+    ]
+   },
+   "ev_min_metodos": 0.018
   }
  ],
  "cota_restante": null,
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2027-01-01T15:00:51.854137+00:00",
-  "revisao": false,
+  "rodou": "2027-01-01T16:16:09.522182+00:00",
+  "revisao": true,
   "analisadas": 15,
   "confirmadas": 15,
   "descartadas": 0
