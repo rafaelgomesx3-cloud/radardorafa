@@ -210,6 +210,14 @@ def segurar(cfg, al, e, pc, pf, merc, avisados):
     return True
 
 
+def _correndo(cfg, al, jogo):
+    """Saiu com o jogo andando (só o total da bet365 pode): avisa quem recebe e marca, para medir separado."""
+    if propline.parado_ha(jogo) < cfg.get("nba_relogio_parado", 0):
+        al[0]["correndo"] = True
+        al[1].append(("⏱️ Jogo correndo: a odd pode sumir em segundos", False))
+    return al
+
+
 def _quando(dec):
     q = min(int(dec // QM) + 1, 4)
     falta = q * QM - dec
@@ -339,7 +347,7 @@ def checar(cfg, avisados, por_jogo=None):
             al = so_bet365(cfg, e, dec, pc, pf, avisados) if reta and chave not in avisados else None
             if al:
                 avisados.append(chave)
-                out.append(al)
+                out.append(_correndo(cfg, al, i))
             continue
         pts = projetar(cfg, e["homeName"], e["awayName"], dec, pc, pf)
         if not pts:                  # sem conta não se gasta consulta nem crédito
@@ -381,9 +389,8 @@ def checar(cfg, avisados, por_jogo=None):
             _LIDAS[i, m] = 9         # esta marca já teve preço
         if al or ultima and vistas and not livre:
             avisados.append(chave)   # vale também para o próximo turno do monitor
-        if al and livre and propline.parado_ha(i) < cfg.get("nba_relogio_parado", 0):
-            al[0]["correndo"] = True         # para medir separado
-            al[1].append(("⏱️ Jogo correndo: a odd pode sumir em segundos", False))
+        if al and livre:
+            _correndo(cfg, al, i)
         conta = f"nba|{i}|conta|{'fim' if ultima else 'antes'}"
         if al:
             out.append(al)

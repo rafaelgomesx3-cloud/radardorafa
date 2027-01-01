@@ -36,7 +36,12 @@ def enviar(cfg, reg, msg, push=4, manda=True):
         return False
     _salvar(ler() + [{**r, "detectada": datetime.now(timezone.utc).isoformat(timespec="seconds"), "casa": CASA, "sem_preco": True, "resultado": "pendente", **({} if manda else {"so_anotado": True})} for r in regs])
     if manda:
-        bot.enviar(cfg, msg, push=push)
+        try:
+            bot.enviar(cfg, msg, push=push)
+        except Exception:                 # ninguém recebeu: fica só para medir, sem green/red no grupo
+            chaves = {(r["evento_id"], r["mercado"]) for r in regs}
+            _salvar([{**p, "so_anotado": True} if (p["evento_id"], p["mercado"]) in chaves else p for p in ler()])
+            raise
     return True
 
 

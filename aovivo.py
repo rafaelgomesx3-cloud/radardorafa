@@ -2557,6 +2557,9 @@ def pausa(cfg):
     return normal
 
 
+_FALHOU = set()      # alertas cujo envio falhou e que já ganharam a segunda chance
+
+
 def despachar(cfg, al, avisados):
     """Envia os alertas ao vivo e anota na planilha, respeitando lado oposto, limite de linhas e tetos de exposição.
     Devolve as linhas que saíram."""
@@ -2571,6 +2574,7 @@ def despachar(cfg, al, avisados):
         except Exception as ex:
             print(f"quase entrada: {ex}", flush=True)
     plan, pre, enviadas = _ler(PLAN_AV, []) + _ler(PLAN_SO, []), bot.ler_planilha(), []
+    falhou = []
     # basquete tem só 2 vagas por jogo no ao vivo: bot.escolher_basquete decide quais. Pré-jogo e ao vivo contam SEPARADOS
     # (usuário, 23/12/2026): aposta de pontos no pré-jogo não impede outra no ao vivo. (futebol e canto limite seguem na ordem em que vieram)
     basq = sorted((x for x in al if x[0].get("esporte") == "Basquete"), key=lambda x: -x[0]["ev"])
@@ -2646,7 +2650,12 @@ def despachar(cfg, al, avisados):
                 linhas = list(linhas) + [(bot.aviso_contra_pre(linha, contra), False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
             linhas = movi.confirmar(cfg, linha, linhas)   # NBA e EuroLeague: a bet365 confirma? Só avisa, não segura
-            bot.enviar(cfg, linhas, push=4)
+            try:
+                bot.enviar(cfg, linhas, push=4)
+            except Exception as ex:       # uma falha no envio não pode levar junto os outros alertas da volta nem a anotação dos que já saíram
+                print(f"envio falhou, fora da planilha: {linha['jogo']} {linha['selecao']}: {ex}", flush=True)
+                falhou.append((linha, linhas))
+                continue
         if linha.get("esporte") == "Futebol":
             prioridade.marcar(linha, plan)
         if linha.get("sport_key") in cfg.get("so_telegram", ()):
@@ -2656,6 +2665,9 @@ def despachar(cfg, al, avisados):
         coletor.somar("alertas", f"{linha.get('esporte', 'outro')}, " + ("confirmação paga" if linha.get("confirmada") else "preço novo" if linha.get("idade_justa") is not None else "sem Pinnacle"))
         print(f"alerta com a odd da bet365: {linha['jogo']} {linha['selecao']}" if linha.get("odd_minima") else " | ".join(t for t, _ in linhas if t), flush=True)   # o log é público
     saiu = {(p["evento_id"], p["mercado"], p["selecao"]) for p in enviadas}
+    de_novo = [x for x in falhou if (k := (x[0]["evento_id"], x[0]["mercado"], x[0]["selecao"])) not in _FALHOU and not _FALHOU.add(k)]
+    if de_novo:                           # uma segunda chance, com a conta refeita na próxima volta; só uma, para não repetir o push do celular
+        sincronia.liberar(avisados, 0, [x for x in de_novo if x[0]["evento_id"] not in {p["evento_id"] for p in plan}])
     devolver_vez(avisados, [p for p in pedidas if (p["evento_id"], p["mercado"], p["selecao"]) not in saiu], enviadas)
     salvar_av([p for p in plan if not p.get("so_telegram")])
     if any(p.get("so_telegram") for p in enviadas):

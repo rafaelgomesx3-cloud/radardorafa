@@ -85,6 +85,21 @@ class Direta(unittest.TestCase):
         self.assertIsNone(w.resposta(NBA))
         self.assertEqual((movi._ler(NBA)["matches"][0]["id"], self.comum), ("8", [NBA]))     # segue pela consulta comum
 
+    def test_sem_a_foto_inteira_o_preco_nao_vale(self):
+        """Depois de perder mensagens, um pedaço novo não pode trazer de volta o preço velho do outro lado (01/01/2027)."""
+        pedaco = {"type": "delta", "fixture": "7", "server_time": z(), "quotes": [q("Over", 1.70)]}
+        self.foto()
+        w.tratar({"type": "lagged", "dropped": 3})
+        w.tratar(pedaco)
+        w.tratar({"type": "polled", "groups": {"7": {"112": z()}}})
+        self.assertIsNone(w.resposta(NBA))
+        self.foto()
+        self.assertIsNotNone(w.resposta(NBA))
+        w._J.clear()                                                           # o placar chegou antes da foto
+        w.tratar({"type": "stats", "fixture": "7", "stats": {}})
+        w.tratar(pedaco)
+        self.assertIsNone(w.resposta(NBA))
+
     def test_jogo_novo_busca_o_nome_uma_vez(self):
         self.foto("8")
         self.assertEqual(w.resposta(NBA)["matches"][0]["home"], "UTA Jazz")

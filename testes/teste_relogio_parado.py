@@ -103,6 +103,13 @@ class Parado(tp.ComChave):
         self.assertEqual(msg[i + 1][0], f"🚫 Abaixo de {msg[i][0].split('mín ')[1]}, linha pior ou placar diferente: pule")
         self.assertEqual(self.volta(42), [])                                   # uma aposta, um alerta
 
+    def test_sem_a_propline_tambem_avisa_que_corre(self):
+        """Kings x Nets, 31/12/2026: sem a PropLine, o alerta da bet365 saiu com o jogo correndo e sem o aviso."""
+        with mock.patch.object(p, "ativa", lambda: False), mock.patch.object(n, "MARCAS", (36, 39)):
+            (a, msg), = self.direta()
+        self.assertEqual((a["casa"], a["correndo"]), ("bet365", True))
+        self.assertIn("Jogo correndo", msg[-1][0])
+
     def test_total_da_bet365_espera_se_o_preco_nao_e_de_agora(self):
         self.assertEqual(self.direta(idade=20), [])
 

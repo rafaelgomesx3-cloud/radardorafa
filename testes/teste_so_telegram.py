@@ -47,6 +47,31 @@ class SoTelegram(unittest.TestCase):
         self.assertEqual(aovivo.despachar(CFG, [(aposta("basketball_nba", selecao="Under 210.5"), [("x", True)])], []), [])     # o lado oposto continua barrado
         self.assertEqual(len(self.msgs), 2)
 
+    def test_envio_que_falha_nao_leva_os_outros(self):
+        """01/01/2027: a falha do 2º apagava da planilha o 1º, já enviado, e cancelava o 3º."""
+        aovivo._FALHOU.clear()
+        self.addCleanup(aovivo._FALHOU.clear)
+        ruim, av = [True], ["nba|2|credito", "nba|1|credito"]
+
+        def envia(c, m, **k):
+            if ruim[0] and m[0][0] == "b":
+                raise RuntimeError("Telegram recusou")
+            self.msgs.append(m)
+        al = lambda: [(aposta("basketball_nba", f"k{i}", jogo=f"A{i} x B{i}", casa_time=f"A{i}", fora_time=f"B{i}"), [(t, True)]) for i, t in ((1, "a"), (2, "b"), (3, "c"))]
+        with mock.patch.object(bot, "enviar", envia):
+            self.assertEqual([p["evento_id"] for p in aovivo.despachar(CFG, al(), av)], ["k1", "k3"])
+            self.assertEqual(([p["evento_id"] for p in self.ler(self.so)], av), (["k1", "k3"], ["nba|1|credito"]))      # o que falhou ganha outra chance
+            av.append("nba|2|credito")
+            self.assertEqual((aovivo.despachar(CFG, al()[1:2], av), av), ([], ["nba|1|credito", "nba|2|credito"]))      # uma só
+            ruim[0] = False
+            self.assertEqual(len(aovivo.despachar(CFG, al()[1:2], av)), 1)
+
+    def test_sem_preco_que_nao_saiu_nao_vira_green(self):
+        r = {**aposta("basketball_nba", mercado="pontos_time", selecao="B Over 108.5"), "odd_minima": 1.86}
+        with mock.patch.object(aovivo.sem_preco.bot, "enviar", mock.Mock(side_effect=RuntimeError("Telegram recusou"))), self.assertRaises(RuntimeError):
+            aovivo.sem_preco.enviar(CFG, r, [("x", True)])
+        self.assertTrue(aovivo.sem_preco.ler()[0]["so_anotado"])
+
     def test_green_no_telegram_sem_tocar_na_planilha(self):
         self.so.write_text(json.dumps([aposta("basketball_nba", so_telegram=True, inicio=(datetime.now(timezone.utc) - timedelta(minutes=150)).isoformat())]), encoding="utf-8")
         with mock.patch.object(analista, "resultado_espn", lambda p: ("112 x 111", "ganhou")), mock.patch.object(aovivo, "_numeros_firmes", lambda *a: True):

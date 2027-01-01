@@ -40,7 +40,7 @@ def tratar(m):
             return
         if tipo in ("lagged", "resync"):            # perdeu mensagens: nada vale até a foto nova de cada jogo
             for j in _J.values():
-                j["visto"] = None
+                j.update(visto=None, foto=False)
             return
         if not f:
             return
@@ -55,12 +55,12 @@ def tratar(m):
             return
         if tipo == "delta" and f not in _J:         # sem a foto inteira, um pedaço não serve
             return
-        j = _J.setdefault(f, {"q": {}, "visto": None, "st": None})
+        j = _J.setdefault(f, {"q": {}, "visto": None, "st": None, "foto": False})
         if tipo == "stats":
             j["st"] = m.get("stats")
             return
         if tipo == "snapshot":
-            j["q"] = {}
+            j.update(q={}, foto=True)
         j["q"].update({chave(q): q for q in m.get("quotes") or []})
         h = m.get("server_time") if tipo == "delta" else (m.get("group_status") or {}).get(GRUPO, {}).get("polled_at")
         j["visto"] = h or j["visto"]
@@ -120,7 +120,7 @@ def resposta(sk):
     with _TR:
         for f, j in _J.items():
             liga, casa, fora = _NOMES.get(f, (None, None, None))
-            if liga != sk or not j["visto"] or (agora - _hora(j["visto"])).total_seconds() > MUDA:
+            if liga != sk or not j["foto"] or not j["visto"] or (agora - _hora(j["visto"])).total_seconds() > MUDA:
                 continue
             st = j["st"] or {}
             a, b = (st.get("home") or {}).get("points"), (st.get("away") or {}).get("points")
