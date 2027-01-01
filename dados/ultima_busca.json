@@ -1,7 +1,7 @@
 {
  "atualizado": "2027-01-01T09:01:24.803645+00:00",
  "demo": false,
- "eventos_analisados": 16,
+ "eventos_analisados": 32,
  "esportes": [],
  "apostas": [
   {
@@ -54,40 +54,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0885,
    "analise": {
     "p_mercado": 0.3605,
     "p_modelo": null,
     "p_final": 0.3605,
     "ev_ajustado": 0.1013,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
-     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
-    ],
-    "mando": [
-     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
-     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
-     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
-     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
-     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
-    ],
     "parecer": {
      "fatos_chave": [
       "NEOM joga em casa e tem média de 1,50 gols marcados por partida (fonte: ESPN, alta)",
@@ -113,8 +85,35 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:01:55.294254+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
+     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
+     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
+    ],
+    "contexto_tabela": [
+     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
+     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
+    ],
+    "mando": [
+     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
+     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
+    ]
+   },
+   "ev_min_metodos": 0.0885
   },
   {
    "esporte": "Futebol",
@@ -166,57 +165,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0359,
    "analise": {
     "p_mercado": 0.1996,
     "p_modelo": null,
     "p_final": 0.1996,
     "ev_ajustado": 0.0979,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "West Ham: M. Solomon - Out (Inactive)",
-     "West Ham: K. Lamadrid - Out (Jumpers Knee)",
-     "Bristol City: L. Tolaj - Out (Inactive)",
-     "Bristol City: L. McNally - Out (Inactive)",
-     "Bristol City: S. Twine - Out (Inactive)",
-     "Bristol City: G. Yah - Out (Inactive)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "West Brom: 4º com 43 pts (rodada 24/46) - briga pelo título (5 pts do líder)",
-     "Stoke City: 2º com 45 pts (rodada 24/46) - briga pelo título (3 pts do líder)"
-    ],
-    "mando": [
-     "West Bromwich Albion em casa (12 jogos): 1.42 gols feitos e 1.17 sofridos por jogo (no geral 1.42 x 1.08) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 24% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
-     "Stoke City fora de casa (12 jogos): 1.50 gols feitos e 1.50 sofridos por jogo (no geral 1.50 x 1.12) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 17%) | 11% dos gols feitos e 39% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Edward Duckworth (9 jogos na temporada): 20.7 faltas, 3.6 cartões e 2.44 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "West Bromwich Albion em casa, últimos 10 (liga e copas): gols 1.3x1.2, chutes 16.1x9.7, no gol 4.6x3.1, escanteios 6.6x5.0, faltas 11.3x13.2, posse 60%",
-     "Stoke City fora, últimos 10 (liga e copas): gols 1.6x1.1, chutes 11.3x16.3, no gol 5.0x4.3, escanteios 4.4x6.5, faltas 12.9x10.6, posse 47%"
-    ],
-    "xg": [
-     "West Brom (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.62 pró e 0.92 contra",
-     "Stoke (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.71 pró e 1.40 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Ollie Bostock: West Bromwich Albion recall defender amid injury crisis",
-     "[alta] [31/12 | BBC] Pick of the stats: West Bromwich Albion v Stoke City",
-     "[alta] [31/12 | BBC] West Bromwich Albion v Stoke City: Championship stats & head-to-head",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
-     "[alta] [29/12 | BBC] Stoke manager Robins reacts after victory at Bristol City",
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Bristol City vs Stoke City: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [30/12 | BBC] Stoke City's rise to second in the Championship at end of 2027 what fans would have taken - Elliott",
-     "[alta] [31/12 | The Guardian] Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
-     "[alta] [30/12 | BBC] Bristol City 0-3 Stoke City - the fans' verdict"
-    ],
     "parecer": {
      "fatos_chave": [
       "West Brom em casa marca 1.42 gols/jogo e não sofre gols após os 75' (BBC)",
@@ -242,8 +196,52 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:02:13.773146+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "West Ham: M. Solomon - Out (Inactive)",
+     "West Ham: K. Lamadrid - Out (Jumpers Knee)",
+     "Bristol City: L. Tolaj - Out (Inactive)",
+     "Bristol City: L. McNally - Out (Inactive)",
+     "Bristol City: S. Twine - Out (Inactive)",
+     "Bristol City: G. Yah - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "West Brom (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.62 pró e 0.92 contra",
+     "Stoke (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.71 pró e 1.40 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Ollie Bostock: West Bromwich Albion recall defender amid injury crisis",
+     "[alta] [31/12 | BBC] Pick of the stats: West Bromwich Albion v Stoke City",
+     "[alta] [31/12 | BBC] West Bromwich Albion v Stoke City: Championship stats & head-to-head",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
+     "[alta] [29/12 | BBC] Stoke manager Robins reacts after victory at Bristol City",
+     "[média] [29/12 | Yahoo Sports] PREVIEW | Bristol City vs Stoke City: team news, lineups, predictions (EFL Championship 29/12)",
+     "[alta] [30/12 | BBC] Stoke City's rise to second in the Championship at end of 2027 what fans would have taken - Elliott",
+     "[alta] [31/12 | The Guardian] Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
+     "[alta] [30/12 | BBC] Bristol City 0-3 Stoke City - the fans' verdict"
+    ],
+    "contexto_tabela": [
+     "West Brom: 4º com 43 pts (rodada 24/46) - briga pelo título (5 pts do líder)",
+     "Stoke City: 2º com 45 pts (rodada 24/46) - briga pelo título (3 pts do líder)"
+    ],
+    "mando": [
+     "West Bromwich Albion em casa (12 jogos): 1.42 gols feitos e 1.17 sofridos por jogo (no geral 1.42 x 1.08) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 24% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "Stoke City fora de casa (12 jogos): 1.50 gols feitos e 1.50 sofridos por jogo (no geral 1.50 x 1.12) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 17%) | 11% dos gols feitos e 39% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Edward Duckworth (9 jogos na temporada): 20.7 faltas, 3.6 cartões e 2.44 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "West Bromwich Albion em casa, últimos 10 (liga e copas): gols 1.3x1.2, chutes 16.1x9.7, no gol 4.6x3.1, escanteios 6.6x5.0, faltas 11.3x13.2, posse 60%",
+     "Stoke City fora, últimos 10 (liga e copas): gols 1.6x1.1, chutes 11.3x16.3, no gol 5.0x4.3, escanteios 4.4x6.5, faltas 12.9x10.6, posse 47%"
+    ]
+   },
+   "ev_min_metodos": 0.0359
   },
   {
    "esporte": "Futebol",
@@ -294,14 +292,90 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0805,
    "analise": {
     "p_mercado": 0.3786,
     "p_modelo": null,
     "p_final": 0.3786,
     "ev_ajustado": 0.0903,
-    "selo": "confirmada"
-   }
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Burnley: B. Amos - Out (Inactive)",
+     "Burnley: M. Obafemi - Out (Inactive)",
+     "Burnley: S. Sambo - Out (Inactive)",
+     "Burnley: R. Hatate - Out (Inactive)",
+     "Sheffield Utd: T. Chong - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Burnley: 22º com 20 pts (rodada 24/46) - na zona de rebaixamento, 1 pts para sair",
+     "Sheffield Utd: 9º com 36 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
+    ],
+    "mando": [
+     "Burnley em casa (12 jogos): 1.25 gols feitos e 1.50 sofridos por jogo (no geral 1.33 x 1.88) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)",
+     "Sheffield United fora de casa (12 jogos): 1.42 gols feitos e 1.58 sofridos por jogo (no geral 1.50 x 1.17) | saiu atrás 9x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 17%) | 18% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Adam Herczeg (9 jogos na temporada): 24.1 faltas, 4.0 cartões e 3.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.5, chutes 14.0x13.8, no gol 3.8x5.2, escanteios 5.1x4.9, faltas 10.9x11.0, posse 52%",
+     "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.9x11.7, no gol 3.9x3.8, escanteios 4.4x5.4, faltas 10.0x12.0, posse 47%"
+    ],
+    "xg": [
+     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
+     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
+     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
+     "[alta] [29/12 | BBC] Burnley vs Lincoln City: Championship stats & head-to-head",
+     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
+     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
+     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
+     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Burnley tem 4 titulares fora (B. Amos, M. Obafemi, S. Sambo, R. Hatate) – ESPN",
+      "Média esperada de escanteios do jogo ~9.5 (Burnley 5.1, Sheffield 4.4) – ESPN",
+      "Burnley está na zona de rebaixamento e pode adotar postura mais defensiva"
+     ],
+     "analise": "Com quatro titulares indisponíveis, o Burnley tende a gerar menos escanteios que a média. A soma das médias de cantos dos dois clubes indica cerca de 9,5 cantos, logo o Under 8.5 tem baixa probabilidade e o Under 9.5 perde valor. Ambos os mercados apresentam EV abaixo de 2% após ajuste.",
+     "desfalques": {
+      "Burnley": [
+       "B. Amos",
+       "M. Obafemi",
+       "S. Sambo",
+       "R. Hatate"
+      ],
+      "Sheffield Utd": [
+       "T. Chong"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.88,
+     "prob_final": 0.3,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.88,
+     "resumo": "Under 8.5 escanteios sem valor devido a 4 ausências no Burnley.",
+     "fato_contra": "4 titulares do Burnley fora (B. Amos, M. Obafemi, S. Sambo, R. Hatate) – fonte: ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:19:13.114023+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0805
   },
   {
    "esporte": "Futebol",
@@ -352,57 +426,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0712,
    "analise": {
     "p_mercado": 0.3756,
     "p_modelo": null,
     "p_final": 0.3756,
     "ev_ajustado": 0.0818,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Swansea: Gonçalo Franco - Out (Inactive)",
-     "Swansea: M. Stamenić - Out (Inactive)",
-     "Swansea: B. Manuel - Out (Rest)",
-     "Charlton: H. Knibbs - Out (Inactive)",
-     "Charlton: C. Kelman - Out (Hamstring Injury)",
-     "Charlton: C. Sichenje - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Swansea: 7º com 37 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
-     "Charlton: 18º com 28 pts (rodada 24/46) - meio de tabela"
-    ],
-    "mando": [
-     "Swansea City em casa (12 jogos): 1.67 gols feitos e 0.83 sofridos por jogo (no geral 1.62 x 1.33) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 17% dos jogos (marcou em 17%) | 10% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)",
-     "Charlton Athletic fora de casa (12 jogos): 0.67 gols feitos e 1.92 sofridos por jogo (no geral 1.00 x 1.38) | saiu atrás 10x: buscou 2 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 25% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Gavin Ward (12 jogos na temporada): 20.7 faltas, 3.3 cartões e 2.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Swansea City em casa, últimos 10 (liga e copas): gols 1.8x1.0, chutes 14.9x11.8, no gol 5.3x4.2, escanteios 5.8x3.8, faltas 10.9x11.6, posse 60%",
-     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.5x2.1, chutes 7.7x20.2, no gol 2.7x6.3, escanteios 4.2x7.4, faltas 12.8x9.0, posse 43%"
-    ],
-    "xg": [
-     "Swansea (últimos 6 jogos): 1.83 gols pró e 1.67 contra por jogo; xG 1.59 pró e 1.19 contra",
-     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.02 pró e 1.66 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Zeidane Inoussa: Swansea winger returning after loan deal cut short",
-     "[alta] [31/12 | BBC] Swansea City v Charlton Athletic: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] Pick of the stats: Swansea City v Charlton Athletic",
-     "[alta] [29/12 | Sky Sports] Swansea City 2-2 Queens Park Rangers - Championship highlights",
-     "[alta] [28/12 | BBC] Swansea confirm exit of winger Ronald for Mexico",
-     "[alta] [29/12 | BBC] Charlton Athletic manager Nathan Jones reacts after defeat at Norwich",
-     "[alta] [29/12 | BBC] Norwich head coach Tomasson reacts after win against Charlton Athletic",
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [29/12 | BBC] Norwich City 1-0 Charlton Athletic: Jon Dahl Tomasson reign starts with win",
-     "[alta] [29/12 | Sky Sports] Norwich City 1-0 Charlton Athletic - Championship highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "Swansea tem média de 5.8 escanteios em casa e Charlton 4.2 fora (BBC, alta)",
@@ -439,8 +468,52 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:02:30.920804+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Swansea: Gonçalo Franco - Out (Inactive)",
+     "Swansea: M. Stamenić - Out (Inactive)",
+     "Swansea: B. Manuel - Out (Rest)",
+     "Charlton: H. Knibbs - Out (Inactive)",
+     "Charlton: C. Kelman - Out (Hamstring Injury)",
+     "Charlton: C. Sichenje - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Swansea (últimos 6 jogos): 1.83 gols pró e 1.67 contra por jogo; xG 1.59 pró e 1.19 contra",
+     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.02 pró e 1.66 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Zeidane Inoussa: Swansea winger returning after loan deal cut short",
+     "[alta] [31/12 | BBC] Swansea City v Charlton Athletic: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Pick of the stats: Swansea City v Charlton Athletic",
+     "[alta] [29/12 | Sky Sports] Swansea City 2-2 Queens Park Rangers - Championship highlights",
+     "[alta] [28/12 | BBC] Swansea confirm exit of winger Ronald for Mexico",
+     "[alta] [29/12 | BBC] Charlton Athletic manager Nathan Jones reacts after defeat at Norwich",
+     "[alta] [29/12 | BBC] Norwich head coach Tomasson reacts after win against Charlton Athletic",
+     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
+     "[alta] [29/12 | BBC] Norwich City 1-0 Charlton Athletic: Jon Dahl Tomasson reign starts with win",
+     "[alta] [29/12 | Sky Sports] Norwich City 1-0 Charlton Athletic - Championship highlights"
+    ],
+    "contexto_tabela": [
+     "Swansea: 7º com 37 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Charlton: 18º com 28 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Swansea City em casa (12 jogos): 1.67 gols feitos e 0.83 sofridos por jogo (no geral 1.62 x 1.33) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 17% dos jogos (marcou em 17%) | 10% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)",
+     "Charlton Athletic fora de casa (12 jogos): 0.67 gols feitos e 1.92 sofridos por jogo (no geral 1.00 x 1.38) | saiu atrás 10x: buscou 2 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 25% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Gavin Ward (12 jogos na temporada): 20.7 faltas, 3.3 cartões e 2.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Swansea City em casa, últimos 10 (liga e copas): gols 1.8x1.0, chutes 14.9x11.8, no gol 5.3x4.2, escanteios 5.8x3.8, faltas 10.9x11.6, posse 60%",
+     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.5x2.1, chutes 7.7x20.2, no gol 2.7x6.3, escanteios 4.2x7.4, faltas 12.8x9.0, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.0712
   },
   {
    "esporte": "Futebol",
@@ -491,64 +564,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0691,
    "analise": {
     "p_mercado": 0.3748,
     "p_modelo": null,
     "p_final": 0.3748,
     "ev_ajustado": 0.0795,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Blackburn: L. Miller - Out (Achilles Tendon Problems)",
-     "Blackburn: T. Cantwell - Out (Red Card)",
-     "Blackburn: R. Morishita - Out (Inactive)",
-     "Blackburn: H. Carter - Out (Inactive)",
-     "Blackburn: Tom Atcheson - Out (Inactive)",
-     "Blackburn: R. Alebiosu - Out (Jumpers Knee)",
-     "Derby: M. Clarke - Out (Inactive)",
-     "Derby: D. Murkin - Out (Hamstring Injury)",
-     "Derby: P. Agyemang - Out (Inactive)",
-     "Derby: R. Hedges - Out (Inactive)",
-     "Derby: F. Bilbija - Out (Inactive)",
-     "Derby: J. Robinson - Out (Inactive)",
-     "Derby: A. Mowatt - Out (Inactive)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Derby: 21º com 21 pts (rodada 24/46) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Blackburn: 14º com 32 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 4 pts do 8º"
-    ],
-    "mando": [
-     "Derby County em casa (12 jogos): 1.08 gols feitos e 1.50 sofridos por jogo (no geral 0.96 x 1.67) | saiu atrás 8x: buscou 3 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 23% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
-     "Blackburn Rovers fora de casa (12 jogos): 1.25 gols feitos e 1.75 sofridos por jogo (no geral 1.33 x 1.50) | saiu atrás 8x: buscou 3 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 8%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Tom Reeves (10 jogos na temporada): 21.8 faltas, 4.5 cartões e 2.80 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Derby County em casa, últimos 10 (liga e copas): gols 1.1x1.3, chutes 13.0x14.0, no gol 3.7x4.5, escanteios 5.9x5.4, faltas 9.3x8.7, posse 50%",
-     "Blackburn Rovers fora, últimos 10 (liga e copas): gols 1.3x1.9, chutes 10.1x17.3, no gol 3.3x5.5, escanteios 4.6x6.0, faltas 11.3x12.1, posse 47%"
-    ],
-    "xg": [
-     "Derby (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.52 pró e 1.42 contra",
-     "Blackburn (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.29 pró e 1.76 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [31/12 | Yahoo] Derby County's injury list in full and the status of all 12 players",
-     "[alta] [31/12 | BBC] Derby County: Turki Alalshikh expected at Pride Park as takeover attempt of Rams continues",
-     "[alta] [31/12 | BBC] Pick of the stats: Derby County v Blackburn Rovers",
-     "[alta] [31/12 | BBC] Derby County v Blackburn Rovers: Championship stats & head-to-head",
-     "[alta] [29/12 | BBC] Derby County 2-2 Sheffield United: Blades boss Wilder reacts to draw",
-     "[alta] [31/12 | BBC] Donald Mackay: Dundee United goalkeeper & former Blackburn manager dies at 86",
-     "[alta] [29/12 | BBC] Wrexham news: Blackburn better than current form shows, says coach David Jones",
-     "[alta] [31/12 | BBC] Don Mackay: Andy Bayes' obituary on the ex-Blackburn Rovers boss",
-     "[alta] [29/12 | BBC] Phil Parkinson disappointed Wrexham lost cool in defeat to Blackburn",
-     "[alta] [29/12 | Sky Sports] Wrexham 0-1 Blackburn Rovers - Championship highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "Médias combinadas de escanteios apontam para jogos movimentados: Derby produz e concede 11.3 cantos em casa, e Blackburn totaliza 10.6 fora [ESPN]",
@@ -582,8 +603,59 @@
     },
     "ia": "Gemini (gemini-3.8-flash)",
     "analisado_em": "2027-01-01T09:03:37.566489+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Blackburn: L. Miller - Out (Achilles Tendon Problems)",
+     "Blackburn: T. Cantwell - Out (Red Card)",
+     "Blackburn: R. Morishita - Out (Inactive)",
+     "Blackburn: H. Carter - Out (Inactive)",
+     "Blackburn: Tom Atcheson - Out (Inactive)",
+     "Blackburn: R. Alebiosu - Out (Jumpers Knee)",
+     "Derby: M. Clarke - Out (Inactive)",
+     "Derby: D. Murkin - Out (Hamstring Injury)",
+     "Derby: P. Agyemang - Out (Inactive)",
+     "Derby: R. Hedges - Out (Inactive)",
+     "Derby: F. Bilbija - Out (Inactive)",
+     "Derby: J. Robinson - Out (Inactive)",
+     "Derby: A. Mowatt - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Derby (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.52 pró e 1.42 contra",
+     "Blackburn (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.29 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Yahoo] Derby County's injury list in full and the status of all 12 players",
+     "[alta] [31/12 | BBC] Derby County: Turki Alalshikh expected at Pride Park as takeover attempt of Rams continues",
+     "[alta] [31/12 | BBC] Pick of the stats: Derby County v Blackburn Rovers",
+     "[alta] [31/12 | BBC] Derby County v Blackburn Rovers: Championship stats & head-to-head",
+     "[alta] [29/12 | BBC] Derby County 2-2 Sheffield United: Blades boss Wilder reacts to draw",
+     "[alta] [31/12 | BBC] Donald Mackay: Dundee United goalkeeper & former Blackburn manager dies at 86",
+     "[alta] [29/12 | BBC] Wrexham news: Blackburn better than current form shows, says coach David Jones",
+     "[alta] [31/12 | BBC] Don Mackay: Andy Bayes' obituary on the ex-Blackburn Rovers boss",
+     "[alta] [29/12 | BBC] Phil Parkinson disappointed Wrexham lost cool in defeat to Blackburn",
+     "[alta] [29/12 | Sky Sports] Wrexham 0-1 Blackburn Rovers - Championship highlights"
+    ],
+    "contexto_tabela": [
+     "Derby: 21º com 21 pts (rodada 24/46) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Blackburn: 14º com 32 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 4 pts do 8º"
+    ],
+    "mando": [
+     "Derby County em casa (12 jogos): 1.08 gols feitos e 1.50 sofridos por jogo (no geral 0.96 x 1.67) | saiu atrás 8x: buscou 3 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 23% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Blackburn Rovers fora de casa (12 jogos): 1.25 gols feitos e 1.75 sofridos por jogo (no geral 1.33 x 1.50) | saiu atrás 8x: buscou 3 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 8%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Tom Reeves (10 jogos na temporada): 21.8 faltas, 4.5 cartões e 2.80 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Derby County em casa, últimos 10 (liga e copas): gols 1.1x1.3, chutes 13.0x14.0, no gol 3.7x4.5, escanteios 5.9x5.4, faltas 9.3x8.7, posse 50%",
+     "Blackburn Rovers fora, últimos 10 (liga e copas): gols 1.3x1.9, chutes 10.1x17.3, no gol 3.3x5.5, escanteios 4.6x6.0, faltas 11.3x12.1, posse 47%"
+    ]
+   },
+   "ev_min_metodos": 0.0691
   },
   {
    "esporte": "Futebol",
@@ -634,54 +706,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0687,
    "analise": {
     "p_mercado": 0.5721,
     "p_modelo": null,
     "p_final": 0.5721,
     "ev_ajustado": 0.0756,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Preston: H. Clarke - Out (Inactive)",
-     "Preston: A. Vukčević - Out (Inactive)",
-     "Preston: Pol Valentín - Out (Hamstring Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Middlesbrough: 1º com 48 pts (rodada 24/46) - líder, só 3 pts à frente do 2º",
-     "Preston: 24º com 19 pts (rodada 24/46) - na zona de rebaixamento, 2 pts para sair"
-    ],
-    "mando": [
-     "Middlesbrough em casa (12 jogos): 2.17 gols feitos e 1.08 sofridos por jogo (no geral 1.83 x 1.12) | saiu atrás 5x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 42%) | 19% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)",
-     "Preston North End fora de casa (12 jogos): 1.50 gols feitos e 1.67 sofridos por jogo (no geral 1.21 x 1.62) | saiu atrás 8x: buscou 2 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 17%) | 6% dos gols feitos e 15% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Oliver Langford (12 jogos na temporada): 19.8 faltas, 3.4 cartões e 3.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Middlesbrough em casa, últimos 10 (liga e copas): gols 2.1x1.1, chutes 18.8x9.4, no gol 6.2x2.9, escanteios 6.6x3.7, faltas 10.2x12.4, posse 61%",
-     "Preston North End fora, últimos 10 (liga e copas): gols 1.7x1.7, chutes 10.6x19.3, no gol 3.5x5.2, escanteios 4.6x7.6, faltas 12.4x8.8, posse 34%"
-    ],
-    "xg": [
-     "Middlesbrough (últimos 6 jogos): 1.67 gols pró e 0.83 contra por jogo; xG 1.74 pró e 0.88 contra",
-     "Preston (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.37 pró e 1.61 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Layton Campbell: Kidderminster extend Middlesbrough striker's loan",
-     "[alta] [31/12 | BBC] Middlesbrough v Preston North End: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] David Strelec: Forward departs Middlesbrough for Viktoria Plzen",
-     "[alta] [31/12 | BBC] Pick of the stats: Middlesbrough v Preston North End",
-     "[alta] [29/12 | BBC] Middlesbrough: Kim Hellberg happy after seeing off Bolton in five-goal thriller",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
-     "[alta] [29/12 | BBC] West Brom 0-6 Preston: Lowly North End rip high-flying Albion apart at Hawthorns",
-     "[alta] [29/12 | Sky Sports] West Bromwich Albion 0-6 Preston North End - Championship highlights",
-     "[alta] [28/12 | BBC] Council considers mandatory auctions for empty shops in Preston"
-    ],
     "parecer": {
      "fatos_chave": [
       "Middlesbrough tem média de 6.6 escanteios em casa e 2.17 gols marcados (ESPN)",
@@ -713,8 +743,49 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:03:54.497377+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Preston: H. Clarke - Out (Inactive)",
+     "Preston: A. Vukčević - Out (Inactive)",
+     "Preston: Pol Valentín - Out (Hamstring Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Middlesbrough (últimos 6 jogos): 1.67 gols pró e 0.83 contra por jogo; xG 1.74 pró e 0.88 contra",
+     "Preston (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.37 pró e 1.61 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Layton Campbell: Kidderminster extend Middlesbrough striker's loan",
+     "[alta] [31/12 | BBC] Middlesbrough v Preston North End: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] David Strelec: Forward departs Middlesbrough for Viktoria Plzen",
+     "[alta] [31/12 | BBC] Pick of the stats: Middlesbrough v Preston North End",
+     "[alta] [29/12 | BBC] Middlesbrough: Kim Hellberg happy after seeing off Bolton in five-goal thriller",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
+     "[alta] [29/12 | BBC] West Brom 0-6 Preston: Lowly North End rip high-flying Albion apart at Hawthorns",
+     "[alta] [29/12 | Sky Sports] West Bromwich Albion 0-6 Preston North End - Championship highlights",
+     "[alta] [28/12 | BBC] Council considers mandatory auctions for empty shops in Preston"
+    ],
+    "contexto_tabela": [
+     "Middlesbrough: 1º com 48 pts (rodada 24/46) - líder, só 3 pts à frente do 2º",
+     "Preston: 24º com 19 pts (rodada 24/46) - na zona de rebaixamento, 2 pts para sair"
+    ],
+    "mando": [
+     "Middlesbrough em casa (12 jogos): 2.17 gols feitos e 1.08 sofridos por jogo (no geral 1.83 x 1.12) | saiu atrás 5x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 42%) | 19% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)",
+     "Preston North End fora de casa (12 jogos): 1.50 gols feitos e 1.67 sofridos por jogo (no geral 1.21 x 1.62) | saiu atrás 8x: buscou 2 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 17%) | 6% dos gols feitos e 15% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Oliver Langford (12 jogos na temporada): 19.8 faltas, 3.4 cartões e 3.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Middlesbrough em casa, últimos 10 (liga e copas): gols 2.1x1.1, chutes 18.8x9.4, no gol 6.2x2.9, escanteios 6.6x3.7, faltas 10.2x12.4, posse 61%",
+     "Preston North End fora, últimos 10 (liga e copas): gols 1.7x1.7, chutes 10.6x19.3, no gol 3.5x5.2, escanteios 4.6x7.6, faltas 12.4x8.8, posse 34%"
+    ]
+   },
+   "ev_min_metodos": 0.0687
   },
   {
    "esporte": "Futebol",
@@ -765,53 +836,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0638,
    "analise": {
     "p_mercado": 0.5069,
     "p_modelo": null,
     "p_final": 0.5069,
     "ev_ajustado": 0.0645,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Birmingham: E. Laird - Out (Inactive)",
-     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
-     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
-     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
-    ],
-    "mando": [
-     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
-     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
-     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
-    ],
-    "xg": [
-     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
-     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
-     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
-     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
-     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
-     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
-     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
-     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
-    ],
     "parecer": {
      "fatos_chave": [
       "Birmingham tem média de 5.4 escanteios em casa e Portsmouth 4.1 fora (ESPN)",
@@ -845,8 +875,48 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:04:12.474876+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Birmingham: E. Laird - Out (Inactive)",
+     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
+     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
+     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
+     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
+     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
+     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
+     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
+     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
+     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
+    ],
+    "contexto_tabela": [
+     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
+     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
+     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
+    ]
+   },
+   "ev_min_metodos": 0.0638
   },
   {
    "esporte": "Futebol",
@@ -898,53 +968,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0509,
    "analise": {
     "p_mercado": 0.5654,
     "p_modelo": null,
     "p_final": 0.5654,
     "ev_ajustado": 0.0564,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Birmingham: E. Laird - Out (Inactive)",
-     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
-     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
-     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
-    ],
-    "mando": [
-     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
-     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
-     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
-    ],
-    "xg": [
-     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
-     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
-     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
-     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
-     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
-     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
-     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
-     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
-    ],
     "parecer": {
      "fatos_chave": [
       "Birmingham tem média de 5.4 escanteios em casa e Portsmouth 4.1 fora (ESPN)",
@@ -978,8 +1007,48 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:04:12.474889+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Birmingham: E. Laird - Out (Inactive)",
+     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
+     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
+     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
+     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
+     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
+     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
+     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
+     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
+     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
+    ],
+    "contexto_tabela": [
+     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
+     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
+     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
+    ]
+   },
+   "ev_min_metodos": 0.0509
   },
   {
    "esporte": "Futebol",
@@ -1030,14 +1099,48 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0555,
    "analise": {
     "p_mercado": 0.5027,
     "p_modelo": null,
     "p_final": 0.5027,
     "ev_ajustado": 0.0558,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
+    "parecer": {
+     "fatos_chave": [
+      "Burnley tem 4 titulares fora (B. Amos, M. Obafemi, S. Sambo, R. Hatate) – ESPN",
+      "Média esperada de escanteios do jogo ~9.5 (Burnley 5.1, Sheffield 4.4) – ESPN",
+      "Burnley está na zona de rebaixamento e pode adotar postura mais defensiva"
+     ],
+     "analise": "Com quatro titulares indisponíveis, o Burnley tende a gerar menos escanteios que a média. A soma das médias de cantos dos dois clubes indica cerca de 9,5 cantos, logo o Under 8.5 tem baixa probabilidade e o Under 9.5 perde valor. Ambos os mercados apresentam EV abaixo de 2% após ajuste.",
+     "desfalques": {
+      "Burnley": [
+       "B. Amos",
+       "M. Obafemi",
+       "S. Sambo",
+       "R. Hatate"
+      ],
+      "Sheffield Utd": [
+       "T. Chong"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.48,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.1,
+     "resumo": "Under 9.5 escanteios perde valor após ajuste por desfalques do Burnley.",
+     "fato_contra": "4 titulares do Burnley fora (B. Amos, M. Obafemi, S. Sambo, R. Hatate) – fonte: ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:19:13.114038+00:00",
+    "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
@@ -1048,6 +1151,20 @@
      "Sheffield Utd: T. Chong - Out (Inactive)"
     ],
     "escalacoes": [],
+    "xg": [
+     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
+     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
+     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
+     "[alta] [29/12 | BBC] Burnley vs Lincoln City: Championship stats & head-to-head",
+     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
+     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
+     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
+     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
+    ],
     "contexto_tabela": [
      "Burnley: 22º com 20 pts (rodada 24/46) - na zona de rebaixamento, 1 pts para sair",
      "Sheffield Utd: 9º com 36 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
@@ -1063,57 +1180,10 @@
      "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.5, chutes 14.0x13.8, no gol 3.8x5.2, escanteios 5.1x4.9, faltas 10.9x11.0, posse 52%",
      "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.9x11.7, no gol 3.9x3.8, escanteios 4.4x5.4, faltas 10.0x12.0, posse 47%"
     ],
-    "xg": [
-     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
-     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
-     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
-     "[alta] [29/12 | BBC] Burnley vs Lincoln City: Championship stats & head-to-head",
-     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
-     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
-     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
-     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Burnley registra média de 10,0 escanteios totais em casa (5,1 a favor e 4,9 contra) [ESPN]",
-      "Sheffield United soma média de 9,8 escanteios totais fora de casa (4,4 a favor e 5,4 contra) [ESPN]",
-      "Preço da Pinnacle balizado em 1.90 no Under 9.5 com Shin em 50,3%, gerando valor contra a odd 2.10 da Betfair [Pinnacle]"
-     ],
-     "analise": "O confronto coloca frente a frente equipes com médias combinadas de escanteios próximas à linha de 9,5, indicando equilíbrio estatístico. O Burnley luta contra o rebaixamento, enquanto o Sheffield United briga pelo G-6, o que deve gerar disputa intensa no meio-campo sob arbitragem de Adam Herczeg. Com a linha precificada a 1.90 na Pinnacle, a cotação de 2.10 na Betfair oferece valor esperado positivo real.",
-     "desfalques": {
-      "Burnley": [
-       "B. Amos",
-       "M. Obafemi",
-       "S. Sambo",
-       "R. Hatate"
-      ],
-      "Sheffield Utd": [
-       "T. Chong"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "sheffield utd",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.1,
-     "prob_final": 0.503,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.03,
-     "resumo": "Valor matemático confirmado no Under 9.5 escanteios a 2.10 com EV de +5,6% frente ao mercado sharp.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.8-flash)",
-    "analisado_em": "2027-01-01T09:05:25.041850+00:00",
-    "com_escalacao": false
-   }
+    "fonte": "API-Football (soccer/eng.2)",
+    "mudou_de": "APOSTAR"
+   },
+   "ev_min_metodos": 0.0555
   },
   {
    "esporte": "Futebol",
@@ -1164,14 +1234,14 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0453,
    "analise": {
     "p_mercado": 0.4339,
     "p_modelo": null,
     "p_final": 0.4339,
     "ev_ajustado": 0.0499,
     "selo": "confirmada"
-   }
+   },
+   "ev_min_metodos": 0.0453
   },
   {
    "esporte": "Futebol",
@@ -1222,57 +1292,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0478,
    "analise": {
     "p_mercado": 0.4768,
     "p_modelo": null,
     "p_final": 0.4768,
     "ev_ajustado": 0.0489,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Swansea: Gonçalo Franco - Out (Inactive)",
-     "Swansea: M. Stamenić - Out (Inactive)",
-     "Swansea: B. Manuel - Out (Rest)",
-     "Charlton: H. Knibbs - Out (Inactive)",
-     "Charlton: C. Kelman - Out (Hamstring Injury)",
-     "Charlton: C. Sichenje - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Swansea: 7º com 37 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
-     "Charlton: 18º com 28 pts (rodada 24/46) - meio de tabela"
-    ],
-    "mando": [
-     "Swansea City em casa (12 jogos): 1.67 gols feitos e 0.83 sofridos por jogo (no geral 1.62 x 1.33) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 17% dos jogos (marcou em 17%) | 10% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)",
-     "Charlton Athletic fora de casa (12 jogos): 0.67 gols feitos e 1.92 sofridos por jogo (no geral 1.00 x 1.38) | saiu atrás 10x: buscou 2 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 25% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Gavin Ward (12 jogos na temporada): 20.7 faltas, 3.3 cartões e 2.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Swansea City em casa, últimos 10 (liga e copas): gols 1.8x1.0, chutes 14.9x11.8, no gol 5.3x4.2, escanteios 5.8x3.8, faltas 10.9x11.6, posse 60%",
-     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.5x2.1, chutes 7.7x20.2, no gol 2.7x6.3, escanteios 4.2x7.4, faltas 12.8x9.0, posse 43%"
-    ],
-    "xg": [
-     "Swansea (últimos 6 jogos): 1.83 gols pró e 1.67 contra por jogo; xG 1.59 pró e 1.19 contra",
-     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.02 pró e 1.66 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Zeidane Inoussa: Swansea winger returning after loan deal cut short",
-     "[alta] [31/12 | BBC] Swansea City v Charlton Athletic: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] Pick of the stats: Swansea City v Charlton Athletic",
-     "[alta] [29/12 | Sky Sports] Swansea City 2-2 Queens Park Rangers - Championship highlights",
-     "[alta] [28/12 | BBC] Swansea confirm exit of winger Ronald for Mexico",
-     "[alta] [29/12 | BBC] Charlton Athletic manager Nathan Jones reacts after defeat at Norwich",
-     "[alta] [29/12 | BBC] Norwich head coach Tomasson reacts after win against Charlton Athletic",
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [29/12 | BBC] Norwich City 1-0 Charlton Athletic: Jon Dahl Tomasson reign starts with win",
-     "[alta] [29/12 | Sky Sports] Norwich City 1-0 Charlton Athletic - Championship highlights"
-    ],
     "parecer": {
      "fatos_chave": [
       "Swansea tem média de 5.8 escanteios em casa e Charlton 4.2 fora (BBC, alta)",
@@ -1309,8 +1334,52 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:02:30.920818+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Swansea: Gonçalo Franco - Out (Inactive)",
+     "Swansea: M. Stamenić - Out (Inactive)",
+     "Swansea: B. Manuel - Out (Rest)",
+     "Charlton: H. Knibbs - Out (Inactive)",
+     "Charlton: C. Kelman - Out (Hamstring Injury)",
+     "Charlton: C. Sichenje - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Swansea (últimos 6 jogos): 1.83 gols pró e 1.67 contra por jogo; xG 1.59 pró e 1.19 contra",
+     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.02 pró e 1.66 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Zeidane Inoussa: Swansea winger returning after loan deal cut short",
+     "[alta] [31/12 | BBC] Swansea City v Charlton Athletic: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Pick of the stats: Swansea City v Charlton Athletic",
+     "[alta] [29/12 | Sky Sports] Swansea City 2-2 Queens Park Rangers - Championship highlights",
+     "[alta] [28/12 | BBC] Swansea confirm exit of winger Ronald for Mexico",
+     "[alta] [29/12 | BBC] Charlton Athletic manager Nathan Jones reacts after defeat at Norwich",
+     "[alta] [29/12 | BBC] Norwich head coach Tomasson reacts after win against Charlton Athletic",
+     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
+     "[alta] [29/12 | BBC] Norwich City 1-0 Charlton Athletic: Jon Dahl Tomasson reign starts with win",
+     "[alta] [29/12 | Sky Sports] Norwich City 1-0 Charlton Athletic - Championship highlights"
+    ],
+    "contexto_tabela": [
+     "Swansea: 7º com 37 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Charlton: 18º com 28 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Swansea City em casa (12 jogos): 1.67 gols feitos e 0.83 sofridos por jogo (no geral 1.62 x 1.33) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 17% dos jogos (marcou em 17%) | 10% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)",
+     "Charlton Athletic fora de casa (12 jogos): 0.67 gols feitos e 1.92 sofridos por jogo (no geral 1.00 x 1.38) | saiu atrás 10x: buscou 2 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 25% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Gavin Ward (12 jogos na temporada): 20.7 faltas, 3.3 cartões e 2.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Swansea City em casa, últimos 10 (liga e copas): gols 1.8x1.0, chutes 14.9x11.8, no gol 5.3x4.2, escanteios 5.8x3.8, faltas 10.9x11.6, posse 60%",
+     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.5x2.1, chutes 7.7x20.2, no gol 2.7x6.3, escanteios 4.2x7.4, faltas 12.8x9.0, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.0478
   },
   {
    "esporte": "Futebol",
@@ -1361,54 +1430,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0397,
    "analise": {
     "p_mercado": 0.463,
     "p_modelo": null,
     "p_final": 0.463,
     "ev_ajustado": 0.0418,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Preston: H. Clarke - Out (Inactive)",
-     "Preston: A. Vukčević - Out (Inactive)",
-     "Preston: Pol Valentín - Out (Hamstring Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Middlesbrough: 1º com 48 pts (rodada 24/46) - líder, só 3 pts à frente do 2º",
-     "Preston: 24º com 19 pts (rodada 24/46) - na zona de rebaixamento, 2 pts para sair"
-    ],
-    "mando": [
-     "Middlesbrough em casa (12 jogos): 2.17 gols feitos e 1.08 sofridos por jogo (no geral 1.83 x 1.12) | saiu atrás 5x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 42%) | 19% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)",
-     "Preston North End fora de casa (12 jogos): 1.50 gols feitos e 1.67 sofridos por jogo (no geral 1.21 x 1.62) | saiu atrás 8x: buscou 2 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 17%) | 6% dos gols feitos e 15% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Oliver Langford (12 jogos na temporada): 19.8 faltas, 3.4 cartões e 3.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Middlesbrough em casa, últimos 10 (liga e copas): gols 2.1x1.1, chutes 18.8x9.4, no gol 6.2x2.9, escanteios 6.6x3.7, faltas 10.2x12.4, posse 61%",
-     "Preston North End fora, últimos 10 (liga e copas): gols 1.7x1.7, chutes 10.6x19.3, no gol 3.5x5.2, escanteios 4.6x7.6, faltas 12.4x8.8, posse 34%"
-    ],
-    "xg": [
-     "Middlesbrough (últimos 6 jogos): 1.67 gols pró e 0.83 contra por jogo; xG 1.74 pró e 0.88 contra",
-     "Preston (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.37 pró e 1.61 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Layton Campbell: Kidderminster extend Middlesbrough striker's loan",
-     "[alta] [31/12 | BBC] Middlesbrough v Preston North End: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] David Strelec: Forward departs Middlesbrough for Viktoria Plzen",
-     "[alta] [31/12 | BBC] Pick of the stats: Middlesbrough v Preston North End",
-     "[alta] [29/12 | BBC] Middlesbrough: Kim Hellberg happy after seeing off Bolton in five-goal thriller",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
-     "[alta] [29/12 | BBC] West Brom 0-6 Preston: Lowly North End rip high-flying Albion apart at Hawthorns",
-     "[alta] [29/12 | Sky Sports] West Bromwich Albion 0-6 Preston North End - Championship highlights",
-     "[alta] [28/12 | BBC] Council considers mandatory auctions for empty shops in Preston"
-    ],
     "parecer": {
      "fatos_chave": [
       "Middlesbrough tem média de 6.6 escanteios em casa e 2.17 gols marcados (ESPN)",
@@ -1440,8 +1467,49 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:03:54.497391+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Preston: H. Clarke - Out (Inactive)",
+     "Preston: A. Vukčević - Out (Inactive)",
+     "Preston: Pol Valentín - Out (Hamstring Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Middlesbrough (últimos 6 jogos): 1.67 gols pró e 0.83 contra por jogo; xG 1.74 pró e 0.88 contra",
+     "Preston (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.37 pró e 1.61 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Layton Campbell: Kidderminster extend Middlesbrough striker's loan",
+     "[alta] [31/12 | BBC] Middlesbrough v Preston North End: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] David Strelec: Forward departs Middlesbrough for Viktoria Plzen",
+     "[alta] [31/12 | BBC] Pick of the stats: Middlesbrough v Preston North End",
+     "[alta] [29/12 | BBC] Middlesbrough: Kim Hellberg happy after seeing off Bolton in five-goal thriller",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
+     "[alta] [29/12 | BBC] West Brom 0-6 Preston: Lowly North End rip high-flying Albion apart at Hawthorns",
+     "[alta] [29/12 | Sky Sports] West Bromwich Albion 0-6 Preston North End - Championship highlights",
+     "[alta] [28/12 | BBC] Council considers mandatory auctions for empty shops in Preston"
+    ],
+    "contexto_tabela": [
+     "Middlesbrough: 1º com 48 pts (rodada 24/46) - líder, só 3 pts à frente do 2º",
+     "Preston: 24º com 19 pts (rodada 24/46) - na zona de rebaixamento, 2 pts para sair"
+    ],
+    "mando": [
+     "Middlesbrough em casa (12 jogos): 2.17 gols feitos e 1.08 sofridos por jogo (no geral 1.83 x 1.12) | saiu atrás 5x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 42%) | 19% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)",
+     "Preston North End fora de casa (12 jogos): 1.50 gols feitos e 1.67 sofridos por jogo (no geral 1.21 x 1.62) | saiu atrás 8x: buscou 2 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 17%) | 6% dos gols feitos e 15% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Oliver Langford (12 jogos na temporada): 19.8 faltas, 3.4 cartões e 3.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Middlesbrough em casa, últimos 10 (liga e copas): gols 2.1x1.1, chutes 18.8x9.4, no gol 6.2x2.9, escanteios 6.6x3.7, faltas 10.2x12.4, posse 61%",
+     "Preston North End fora, últimos 10 (liga e copas): gols 1.7x1.7, chutes 10.6x19.3, no gol 3.5x5.2, escanteios 4.6x7.6, faltas 12.4x8.8, posse 34%"
+    ]
+   },
+   "ev_min_metodos": 0.0397
   },
   {
    "esporte": "Futebol",
@@ -1493,14 +1561,87 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0272,
    "analise": {
     "p_mercado": 0.6941,
     "p_modelo": null,
     "p_final": 0.6941,
     "ev_ajustado": 0.0412,
-    "selo": "confirmada"
-   }
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Wrexham: S. Revan - Out (Hamstring Injury)",
+     "Wrexham: N. Broadhead - Out (Red Card)",
+     "Wrexham: C. O&apos;Hare - Out (Sprained Ankle)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Wrexham: 11º com 35 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 1 pts do 8º",
+     "Bolton: 13º com 33 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 3 pts do 8º"
+    ],
+    "mando": [
+     "Wrexham em casa (12 jogos): 1.50 gols feitos e 0.92 sofridos por jogo (no geral 1.17 x 1.08) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 25%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)",
+     "Bolton Wanderers fora de casa (12 jogos): 1.75 gols feitos e 1.92 sofridos por jogo (no geral 1.58 x 1.83) | saiu atrás 7x: buscou 2 (virou 2) | gol depois dos 70' em 67% dos jogos (marcou em 42%) | 24% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Sam Allison (10 jogos na temporada): 22.7 faltas, 3.3 cartões e 3.50 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Wrexham em casa, últimos 10 (liga e copas): gols 1.6x0.8, chutes 11.3x12.5, no gol 4.0x2.9, escanteios 4.0x3.9, faltas 10.4x10.5, posse 45%",
+     "Bolton Wanderers fora, últimos 10 (liga e copas): gols 1.9x2.0, chutes 14.1x13.3, no gol 4.9x4.1, escanteios 5.0x5.8, faltas 11.3x10.1, posse 48%"
+    ],
+    "xg": [
+     "Wrexham (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.33 pró e 0.91 contra",
+     "Bolton (últimos 6 jogos): 2.00 gols pró e 1.50 contra por jogo; xG 1.32 pró e 1.71 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Ben Whiteman: Always available midfielder loving life at Wrexham",
+     "[alta] [31/12 | BBC] Wrexham v Bolton Wanderers: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Wrexham seeking to end 44-year wait against Bolton",
+     "[alta] [31/12 | BBC] Phil Parkinson: Wrexham boss to be inducted into LMA Hall of Fame 1,000 Club",
+     "[alta] [31/12 | BBC] Pick of the stats: Wrexham vs Bolton Wanderers",
+     "[alta] [29/12 | BBC] Bolton: Schumacher 'gutted' as Whites come up just short in Boro loss",
+     "[alta] [29/12 | Sky Sports] Middlesbrough 3-2 Bolton | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Middlesbrough 3-2 Bolton: Boro see off Trotters to end year top of the Championship",
+     "[baixa] [31/12 | Manchester Evening News] Prolific shoplifter banned from Primark and Boots in Bolton",
+     "[baixa] [31/12 | Manchester Evening News] Bolton man, 33, killed when HGV hit broken down van on M6 is named"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Wrexham tem média de 1.5 gols marcados em casa e Bolton 1.75 gols marcados fora",
+      "Ambos os times costumam marcar gols após os 70' (42% e 67% dos jogos)",
+      "Os dois clubes estão na briga por vagas de promoção, o que tende a abrir o jogo"
+     ],
+     "analise": "Wrexham e Bolton apresentam ataques eficientes e costumam marcar no fim da partida, indicando probabilidade alta de mais de 1 gol. O histórico de gols em casa e fora soma cerca de 3,3 gols por jogo, muito acima do limite de 0,5 ou 1,5. Desfalques de três jogadores do Wrexham não são titulares chave e não alteram esse cenário.",
+     "desfalques": {
+      "Wrexham": [
+       "S. Revan",
+       "N. Broadhead",
+       "C. O'Hare"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.5,
+     "prob_final": 0.55,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Sem valor nesta odd; expectativa de mais de 1.5 gols",
+     "fato_contra": "Média esperada de 3.25 gols (Wrexham 1.5 em casa + Bolton 1.75 fora) e alta frequência de gols após os 70' indicam alta probabilidade de mais de 1.5 gols; fonte: dados oficiais ESPN/BBC",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:16:45.321600+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0272
   },
   {
    "esporte": "Futebol",
@@ -1558,14 +1699,65 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0384,
    "analise": {
     "p_mercado": 0.3353,
     "p_modelo": null,
     "p_final": 0.3353,
     "ev_ajustado": 0.0394,
-    "selo": "confirmada"
-   }
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Abha: 18º com 5 pts (rodada 16/34) - na zona de rebaixamento, 8 pts para sair",
+     "Al-Fateh: 17º com 9 pts (rodada 16/34) - na zona de rebaixamento, 4 pts para sair"
+    ],
+    "mando": [
+     "Abha em casa (8 jogos): 0.50 gols feitos e 1.00 sofridos por jogo (no geral 0.56 x 1.50) | saiu atrás 6x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 25% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Fateh fora de casa (8 jogos): 1.00 gols feitos e 2.12 sofridos por jogo (no geral 0.88 x 2.00) | saiu atrás 6x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 12%) | 25% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Abha em casa, últimos 8 (liga e copas): gols 0.5x1.0, chutes 12.1x8.5, no gol 3.2x2.4, escanteios 5.2x5.1, faltas 11.6x11.9, posse 51%",
+     "Al Fateh fora, últimos 8 (liga e copas): gols 1.0x2.12, chutes 10.5x17.0, no gol 4.2x5.9, escanteios 4.2x7.0, faltas 11.8x13.6, posse 40%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [30/12 | Diario AS] Abha vs Al Fateh: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | Abha x Al Fateh",
+     "[baixa] [29/12 | Transfermarkt] Abha Club - Al Fateh prediction & tips 01.01.2027"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Abha tem média de 0,5 gols marcados e 1,0 sofridos em casa (ESPN, alta)",
+      "Al-Fateh tem média de 1,0 gols marcados e 2,12 sofridos fora (ESPN, alta)",
+      "Ambos os times estão na zona de rebaixamento e precisam de vitória (ESPN, alta)"
+     ],
+     "analise": "Abha tem ataque fraco em casa e sofre poucos gols, enquanto Al-Fateh tem defesa vulnerável fora; a necessidade de pontos para escapar da zona aumenta a probabilidade de um resultado positivo para o spread.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "media",
+      "superior": "al-fateh",
+      "importancia": "alta"
+     },
+     "odd_analisada": 3.1,
+     "prob_final": 0.335,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.1,
+     "resumo": "Aposta recomendada: vitória do Abha a 3.1 (EV +3,9%).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:17:02.990046+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0384
   },
   {
    "esporte": "Futebol",
@@ -1616,14 +1808,91 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0361,
    "analise": {
     "p_mercado": 0.4479,
     "p_modelo": null,
     "p_final": 0.4479,
     "ev_ajustado": 0.0392,
-    "selo": "confirmada"
-   }
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Southampton: Welington - Out (Inactive)",
+     "Cardiff: C. Robinson - Out (Inactive)",
+     "Cardiff: Y. Salech - Out (Red Card)",
+     "Cardiff: C. Chambers - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Southampton: 10º com 35 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 1 pts do 8º",
+     "Cardiff: 15º com 31 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Southampton em casa (12 jogos): 2.33 gols feitos e 0.92 sofridos por jogo (no geral 1.71 x 1.33) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 58%) | 32% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)",
+     "Cardiff City fora de casa (12 jogos): 1.33 gols feitos e 2.00 sofridos por jogo (no geral 1.83 x 1.88) | saiu atrás 8x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 17%) | 6% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Will Finnie (9 jogos na temporada): 22.9 faltas, 4.0 cartões e 2.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Southampton em casa, últimos 10 (liga e copas): gols 2.0x0.9, chutes 15.2x14.9, no gol 4.7x4.2, escanteios 6.1x3.8, faltas 9.6x12.9, posse 53%",
+     "Cardiff City fora, últimos 10 (liga e copas): gols 1.3x2.0, chutes 14.1x18.2, no gol 5.0x6.4, escanteios 5.8x6.6, faltas 10.9x12.2, posse 55%"
+    ],
+    "xg": [
+     "Southampton (últimos 6 jogos): 1.17 gols pró e 2.67 contra por jogo; xG 1.67 pró e 2.45 contra",
+     "Cardiff (últimos 6 jogos): 2.67 gols pró e 1.50 contra por jogo; xG 2.35 pró e 1.33 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Cardiff City news: Barry-Murphy and Moylan relishing Southampton test",
+     "[alta] [31/12 | BBC] Pick of the stats: Southampton vs Cardiff City",
+     "[alta] [31/12 | BBC] Southampton v Cardiff City: Championship stats & head-to-head",
+     "[alta] [30/12 | BBC] Southampton 0-3 West Ham - the fans' verdict",
+     "[alta] [30/12 | BBC] Southampton FC: Tonda Eckert's and Leo Scienza's egos clashing?",
+     "[alta] [31/12 | BBC] Cardiff Devils legend Andrew Lord chases NHL coaching dream",
+     "[alta] [31/12 | Sky Sports] Aaron Ramsey appointed Bristol City head coach: Former Cardiff City captain joins Robins from Oxford United",
+     "[alta] [31/12 | BBC] Cardiff boy, 15, was hit by car days before Christmas, inquest hears.",
+     "[alta] [31/12 | BBC] Watch Cymru Premier LIVE: Cardiff Met v Barry Town",
+     "[alta] [31/12 | BBC] Cymru Premier - 2026/27: Cymru Premier - Cardiff Met v Barry Town"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Southampton tem alta média de escanteios em casa (6.1 por jogo) [ESPN]",
+      "Cardiff cede muitos escanteios fora de casa (6.6 por jogo) [ESPN]",
+      "Árbitro Will Finnie com média padrão de faltas e cartões [football-data]"
+     ],
+     "analise": "O Southampton joga em casa precisando da vitória para encostar no G6 e apresenta forte volume de escanteios a favor como mandante (6.1). O Cardiff City cede muitos escanteios jogando como visitante (6.6), elevando a probabilidade de um jogo com alta incidência de tiros de canto. Com EV positivo e sem desfalques significativos que afetem o padrão de jogo, a linha apresenta valor moderado.",
+     "desfalques": {
+      "Southampton": [
+       "Welington"
+      ],
+      "Cardiff": [
+       "C. Robinson",
+       "Y. Salech",
+       "C. Chambers"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "southampton",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.32,
+     "prob_final": 0.448,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.11,
+     "resumo": "Over 11.5 escanteios com EV+ e forte tendência dos dois times.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2027-01-01T10:18:36.899197+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0361
   },
   {
    "esporte": "Futebol",
@@ -1675,14 +1944,93 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0326,
    "analise": {
     "p_mercado": 0.5714,
     "p_modelo": null,
     "p_final": 0.5714,
     "ev_ajustado": 0.0365,
-    "selo": "confirmada"
-   }
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Watford: N. Chikovani - Out (Inactive)",
+     "Watford: J. Ngakia - Out (Inactive)",
+     "Watford: L. Kjerrumgaard - Out (Inactive)",
+     "Watford: K. Baah - Out (Inactive)",
+     "QPR: A. Mbengue - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Watford: 19º com 22 pts (rodada 24/46) - ameaçado pelo rebaixamento: só 2 pts acima da zona",
+     "QPR: 12º com 34 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 2 pts do 8º"
+    ],
+    "mando": [
+     "Watford em casa (12 jogos): 1.08 gols feitos e 1.17 sofridos por jogo (no geral 1.08 x 1.75) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 23% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Queens Park Rangers fora de casa (12 jogos): 1.08 gols feitos e 1.42 sofridos por jogo (no geral 1.42 x 1.21) | saiu atrás 7x: buscou 3 (virou 2) | gol depois dos 70' em 42% dos jogos (marcou em 25%) | 15% dos gols feitos e 18% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro David Webb (10 jogos na temporada): 19.4 faltas, 2.8 cartões e 3.00 gols por jogo (liga: 22.0 / 4.1 / 2.86) - deixa o jogo correr"
+    ],
+    "base_stats": [
+     "Watford em casa, últimos 10 (liga e copas): gols 1.0x1.2, chutes 12.7x15.4, no gol 4.1x4.5, escanteios 4.9x5.4, faltas 11.8x10.2, posse 46%",
+     "Queens Park Rangers fora, últimos 10 (liga e copas): gols 0.8x1.5, chutes 12.7x12.5, no gol 3.2x4.2, escanteios 5.2x4.5, faltas 9.8x12.1, posse 51%"
+    ],
+    "xg": [
+     "Watford (últimos 6 jogos): 2.17 gols pró e 2.33 contra por jogo; xG 1.97 pró e 1.59 contra",
+     "QPR (últimos 6 jogos): 1.17 gols pró e 1.50 contra por jogo; xG 1.33 pró e 1.93 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Pick of the stats: Watford v QPR",
+     "[alta] [31/12 | BBC] Watford v Queens Park Rangers: Championship stats & head-to-head",
+     "[alta] [29/12 | BBC] Wolves boss Peixoto reacts to draw at Watford",
+     "[alta] [29/12 | BBC] Watford boss Iordanescu reacts to draw with Wolves",
+     "[alta] [29/12 | Sky Sports] Watford 0-0 Wolves - Championship highlights",
+     "[alta] [29/12 | BBC] QPR draw like a punch in the face - Alexandersson",
+     "[alta] [30/12 | Sky Sports] Swansea 2-2 QPR: Harvey Vale nets in stoppage-time to deny Swans",
+     "[alta] [29/12 | ESPN] Swansea 2-2 QPR (29 Dec, 2026) Team Stats - ESPN (UK)",
+     "[alta] [29/12 | ESPN] Swansea vs. QPR (29 Dec, 2026) Live Score",
+     "[média] [29/12 | Yahoo] QPR breakout star eyed by EFL trio ahead of potential January switch"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Watford tem vantagem de mando de campo e costuma marcar depois dos 75' (23% dos gols)",
+      "Arbitro David Webb costuma deixar o jogo correr com média de 3 gols por partida",
+      "Ambas equipes apresentam baixa média de gols por jogo (Watford 1.0, QPR 0.8)"
+     ],
+     "analise": "Watford busca pontos para escapar da zona de rebaixamento enquanto QPR luta por vaga nos playoffs; o confronto tende a ter poucos gols, mas o mando de campo e o árbitro favorecem a marcação de ao menos um gol.",
+     "desfalques": {
+      "Watford": [
+       "N. Chikovani",
+       "J. Ngakia",
+       "L. Kjerrumgaard",
+       "K. Baah"
+      ],
+      "QPR": [
+       "A. Mbengue"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.85,
+     "prob_final": 0.6,
+     "veredito": "APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Over 1 gol tem EV +11% e vale a aposta.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:18:55.002477+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0326
   },
   {
    "esporte": "Futebol",
@@ -1734,14 +2082,65 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0214,
    "analise": {
     "p_mercado": 0.5922,
     "p_modelo": null,
     "p_final": 0.5922,
     "ev_ajustado": 0.0262,
-    "selo": "confirmada"
-   }
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Abha: 18º com 5 pts (rodada 16/34) - na zona de rebaixamento, 8 pts para sair",
+     "Al-Fateh: 17º com 9 pts (rodada 16/34) - na zona de rebaixamento, 4 pts para sair"
+    ],
+    "mando": [
+     "Abha em casa (8 jogos): 0.50 gols feitos e 1.00 sofridos por jogo (no geral 0.56 x 1.50) | saiu atrás 6x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 25% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Fateh fora de casa (8 jogos): 1.00 gols feitos e 2.12 sofridos por jogo (no geral 0.88 x 2.00) | saiu atrás 6x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 12%) | 25% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Abha em casa, últimos 8 (liga e copas): gols 0.5x1.0, chutes 12.1x8.5, no gol 3.2x2.4, escanteios 5.2x5.1, faltas 11.6x11.9, posse 51%",
+     "Al Fateh fora, últimos 8 (liga e copas): gols 1.0x2.12, chutes 10.5x17.0, no gol 4.2x5.9, escanteios 4.2x7.0, faltas 11.8x13.6, posse 40%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [30/12 | Diario AS] Abha vs Al Fateh: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | Abha x Al Fateh",
+     "[baixa] [29/12 | Transfermarkt] Abha Club - Al Fateh prediction & tips 01.01.2027"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Abha tem média de 0,5 gols marcados e 1,0 sofridos em casa (ESPN, alta)",
+      "Al-Fateh tem média de 1,0 gols marcados e 2,12 sofridos fora (ESPN, alta)",
+      "Ambos os times estão na zona de rebaixamento e precisam de vitória (ESPN, alta)"
+     ],
+     "analise": "Abha tem ataque fraco em casa e sofre poucos gols, enquanto Al-Fateh tem defesa vulnerável fora; a necessidade de pontos para escapar da zona aumenta a probabilidade de um resultado positivo para o spread.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "media",
+      "superior": "al-fateh",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.75,
+     "prob_final": 0.592,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.75,
+     "resumo": "Aposta recomendada: Abha +0 (draw) a 1.75 (EV +2,6%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:17:02.990059+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0214
   },
   {
    "esporte": "Futebol",
@@ -1793,40 +2192,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0175,
    "analise": {
     "p_mercado": 0.3612,
     "p_modelo": null,
     "p_final": 0.3612,
     "ev_ajustado": 0.0255,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
-     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
-    ],
-    "mando": [
-     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
-     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
-     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
-     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
-     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
-    ],
     "parecer": {
      "fatos_chave": [
       "NEOM joga em casa e tem média de 1,50 gols marcados por partida (fonte: ESPN, alta)",
@@ -1852,8 +2223,35 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:01:55.294270+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
+     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
+     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
+    ],
+    "contexto_tabela": [
+     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
+     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
+    ],
+    "mando": [
+     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
+     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
+    ]
+   },
+   "ev_min_metodos": 0.0175
   },
   {
    "esporte": "Futebol",
@@ -1905,14 +2303,87 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0087,
    "analise": {
     "p_mercado": 0.3149,
     "p_modelo": null,
     "p_final": 0.3149,
     "ev_ajustado": 0.0234,
-    "selo": "confirmada"
-   }
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Wrexham: S. Revan - Out (Hamstring Injury)",
+     "Wrexham: N. Broadhead - Out (Red Card)",
+     "Wrexham: C. O&apos;Hare - Out (Sprained Ankle)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Wrexham: 11º com 35 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 1 pts do 8º",
+     "Bolton: 13º com 33 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 3 pts do 8º"
+    ],
+    "mando": [
+     "Wrexham em casa (12 jogos): 1.50 gols feitos e 0.92 sofridos por jogo (no geral 1.17 x 1.08) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 25%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)",
+     "Bolton Wanderers fora de casa (12 jogos): 1.75 gols feitos e 1.92 sofridos por jogo (no geral 1.58 x 1.83) | saiu atrás 7x: buscou 2 (virou 2) | gol depois dos 70' em 67% dos jogos (marcou em 42%) | 24% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Sam Allison (10 jogos na temporada): 22.7 faltas, 3.3 cartões e 3.50 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Wrexham em casa, últimos 10 (liga e copas): gols 1.6x0.8, chutes 11.3x12.5, no gol 4.0x2.9, escanteios 4.0x3.9, faltas 10.4x10.5, posse 45%",
+     "Bolton Wanderers fora, últimos 10 (liga e copas): gols 1.9x2.0, chutes 14.1x13.3, no gol 4.9x4.1, escanteios 5.0x5.8, faltas 11.3x10.1, posse 48%"
+    ],
+    "xg": [
+     "Wrexham (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.33 pró e 0.91 contra",
+     "Bolton (últimos 6 jogos): 2.00 gols pró e 1.50 contra por jogo; xG 1.32 pró e 1.71 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Ben Whiteman: Always available midfielder loving life at Wrexham",
+     "[alta] [31/12 | BBC] Wrexham v Bolton Wanderers: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Wrexham seeking to end 44-year wait against Bolton",
+     "[alta] [31/12 | BBC] Phil Parkinson: Wrexham boss to be inducted into LMA Hall of Fame 1,000 Club",
+     "[alta] [31/12 | BBC] Pick of the stats: Wrexham vs Bolton Wanderers",
+     "[alta] [29/12 | BBC] Bolton: Schumacher 'gutted' as Whites come up just short in Boro loss",
+     "[alta] [29/12 | Sky Sports] Middlesbrough 3-2 Bolton | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Middlesbrough 3-2 Bolton: Boro see off Trotters to end year top of the Championship",
+     "[baixa] [31/12 | Manchester Evening News] Prolific shoplifter banned from Primark and Boots in Bolton",
+     "[baixa] [31/12 | Manchester Evening News] Bolton man, 33, killed when HGV hit broken down van on M6 is named"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Wrexham tem média de 1.5 gols marcados em casa e Bolton 1.75 gols marcados fora",
+      "Ambos os times costumam marcar gols após os 70' (42% e 67% dos jogos)",
+      "Os dois clubes estão na briga por vagas de promoção, o que tende a abrir o jogo"
+     ],
+     "analise": "Wrexham e Bolton apresentam ataques eficientes e costumam marcar no fim da partida, indicando probabilidade alta de mais de 1 gol. O histórico de gols em casa e fora soma cerca de 3,3 gols por jogo, muito acima do limite de 0,5 ou 1,5. Desfalques de três jogadores do Wrexham não são titulares chave e não alteram esse cenário.",
+     "desfalques": {
+      "Wrexham": [
+       "S. Revan",
+       "N. Broadhead",
+       "C. O'Hare"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "alta"
+     },
+     "odd_analisada": 3.25,
+     "prob_final": 0.2,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Sem valor nesta odd; alta probabilidade de ao menos um gol",
+     "fato_contra": "Expectativa de 3.25 gols totais e histórico de gols tardios tornam improvável um placar sem gols; fonte: dados oficiais ESPN/BBC",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:16:45.321614+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0087
   },
   {
    "esporte": "Futebol",
@@ -1964,14 +2435,14 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0114,
    "analise": {
     "p_mercado": 0.6513,
     "p_modelo": null,
     "p_final": 0.6513,
     "ev_ajustado": 0.0225,
     "selo": "confirmada"
-   }
+   },
+   "ev_min_metodos": 0.0114
   },
   {
    "esporte": "Futebol",
@@ -2023,40 +2494,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0193,
    "analise": {
     "p_mercado": 0.4256,
     "p_modelo": null,
     "p_final": 0.4256,
     "ev_ajustado": 0.022,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
-     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
-    ],
-    "mando": [
-     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
-     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
-     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
-     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
-     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
-    ],
     "parecer": {
      "fatos_chave": [
       "NEOM joga em casa e tem média de 1,50 gols marcados por partida (fonte: ESPN, alta)",
@@ -2082,8 +2525,35 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:01:55.294277+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
+     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
+     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
+    ],
+    "contexto_tabela": [
+     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
+     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
+    ],
+    "mando": [
+     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
+     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
+    ]
+   },
+   "ev_min_metodos": 0.0193
   },
   {
    "esporte": "Futebol",
@@ -2140,53 +2610,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0113,
    "analise": {
     "p_mercado": 0.5582,
     "p_modelo": 0.5159,
     "p_final": 0.5455,
     "ev_ajustado": -0.0017,
     "selo": "descartada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Birmingham: E. Laird - Out (Inactive)",
-     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
-     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
-     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
-    ],
-    "mando": [
-     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
-     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
-     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
-    ],
-    "xg": [
-     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
-     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
-     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
-     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
-     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
-     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
-     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
-     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
-    ],
     "parecer": {
      "fatos_chave": [
       "Birmingham tem média de 5.4 escanteios em casa e Portsmouth 4.1 fora (ESPN)",
@@ -2220,8 +2649,48 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-01T09:04:12.474895+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Birmingham: E. Laird - Out (Inactive)",
+     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
+     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
+     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
+     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
+     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
+     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
+     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
+     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
+     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
+    ],
+    "contexto_tabela": [
+     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
+     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
+     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
+    ]
+   },
+   "ev_min_metodos": 0.0113
   },
   {
    "esporte": "Futebol",
@@ -2272,23 +2741,102 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0173,
    "analise": {
     "p_mercado": 0.5515,
     "p_modelo": 0.5139,
     "p_final": 0.5403,
     "ev_ajustado": -0.0005,
-    "selo": "descartada"
-   }
+    "selo": "descartada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Watford: N. Chikovani - Out (Inactive)",
+     "Watford: J. Ngakia - Out (Inactive)",
+     "Watford: L. Kjerrumgaard - Out (Inactive)",
+     "Watford: K. Baah - Out (Inactive)",
+     "QPR: A. Mbengue - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Watford: 19º com 22 pts (rodada 24/46) - ameaçado pelo rebaixamento: só 2 pts acima da zona",
+     "QPR: 12º com 34 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 2 pts do 8º"
+    ],
+    "mando": [
+     "Watford em casa (12 jogos): 1.08 gols feitos e 1.17 sofridos por jogo (no geral 1.08 x 1.75) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 23% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Queens Park Rangers fora de casa (12 jogos): 1.08 gols feitos e 1.42 sofridos por jogo (no geral 1.42 x 1.21) | saiu atrás 7x: buscou 3 (virou 2) | gol depois dos 70' em 42% dos jogos (marcou em 25%) | 15% dos gols feitos e 18% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro David Webb (10 jogos na temporada): 19.4 faltas, 2.8 cartões e 3.00 gols por jogo (liga: 22.0 / 4.1 / 2.86) - deixa o jogo correr"
+    ],
+    "base_stats": [
+     "Watford em casa, últimos 10 (liga e copas): gols 1.0x1.2, chutes 12.7x15.4, no gol 4.1x4.5, escanteios 4.9x5.4, faltas 11.8x10.2, posse 46%",
+     "Queens Park Rangers fora, últimos 10 (liga e copas): gols 0.8x1.5, chutes 12.7x12.5, no gol 3.2x4.2, escanteios 5.2x4.5, faltas 9.8x12.1, posse 51%"
+    ],
+    "xg": [
+     "Watford (últimos 6 jogos): 2.17 gols pró e 2.33 contra por jogo; xG 1.97 pró e 1.59 contra",
+     "QPR (últimos 6 jogos): 1.17 gols pró e 1.50 contra por jogo; xG 1.33 pró e 1.93 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Pick of the stats: Watford v QPR",
+     "[alta] [31/12 | BBC] Watford v Queens Park Rangers: Championship stats & head-to-head",
+     "[alta] [29/12 | BBC] Wolves boss Peixoto reacts to draw at Watford",
+     "[alta] [29/12 | BBC] Watford boss Iordanescu reacts to draw with Wolves",
+     "[alta] [29/12 | Sky Sports] Watford 0-0 Wolves - Championship highlights",
+     "[alta] [29/12 | BBC] QPR draw like a punch in the face - Alexandersson",
+     "[alta] [30/12 | Sky Sports] Swansea 2-2 QPR: Harvey Vale nets in stoppage-time to deny Swans",
+     "[alta] [29/12 | ESPN] Swansea 2-2 QPR (29 Dec, 2026) Team Stats - ESPN (UK)",
+     "[alta] [29/12 | ESPN] Swansea vs. QPR (29 Dec, 2026) Live Score",
+     "[média] [29/12 | Yahoo] QPR breakout star eyed by EFL trio ahead of potential January switch"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Watford tem vantagem de mando de campo e costuma marcar depois dos 75' (23% dos gols)",
+      "Arbitro David Webb costuma deixar o jogo correr com média de 3 gols por partida",
+      "Ambas equipes apresentam baixa média de gols por jogo (Watford 1.0, QPR 0.8)"
+     ],
+     "analise": "Watford busca pontos para escapar da zona de rebaixamento enquanto QPR luta por vaga nos playoffs; o confronto tende a ter poucos gols, mas o mando de campo e o árbitro favorecem a marcação de ao menos um gol.",
+     "desfalques": {
+      "Watford": [
+       "N. Chikovani",
+       "J. Ngakia",
+       "L. Kjerrumgaard",
+       "K. Baah"
+      ],
+      "QPR": [
+       "A. Mbengue"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.85,
+     "prob_final": 0.48,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Over 2.5 gols sem valor nesta odd.",
+     "fato_contra": "Baixa média de gols das equipes (Watford 1.0, QPR 0.8) e histórico de menos de 2.5 gols; fonte ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T10:18:55.002490+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0173
   }
  ],
  "cota_restante": null,
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2027-01-01T09:01:24.813160+00:00",
-  "revisao": false,
-  "analisadas": 12,
+  "rodou": "2027-01-01T10:16:12.426536+00:00",
+  "revisao": true,
+  "analisadas": 21,
   "confirmadas": 21,
   "descartadas": 2
  }
