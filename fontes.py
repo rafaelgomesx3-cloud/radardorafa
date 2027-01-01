@@ -198,7 +198,7 @@ def _pre(sk):
         f = next((f for f in agenda(d) if ponte.LIGAS[f["league"]["id"]] == sk and _inicio(f) > _agora()), None)
         if f:
             r = _copia(("pré", sk, d), VALE["pre"], lambda f=f, d=d: api_futebol.pegar("odds", league=f["league"]["id"], season=f["league"]["season"], date=d))
-            cantos_pre.anotar(sk, r)
+            cantos_pre.anotar(sk, r, times={j["fixture"]["id"]: [j["teams"]["home"]["name"], j["teams"]["away"]["name"]] for j in agenda(d)})
             out.update({x["fixture"]["id"]: ponte.pre_futebol(x) for x in r})
     return out
 

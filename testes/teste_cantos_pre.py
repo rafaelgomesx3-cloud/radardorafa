@@ -1,4 +1,4 @@
-"""cantos_pre.py: guarda as linhas de escanteio de antes do jogo, só da Liga Saudita e só com a pasta privada."""
+"""cantos_pre.py: guarda as linhas de escanteio de antes do jogo, tudo da Liga Saudita, o total nas ligas das duas contas, e só com a pasta privada."""
 import copy
 import json
 import os
@@ -41,7 +41,18 @@ class CantosPre(unittest.TestCase):
             os.environ.pop("LINHAS_PASTA", None)
             self.assertEqual(cantos_pre.anotar(SK, [ITEM]), 0)
         with mock.patch.dict(os.environ, {"LINHAS_PASTA": self.d.name}):
-            self.assertEqual(cantos_pre.anotar("soccer_epl", [ITEM]), 0)
+            self.assertEqual([cantos_pre.anotar(s, [ITEM]) for s in ("soccer_usa_mls", "soccer_epl")], [0, 0])     # liga sem finalizações; item sem a Pinnacle
+
+    def test_outras_ligas_guardam_so_o_das_duas_contas(self):
+        x = copy.deepcopy(ITEM)
+        x["bookmakers"][0]["bets"].append({"name": "Corners 1x2", "values": [{"value": "Home", "odd": "1.90"}]})
+        x["bookmakers"].append({"name": "Pinnacle", "bets": [{"name": "Match Winner", "values": [{"value": "Home", "odd": "2.10"}]},
+                                                             {"name": "Goals Over/Under", "values": [{"value": "Over 2.5", "odd": "1.95"}, {"value": "Over 3.5", "odd": "3.10"}]}]})
+        with mock.patch.dict(os.environ, {"LINHAS_PASTA": self.d.name}):
+            self.assertEqual([cantos_pre.anotar("soccer_epl", [x], times={7: ["A", "B"]}) for _ in range(2)], [1, 0])
+        r, = self.lidas()
+        self.assertEqual((r["times"], r["casas"]), (["A", "B"], {"Bet365": {"Corners Over Under": [["Over 9.5", None, "1.90"], ["Under 9.5", None, "1.90"]]},
+                                                                "jogo": {"Match Winner": [["Home", "2.10"]], "Goals Over/Under": [["Over 2.5", "1.95"]]}}))
 
     def test_dado_quebrado_nao_derruba(self):
         with mock.patch.dict(os.environ, {"LINHAS_PASTA": self.d.name}):
