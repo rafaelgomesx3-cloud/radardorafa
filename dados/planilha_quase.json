@@ -51613,5 +51613,111 @@
    ]
   },
   "filtro": "over limite pela pressão, sem Pinnacle (teste)"
+ },
+ {
+  "detectada": "2027-01-01T16:34:17.168679+00:00",
+  "inicio": "2027-01-01T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1563382",
+  "jogo": "Wrexham x Bolton",
+  "casa_time": "Wrexham",
+  "fora_time": "Bolton",
+  "tipo": "Over limite",
+  "mercado": "totals",
+  "selecao": "Over 3.5",
+  "casa": "bet365",
+  "odd": 1.909,
+  "odd_justa": 1.766,
+  "ev": 0.0809,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 73,
+  "placar_alerta": "1 x 2",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Wrexham: 3 chutes, 3 no gol, 3 escanteios | Bolton: 2 chutes, 1 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 5.0,
+   "gol": 4.0,
+   "cantos": 4.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    51.3,
+    48.7
+   ],
+   "gol": [
+    3.0,
+    1.0
+   ],
+   "chutes": [
+    3.0,
+    2.0
+   ],
+   "posse_jogo": [
+    45.0,
+    55.0
+   ]
+  },
+  "filtro": "over limite pela pressão, sem Pinnacle (teste)"
+ },
+ {
+  "detectada": "2027-01-01T16:39:05.281397+00:00",
+  "inicio": "2027-01-01T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1563374",
+  "jogo": "Derby x Blackburn",
+  "casa_time": "Derby",
+  "fora_time": "Blackburn",
+  "tipo": "Over limite",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "bet365",
+  "odd": 2.1,
+  "odd_justa": 1.958,
+  "ev": 0.0727,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 75,
+  "placar_alerta": "1 x 1",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Derby: 1 chutes, 0 no gol, 1 escanteios | Blackburn: 3 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 0,
+   "cantos": 2.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    54.0,
+    46.0
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    1.0,
+    3.0
+   ],
+   "posse_jogo": [
+    54.0,
+    46.0
+   ]
+  },
+  "filtro": "over limite pela pressão, sem Pinnacle (teste)"
  }
 ]
