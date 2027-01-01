@@ -499,11 +499,12 @@
     "até 2 s": 4
    },
    "alertas": {
-    "Basquete, sem Pinnacle": 2
+    "Basquete, sem Pinnacle": 2,
+    "Futebol, sem Pinnacle": 1
    }
   },
   "balldontlie": {
-   "ok": 1267,
+   "ok": 1286,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -521,19 +522,19 @@
    "poupadas": 0
   },
   "API-Football": {
-   "ok": 672,
+   "ok": 715,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "fixtures": 363,
-    "odds": 78,
-    "odds/live": 229,
+    "fixtures": 384,
+    "odds": 81,
+    "odds/live": 248,
     "standings": 2
    }
   },
   "EuroLeague (site oficial)": {
-   "ok": 4,
+   "ok": 5,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0

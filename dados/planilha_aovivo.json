@@ -6090,5 +6090,63 @@
    "valores": []
   },
   "extra": false
+ },
+ {
+  "detectada": "2027-01-01T15:22:54.070634+00:00",
+  "inicio": "2027-01-01T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1563380",
+  "jogo": "Watford x QPR",
+  "casa_time": "Watford",
+  "fora_time": "QPR",
+  "tipo": "Gols 1º tempo",
+  "mercado": "gols_1t",
+  "selecao": "Over 1.5",
+  "casa": "bet365",
+  "odd": 1.727,
+  "odd_justa": 1.884,
+  "ev": -0.0831,
+  "stake": 25.0,
+  "stake_pct": 0.0025,
+  "minuto": 22,
+  "placar_alerta": "0 x 1",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Watford: 5 chutes, 0 no gol | QPR: 1 chutes, 1 no gol",
+  "pressao": {
+   "chutes": 6.0,
+   "gol": 1.0,
+   "cantos": null
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    67.4,
+    32.6
+   ],
+   "gol": [
+    0,
+    1.0
+   ],
+   "chutes": [
+    5.0,
+    1.0
+   ],
+   "posse_jogo": [
+    71.0,
+    29.0
+   ]
+  },
+  "qualidade_1t": true,
+  "limite_1t": true,
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
+  "contexto_over": 2,
+  "extra": false
  }
 ]
