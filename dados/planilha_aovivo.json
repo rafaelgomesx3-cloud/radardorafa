@@ -6206,5 +6206,63 @@
   "over25_pre": 0.4736,
   "chance_propria": 0.6163,
   "extra": false
+ },
+ {
+  "detectada": "2027-01-01T15:50:42.707805+00:00",
+  "inicio": "2027-01-01T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Championship",
+  "sport_key": "soccer_efl_champ",
+  "evento_id": "k1563371",
+  "jogo": "Birmingham x Portsmouth",
+  "casa_time": "Birmingham",
+  "fora_time": "Portsmouth",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Under 2.5",
+  "casa": "bet365",
+  "odd": 2.025,
+  "odd_justa": 1.828,
+  "ev": 0.1079,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 50,
+  "placar_alerta": "0 x 1",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Birmingham: 1 chutes, 1 no gol, 0 escanteios | Portsmouth: 0 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 1.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    56.0,
+    44.0
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    1.0,
+    0
+   ],
+   "posse_jogo": [
+    56.0,
+    44.0
+   ]
+  },
+  "sem_pinnacle": true,
+  "odd_propria": true,
+  "ev_pinnacle": null,
+  "over25_pre": 0.4854,
+  "chance_propria": 0.6182,
+  "extra": false
  }
 ]
