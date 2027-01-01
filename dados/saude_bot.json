@@ -356,7 +356,25 @@
  },
  "2027-01-01": {
   "balldontlie": {
-   "ok": 4,
+   "ok": 5,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "API-Football": {
+   "ok": 24,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0,
+   "tipos": {
+    "fixtures": 9,
+    "odds": 6,
+    "injuries": 7,
+    "standings": 2
+   }
+  },
+  "PropLine": {
+   "ok": 1,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0

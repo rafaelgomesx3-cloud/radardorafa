@@ -206,5 +206,22 @@
     "Gemini (gemini-3.5-flash-lite)": 2
    }
   }
+ },
+ "2027-01-01": {
+  "groq": {
+   "ok": 5,
+   "erro": 2,
+   "modelos": {
+    "Groq (openai/gpt-oss-120b)": 5
+   },
+   "ultimo_erro": "HTTP Error 429: Too Many Requests"
+  },
+  "gemini": {
+   "ok": 2,
+   "erro": 0,
+   "modelos": {
+    "Gemini (gemini-3.8-flash)": 2
+   }
+  }
  }
 }

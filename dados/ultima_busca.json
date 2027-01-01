@@ -1,51 +1,488 @@
 {
- "atualizado": "2026-12-31T15:01:13.610397+00:00",
+ "atualizado": "2027-01-01T09:01:24.803645+00:00",
  "demo": false,
- "eventos_analisados": 12,
+ "eventos_analisados": 16,
  "esportes": [],
  "apostas": [
   {
    "esporte": "Futebol",
    "liga": "Liga Saudita",
-   "jogo": "Al-Ittihad FC x Al Taawon",
-   "inicio": "2026-12-31T17:00:00Z",
-   "casa": "Bet365",
+   "jogo": "NEOM x Al-Ahli Jeddah",
+   "inicio": "2027-01-01T14:00:00Z",
+   "casa": "Marathonbet",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1603120",
+   "evento_id": "k1603124",
    "sport_key": "soccer_saudi_arabia_pro_league",
-   "casa_time": "Al-Ittihad FC",
-   "fora_time": "Al Taawon",
+   "casa_time": "NEOM",
+   "fora_time": "Al-Ahli Jeddah",
    "origem": "coletor",
-   "mercado": "spreads_1t",
-   "selecao": "Al-Ittihad FC -0.25",
-   "odd": 1.72,
-   "odd_justa": 1.667,
-   "prob": 0.5997,
-   "ev": 0.0259,
-   "stake": 90.07,
-   "stake_pct": 0.009,
-   "unidades": 0.9,
+   "mercado": "totals",
+   "selecao": "Over 3.75",
+   "odd": 3.08,
+   "odd_justa": 2.774,
+   "prob": 0.3605,
+   "ev": 0.1013,
+   "stake": 121.8,
+   "stake_pct": 0.0122,
+   "unidades": 1.22,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Al-Ittihad FC -0.25": 1.6,
-     "Al Taawon +0.25": 2.35
+     "Over 3.75": 2.55,
+     "Under 3.75": 1.49
     },
-    "fator_ev": 0.8224,
     "prob_justa": {
-     "Al-Ittihad FC -0.25": 0.5997,
-     "Al Taawon +0.25": 0.4003
+     "Over 3.75": 0.3605,
+     "Under 3.75": 0.6395
     },
     "melhores": {
-     "Al-Ittihad FC -0.25": {
-      "odd": 1.72,
+     "Over 3.75": {
+      "odd": 3.08,
       "casa": "Unibet (Kambi)"
      },
-     "Al Taawon +0.25": {
-      "odd": 2.23,
+     "Under 3.75": {
+      "odd": 1.28,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "fator_ev": 0.9182
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0885,
+   "analise": {
+    "p_mercado": 0.3605,
+    "p_modelo": null,
+    "p_final": 0.3605,
+    "ev_ajustado": 0.1013,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
+     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
+    ],
+    "mando": [
+     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
+     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
+     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
+     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "NEOM joga em casa e tem média de 1,50 gols marcados por partida (fonte: ESPN, alta)",
+      "Al Ahli tem média de 2,25 gols sofridos fora de casa (fonte: ESPN, alta)",
+      "NEOM luta por vaga de promoção, enquanto Al Ahli já está confortável (fonte: ESPN, alta)"
+     ],
+     "analise": "NEOM tem vantagem de mando, mas ambas as equipes apresentam números de gols que giram em torno de 3,1 por jogo. Al Ahli costuma sofrer muitos gols fora, o que pode elevar o total. O confronto tem motivação extra para o NEOM, aumentando a chance de gols. Não há desfalques relevantes que alterem o cenário.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "sem dado",
+      "superior": "al ahli jeddah",
+      "importancia": "media"
+     },
+     "odd_analisada": 3.08,
+     "prob_final": 0.36,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.08,
+     "resumo": "Over 3.75 com EV +10.9% – apostar.",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:01:55.294254+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "West Brom x Stoke City",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563381",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "West Brom",
+   "fora_time": "Stoke City",
+   "origem": "coletor",
+   "mercado": "gols_time",
+   "selecao": "West Brom Over 2.5",
+   "odd": 5.5,
+   "odd_justa": 5.01,
+   "prob": 0.1996,
+   "ev": 0.0979,
+   "stake": 54.37,
+   "stake_pct": 0.0054,
+   "unidades": 0.54,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "West Brom Over 2.5": 4.3,
+     "West Brom Under 2.5": 1.2
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "West Brom Over 2.5": 0.1996,
+     "West Brom Under 2.5": 0.8004
+    },
+    "melhores": {
+     "West Brom Over 2.5": {
+      "odd": 5.5,
+      "casa": "Unibet (Kambi)"
+     },
+     "West Brom Under 2.5": {
+      "odd": 1.16,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0359,
+   "analise": {
+    "p_mercado": 0.1996,
+    "p_modelo": null,
+    "p_final": 0.1996,
+    "ev_ajustado": 0.0979,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "West Ham: M. Solomon - Out (Inactive)",
+     "West Ham: K. Lamadrid - Out (Jumpers Knee)",
+     "Bristol City: L. Tolaj - Out (Inactive)",
+     "Bristol City: L. McNally - Out (Inactive)",
+     "Bristol City: S. Twine - Out (Inactive)",
+     "Bristol City: G. Yah - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "West Brom: 4º com 43 pts (rodada 24/46) - briga pelo título (5 pts do líder)",
+     "Stoke City: 2º com 45 pts (rodada 24/46) - briga pelo título (3 pts do líder)"
+    ],
+    "mando": [
+     "West Bromwich Albion em casa (12 jogos): 1.42 gols feitos e 1.17 sofridos por jogo (no geral 1.42 x 1.08) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 24% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "Stoke City fora de casa (12 jogos): 1.50 gols feitos e 1.50 sofridos por jogo (no geral 1.50 x 1.12) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 17%) | 11% dos gols feitos e 39% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Edward Duckworth (9 jogos na temporada): 20.7 faltas, 3.6 cartões e 2.44 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "West Bromwich Albion em casa, últimos 10 (liga e copas): gols 1.3x1.2, chutes 16.1x9.7, no gol 4.6x3.1, escanteios 6.6x5.0, faltas 11.3x13.2, posse 60%",
+     "Stoke City fora, últimos 10 (liga e copas): gols 1.6x1.1, chutes 11.3x16.3, no gol 5.0x4.3, escanteios 4.4x6.5, faltas 12.9x10.6, posse 47%"
+    ],
+    "xg": [
+     "West Brom (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.62 pró e 0.92 contra",
+     "Stoke (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.71 pró e 1.40 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Ollie Bostock: West Bromwich Albion recall defender amid injury crisis",
+     "[alta] [31/12 | BBC] Pick of the stats: West Bromwich Albion v Stoke City",
+     "[alta] [31/12 | BBC] West Bromwich Albion v Stoke City: Championship stats & head-to-head",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
+     "[alta] [29/12 | BBC] Stoke manager Robins reacts after victory at Bristol City",
+     "[média] [29/12 | Yahoo Sports] PREVIEW | Bristol City vs Stoke City: team news, lineups, predictions (EFL Championship 29/12)",
+     "[alta] [30/12 | BBC] Stoke City's rise to second in the Championship at end of 2027 what fans would have taken - Elliott",
+     "[alta] [31/12 | The Guardian] Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
+     "[alta] [30/12 | BBC] Bristol City 0-3 Stoke City - the fans' verdict"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "West Brom em casa marca 1.42 gols/jogo e não sofre gols após os 75' (BBC)",
+      "Stoke fora concede 39% dos gols sofridos após os 75' (BBC)",
+      "Ambos os times disputam o título, tendendo a jogar de forma ofensiva (BBC)"
+     ],
+     "analise": "O confronto entre dois candidatos ao título eleva a probabilidade de muitos gols, especialmente com o Stoke vulnerável nos minutos finais e o West Brom forte em casa.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "alta"
+     },
+     "odd_analisada": 5.5,
+     "prob_final": 0.22,
+     "veredito": "APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Aposta recomendada: Over 2.5 gols West Brom (odd 5.5) – EV ~21%.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:02:13.773146+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Burnley x Sheffield Utd",
+   "inicio": "2027-01-01T17:30:00Z",
+   "casa": "Betfair",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563373",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Burnley",
+   "fora_time": "Sheffield Utd",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Under 8.5",
+   "odd": 2.88,
+   "odd_justa": 2.641,
+   "prob": 0.3786,
+   "ev": 0.0903,
+   "stake": 120.08,
+   "stake_pct": 0.012,
+   "unidades": 1.2,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 8.5": 1.54,
+     "Under 8.5": 2.46
+    },
+    "prob_justa": {
+     "Over 8.5": 0.6214,
+     "Under 8.5": 0.3786
+    },
+    "melhores": {
+     "Over 8.5": {
+      "odd": 1.52,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 8.5": {
+      "odd": 2.88,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0805,
+   "analise": {
+    "p_mercado": 0.3786,
+    "p_modelo": null,
+    "p_final": 0.3786,
+    "ev_ajustado": 0.0903,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Swansea x Charlton",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betfair",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563379",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Swansea",
+   "fora_time": "Charlton",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 11.5",
+   "odd": 2.88,
+   "odd_justa": 2.662,
+   "prob": 0.3756,
+   "ev": 0.0818,
+   "stake": 108.8,
+   "stake_pct": 0.0109,
+   "unidades": 1.09,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 11.5": 2.47,
+     "Under 11.5": 1.53
+    },
+    "prob_justa": {
+     "Over 11.5": 0.3756,
+     "Under 11.5": 0.6244
+    },
+    "melhores": {
+     "Over 11.5": {
+      "odd": 2.88,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 11.5": {
+      "odd": 1.53,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": true,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0712,
+   "analise": {
+    "p_mercado": 0.3756,
+    "p_modelo": null,
+    "p_final": 0.3756,
+    "ev_ajustado": 0.0818,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Swansea: Gonçalo Franco - Out (Inactive)",
+     "Swansea: M. Stamenić - Out (Inactive)",
+     "Swansea: B. Manuel - Out (Rest)",
+     "Charlton: H. Knibbs - Out (Inactive)",
+     "Charlton: C. Kelman - Out (Hamstring Injury)",
+     "Charlton: C. Sichenje - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Swansea: 7º com 37 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Charlton: 18º com 28 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Swansea City em casa (12 jogos): 1.67 gols feitos e 0.83 sofridos por jogo (no geral 1.62 x 1.33) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 17% dos jogos (marcou em 17%) | 10% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)",
+     "Charlton Athletic fora de casa (12 jogos): 0.67 gols feitos e 1.92 sofridos por jogo (no geral 1.00 x 1.38) | saiu atrás 10x: buscou 2 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 25% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Gavin Ward (12 jogos na temporada): 20.7 faltas, 3.3 cartões e 2.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Swansea City em casa, últimos 10 (liga e copas): gols 1.8x1.0, chutes 14.9x11.8, no gol 5.3x4.2, escanteios 5.8x3.8, faltas 10.9x11.6, posse 60%",
+     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.5x2.1, chutes 7.7x20.2, no gol 2.7x6.3, escanteios 4.2x7.4, faltas 12.8x9.0, posse 43%"
+    ],
+    "xg": [
+     "Swansea (últimos 6 jogos): 1.83 gols pró e 1.67 contra por jogo; xG 1.59 pró e 1.19 contra",
+     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.02 pró e 1.66 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Zeidane Inoussa: Swansea winger returning after loan deal cut short",
+     "[alta] [31/12 | BBC] Swansea City v Charlton Athletic: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Pick of the stats: Swansea City v Charlton Athletic",
+     "[alta] [29/12 | Sky Sports] Swansea City 2-2 Queens Park Rangers - Championship highlights",
+     "[alta] [28/12 | BBC] Swansea confirm exit of winger Ronald for Mexico",
+     "[alta] [29/12 | BBC] Charlton Athletic manager Nathan Jones reacts after defeat at Norwich",
+     "[alta] [29/12 | BBC] Norwich head coach Tomasson reacts after win against Charlton Athletic",
+     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
+     "[alta] [29/12 | BBC] Norwich City 1-0 Charlton Athletic: Jon Dahl Tomasson reign starts with win",
+     "[alta] [29/12 | Sky Sports] Norwich City 1-0 Charlton Athletic - Championship highlights"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Swansea tem média de 5.8 escanteios em casa e Charlton 4.2 fora (BBC, alta)",
+      "Ambas as equipes têm 3 defensores confirmados fora, mas não são titulares chave (ESPN, alta)",
+      "Swansea busca vaga nos playoffs, aumentando agressividade ofensiva (ESPN, alta)"
+     ],
+     "analise": "O total médio de escanteios esperado (≈10) está próximo da linha Over 10.5 e abaixo de 11.5, porém o ataque de Swansea em casa e a necessidade de pontuar elevam a probabilidade de mais escanteios. Os desfalques são defensivos e pouco impactam a geração de escanteios. Ambas as odds oferecem EV positivo acima de 2%, justificando aposta.",
+     "desfalques": {
+      "Swansea": [
+       "Gonçalo Franco",
+       "M. Stamenić",
+       "B. Manuel"
+      ],
+      "Charlton": [
+       "H. Knibbs",
+       "C. Kelman",
+       "C. Sichenje"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "swansea city",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.88,
+     "prob_final": 0.376,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.88,
+     "resumo": "Over 11.5 escanteios a 2.88 tem EV +8.3% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:02:30.920804+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Derby x Blackburn",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betfair",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563374",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Derby",
+   "fora_time": "Blackburn",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 11.5",
+   "odd": 2.88,
+   "odd_justa": 2.668,
+   "prob": 0.3748,
+   "ev": 0.0795,
+   "stake": 105.68,
+   "stake_pct": 0.0106,
+   "unidades": 1.06,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 11.5": 2.48,
+     "Under 11.5": 1.53
+    },
+    "prob_justa": {
+     "Over 11.5": 0.3748,
+     "Under 11.5": 0.6252
+    },
+    "melhores": {
+     "Over 11.5": {
+      "odd": 2.88,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 11.5": {
+      "odd": 1.45,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -54,70 +491,1805 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0691,
    "analise": {
-    "p_mercado": 0.5997,
+    "p_mercado": 0.3748,
     "p_modelo": null,
-    "p_final": 0.5997,
-    "ev_ajustado": 0.0259,
+    "p_final": 0.3748,
+    "ev_ajustado": 0.0795,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Blackburn: L. Miller - Out (Achilles Tendon Problems)",
+     "Blackburn: T. Cantwell - Out (Red Card)",
+     "Blackburn: R. Morishita - Out (Inactive)",
+     "Blackburn: H. Carter - Out (Inactive)",
+     "Blackburn: Tom Atcheson - Out (Inactive)",
+     "Blackburn: R. Alebiosu - Out (Jumpers Knee)",
+     "Derby: M. Clarke - Out (Inactive)",
+     "Derby: D. Murkin - Out (Hamstring Injury)",
+     "Derby: P. Agyemang - Out (Inactive)",
+     "Derby: R. Hedges - Out (Inactive)",
+     "Derby: F. Bilbija - Out (Inactive)",
+     "Derby: J. Robinson - Out (Inactive)",
+     "Derby: A. Mowatt - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Derby: 21º com 21 pts (rodada 24/46) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Blackburn: 14º com 32 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 4 pts do 8º"
+    ],
+    "mando": [
+     "Derby County em casa (12 jogos): 1.08 gols feitos e 1.50 sofridos por jogo (no geral 0.96 x 1.67) | saiu atrás 8x: buscou 3 (virou 1) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 23% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Blackburn Rovers fora de casa (12 jogos): 1.25 gols feitos e 1.75 sofridos por jogo (no geral 1.33 x 1.50) | saiu atrás 8x: buscou 3 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 8%) | 0% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Tom Reeves (10 jogos na temporada): 21.8 faltas, 4.5 cartões e 2.80 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Derby County em casa, últimos 10 (liga e copas): gols 1.1x1.3, chutes 13.0x14.0, no gol 3.7x4.5, escanteios 5.9x5.4, faltas 9.3x8.7, posse 50%",
+     "Blackburn Rovers fora, últimos 10 (liga e copas): gols 1.3x1.9, chutes 10.1x17.3, no gol 3.3x5.5, escanteios 4.6x6.0, faltas 11.3x12.1, posse 47%"
+    ],
+    "xg": [
+     "Derby (últimos 6 jogos): 1.50 gols pró e 0.83 contra por jogo; xG 1.52 pró e 1.42 contra",
+     "Blackburn (últimos 6 jogos): 1.00 gols pró e 1.83 contra por jogo; xG 1.29 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Yahoo] Derby County's injury list in full and the status of all 12 players",
+     "[alta] [31/12 | BBC] Derby County: Turki Alalshikh expected at Pride Park as takeover attempt of Rams continues",
+     "[alta] [31/12 | BBC] Pick of the stats: Derby County v Blackburn Rovers",
+     "[alta] [31/12 | BBC] Derby County v Blackburn Rovers: Championship stats & head-to-head",
+     "[alta] [29/12 | BBC] Derby County 2-2 Sheffield United: Blades boss Wilder reacts to draw",
+     "[alta] [31/12 | BBC] Donald Mackay: Dundee United goalkeeper & former Blackburn manager dies at 86",
+     "[alta] [29/12 | BBC] Wrexham news: Blackburn better than current form shows, says coach David Jones",
+     "[alta] [31/12 | BBC] Don Mackay: Andy Bayes' obituary on the ex-Blackburn Rovers boss",
+     "[alta] [29/12 | BBC] Phil Parkinson disappointed Wrexham lost cool in defeat to Blackburn",
+     "[alta] [29/12 | Sky Sports] Wrexham 0-1 Blackburn Rovers - Championship highlights"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Al-Ittihad marca 2.0 gols por jogo em casa (ESPN)",
-      "Al-Taawun tem apenas 0.75 gols por jogo fora (ESPN)",
-      "Al-Taawun está na zona de rebaixamento, precisa de pontos (ESPN)"
+      "Médias combinadas de escanteios apontam para jogos movimentados: Derby produz e concede 11.3 cantos em casa, e Blackburn totaliza 10.6 fora [ESPN]",
+      "Derby luta contra o rebaixamento (1 ponto acima do Z3) e Blackburn busca o G-6, exigindo postura ofensiva de ambos [ESPN]",
+      "Árbitro Tom Reeves tem média padrão de 21.8 faltas por jogo, mantendo bom fluxo e tempo de bola rolando [football-data]"
      ],
-     "analise": "Al-Ittihad tem clara vantagem em casa e enfrenta um Al-Taawun vulnerável fora, além da urgência do adversário que pode não ser suficiente para impedir a vitória do mandante.",
+     "analise": "O confronto reúne duas equipes com forte necessidade de pontos, o que tende a acelerar as transições ofensivas e aumentar as finalizações bloqueadas. O Derby cede 14.0 chutes por partida em casa e o Blackburn sofre 17.3 finalizações fora, cenário muito propício para alto volume de cantos. Com a linha justa calculada pela Pinnacle em 2.48, a odd de 2.88 na Betfair oferece valor matemático relevante.",
+     "desfalques": {
+      "Blackburn": [
+       "T. Cantwell",
+       "L. Miller"
+      ],
+      "Derby": [
+       "D. Murkin"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "pequena",
+      "superior": "blackburn",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.88,
+     "prob_final": 0.375,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.72,
+     "resumo": "Valor claro no Over 11.5 escanteios a 2.88 na Betfair contra 2.48 da Pinnacle (EV de +8,0%).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.8-flash)",
+    "analisado_em": "2027-01-01T09:03:37.566489+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Middlesbrough x Preston",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563375",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Middlesbrough",
+   "fora_time": "Preston",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 10.5",
+   "odd": 1.88,
+   "odd_justa": 1.748,
+   "prob": 0.5721,
+   "ev": 0.0756,
+   "stake": 214.78,
+   "stake_pct": 0.0215,
+   "unidades": 2.15,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 10.5": 1.67,
+     "Under 10.5": 2.2
+    },
+    "prob_justa": {
+     "Over 10.5": 0.5721,
+     "Under 10.5": 0.4279
+    },
+    "melhores": {
+     "Over 10.5": {
+      "odd": 1.88,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 10.5": {
+      "odd": 2.15,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0687,
+   "analise": {
+    "p_mercado": 0.5721,
+    "p_modelo": null,
+    "p_final": 0.5721,
+    "ev_ajustado": 0.0756,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Preston: H. Clarke - Out (Inactive)",
+     "Preston: A. Vukčević - Out (Inactive)",
+     "Preston: Pol Valentín - Out (Hamstring Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Middlesbrough: 1º com 48 pts (rodada 24/46) - líder, só 3 pts à frente do 2º",
+     "Preston: 24º com 19 pts (rodada 24/46) - na zona de rebaixamento, 2 pts para sair"
+    ],
+    "mando": [
+     "Middlesbrough em casa (12 jogos): 2.17 gols feitos e 1.08 sofridos por jogo (no geral 1.83 x 1.12) | saiu atrás 5x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 42%) | 19% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)",
+     "Preston North End fora de casa (12 jogos): 1.50 gols feitos e 1.67 sofridos por jogo (no geral 1.21 x 1.62) | saiu atrás 8x: buscou 2 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 17%) | 6% dos gols feitos e 15% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Oliver Langford (12 jogos na temporada): 19.8 faltas, 3.4 cartões e 3.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Middlesbrough em casa, últimos 10 (liga e copas): gols 2.1x1.1, chutes 18.8x9.4, no gol 6.2x2.9, escanteios 6.6x3.7, faltas 10.2x12.4, posse 61%",
+     "Preston North End fora, últimos 10 (liga e copas): gols 1.7x1.7, chutes 10.6x19.3, no gol 3.5x5.2, escanteios 4.6x7.6, faltas 12.4x8.8, posse 34%"
+    ],
+    "xg": [
+     "Middlesbrough (últimos 6 jogos): 1.67 gols pró e 0.83 contra por jogo; xG 1.74 pró e 0.88 contra",
+     "Preston (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.37 pró e 1.61 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Layton Campbell: Kidderminster extend Middlesbrough striker's loan",
+     "[alta] [31/12 | BBC] Middlesbrough v Preston North End: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] David Strelec: Forward departs Middlesbrough for Viktoria Plzen",
+     "[alta] [31/12 | BBC] Pick of the stats: Middlesbrough v Preston North End",
+     "[alta] [29/12 | BBC] Middlesbrough: Kim Hellberg happy after seeing off Bolton in five-goal thriller",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
+     "[alta] [29/12 | BBC] West Brom 0-6 Preston: Lowly North End rip high-flying Albion apart at Hawthorns",
+     "[alta] [29/12 | Sky Sports] West Bromwich Albion 0-6 Preston North End - Championship highlights",
+     "[alta] [28/12 | BBC] Council considers mandatory auctions for empty shops in Preston"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Middlesbrough tem média de 6.6 escanteios em casa e 2.17 gols marcados (ESPN)",
+      "Preston tem 3 ausências confirmadas (Clarke, Vukčević, Valentín) mas sem jogadores principais (ESPN)",
+      "Middlesbrough lidera a tabela e Preston luta contra o rebaixamento, alta motivação (ESPN)"
+     ],
+     "analise": "Middlesbrough chega forte em casa, com boa produção de escanteios e necessidade de manter a liderança; Preston, apesar das ausências, ainda gera muitos cantos fora e tem urgência para pontuar. O árbitro tem perfil padrão, sem influência significativa. Ambos os over de escanteios apresentam EV positivo.",
+     "desfalques": {
+      "Preston": [
+       "H. Clarke",
+       "A. Vukčević",
+       "Pol Valentín"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "middlesbrough",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.88,
+     "prob_final": 0.572,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.78,
+     "resumo": "Over 10.5 escanteios a 1.88 tem EV +7.5% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:03:54.497377+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Birmingham x Portsmouth",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563371",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Birmingham",
+   "fora_time": "Portsmouth",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Under 9.5",
+   "odd": 2.1,
+   "odd_justa": 1.973,
+   "prob": 0.5069,
+   "ev": 0.0645,
+   "stake": 146.52,
+   "stake_pct": 0.0147,
+   "unidades": 1.47,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 9.5": 1.93,
+     "Under 9.5": 1.88
+    },
+    "prob_justa": {
+     "Over 9.5": 0.4931,
+     "Under 9.5": 0.5069
+    },
+    "melhores": {
+     "Over 9.5": {
+      "odd": 1.82,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 9.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0638,
+   "analise": {
+    "p_mercado": 0.5069,
+    "p_modelo": null,
+    "p_final": 0.5069,
+    "ev_ajustado": 0.0645,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Birmingham: E. Laird - Out (Inactive)",
+     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
+     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
+     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
+     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
+    ],
+    "xg": [
+     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
+     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
+     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
+     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
+     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
+     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
+     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
+     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Birmingham tem média de 5.4 escanteios em casa e Portsmouth 4.1 fora (ESPN)",
+      "Birmingham marca 2.25 gols por jogo em casa enquanto Portsmouth marca apenas 0.83 fora (ESPN)",
+      "Birmingham está na zona de playoffs e precisa de vitória para avançar (ESPN)"
+     ],
+     "analise": "Birmingham tem vantagem de mando, gera mais escanteios e gols que Portsmouth, que tem ataque fraco fora. Os dois times têm poucos desfalques importantes, logo o ritmo esperado de jogo favorece menos de 10 escanteios e vitória de Birmingham. A probabilidade de under 9.5 e under 10 está acima da média do mercado, e a vitória de Birmingham tem valor ao ajustar pelos indicadores de ataque/defesa.",
+     "desfalques": {
+      "Birmingham": [
+       "E. Laird",
+       "M. Leonard"
+      ],
+      "Portsmouth": [
+       "C. Ogilvie"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "birmingham",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.507,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.01,
+     "resumo": "Under 9.5 tem EV +6,5% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:04:12.474876+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Birmingham x Portsmouth",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563371",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Birmingham",
+   "fora_time": "Portsmouth",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Under 10",
+   "odd": 1.88,
+   "odd_justa": 1.769,
+   "prob": 0.5654,
+   "ev": 0.0564,
+   "stake": 160.22,
+   "stake_pct": 0.016,
+   "unidades": 1.6,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 10": 2.17,
+     "Under 10": 1.69
+    },
+    "prob_justa": {
+     "Over 10": 0.4346,
+     "Under 10": 0.5654
+    },
+    "melhores": {
+     "Over 10": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 10": {
+      "odd": 1.88,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "fator_ev": 0.8947
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0509,
+   "analise": {
+    "p_mercado": 0.5654,
+    "p_modelo": null,
+    "p_final": 0.5654,
+    "ev_ajustado": 0.0564,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Birmingham: E. Laird - Out (Inactive)",
+     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
+     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
+     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
+     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
+    ],
+    "xg": [
+     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
+     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
+     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
+     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
+     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
+     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
+     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
+     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Birmingham tem média de 5.4 escanteios em casa e Portsmouth 4.1 fora (ESPN)",
+      "Birmingham marca 2.25 gols por jogo em casa enquanto Portsmouth marca apenas 0.83 fora (ESPN)",
+      "Birmingham está na zona de playoffs e precisa de vitória para avançar (ESPN)"
+     ],
+     "analise": "Birmingham tem vantagem de mando, gera mais escanteios e gols que Portsmouth, que tem ataque fraco fora. Os dois times têm poucos desfalques importantes, logo o ritmo esperado de jogo favorece menos de 10 escanteios e vitória de Birmingham. A probabilidade de under 9.5 e under 10 está acima da média do mercado, e a vitória de Birmingham tem valor ao ajustar pelos indicadores de ataque/defesa.",
+     "desfalques": {
+      "Birmingham": [
+       "E. Laird",
+       "M. Leonard"
+      ],
+      "Portsmouth": [
+       "C. Ogilvie"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "birmingham",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.88,
+     "prob_final": 0.565,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.81,
+     "resumo": "Under 10 tem EV +5,6% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:04:12.474889+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Burnley x Sheffield Utd",
+   "inicio": "2027-01-01T17:30:00Z",
+   "casa": "Betfair",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563373",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Burnley",
+   "fora_time": "Sheffield Utd",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Under 9.5",
+   "odd": 2.1,
+   "odd_justa": 1.989,
+   "prob": 0.5027,
+   "ev": 0.0558,
+   "stake": 126.72,
+   "stake_pct": 0.0127,
+   "unidades": 1.27,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 9.5": 1.92,
+     "Under 9.5": 1.9
+    },
+    "prob_justa": {
+     "Over 9.5": 0.4973,
+     "Under 9.5": 0.5027
+    },
+    "melhores": {
+     "Over 9.5": {
+      "odd": 1.87,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 9.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0555,
+   "analise": {
+    "p_mercado": 0.5027,
+    "p_modelo": null,
+    "p_final": 0.5027,
+    "ev_ajustado": 0.0558,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Burnley: B. Amos - Out (Inactive)",
+     "Burnley: M. Obafemi - Out (Inactive)",
+     "Burnley: S. Sambo - Out (Inactive)",
+     "Burnley: R. Hatate - Out (Inactive)",
+     "Sheffield Utd: T. Chong - Out (Inactive)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Burnley: 22º com 20 pts (rodada 24/46) - na zona de rebaixamento, 1 pts para sair",
+     "Sheffield Utd: 9º com 36 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 0 pts do 8º"
+    ],
+    "mando": [
+     "Burnley em casa (12 jogos): 1.25 gols feitos e 1.50 sofridos por jogo (no geral 1.33 x 1.88) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 20% dos gols feitos e 22% dos sofridos depois dos 75' (com acréscimos)",
+     "Sheffield United fora de casa (12 jogos): 1.42 gols feitos e 1.58 sofridos por jogo (no geral 1.50 x 1.17) | saiu atrás 9x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 17%) | 18% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Adam Herczeg (9 jogos na temporada): 24.1 faltas, 4.0 cartões e 3.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Burnley em casa, últimos 10 (liga e copas): gols 1.2x1.5, chutes 14.0x13.8, no gol 3.8x5.2, escanteios 5.1x4.9, faltas 10.9x11.0, posse 52%",
+     "Sheffield United fora, últimos 10 (liga e copas): gols 1.3x1.7, chutes 11.9x11.7, no gol 3.9x3.8, escanteios 4.4x5.4, faltas 10.0x12.0, posse 47%"
+    ],
+    "xg": [
+     "Burnley (últimos 6 jogos): 1.17 gols pró e 1.67 contra por jogo; xG 1.25 pró e 2.11 contra",
+     "Sheffield United (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.15 pró e 1.18 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Pick of the stats: Burnley v Sheffield United",
+     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
+     "[alta] [29/12 | BBC] Burnley vs Lincoln City: Championship stats & head-to-head",
+     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win",
+     "[alta] [30/12 | The Guardian] Championship roundup: 10-man Burnley end 437-day wait for home league win",
+     "[alta] [29/12 | ESPN] Derby vs. Sheffield Utd (29 Dec, 2026) Team Stats - ESPN (UK)",
+     "[média] [31/12 | Yahoo] Wolverhampton Wanderers vs. Sheffield United: Live game updates, stats, play-by-play"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Burnley registra média de 10,0 escanteios totais em casa (5,1 a favor e 4,9 contra) [ESPN]",
+      "Sheffield United soma média de 9,8 escanteios totais fora de casa (4,4 a favor e 5,4 contra) [ESPN]",
+      "Preço da Pinnacle balizado em 1.90 no Under 9.5 com Shin em 50,3%, gerando valor contra a odd 2.10 da Betfair [Pinnacle]"
+     ],
+     "analise": "O confronto coloca frente a frente equipes com médias combinadas de escanteios próximas à linha de 9,5, indicando equilíbrio estatístico. O Burnley luta contra o rebaixamento, enquanto o Sheffield United briga pelo G-6, o que deve gerar disputa intensa no meio-campo sob arbitragem de Adam Herczeg. Com a linha precificada a 1.90 na Pinnacle, a cotação de 2.10 na Betfair oferece valor esperado positivo real.",
+     "desfalques": {
+      "Burnley": [
+       "B. Amos",
+       "M. Obafemi",
+       "S. Sambo",
+       "R. Hatate"
+      ],
+      "Sheffield Utd": [
+       "T. Chong"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "sheffield utd",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.503,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.03,
+     "resumo": "Valor matemático confirmado no Under 9.5 escanteios a 2.10 com EV de +5,6% frente ao mercado sharp.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.8-flash)",
+    "analisado_em": "2027-01-01T09:05:25.041850+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Under 9.5",
+   "odd": 2.42,
+   "odd_justa": 2.305,
+   "prob": 0.4339,
+   "ev": 0.0499,
+   "stake": 87.94,
+   "stake_pct": 0.0088,
+   "unidades": 0.88,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 9.5": 1.68,
+     "Under 9.5": 2.16
+    },
+    "prob_justa": {
+     "Over 9.5": 0.5661,
+     "Under 9.5": 0.4339
+    },
+    "melhores": {
+     "Over 9.5": {
+      "odd": 1.53,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 9.5": {
+      "odd": 2.42,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0453,
+   "analise": {
+    "p_mercado": 0.4339,
+    "p_modelo": null,
+    "p_final": 0.4339,
+    "ev_ajustado": 0.0499,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Swansea x Charlton",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betfair",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563379",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Swansea",
+   "fora_time": "Charlton",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 10.5",
+   "odd": 2.2,
+   "odd_justa": 2.097,
+   "prob": 0.4768,
+   "ev": 0.0489,
+   "stake": 101.89,
+   "stake_pct": 0.0102,
+   "unidades": 1.02,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 10.5": 2.0,
+     "Under 10.5": 1.83
+    },
+    "prob_justa": {
+     "Over 10.5": 0.4768,
+     "Under 10.5": 0.5232
+    },
+    "melhores": {
+     "Over 10.5": {
+      "odd": 2.2,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 10.5": {
+      "odd": 1.87,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0478,
+   "analise": {
+    "p_mercado": 0.4768,
+    "p_modelo": null,
+    "p_final": 0.4768,
+    "ev_ajustado": 0.0489,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Swansea: Gonçalo Franco - Out (Inactive)",
+     "Swansea: M. Stamenić - Out (Inactive)",
+     "Swansea: B. Manuel - Out (Rest)",
+     "Charlton: H. Knibbs - Out (Inactive)",
+     "Charlton: C. Kelman - Out (Hamstring Injury)",
+     "Charlton: C. Sichenje - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Swansea: 7º com 37 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Charlton: 18º com 28 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Swansea City em casa (12 jogos): 1.67 gols feitos e 0.83 sofridos por jogo (no geral 1.62 x 1.33) | saiu atrás 5x: buscou 3 (virou 1) | gol depois dos 70' em 17% dos jogos (marcou em 17%) | 10% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)",
+     "Charlton Athletic fora de casa (12 jogos): 0.67 gols feitos e 1.92 sofridos por jogo (no geral 1.00 x 1.38) | saiu atrás 10x: buscou 2 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 17%) | 25% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Gavin Ward (12 jogos na temporada): 20.7 faltas, 3.3 cartões e 2.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Swansea City em casa, últimos 10 (liga e copas): gols 1.8x1.0, chutes 14.9x11.8, no gol 5.3x4.2, escanteios 5.8x3.8, faltas 10.9x11.6, posse 60%",
+     "Charlton Athletic fora, últimos 10 (liga e copas): gols 0.5x2.1, chutes 7.7x20.2, no gol 2.7x6.3, escanteios 4.2x7.4, faltas 12.8x9.0, posse 43%"
+    ],
+    "xg": [
+     "Swansea (últimos 6 jogos): 1.83 gols pró e 1.67 contra por jogo; xG 1.59 pró e 1.19 contra",
+     "Charlton (últimos 6 jogos): 1.00 gols pró e 1.17 contra por jogo; xG 1.02 pró e 1.66 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Zeidane Inoussa: Swansea winger returning after loan deal cut short",
+     "[alta] [31/12 | BBC] Swansea City v Charlton Athletic: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] Pick of the stats: Swansea City v Charlton Athletic",
+     "[alta] [29/12 | Sky Sports] Swansea City 2-2 Queens Park Rangers - Championship highlights",
+     "[alta] [28/12 | BBC] Swansea confirm exit of winger Ronald for Mexico",
+     "[alta] [29/12 | BBC] Charlton Athletic manager Nathan Jones reacts after defeat at Norwich",
+     "[alta] [29/12 | BBC] Norwich head coach Tomasson reacts after win against Charlton Athletic",
+     "[média] [29/12 | Yahoo Sports] PREVIEW | Norwich City vs Charlton Athletic: team news, lineups, predictions (EFL Championship 29/12)",
+     "[alta] [29/12 | BBC] Norwich City 1-0 Charlton Athletic: Jon Dahl Tomasson reign starts with win",
+     "[alta] [29/12 | Sky Sports] Norwich City 1-0 Charlton Athletic - Championship highlights"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Swansea tem média de 5.8 escanteios em casa e Charlton 4.2 fora (BBC, alta)",
+      "Ambas as equipes têm 3 defensores confirmados fora, mas não são titulares chave (ESPN, alta)",
+      "Swansea busca vaga nos playoffs, aumentando agressividade ofensiva (ESPN, alta)"
+     ],
+     "analise": "O total médio de escanteios esperado (≈10) está próximo da linha Over 10.5 e abaixo de 11.5, porém o ataque de Swansea em casa e a necessidade de pontuar elevam a probabilidade de mais escanteios. Os desfalques são defensivos e pouco impactam a geração de escanteios. Ambas as odds oferecem EV positivo acima de 2%, justificando aposta.",
+     "desfalques": {
+      "Swansea": [
+       "Gonçalo Franco",
+       "M. Stamenić",
+       "B. Manuel"
+      ],
+      "Charlton": [
+       "H. Knibbs",
+       "C. Kelman",
+       "C. Sichenje"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "swansea city",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.2,
+     "prob_final": 0.477,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.2,
+     "resumo": "Over 10.5 escanteios a 2.20 tem EV +4.9% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:02:30.920818+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Middlesbrough x Preston",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betfair",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563375",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Middlesbrough",
+   "fora_time": "Preston",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 11.5",
+   "odd": 2.25,
+   "odd_justa": 2.16,
+   "prob": 0.463,
+   "ev": 0.0418,
+   "stake": 83.52,
+   "stake_pct": 0.0084,
+   "unidades": 0.84,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 11.5": 2.05,
+     "Under 11.5": 1.78
+    },
+    "prob_justa": {
+     "Over 11.5": 0.463,
+     "Under 11.5": 0.537
+    },
+    "melhores": {
+     "Over 11.5": {
+      "odd": 2.25,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 11.5": {
+      "odd": 1.72,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0397,
+   "analise": {
+    "p_mercado": 0.463,
+    "p_modelo": null,
+    "p_final": 0.463,
+    "ev_ajustado": 0.0418,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Preston: H. Clarke - Out (Inactive)",
+     "Preston: A. Vukčević - Out (Inactive)",
+     "Preston: Pol Valentín - Out (Hamstring Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Middlesbrough: 1º com 48 pts (rodada 24/46) - líder, só 3 pts à frente do 2º",
+     "Preston: 24º com 19 pts (rodada 24/46) - na zona de rebaixamento, 2 pts para sair"
+    ],
+    "mando": [
+     "Middlesbrough em casa (12 jogos): 2.17 gols feitos e 1.08 sofridos por jogo (no geral 1.83 x 1.12) | saiu atrás 5x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 42%) | 19% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)",
+     "Preston North End fora de casa (12 jogos): 1.50 gols feitos e 1.67 sofridos por jogo (no geral 1.21 x 1.62) | saiu atrás 8x: buscou 2 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 17%) | 6% dos gols feitos e 15% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Oliver Langford (12 jogos na temporada): 19.8 faltas, 3.4 cartões e 3.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Middlesbrough em casa, últimos 10 (liga e copas): gols 2.1x1.1, chutes 18.8x9.4, no gol 6.2x2.9, escanteios 6.6x3.7, faltas 10.2x12.4, posse 61%",
+     "Preston North End fora, últimos 10 (liga e copas): gols 1.7x1.7, chutes 10.6x19.3, no gol 3.5x5.2, escanteios 4.6x7.6, faltas 12.4x8.8, posse 34%"
+    ],
+    "xg": [
+     "Middlesbrough (últimos 6 jogos): 1.67 gols pró e 0.83 contra por jogo; xG 1.74 pró e 0.88 contra",
+     "Preston (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.37 pró e 1.61 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] Layton Campbell: Kidderminster extend Middlesbrough striker's loan",
+     "[alta] [31/12 | BBC] Middlesbrough v Preston North End: Championship stats & head-to-head",
+     "[alta] [31/12 | BBC] David Strelec: Forward departs Middlesbrough for Viktoria Plzen",
+     "[alta] [31/12 | BBC] Pick of the stats: Middlesbrough v Preston North End",
+     "[alta] [29/12 | BBC] Middlesbrough: Kim Hellberg happy after seeing off Bolton in five-goal thriller",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
+     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
+     "[alta] [29/12 | BBC] West Brom 0-6 Preston: Lowly North End rip high-flying Albion apart at Hawthorns",
+     "[alta] [29/12 | Sky Sports] West Bromwich Albion 0-6 Preston North End - Championship highlights",
+     "[alta] [28/12 | BBC] Council considers mandatory auctions for empty shops in Preston"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Middlesbrough tem média de 6.6 escanteios em casa e 2.17 gols marcados (ESPN)",
+      "Preston tem 3 ausências confirmadas (Clarke, Vukčević, Valentín) mas sem jogadores principais (ESPN)",
+      "Middlesbrough lidera a tabela e Preston luta contra o rebaixamento, alta motivação (ESPN)"
+     ],
+     "analise": "Middlesbrough chega forte em casa, com boa produção de escanteios e necessidade de manter a liderança; Preston, apesar das ausências, ainda gera muitos cantos fora e tem urgência para pontuar. O árbitro tem perfil padrão, sem influência significativa. Ambos os over de escanteios apresentam EV positivo.",
+     "desfalques": {
+      "Preston": [
+       "H. Clarke",
+       "A. Vukčević",
+       "Pol Valentín"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "grande",
+      "superior": "middlesbrough",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.25,
+     "prob_final": 0.463,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.2,
+     "resumo": "Over 11.5 escanteios a 2.25 tem EV +4.2% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:03:54.497391+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Wrexham x Bolton",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "William Hill",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563382",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Wrexham",
+   "fora_time": "Bolton",
+   "origem": "coletor",
+   "mercado": "gols_1t",
+   "selecao": "Under 1.5",
+   "odd": 1.5,
+   "odd_justa": 1.441,
+   "prob": 0.6941,
+   "ev": 0.0412,
+   "stake": 206.12,
+   "stake_pct": 0.0206,
+   "unidades": 2.06,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 1.5": 3.02,
+     "Under 1.5": 1.39
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "Over 1.5": 0.3059,
+     "Under 1.5": 0.6941
+    },
+    "melhores": {
+     "Over 1.5": {
+      "odd": 3.0,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 1.5": {
+      "odd": 1.5,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0272,
+   "analise": {
+    "p_mercado": 0.6941,
+    "p_modelo": null,
+    "p_final": 0.6941,
+    "ev_ajustado": 0.0412,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Abha x Al-Fateh",
+   "inicio": "2027-01-01T12:50:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603116",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Abha",
+   "fora_time": "Al-Fateh",
+   "origem": "coletor",
+   "mercado": "h2h_1t",
+   "selecao": "Abha",
+   "odd": 3.1,
+   "odd_justa": 2.983,
+   "prob": 0.3353,
+   "ev": 0.0394,
+   "stake": 46.89,
+   "stake_pct": 0.0047,
+   "unidades": 0.47,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Abha": 2.83,
+     "Draw": 2.3,
+     "Al-Fateh": 3.76
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "Abha": 0.3353,
+     "Draw": 0.4156,
+     "Al-Fateh": 0.2491
+    },
+    "melhores": {
+     "Abha": {
+      "odd": 3.1,
+      "casa": "Unibet (Kambi)"
+     },
+     "Draw": {
+      "odd": 2.2,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Fateh": {
+      "odd": 3.7,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0384,
+   "analise": {
+    "p_mercado": 0.3353,
+    "p_modelo": null,
+    "p_final": 0.3353,
+    "ev_ajustado": 0.0394,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Southampton x Cardiff",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563378",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Southampton",
+   "fora_time": "Cardiff",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Over 11.5",
+   "odd": 2.32,
+   "odd_justa": 2.232,
+   "prob": 0.4479,
+   "ev": 0.0392,
+   "stake": 74.32,
+   "stake_pct": 0.0074,
+   "unidades": 0.74,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 11.5": 2.11,
+     "Under 11.5": 1.73
+    },
+    "prob_justa": {
+     "Over 11.5": 0.4479,
+     "Under 11.5": 0.5521
+    },
+    "melhores": {
+     "Over 11.5": {
+      "odd": 2.32,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 11.5": {
+      "odd": 1.61,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0361,
+   "analise": {
+    "p_mercado": 0.4479,
+    "p_modelo": null,
+    "p_final": 0.4479,
+    "ev_ajustado": 0.0392,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Watford x QPR",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563380",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Watford",
+   "fora_time": "QPR",
+   "origem": "coletor",
+   "mercado": "gols_1t",
+   "selecao": "Over 1",
+   "odd": 1.85,
+   "odd_justa": 1.75,
+   "prob": 0.5714,
+   "ev": 0.0365,
+   "stake": 107.31,
+   "stake_pct": 0.0107,
+   "unidades": 1.07,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 1": 1.68,
+     "Under 1": 2.21
+    },
+    "fator_ev": 0.6396,
+    "prob_justa": {
+     "Over 1": 0.5714,
+     "Under 1": 0.4286
+    },
+    "melhores": {
+     "Over 1": {
+      "odd": 1.85,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 1": {
+      "odd": 2.06,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0326,
+   "analise": {
+    "p_mercado": 0.5714,
+    "p_modelo": null,
+    "p_final": 0.5714,
+    "ev_ajustado": 0.0365,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Abha x Al-Fateh",
+   "inicio": "2027-01-01T12:50:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603116",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Abha",
+   "fora_time": "Al-Fateh",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Abha +0",
+   "odd": 1.75,
+   "odd_justa": 1.689,
+   "prob": 0.5922,
+   "ev": 0.0262,
+   "stake": 87.35,
+   "stake_pct": 0.0087,
+   "unidades": 0.87,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Abha +0": 1.63,
+     "Al-Fateh +0": 2.33
+    },
+    "fator_ev": 0.7224,
+    "prob_justa": {
+     "Abha +0": 0.5922,
+     "Al-Fateh +0": 0.4078
+    },
+    "melhores": {
+     "Abha +0": {
+      "odd": 1.75,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Fateh +0": {
+      "odd": 2.22,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0214,
+   "analise": {
+    "p_mercado": 0.5922,
+    "p_modelo": null,
+    "p_final": 0.5922,
+    "ev_ajustado": 0.0262,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "NEOM x Al-Ahli Jeddah",
+   "inicio": "2027-01-01T14:00:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603124",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "NEOM",
+   "fora_time": "Al-Ahli Jeddah",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "NEOM -0.25",
+   "odd": 2.85,
+   "odd_justa": 2.769,
+   "prob": 0.3612,
+   "ev": 0.0255,
+   "stake": 34.42,
+   "stake_pct": 0.0034,
+   "unidades": 0.34,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "NEOM -0.25": 2.6,
+     "Al-Ahli Jeddah +0.25": 1.51
+    },
+    "fator_ev": 0.8673,
+    "prob_justa": {
+     "NEOM -0.25": 0.3612,
+     "Al-Ahli Jeddah +0.25": 0.6388
+    },
+    "melhores": {
+     "NEOM -0.25": {
+      "odd": 2.85,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Ahli Jeddah +0.25": {
+      "odd": 1.43,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0175,
+   "analise": {
+    "p_mercado": 0.3612,
+    "p_modelo": null,
+    "p_final": 0.3612,
+    "ev_ajustado": 0.0255,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
+     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
+    ],
+    "mando": [
+     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
+     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
+     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
+     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "NEOM joga em casa e tem média de 1,50 gols marcados por partida (fonte: ESPN, alta)",
+      "Al Ahli tem média de 2,25 gols sofridos fora de casa (fonte: ESPN, alta)",
+      "NEOM luta por vaga de promoção, enquanto Al Ahli já está confortável (fonte: ESPN, alta)"
+     ],
+     "analise": "NEOM tem vantagem de mando, mas ambas as equipes apresentam números de gols que giram em torno de 3,1 por jogo. Al Ahli costuma sofrer muitos gols fora, o que pode elevar o total. O confronto tem motivação extra para o NEOM, aumentando a chance de gols. Não há desfalques relevantes que alterem o cenário.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
       "desfalques": "nenhum",
       "diferenca_tecnica": "sem dado",
-      "superior": "al-ittihad fc",
+      "superior": "al ahli jeddah",
       "importancia": "media"
      },
-     "odd_analisada": 1.72,
-     "prob_final": 0.62,
+     "odd_analisada": 2.85,
+     "prob_final": 0.361,
      "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Al-Ittihad tem forte vantagem em casa contra Al-Taawun vulnerável fora; aposta no spread -0.25 com EV +6,6%.",
+     "odd_minima": 2.85,
+     "resumo": "NEOM -0.25 com EV +2.9% – apostar.",
      "fato_contra": "",
-     "confianca": "media"
+     "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2026-12-31T15:01:57.504201+00:00",
-    "com_escalacao": false,
+    "analisado_em": "2027-01-01T09:01:55.294270+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Wrexham x Bolton",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "William Hill",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563382",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Wrexham",
+   "fora_time": "Bolton",
+   "origem": "coletor",
+   "mercado": "gols_1t",
+   "selecao": "Under 0.5",
+   "odd": 3.25,
+   "odd_justa": 3.176,
+   "prob": 0.3149,
+   "ev": 0.0234,
+   "stake": 25.96,
+   "stake_pct": 0.0026,
+   "unidades": 0.26,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 0.5": 1.41,
+     "Under 0.5": 2.95
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "Over 0.5": 0.6851,
+     "Under 0.5": 0.3149
+    },
+    "melhores": {
+     "Over 0.5": {
+      "odd": 1.45,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 0.5": {
+      "odd": 3.25,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0087,
+   "analise": {
+    "p_mercado": 0.3149,
+    "p_modelo": null,
+    "p_final": 0.3149,
+    "ev_ajustado": 0.0234,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Norwich x Lincoln",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "William Hill",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563377",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Norwich",
+   "fora_time": "Lincoln",
+   "origem": "coletor",
+   "mercado": "gols_1t",
+   "selecao": "Under 1.5",
+   "odd": 1.57,
+   "odd_justa": 1.535,
+   "prob": 0.6513,
+   "ev": 0.0225,
+   "stake": 98.66,
+   "stake_pct": 0.0099,
+   "unidades": 0.99,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 1.5": 2.68,
+     "Under 1.5": 1.48
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "Over 1.5": 0.3487,
+     "Under 1.5": 0.6513
+    },
+    "melhores": {
+     "Over 1.5": {
+      "odd": 2.62,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 1.5": {
+      "odd": 1.57,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0114,
+   "analise": {
+    "p_mercado": 0.6513,
+    "p_modelo": null,
+    "p_final": 0.6513,
+    "ev_ajustado": 0.0225,
+    "selo": "confirmada"
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "NEOM x Al-Ahli Jeddah",
+   "inicio": "2027-01-01T14:00:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603124",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "NEOM",
+   "fora_time": "Al-Ahli Jeddah",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "NEOM +0",
+   "odd": 2.42,
+   "odd_justa": 2.35,
+   "prob": 0.4256,
+   "ev": 0.022,
+   "stake": 38.72,
+   "stake_pct": 0.0039,
+   "unidades": 0.39,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "NEOM +0": 2.24,
+     "Al-Ahli Jeddah +0": 1.68
+    },
+    "fator_ev": 0.7346,
+    "prob_justa": {
+     "NEOM +0": 0.4256,
+     "Al-Ahli Jeddah +0": 0.5744
+    },
+    "melhores": {
+     "NEOM +0": {
+      "odd": 2.42,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Ahli Jeddah +0": {
+      "odd": 1.57,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0193,
+   "analise": {
+    "p_mercado": 0.4256,
+    "p_modelo": null,
+    "p_final": 0.4256,
+    "ev_ajustado": 0.022,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [],
     "contexto_tabela": [
-     "Al-Ittihad FC: 5º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (Qualification))",
-     "Al Taawon: 16º com 12 pts (rodada 16/34) - na zona de rebaixamento, 1 pts para sair"
+     "NEOM: 8º com 23 pts (rodada 16/34) - brigando por vaga (Promotion - Gulf Club Champions League): 1 pts do 7º",
+     "Al-Ahli Jeddah: 4º com 34 pts (rodada 16/34) - confortável na zona de vaga (Promotion - AFC Champions League (League phase))"
     ],
     "mando": [
-     "Al Ittihad em casa (8 jogos): 2.00 gols feitos e 1.25 sofridos por jogo (no geral 1.94 x 1.12) | saiu atrás 3x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 62%) | 31% dos gols feitos e 10% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Taawoun fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.69 x 1.50) | saiu atrás 7x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 25%) | 33% dos gols feitos e 20% dos sofridos depois dos 75' (com acréscimos)"
+     "Neom SC em casa (8 jogos): 1.50 gols feitos e 1.12 sofridos por jogo (no geral 1.31 x 1.12) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 8% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Ahli fora de casa (8 jogos): 1.62 gols feitos e 2.25 sofridos por jogo (no geral 2.50 x 1.50) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 25%) | 15% dos gols feitos e 28% dos sofridos depois dos 75' (com acréscimos)"
     ],
     "arbitro": [],
     "base_stats": [
-     "Al Ittihad em casa, últimos 8 (liga e copas): gols 2.0x1.25, chutes 17.4x12.6, no gol 5.8x4.0, escanteios 6.0x5.0, faltas 12.0x11.1, posse 51%",
-     "Al Taawoun fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.1x12.2, no gol 2.9x4.8, escanteios 5.0x4.8, faltas 11.1x12.9, posse 52%"
-    ]
+     "Neom SC em casa, últimos 8 (liga e copas): gols 1.5x1.12, chutes 14.8x8.9, no gol 4.6x3.2, escanteios 5.8x2.9, faltas 13.0x10.6, posse 59%",
+     "Al Ahli fora, últimos 8 (liga e copas): gols 1.62x2.25, chutes 13.2x11.9, no gol 5.2x4.2, escanteios 3.6x5.1, faltas 13.8x15.5, posse 49%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | BBC] NEOM vs Al Ahli: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Neom SC Box Score - November 06, 2026 - The Athletic",
+     "[média] [30/12 | Diario AS] NEOM vs Al Ahli: previous stats | Liga Saudí 2026/2027",
+     "[média] [31/12 | LANCE!] Tempo Real | NEOM x Al Ahli",
+     "[baixa] [29/12 | Transfermarkt] NEOM SC - Al Ahli SFC prediction & tips 01.01.2027"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "NEOM joga em casa e tem média de 1,50 gols marcados por partida (fonte: ESPN, alta)",
+      "Al Ahli tem média de 2,25 gols sofridos fora de casa (fonte: ESPN, alta)",
+      "NEOM luta por vaga de promoção, enquanto Al Ahli já está confortável (fonte: ESPN, alta)"
+     ],
+     "analise": "NEOM tem vantagem de mando, mas ambas as equipes apresentam números de gols que giram em torno de 3,1 por jogo. Al Ahli costuma sofrer muitos gols fora, o que pode elevar o total. O confronto tem motivação extra para o NEOM, aumentando a chance de gols. Não há desfalques relevantes que alterem o cenário.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "sem dado",
+      "superior": "al ahli jeddah",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.42,
+     "prob_final": 0.426,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.42,
+     "resumo": "NEOM +0 com EV +3.1% – apostar.",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:01:55.294277+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Birmingham x Portsmouth",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563371",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Birmingham",
+   "fora_time": "Portsmouth",
+   "origem": "coletor",
+   "mercado": "h2h",
+   "selecao": "Birmingham",
+   "odd": 1.83,
+   "odd_justa": 1.791,
+   "prob": 0.5582,
+   "ev": 0.0215,
+   "stake": 64.76,
+   "stake_pct": 0.0065,
+   "unidades": 0.65,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Birmingham": 1.75,
+     "Draw": 3.78,
+     "Portsmouth": 5.05
+    },
+    "prob_justa": {
+     "Birmingham": 0.5582,
+     "Draw": 0.2539,
+     "Portsmouth": 0.1879
+    },
+    "melhores": {
+     "Birmingham": {
+      "odd": 1.83,
+      "casa": "Unibet (Kambi)"
+     },
+     "Draw": {
+      "odd": 3.8,
+      "casa": "Unibet (Kambi)"
+     },
+     "Portsmouth": {
+      "odd": 5.0,
+      "casa": "Unibet (Kambi)"
+     }
+    }
    },
-   "ev_min_metodos": 0.0192
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0113,
+   "analise": {
+    "p_mercado": 0.5582,
+    "p_modelo": 0.5159,
+    "p_final": 0.5455,
+    "ev_ajustado": -0.0017,
+    "selo": "descartada",
+    "fonte": "API-Football (soccer/eng.2)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Birmingham: E. Laird - Out (Inactive)",
+     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
+     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
+     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
+    ],
+    "mando": [
+     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
+     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    ],
+    "base_stats": [
+     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
+     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
+    ],
+    "xg": [
+     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
+     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
+     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
+     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
+     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
+     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
+     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
+     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
+     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Birmingham tem média de 5.4 escanteios em casa e Portsmouth 4.1 fora (ESPN)",
+      "Birmingham marca 2.25 gols por jogo em casa enquanto Portsmouth marca apenas 0.83 fora (ESPN)",
+      "Birmingham está na zona de playoffs e precisa de vitória para avançar (ESPN)"
+     ],
+     "analise": "Birmingham tem vantagem de mando, gera mais escanteios e gols que Portsmouth, que tem ataque fraco fora. Os dois times têm poucos desfalques importantes, logo o ritmo esperado de jogo favorece menos de 10 escanteios e vitória de Birmingham. A probabilidade de under 9.5 e under 10 está acima da média do mercado, e a vitória de Birmingham tem valor ao ajustar pelos indicadores de ataque/defesa.",
+     "desfalques": {
+      "Birmingham": [
+       "E. Laird",
+       "M. Leonard"
+      ],
+      "Portsmouth": [
+       "C. Ogilvie"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "birmingham",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.83,
+     "prob_final": 0.58,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.76,
+     "resumo": "Birmingham vitória tem EV +6,1% – aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T09:04:12.474895+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Championship",
+   "jogo": "Watford x QPR",
+   "inicio": "2027-01-01T15:00:00Z",
+   "casa": "Betano",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1563380",
+   "sport_key": "soccer_efl_champ",
+   "casa_time": "Watford",
+   "fora_time": "QPR",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 2.5",
+   "odd": 1.85,
+   "odd_justa": 1.813,
+   "prob": 0.5515,
+   "ev": 0.0203,
+   "stake": 59.81,
+   "stake_pct": 0.006,
+   "unidades": 0.6,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 2.5": 1.76,
+     "Under 2.5": 2.15
+    },
+    "prob_justa": {
+     "Over 2.5": 0.5515,
+     "Under 2.5": 0.4485
+    },
+    "melhores": {
+     "Over 2.5": {
+      "odd": 1.85,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 2.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0173,
+   "analise": {
+    "p_mercado": 0.5515,
+    "p_modelo": 0.5139,
+    "p_final": 0.5403,
+    "ev_ajustado": -0.0005,
+    "selo": "descartada"
+   }
   }
  ],
  "cota_restante": null,
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2026-12-31T16:16:31.367106+00:00",
-  "revisao": true,
-  "analisadas": 1,
-  "confirmadas": 1,
-  "descartadas": 0
+  "rodou": "2027-01-01T09:01:24.813160+00:00",
+  "revisao": false,
+  "analisadas": 12,
+  "confirmadas": 21,
+  "descartadas": 2
  }
 }
