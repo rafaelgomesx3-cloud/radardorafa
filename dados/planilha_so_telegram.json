@@ -749,5 +749,49 @@
    ]
   },
   "so_telegram": true
+ },
+ {
+  "esporte": "Basquete",
+  "detectada": "2027-01-01T03:33:05.862994+00:00",
+  "inicio": "2027-01-01T02:00:00Z",
+  "liga": "NBA",
+  "sport_key": "basketball_nba",
+  "evento_id": "k21718406",
+  "jogo": "Phoenix Suns x New York Knicks",
+  "casa_time": "Phoenix Suns",
+  "fora_time": "New York Knicks",
+  "tipo": "Total",
+  "mercado": "totals",
+  "selecao": "Over 228.5",
+  "casa": "bet365",
+  "odd": 1.85,
+  "odd_justa": 1.714,
+  "ev": 0.08,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": "Q3 11:29",
+  "placar_alerta": "73 x 54",
+  "idade_justa": null,
+  "momento": "projeção 234 pontos (Phoenix Suns 126 x 108 New York Knicks)",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "quartos": 2.04,
+  "projecao": 234.0,
+  "folga": 5.5,
+  "conta_propria": true,
+  "nba_credito": true,
+  "odd_minima": true,
+  "correndo": true,
+  "movi": {
+   "confirma": false,
+   "fonte": "outras casas",
+   "valores": [
+    -0.0894
+   ],
+   "outras": -0.0894
+  },
+  "so_telegram": true
  }
 ]
