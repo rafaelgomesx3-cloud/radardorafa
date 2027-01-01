@@ -4903,7 +4903,7 @@
   "lucro_unidade": 0.0,
   "selo": "confirmada",
   "ev_ajustado": 0.0558,
-  "veredito_ia": "NAO APOSTAR",
+  "veredito_ia": "APOSTAR",
   "origem": "coletor",
   "desajustada": false,
   "ev_min_metodos": 0.0555,
@@ -4912,10 +4912,10 @@
   "stake_pct": 0.0071,
   "extra": false,
   "ia_modelo": "Groq (openai/gpt-oss-120b)",
-  "ia_em": "2027-01-01T10:19:13.114038+00:00",
+  "ia_em": "2027-01-01T17:11:58.307127+00:00",
   "ia_confianca": "media",
-  "ia_barrou": true,
-  "ia_fato": "4 titulares do Burnley fora (B. Amos, M. Obafemi, S. Sambo, R. Hatate) – fonte: ESPN"
+  "ia_barrou": false,
+  "ia_fato": ""
  },
  {
   "evento_id": "k1563375",
