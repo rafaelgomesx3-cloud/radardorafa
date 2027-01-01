@@ -305,5 +305,41 @@
    "mandante forte"
   ],
   "cantos": 8.0
+ },
+ {
+  "detectada": "2027-01-01T18:12:41+00:00",
+  "inicio": "2027-01-01T16:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Liga Saudita",
+  "sport_key": "soccer_saudi_arabia_pro_league",
+  "evento_id": "k1603122",
+  "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+  "casa_time": "Al-Nassr",
+  "fora_time": "Al-Hilal Saudi FC",
+  "mercado": "canto_limite",
+  "tempo": "FT",
+  "selecao": "Over 6.5",
+  "linha": 6.5,
+  "odd": 1.91,
+  "odd_justa": 1.416,
+  "prob": 0.706,
+  "ev": 0.3485,
+  "motivo": "tempo que falta",
+  "minuto": 83,
+  "acrescimo": 4.8,
+  "acrescimo_tipo": "previsto",
+  "acrescimo_estimado": null,
+  "boa": true,
+  "ev_alto": true,
+  "placar_alerta": "0 x 1",
+  "resultado": "pendente",
+  "lucro_unidade": 0.0,
+  "odd_origem": "atraso",
+  "odd_lida": 1.8,
+  "contexto": [
+   "disputa de título",
+   "times ofensivos"
+  ],
+  "alertada": true
  }
 ]
