@@ -1466,5 +1466,53 @@
  "[[\"2027-01-01\", \"neo\", \"ahl\"], \"spreads\", \"NEOM +0\"]": {
   "placar": "2 x 2",
   "resultado": "anulada"
+ },
+ "[[\"2027-01-01\", \"wes\", \"sto\"], \"gols_time\", \"West Brom Over 2.5\"]": {
+  "placar": "1 x 2",
+  "resultado": "perdeu"
+ },
+ "[[\"2027-01-01\", \"swa\", \"cha\"], \"escanteios\", \"Over 10.5\"]": {
+  "placar": "3 x 1 | escanteios: 12",
+  "resultado": "ganhou"
+ },
+ "[[\"2027-01-01\", \"mid\", \"pre\"], \"escanteios\", \"Over 11.5\"]": {
+  "placar": "7 x 1 | escanteios: 11",
+  "resultado": "perdeu"
+ },
+ "[[\"2027-01-01\", \"bir\", \"por\"], \"h2h\", \"Birmingham\"]": {
+  "placar": "2 x 1",
+  "resultado": "ganhou"
+ },
+ "[[\"2027-01-01\", \"wre\", \"bol\"], \"gols_1t\", \"Under 1.5\"]": {
+  "placar": "1 x 2 | 1t: 0 x 1",
+  "resultado": "ganhou"
+ },
+ "[[\"2027-01-01\", \"wre\", \"bol\"], \"gols_1t\", \"Under 0.5\"]": {
+  "placar": "1 x 2 | 1t: 0 x 1",
+  "resultado": "perdeu"
+ },
+ "[[\"2027-01-01\", \"sou\", \"car\"], \"escanteios\", \"Over 11.5\"]": {
+  "placar": "2 x 1 | escanteios: 8",
+  "resultado": "perdeu"
+ },
+ "[[\"2027-01-01\", \"wat\", \"qpr\"], \"gols_1t\", \"Over 1\"]": {
+  "placar": "0 x 1 | 1t: 0 x 1",
+  "resultado": "anulada"
+ },
+ "[[\"2027-01-01\", \"wat\", \"qpr\"], \"totals\", \"Over 2.5\"]": {
+  "placar": "0 x 1",
+  "resultado": "perdeu"
+ },
+ "[[\"2027-01-01\", \"wes\", \"sto\"], \"escanteios\", \"Under 10\"]": {
+  "placar": "1 x 2 | escanteios: 8",
+  "resultado": "ganhou"
+ },
+ "[[\"2027-01-01\", \"wes\", \"sto\"], \"totals\", \"Over 3\"]": {
+  "placar": "1 x 2",
+  "resultado": "anulada"
+ },
+ "[[\"2027-01-01\", \"nor\", \"lin\"], \"gols_1t\", \"Under 1.5\"]": {
+  "placar": "3 x 0 | 1t: 1 x 0",
+  "resultado": "ganhou"
  }
 }
