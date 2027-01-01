@@ -417,37 +417,37 @@
  },
  "2026-12-31": {
   "API-Football": {
-   "ok": 1170,
+   "ok": 1171,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "fixtures": 885,
+    "fixtures": 886,
     "odds": 96,
     "standings": 3,
     "odds/live": 186
    }
   },
   "balldontlie": {
-   "ok": 2469,
+   "ok": 2511,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "PropLine": {
-   "ok": 382,
+   "ok": 410,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "MoviOdds": {
-   "ok": 10,
+   "ok": 11,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "EuroLeague (site oficial)": {
-   "ok": 15,
+   "ok": 16,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
@@ -466,6 +466,10 @@
    "alertas": {
     "Basquete, sem Pinnacle": 6,
     "Basquete, preço novo": 1
+   },
+   "nba_frente": {
+    "até 1 s": 52,
+    "até 3 s": 1
    }
   },
   "MoviOdds (cantos)": {
