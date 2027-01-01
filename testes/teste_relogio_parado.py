@@ -99,6 +99,8 @@ class Parado(tp.ComChave):
         (a, msg), = self.direta()
         self.assertEqual((a["selecao"], a["casa"], a["correndo"]), ("Over 224.5", "bet365", True))
         self.assertIn("Jogo correndo", msg[-1][0])
+        i = next(i for i, (t, _) in enumerate(msg) if t.startswith("➡️"))         # a regra de entrada vem logo abaixo da aposta, com a mesma mínima
+        self.assertEqual(msg[i + 1][0], f"🚫 Abaixo de {msg[i][0].split('mín ')[1]}, linha pior ou placar diferente: pule")
         self.assertEqual(self.volta(42), [])                                   # uma aposta, um alerta
 
     def test_total_da_bet365_espera_se_o_preco_nao_e_de_agora(self):

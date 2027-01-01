@@ -1291,6 +1291,11 @@ MERCADOS_PT = {"escanteios_1t": "Escanteios no 1º tempo", "gols_time": "Gols do
 TZ_BR = timezone(timedelta(hours=-3))  # horário de Brasília (também no GitHub, que roda em UTC)
 
 
+def pule(minima):
+    """Regra de entrada, logo abaixo da aposta (usuário, 01/01/2027: "se a casa já paga menos, pular"). Nos 8 alertas da bet365 medidos ao vivo, 4 já não pagavam a mínima 5 s depois do envio."""
+    return f"🚫 Abaixo de {minima:.2f}, linha pior ou placar diferente: pule"
+
+
 def enviar_whatsapp(cfg, texto):
     """Envia mensagem para o seu próprio WhatsApp via CallMeBot (grátis, uso pessoal)."""
     num, chave = cfg.get("whatsapp_numero", "").strip(), cfg.get("whatsapp_apikey", "").strip()

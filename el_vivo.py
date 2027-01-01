@@ -290,8 +290,8 @@ def _com_preco(cfg, jogo, dec, pc, pf, credito=True, velho=None):
              "stake": round(stake, 2), "stake_pct": round(stake / cfg["banca"], 4), "minuto": quando, "placar_alerta": f"{pc} x {pf}", "idade_justa": round((_agora() - hora).total_seconds()) if hora else 0, "momento": conta, "placar": "", "resultado": "pendente",
              "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "conta_el": True}
     return fonte365.guardar(linha, _minimo(cfg, dec)), [("", False), (f"🔴 🏀 Handicap · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
-                   (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + _minimo(cfg, dec)):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
-                   *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False)]
+                   (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + _minimo(cfg, dec)):.2f}", True), (bot.pule(1 / p * (1 + _minimo(cfg, dec))), False), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+                   *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta", False)]
 
 
 def _marca(dec):

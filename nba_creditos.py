@@ -158,8 +158,8 @@ def _com_preco(cfg, e, dec, pc, pf, pts, reserva=el_vivo.RESERVA, credito=True, 
              "momento": conta, "placar": "", "resultado": "pendente", "lucro": 0.0, "lucro_unidade": 0.0, "quartos": round(dec / QM, 2), "projecao": round(sum(pts), 1),
              **({"folga": round(folga, 1)} if tot else {}), "conta_propria": True, "nba_credito": True}
     return (fonte365.guardar(linha, minimo), [("", False), (f"🔴 🏀 {'Total de pontos' if tot else 'Handicap'} · {bot.com_bandeira(NOME, SK)}", True), (f"{casa} {pc}x{pf} {fora} · {quando}", False),
-                    (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + minimo):.2f}", True), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
-                    *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta. Vale com este placar", False), *([(estrela, False)] if estrela else [])]), vistas
+                    (f"➡️ {sel} @ {odd:.2f} ({nome}) · mín {1 / p * (1 + minimo):.2f}", True), (bot.pule(1 / p * (1 + minimo)), False), (f"EV {ev * 100:.1f}% · {un:g} un = R$ {stake:.0f}", False),
+                    *([(propline.aviso(hora), False)] if hora else []), (f"📌 {conta}. Preço justo pela nossa conta", False), *([(estrela, False)] if estrela else [])]), vistas
 
 
 def confirmar(cfg, al, e, dec, pc, pf, merc, credito, livre, avisados, so_casa=None):
@@ -383,7 +383,7 @@ def checar(cfg, avisados, por_jogo=None):
             avisados.append(chave)   # vale também para o próximo turno do monitor
         if al and livre and propline.parado_ha(i) < cfg.get("nba_relogio_parado", 0):
             al[0]["correndo"] = True         # para medir separado
-            al[1].append(("⏱️ Jogo correndo: entre só se ainda pagar a mínima", False))
+            al[1].append(("⏱️ Jogo correndo: a odd pode sumir em segundos", False))
         conta = f"nba|{i}|conta|{'fim' if ultima else 'antes'}"
         if al:
             out.append(al)
