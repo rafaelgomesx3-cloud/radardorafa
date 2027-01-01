@@ -5083,7 +5083,11 @@
   "preco_pin": "copia",
   "stake_kelly": 144.59,
   "stake_pct": 0.0081,
-  "extra": true
+  "extra": true,
+  "odd_fech": 2.0,
+  "clv": 0.075,
+  "fech_min_antes": 11,
+  "clv_estimado": false
  },
  {
   "evento_id": "k21718409",
@@ -5202,6 +5206,10 @@
   "preco_pin": "copia",
   "stake_kelly": 253.74,
   "stake_pct": 0.0141,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.576,
+  "clv": 0.0787,
+  "fech_min_antes": 11,
+  "clv_estimado": false
  }
 ]
