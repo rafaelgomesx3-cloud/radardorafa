@@ -1,178 +1,51 @@
 {
- "atualizado": "2027-01-01T09:01:24.803645+00:00",
+ "atualizado": "2027-01-01T15:00:51.845840+00:00",
  "demo": false,
- "eventos_analisados": 61,
+ "eventos_analisados": 9,
  "esportes": [],
  "apostas": [
   {
    "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "West Brom x Stoke City",
-   "inicio": "2027-01-01T15:00:00Z",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
    "casa": "Bet365",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1563381",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "West Brom",
-   "fora_time": "Stoke City",
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
    "origem": "coletor",
-   "mercado": "gols_time",
-   "selecao": "West Brom Over 2.5",
-   "odd": 5.5,
-   "odd_justa": 5.01,
-   "prob": 0.1996,
-   "ev": 0.0979,
-   "stake": 54.37,
-   "stake_pct": 0.0054,
-   "unidades": 0.54,
+   "mercado": "spreads",
+   "selecao": "Al-Hilal Saudi FC -0.25",
+   "odd": 1.7,
+   "odd_justa": 1.576,
+   "prob": 0.6344,
+   "ev": 0.071,
+   "stake": 253.74,
+   "stake_pct": 0.0254,
+   "unidades": 2.54,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "West Brom Over 2.5": 4.3,
-     "West Brom Under 2.5": 1.2
+     "Al-Nassr +0.25": 2.57,
+     "Al-Hilal Saudi FC -0.25": 1.52
     },
-    "fator_ev": 1.0,
+    "fator_ev": 0.9054,
     "prob_justa": {
-     "West Brom Over 2.5": 0.1996,
-     "West Brom Under 2.5": 0.8004
+     "Al-Nassr +0.25": 0.3656,
+     "Al-Hilal Saudi FC -0.25": 0.6344
     },
     "melhores": {
-     "West Brom Over 2.5": {
-      "odd": 5.5,
+     "Al-Nassr +0.25": {
+      "odd": 2.41,
       "casa": "Unibet (Kambi)"
      },
-     "West Brom Under 2.5": {
-      "odd": 1.15,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": true,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.1996,
-    "p_modelo": null,
-    "p_final": 0.1996,
-    "ev_ajustado": 0.0979,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "West Brom tem 33% de gols após os 70' em casa (BBC)",
-      "Stoke tem 75% de jogos com gol após os 70' fora (BBC)",
-      "Ambas equipes disputam título, aumentando ataque (BBC)"
-     ],
-     "analise": "West Brom em casa e Stoke fora apresentam alta probabilidade de gols tardios e ambos buscam título, favorecendo partidas com muitos gols e poucos escanteios. Não há desfalques relevantes que alterem as probabilidades de mercado.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "alta"
-     },
-     "odd_analisada": 5.5,
-     "prob_final": 0.2,
-     "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Over 2.5 gols no West Brom tem EV +10% – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T12:16:23.691742+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "West Ham: M. Solomon - Out (Inactive)",
-     "West Ham: K. Lamadrid - Out (Jumpers Knee)",
-     "Bristol City: L. Tolaj - Out (Inactive)",
-     "Bristol City: L. McNally - Out (Inactive)",
-     "Bristol City: S. Twine - Out (Inactive)",
-     "Bristol City: G. Yah - Out (Inactive)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "West Brom (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.62 pró e 0.92 contra",
-     "Stoke (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.71 pró e 1.40 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Ollie Bostock: West Bromwich Albion recall defender amid injury crisis",
-     "[alta] [31/12 | BBC] Pick of the stats: West Bromwich Albion v Stoke City",
-     "[alta] [31/12 | BBC] West Bromwich Albion v Stoke City: Championship stats & head-to-head",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
-     "[alta] [29/12 | BBC] Stoke manager Robins reacts after victory at Bristol City",
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Bristol City vs Stoke City: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [30/12 | BBC] Stoke City's rise to second in the Championship at end of 2027 what fans would have taken - Elliott",
-     "[alta] [31/12 | The Guardian] Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
-     "[alta] [30/12 | BBC] Bristol City 0-3 Stoke City - the fans' verdict"
-    ],
-    "contexto_tabela": [
-     "West Brom: 4º com 43 pts (rodada 24/46) - briga pelo título (5 pts do líder)",
-     "Stoke City: 2º com 45 pts (rodada 24/46) - briga pelo título (3 pts do líder)"
-    ],
-    "mando": [
-     "West Bromwich Albion em casa (12 jogos): 1.42 gols feitos e 1.17 sofridos por jogo (no geral 1.42 x 1.08) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 24% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
-     "Stoke City fora de casa (12 jogos): 1.50 gols feitos e 1.50 sofridos por jogo (no geral 1.50 x 1.12) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 17%) | 11% dos gols feitos e 39% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Edward Duckworth (9 jogos na temporada): 20.7 faltas, 3.6 cartões e 2.44 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "West Bromwich Albion em casa, últimos 10 (liga e copas): gols 1.3x1.2, chutes 16.1x9.7, no gol 4.6x3.1, escanteios 6.6x5.0, faltas 11.3x13.2, posse 60%",
-     "Stoke City fora, últimos 10 (liga e copas): gols 1.6x1.1, chutes 11.3x16.3, no gol 5.0x4.3, escanteios 4.4x6.5, faltas 12.9x10.6, posse 47%"
-    ]
-   },
-   "ev_min_metodos": 0.0359
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Middlesbrough x Preston",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563375",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Middlesbrough",
-   "fora_time": "Preston",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 10.5",
-   "odd": 1.88,
-   "odd_justa": 1.772,
-   "prob": 0.5644,
-   "ev": 0.061,
-   "stake": 173.37,
-   "stake_pct": 0.0173,
-   "unidades": 1.73,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 10.5": 1.69,
-     "Under 10.5": 2.16
-    },
-    "prob_justa": {
-     "Over 10.5": 0.5644,
-     "Under 10.5": 0.4356
-    },
-    "melhores": {
-     "Over 10.5": {
-      "odd": 1.88,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 10.5": {
-      "odd": 2.2,
+     "Al-Hilal Saudi FC -0.25": {
+      "odd": 1.7,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -181,86 +54,1083 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0618,
    "analise": {
-    "p_mercado": 0.5644,
+    "p_mercado": 0.6344,
     "p_modelo": null,
-    "p_final": 0.5644,
-    "ev_ajustado": 0.061,
+    "p_final": 0.6344,
+    "ev_ajustado": 0.071,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Middlesbrough tem média de 6.6 escanteios a favor em casa e o Preston cede 7.6 escanteios como visitante [alta - ESPN]",
-      "Middlesbrough lidera a competição e o Preston busca sair da zona de rebaixamento, gerando alta necessidade de vitória [alta - ESPN]",
-      "Preston possui 3 desfalques pontuais confirmados (H. Clarke, A. Vukčević e Pol Valentín) [alta - ESPN]"
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
      ],
-     "analise": "O Middlesbrough atua de forma muito ofensiva em casa, registrando alto volume de finalizações (18.8) e escanteios (6.6). O Preston, atuando fora, cede elevado volume de chutes (19.3) e cantos (7.6). O contexto de necessidade de pontos de ambos os lados favorece um jogo movimentado e propício para cantos.",
-     "desfalques": {
-      "Preston": [
-       "H. Clarke",
-       "A. Vukčević",
-       "Pol Valentín"
-      ]
-     },
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "leve",
+      "desfalques": "nenhum",
       "diferenca_tecnica": "grande",
-      "superior": "middlesbrough",
+      "superior": "al-hilal",
       "importancia": "alta"
      },
-     "odd_analisada": 1.88,
-     "prob_final": 0.564,
+     "odd_analisada": 1.7,
+     "prob_final": 0.634,
      "veredito": "APOSTAR",
-     "odd_minima": 1.81,
-     "resumo": "Valor encontrado no Over 10.5 cantos com EV de +6.1%, impulsionado pelo alto volume de escanteios cedidos pelo Preston fora de casa.",
+     "odd_minima": 1.61,
+     "resumo": "Aposta aprovada: Al-Hilal -0.25 @ 1.7 (EV +7.8%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807486+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Al-Hilal Saudi FC -0.75",
+   "odd": 2.15,
+   "odd_justa": 2.0,
+   "prob": 0.5,
+   "ev": 0.0665,
+   "stake": 144.59,
+   "stake_pct": 0.0145,
+   "unidades": 1.45,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr +0.75": 1.93,
+     "Al-Hilal Saudi FC -0.75": 1.93
+    },
+    "fator_ev": 0.8868,
+    "prob_justa": {
+     "Al-Nassr +0.75": 0.5,
+     "Al-Hilal Saudi FC -0.75": 0.5
+    },
+    "melhores": {
+     "Al-Nassr +0.75": {
+      "odd": 1.83,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Hilal Saudi FC -0.75": {
+      "odd": 2.15,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0665,
+   "analise": {
+    "p_mercado": 0.5,
+    "p_modelo": null,
+    "p_final": 0.5,
+    "ev_ajustado": 0.0665,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.15,
+     "prob_final": 0.5,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.04,
+     "resumo": "Aposta aprovada: Al-Hilal -0.75 @ 2.15 (EV +7.5%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807500+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "gols_time",
+   "selecao": "Al-Nassr Under 1.5",
+   "odd": 1.67,
+   "odd_justa": 1.571,
+   "prob": 0.6366,
+   "ev": 0.0631,
+   "stake": 235.36,
+   "stake_pct": 0.0235,
+   "unidades": 2.35,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr Over 1.5": 2.57,
+     "Al-Nassr Under 1.5": 1.51
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "Al-Nassr Over 1.5": 0.3634,
+     "Al-Nassr Under 1.5": 0.6366
+    },
+    "melhores": {
+     "Al-Nassr Over 1.5": {
+      "odd": 2.4,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Nassr Under 1.5": {
+      "odd": 1.67,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0519,
+   "analise": {
+    "p_mercado": 0.6366,
+    "p_modelo": null,
+    "p_final": 0.6366,
+    "ev_ajustado": 0.0631,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.67,
+     "prob_final": 0.637,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.6,
+     "resumo": "Aposta aprovada: Al-Nassr Under 1.5 @ 1.67 (EV +6.4%).",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2027-01-01T14:19:01.515057+00:00",
-    "com_escalacao": false,
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807505+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Al-Hilal Saudi FC -1.25",
+   "odd": 2.85,
+   "odd_justa": 2.681,
+   "prob": 0.373,
+   "ev": 0.0558,
+   "stake": 75.4,
+   "stake_pct": 0.0075,
+   "unidades": 0.75,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr +1.25": 1.54,
+     "Al-Hilal Saudi FC -1.25": 2.53
+    },
+    "fator_ev": 0.8868,
+    "prob_justa": {
+     "Al-Nassr +1.25": 0.627,
+     "Al-Hilal Saudi FC -1.25": 0.373
+    },
+    "melhores": {
+     "Al-Nassr +1.25": {
+      "odd": 1.48,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Hilal Saudi FC -1.25": {
+      "odd": 2.85,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0487,
+   "analise": {
+    "p_mercado": 0.373,
+    "p_modelo": null,
+    "p_final": 0.373,
+    "ev_ajustado": 0.0558,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
     "ultimos_5": [],
     "tabela": [],
-    "lesoes": [
-     "Preston: H. Clarke - Out (Inactive)",
-     "Preston: A. Vukčević - Out (Inactive)",
-     "Preston: Pol Valentín - Out (Hamstring Injury)"
-    ],
+    "lesoes": [],
     "escalacoes": [],
-    "xg": [
-     "Middlesbrough (últimos 6 jogos): 1.67 gols pró e 0.83 contra por jogo; xG 1.74 pró e 0.88 contra",
-     "Preston (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.37 pró e 1.61 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Layton Campbell: Kidderminster extend Middlesbrough striker's loan",
-     "[alta] [31/12 | BBC] Middlesbrough v Preston North End: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] David Strelec: Forward departs Middlesbrough for Viktoria Plzen",
-     "[alta] [31/12 | BBC] Pick of the stats: Middlesbrough v Preston North End",
-     "[alta] [29/12 | BBC] Middlesbrough: Kim Hellberg happy after seeing off Bolton in five-goal thriller",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
-     "[alta] [29/12 | BBC] West Brom 0-6 Preston: Lowly North End rip high-flying Albion apart at Hawthorns",
-     "[alta] [29/12 | Sky Sports] West Bromwich Albion 0-6 Preston North End - Championship highlights"
-    ],
     "contexto_tabela": [
-     "Middlesbrough: 1º com 48 pts (rodada 24/46) - líder, só 3 pts à frente do 2º",
-     "Preston: 24º com 19 pts (rodada 24/46) - na zona de rebaixamento, 2 pts para sair"
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
     ],
     "mando": [
-     "Middlesbrough em casa (12 jogos): 2.17 gols feitos e 1.08 sofridos por jogo (no geral 1.83 x 1.12) | saiu atrás 5x: buscou 5 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 42%) | 19% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)",
-     "Preston North End fora de casa (12 jogos): 1.50 gols feitos e 1.67 sofridos por jogo (no geral 1.21 x 1.62) | saiu atrás 8x: buscou 2 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 17%) | 6% dos gols feitos e 15% dos sofridos depois dos 75' (com acréscimos)"
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "arbitro": [
-     "Árbitro Oliver Langford (12 jogos na temporada): 19.8 faltas, 3.4 cartões e 3.17 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.85,
+     "prob_final": 0.373,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.73,
+     "resumo": "Aposta aprovada: Al-Hilal -1.25 @ 2.85 (EV +6.2%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807509+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Al-Hilal Saudi FC -1",
+   "odd": 2.5,
+   "odd_justa": 2.344,
+   "prob": 0.4266,
+   "ev": 0.0514,
+   "stake": 85.73,
+   "stake_pct": 0.0086,
+   "unidades": 0.86,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr +1": 1.68,
+     "Al-Hilal Saudi FC -1": 2.23
+    },
+    "fator_ev": 0.7736,
+    "prob_justa": {
+     "Al-Nassr +1": 0.5734,
+     "Al-Hilal Saudi FC -1": 0.4266
+    },
+    "melhores": {
+     "Al-Nassr +1": {
+      "odd": 1.67,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Hilal Saudi FC -1": {
+      "odd": 2.5,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0484,
+   "analise": {
+    "p_mercado": 0.4266,
+    "p_modelo": null,
+    "p_final": 0.4266,
+    "ev_ajustado": 0.0514,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.5,
+     "prob_final": 0.427,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.39,
+     "resumo": "Aposta aprovada: Al-Hilal -1 @ 2.5 (EV +6.8%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807512+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "spreads_1t",
+   "selecao": "Al-Hilal Saudi FC +0",
+   "odd": 1.58,
+   "odd_justa": 1.487,
+   "prob": 0.6723,
+   "ev": 0.0402,
+   "stake": 173.14,
+   "stake_pct": 0.0173,
+   "unidades": 1.73,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr +0": 2.82,
+     "Al-Hilal Saudi FC +0": 1.43
+    },
+    "fator_ev": 0.6447,
+    "prob_justa": {
+     "Al-Nassr +0": 0.3277,
+     "Al-Hilal Saudi FC +0": 0.6723
+    },
+    "melhores": {
+     "Al-Nassr +0": {
+      "odd": 2.66,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Hilal Saudi FC +0": {
+      "odd": 1.58,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0312,
+   "analise": {
+    "p_mercado": 0.6723,
+    "p_modelo": null,
+    "p_final": 0.6723,
+    "ev_ajustado": 0.0402,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.58,
+     "prob_final": 0.672,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.52,
+     "resumo": "Aposta aprovada: Al-Hilal +0 @ 1.58 (EV +6.2%).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807516+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "spreads_1t",
+   "selecao": "Al-Hilal Saudi FC -0.25",
+   "odd": 2.0,
+   "odd_justa": 1.911,
+   "prob": 0.5232,
+   "ev": 0.0382,
+   "stake": 95.5,
+   "stake_pct": 0.0095,
+   "unidades": 0.95,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr +0.25": 2.0,
+     "Al-Hilal Saudi FC -0.25": 1.83
+    },
+    "fator_ev": 0.8224,
+    "prob_justa": {
+     "Al-Nassr +0.25": 0.4768,
+     "Al-Hilal Saudi FC -0.25": 0.5232
+    },
+    "melhores": {
+     "Al-Nassr +0.25": {
+      "odd": 1.88,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Hilal Saudi FC -0.25": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0365,
+   "analise": {
+    "p_mercado": 0.5232,
+    "p_modelo": null,
+    "p_final": 0.5232,
+    "ev_ajustado": 0.0382,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.0,
+     "prob_final": 0.523,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.95,
+     "resumo": "Aposta aprovada: Al-Hilal -0.25 @ 2.0 (EV +4.6%).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807519+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Toronto Raptors x LA Clippers",
+   "inicio": "2027-01-02T00:30:00Z",
+   "casa": "Superbet",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718409",
+   "sport_key": "basketball_nba",
+   "casa_time": "Toronto Raptors",
+   "fora_time": "LA Clippers",
+   "origem": "coletor",
+   "mercado": "spreads",
+   "selecao": "Toronto Raptors -8.5",
+   "odd": 1.9009,
+   "odd_justa": 1.833,
+   "prob": 0.5456,
+   "ev": 0.0372,
+   "stake": 103.29,
+   "stake_pct": 0.0103,
+   "unidades": 1.03,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Toronto Raptors -8.5": 1.7692,
+     "LA Clippers +8.5": 2.11
+    },
+    "prob_justa": {
+     "Toronto Raptors -8.5": 0.5456,
+     "LA Clippers +8.5": 0.4544
+    },
+    "melhores": {
+     "Toronto Raptors -8.5": {
+      "odd": 1.9009,
+      "casa": "Unibet (Kambi)"
+     },
+     "LA Clippers +8.5": {
+      "odd": 2.05,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": 0.0372,
+   "ev_min_metodos": 0.034,
+   "analise": {
+    "p_mercado": 0.5456,
+    "p_modelo": null,
+    "p_final": 0.5456,
+    "ev_ajustado": 0.0372,
+    "selo": "confirmada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Toronto Raptors: Trayce Jackson-Davis - Out (volta prevista: 2027-01-05)",
+     "Toronto Raptors: Kawhi Leonard - Out (volta prevista: 2027-02-26)",
+     "Toronto Raptors: Scottie Barnes - Out (volta prevista: 2027-01-05)",
+     "Toronto Raptors: Immanuel Quickley - Questionable (volta prevista: 2027-01-01)",
+     "Toronto Raptors: Jakob Poeltl - Questionable (volta prevista: 2027-01-01)",
+     "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
+     "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
+     "LA Clippers: Baba Miller - Day-To-Day (volta prevista: 2027-01-01)"
+    ],
+    "basq_principais": [
+     "Toronto Raptors: Scottie Barnes (28.0 pontos), RJ Barrett (19.7 pontos), Immanuel Quickley (7.0 assistências), Jakob Poeltl (7.3 rebotes)",
+     "LA Clippers: Darius Garland (18.9 pontos; 6.8 assistências)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Toronto Raptors (em casa, 17 jogos): marca Q1 29.6 Q2 26.3 Q3 29.9 Q4 24.6 | sofre Q1 25.9 Q2 27.5 Q3 26.5 Q4 25.3 | melhor quarto Q1 (+3.7 de saldo), pior Q2 (-1.2) | 1º tempo 55.9 x 2º tempo 54.5 pts (liga: 56.3 x 55.7)",
+     "LA Clippers (fora, 17 jogos): marca Q1 26.0 Q2 27.2 Q3 26.4 Q4 26.1 | sofre Q1 27.1 Q2 26.8 Q3 32.2 Q4 29.5 | melhor quarto Q2 (+0.4 de saldo), pior Q3 (-5.8) | 1º tempo 53.2 x 2º tempo 52.4 pts (liga: 56.3 x 55.7)"
     ],
     "base_stats": [
-     "Middlesbrough em casa, últimos 10 (liga e copas): gols 2.1x1.1, chutes 18.8x9.4, no gol 6.2x2.9, escanteios 6.6x3.7, faltas 10.2x12.4, posse 61%",
-     "Preston North End fora, últimos 10 (liga e copas): gols 1.7x1.7, chutes 10.6x19.3, no gol 3.5x5.2, escanteios 4.6x7.6, faltas 12.4x8.8, posse 34%"
+     "Toronto Raptors, últimos 10: 4V, ritmo 98.7 (temporada 99.3), ataque 104.9 (110.8), defesa 110.3 (111.4) por 100 posses, eFG 47.5% (sofre 56.2%), total médio 212.5 pts",
+     "LA Clippers, últimos 10: 1V, ritmo 101.1 (temporada 100.9), ataque 105.9 (107.4), defesa 117.5 (115.0) por 100 posses, eFG 51.4% (sofre 56.5%), total médio 228.2 pts"
     ],
-    "fonte": "API-Football (soccer/eng.2)"
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [01/01 | Sports Illustrated] Raptors vs. Clippers: Ingram and Dick Return to Toronto",
+     "[média] [30/12 | Yahoo Sports] Injury Report: Washington Wizards vs. Toronto Raptors",
+     "[média] [28/12 | Sports Illustrated] Scottie Barnes Injury Return Timeline Rests On How Raptors Finish 2026",
+     "[alta] [01/01 | NBA.com] Toronto Raptors vs New York Knicks Feb 4, 2027 Game Summary",
+     "[alta] [31/12 | NBA.com] Toronto Raptors vs Indiana Pacers Feb 28, 2027 Game Summary",
+     "[alta] [31/12 | ESPN Brasil] Clippers x Cavaliers (31 de dez, 2026) Ao vivo",
+     "[alta] [30/12 | ESPN Brasil] Pacers 120-118 Clippers (29 de dez, 2026) - Resumo",
+     "[alta] [29/12 | ESPN Brasil] Spurs 118-99 Clippers (2 de abr, 2026) Placar final",
+     "[alta] [29/12 | ESPN Brasil] Cavaliers 135-123 Clippers (31 de dez, 2026) Placar final"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Scottie Barnes (líder em pontos do Toronto com 28.0) está confirmado fora; Quickley e Poeltl constam como dúvidas [alta]",
+      "LA Clippers vive péssima fase recente, somando apenas 1 vitória nos últimos 10 jogos com defesa de 117.5 pontos sofridos por 100 posses [alta]",
+      "A odd de 1.90 na Superbet está desajustada frente à precificação da Pinnacle (1.77), gerando EV de +3.7% [alta]"
+     ],
+     "analise": "O Toronto Raptors entra como favorito atuando em casa, apesar do desfalque do seu principal pontuador Scottie Barnes e das dúvidas sobre Quickley e Poeltl. A precificação da Pinnacle já absorve os desfalques conhecidos do mercado e projeta forte favoritismo frente ao LA Clippers, que atravessa péssima sequência com apenas 1 vitória em 10 jogos. O valor oferecido pela Superbet garante margem matemática positiva com EV acima de 2%.",
+     "desfalques": {
+      "Toronto Raptors": [
+       "Scottie Barnes",
+       "Kawhi Leonard",
+       "Trayce Jackson-Davis"
+      ],
+      "LA Clippers": [
+       "Bradley Beal",
+       "Jordan Miller"
+      ]
+     },
+     "desfalques_principais": {
+      "Toronto Raptors": [
+       "Scottie Barnes"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.9009,
+     "prob_final": 0.546,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.87,
+     "resumo": "Aposta Marginal (54.6% prob, EV +3.7%): Toronto -8.5 tem valor frente à precificação da Pinnacle, mesmo com desfalques.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-01T15:02:21.468722+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "h2h_1t",
+   "selecao": "Al-Hilal Saudi FC",
+   "odd": 2.4,
+   "odd_justa": 2.314,
+   "prob": 0.4321,
+   "ev": 0.0369,
+   "stake": 65.98,
+   "stake_pct": 0.0066,
+   "unidades": 0.66,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr": 4.27,
+     "Draw": 2.7,
+     "Al-Hilal Saudi FC": 2.21
+    },
+    "fator_ev": 1.0,
+    "prob_justa": {
+     "Al-Nassr": 0.2169,
+     "Draw": 0.3511,
+     "Al-Hilal Saudi FC": 0.4321
+    },
+    "melhores": {
+     "Al-Nassr": {
+      "odd": 4.3,
+      "casa": "Unibet (Kambi)"
+     },
+     "Draw": {
+      "odd": 2.6,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Hilal Saudi FC": {
+      "odd": 2.4,
+      "casa": "Unibet (Kambi)"
+     }
+    }
    },
-   "ev_min_metodos": 0.0548
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0274,
+   "analise": {
+    "p_mercado": 0.4321,
+    "p_modelo": null,
+    "p_final": 0.4321,
+    "ev_ajustado": 0.0369,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.4,
+     "prob_final": 0.432,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.36,
+     "resumo": "Aposta aprovada: Al-Hilal vitória @ 2.4 (EV +3.7%).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807523+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Marathonbet",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
+   "origem": "coletor",
+   "mercado": "h2h",
+   "selecao": "Al-Hilal Saudi FC",
+   "odd": 1.84,
+   "odd_justa": 1.792,
+   "prob": 0.558,
+   "ev": 0.0268,
+   "stake": 79.78,
+   "stake_pct": 0.008,
+   "unidades": 0.8,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Al-Nassr": 4.44,
+     "Draw": 4.03,
+     "Al-Hilal Saudi FC": 1.73
+    },
+    "prob_justa": {
+     "Al-Nassr": 0.2097,
+     "Draw": 0.2323,
+     "Al-Hilal Saudi FC": 0.558
+    },
+    "melhores": {
+     "Al-Nassr": {
+      "odd": 4.4,
+      "casa": "Unibet (Kambi)"
+     },
+     "Draw": {
+      "odd": 4.33,
+      "casa": "Unibet (Kambi)"
+     },
+     "Al-Hilal Saudi FC": {
+      "odd": 1.84,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_min_metodos": 0.0116,
+   "analise": {
+    "p_mercado": 0.558,
+    "p_modelo": null,
+    "p_final": 0.558,
+    "ev_ajustado": 0.0268,
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ksa.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
+    ],
+    "mando": [
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.84,
+     "prob_final": 0.558,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.83,
+     "resumo": "Aposta aprovada: Al-Hilal vitória @ 1.84 (EV +2.7%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807526+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -279,26 +1149,26 @@
    "mercado": "escanteios",
    "selecao": "Under 9.5",
    "odd": 2.42,
-   "odd_justa": 2.305,
-   "prob": 0.4339,
-   "ev": 0.0499,
-   "stake": 87.94,
-   "stake_pct": 0.0088,
-   "unidades": 0.88,
+   "odd_justa": 2.357,
+   "prob": 0.4242,
+   "ev": 0.0267,
+   "stake": 46.95,
+   "stake_pct": 0.0047,
+   "unidades": 0.47,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 9.5": 1.68,
-     "Under 9.5": 2.16
+     "Over 9.5": 1.65,
+     "Under 9.5": 2.2
     },
     "prob_justa": {
-     "Over 9.5": 0.5661,
-     "Under 9.5": 0.4339
+     "Over 9.5": 0.5758,
+     "Under 9.5": 0.4242
     },
     "melhores": {
      "Over 9.5": {
-      "odd": 1.53,
+      "odd": 1.52,
       "casa": "Unibet (Kambi)"
      },
      "Under 9.5": {
@@ -311,51 +1181,18 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0211,
    "analise": {
-    "p_mercado": 0.4339,
+    "p_mercado": 0.4242,
     "p_modelo": null,
-    "p_final": 0.4339,
-    "ev_ajustado": 0.0499,
+    "p_final": 0.4242,
+    "ev_ajustado": 0.0267,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Al Nassr média 7.9 cantos por jogo em casa (ESPN)",
-      "Al Hilal média 7.6 cantos por jogo fora (ESPN)",
-      "Ambos os times disputam título (Al Nassr 2º, Al Hilal 1º) – alta importância (ESPN)"
-     ],
-     "analise": "Ambos os clubes têm alta produção de cantos (≈15,5 total esperado), o que favorece o over. O mercado coloca probabilidade de 43,4% no under, mas os dados de canto sugerem que essa probabilidade está superestimada.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "al hilal",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.42,
-     "prob_final": 0.38,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Sem valor nesta odd; alta expectativa de cantos favorece o over.",
-     "fato_contra": "Média de cantos alta (7.9 + 7.6 ≈15.5) indica over, reduzindo probabilidade do under para ~38% (fonte: ESPN)",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T12:16:40.710558+00:00",
-    "com_escalacao": false,
+    "fonte": "API-Football (soccer/ksa.1)",
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Al Nassr vs Al Hilal: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
-     "[alta] [01/01 | The New York Times] Al Nassr Club vs Al Qadsiah Box Score - November 20, 2026 - The Athletic",
-     "[alta] [28/12 | BBC] Cristiano Ronaldo goals: Al-Nassr forward close to 1,000, say e better pass winning Ballon d'Or during Globe Soccer Awards",
-     "[baixa] [01/01 | Transfermarkt] Al Nassr - Al-Hilal Saudi Football Club prediction & tips 01.01.2027"
-    ],
     "contexto_tabela": [
      "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
      "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
@@ -368,323 +1205,82 @@
     "base_stats": [
      "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
      "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
-    ]
-   },
-   "ev_min_metodos": 0.0453
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Southampton x Cardiff",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563378",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Southampton",
-   "fora_time": "Cardiff",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 11.5",
-   "odd": 2.32,
-   "odd_justa": 2.232,
-   "prob": 0.4479,
-   "ev": 0.0392,
-   "stake": 74.32,
-   "stake_pct": 0.0074,
-   "unidades": 0.74,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 11.5": 2.11,
-     "Under 11.5": 1.73
-    },
-    "prob_justa": {
-     "Over 11.5": 0.4479,
-     "Under 11.5": 0.5521
-    },
-    "melhores": {
-     "Over 11.5": {
-      "odd": 2.32,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 11.5": {
-      "odd": 1.61,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.4479,
-    "p_modelo": null,
-    "p_final": 0.4479,
-    "ev_ajustado": 0.0392,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Southampton tem média de 6.1 escanteios por jogo em casa (ESPN, alta)",
-      "Cardiff registra 5.8 escanteios por jogo como visitante (ESPN, alta)",
-      "Southampton luta por vaga nos playoffs, aumentando a agressividade ofensiva (ESPN, alta)"
-     ],
-     "analise": "O confronto apresenta soma de escanteios acima de 11.5, com ambas equipes gerando oportunidades de bola parada. O Southampton tem vantagem de mando e costuma buscar gols no fim, o que eleva a chance de cantos. Desfalques não são de jogadores-chave que impactariam a produção de escanteios.",
-     "desfalques": {
-      "Southampton": [
-       "Welington"
-      ],
-      "Cardiff": [
-       "C. Robinson",
-       "Y. Salech",
-       "C. Chambers"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.32,
-     "prob_final": 0.448,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.32,
-     "resumo": "EV +3.9% – Over 11.5 escanteios tem valor positivo, aproveite.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T14:19:18.657431+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Southampton: Welington - Out (Inactive)",
-     "Cardiff: C. Robinson - Out (Inactive)",
-     "Cardiff: Y. Salech - Out (Red Card)",
-     "Cardiff: C. Chambers - Out (Jumpers Knee)"
     ],
-    "escalacoes": [],
-    "xg": [
-     "Southampton (últimos 6 jogos): 1.17 gols pró e 2.67 contra por jogo; xG 1.67 pró e 2.45 contra",
-     "Cardiff (últimos 6 jogos): 2.67 gols pró e 1.50 contra por jogo; xG 2.35 pró e 1.33 contra"
-    ],
+    "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [31/12 | BBC] Cardiff City news: Barry-Murphy and Moylan relishing Southampton test",
-     "[alta] [31/12 | BBC] Pick of the stats: Southampton vs Cardiff City",
-     "[alta] [31/12 | BBC] Southampton v Cardiff City: Championship stats & head-to-head",
-     "[alta] [30/12 | BBC] Southampton 0-3 West Ham - the fans' verdict",
-     "[alta] [30/12 | BBC] Southampton FC: Tonda Eckert's and Leo Scienza's egos clashing?",
-     "[alta] [31/12 | BBC] Cardiff Devils legend Andrew Lord chases NHL coaching dream",
-     "[alta] [31/12 | BBC] Cardiff boy, 15, was hit by car days before Christmas, inquest hears.",
-     "[alta] [31/12 | BBC] Watch Cymru Premier LIVE: Cardiff Met v Barry Town",
-     "[alta] [31/12 | BBC] Cymru Premier - 2026/27: Cymru Premier - Cardiff Met v Barry Town",
-     "[alta] [31/12 | BBC] Cardiff football club to create fan zone despite objections from residents"
-    ],
-    "contexto_tabela": [
-     "Southampton: 10º com 35 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 1 pts do 8º",
-     "Cardiff: 15º com 31 pts (rodada 24/46) - meio de tabela"
-    ],
-    "mando": [
-     "Southampton em casa (12 jogos): 2.33 gols feitos e 0.92 sofridos por jogo (no geral 1.71 x 1.33) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 58%) | 32% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)",
-     "Cardiff City fora de casa (12 jogos): 1.33 gols feitos e 2.00 sofridos por jogo (no geral 1.83 x 1.88) | saiu atrás 8x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 17%) | 6% dos gols feitos e 8% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Will Finnie (9 jogos na temporada): 22.9 faltas, 4.0 cartões e 2.33 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Southampton em casa, últimos 10 (liga e copas): gols 2.0x0.9, chutes 15.2x14.9, no gol 4.7x4.2, escanteios 6.1x3.8, faltas 9.6x12.9, posse 53%",
-     "Cardiff City fora, últimos 10 (liga e copas): gols 1.3x2.0, chutes 14.1x18.2, no gol 5.0x6.4, escanteios 5.8x6.6, faltas 10.9x12.2, posse 55%"
-    ],
-    "fonte": "API-Football (soccer/eng.2)"
-   },
-   "ev_min_metodos": 0.0361
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Watford x QPR",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "Betfair",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563380",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Watford",
-   "fora_time": "QPR",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 10.5",
-   "odd": 2.25,
-   "odd_justa": 2.173,
-   "prob": 0.4602,
-   "ev": 0.0355,
-   "stake": 71.05,
-   "stake_pct": 0.0071,
-   "unidades": 0.71,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 10.5": 2.06,
-     "Under 10.5": 1.77
-    },
-    "prob_justa": {
-     "Over 10.5": 0.4602,
-     "Under 10.5": 0.5398
-    },
-    "melhores": {
-     "Over 10.5": {
-      "odd": 2.25,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 10.5": {
-      "odd": 1.65,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.0333,
-   "analise": {
-    "p_mercado": 0.4602,
-    "p_modelo": null,
-    "p_final": 0.4602,
-    "ev_ajustado": 0.0355,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.2)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Watford: N. Chikovani - Out (Inactive)",
-     "Watford: J. Ngakia - Out (Inactive)",
-     "Watford: L. Kjerrumgaard - Out (Inactive)",
-     "Watford: K. Baah - Out (Inactive)",
-     "QPR: A. Mbengue - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Watford: 19º com 22 pts (rodada 24/46) - ameaçado pelo rebaixamento: só 2 pts acima da zona",
-     "QPR: 12º com 34 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 2 pts do 8º"
-    ],
-    "mando": [
-     "Watford em casa (12 jogos): 1.08 gols feitos e 1.17 sofridos por jogo (no geral 1.08 x 1.75) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 23% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Queens Park Rangers fora de casa (12 jogos): 1.08 gols feitos e 1.42 sofridos por jogo (no geral 1.42 x 1.21) | saiu atrás 7x: buscou 3 (virou 2) | gol depois dos 70' em 42% dos jogos (marcou em 25%) | 15% dos gols feitos e 18% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro David Webb (10 jogos na temporada): 19.4 faltas, 2.8 cartões e 3.00 gols por jogo (liga: 22.0 / 4.1 / 2.86) - deixa o jogo correr"
-    ],
-    "base_stats": [
-     "Watford em casa, últimos 10 (liga e copas): gols 1.0x1.2, chutes 12.7x15.4, no gol 4.1x4.5, escanteios 4.9x5.4, faltas 11.8x10.2, posse 46%",
-     "Queens Park Rangers fora, últimos 10 (liga e copas): gols 0.8x1.5, chutes 12.7x12.5, no gol 3.2x4.2, escanteios 5.2x4.5, faltas 9.8x12.1, posse 51%"
-    ],
-    "xg": [
-     "Watford (últimos 6 jogos): 2.17 gols pró e 2.33 contra por jogo; xG 1.97 pró e 1.59 contra",
-     "QPR (últimos 6 jogos): 1.17 gols pró e 1.50 contra por jogo; xG 1.33 pró e 1.93 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Watford v Queens Park Rangers: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] Pick of the stats: Watford v QPR",
-     "[alta] [29/12 | BBC] Wolves boss Peixoto reacts to draw at Watford",
-     "[alta] [29/12 | BBC] Watford boss Iordanescu reacts to draw with Wolves",
-     "[alta] [29/12 | Sky Sports] Watford 0-0 Wolves - Championship highlights",
-     "[alta] [29/12 | BBC] QPR draw like a punch in the face - Alexandersson",
-     "[alta] [30/12 | Sky Sports] Swansea 2-2 QPR: Harvey Vale nets in stoppage-time to deny Swans",
-     "[alta] [29/12 | ESPN] Swansea 2-2 QPR (29 Dec, 2026) Team Stats - ESPN (UK)",
-     "[média] [29/12 | Yahoo] QPR breakout star eyed by EFL trio ahead of potential January switch"
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
     ],
     "parecer": {
      "fatos_chave": [
-      "Watford luta contra o rebaixamento (19º, 22 pts) – alta necessidade de pontos",
-      "Média de escanteios: Watford 4.9 (casa) + QPR 5.2 (fora) ≈10.1, linha de 10.5 está ligeiramente acima da média",
-      "Árbitro David Webb costuma deixar o jogo correr (19.4 faltas/jogo), favorecendo mais escanteios"
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
      ],
-     "analise": "Watford tem urgência para pontuar e QPR busca vaga nos playoffs, o que tende a gerar mais ataques. Ambos os times produzem cerca de 5 escanteios por partida, somando próximo ao limite da linha. O árbitro permite ritmo fluido, aumentando a chance de mais bolas pela linha lateral. Esses fatores mantêm a probabilidade de Over 10.5 em torno de 46%.",
-     "desfalques": {
-      "Watford": [
-       "N. Chikovani",
-       "J. Ngakia",
-       "L. Kjerrumgaard",
-       "K. Baah"
-      ],
-      "QPR": [
-       "A. Mbengue"
-      ]
-     },
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "qpr",
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
       "importancia": "alta"
      },
-     "odd_analisada": 2.25,
-     "prob_final": 0.46,
+     "odd_analisada": 2.42,
+     "prob_final": 0.424,
      "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Aposta recomendada: Over 10.5 escanteios a 2.25 (EV +3.5%).",
+     "odd_minima": 2.41,
+     "resumo": "Aposta aprovada: Under 9.5 escanteios @ 2.42 (EV +2.5%).",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T14:16:24.717995+00:00",
+    "analisado_em": "2027-01-01T15:01:24.807529+00:00",
     "com_escalacao": false
    }
   },
   {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Wrexham x Bolton",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "William Hill",
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Houston Rockets x Dallas Mavericks",
+   "inicio": "2027-01-02T01:30:00Z",
+   "casa": "Superbet",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1563382",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Wrexham",
-   "fora_time": "Bolton",
+   "evento_id": "k21718411",
+   "sport_key": "basketball_nba",
+   "casa_time": "Houston Rockets",
+   "fora_time": "Dallas Mavericks",
    "origem": "coletor",
-   "mercado": "gols_1t",
-   "selecao": "Under 0.5",
-   "odd": 3.25,
-   "odd_justa": 3.152,
-   "prob": 0.3172,
-   "ev": 0.0309,
-   "stake": 34.37,
-   "stake_pct": 0.0034,
-   "unidades": 0.34,
+   "mercado": "spreads",
+   "selecao": "Houston Rockets -12.5",
+   "odd": 1.8696,
+   "odd_justa": 1.821,
+   "prob": 0.5491,
+   "ev": 0.0266,
+   "stake": 76.47,
+   "stake_pct": 0.0076,
+   "unidades": 0.76,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 0.5": 1.41,
-     "Under 0.5": 2.91
+     "Houston Rockets -12.5": 1.7752,
+     "Dallas Mavericks +12.5": 2.15
     },
-    "fator_ev": 1.0,
     "prob_justa": {
-     "Over 0.5": 0.6828,
-     "Under 0.5": 0.3172
+     "Houston Rockets -12.5": 0.5491,
+     "Dallas Mavericks +12.5": 0.4509
     },
     "melhores": {
-     "Over 0.5": {
-      "odd": 1.45,
+     "Houston Rockets -12.5": {
+      "odd": 1.8696,
       "casa": "Unibet (Kambi)"
      },
-     "Under 0.5": {
-      "odd": 3.25,
+     "Dallas Mavericks +12.5": {
+      "odd": 2.14,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -693,481 +1289,92 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_pinnacle": 0.0266,
+   "ev_min_metodos": 0.0241,
    "analise": {
-    "p_mercado": 0.3172,
+    "p_mercado": 0.5491,
     "p_modelo": null,
-    "p_final": 0.3172,
-    "ev_ajustado": 0.0309,
+    "p_final": 0.5491,
+    "ev_ajustado": 0.0266,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Wrexham em casa tem média de 1,50 gols marcados e 0,92 sofridos por jogo (ESPN, alta)",
-      "Bolton fora tem média de 1,75 gols marcados e 1,92 sofridos por jogo (ESPN, alta)",
-      "Ambas equipes lutam por vaga nos playoffs, aumentando a probabilidade de ataque (ESPN, alta)"
-     ],
-     "analise": "O jogo reúne duas equipes que precisam de pontos, mas as médias de gols indicam que há boa chance de ao menos um gol. O mercado já precifica a baixa probabilidade de zero gols (31,7%). Não há desfalques críticos que justifiquem reduzir ainda mais essa probabilidade.",
-     "desfalques": {
-      "Wrexham": [
-       "S. Revan",
-       "N. Broadhead",
-       "C. O'Hare"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "bolton",
-      "importancia": "alta"
-     },
-     "odd_analisada": 3.25,
-     "prob_final": 0.317,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "EV +3,0% – aposta recomendada apesar de leves ausências no Wrexham.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T14:19:35.369475+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
+    "fonte": "balldontlie",
     "lesoes": [
-     "Wrexham: S. Revan - Out (Hamstring Injury)",
-     "Wrexham: N. Broadhead - Out (Red Card)",
-     "Wrexham: C. O&apos;Hare - Out (Sprained Ankle)"
+     "Houston Rockets: Tari Eason - Questionable (volta prevista: 2027-01-01)",
+     "Houston Rockets: Julian Phillips - Out (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Dereck Lively II - Out (volta prevista: 2027-01-04)",
+     "Dallas Mavericks: Jett Howard - Out (volta prevista: 2027-01-04)",
+     "Dallas Mavericks: P.J. Washington - Out (volta prevista: 2027-01-04)",
+     "Dallas Mavericks: Kyrie Irving - Out (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Tobi Lawal - Out (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Cooper Flagg - Doubtful (volta prevista: 2027-01-01)",
+     "Dallas Mavericks: Daniel Gafford - Doubtful (volta prevista: 2027-01-01)",
+     "Dallas Mavericks: Caleb Martin - Doubtful (volta prevista: 2027-01-01)"
     ],
-    "escalacoes": [],
-    "xg": [
-     "Wrexham (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.33 pró e 0.91 contra",
-     "Bolton (últimos 6 jogos): 2.00 gols pró e 1.50 contra por jogo; xG 1.32 pró e 1.71 contra"
+    "basq_principais": [
+     "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
+     "Dallas Mavericks: Cooper Flagg (27.6 pontos; 8.2 assistências; 6.9 rebotes), Kyrie Irving (19.4 pontos)"
     ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Ben Whiteman: Always available midfielder loving life at Wrexham",
-     "[alta] [31/12 | BBC] Wrexham v Bolton Wanderers: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] Wrexham seeking to end 44-year wait against Bolton",
-     "[alta] [31/12 | BBC] Phil Parkinson: Wrexham boss to be inducted into LMA Hall of Fame 1,000 Club",
-     "[alta] [31/12 | BBC] Pick of the stats: Wrexham vs Bolton Wanderers",
-     "[alta] [29/12 | BBC] Bolton: Schumacher 'gutted' as Whites come up just short in Boro loss",
-     "[alta] [29/12 | Sky Sports] Middlesbrough 3-2 Bolton | Championship highlights",
-     "[alta] [29/12 | Sky Sports] Middlesbrough 3-2 Bolton: Boro see off Trotters to end year top of the Championship",
-     "[baixa] [31/12 | Manchester Evening News] Prolific shoplifter banned from Primark and Boots in Bolton",
-     "[baixa] [31/12 | Manchester Evening News] Bolton man, 33, killed when HGV hit broken down van on M6 is named"
-    ],
-    "contexto_tabela": [
-     "Wrexham: 11º com 35 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 1 pts do 8º",
-     "Bolton: 13º com 33 pts (rodada 24/46) - brigando por vaga (Promotion - Championship (Play Offs: Quarter-finals)): 3 pts do 8º"
-    ],
-    "mando": [
-     "Wrexham em casa (12 jogos): 1.50 gols feitos e 0.92 sofridos por jogo (no geral 1.17 x 1.08) | saiu atrás 6x: buscou 3 (virou 0) | gol depois dos 70' em 42% dos jogos (marcou em 25%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)",
-     "Bolton Wanderers fora de casa (12 jogos): 1.75 gols feitos e 1.92 sofridos por jogo (no geral 1.58 x 1.83) | saiu atrás 7x: buscou 2 (virou 2) | gol depois dos 70' em 67% dos jogos (marcou em 42%) | 24% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Sam Allison (10 jogos na temporada): 22.7 faltas, 3.3 cartões e 3.50 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Houston Rockets (em casa, 17 jogos): marca Q1 30.4 Q2 29.8 Q3 27.8 Q4 28.4 | sofre Q1 26.9 Q2 24.5 Q3 27.5 Q4 28.6 | melhor quarto Q2 (+5.3 de saldo), pior Q4 (-0.2) | 1º tempo 60.2 x 2º tempo 56.1 pts (liga: 56.3 x 55.7)",
+     "Dallas Mavericks (fora, 14 jogos): marca Q1 28.5 Q2 27.0 Q3 29.3 Q4 28.5 | sofre Q1 28.8 Q2 30.8 Q3 30.4 Q4 26.2 | melhor quarto Q4 (+2.3 de saldo), pior Q2 (-3.8) | 1º tempo 55.5 x 2º tempo 57.8 pts (liga: 56.3 x 55.7)"
     ],
     "base_stats": [
-     "Wrexham em casa, últimos 10 (liga e copas): gols 1.6x0.8, chutes 11.3x12.5, no gol 4.0x2.9, escanteios 4.0x3.9, faltas 10.4x10.5, posse 45%",
-     "Bolton Wanderers fora, últimos 10 (liga e copas): gols 1.9x2.0, chutes 14.1x13.3, no gol 4.9x4.1, escanteios 5.0x5.8, faltas 11.3x10.1, posse 48%"
+     "Houston Rockets, últimos 10: 4V, ritmo 101.4 (temporada 100.0), ataque 112.8 (117.2), defesa 110.1 (109.9) por 100 posses, eFG 53.0% (sofre 53.0%), total médio 226.1 pts",
+     "Dallas Mavericks, últimos 10: 8V, ritmo 98.0 (temporada 100.4), ataque 123.2 (114.0), defesa 112.4 (111.0) por 100 posses, eFG 58.3% (sofre 54.5%), total médio 230.8 pts"
     ],
-    "fonte": "API-Football (soccer/eng.2)",
-    "mudou_de": "NAO APOSTAR"
-   },
-   "ev_min_metodos": 0.0149
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Birmingham x Portsmouth",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563371",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Birmingham",
-   "fora_time": "Portsmouth",
-   "origem": "coletor",
-   "mercado": "h2h",
-   "selecao": "Birmingham",
-   "odd": 1.8,
-   "odd_justa": 1.751,
-   "prob": 0.5712,
-   "ev": 0.0281,
-   "stake": 87.75,
-   "stake_pct": 0.0088,
-   "unidades": 0.88,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Birmingham": 1.71,
-     "Draw": 3.87,
-     "Portsmouth": 5.22
-    },
-    "prob_justa": {
-     "Birmingham": 0.5712,
-     "Draw": 0.2475,
-     "Portsmouth": 0.1813
-    },
-    "melhores": {
-     "Birmingham": {
-      "odd": 1.8,
-      "casa": "Unibet (Kambi)"
-     },
-     "Draw": {
-      "odd": 3.8,
-      "casa": "Unibet (Kambi)"
-     },
-     "Portsmouth": {
-      "odd": 5.0,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.5712,
-    "p_modelo": 0.5159,
-    "p_final": 0.5546,
-    "ev_ajustado": -0.0017,
-    "selo": "descartada",
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [31/12 | NBA.com] Mavericks-Rockets preview: Flagg avoided major injury in scary collision | Dallas Mavericks",
+     "[média] [01/01 | Yahoo Sports] Mavericks Announce Cooper Flagg's Injury Status for Rockets Game",
+     "[média] [31/12 | Yahoo Sports] More concerning injury updates come amid Cooper Flagg’s status vs. Rockets",
+     "[média] [31/12 | Yahoo] Warriors share immediate Brandin Podziemski injury update after leaving Rockets game",
+     "[média] [31/12 | Sports Illustrated] Rockets make call on Sengun, rest Durant at Golden State Warriors: Preview, Starters, Injuries, How to Watch",
+     "[média] [31/12 | Yahoo Sports] Mavericks Make Kyrie Irving Announcement Amid Cooper Flagg Injury Concern",
+     "[média] [31/12 | Yahoo Sports] Mavericks’ Kyrie Irving gets injury update after Cooper Flagg news",
+     "[média] [31/12 | Yahoo Sports] Mavericks Get Concerning Cooper Flagg Injury Update After Historic Night",
+     "[média] [30/12 | Yahoo Sports] Cooper Flagg Concerning Injury: What’s The Best And Worst Case Scenarios on Mavericks Star?",
+     "[média] [29/12 | Yahoo Sports] Kyrie Irving Headlines Dallas Mavericks Injury Report vs. Heat"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Birmingham tem média de 5.4 escanteios em casa e Portsmouth 4.1 fora (ESPN)",
-      "Birmingham marca 2.25 gols por jogo em casa enquanto Portsmouth marca apenas 0.83 fora (ESPN)",
-      "Birmingham está na zona de playoffs e precisa de vitória para avançar (ESPN)"
+      "Mavericks com 4 titulares principais fora (Irving, Washington, Lively II, Howard) – ESPN lesões [alta]",
+      "Rockets têm vantagem de mando e melhor primeiro tempo (60.2 pts vs 55.5 dos Mavericks) – ESPN pontos por quarto [alta]",
+      "Probabilidade de mercado 54.9% → EV ajustado +2.7% – Shin [alta]"
      ],
-     "analise": "Birmingham tem vantagem de mando, gera mais escanteios e gols que Portsmouth, que tem ataque fraco fora. Os dois times têm poucos desfalques importantes, logo o ritmo esperado de jogo favorece menos de 10 escanteios e vitória de Birmingham. A probabilidade de under 9.5 e under 10 está acima da média do mercado, e a vitória de Birmingham tem valor ao ajustar pelos indicadores de ataque/defesa.",
+     "analise": "Os Mavericks chegam sem quatro jogadores titulares, enfraquecendo tanto ataque quanto defesa. Os Rockets, em casa, já apresentam melhor desempenho no primeiro tempo. Esses fatores aumentam a chance de cobertura do spread -12.5 pelos Rockets.",
      "desfalques": {
-      "Birmingham": [
-       "E. Laird",
-       "M. Leonard"
-      ],
-      "Portsmouth": [
-       "C. Ogilvie"
+      "Dallas Mavericks": [
+       "Kyrie Irving",
+       "P.J. Washington",
+       "Dereck Lively II",
+       "Jett Howard"
       ]
      },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "birmingham",
-      "importancia": "media"
+     "desfalques_principais": {
+      "Dallas Mavericks": [
+       "Kyrie Irving"
+      ]
      },
-     "odd_analisada": 1.83,
-     "prob_final": 0.58,
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "dallas mavericks",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.8696,
+     "prob_final": 0.6,
      "veredito": "APOSTAR",
-     "odd_minima": 1.76,
-     "resumo": "Birmingham vitória tem EV +6,1% – aposta recomendada.",
+     "odd_minima": 0.0,
+     "resumo": "Aposta recomendada: Rockets -12.5, EV ~12%, alta confiança",
      "fato_contra": "",
      "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T09:04:12.474895+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Birmingham: E. Laird - Out (Inactive)",
-     "Birmingham: M. Leonard - Out (Achilles Tendon Problems)",
-     "Portsmouth: C. Ogilvie - Out (Jumpers Knee)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Birmingham (últimos 6 jogos): 1.67 gols pró e 1.83 contra por jogo; xG 1.69 pró e 1.67 contra",
-     "Portsmouth (últimos 6 jogos): 1.17 gols pró e 2.00 contra por jogo; xG 1.03 pró e 1.41 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | BBC] Rise in hoarding prompts call for government action from Birmingham campaigners",
-     "[alta] [31/12 | BBC] Pick of the stats: Birmingham City v Portsmouth",
-     "[alta] [31/12 | BBC] Birmingham City v Portsmouth: Championship stats & head-to-head",
-     "[alta] [30/12 | Sky Sports] Birmingham 3-4 Cardiff: Jack Moylan scores hat-trick in thrilling Bluebirds win",
-     "[alta] [29/12 | Sky Sports] Birmingham 3-4 Cardiff - Championship highlights",
-     "[alta] [30/12 | BBC] Millwall 4-2 Portsmouth: Lions stun sloppy Pompey with comeback win",
-     "[alta] [29/12 | BBC] Portsmouth flat destroyed in blaze caused by charging e-bike",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth | Championship highlights",
-     "[alta] [29/12 | Sky Sports] Millwall 4-2 Portsmouth: Jake Cooper and Tairyk Arconte fire Lions to comeback win"
-    ],
-    "contexto_tabela": [
-     "Birmingham: 5º com 39 pts (rodada 24/46) - confortável na zona de vaga (Promotion - Championship (Play Offs: Quarter-finals))",
-     "Portsmouth: 17º com 30 pts (rodada 24/46) - meio de tabela"
-    ],
-    "mando": [
-     "Birmingham City em casa (12 jogos): 2.25 gols feitos e 1.75 sofridos por jogo (no geral 1.75 x 1.25) | saiu atrás 7x: buscou 4 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 50%) | 19% dos gols feitos e 24% dos sofridos depois dos 75' (com acréscimos)",
-     "Portsmouth fora de casa (12 jogos): 0.83 gols feitos e 1.00 sofridos por jogo (no geral 1.21 x 1.33) | saiu atrás 6x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 30% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Elliot Bell (19 jogos na temporada): 20.2 faltas, 4.4 cartões e 2.89 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "Birmingham City em casa, últimos 10 (liga e copas): gols 2.4x1.8, chutes 15.4x13.1, no gol 5.5x4.4, escanteios 5.4x3.3, faltas 10.9x10.5, posse 54%",
-     "Portsmouth fora, últimos 10 (liga e copas): gols 0.6x0.9, chutes 9.9x11.9, no gol 2.1x3.2, escanteios 4.1x4.7, faltas 11.4x10.7, posse 48%"
-    ]
-   },
-   "ev_min_metodos": 0.0173
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "West Brom x Stoke City",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563381",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "West Brom",
-   "fora_time": "Stoke City",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Under 10",
-   "odd": 1.85,
-   "odd_justa": 1.793,
-   "prob": 0.5577,
-   "ev": 0.0281,
-   "stake": 82.6,
-   "stake_pct": 0.0083,
-   "unidades": 0.83,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 10": 2.13,
-     "Under 10": 1.71
-    },
-    "prob_justa": {
-     "Over 10": 0.4423,
-     "Under 10": 0.5577
-    },
-    "melhores": {
-     "Over 10": {
-      "odd": 1.98,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 10": {
-      "odd": 1.85,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "fator_ev": 0.887
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.5577,
-    "p_modelo": null,
-    "p_final": 0.5577,
-    "ev_ajustado": 0.0281,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "West Brom tem 33% de gols após os 70' em casa (BBC)",
-      "Stoke tem 75% de jogos com gol após os 70' fora (BBC)",
-      "Ambas equipes disputam título, aumentando ataque (BBC)"
-     ],
-     "analise": "West Brom em casa e Stoke fora apresentam alta probabilidade de gols tardios e ambos buscam título, favorecendo partidas com muitos gols e poucos escanteios. Não há desfalques relevantes que alterem as probabilidades de mercado.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.85,
-     "prob_final": 0.559,
-     "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Under 10 escanteios tem EV +3,4% – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T12:16:23.691761+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "West Ham: M. Solomon - Out (Inactive)",
-     "West Ham: K. Lamadrid - Out (Jumpers Knee)",
-     "Bristol City: L. Tolaj - Out (Inactive)",
-     "Bristol City: L. McNally - Out (Inactive)",
-     "Bristol City: S. Twine - Out (Inactive)",
-     "Bristol City: G. Yah - Out (Inactive)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "West Brom (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.62 pró e 0.92 contra",
-     "Stoke (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.71 pró e 1.40 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Ollie Bostock: West Bromwich Albion recall defender amid injury crisis",
-     "[alta] [31/12 | BBC] Pick of the stats: West Bromwich Albion v Stoke City",
-     "[alta] [31/12 | BBC] West Bromwich Albion v Stoke City: Championship stats & head-to-head",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
-     "[alta] [29/12 | BBC] Stoke manager Robins reacts after victory at Bristol City",
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Bristol City vs Stoke City: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [30/12 | BBC] Stoke City's rise to second in the Championship at end of 2027 what fans would have taken - Elliott",
-     "[alta] [31/12 | The Guardian] Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
-     "[alta] [30/12 | BBC] Bristol City 0-3 Stoke City - the fans' verdict"
-    ],
-    "contexto_tabela": [
-     "West Brom: 4º com 43 pts (rodada 24/46) - briga pelo título (5 pts do líder)",
-     "Stoke City: 2º com 45 pts (rodada 24/46) - briga pelo título (3 pts do líder)"
-    ],
-    "mando": [
-     "West Bromwich Albion em casa (12 jogos): 1.42 gols feitos e 1.17 sofridos por jogo (no geral 1.42 x 1.08) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 24% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
-     "Stoke City fora de casa (12 jogos): 1.50 gols feitos e 1.50 sofridos por jogo (no geral 1.50 x 1.12) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 17%) | 11% dos gols feitos e 39% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Edward Duckworth (9 jogos na temporada): 20.7 faltas, 3.6 cartões e 2.44 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "West Bromwich Albion em casa, últimos 10 (liga e copas): gols 1.3x1.2, chutes 16.1x9.7, no gol 4.6x3.1, escanteios 6.6x5.0, faltas 11.3x13.2, posse 60%",
-     "Stoke City fora, últimos 10 (liga e copas): gols 1.6x1.1, chutes 11.3x16.3, no gol 5.0x4.3, escanteios 4.4x6.5, faltas 12.9x10.6, posse 47%"
-    ]
-   },
-   "ev_min_metodos": 0.0232
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "West Brom x Stoke City",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1563381",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "West Brom",
-   "fora_time": "Stoke City",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 3",
-   "odd": 3.25,
-   "odd_justa": 3.139,
-   "prob": 0.3185,
-   "ev": 0.028,
-   "stake": 31.07,
-   "stake_pct": 0.0031,
-   "unidades": 0.31,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 3": 2.93,
-     "Under 3": 1.42
-    },
-    "prob_justa": {
-     "Over 3": 0.3185,
-     "Under 3": 0.6815
-    },
-    "melhores": {
-     "Over 3": {
-      "odd": 3.25,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 3": {
-      "odd": 1.37,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "fator_ev": 0.7935
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.3185,
-    "p_modelo": 0.1712,
-    "p_final": 0.2743,
-    "ev_ajustado": -0.086,
-    "selo": "descartada",
-    "parecer": {
-     "fatos_chave": [
-      "West Brom tem 33% de gols após os 70' em casa (BBC)",
-      "Stoke tem 75% de jogos com gol após os 70' fora (BBC)",
-      "Ambas equipes disputam título, aumentando ataque (BBC)"
-     ],
-     "analise": "West Brom em casa e Stoke fora apresentam alta probabilidade de gols tardios e ambos buscam título, favorecendo partidas com muitos gols e poucos escanteios. Não há desfalques relevantes que alterem as probabilidades de mercado.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "",
-      "importancia": "alta"
-     },
-     "odd_analisada": 3.25,
-     "prob_final": 0.274,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "sem valor nesta odd",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T12:16:23.691769+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "West Ham: M. Solomon - Out (Inactive)",
-     "West Ham: K. Lamadrid - Out (Jumpers Knee)",
-     "Bristol City: L. Tolaj - Out (Inactive)",
-     "Bristol City: L. McNally - Out (Inactive)",
-     "Bristol City: S. Twine - Out (Inactive)",
-     "Bristol City: G. Yah - Out (Inactive)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "West Brom (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.62 pró e 0.92 contra",
-     "Stoke (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.71 pró e 1.40 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [31/12 | BBC] Ollie Bostock: West Bromwich Albion recall defender amid injury crisis",
-     "[alta] [31/12 | BBC] Pick of the stats: West Bromwich Albion v Stoke City",
-     "[alta] [31/12 | BBC] West Bromwich Albion v Stoke City: Championship stats & head-to-head",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston North End - fans' verdict",
-     "[alta] [30/12 | BBC] West Brom 0-6 Preston: 'Almost complete performance,' says PNE boss",
-     "[alta] [29/12 | BBC] Stoke manager Robins reacts after victory at Bristol City",
-     "[média] [29/12 | Yahoo Sports] PREVIEW | Bristol City vs Stoke City: team news, lineups, predictions (EFL Championship 29/12)",
-     "[alta] [30/12 | BBC] Stoke City's rise to second in the Championship at end of 2027 what fans would have taken - Elliott",
-     "[alta] [31/12 | The Guardian] Title-chasing Stoke City rule out promotion to WSL2 under billionaire owner",
-     "[alta] [30/12 | BBC] Bristol City 0-3 Stoke City - the fans' verdict"
-    ],
-    "contexto_tabela": [
-     "West Brom: 4º com 43 pts (rodada 24/46) - briga pelo título (5 pts do líder)",
-     "Stoke City: 2º com 45 pts (rodada 24/46) - briga pelo título (3 pts do líder)"
-    ],
-    "mando": [
-     "West Bromwich Albion em casa (12 jogos): 1.42 gols feitos e 1.17 sofridos por jogo (no geral 1.42 x 1.08) | saiu atrás 5x: buscou 3 (virou 2) | gol depois dos 70' em 33% dos jogos (marcou em 25%) | 24% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
-     "Stoke City fora de casa (12 jogos): 1.50 gols feitos e 1.50 sofridos por jogo (no geral 1.50 x 1.12) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 75% dos jogos (marcou em 17%) | 11% dos gols feitos e 39% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Edward Duckworth (9 jogos na temporada): 20.7 faltas, 3.6 cartões e 2.44 gols por jogo (liga: 22.0 / 4.1 / 2.86) - padrão"
-    ],
-    "base_stats": [
-     "West Bromwich Albion em casa, últimos 10 (liga e copas): gols 1.3x1.2, chutes 16.1x9.7, no gol 4.6x3.1, escanteios 6.6x5.0, faltas 11.3x13.2, posse 60%",
-     "Stoke City fora, últimos 10 (liga e copas): gols 1.6x1.1, chutes 11.3x16.3, no gol 5.0x4.3, escanteios 4.4x6.5, faltas 12.9x10.6, posse 47%"
-    ]
-   },
-   "ev_min_metodos": 0.0173
+    "analisado_em": "2027-01-01T15:02:39.344959+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -1267,11 +1474,11 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Burnley tem média de 1.25 gols marcados em casa e 1.50 sofridos (ESPN, alta)",
-      "Sheffield United tem média de 1.42 gols marcados fora e 1.58 sofridos (ESPN, alta)",
-      "Burnley tem 4 jogadores fora (B. Amos, M. Obafemi, S. Sambo, R. Hatate) e Sheffield United tem T. Chong fora (ESPN, alta)"
+      "Médias de gols por jogo baixas (Burnley 1.2/1.5, Sheffield 1.3/1.7) – fonte alta",
+      "xG defensivo elevado (Burnley 2.11 contra, Sheffield 1.18 contra) – fonte alta",
+      "Desfalques de 4 titulares do Burnley e 1 do Sheffield – fonte alta"
      ],
-     "analise": "Burnley luta contra o rebaixamento enquanto Sheffield busca vaga nos playoffs; ambos apresentam baixa produção de gols e pouca incidência de gols após os 75', o que reduz a probabilidade de mais de 3,5 gols. O mercado de mais de 1 gol no primeiro tempo ainda parece subavaliado.",
+     "analise": "Ambas as equipes apresentam baixa produção ofensiva e xG defensivo que indica poucos gols totais. O Burnley tem 4 ausências, mas são jogadores de menor impacto. O Sheffield tem apenas um ausente, também sem grande relevância. O cenário favorece menos de 3,5 gols e menos de 1 gol no primeiro tempo.",
      "desfalques": {
       "Burnley": [
        "B. Amos",
@@ -1287,64 +1494,64 @@
      "peso_elenco": {
       "desfalques": "leve",
       "diferenca_tecnica": "media",
-      "superior": "sheffield united",
+      "superior": "",
       "importancia": "alta"
      },
      "odd_analisada": 3.4,
-     "prob_final": 0.28,
+     "prob_final": 0.25,
      "veredito": "NAO APOSTAR",
      "odd_minima": 0.0,
-     "resumo": "Over 3.5 tem probabilidade ajustada ~28% → EV negativo, sem valor nesta odd",
-     "fato_contra": "Baixa taxa de gols combinada (Burnley 1.25/Sheffield 1.42) e pouca incidência de gols após 75', sem desfalques críticos (ESPN, alta)",
+     "resumo": "Probabilidade de mais de 3,5 gols muito abaixo do mercado; não há valor na odd.",
+     "fato_contra": "Médias de gols baixas (Burnley 1.2/1.5, Sheffield 1.3/1.7) e xG defensivo alto reduzem a probabilidade de >3,5 gols – fonte alta",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T14:16:42.498916+00:00",
+    "analisado_em": "2027-01-01T15:02:59.368590+00:00",
     "com_escalacao": false
    }
   },
   {
    "esporte": "Futebol",
-   "liga": "Championship",
-   "jogo": "Norwich x Lincoln",
-   "inicio": "2027-01-01T15:00:00Z",
-   "casa": "William Hill",
+   "liga": "Liga Saudita",
+   "jogo": "Al-Nassr x Al-Hilal Saudi FC",
+   "inicio": "2027-01-01T16:30:00Z",
+   "casa": "Bet365",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1563377",
-   "sport_key": "soccer_efl_champ",
-   "casa_time": "Norwich",
-   "fora_time": "Lincoln",
+   "evento_id": "k1603122",
+   "sport_key": "soccer_saudi_arabia_pro_league",
+   "casa_time": "Al-Nassr",
+   "fora_time": "Al-Hilal Saudi FC",
    "origem": "coletor",
-   "mercado": "gols_1t",
-   "selecao": "Under 1.5",
-   "odd": 1.57,
-   "odd_justa": 1.535,
-   "prob": 0.6513,
-   "ev": 0.0225,
-   "stake": 98.66,
-   "stake_pct": 0.0099,
-   "unidades": 0.99,
+   "mercado": "spreads",
+   "selecao": "Al-Hilal Saudi FC -1.5",
+   "odd": 3.1,
+   "odd_justa": 3.03,
+   "prob": 0.3301,
+   "ev": 0.0233,
+   "stake": 27.69,
+   "stake_pct": 0.0028,
+   "unidades": 0.28,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 1.5": 2.68,
-     "Under 1.5": 1.48
+     "Al-Nassr +1.5": 1.44,
+     "Al-Hilal Saudi FC -1.5": 2.82
     },
     "fator_ev": 1.0,
     "prob_justa": {
-     "Over 1.5": 0.3487,
-     "Under 1.5": 0.6513
+     "Al-Nassr +1.5": 0.6699,
+     "Al-Hilal Saudi FC -1.5": 0.3301
     },
     "melhores": {
-     "Over 1.5": {
-      "odd": 2.67,
+     "Al-Nassr +1.5": {
+      "odd": 1.44,
       "casa": "Unibet (Kambi)"
      },
-     "Under 1.5": {
-      "odd": 1.57,
+     "Al-Hilal Saudi FC -1.5": {
+      "odd": 3.1,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -1353,82 +1560,64 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0102,
    "analise": {
-    "p_mercado": 0.6513,
+    "p_mercado": 0.3301,
     "p_modelo": null,
-    "p_final": 0.6513,
-    "ev_ajustado": 0.0225,
+    "p_final": 0.3301,
+    "ev_ajustado": 0.0233,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Lincoln City possui média baixa de apenas 0,83 gol marcado como visitante [ESPN]",
-      "Norwich sofre apenas com a ausência isolada de K. McLean, suspenso por cartão vermelho [ESPN]",
-      "Ambas as equipes têm objetivos competitivos cruciais na tabela (playoff x rebaixamento) [ESPN]"
-     ],
-     "analise": "O Norwich chega forte na disputa pelo G-6 e enfrenta um Lincoln com sérias dificuldades ofensivas atuando longe de seus domínios. A tendência é de um primeiro tempo estudado, onde os visitantes tentarão fechar os espaços para segurar a pressão. Com apenas uma ausência pontual no elenco mandante, a linha de Under 1.5 no 1T sustenta valor matemático contra o mercado sharp.",
-     "desfalques": {
-      "Norwich": [
-       "K. McLean"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "norwich",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.57,
-     "prob_final": 0.651,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.57,
-     "resumo": "Valor mantido com EV de +2,2% no Under 1.5 1T diante do ataque inoperante do Lincoln fora de casa.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.8-flash)",
-    "analisado_em": "2027-01-01T12:17:37.105297+00:00",
-    "com_escalacao": false,
+    "fonte": "API-Football (soccer/ksa.1)",
     "ultimos_5": [],
     "tabela": [],
-    "lesoes": [
-     "Norwich: K. McLean - Out (Red Card)"
-    ],
+    "lesoes": [],
     "escalacoes": [],
-    "xg": [
-     "Norwich (últimos 6 jogos): 1.67 gols pró e 1.17 contra por jogo; xG 1.31 pró e 1.67 contra",
-     "Lincoln (últimos 6 jogos): 1.17 gols pró e 1.17 contra por jogo; xG 1.11 pró e 1.13 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [29/12 | BBC] Charlton Athletic manager Nathan Jones reacts after defeat at Norwich",
-     "[alta] [29/12 | BBC] Norwich head coach Tomasson reacts after win against Charlton Athletic",
-     "[alta] [31/12 | BBC] Anthony Musaba: Norwich boss Jon Dahl Tomasson says winger will not leave in January",
-     "[alta] [31/12 | BBC] Norwich City v Lincoln City: Championship stats & head-to-head",
-     "[alta] [31/12 | BBC] Pick of the stats: Norwich City v Lincoln City",
-     "[alta] [31/12 | BBC] Abandoned Lincoln snake 'very lucky to be alive' after rescue",
-     "[alta] [31/12 | The New York Times] See Trump’s Contentious Plan for a Lincoln Memorial Promenade",
-     "[alta] [30/12 | BBC] Burnley 1-0 Lincoln City - the fans' verdict",
-     "[alta] [31/12 | ESPN] Kansas City 88-73 Lincoln (MO) (31 Dec, 2026) Final Score",
-     "[alta] [30/12 | ESPN] Burnley beat Lincoln to end record-breaking 437-day wait for home league win"
-    ],
     "contexto_tabela": [
-     "Norwich: 8º com 36 pts (rodada 24/46) - defendendo a última vaga (Promotion - Championship (Play Offs: Quarter-finals)), 0 pts à frente",
-     "Lincoln: 20º com 22 pts (rodada 24/46) - ameaçado pelo rebaixamento: só 2 pts acima da zona"
+     "Al-Nassr: 2º com 40 pts (rodada 16/34) - briga pelo título (3 pts do líder)",
+     "Al-Hilal Saudi FC: 1º com 43 pts (rodada 16/34) - líder, só 3 pts à frente do 2º"
     ],
     "mando": [
-     "Norwich City em casa (12 jogos): 1.75 gols feitos e 1.33 sofridos por jogo (no geral 1.92 x 1.42) | saiu atrás 9x: buscou 5 (virou 3) | gol depois dos 70' em 42% dos jogos (marcou em 33%) | 10% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)",
-     "Lincoln City fora de casa (12 jogos): 0.83 gols feitos e 1.58 sofridos por jogo (no geral 0.92 x 1.58) | saiu atrás 7x: buscou 0 (virou 0) | gol depois dos 70' em 58% dos jogos (marcou em 8%) | 10% dos gols feitos e 32% dos sofridos depois dos 75' (com acréscimos)"
+     "Al Nassr em casa (8 jogos): 2.38 gols feitos e 0.75 sofridos por jogo (no geral 2.31 x 1.06) | saiu atrás 3x: buscou 3 (virou 3) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 16% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Hilal fora de casa (8 jogos): 3.50 gols feitos e 0.75 sofridos por jogo (no geral 2.81 x 0.75) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 18% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "arbitro": [
-     "Árbitro Anthony Backhouse (11 jogos na temporada): 17.4 faltas, 3.5 cartões e 3.45 gols por jogo (liga: 22.0 / 4.1 / 2.86) - deixa o jogo correr"
-    ],
+    "arbitro": [],
     "base_stats": [
-     "Norwich City em casa, últimos 10 (liga e copas): gols 1.6x1.3, chutes 13.6x11.8, no gol 4.0x3.5, escanteios 5.1x3.9, faltas 12.0x10.6, posse 53%",
-     "Lincoln City fora, últimos 10 (liga e copas): gols 0.8x1.7, chutes 10.8x16.9, no gol 2.7x4.8, escanteios 4.1x7.8, faltas 12.0x11.8, posse 40%"
-    ]
-   },
-   "ev_min_metodos": 0.0114
+     "Al Nassr em casa, últimos 8 (liga e copas): gols 2.38x0.75, chutes 18.1x7.0, no gol 6.8x2.2, escanteios 7.9x3.2, faltas 14.5x9.9, posse 55%",
+     "Al Hilal fora, últimos 8 (liga e copas): gols 3.5x0.75, chutes 23.0x10.1, no gol 9.0x3.5, escanteios 7.6x3.1, faltas 11.0x9.9, posse 59%"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ge] Ao vivo: Al-Nassr x Al-Hilal | Rodada 17 | Campeonato Saudita",
+     "[média] [28/12 | Record] João Félix eleito melhor jogador do Médio Oriente: «Adoro a cidade e o Al Nassr»"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Al-Hilal tem média de 3.5 gols marcados por jogo fora de casa, superior ao Al-Nassr (2.38) – alta confiança",
+      "Ambos os times marcam frequentemente após os 75' (Al-Nassr 16% dos gols, Al-Hilal 33% dos gols sofridos) – alta confiança",
+      "Disputa pelo título: Al-Hilal lidera, Al-Nassr a 3 pontos, ambos altamente motivados – alta confiança"
+     ],
+     "analise": "Al-Hilal chega como favorito, mas joga fora de casa contra um Al-Nassr que tem forte desempenho em casa. As estatísticas mostram alta produção ofensiva de ambos, especialmente nos minutos finais. A luta pelo título eleva a intensidade de ambos os lados.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "grande",
+      "superior": "al-hilal",
+      "importancia": "alta"
+     },
+     "odd_analisada": 3.1,
+     "prob_final": 0.33,
+     "veredito": "APOSTAR",
+     "odd_minima": 3.09,
+     "resumo": "Aposta aprovada: Al-Hilal -1.5 @ 3.1 (EV +2.3%).",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-01T15:01:24.807532+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -1529,11 +1718,11 @@
     ],
     "parecer": {
      "fatos_chave": [
-      "Burnley tem média de 1.25 gols marcados em casa e 1.50 sofridos (ESPN, alta)",
-      "Sheffield United tem média de 1.42 gols marcados fora e 1.58 sofridos (ESPN, alta)",
-      "Burnley tem 4 jogadores fora (B. Amos, M. Obafemi, S. Sambo, R. Hatate) e Sheffield United tem T. Chong fora (ESPN, alta)"
+      "Médias de gols por jogo baixas (Burnley 1.2/1.5, Sheffield 1.3/1.7) – fonte alta",
+      "xG defensivo elevado (Burnley 2.11 contra, Sheffield 1.18 contra) – fonte alta",
+      "Desfalques de 4 titulares do Burnley e 1 do Sheffield – fonte alta"
      ],
-     "analise": "Burnley luta contra o rebaixamento enquanto Sheffield busca vaga nos playoffs; ambos apresentam baixa produção de gols e pouca incidência de gols após os 75', o que reduz a probabilidade de mais de 3,5 gols. O mercado de mais de 1 gol no primeiro tempo ainda parece subavaliado.",
+     "analise": "Ambas as equipes apresentam baixa produção ofensiva e xG defensivo que indica poucos gols totais. O Burnley tem 4 ausências, mas são jogadores de menor impacto. O Sheffield tem apenas um ausente, também sem grande relevância. O cenário favorece menos de 3,5 gols e menos de 1 gol no primeiro tempo.",
      "desfalques": {
       "Burnley": [
        "B. Amos",
@@ -1549,19 +1738,19 @@
      "peso_elenco": {
       "desfalques": "leve",
       "diferenca_tecnica": "media",
-      "superior": "sheffield united",
+      "superior": "",
       "importancia": "alta"
      },
      "odd_analisada": 1.9,
-     "prob_final": 0.543,
-     "veredito": "APOSTAR",
+     "prob_final": 0.45,
+     "veredito": "NAO APOSTAR",
      "odd_minima": 0.0,
-     "resumo": "Over 1 no 1º tempo apresenta EV +3% e vale a aposta",
-     "fato_contra": "",
+     "resumo": "Mesmo com odd de 1,9, a chance real de mais de 1 gol no primeiro tempo está abaixo do esperado; sem valor.",
+     "fato_contra": "Baixa tendência de gols no primeiro tempo (menos de 17% dos gols ocorrem após 70') e médias de gols por jogo baixas reduzem a chance de >1 gol no 1º tempo – fonte alta",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T14:16:42.498931+00:00",
+    "analisado_em": "2027-01-01T15:02:59.368604+00:00",
     "com_escalacao": false
    }
   }
@@ -1570,10 +1759,10 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2027-01-01T14:15:56.038861+00:00",
-  "revisao": true,
-  "analisadas": 12,
-  "confirmadas": 10,
-  "descartadas": 2
+  "rodou": "2027-01-01T15:00:51.854137+00:00",
+  "revisao": false,
+  "analisadas": 15,
+  "confirmadas": 15,
+  "descartadas": 0
  }
 }
