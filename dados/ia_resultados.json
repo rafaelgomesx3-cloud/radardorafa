@@ -1550,5 +1550,17 @@
  "[[\"2027-01-01\", \"nas\", \"hil\"], \"spreads\", \"Al-Hilal Saudi FC -1.5\"]": {
   "placar": "0 x 1",
   "resultado": "perdeu"
+ },
+ "[[\"2027-01-01\", \"bur\", \"she\"], \"escanteios\", \"Under 8.5\"]": {
+  "placar": "4 x 2 | escanteios: 11",
+  "resultado": "perdeu"
+ },
+ "[[\"2027-01-01\", \"bur\", \"she\"], \"totals\", \"Over 3.5\"]": {
+  "placar": "4 x 2",
+  "resultado": "ganhou"
+ },
+ "[[\"2027-01-01\", \"bur\", \"she\"], \"gols_1t\", \"Over 1\"]": {
+  "placar": "4 x 2 | 1t: 0 x 2",
+  "resultado": "ganhou"
  }
 }
