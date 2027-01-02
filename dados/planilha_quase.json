@@ -52094,5 +52094,61 @@
    ]
   },
   "filtro": "over limite pela pressão, sem Pinnacle (teste)"
+ },
+ {
+  "detectada": "2027-01-02T16:20:17.360413+00:00",
+  "inicio": "2027-01-02T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premiership (Escócia)",
+  "sport_key": "soccer_spl",
+  "evento_id": "k1556756",
+  "jogo": "Heart Of Midlothian x Kilmarnock",
+  "casa_time": "Heart Of Midlothian",
+  "fora_time": "Kilmarnock",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "bet365",
+  "odd": 3.0,
+  "odd_justa": 2.959,
+  "ev": 0.014,
+  "stake": 17.5,
+  "stake_pct": 0.0018,
+  "minuto": 63,
+  "placar_alerta": "1 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Heart Of Midlothian: 3 chutes, 1 no gol, 2 escanteios | Kilmarnock: 1 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 4.0,
+   "gol": 1.0,
+   "cantos": 3.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    61.7,
+    38.3
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    3.0,
+    1.0
+   ],
+   "posse_jogo": [
+    67.0,
+    33.0
+   ]
+  },
+  "over25_pre": 0.6736,
+  "chance_propria": 0.3625,
+  "odd_under": 1.375,
+  "filtro": "over à frente com valor de 0 a 3% (teste)"
  }
 ]
