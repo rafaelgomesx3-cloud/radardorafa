@@ -92,10 +92,10 @@ class Janela(unittest.TestCase):
             self.K["gols"][2.5] = {}
             self.assertEqual(r(), [])                                                          # sem odd da casa, nada
             self.K["gols"][2.5] = {"Over": 2.2, "Under": 1.65}
-            plan[:] = [dict(x) for _ in range(4)]
+            plan[:] = [dict(x) for _ in range(REAL["janela_max_abertas"])]
             av = []
             with mock.patch.object(aovivo, "quase") as q:
-                self.assertEqual((r(av), av, q.call_count), ([], [], 1))                       # 4 abertos: não dispara, só anota
+                self.assertEqual((r(av), av, q.call_count), ([], [], 1))                       # no limite de abertos: não dispara, só anota
             plan.pop()
             self.assertEqual(len(r(av)), 1)                                                    # abriu vaga: sai
 
@@ -127,6 +127,22 @@ class Janela(unittest.TestCase):
             self.assertEqual(r(**j, odds=(2.4, 3.0)), 0)
             self.assertEqual(r(**j, odds=fav, liga="Liga Saudita") if j is arsenal else 0, 0)   # liga sem ajuste: a de antes
 
+    def test_o_metodo_vem_primeiro(self):
+        """Usuário, 02/01/2027: "jamais esquecer o método". Times e campeonato só mudam a odd mínima: fora do método nada sai, nem com a odd boa."""
+        def r(**k):
+            self.K["gols"] = {x + .5: {"Over": 1.9, "Under": 1.95} for x in range(5)}
+            s = []
+            def f(c, d, fav, a):
+                fav["x"]["over25"] = .7343
+                aovivo._janela_limite(c, d, fav, a, s)
+            self.rodar(cfg=REAL, f=f, **{"mom": FORTE, "minuto": 76, "odds": (1.26, 10.59), **k})
+            return len(s)
+        for placar in ((1, 1), (1, 0)):                                                        # favorito empatando e ganhando
+            self.assertEqual(r(placar=placar), 1, placar)
+            for k in ({"mom": FRIO}, {"mom": None}, {"mom": dict(FORTE, verm_c=1)}, {"mom": dict(FORTE, verm_f=1)}, {"minuto": 69}, {"minuto": 81}):
+                self.assertEqual(r(placar=placar, **k), 0, (placar, k))
+        self.assertEqual(r(placar=(3, 0)), 0)                                                  # 3 gols de diferença
+
     def test_um_por_tempo(self):
         av = []
         self.assertEqual([self.rodar(av=av), self.rodar(av=av), self.rodar(av=av, placar=(2, 1), minuto=78)], [1, 0, 0])
@@ -157,10 +173,10 @@ class Janela(unittest.TestCase):
         self.assertIn("Odd lida agora: 2.20", self.msgs[-1][1])
 
     def test_limite_de_capital(self):
-        for i in range(5):
+        for i in range(REAL["janela_max_abertas"] + 1):
             self.assertEqual(self.rodar(id_=100 + i), 1)                                       # o aviso segue saindo
-        self.assertEqual(["só acompanhe" in m for _, m in self.msgs], [False] * 4 + [True])
-        self.assertEqual([p["capital_cheio"] for p in sem_preco.ler()], [False] * 4 + [True])
+        self.assertEqual(["só acompanhe" in m for _, m in self.msgs], [False] * REAL["janela_max_abertas"] + [True])
+        self.assertEqual([p["capital_cheio"] for p in sem_preco.ler()], [False] * REAL["janela_max_abertas"] + [True])
 
     def test_quando_nao_avisa(self):
         for k in ({"minuto": 69}, {"minuto": 81}, {"minuto": 14}, {"minuto": 34}, {"placar": (3, 0)}, {"mom": None}, {"mom": dict(FORTE, verm_c=1)}, {"mom": FRIO, "liga": "Bundesliga"}, {"av": ["7|gols|Over|1-1"]}, {"cfg": dict(CFG, janela_limite=False)}):

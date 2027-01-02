@@ -1813,7 +1813,7 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
     FILTRO (pedido do usuário, 28/12/2026: "muita exposição de capital, mas não perder oportunidades"): só avisa quando a odd lida está a até 12% da mínima
     (janela_folga); longe disso não há oportunidade, e o jogo é olhado de novo a cada volta. Medido na Unibet (backtest/janela_filtro.py, 831 jogos): de 928
     avisos para 72, sem perder nenhuma vez em que a odd chegou. Quem entrasse já no aviso, sem esperar a odd, perderia 10 a 14%. Sem odd na fonte, não
-    avisa (futebol_sem_odd). Capital: até 0,5% por janela e 4 janelas em 45 min; da 5ª em diante, só acompanhar."""
+    avisa (futebol_sem_odd). Capital: até 0,5% por janela e 6 janelas em 45 min (janela_max_abertas; eram 4 até 02/01/2027); daí em diante, só anota."""
     n = 0
     aviso, metodo = cfg.get("janela_limite", True), cfg.get("over_limite_metodo", False) and saida is not None
     if not coletor._novas() or not (aviso or metodo):
@@ -2029,7 +2029,7 @@ def _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, propria, agora
     reg.update({k: base[k] for k in ("contexto_over", "campeonato_over") if k in base}, stake=round(cfg["banca"] * pct, 2), stake_pct=pct,
                limite_metodo=True, idade_justa=None, sem_pinnacle=True, ev_pinnacle=None, chance_propria=round(propria, 4))
     if abertos >= cfg.get("janela_max_abertas", 4):   # não dispara "só acompanhe" (usuário, 29/12/2026): só anota; se abrir vaga, ainda pode sair
-        quase(avisados, f"{e['event']['id']}|limite_metodo|{gc}-{gf}", reg, "over limite do 2º tempo: já havia 4 abertos em 45 min")
+        quase(avisados, f"{e['event']['id']}|limite_metodo|{gc}-{gf}", reg, f"over limite do 2º tempo: já havia {cfg.get('janela_max_abertas', 4)} abertos em 45 min")
         return None
     k = revisao.rever(_ler(PLAN_AV, []), "limite_metodo", "Over limite do 2º tempo")
     if k:

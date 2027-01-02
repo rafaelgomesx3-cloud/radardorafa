@@ -288,7 +288,7 @@ class Vivo(unittest.TestCase):
 
     def test_quinto_aviso_so_acompanha(self):
         cl.lances_api(7, LANCES)
-        sem_preco._salvar([{"evento_id": str(i), "mercado": "totals", "tipo": "Over limite", "resultado": "pendente", "detectada": AGORA.isoformat()} for i in range(4)])
+        sem_preco._salvar([{"evento_id": str(i), "mercado": "totals", "tipo": "Over limite", "resultado": "pendente", "detectada": AGORA.isoformat()} for i in range(COM_AVISO["janela_max_abertas"])])
         cl.avisar_antes(COM_AVISO, V, {"escanteios_1t": {5.5: {"Over": max(1.57, 1.05 / cl.chance(V, "1T", None)[0]) * .95}}}, None)
         self.assertIn("só acompanhe este", self.enviados[0])
 
