@@ -1179,6 +1179,7 @@ def checar(cfg, fav, avisados):
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
     _guardar_teste_valor(reais[0])
     _anotar_gols(cfg, d, fav, reais[0])
+    _fav_perdendo(cfg, d, fav, reais[0])
     barradas.FILA += [x[0] for x in sombra[1]]
     barradas.CANDS += [x for x in sombra[1] if x[0]["tipo"] != linha_baixa.TIPO]  # a Pinnacle não tem essa linha: não gasta crédito
     cantos_movi.rodar(cfg, d.get("events", []), _liga_de, HIST)  # estatísticas de cantos da bet365: só anota, em paralelo
@@ -1537,7 +1538,8 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             minimo = cfg.get("odd_propria_ev", 0.03) if meio else cfg.get("sem_pinnacle_ev", 0.05)
             k = kambi_totais_ao_vivo(ev["id"])["gols"].get(linha) or {}
             odd = k.get("Over", 0)
-            if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
+            piso = (minuto >= cfg.get("quente_minuto_max", 70) and linha == gols + 0.5 and _minima_fav(cfg, mom, atras, lado, igual, gc, gf)) or cfg.get("aovivo_odd_minima", 1.5)
+            if len(k) != 2 or not piso <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
                 continue
             fator = gols_da_liga(cfg, liga) if na_frente(cfg, minuto, gols, linha) else 1
             p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(int(linha + 0.5) - gols, minuto, o25, fator=fator)
@@ -1782,6 +1784,13 @@ def odd_de_entrada(p, minimo=.03, margem=1.08):
     return 9.0
 
 
+def _minima_fav(cfg, mom, atras, lado, igual, gc, gf):
+    """Odd mínima fixa do over limite do 2º tempo com o favorito perdendo (usuário, 02/01/2027: 1,61), no lugar da que sobe por minuto; None nos outros jogos.
+    Em 725 jogos, odd real (nba-calibragem/limite161.py): favorito perdendo bet365 61 ap -0,8 un, Unibet 72 +0,2, Pinnacle 77 +3,9; nos outros jogos a fixa
+    perderia 22 a 28 un, e por isso ficam com a de antes."""
+    return cfg.get("limite_fav_odd_minima") if favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf) else None
+
+
 def _janela_limite(cfg, d, fav, avisados, saida=None):
     """Aviso de JANELA de over limite (aprovado pelo usuário em 28/12/2026: é o mercado preferido dele, e a odd de valor quase não aparece na hora).
     O jogo está na faixa (15-33' ou 70-80') com pressão ou contexto: sai a odd mínima, sem valor confirmado; a pessoa espera o preço. Só no modelo de 30/12.
@@ -1840,7 +1849,8 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
         camp = prioridade.campeonato_over(reg)
         agora = (kambi_totais_ao_vivo(ev["id"]).get("gols_1t" if t1 else "gols") or {}).get(linha) or {}
         lida, folga = agora.get("Over", 0), cfg.get("janela_folga", 0.12)
-        if lida and not 1 - folga <= lida / minima <= 1 + folga:
+        fixa = None if t1 or not metodo else _minima_fav(cfg, mom, atras, lado, igual, gc, gf)
+        if lida and not (fixa or minima * (1 - folga)) <= lida <= minima * (1 + folga):
             continue                       # longe da mínima (ou alta demais: preço velho); olha de novo na próxima volta
         if not lida and not (cfg.get("futebol_sem_odd", False) and (reg.get("contexto_over") == 1 or (forte and camp))):
             continue                       # sem odd da casa não há alerta (usuário, 29/12/2026); se ela chegar, sai na próxima volta
@@ -1852,7 +1862,7 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
             reg["campeonato_over"] = camp
             extra.append((f"🔥 Campeonato de muitos gols nesta faixa ({camp}º da lista)", False))
         if metodo and not t1:
-            al = _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, p, agora, minima * (1 - folga), reg, extra, avisados)
+            al = _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, p, agora, fixa or minima * (1 - folga), reg, extra, avisados)
             if al:
                 _criterio([al], bool(lado and not igual and atras in (None, lado)))
                 avisados += [marca, chave]     # um por jogo no 2º tempo, e o alerta com valor não repete a mesma aposta
@@ -1872,6 +1882,54 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
                   (f"🧮 Nossa chance: {p:.0%} (odd justa {1 / p:.2f}).{mais}" + (f" Odd lida agora: {lida:.2f}." if lida else " Sem odd na fonte: confira na sua casa."), False),
                   (f"📌 {_motivo_mom(mom, 'Over')}", False), *extra, (capital, False), ("⚠️ Abaixo da odd mínima, não entre: é aviso, não é aposta recomendada", False)], push=3))
     return n
+
+
+FAV_1X2 = "favorito perdendo: vitória ou empate (teste silencioso)"
+_FAV_LIDO = {}     # (jogo, placar) -> [relógio da última consulta à Pinnacle, quantas]
+
+
+def _fav_perdendo(cfg, d, fav, avisados):
+    """TESTE SILENCIOSO (usuário, 02/01/2027, depois de Liverpool x Coventry): vitória ou empate do favorito que perde por 1 ou 2, dos 10 aos 75', sem expulsão.
+    Odd da casa (API-Football, só a resposta que as regras já leram) contra a Pinnacle de agora (PinnRadar). NUNCA ALERTA: com 3 a 15% de valor vai para as quase
+    entradas; toda leitura vai para o repositório privado (fav_1x2). Em 124 jogos não houve lucro provado (backtest/favorito_perdendo_1x2.py).
+    Cota: 3 consultas por jogo e placar, com 8 minutos entre elas, e para em pinnradar.TETO_FAV. Desligar: "fav_1x2_teste": false."""
+    if not cfg.get("fav_1x2_teste", False) or not coletor._novas():
+        return
+    for e in d.get("events", []):
+        try:
+            ev, live = e.get("event", {}), e.get("liveData") or {}
+            liga, relogio, placar = _liga_de(ev), live.get("matchClock") or {}, live.get("score") or {}
+            minuto = relogio.get("minute")
+            if not liga or minuto is None or relogio.get("running") is False or not cfg.get("aovivo_minuto_min", 10) <= minuto <= cfg.get("aovivo_minuto_max", 75):
+                continue
+            gc, gf, casa, fora = int(placar.get("home")), int(placar.get("away")), ev.get("homeName"), ev.get("awayName")
+            atras, pre = "casa" if gc < gf else "fora" if gf < gc else None, _odds_pre(fav, casa, fora)
+            if not atras or not pre:
+                continue
+            mom = momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
+            lado, odd_pre, igual = lado_favorito(cfg, pre, gc, gf, SPORT.get(liga, ""), casa, fora)
+            k, agora = (ev["id"], gc, gf), time.monotonic()
+            antes = _FAV_LIDO.get(k) or [-1e9, 0]
+            if not favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf) or antes[1] >= 3 or agora - antes[0] < 480:
+                continue
+            odds = coletor._novas().resultado_guardado(ev["id"], gol_odd.VALE)
+            if not odds:
+                continue
+            _FAV_LIDO[k] = [agora, antes[1] + 1]
+            time_, s = (casa, "home") if lado == "casa" else (fora, "away")
+            justa = pinnradar.resultado_vivo({"casa_time": casa, "fora_time": fora, "inicio": ev["start"], "mercado": "h2h", "placar_alerta": f"{gc} x {gf}"})
+            pressao, ruim = momento_ok(mom, "favorito", None, lado), isinstance(justa, str)
+            gol_odd.gravar({"id": ev["id"], "liga": SPORT.get(liga, ""), "jogo": f"{casa} x {fora}", "min": minuto, "placar": [gc, gf], "favorito": lado, "odd_pre": odd_pre, "odds": odds,
+                            "pinnacle": None if ruim else {x: round(v, 4) for x, v in justa.items()}, "motivo": justa if ruim else None, "pressao": bool(pressao)}, pasta="fav_1x2")
+            if ruim:
+                continue
+            for x, sel in ((s, time_), ("draw", "Draw")):
+                valor = justa[x] * odds[x] - 1
+                if cfg.get("aovivo_ev_minimo", 0.03) <= valor <= cfg.get("ev_maximo", 0.15) and odds[x] >= cfg.get("aovivo_odd_minima", 1.5):
+                    reg = _linha(cfg, e, liga, "Favorito perdendo", "h2h", sel, odds[x], justa[x], valor, minuto, gc, gf, mom)
+                    quase(avisados, f"{ev['id']}|fav1x2|{x}|{gc}-{gf}", dict(reg, com_pressao=bool(pressao)), FAV_1X2)
+        except Exception as ex:             # um teste nunca derruba os alertas
+            print(f"favorito perdendo (teste): {type(ex).__name__}", flush=True)
 
 
 def _anotar_frente(cfg, ev, liga, minuto, gc, gf, fav, avisados):
@@ -1924,6 +1982,8 @@ def _anotar_gols(cfg, d, fav, avisados):
             p = favorito_atras_preco(cfg, chance_mais(1, minuto, o25), atras, lado, igual) if o25 else None
             piso, folga = cfg.get("aovivo_odd_minima", 1.5), cfg.get("janela_folga", 0.12)
             minima = max(piso, odd_de_entrada(p, cfg.get("odd_propria_ev", 0.03))) if p else None
+            fixa = _minima_fav(cfg, mom, atras, lado, igual, gc, gf)
+            menor = (fixa or round(max(piso, minima * (1 - folga)), 3)) if minima else None
             try:
                 gols = (_K_VOLTA.get(ev["id"]) or _totais_da_resposta(coletor._novas().gols_guardados(ev["id"], gol_odd.VALE)))["gols"]
             except coletor.EmDescanso:
@@ -1934,10 +1994,10 @@ def _anotar_gols(cfg, d, fav, avisados):
             pressao = bool(mom and (intensidade_forte(cfg, mom) or momento_ok(mom, "gols", "Over")))
             gol_odd.gravar({"id": ev["id"], "liga": SPORT.get(liga, ""), "jogo": f"{casa} x {fora}", "min": minuto, "placar": [gc, gf], "linha": gc + gf + 0.5,
                             "odd": odd, "under": agora.get("Under"), "linhas": {f"{l:g}": [x.get("Over"), x.get("Under")] for l, x in sorted(gols.items())},
-                            "chance": round(p, 4) if p else None, "gols_liga": gols_da_liga(cfg, liga), "minima": minima, "menor": round(max(piso, minima * (1 - folga)), 3) if minima else None,
+                            "chance": round(p, 4) if p else None, "gols_liga": gols_da_liga(cfg, liga), "minima": minima, "menor": menor,
                             "pressao": _pressao(mom), "minutos": mom["minutos"] if mom else None, "favorito_atras": bool(atras and atras == lado and not igual),
                             "motivo": gol_odd.motivo(alertou, abs(gc - gf), mom, o25, pressao, favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf), odd, minima, folga,
-                                                     piso, cfg.get("odd_maxima", 3.5))})
+                                                     piso, cfg.get("odd_maxima", 3.5), fixa)})
         except Exception as ex:  # sem detalhes: o log é público, e a anotação nunca derruba o monitor
             print(f"anotação da odd de gol: {type(ex).__name__}", flush=True)
 

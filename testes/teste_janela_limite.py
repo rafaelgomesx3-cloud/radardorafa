@@ -99,6 +99,18 @@ class Janela(unittest.TestCase):
             plan.pop()
             self.assertEqual(len(r(av)), 1)                                                    # abriu vaga: sai
 
+    def test_favorito_perdendo_minima_fixa(self):
+        """02/01/2027: 1,61 fixa no over limite do 2º tempo com o favorito perdendo; nos outros jogos a mínima segue subindo."""
+        def r(odd, **k):
+            self.K["gols"][1.5], s = {"Over": odd, "Under": 2.1}, []
+            self.rodar(cfg=REAL, f=lambda c, d, f, a: aovivo._janela_limite(c, d, f, a, s), **{"mom": FRIO, "placar": (0, 1), "odds": (1.5, 6.0), **k})
+            return s
+        for minuto in (70, 75, 80):
+            self.assertEqual([len(r(o, minuto=minuto)) for o in (1.60, 1.61)], [0, 1], minuto)
+        self.assertIn("mín 1.61", "\n".join(a for a, _ in r(1.7, minuto=78)[0][1]))
+        self.assertEqual(r(1.70, mom=FORTE, placar=(1, 0), minuto=78), [])                     # favorito ganhando: a que sobe
+        self.assertEqual(r(1.70, mom=FORTE, odds=(2.4, 3.0), minuto=78), [])                   # sem favorito: a que sobe
+
     def test_um_por_tempo(self):
         av = []
         self.assertEqual([self.rodar(av=av), self.rodar(av=av), self.rodar(av=av, placar=(2, 1), minuto=78)], [1, 0, 0])

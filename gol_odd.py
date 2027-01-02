@@ -15,7 +15,7 @@ def ligada():
     return bool(os.environ.get("LINHAS_PASTA"))
 
 
-def motivo(alertou, dif, mom, over25, pressao, favorito, odd, minima, folga, piso=1.5, teto=3.5):
+def motivo(alertou, dif, mom, over25, pressao, favorito, odd, minima, folga, piso=1.5, teto=3.5, fixa=None):
     """O primeiro filtro da regra (aovivo._janela_limite) que segura o alerta, na mesma ordem dela."""
     if alertou:
         return "já alertou"
@@ -31,7 +31,7 @@ def motivo(alertou, dif, mom, over25, pressao, favorito, odd, minima, folga, pis
         return "pressão"
     if not odd:
         return "sem odd na fonte"
-    if odd < max(piso, minima * (1 - folga)):
+    if odd < (fixa or max(piso, minima * (1 - folga))):
         return "odd baixa"
     if odd > min(teto, minima * (1 + folga)):
         return "odd alta demais"
@@ -63,12 +63,12 @@ def motivo_frente(alertou, gc, gf, mom, over25, pressao, odd, valor, valor_sem_l
 
 def gravar(reg, agora=None, pasta="gols_70_80"):
     """Uma linha por jogo sempre que minuto, placar, odd ou motivo muda."""
-    if not ligada() or _ULT.get(reg["id"]) == reg:
+    if not ligada() or _ULT.get((pasta, reg["id"])) == reg:
         return 0
     agora = agora or datetime.now(timezone.utc)
     arq = Path(os.environ["LINHAS_PASTA"]) / pasta / f"{agora - timedelta(hours=3):%Y-%m-%d}" / f"{os.environ.get('GITHUB_RUN_ID') or 'local'}.jsonl"
     arq.parent.mkdir(parents=True, exist_ok=True)
     with arq.open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps({"t": f"{agora:%Y-%m-%dT%H:%M:%SZ}", **reg}, ensure_ascii=False, separators=(",", ":")) + "\n")
-    _ULT[reg["id"]] = dict(reg)
+    _ULT[pasta, reg["id"]] = dict(reg)
     return 1

@@ -178,6 +178,14 @@ def gols_guardados(i, vale, pedir=True):
             ponte.CANTOS[i] = antes
 
 
+def resultado_guardado(i, vale):
+    """Vitória, empate e derrota ao vivo de um jogo na resposta já lida há até `vale` segundos. Nunca consulta."""
+    c = _COPIA.get(("odds ao vivo",))
+    r = c[1] if c and time.monotonic() - c[0] < vale else []
+    x = next((x for x in r if x["fixture"]["id"] == i), None)
+    return ponte.resultado_futebol(x, _placar(i)) if x else {}
+
+
 def _placar(i):
     f = next((f for f in _COPIA.get(("ao vivo",), (0, []))[1] if f["fixture"]["id"] == i), None)
     return f and (f["goals"]["home"], f["goals"]["away"])

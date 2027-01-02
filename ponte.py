@@ -134,6 +134,17 @@ def _cantos(x):
     return g
 
 
+def resultado_futebol(x, placar=None):
+    """Vitória, empate e derrota (tempo normal) de um item de /odds/live: {"home", "draw", "away"}, ou {} sem os três abertos. Mesmas travas de odds_futebol."""
+    st = x.get("status") or {}
+    dela = tuple((x.get("teams") or {}).get(k, {}).get("goals") for k in ("home", "away"))
+    if (placar and None not in dela and dela != placar) or st.get("stopped") or st.get("blocked") or st.get("finished"):
+        return {}
+    m = next((m for m in x.get("odds") or [] if m.get("name") == "Fulltime Result"), {})
+    o = {str(v.get("value")).lower(): _num(v.get("odd")) for v in m.get("values") or [] if not v.get("suspended")}
+    return {k: o[k] for k in ("home", "draw", "away")} if all((o.get(k) or 0) > 1 for k in ("home", "draw", "away")) else {}
+
+
 def odds_futebol(x, placar=None):
     """Um item de /odds/live -> {"betOffers": [...]} da Kambi. Só linhas ,5 abertas com os dois lados; jogo parado ou bloqueado: nada."""
     st, i, por = x.get("status") or {}, x["fixture"]["id"], {}

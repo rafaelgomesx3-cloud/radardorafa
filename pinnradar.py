@@ -23,6 +23,7 @@ ESPORTE = {"Futebol": 1, "Basquete": 3}
 VIVO, PRAZO_VIVO = "https://pinnradar.com/kit/v1/markets?event_type=live&sport_id=1", 3      # o alerta espera por ela no máximo isto (segundos)
 TETO_VIVO, SERVE, VELHA_VIVO = 80, 15, 20 * 1000     # consultas por dia; segundos em que a mesma resposta serve aos alertas da volta; ms
 _VIVO = [-1e9, None]                 # (relógio, jogos) da última resposta ao vivo
+TETO_FAV = 50                        # o teste silencioso do favorito perdendo só consulta até aqui
 TETO, TETO_ALERTA = 95, 60           # consultas por dia (UTC): no total; a partir daqui só o fechamento consulta
 JANELA_FECH = 6                      # minutos antes do jogo: o monitor passa a cada 5
 JANELA_ALERTA, TENTATIVAS = 25, 2    # minutos depois de a aposta entrar; consultas por aposta
@@ -163,8 +164,8 @@ def no_alerta(pendentes, agora):
     return sum(bot.chave_fech(p) in med for p in novas)
 
 
-def _gols_vivo(linha, jogos):
-    """(odd do Over, odd do Under) da Pinnacle para este alerta de gols, ou o motivo de não servir."""
+def _jogo_vivo(linha, jogos):
+    """O período (1º tempo ou jogo inteiro) deste jogo na Pinnacle ao vivo, com o placar conferido, ou o motivo de não servir."""
     from analista import casar
     perto = lambda e: abs((_hora(e["starts"]) - _hora(linha["inicio"])).total_seconds()) <= 5400
     # os escanteios e cartões vêm como jogos à parte, com o nome do time seguido de "(Corners)" ou "(Bookings)"
@@ -179,7 +180,28 @@ def _gols_vivo(linha, jogos):
         return "placar diferente"            # um dos dois está atrasado: a comparação enganaria
     if p.get("status") != "open":
         return "mercado fechado"
-    return next(((v["over"], v["under"]) for v in (p.get("totals") or {}).values() if v.get("points") == float(linha["selecao"].split()[-1]) and v.get("over") and v.get("under")), "sem a linha")
+    return p
+
+
+def _gols_vivo(linha, jogos):
+    """(odd do Over, odd do Under) da Pinnacle para este alerta de gols, ou o motivo de não servir."""
+    p = _jogo_vivo(linha, jogos)
+    return p if isinstance(p, str) else next(((v["over"], v["under"]) for v in (p.get("totals") or {}).values() if v.get("points") == float(linha["selecao"].split()[-1]) and v.get("over") and v.get("under")), "sem a linha")
+
+
+def resultado_vivo(linha):
+    """{"home", "draw", "away"}: chance de cada resultado pela Pinnacle ao vivo, ou o motivo de não servir (teste silencioso do favorito perdendo, 02/01/2027).
+    Para em TETO_FAV: o resto do dia fica para o fechamento e para os alertas de gols. A resposta serve às duas medidas por SERVE segundos."""
+    if time.monotonic() - _VIVO[0] > SERVE:
+        _VIVO[1] = consultar("Futebol", TETO_FAV, vivo=True)
+        _VIVO[0] = time.monotonic() if _VIVO[1] is not None else -1e9      # no teto do teste, o alerta de gols ainda pode consultar
+    if _VIVO[1] is None:
+        return "sem resposta"
+    p = _jogo_vivo(linha, _VIVO[1])
+    if isinstance(p, str):
+        return p
+    o = {k: (p.get("money_line") or {}).get(k) for k in ("home", "draw", "away")}
+    return coletor._shin(o) if all(o.values()) else "sem a linha"
 
 
 def confirma_gols(cfg, linha, linhas):
