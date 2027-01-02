@@ -52203,5 +52203,58 @@
    ]
   },
   "filtro": "over limite pela pressão, sem Pinnacle (teste)"
+ },
+ {
+  "detectada": "2027-01-02T16:37:57.014118+00:00",
+  "inicio": "2027-01-02T15:15:00Z",
+  "esporte": "Futebol",
+  "liga": "La Liga",
+  "sport_key": "soccer_spain_la_liga",
+  "evento_id": "k1570506",
+  "jogo": "Levante x Valencia",
+  "casa_time": "Levante",
+  "fora_time": "Valencia",
+  "tipo": "Trocação",
+  "mercado": "totals",
+  "selecao": "Over 0.5",
+  "casa": "bet365",
+  "odd": 1.8,
+  "odd_justa": 1.706,
+  "ev": 0.0553,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 64,
+  "placar_alerta": "0 x 0",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Levante: 2 chutes, 1 no gol, 0 escanteios | Valencia: 1 chutes, 0 no gol, 0 escanteios",
+  "pressao": {
+   "chutes": 3.0,
+   "gol": 1.0,
+   "cantos": 0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    89.8,
+    10.2
+   ],
+   "gol": [
+    1.0,
+    0
+   ],
+   "chutes": [
+    2.0,
+    1.0
+   ],
+   "posse_jogo": [
+    52.0,
+    48.0
+   ]
+  },
+  "filtro": "valor só pela nossa conta, sem a odd da casa concordar"
  }
 ]
