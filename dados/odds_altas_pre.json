@@ -522,10 +522,10 @@
   "stake": 100,
   "detectada": "2027-01-02T09:05:38+00:00",
   "veredito_ia": "",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0,
-  "lucro_unidade": 0
+  "placar": "0 x 0 | escanteios: 5",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0
  },
  {
   "evento_id": "k1570505",
@@ -642,10 +642,10 @@
   "stake": 100,
   "detectada": "2027-01-02T09:05:38+00:00",
   "veredito_ia": "APOSTAR",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0,
-  "lucro_unidade": 0
+  "placar": "1 x 2",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0
  },
  {
   "evento_id": "k1552858",
@@ -714,10 +714,10 @@
   "stake": 100,
   "detectada": "2027-01-02T09:05:38+00:00",
   "veredito_ia": "APOSTAR",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0,
-  "lucro_unidade": 0
+  "placar": "2 x 0 | escanteios: 18",
+  "resultado": "ganhou",
+  "lucro": 135.0,
+  "lucro_unidade": 1.35
  },
  {
   "evento_id": "k1552859",

@@ -229,20 +229,21 @@
  },
  "2027-01-02": {
   "groq": {
-   "ok": 29,
-   "erro": 10,
+   "ok": 31,
+   "erro": 11,
    "modelos": {
-    "Groq (openai/gpt-oss-120b)": 29
+    "Groq (openai/gpt-oss-120b)": 31
    },
    "ultimo_erro": "HTTP Error 429: Too Many Requests"
   },
   "gemini": {
-   "ok": 9,
+   "ok": 10,
    "erro": 1,
    "modelos": {
     "Gemini (gemini-3.5-flash)": 3,
     "Gemini (gemini-3.5-flash-lite)": 2,
-    "Gemini (gemini-3.6-flash)": 4
+    "Gemini (gemini-3.6-flash)": 4,
+    "Gemini (gemini-3.8-flash)": 1
    },
    "ultimo_erro": "Gemini falhou: HTTP Error 503: Service Unavailable"
   }
