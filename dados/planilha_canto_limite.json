@@ -379,5 +379,41 @@
   "alertada": true,
   "cantos": 9,
   "correcao": "corrigido em 02/01/2027: o usuário viu 9 cantos no Sofascore e no Resultados; ESPN dizia 10, a nossa fonte 9 no apito"
+ },
+ {
+  "detectada": "2027-01-02T15:29:51+00:00",
+  "inicio": "2027-01-02T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1557553",
+  "jogo": "Liverpool x Coventry",
+  "casa_time": "Liverpool",
+  "fora_time": "Coventry",
+  "mercado": "canto_limite",
+  "tempo": "1T",
+  "selecao": "Over 5.5",
+  "linha": 5.5,
+  "odd": 1.77,
+  "odd_justa": 1.168,
+  "prob": 0.856,
+  "ev": 0.5151,
+  "motivo": "mandante forte sem vencer",
+  "minuto": 30,
+  "acrescimo": null,
+  "acrescimo_tipo": null,
+  "acrescimo_estimado": null,
+  "boa": false,
+  "ev_alto": true,
+  "placar_alerta": "0 x 0",
+  "resultado": "pendente",
+  "lucro_unidade": 0.0,
+  "odd_origem": "3 opções",
+  "odd_lida": null,
+  "contexto": [
+   "mandante forte",
+   "briga contra o rebaixamento",
+   "topo x fundo da tabela"
+  ]
  }
 ]
