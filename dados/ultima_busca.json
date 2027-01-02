@@ -63,20 +63,21 @@
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Raptors com 4 titulares fora (Barnes, Leonard, Jackson-Davis, Key) - fonte: ESPN",
-      "Clippers com 5 titulares fora (Garland, Beal, Jordan Miller, Baba Miller, Nick Martinelli) - fonte: ESPN"
+      "Raptors com 5 ausências importantes (Barnes, Kawhi, Poeltl, Jackson‑Davis, Key) – fonte: NBA.com (alta)",
+      "Clippers com 5 ausências importantes (Garland, Beal, Jordan Miller, Baba Miller, Nick Martinelli) – fonte: NBA.com (alta)",
+      "Raptors têm vantagem de mando de casa e melhor defesa por quarto – fonte: ESPN (alta)"
      ],
-     "analise": "Ambos os times chegam com desfalques significativos; os Raptors perdem seus principais pontuadores, o que diminui a probabilidade de cobrir o spread de -8.5, apesar da vantagem de mando. O ajuste reduz a probabilidade para cerca de 52%, tornando o EV insuficiente.",
+     "analise": "Mesmo com vários titulares ausentes, os Raptors mantêm vantagem defensiva em casa e histórico de pontuação nos primeiros quartos. Os Clippers perdem o armador principal Garland e o artilheiro Beal, o que reduz seu potencial ofensivo. O ajuste de probabilidade fica próximo ao mercado (≈54,5%). O EV permanece positivo acima de 2%.",
      "desfalques": {
       "Toronto Raptors": [
-       "Trayce Jackson-Davis",
-       "Kawhi Leonard",
        "Scottie Barnes",
+       "Kawhi Leonard",
+       "Jakob Poeltl",
        "Tyreke Key"
       ],
       "LA Clippers": [
-       "Bradley Beal",
        "Darius Garland",
+       "Bradley Beal",
        "Jordan Miller",
        "Baba Miller",
        "Nick Martinelli"
@@ -84,7 +85,8 @@
      },
      "desfalques_principais": {
       "Toronto Raptors": [
-       "Scottie Barnes"
+       "Scottie Barnes",
+       "Jakob Poeltl"
       ],
       "LA Clippers": [
        "Darius Garland"
@@ -93,26 +95,26 @@
      "peso_elenco": {
       "desfalques": "pesado",
       "diferenca_tecnica": "media",
-      "superior": "",
+      "superior": "toronto raptors",
       "importancia": "sem dado"
      },
      "odd_analisada": 1.9009,
-     "prob_final": 0.52,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 1.96,
-     "resumo": "Desfalques de Barnes e Leonard reduzem chance dos Raptors cobrirem -8.5; EV abaixo de 2% – não apostar.",
-     "fato_contra": "Raptors com 4 titulares fora (Barnes, Leonard, Jackson-Davis, Key) – fonte: ESPN",
-     "confianca": "media"
+     "prob_final": 0.545,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.9009,
+     "resumo": "Aposta no spread Raptors -8.5 (odd 1.90) com EV +3,6% – apesar de vários desfalques, Raptors ainda tem vantagem em casa.",
+     "fato_contra": "",
+     "confianca": "alta"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-01T20:16:20.773522+00:00",
+    "analisado_em": "2027-01-02T00:16:28.843426+00:00",
     "com_escalacao": false,
     "lesoes": [
      "Toronto Raptors: Trayce Jackson-Davis - Out (volta prevista: 2027-01-05)",
      "Toronto Raptors: Kawhi Leonard - Out (volta prevista: 2027-02-26)",
      "Toronto Raptors: Scottie Barnes - Out (volta prevista: 2027-01-05)",
-     "Toronto Raptors: Immanuel Quickley - Questionable (volta prevista: 2027-01-01)",
-     "Toronto Raptors: Jakob Poeltl - Questionable (volta prevista: 2027-01-01)",
+     "Toronto Raptors: Immanuel Quickley - Available",
+     "Toronto Raptors: Jakob Poeltl - Out (volta prevista: 2027-01-03)",
      "Toronto Raptors: Tyreke Key - Out",
      "LA Clippers: Bradley Beal - Out (volta prevista: 2027-01-05)",
      "LA Clippers: Jordan Miller - Out (volta prevista: 2027-03-02)",
@@ -123,9 +125,9 @@
     "xg": [],
     "elo": [],
     "noticias": [
+     "[média] [01/01 | Yahoo Sports] Clippers vs Raptors Injury Report: Darius Garland's Status Revealed",
      "[média] [01/01 | Sports Illustrated] Raptors vs. Clippers: Ingram and Dick Return to Toronto",
      "[média] [30/12 | Yahoo Sports] Injury Report: Washington Wizards vs. Toronto Raptors",
-     "[média] [28/12 | Sports Illustrated] Scottie Barnes Injury Return Timeline Rests On How Raptors Finish 2026",
      "[alta] [01/01 | NBA.com] Toronto Raptors vs New York Knicks Feb 4, 2027 Game Summary",
      "[alta] [31/12 | NBA.com] Toronto Raptors vs Indiana Pacers Feb 28, 2027 Game Summary",
      "[média] [31/12 | Yahoo Sports] Clippers Announce Darius Garland's Injury Status for Cavaliers Game",
@@ -148,7 +150,7 @@
      "LA Clippers, últimos 10: 1V, ritmo 101.1 (temporada 100.9), ataque 105.9 (107.4), defesa 117.5 (115.0) por 100 posses, eFG 51.4% (sofre 56.5%), total médio 228.2 pts"
     ],
     "fonte": "balldontlie",
-    "mudou_de": "APOSTAR"
+    "mudou_de": "NAO APOSTAR"
    }
   },
   {
@@ -210,16 +212,14 @@
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Kyrie Irving (19.4 pts) está confirmado fora no Dallas Mavericks [alta - ESPN]",
-      "Dereck Lively II e P.J. Washington estão confirmados fora no Dallas Mavericks [alta - ESPN]",
-      "Dallas chega com 8 vitórias nos últimos 10 jogos, mas bastante desfalcado na rotação [alta - ESPN]"
+      "Dallas Mavericks tem desfalques importantes na rotação, incluindo Kyrie Irving fora e Cooper Flagg, Daniel Gafford e Caleb Martin como dúvida/prováveis desfalques [alta] [01/01 | ESPN]"
      ],
-     "analise": "O Houston Rockets joga em casa contra um Dallas Mavericks com desfalques cruciais, incluindo Kyrie Irving e peças importantes de garrafão. Embora o Dallas venha em excelente fase recente (8V-2D), as ausências confirmadas reduzem a eficiência ofensiva e profundidade da equipe visitante. A linha de Houston Rockets -12.5 a 1.8696 oferece um EV positivo de +2,64%, acima do limiar do método.",
+     "analise": "O Houston Rockets recebe o Dallas Mavericks em um confronto com grande desequilíbrio esperado devido à longa lista de desfalques do adversário, especialmente sem Kyrie Irving. O mercado da Superbet oferece -12.5 para os Rockets a 1.8696, o que apresenta EV positivo conforme o modelo de probabilidade.",
      "desfalques": {
       "Dallas Mavericks": [
        "Kyrie Irving",
-       "Dereck Lively II",
-       "P.J. Washington"
+       "P.J. Washington",
+       "Dereck Lively II"
       ]
      },
      "desfalques_principais": {
@@ -229,23 +229,23 @@
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "sem dado",
+      "diferenca_tecnica": "grande",
       "superior": "houston rockets",
-      "importancia": "sem dado"
+      "importancia": "media"
      },
      "odd_analisada": 1.8696,
      "prob_final": 0.549,
      "veredito": "APOSTAR",
-     "odd_minima": 1.86,
-     "resumo": "Marginal (54.9%): EV de +2.6% no Houston Rockets -12.5 contra Dallas desfalcado.",
+     "odd_minima": 1.82,
+     "resumo": "Marginal: Houston Rockets -12.5 com EV+ de 2,7% aproveitando desfalques dos Mavericks.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2027-01-01T20:18:18.767217+00:00",
+    "ia": "Gemini (gemini-3.5-flash-lite)",
+    "analisado_em": "2027-01-02T00:17:17.750003+00:00",
     "com_escalacao": false,
     "lesoes": [
-     "Houston Rockets: Tari Eason - Questionable (volta prevista: 2027-01-01)",
+     "Houston Rockets: Tari Eason - Questionable",
      "Houston Rockets: Julian Phillips - Out (volta prevista: 2027-01-02)",
      "Houston Rockets: Quadir Copeland - Out",
      "Houston Rockets: Marcus Smart - Questionable (volta prevista: 2027-01-01)",
@@ -254,23 +254,23 @@
      "Dallas Mavericks: P.J. Washington - Out (volta prevista: 2027-01-04)",
      "Dallas Mavericks: Kyrie Irving - Out (volta prevista: 2027-01-02)",
      "Dallas Mavericks: Tobi Lawal - Out (volta prevista: 2027-01-02)",
-     "Dallas Mavericks: Cooper Flagg - Doubtful (volta prevista: 2027-01-01)",
-     "Dallas Mavericks: Daniel Gafford - Doubtful (volta prevista: 2027-01-01)",
-     "Dallas Mavericks: Caleb Martin - Doubtful (volta prevista: 2027-01-01)"
+     "Dallas Mavericks: Cooper Flagg - Doubtful (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Daniel Gafford - Doubtful (volta prevista: 2027-01-02)",
+     "Dallas Mavericks: Caleb Martin - Doubtful (volta prevista: 2027-01-02)"
     ],
     "xg": [],
     "elo": [],
     "noticias": [
      "[alta] [31/12 | NBA.com] Mavericks-Rockets preview: Flagg avoided major injury in scary collision | Dallas Mavericks",
-     "[média] [01/01 | Yahoo Sports] Cooper Flagg Injury Update: Can Limping Mavs Rely Young Guards At Rockets?",
-     "[média] [01/01 | Yahoo Sports] Mavericks Announce Cooper Flagg's Injury Status for Rockets Game",
-     "[média] [31/12 | Yahoo Sports] More concerning injury updates come amid Cooper Flagg’s status vs. Rockets",
-     "[média] [31/12 | Yahoo] Warriors share immediate Brandin Podziemski injury update after leaving Rockets game",
+     "[média] [01/01 | Sports Illustrated] Mavs have Flagg on Injury Report as they visit Durant, Rockets: Preview, Starters, How to Watch",
+     "[média] [01/01 | Sports Illustrated] Cooper Flagg Headlines 5 Mavericks Starters on Injury Report Against Rockets",
+     "[média] [31/12 | Yahoo] Warriors fans are concerned after Brandin Podziemski leaves Rockets game with injury",
+     "[média] [31/12 | Sports Illustrated] Rockets make call on Sengun, rest Durant at Golden State Warriors: Preview, Starters, Injuries, How to Watch",
      "[média] [01/01 | Yahoo Sports] Mavericks Face Rockets Test As Flagg Injury Looms",
      "[média] [01/01 | Yahoo Sports] Lively’s Legends Scrimmage Signals January Return For Mavericks",
-     "[média] [31/12 | Yahoo Sports] Mavericks Make Kyrie Irving Announcement Amid Cooper Flagg Injury Concern",
      "[média] [31/12 | Yahoo Sports] Mavericks’ Kyrie Irving gets injury update after Cooper Flagg news",
-     "[alta] [01/01 | ESPN] Norchad Omier throws down powerful slam dunk vs. Dallas Mavericks"
+     "[alta] [01/01 | ESPN] Norchad Omier throws down powerful slam dunk vs. Dallas Mavericks",
+     "[alta] [01/01 | ESPN] Dallas Mavericks 2026-27 NBA Regular Season Stats"
     ],
     "basq_principais": [
      "Houston Rockets: Alperen Sengun (22.5 pontos; 7.4 assistências; 8.9 rebotes), Kevin Durant (21.6 pontos)",
@@ -293,7 +293,7 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2027-01-01T20:16:10.489515+00:00",
+  "rodou": "2027-01-02T00:16:18.812258+00:00",
   "revisao": true,
   "analisadas": 2,
   "confirmadas": 2,
