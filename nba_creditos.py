@@ -11,6 +11,7 @@ SEM CRÉDITO OU SEM PREÇO (usuário, 29/12/2026: "se der pra usar créditos use
 com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco.py): um aos 36 ou 39 e um aos 42. Só não sai se a casa tinha preço novo e não pagava.
 Os créditos do mês são primeiro da NBA: a EuroLeague (el_vivo.py) para quando só resta a parte guardada aqui."""
 import calendar
+import json
 import math
 import statistics
 import time
@@ -25,6 +26,7 @@ import fluxo
 import fonte365
 import linha_pre
 import nba_perfil
+import nba_pre
 import odd_propria
 import projecao
 import linhas_nba
@@ -40,6 +42,8 @@ JOGOS_DIA = 7.5                     # média da temporada: 1.230 jogos em uns 16
 _ODDS = {"t": -1e9, "jogos": []}
 _ODDS_H = {"t": -1e9, "jogos": []}   # a do handicap: cada mercado é uma consulta
 _HCP = {"t": -1e9, "dia": None, "pode": 0, "n": 0}
+_APOIO_T = {}                       # jogo -> (vezes, relógio) em que a The Odds API ajudou nos pontos de um time
+TIME_VEZES, TIME_ESPERA = 2, 180    # por jogo; segundos entre uma e outra
 _LIDAS = {}                         # (jogo, marca) -> leituras feitas
 _FIM = set()
 _LOG = set()
@@ -242,6 +246,32 @@ def pontos_pelas_casas(ofertas, dec):
     return [statistics.median(x) for x in zip(*cs)], len(cs)
 
 
+def apoio_time(cfg, e, dec, pts, ref):
+    """{casa: jogo} da The Odds API para os pontos de um time quando a PropLine não traz casas que bastem (usuário, 02/01/2027: "coloque o the odds api no suporte dos mercados do basket"; no total
+    e no handicap ela já entrava). 2 créditos (total e handicap), tirados da parte diária da NBA (movi.pode_apoio), só se ainda pode sair alerta: dentro da janela, sem alerta no jogo e, havendo
+    referência, com a nossa projeção acima dela. No máximo TIME_VEZES por jogo."""
+    import movi
+    n, t = _APOIO_T.get(e["id"], (0, -1e9))
+    if (not cfg.get("nba_time_creditos", False) or not aovivo_nba.dentro(cfg, "nba_time_over", "nba", dec) or sem_preco.ja(f"k{e['id']}", "pontos_time") or n >= TIME_VEZES
+            or time.monotonic() - t < TIME_ESPERA or ref and not any(p > r for p, r in zip(pts, ref)) or not nba_pre._chave()):
+        return {}
+    out = {}
+    for merc in ("totals", "spreads"):
+        copia = movi._COPIA.setdefault((SK, merc), {"t": -1e9, "jogos": []})         # a mesma cópia de 20 s da segunda opinião
+        if time.monotonic() - copia["t"] >= el_vivo.VALE_ODDS:
+            if not movi.pode_apoio(SK):
+                return {}
+            c = movi.cota()
+            c["apoio"] = c.get("apoio", 0) + 1
+            movi.ARQ.write_text(json.dumps(c), encoding="utf-8")
+            _APOIO_T[e["id"]] = n + 1, time.monotonic()
+        for nome, g in el_vivo.achar(el_vivo._casas(copia, SK, merc, NOME, el_vivo.RESERVA), e["homeName"], e["awayName"], merc):
+            out.setdefault(nome.split(" (")[0], {"horas": {}})[merc] = g[merc]        # Unibet e Unibet (Suécia): um voto só
+        if not out:
+            return {}                 # nenhuma casa com o total: não gasta o crédito do handicap
+    return {k: g for k, g in out.items() if len(g) == 3}
+
+
 def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
     """A PropLine não diz de qual time é o total: a linha sai do total e do handicap da casa, e o alerta traz a odd mínima. Um por jogo (aovivo_nba._time_sem_preco)."""
     # espera o relógio parar, como o total e o handicap (usuário, 30/12/2026, Bulls Over 103.5 com o jogo correndo). Temporada, a linha ainda pagava a mínima 32 s depois:
@@ -252,7 +282,17 @@ def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
     casa, fora = e["homeName"], e["awayName"]
     sair = lambda casas, bastam: aovivo_nba._time_sem_preco(cfg, e, NOME, SK, None, dec, pc, pf, pts, TOT, _quando(dec), sem_preco.enviar, casas,
                                                              lambda: pinnodds.time_agora(cfg, e["id"], casa, fora, dec, bastam))
-    delas, n = pontos_pelas_casas([g for _, g in el_vivo.precos(casa, fora, False, _ODDS, SK, "totals", NOME, None, vale)] if vale and propline.ativa() else [], dec)
+    todas = el_vivo.precos(casa, fora, False, _ODDS, SK, "totals", NOME, None, vale) if vale and propline.ativa() else []
+    delas, n = pontos_pelas_casas([g for _, g in todas], dec)
+    if n < POUCAS_CASAS:
+        try:
+            mais = apoio_time(cfg, e, dec, pts, delas or cfg.get("pinn_time", False) and pinnodds.time_antes(casa, fora, dec))
+        except Exception as ex:      # o apoio nunca derruba a volta: os outros alertas seguem. Sem a mensagem: ela pode trazer o endereço com a chave
+            print(f"NBA, pontos de um time, The Odds API: {type(ex).__name__}", flush=True)
+            mais = {}
+        if mais:
+            delas, n = pontos_pelas_casas([*mais.values(), *(g for nome, g in todas if nome.split(" (")[0] not in mais)], dec)
+            print(f"NBA, pontos de um time: {casa} x {fora}, {n} casa(s) com a The Odds API | créditos: {el_vivo._ODDS['resta']}", flush=True)
     if n:
         return sair(delas, n >= POUCAS_CASAS)
     dela = pinnodds.time_antes(casa, fora, dec) if cfg.get("pinn_time", False) else None      # sem a PropLine, a própria Pinnacle acha o candidato

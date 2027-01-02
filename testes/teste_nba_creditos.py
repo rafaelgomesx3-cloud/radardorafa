@@ -34,7 +34,7 @@ class Base(unittest.TestCase):
         n._ODDS.update(t=-1e9, jogos=[])
         el_vivo._ODDS.update(t=-1e9, jogos=[], resta=None)
         self.addCleanup(lambda: el_vivo._ODDS.update(t=-1e9, jogos=[], resta=None))
-        self.cfg = {**CFG, "nba_relogio_parado": 0, "nba_hcp_creditos": False}      # esperar o relógio parar tem teste próprio (teste_relogio_parado.py)
+        self.cfg = {**CFG, "nba_relogio_parado": 0, "nba_hcp_creditos": False, "nba_time_creditos": False}      # esperar o relógio parar tem teste próprio (teste_relogio_parado.py)
         fontes.ligar(self.cfg)
         self.addCleanup(lambda: [x.__setitem__(0, False) for x in (fontes.LIGADO, fontes.SO_PAGAS, fontes.PRE_NBA, fontes.EL_CREDITOS, fontes.NBA_CREDITOS, oddspapi.LIBERADO)])
         self.addCleanup(nba_pre.MODO.__setitem__, 0, None)
