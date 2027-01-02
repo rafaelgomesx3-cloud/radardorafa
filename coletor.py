@@ -17,6 +17,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import escada_pin
 import ferias
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"}
@@ -1091,6 +1092,13 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
             copia, novo = pj, novos.get(str(PIN_ID.get(f"k{ke['id']}"))) if pj else None
             if novo:
                 pj = renovar(copia, novo)
+            if pj and esporte == "Futebol" and cfg.get("escada_pinnacle", True):      # linha da Pinnacle que contradiz as vizinhas não serve de preço justo
+                try:
+                    pj, tiradas = escada_pin.limpar(pj, _shin)
+                    if tiradas:
+                        print(f"linha torta da Pinnacle fora: {ke['homeName']} x {ke['awayName']} {tiradas}", flush=True)
+                except Exception as e:
+                    erros.append(f"linhas vizinhas {ke.get('name')}: {type(e).__name__}")
             if nome in PERFIL_BASQ and pj and not coberto:
                 linha_pre.guardar(ke["id"], ini, pj["spreads"])  # o monitor ao vivo usa na projeção do handicap
             try:
