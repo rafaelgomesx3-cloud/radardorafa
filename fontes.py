@@ -164,9 +164,10 @@ def _odds_vivo():
     return {x["fixture"]["id"]: x for x in r}
 
 
-def gols_guardados(i, vale):
-    """As odds ao vivo de um jogo, aproveitando a resposta de até `vale` segundos (gol_odd.py: só anota, não precisa da leitura mais nova)."""
-    r = _copia(("odds ao vivo",), vale, lambda: api_futebol.pegar("odds/live", True))
+def gols_guardados(i, vale, pedir=True):
+    """As odds ao vivo de um jogo, aproveitando a resposta de até `vale` segundos (gol_odd.py: só anota, não precisa da leitura mais nova).
+    pedir=False: só o que já foi lido, sem consulta nova."""
+    r = _copia(("odds ao vivo",), vale, lambda: api_futebol.pegar("odds/live", True) if pedir else None)
     x = next((x for x in r if x["fixture"]["id"] == i), None)
     antes = ponte.CANTOS.get(i)         # odds_futebol troca os escanteios que o canto limite usa: a anotação devolve como estava
     try:

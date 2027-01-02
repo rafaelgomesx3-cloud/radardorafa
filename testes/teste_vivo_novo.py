@@ -104,9 +104,10 @@ class Vivo(unittest.TestCase):
                     self.assertEqual([(a["selecao"], a["odd_propria"]) for a, _ in al], [("Over 1.5", True)])
                     self.assertGreaterEqual(al[0][0]["ev"], .03)
 
-    def _valor(self, alvo, gols, minuto, placar=(1, 1), under=1.8, cfg=None, forca=(10, 7), no_gol=(4, 3)):
+    def _valor(self, alvo, gols, minuto, placar=(1, 1), under=1.8, cfg=None, forca=(10, 7), no_gol=(4, 3), liga=False):
         """Uma volta com a odd de mais `gols` que dá o valor `alvo`; devolve (alertas, anotações do teste)."""
-        p, q = aovivo.chance_mais(gols, minuto, .58), []
+        c = {**CFG, **(cfg or {})}
+        p, q = aovivo.chance_mais(gols, minuto, .58, fator=aovivo.gols_da_liga(c, "Primeira Liga") if gols == 2 or liga else 1), []
         o = min((abs(aovivo.odd_propria.mista(p, x / 100, under) * x / 100 - 1 - alvo), x / 100) for x in range(150, 351))[1]
         aovivo.HIST.clear()
         aovivo._GOLS_VISTOS.clear()       # "jogo louco" de outro teste
@@ -117,6 +118,7 @@ class Vivo(unittest.TestCase):
         self.odds = [odd("Over/Under Line", sum(placar) + gols - .5, o, under)]
         with mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append((l["selecao"], m, round(l["ev"], 2)))), mock.patch.dict(CFG, cfg or {}):
             al = [a["selecao"] for a, _ in self.volta()]
+        self.notas = q
         return al, [x[:2] for x in q if "(teste)" in x[1] and "0 a 3%" in x[1]]
 
     def test_over_a_frente_de_0_a_3_so_anota(self):
@@ -138,6 +140,30 @@ class Vivo(unittest.TestCase):
         self.assertEqual(self._valor(-.02, 1, 74, cfg=sem), ([], []))
         self.assertEqual(self._valor(.015, 1, 68, cfg=sem)[1], [])
         self.assertEqual(aovivo._TESTE_VALOR, [])
+
+    def test_odd_justa_por_campeonato(self):
+        """Usuário, 02/01/2027: no over à frente o campeonato entra na conta e alerta; no over limite só anota; liga não medida fica como era."""
+        mx = mock.patch.dict(aovivo.GOLS_LIGA, {"soccer_portugal_primeira_liga": 1.25})
+        m = lambda *a, **k: round(aovivo.chance_mais(*a, **k), 4)
+        self.assertGreater(m(2, 56, .58, fator=1.1), m(2, 56, .58))
+        self.assertEqual((aovivo.gols_da_liga(CFG, "Liga MX"), aovivo.gols_da_liga(CFG, "Liga Saudita"), aovivo.gols_da_liga({}, "Liga MX")), (1.108, 1, 1))
+        self.assertTrue(set(aovivo.GOLS_LIGA) <= set(aovivo.SPORT.values()))
+        with mx:
+            self.assertEqual(self._valor(.04, 2, 56)[0], ["Over 3.5"])                           # 4% com o campeonato, abaixo de 3% sem ele
+            o = self.odds
+        self.avisados = []
+        self.odds = o
+        with mock.patch.dict(CFG, {"ajuste_campeonato": False}):
+            self.assertEqual(self.volta(), [])                                                   # a mesma odd, sem o ajuste: nada
+        with mx:
+            self.avisados = []
+            a = self.volta()[0][0]
+            self.assertEqual((a["gols_liga"], a["ev"] >= .03 > a["ev_sem_liga"]), (1.25, True))
+            self.assertEqual(self._valor(.01, 1, 74, cfg={"over_limite_metodo": False}, liga=True)[0], [])
+            self.assertEqual([x[:2] for x in self.notas if x[1] == aovivo.LIMITE_LIGA], [("Over 2.5", aovivo.LIMITE_LIGA)])
+            p = aovivo.chance_mais(1, 60, .58)                                                   # mais 1 gol dos 46 aos 65': conta de sempre
+            self.assertFalse(aovivo.na_frente(CFG, 60, 2, 2.5) or aovivo.na_frente(CFG, 66, 2, 3.5) or aovivo.na_frente(CFG, 60, 0, 1.5))
+            self.assertEqual(p, aovivo.chance_mais(1, 60, .58, fator=1))
 
     def test_erro_no_teste_nao_derruba_o_alerta(self):
         with mock.patch.object(aovivo, "_teste_valor", side_effect=ValueError):

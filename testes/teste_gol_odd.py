@@ -88,6 +88,21 @@ class GolOdd(unittest.TestCase):
         self.assertEqual(self.rodar(), [])
         self.assertEqual(self.pedidos, [])
 
+    def test_over_a_frente_dos_46_aos_65(self):
+        """Mais 2 gols: grava a odd já lida, com e sem o campeonato, e o motivo; nenhuma consulta nova."""
+        r = self.rodar(minuto=55)[0]
+        self.assertEqual((r["linha"], r["odd"], r["motivo"], r["gols_liga"]), (3.5, None, "sem odd na fonte", 1.043))
+        self.assertIn("gols_46_65", str(next(self.pasta.rglob("*.jsonl"))))
+        for over, motivo in ((2.0, "valor abaixo do mínimo"), (4.0, "odd fora da faixa")):
+            aovivo._K_VOLTA[7] = {"gols": {3.5: {"Over": over, "Under": 1.8}}}
+            r = self.rodar(minuto=56)[-1]
+            self.assertEqual((r["odd"], r["under"], r["motivo"]), (over, 1.8, motivo))
+            self.assertGreater(r["valor"], r["valor_sem_liga"])
+        for k, motivo in (({"mom": FRIO}, "pressão"), ({"placar": (0, 0)}, "0 x 0"), ({"placar": (3, 0)}, "diferença de 3 ou mais gols"), ({"av": ["7|gols|Over|1-1"]}, "já alertou neste placar")):
+            aovivo._GOLS_VISTOS.clear()
+            self.assertEqual(self.rodar(minuto=57, **k)[-1]["motivo"], motivo)
+        self.assertEqual(self.pedidos, [])
+
     def test_erro_nao_derruba(self):
         self.resp = [{"quebrado": 1}]
         self.assertEqual(self.rodar(), [])

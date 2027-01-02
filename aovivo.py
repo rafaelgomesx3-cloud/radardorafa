@@ -1391,6 +1391,22 @@ def gols_recentes(eid, minuto, gols, janela=15):
 SO_NOSSA = "valor só pela nossa conta, sem a odd da casa concordar"
 FRENTE_TESTE = "over à frente com valor de 0 a 3% (teste)"
 LIMITE_TESTE = "over limite com valor de 0 a 3%, sem alerta (teste)"
+LIMITE_LIGA = "over limite com valor só pela odd justa do campeonato, sem alerta (teste)"
+# Gols esperados no fim do jogo pela Pinnacle ao vivo / pela nossa conta, por campeonato (pedido do usuário, 02/01/2027: "temos que aplicar nessa regra a odd justa por
+# campeonato"). 745 jogos, puxado para a média de todos quando há poucos (backtest/ajuste_liga_pinnacle.py). Em jogos não vistos errou menos em 107 de 120 divisões no over à
+# frente e 114 de 120 no over limite. Vale no over à frente (mais 2 gols, 46 a 65'); no over limite só anota, porque as apostas seguem no prejuízo. Liga fora da lista: como era.
+GOLS_LIGA = {"soccer_mexico_ligamx": 1.108, "soccer_italy_serie_a": 1.053, "soccer_uefa_europa_league": 1.047, "soccer_epl": 1.043, "soccer_france_ligue_one": 1.043,
+             "soccer_spain_la_liga": 1.036, "soccer_portugal_primeira_liga": 1.030, "soccer_germany_bundesliga": 1.015, "soccer_uefa_champs_league": 1.014,
+             "soccer_efl_champ": 1.011, "soccer_netherlands_eredivisie": 0.999}
+
+
+def gols_da_liga(cfg, liga):
+    return GOLS_LIGA.get(SPORT.get(liga, ""), 1) if cfg.get("ajuste_campeonato", False) else 1
+
+
+def na_frente(cfg, minuto, gols, linha):
+    """É o over à frente do usuário: mais 2 gols, dos 46 aos 65'? (0 x 0 tem regra própria, chance_over15)"""
+    return gols > 0 and linha == gols + 1.5 and cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65)
 _TESTE_VALOR = []   # over limite a anotar no fim da volta, se nenhuma regra alertou
 
 
@@ -1415,12 +1431,21 @@ def _teste_valor(cfg, e, liga, casos, minuto, gc, gf, o25, mom, avisados):
     k = kambi_totais_ao_vivo(e["event"]["id"])["gols"].get(linha) or {}
     if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= k["Over"] <= cfg.get("odd_maxima", 3.5):
         return
-    propria = chance_mais(gols, minuto, o25)
+    fator = gols_da_liga(cfg, liga)
+    propria = chance_mais(gols, minuto, o25, fator=fator if gols == 2 else 1)
     if gols == 1:                               # mesma conta do alerta: favorito perdendo tem preço próprio
         atras = "casa" if gc < gf else "fora" if gf < gc else None
         propria = favorito_atras_preco(cfg, propria, atras, *caso[4])
     p = odd_propria.mista(propria, k["Over"], k["Under"])
     valor = p * k["Over"] - 1
+    if gols == 1 and valor < 0:                 # hoje não tem valor: teria com a odd justa do campeonato?
+        nova = favorito_atras_preco(cfg, chance_mais(1, minuto, o25, fator=fator), atras, *caso[4])
+        pn = odd_propria.mista(nova, k["Over"], k["Under"])
+        if 0 <= pn * k["Over"] - 1 <= cfg.get("ev_maximo", 0.15):
+            reg = _linha(cfg, e, liga, caso[0], "totals", f"Over {linha:g}", k["Over"], pn, pn * k["Over"] - 1, minuto, gc, gf, mom)
+            reg.update(idade_justa=None, over25_pre=o25, chance_propria=round(nova, 4), gols_liga=fator, odd_under=k["Under"])
+            _TESTE_VALOR.append((f"{e['event']['id']}|gols|Over|{gc}-{gf}", reg, LIMITE_LIGA))
+        return
     if not 0 <= valor < cfg.get("odd_propria_ev", 0.03):
         return
     reg = _linha(cfg, e, liga, caso[0], "totals", f"Over {linha:g}", k["Over"], p, valor, minuto, gc, gf, mom)
@@ -1429,15 +1454,15 @@ def _teste_valor(cfg, e, liga, casos, minuto, gc, gf, o25, mom, avisados):
     if gols == 2:
         quase(avisados, f"{chave}|frente_teste", reg, FRENTE_TESTE)
     else:
-        _TESTE_VALOR.append((chave, reg))
+        _TESTE_VALOR.append((chave, reg, LIMITE_TESTE))
 
 
 def _guardar_teste_valor(avisados):
     """Fim da volta: anota os over limites de 0 a 3% que nenhuma regra alertou."""
     while _TESTE_VALOR:
-        chave, reg = _TESTE_VALOR.pop(0)
+        chave, reg, motivo = _TESTE_VALOR.pop(0)
         if chave not in avisados:
-            quase(avisados, f"{chave}|limite_teste", reg, LIMITE_TESTE)
+            quase(avisados, f"{chave}|limite_{'liga' if motivo == LIMITE_LIGA else 'teste'}", reg, motivo)
 
 
 def _sem_pinnacle(cfg, d, fav, pin, avisados):
@@ -1514,14 +1539,18 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             odd = k.get("Over", 0)
             if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= odd <= cfg.get("odd_maxima", 3.5) or (linha == 1.5 and trava_over15(cfg, minuto, gols, o25, odd, g1)):
                 continue
-            p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(int(linha + 0.5) - gols, minuto, o25)
+            fator = gols_da_liga(cfg, liga) if na_frente(cfg, minuto, gols, linha) else 1
+            p = chance_over15(minuto, gols, o25, g1) if linha == 1.5 else chance_mais(int(linha + 0.5) - gols, minuto, o25, fator=fator)
             if linha == gols + 0.5 and minuto >= cfg.get("quente_minuto_max", 70):
                 p = favorito_atras_preco(cfg, p, atras, lado, igual)
             propria = p
             if meio:
                 p = odd_propria.mista(p, odd, k["Under"])
-            valor = p * odd - 1
-            if minimo <= valor <= cfg.get("ev_maximo", 0.15):
+            valor = ev_sem_liga = p * odd - 1
+            if fator != 1:                      # o teto segue pela conta de antes: o campeonato não tira alerta que já saía
+                antes = chance_mais(2, minuto, o25)
+                ev_sem_liga = (odd_propria.mista(antes, odd, k["Under"]) if meio else antes) * odd - 1
+            if minimo <= valor and min(valor, ev_sem_liga) <= cfg.get("ev_maximo", 0.15):
                 break
             if meio and i < n_velhos and cfg.get("sem_pinnacle_ev", 0.05) <= propria * odd - 1 <= cfg.get("ev_maximo", 0.15):
                 quase(avisados, f"{chave}|{tipo}|so_nossa", _linha(cfg, e, liga, tipo, "totals", f"Over {linha:g}", odd, propria, propria * odd - 1, minuto, gc, gf, mom), SO_NOSSA)
@@ -1530,6 +1559,8 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
         c2 = dict(cfg, aovivo_aposta_maxima_pct=cfg.get("sem_pinnacle_aposta_pct", 0.005), aovivo_ev_minimo=minimo)
         reg = _linha(c2, e, liga, tipo, "totals", f"Over {linha:g}", odd, p, valor, minuto, gc, gf, mom)
         reg.update(idade_justa=None, sem_pinnacle=True, ev_pinnacle=None, over25_pre=o25, chance_propria=round(propria, 4))
+        if fator != 1:
+            reg.update(gols_liga=fator, ev_sem_liga=round(ev_sem_liga, 4))     # para medir: o que seria sem o campeonato
         if meio:
             reg["odd_propria"] = True  # para comparar depois com os alertas confirmados pela Pinnacle
         P = next((v for (a, b), v in (pin or {}).items() if casar(casa, [a], 0.6) and casar(fora, [b], 0.6) and v.get("placar") == (gc, gf)), None)
@@ -1843,8 +1874,34 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
     return n
 
 
+def _anotar_frente(cfg, ev, liga, minuto, gc, gf, fav, avisados):
+    """Odd de mais 2 gols dos 46 aos 65' (over à frente) e o que segurou o alerta (ok do usuário, 02/01/2027, depois de Brighton x United). Nenhuma consulta nova:
+    só a odd que as regras ou outra anotação já leram há até 60 s; sem ela, grava o motivo sem a odd."""
+    casa, fora, gols = ev.get("homeName"), ev.get("awayName"), gc + gf
+    o25, mom = (_odds_pre(fav, casa, fora) or {}).get("over25"), momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
+    o25 = o25 if o25 and 0 < o25 < 1 else None
+    try:
+        linhas = (_K_VOLTA.get(ev["id"]) or _totais_da_resposta(coletor._novas().gols_guardados(ev["id"], gol_odd.VALE, pedir=False)))["gols"]
+    except coletor.EmDescanso:
+        linhas = {}
+    agora, fator = linhas.get(gols + 1.5) or {}, gols_da_liga(cfg, liga)
+    odd, under = (agora["Over"], agora["Under"]) if len(agora) == 2 else (None, None)
+    conta = {}
+    for nome, f in (("", fator), ("_sem_liga", 1)):
+        p = chance_mais(2, minuto, o25, fator=f) if o25 else None
+        conta["chance" + nome] = round(p, 4) if p else None
+        conta["valor" + nome] = round(odd_propria.mista(p, odd, under) * odd - 1, 4) if p and odd else None
+    louco = gols_recentes(ev["id"], minuto, gols) >= cfg.get("loucura_gols_15", 2)
+    pressao = bool(mom and (momento_ok(mom, "gols", "Over") or louco or (gols >= 3 and intensidade_forte(cfg, mom))))
+    gol_odd.gravar({"id": ev["id"], "liga": SPORT.get(liga, ""), "jogo": f"{casa} x {fora}", "min": minuto, "placar": [gc, gf], "linha": gols + 1.5, "odd": odd, "under": under,
+                    "linhas": {f"{l:g}": [x.get("Over"), x.get("Under")] for l, x in sorted(linhas.items())}, **conta, "gols_liga": fator, "pressao": _pressao(mom),
+                    "minutos": mom["minutos"] if mom else None, "louco": louco,
+                    "motivo": gol_odd.motivo_frente(f"{ev['id']}|gols|Over|{gc}-{gf}" in avisados, gc, gf, mom, o25, pressao, odd, conta["valor"], conta["valor_sem_liga"], cfg.get("odd_propria_ev", 0.03),
+                                                    cfg.get("ev_maximo", 0.15), cfg.get("aovivo_odd_minima", 1.5), cfg.get("odd_maxima", 3.5))}, pasta="gols_46_65")
+
+
 def _anotar_gols(cfg, d, fav, avisados):
-    """Odd de mais um gol dos 70 aos 80' e o que segurou o alerta (gol_odd.py). Só anota, depois das regras: não mexe em _K_VOLTA nem em avisados."""
+    """Odd de mais um gol dos 70 aos 80' (e de mais 2 dos 46 aos 65', _anotar_frente) e o que segurou o alerta (gol_odd.py). Só anota, depois das regras: não mexe em _K_VOLTA nem em avisados."""
     if not coletor._novas() or not gol_odd.ligada():
         return
     for e in d.get("events", []):
@@ -1852,8 +1909,11 @@ def _anotar_gols(cfg, d, fav, avisados):
             ev, live = e.get("event", {}), e.get("liveData") or {}
             liga, relogio, placar = _liga_de(ev), live.get("matchClock") or {}, live.get("score") or {}
             minuto = relogio.get("minute")
-            if (not liga or minuto is None or relogio.get("running") is False or str(relogio.get("periodId", "")).upper() == "FIRST_HALF"
-                    or not cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80)):
+            if (not liga or minuto is None or relogio.get("running") is False or str(relogio.get("periodId", "")).upper() == "FIRST_HALF"):
+                continue
+            if cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65):
+                _anotar_frente(cfg, ev, liga, minuto, int(placar.get("home")), int(placar.get("away")), fav, avisados)
+            if (not cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80)):
                 continue
             gc, gf, casa, fora = int(placar.get("home")), int(placar.get("away")), ev.get("homeName"), ev.get("awayName")
             pre, mom = _odds_pre(fav, casa, fora), momento(ev["id"], cfg.get("aovivo_momento_minutos", 10))
@@ -1874,12 +1934,12 @@ def _anotar_gols(cfg, d, fav, avisados):
             pressao = bool(mom and (intensidade_forte(cfg, mom) or momento_ok(mom, "gols", "Over")))
             gol_odd.gravar({"id": ev["id"], "liga": SPORT.get(liga, ""), "jogo": f"{casa} x {fora}", "min": minuto, "placar": [gc, gf], "linha": gc + gf + 0.5,
                             "odd": odd, "under": agora.get("Under"), "linhas": {f"{l:g}": [x.get("Over"), x.get("Under")] for l, x in sorted(gols.items())},
-                            "chance": round(p, 4) if p else None, "minima": minima, "menor": round(max(piso, minima * (1 - folga)), 3) if minima else None,
+                            "chance": round(p, 4) if p else None, "gols_liga": gols_da_liga(cfg, liga), "minima": minima, "menor": round(max(piso, minima * (1 - folga)), 3) if minima else None,
                             "pressao": _pressao(mom), "minutos": mom["minutos"] if mom else None, "favorito_atras": bool(atras and atras == lado and not igual),
                             "motivo": gol_odd.motivo(alertou, abs(gc - gf), mom, o25, pressao, favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf), odd, minima, folga,
                                                      piso, cfg.get("odd_maxima", 3.5))})
         except Exception as ex:  # sem detalhes: o log é público, e a anotação nunca derruba o monitor
-            print(f"odd de gol dos 70 aos 80: {type(ex).__name__}", flush=True)
+            print(f"anotação da odd de gol: {type(ex).__name__}", flush=True)
 
 
 def _limite_metodo(cfg, e, liga, casa, fora, gc, gf, minuto, mom, propria, agora, menor, base, extra, avisados):
@@ -2078,15 +2138,16 @@ def _vale_consulta(cfg, e, liga, casa, fora, gc, gf, minuto, mom, fav=None):
     return ("limite" if limite else "intervalo" if cedo else "quente") if valor >= cfg.get("futebol_pago_ev_estimado", -0.03) else None
 
 
-def chance_mais(gols, minuto, over25, chutes=None, ajuste=True):
+def chance_mais(gols, minuto, over25, chutes=None, ajuste=True, fator=1):
     """Chance de saírem mais `gols` até o fim, pela chance de Over 2.5 antes do jogo. Medida dos 20 aos 60' em 1.820 jogos com o minuto de cada gol
     e corrigida pelo nível de 3 temporadas fechadas (backtest/mais3_ao_vivo.py). Mais 3 com 65%+: previsto 60/51/40/29/18% aos 20/30/40/50/60',
     saiu 62/52/43/31/18%. Com até 3 chutes nos últimos 10 min saem 12% menos gols do que o esperado.
     ajuste (29/12/2026, backtest/precificacao_futebol.py correcao): a média de gols estava certa, mas 'sai mais 1' acontecia 1 ponto acima do dito nas 10
     temporadas. Aprendido em 33.233 jogos de 2017 a 2023: 3,4% a mais para 1 gol e 1,6% para 2. Em jogos não vistos, 2023 a 2026: dizia 77,7%, passa a dizer
-    78,8%, saiu 78,9%. Junto com a odd da casa, errou menos nas 12 combinações de casa e minuto medidas."""
+    78,8%, saiu 78,9%. Junto com a odd da casa, errou menos nas 12 combinações de casa e minuto medidas.
+    fator: gols a mais ou a menos do campeonato (GOLS_LIGA)."""
     mu = math.exp(-3.6988 + 1.0352 * math.log(97 - minuto) + 0.3746 * math.log(over25 / (1 - over25))) * (0.88 if chutes is not None and chutes <= 3 else 1)
-    mu *= {1: 1.034, 2: 1.016}.get(gols, 1) if ajuste else 1
+    mu *= fator * ({1: 1.034, 2: 1.016}.get(gols, 1) if ajuste else 1)
     return 1 - sum(math.exp(-mu) * mu ** k / math.factorial(k) for k in range(gols))
 
 
