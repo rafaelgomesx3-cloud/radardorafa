@@ -1,7 +1,7 @@
 {
  "atualizado": "2027-01-02T15:01:06.441146+00:00",
  "demo": false,
- "eventos_analisados": 12,
+ "eventos_analisados": 32,
  "esportes": [],
  "apostas": [
   {
@@ -53,58 +53,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0746,
    "analise": {
     "p_mercado": 0.2565,
     "p_modelo": 0.362,
     "p_final": 0.2881,
     "ev_ajustado": 0.2476,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/esp.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Espanyol: A. Calatrava - Out (Knee Injury - ACL)",
-     "Espanyol: E. Exposito - Out (Shoulder Injury)",
-     "Espanyol: G. Moscardo - Out (Knee Injury - ACL)",
-     "Barcelona: R. Bardghji - Out (Knee Injury - ACL)",
-     "Barcelona: A. Christensen - Out (Calf Injury)",
-     "Barcelona: F. de Jong - Out (Calf Injury)",
-     "Barcelona: G. Martin - Out (Red Card)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
-     "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
-    ],
-    "mando": [
-     "Espanyol em casa (8 jogos): 0.88 gols feitos e 1.00 sofridos por jogo (no geral 1.12 x 1.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 38%) | 29% dos gols feitos e 62% dos sofridos depois dos 75' (com acréscimos)",
-     "Barcelona fora de casa (8 jogos): 4.38 gols feitos e 0.88 sofridos por jogo (no geral 3.94 x 1.00) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 29% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Javier Alberola Rojas (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
-     "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
-    ],
-    "xg": [
-     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
-     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
-     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
-     "[média] [02/01 | Mundo Deportivo] Barcelona’s predicted lineup against Espanyol as Lamine Yamal returns after a month out",
-     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
-     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
-     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
-     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
-     "[alta] [02/01 | The New York Times] How to watch Barcelona vs. Espanyol in the U.S.: TV channel and streaming options for January 2",
-     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
-     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’"
-    ],
     "parecer": {
      "fatos_chave": [
       "Barcelona alta média de gols fora (4.38) – fonte ESPN alta",
@@ -142,156 +96,53 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T15:02:01.732325+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "La Liga",
-   "jogo": "Levante x Valencia",
-   "inicio": "2027-01-02T15:15:00Z",
-   "casa": "Betfair",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1570506",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Levante",
-   "fora_time": "Valencia",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 10.5",
-   "odd": 2.88,
-   "odd_justa": 2.612,
-   "prob": 0.3828,
-   "ev": 0.1024,
-   "stake": 136.23,
-   "stake_pct": 0.0136,
-   "unidades": 1.36,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 10.5": 2.41,
-     "Under 10.5": 1.54
-    },
-    "prob_justa": {
-     "Over 10.5": 0.3828,
-     "Under 10.5": 0.6172
-    },
-    "melhores": {
-     "Over 10.5": {
-      "odd": 2.88,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 10.5": {
-      "odd": 1.44,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": true,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.0913,
-   "analise": {
-    "p_mercado": 0.3828,
-    "p_modelo": null,
-    "p_final": 0.3828,
-    "ev_ajustado": 0.1024,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/esp.1)",
+    "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
-     "Levante: N. Perez - Out (Red Card)",
-     "Levante: M. Sanchez - Out (Knee Injury)",
-     "Valencia: S. Canos - Out (Transfer Negotiations)",
-     "Valencia: A. Danjuma - Out (Foot Injury)",
-     "Valencia: M. Diakhaby - Out (Illness)",
-     "Valencia: A. Dieng - Out (Hamstring Injury)",
-     "Valencia: D. Lopez - Out (Knee Injury)",
-     "Valencia: J. Vazquez - Out (Thigh Injury)"
+     "Espanyol: A. Calatrava - Out (Knee Injury - ACL)",
+     "Espanyol: E. Exposito - Out (Shoulder Injury)",
+     "Espanyol: G. Moscardo - Out (Knee Injury - ACL)",
+     "Barcelona: R. Bardghji - Out (Knee Injury - ACL)",
+     "Barcelona: A. Christensen - Out (Calf Injury)",
+     "Barcelona: F. de Jong - Out (Calf Injury)",
+     "Barcelona: G. Martin - Out (Red Card)"
     ],
-    "escalacoes": [
-     "Levante (titulares confirmados): M. Ryan, Dela, A. Mandi, D. Prpić, M. Santos, Brugui, Jon Ander Olasagasti, Oriol Rey, Reque, Iván Romero, Etta Eyong",
-     "Valencia (titulares confirmados): S. Dimitrievski, Arnau Martínez, César Tárrega, Copete, José Gayà, Dani Raba, G. Rodríguez, Pepelu, Luis Rioja, Javi Guerra, U. Sadiq"
-    ],
-    "contexto_tabela": [
-     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
-     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
-    ],
-    "mando": [
-     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
-     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
-     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
-    ],
+    "escalacoes": [],
     "xg": [
-     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
-     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
+     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
+     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
     ],
     "elo": [],
     "noticias": [
-     "[alta] [02/01 | The New York Times] How to watch Valencia vs. Levante in the U.S.: TV channel and streaming options for January 2 - The Athletic",
-     "[média] [02/01 | LANCE!] Tempo Real | Levante x Valencia",
-     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
-     "[média] [02/01 | Yahoo Sports] Dovbyk expected in Valencia today",
-     "[média] [02/01 | Yahoo] Hull City lead race for Harvey Elliott as Liverpool consider Valencia loan termination",
-     "[baixa] [30/12 | Transfermarkt] Valencia CF"
+     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
+     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
+     "[média] [02/01 | Mundo Deportivo] Barcelona’s predicted lineup against Espanyol as Lamine Yamal returns after a month out",
+     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
+     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
+     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
+     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
+     "[alta] [02/01 | The New York Times] How to watch Barcelona vs. Espanyol in the U.S.: TV channel and streaming options for January 2",
+     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
+     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Média de escanteios: Levante 4.8 em casa e Valencia 3.9 fora (ESPN)",
-      "Valencia tem 6 titulares confirmados fora, entre eles atacantes Danjuma e Dieng (ESPN)",
-      "Prob. de mercado 38.3% indica over 10.5, mas dados de canto sugerem probabilidade bem menor"
-     ],
-     "analise": "Levante costuma gerar poucos escanteios em casa (4.8) e Valencia, mesmo fora, tem média de 3.9. A ausência de vários titulares ofensivos de Valencia reduz ainda mais a chance de muitos cantos. Assim, a probabilidade real de mais de 10.5 cantos está bem abaixo da estimada pelo mercado.",
-     "desfalques": {
-      "Levante": [
-       "N. Perez",
-       "M. Sanchez"
-      ],
-      "Valencia": [
-       "S. Canos",
-       "A. Danjuma",
-       "M. Diakhaby",
-       "A. Dieng",
-       "D. Lopez",
-       "J. Vazquez"
-      ]
-     },
-     "desfalques_principais": {
-      "Valencia": [
-       "A. Danjuma",
-       "M. Diakhaby",
-       "A. Dieng"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "media",
-      "superior": "levante",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.88,
-     "prob_final": 0.3,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Escanteios acima de 10.5 sem valor; odds 2.88 não compensam o risco",
-     "fato_contra": "Média baixa de escanteios (4.8+3.9) e 6 ausências de Valencia, incluindo atacantes chave, reduzem a probabilidade real de >10.5 cantos (fonte ESPN)",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T15:02:19.006503+00:00",
-    "com_escalacao": true
-   }
+    "contexto_tabela": [
+     "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
+     "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
+    ],
+    "mando": [
+     "Espanyol em casa (8 jogos): 0.88 gols feitos e 1.00 sofridos por jogo (no geral 1.12 x 1.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 38%) | 29% dos gols feitos e 62% dos sofridos depois dos 75' (com acréscimos)",
+     "Barcelona fora de casa (8 jogos): 4.38 gols feitos e 0.88 sofridos por jogo (no geral 3.94 x 1.00) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 29% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Javier Alberola Rojas (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
+     "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
+    ]
+   },
+   "ev_min_metodos": 0.0746
   },
   {
    "esporte": "Futebol",
@@ -343,58 +194,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0292,
    "analise": {
     "p_mercado": 0.1977,
     "p_modelo": null,
     "p_final": 0.1977,
     "ev_ajustado": 0.0876,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/esp.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Espanyol: A. Calatrava - Out (Knee Injury - ACL)",
-     "Espanyol: E. Exposito - Out (Shoulder Injury)",
-     "Espanyol: G. Moscardo - Out (Knee Injury - ACL)",
-     "Barcelona: R. Bardghji - Out (Knee Injury - ACL)",
-     "Barcelona: A. Christensen - Out (Calf Injury)",
-     "Barcelona: F. de Jong - Out (Calf Injury)",
-     "Barcelona: G. Martin - Out (Red Card)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
-     "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
-    ],
-    "mando": [
-     "Espanyol em casa (8 jogos): 0.88 gols feitos e 1.00 sofridos por jogo (no geral 1.12 x 1.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 38%) | 29% dos gols feitos e 62% dos sofridos depois dos 75' (com acréscimos)",
-     "Barcelona fora de casa (8 jogos): 4.38 gols feitos e 0.88 sofridos por jogo (no geral 3.94 x 1.00) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 29% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Javier Alberola Rojas (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
-     "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
-    ],
-    "xg": [
-     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
-     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
-     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
-     "[média] [02/01 | Mundo Deportivo] Barcelona’s predicted lineup against Espanyol as Lamine Yamal returns after a month out",
-     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
-     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
-     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
-     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
-     "[alta] [02/01 | The New York Times] How to watch Barcelona vs. Espanyol in the U.S.: TV channel and streaming options for January 2",
-     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
-     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’"
-    ],
     "parecer": {
      "fatos_chave": [
       "Barcelona alta média de gols fora (4.38) – fonte ESPN alta",
@@ -432,144 +237,53 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T15:02:01.732360+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Serie A (Itália)",
-   "jogo": "AS Roma x Frosinone",
-   "inicio": "2027-01-02T17:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1550247",
-   "sport_key": "soccer_italy_serie_a",
-   "casa_time": "AS Roma",
-   "fora_time": "Frosinone",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Under 9.5",
-   "odd": 3.0,
-   "odd_justa": 2.774,
-   "prob": 0.3605,
-   "ev": 0.0815,
-   "stake": 101.9,
-   "stake_pct": 0.0102,
-   "unidades": 1.02,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 9.5": 1.49,
-     "Under 9.5": 2.55
-    },
-    "prob_justa": {
-     "Over 9.5": 0.6395,
-     "Under 9.5": 0.3605
-    },
-    "melhores": {
-     "Over 9.5": {
-      "odd": 1.36,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 9.5": {
-      "odd": 3.0,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": true,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.0679,
-   "analise": {
-    "p_mercado": 0.3605,
-    "p_modelo": null,
-    "p_final": 0.3605,
-    "ev_ajustado": 0.0815,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/ita.1)",
+    "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
-     "AS Roma: M. Hermoso - Out (Leg Injury)",
-     "AS Roma: G. Mancini - Out (Ankle Injury)",
-     "AS Roma: N. Molina - Day-To-Day (Muscle Injury)",
-     "Frosinone: O. Fayed - Out (Muscle Injury)",
-     "Frosinone: A. Oyono - Out (Ankle Injury)"
+     "Espanyol: A. Calatrava - Out (Knee Injury - ACL)",
+     "Espanyol: E. Exposito - Out (Shoulder Injury)",
+     "Espanyol: G. Moscardo - Out (Knee Injury - ACL)",
+     "Barcelona: R. Bardghji - Out (Knee Injury - ACL)",
+     "Barcelona: A. Christensen - Out (Calf Injury)",
+     "Barcelona: F. de Jong - Out (Calf Injury)",
+     "Barcelona: G. Martin - Out (Red Card)"
     ],
     "escalacoes": [],
-    "contexto_tabela": [
-     "AS Roma: 4º com 33 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)",
-     "Frosinone: 7º com 27 pts (rodada 16/38) - brigando por vaga (Play-offs): 0 pts do 6º"
-    ],
-    "mando": [
-     "AS Roma em casa (8 jogos): 2.62 gols feitos e 1.00 sofridos por jogo (no geral 2.56 x 1.06) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 50%) | 29% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
-     "Frosinone fora de casa (7 jogos): 1.71 gols feitos e 2.29 sofridos por jogo (no geral 2.31 x 2.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 17% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Michael Fabbri (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "AS Roma em casa, últimos 10 (liga e copas): gols 2.4x1.2, chutes 20.5x11.7, no gol 6.9x4.2, escanteios 7.2x3.6, faltas 11.2x9.8, posse 62%",
-     "Frosinone fora, últimos 7 (liga e copas): gols 1.71x2.29, chutes 20.3x18.3, no gol 6.6x6.1, escanteios 7.9x5.9, faltas 15.0x10.3, posse 51%"
-    ],
     "xg": [
-     "Roma (últimos 6 jogos): 2.17 gols pró e 1.17 contra por jogo; xG 2.55 pró e 1.47 contra",
-     "Frosinone (últimos 6 jogos): 2.17 gols pró e 3.00 contra por jogo; xG 2.06 pró e 1.82 contra"
+     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
+     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
     ],
     "elo": [],
     "noticias": [
-     "[média] [02/01 | Yahoo Sports] AS Roma vs Frosinone -Predicted lineup and team news",
-     "[média] [02/01 | Yahoo Sports] Roma launch talks for Boca Juniors’ Milton Delgado",
-     "[média] [02/01 | Yahoo Sports] Roma confident they can close Garnacho deal",
-     "[média] [01/01 | Yahoo Sports] Roma continue to make progress in Garnacho talks",
-     "[média] [01/01 | Yahoo Sports] Romano and Jacobs confirm Roma interest in Chelsea winger as January window opens",
-     "[média] [31/12 | Yahoo Sports] PREVIEW | Roma vs Frosinone: team news, lineups, predictions (Serie A 02/01)",
-     "[média] [30/12 | Yahoo Sports] Hermoso, Molina and Mancini ruled out vs Frosinone",
-     "[alta] [02/01 | BBC] Roma vs Frosinone: Italian Serie A stats & head-to-head",
-     "[alta] [31/12 | The New York Times] Frosinone vs Genoa Box Score - April 10, 2027 - The Athletic",
-     "[média] [02/01 | Yahoo Sports] Wesley and Pellegrini called up for Frosinone clash"
+     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
+     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
+     "[média] [02/01 | Mundo Deportivo] Barcelona’s predicted lineup against Espanyol as Lamine Yamal returns after a month out",
+     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
+     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
+     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
+     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
+     "[alta] [02/01 | The New York Times] How to watch Barcelona vs. Espanyol in the U.S.: TV channel and streaming options for January 2",
+     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
+     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’"
     ],
-    "parecer": {
-     "fatos_chave": [
-      "Roma tem média de 7.2 escanteios por jogo em casa (ESPN, alta)",
-      "Frosinone tem média de 5.9 escanteios por jogo fora (ESPN, alta)",
-      "Ambas as equipes apresentam ataques que geram muitos cantos; nenhum dos desfalques é atacante chave (ESPN, alta)"
-     ],
-     "analise": "A probabilidade de menos de 9.5 cantos está subestimada pelo mercado. As médias de escanteios das duas equipes somam cerca de 13, indicando que o Under tem pouca chance. Desfalques confirmados são defensores e não afetam a geração de cantos. Portanto, a aposta no Under não tem valor.",
-     "desfalques": {
-      "AS Roma": [
-       "M. Hermoso",
-       "G. Mancini"
-      ],
-      "Frosinone": [
-       "O. Fayed",
-       "A. Oyono"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "media",
-      "superior": "as roma",
-      "importancia": "media"
-     },
-     "odd_analisada": 3.0,
-     "prob_final": 0.3,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Under 9.5 tem baixa probabilidade; evite a aposta.",
-     "fato_contra": "Médias de escanteios altas (Roma 7.2 em casa + Frosinone 5.9 fora) indicam mais de 9.5 cantos; fonte: ESPN (alta)",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T15:02:37.289401+00:00",
-    "com_escalacao": false
-   }
+    "contexto_tabela": [
+     "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
+     "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
+    ],
+    "mando": [
+     "Espanyol em casa (8 jogos): 0.88 gols feitos e 1.00 sofridos por jogo (no geral 1.12 x 1.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 38%) | 29% dos gols feitos e 62% dos sofridos depois dos 75' (com acréscimos)",
+     "Barcelona fora de casa (8 jogos): 4.38 gols feitos e 0.88 sofridos por jogo (no geral 3.94 x 1.00) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 29% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Javier Alberola Rojas (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
+     "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
+    ]
+   },
+   "ev_min_metodos": 0.0292
   },
   {
    "esporte": "Futebol",
@@ -620,15 +334,109 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0467,
    "analise": {
     "p_mercado": 0.384,
     "p_modelo": null,
     "p_final": 0.384,
     "ev_ajustado": 0.0561,
     "selo": "confirmada",
-    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
-   }
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Monza: 13º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
+    ],
+    "mando": [
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
+     "[média] [02/01 | Yahoo] Monza vs AC Milan – Match preview and team news",
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
+     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
+     "[alta] [02/01 | ESPN] Genoa vs. Monza (5 Jan, 2027) Live Score",
+     "[média] [02/01 | Yahoo] Endrick's €70m AC Milan Dream Shattered! How Good Is the Injured Real Madrid Jewel Jose Mourinho Refused to Let Go?",
+     "[alta] [02/01 | BBC] Inter Milan vs Sassuolo: Italian Serie A stats & head-to-head",
+     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
+     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
+     "[média] [02/01 | Yahoo Sports] AC Milan vs. Como, Primavera 1 2026/27"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem média de 3.8 escanteios em casa e Milan 3.4 fora (ESPN)",
+      "Ambas as equipes têm vários desfalques, porém nenhum dos principais criadores de escanteios está ausente (ESPN)",
+      "Milan tem melhor eficiência ofensiva e defensiva, indicando controle de jogo que tende a limitar escanteios (xG)"
+     ],
+     "analise": "Monza recebe o Milan em casa; o Milan chega com melhor desempenho geral, mas ambas as equipes têm vários ausentes que não são os principais responsáveis por escanteios. A média combinada de cantos (≈7.2) está próxima dos limites analisados, favorecendo as apostas em under. O ritmo de jogo deve ser moderado, sem fatores que aumentem drasticamente o número de cantos.",
+     "desfalques": {
+      "Monza": [
+       "S. Birindelli",
+       "P. Ciurria",
+       "M. Folorunsho",
+       "L. Lucchesi",
+       "C. Ngonge"
+      ],
+      "AC Milan": [
+       "S. Chukwueze",
+       "M. Gabbia",
+       "M. Gila",
+       "A. Rabiot",
+       "A. Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "AC Milan": [
+       "S. Chukwueze",
+       "A. Rabiot"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.75,
+     "prob_final": 0.384,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.75,
+     "resumo": "Under 7.5 cantos @2.75 tem EV +5.6% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T16:17:00.634154+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0467
   },
   {
    "esporte": "Futebol",
@@ -679,15 +487,109 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.037,
    "analise": {
     "p_mercado": 0.6281,
     "p_modelo": null,
     "p_final": 0.6281,
     "ev_ajustado": 0.049,
     "selo": "confirmada",
-    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
-   }
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Monza: 13º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
+    ],
+    "mando": [
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
+     "[média] [02/01 | Yahoo] Monza vs AC Milan – Match preview and team news",
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
+     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
+     "[alta] [02/01 | ESPN] Genoa vs. Monza (5 Jan, 2027) Live Score",
+     "[média] [02/01 | Yahoo] Endrick's €70m AC Milan Dream Shattered! How Good Is the Injured Real Madrid Jewel Jose Mourinho Refused to Let Go?",
+     "[alta] [02/01 | BBC] Inter Milan vs Sassuolo: Italian Serie A stats & head-to-head",
+     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
+     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
+     "[média] [02/01 | Yahoo Sports] AC Milan vs. Como, Primavera 1 2026/27"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem média de 3.8 escanteios em casa e Milan 3.4 fora (ESPN)",
+      "Ambas as equipes têm vários desfalques, porém nenhum dos principais criadores de escanteios está ausente (ESPN)",
+      "Milan tem melhor eficiência ofensiva e defensiva, indicando controle de jogo que tende a limitar escanteios (xG)"
+     ],
+     "analise": "Monza recebe o Milan em casa; o Milan chega com melhor desempenho geral, mas ambas as equipes têm vários ausentes que não são os principais responsáveis por escanteios. A média combinada de cantos (≈7.2) está próxima dos limites analisados, favorecendo as apostas em under. O ritmo de jogo deve ser moderado, sem fatores que aumentem drasticamente o número de cantos.",
+     "desfalques": {
+      "Monza": [
+       "S. Birindelli",
+       "P. Ciurria",
+       "M. Folorunsho",
+       "L. Lucchesi",
+       "C. Ngonge"
+      ],
+      "AC Milan": [
+       "S. Chukwueze",
+       "M. Gabbia",
+       "M. Gila",
+       "A. Rabiot",
+       "A. Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "AC Milan": [
+       "S. Chukwueze",
+       "A. Rabiot"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.67,
+     "prob_final": 0.628,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.67,
+     "resumo": "Under 9.5 cantos @1.67 tem EV +4.9% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T16:17:00.634194+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.037
   },
   {
    "esporte": "Futebol",
@@ -738,15 +640,109 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0442,
    "analise": {
     "p_mercado": 0.523,
     "p_modelo": null,
     "p_final": 0.523,
     "ev_ajustado": 0.046,
     "selo": "confirmada",
-    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
-   }
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Monza: 13º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
+    ],
+    "mando": [
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
+     "[média] [02/01 | Yahoo] Monza vs AC Milan – Match preview and team news",
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
+     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
+     "[alta] [02/01 | ESPN] Genoa vs. Monza (5 Jan, 2027) Live Score",
+     "[média] [02/01 | Yahoo] Endrick's €70m AC Milan Dream Shattered! How Good Is the Injured Real Madrid Jewel Jose Mourinho Refused to Let Go?",
+     "[alta] [02/01 | BBC] Inter Milan vs Sassuolo: Italian Serie A stats & head-to-head",
+     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
+     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
+     "[média] [02/01 | Yahoo Sports] AC Milan vs. Como, Primavera 1 2026/27"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem média de 3.8 escanteios em casa e Milan 3.4 fora (ESPN)",
+      "Ambas as equipes têm vários desfalques, porém nenhum dos principais criadores de escanteios está ausente (ESPN)",
+      "Milan tem melhor eficiência ofensiva e defensiva, indicando controle de jogo que tende a limitar escanteios (xG)"
+     ],
+     "analise": "Monza recebe o Milan em casa; o Milan chega com melhor desempenho geral, mas ambas as equipes têm vários ausentes que não são os principais responsáveis por escanteios. A média combinada de cantos (≈7.2) está próxima dos limites analisados, favorecendo as apostas em under. O ritmo de jogo deve ser moderado, sem fatores que aumentem drasticamente o número de cantos.",
+     "desfalques": {
+      "Monza": [
+       "S. Birindelli",
+       "P. Ciurria",
+       "M. Folorunsho",
+       "L. Lucchesi",
+       "C. Ngonge"
+      ],
+      "AC Milan": [
+       "S. Chukwueze",
+       "M. Gabbia",
+       "M. Gila",
+       "A. Rabiot",
+       "A. Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "AC Milan": [
+       "S. Chukwueze",
+       "A. Rabiot"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.0,
+     "prob_final": 0.523,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.0,
+     "resumo": "Under 8.5 cantos @2.0 tem EV +4.6% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T16:17:00.634208+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0442
   },
   {
    "esporte": "Futebol",
@@ -798,15 +794,109 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0385,
    "analise": {
     "p_mercado": 0.5836,
     "p_modelo": null,
     "p_final": 0.5836,
     "ev_ajustado": 0.0452,
     "selo": "confirmada",
-    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
-   }
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Monza: 13º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
+    ],
+    "mando": [
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
+     "[média] [02/01 | Yahoo] Monza vs AC Milan – Match preview and team news",
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
+     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
+     "[alta] [02/01 | ESPN] Genoa vs. Monza (5 Jan, 2027) Live Score",
+     "[média] [02/01 | Yahoo] Endrick's €70m AC Milan Dream Shattered! How Good Is the Injured Real Madrid Jewel Jose Mourinho Refused to Let Go?",
+     "[alta] [02/01 | BBC] Inter Milan vs Sassuolo: Italian Serie A stats & head-to-head",
+     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
+     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
+     "[média] [02/01 | Yahoo Sports] AC Milan vs. Como, Primavera 1 2026/27"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem média de 3.8 escanteios em casa e Milan 3.4 fora (ESPN)",
+      "Ambas as equipes têm vários desfalques, porém nenhum dos principais criadores de escanteios está ausente (ESPN)",
+      "Milan tem melhor eficiência ofensiva e defensiva, indicando controle de jogo que tende a limitar escanteios (xG)"
+     ],
+     "analise": "Monza recebe o Milan em casa; o Milan chega com melhor desempenho geral, mas ambas as equipes têm vários ausentes que não são os principais responsáveis por escanteios. A média combinada de cantos (≈7.2) está próxima dos limites analisados, favorecendo as apostas em under. O ritmo de jogo deve ser moderado, sem fatores que aumentem drasticamente o número de cantos.",
+     "desfalques": {
+      "Monza": [
+       "S. Birindelli",
+       "P. Ciurria",
+       "M. Folorunsho",
+       "L. Lucchesi",
+       "C. Ngonge"
+      ],
+      "AC Milan": [
+       "S. Chukwueze",
+       "M. Gabbia",
+       "M. Gila",
+       "A. Rabiot",
+       "A. Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "AC Milan": [
+       "S. Chukwueze",
+       "A. Rabiot"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.8,
+     "prob_final": 0.584,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.8,
+     "resumo": "Under 9 cantos @1.8 tem EV +5.1% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T16:17:00.634214+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0385
   },
   {
    "esporte": "Futebol",
@@ -857,54 +947,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0343,
    "analise": {
     "p_mercado": 0.4087,
     "p_modelo": null,
     "p_final": 0.4087,
     "ev_ajustado": 0.0423,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/fra.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Estac Troyes: I. Boura - Out (Muscle Injury)",
-     "Estac Troyes: N. Donkor - Out (Injury)",
-     "Estac Troyes: Y. Kone - Out (Knee Injury)",
-     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
-     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
-     "Rennes: Q. Merlin - Out (Groin Injury)",
-     "Rennes: B. Samba - Out (Hip Injury)",
-     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
-    ],
-    "mando": [
-     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
-     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
-    ],
-    "xg": [
-     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
-     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [02/01 | Yahoo] TA Rennes Injuries",
-     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
-     "[média] [02/01 | Yahoo Sports] Rennes rule out winter move for Manchester United target Mahamadou Nagida, but…",
-     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
-     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
-    ],
     "parecer": {
      "fatos_chave": [
       "Troyes tem 5 titulares confirmados fora (Boura, Donkor, Kone, Le Douaron, Titi) – fonte ESPN",
@@ -942,8 +990,49 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T15:05:53.065646+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Estac Troyes: I. Boura - Out (Muscle Injury)",
+     "Estac Troyes: N. Donkor - Out (Injury)",
+     "Estac Troyes: Y. Kone - Out (Knee Injury)",
+     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
+     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
+     "Rennes: Q. Merlin - Out (Groin Injury)",
+     "Rennes: B. Samba - Out (Hip Injury)",
+     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
+     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo] TA Rennes Injuries",
+     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
+     "[média] [02/01 | Yahoo Sports] Rennes rule out winter move for Manchester United target Mahamadou Nagida, but…",
+     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
+     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
+    ],
+    "contexto_tabela": [
+     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
+    ],
+    "mando": [
+     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
+     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
+    ]
+   },
+   "ev_min_metodos": 0.0343
   },
   {
    "esporte": "Futebol",
@@ -994,54 +1083,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0394,
    "analise": {
     "p_mercado": 0.5262,
     "p_modelo": null,
     "p_final": 0.5262,
     "ev_ajustado": 0.042,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/fra.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Estac Troyes: I. Boura - Out (Muscle Injury)",
-     "Estac Troyes: N. Donkor - Out (Injury)",
-     "Estac Troyes: Y. Kone - Out (Knee Injury)",
-     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
-     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
-     "Rennes: Q. Merlin - Out (Groin Injury)",
-     "Rennes: B. Samba - Out (Hip Injury)",
-     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
-    ],
-    "mando": [
-     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
-     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
-    ],
-    "xg": [
-     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
-     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [02/01 | Yahoo] TA Rennes Injuries",
-     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
-     "[média] [02/01 | Yahoo Sports] Rennes rule out winter move for Manchester United target Mahamadou Nagida, but…",
-     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
-     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
-    ],
     "parecer": {
      "fatos_chave": [
       "Troyes tem 5 titulares confirmados fora (Boura, Donkor, Kone, Le Douaron, Titi) – fonte ESPN",
@@ -1079,8 +1126,184 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T15:05:53.065663+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Estac Troyes: I. Boura - Out (Muscle Injury)",
+     "Estac Troyes: N. Donkor - Out (Injury)",
+     "Estac Troyes: Y. Kone - Out (Knee Injury)",
+     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
+     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
+     "Rennes: Q. Merlin - Out (Groin Injury)",
+     "Rennes: B. Samba - Out (Hip Injury)",
+     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
+     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo] TA Rennes Injuries",
+     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
+     "[média] [02/01 | Yahoo Sports] Rennes rule out winter move for Manchester United target Mahamadou Nagida, but…",
+     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
+     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
+    ],
+    "contexto_tabela": [
+     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
+    ],
+    "mando": [
+     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
+     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
+    ]
+   },
+   "ev_min_metodos": 0.0394
+  },
+  {
+   "esporte": "Futebol",
+   "liga": "Serie A (Itália)",
+   "jogo": "AS Roma x Frosinone",
+   "inicio": "2027-01-02T17:00:00Z",
+   "casa": "Betfair",
+   "referencia": "Pinnacle",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k1550247",
+   "sport_key": "soccer_italy_serie_a",
+   "casa_time": "AS Roma",
+   "fora_time": "Frosinone",
+   "origem": "coletor",
+   "mercado": "escanteios",
+   "selecao": "Under 9.5",
+   "odd": 2.88,
+   "odd_justa": 2.774,
+   "prob": 0.3605,
+   "ev": 0.0383,
+   "stake": 50.88,
+   "stake_pct": 0.0051,
+   "unidades": 0.51,
+   "mercado_info": {
+    "referencia": "Pinnacle",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 9.5": 1.49,
+     "Under 9.5": 2.55
+    },
+    "prob_justa": {
+     "Over 9.5": 0.6395,
+     "Under 9.5": 0.3605
+    },
+    "melhores": {
+     "Over 9.5": {
+      "odd": 1.39,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 9.5": {
+      "odd": 2.88,
+      "casa": "Unibet (Kambi)"
+     }
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "analise": {
+    "p_mercado": 0.3605,
+    "p_modelo": null,
+    "p_final": 0.3605,
+    "ev_ajustado": 0.0383,
+    "selo": "confirmada",
+    "parecer": {
+     "fatos_chave": [
+      "Roma tem média de 7.2 escanteios por jogo em casa (ESPN, alta)",
+      "Frosinone tem média de 5.9 escanteios por jogo fora (ESPN, alta)",
+      "Ambas as equipes apresentam ataques que geram muitos cantos; nenhum dos desfalques é atacante chave (ESPN, alta)"
+     ],
+     "analise": "A probabilidade de menos de 9.5 cantos está subestimada pelo mercado. As médias de escanteios das duas equipes somam cerca de 13, indicando que o Under tem pouca chance. Desfalques confirmados são defensores e não afetam a geração de cantos. Portanto, a aposta no Under não tem valor.",
+     "desfalques": {
+      "AS Roma": [
+       "M. Hermoso",
+       "G. Mancini"
+      ],
+      "Frosinone": [
+       "O. Fayed",
+       "A. Oyono"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "leve",
+      "diferenca_tecnica": "media",
+      "superior": "as roma",
+      "importancia": "media"
+     },
+     "odd_analisada": 3.0,
+     "prob_final": 0.3,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Under 9.5 tem baixa probabilidade; evite a aposta.",
+     "fato_contra": "Médias de escanteios altas (Roma 7.2 em casa + Frosinone 5.9 fora) indicam mais de 9.5 cantos; fonte: ESPN (alta)",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T15:02:37.289401+00:00",
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "AS Roma: M. Hermoso - Out (Leg Injury)",
+     "AS Roma: G. Mancini - Out (Ankle Injury)",
+     "AS Roma: N. Molina - Day-To-Day (Muscle Injury)",
+     "Frosinone: O. Fayed - Out (Muscle Injury)",
+     "Frosinone: A. Oyono - Out (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Roma (últimos 6 jogos): 2.17 gols pró e 1.17 contra por jogo; xG 2.55 pró e 1.47 contra",
+     "Frosinone (últimos 6 jogos): 2.17 gols pró e 3.00 contra por jogo; xG 2.06 pró e 1.82 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo Sports] AS Roma vs Frosinone -Predicted lineup and team news",
+     "[média] [02/01 | Yahoo Sports] Roma launch talks for Boca Juniors’ Milton Delgado",
+     "[média] [02/01 | Yahoo Sports] Roma confident they can close Garnacho deal",
+     "[média] [01/01 | Yahoo Sports] Roma continue to make progress in Garnacho talks",
+     "[média] [01/01 | Yahoo Sports] Romano and Jacobs confirm Roma interest in Chelsea winger as January window opens",
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Roma vs Frosinone: team news, lineups, predictions (Serie A 02/01)",
+     "[média] [30/12 | Yahoo Sports] Hermoso, Molina and Mancini ruled out vs Frosinone",
+     "[alta] [02/01 | BBC] Roma vs Frosinone: Italian Serie A stats & head-to-head",
+     "[alta] [31/12 | The New York Times] Frosinone vs Genoa Box Score - April 10, 2027 - The Athletic",
+     "[média] [02/01 | Yahoo Sports] Wesley and Pellegrini called up for Frosinone clash"
+    ],
+    "contexto_tabela": [
+     "AS Roma: 4º com 33 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)",
+     "Frosinone: 7º com 27 pts (rodada 16/38) - brigando por vaga (Play-offs): 0 pts do 6º"
+    ],
+    "mando": [
+     "AS Roma em casa (8 jogos): 2.62 gols feitos e 1.00 sofridos por jogo (no geral 2.56 x 1.06) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 50%) | 29% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
+     "Frosinone fora de casa (7 jogos): 1.71 gols feitos e 2.29 sofridos por jogo (no geral 2.31 x 2.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 17% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Michael Fabbri (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "AS Roma em casa, últimos 10 (liga e copas): gols 2.4x1.2, chutes 20.5x11.7, no gol 6.9x4.2, escanteios 7.2x3.6, faltas 11.2x9.8, posse 62%",
+     "Frosinone fora, últimos 7 (liga e copas): gols 1.71x2.29, chutes 20.3x18.3, no gol 6.6x6.1, escanteios 7.9x5.9, faltas 15.0x10.3, posse 51%"
+    ]
+   },
+   "ev_min_metodos": 0.0252
   },
   {
    "esporte": "Futebol",
@@ -1132,44 +1355,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0267,
    "analise": {
     "p_mercado": 0.6284,
     "p_modelo": null,
     "p_final": 0.6284,
     "ev_ajustado": 0.0368,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/por.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Sporting CP: 3º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Champions League (Qualification))",
-     "Santa Clara: 4º com 29 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Europa League (Qualification))"
-    ],
-    "mando": [
-     "Sporting CP em casa (8 jogos): 2.25 gols feitos e 1.25 sofridos por jogo (no geral 2.19 x 1.19) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 0% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)",
-     "Santa Clara fora de casa (7 jogos): 1.29 gols feitos e 0.57 sofridos por jogo (no geral 1.56 x 0.81) | saiu atrás 2x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 22% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Joao Goncalves (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Sporting CP em casa, últimos 10 (liga e copas): gols 2.8x1.4, chutes 16.8x10.2, no gol 4.9x3.5, escanteios 5.8x3.2, faltas 12.0x12.4, posse 60%",
-     "Santa Clara fora, últimos 7 (liga e copas): gols 1.29x0.57, chutes 13.3x10.6, no gol 3.6x3.0, escanteios 4.7x5.7, faltas 15.7x13.6, posse 47%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
-     "[média] [30/12 | A Bola] Benfica B-Sporting B: agora o dérbi em ponto pequeno",
-     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
-     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
-     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
-     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
-     "[média] [02/01 | Record] Revolução no ataque: Paulo Fonseca altera todo o quarteto para defrontar Santa Clara"
-    ],
     "parecer": {
      "fatos_chave": [
       "Sporting CP marca 2.8 gols por jogo em casa (ESPN)",
@@ -1195,8 +1386,39 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T15:06:10.978166+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
+     "[média] [30/12 | A Bola] Benfica B-Sporting B: agora o dérbi em ponto pequeno",
+     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
+     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
+     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
+     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
+     "[média] [02/01 | Record] Revolução no ataque: Paulo Fonseca altera todo o quarteto para defrontar Santa Clara"
+    ],
+    "contexto_tabela": [
+     "Sporting CP: 3º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Champions League (Qualification))",
+     "Santa Clara: 4º com 29 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Europa League (Qualification))"
+    ],
+    "mando": [
+     "Sporting CP em casa (8 jogos): 2.25 gols feitos e 1.25 sofridos por jogo (no geral 2.19 x 1.19) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 0% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)",
+     "Santa Clara fora de casa (7 jogos): 1.29 gols feitos e 0.57 sofridos por jogo (no geral 1.56 x 0.81) | saiu atrás 2x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 22% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Joao Goncalves (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Sporting CP em casa, últimos 10 (liga e copas): gols 2.8x1.4, chutes 16.8x10.2, no gol 4.9x3.5, escanteios 5.8x3.2, faltas 12.0x12.4, posse 60%",
+     "Santa Clara fora, últimos 7 (liga e copas): gols 1.29x0.57, chutes 13.3x10.6, no gol 3.6x3.0, escanteios 4.7x5.7, faltas 15.7x13.6, posse 47%"
+    ]
+   },
+   "ev_min_metodos": 0.0267
   },
   {
    "esporte": "Futebol",
@@ -1247,13 +1469,305 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0223,
    "analise": {
     "p_mercado": 0.3636,
     "p_modelo": null,
     "p_final": 0.3636,
     "ev_ajustado": 0.0364,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/fra.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Lorient: N. Adjei - Out (Foot Injury)",
+     "Lorient: I. Balde - Out (Heel Injury)",
+     "Auxerre: A. Diousse - Out (Knee Injury)",
+     "Auxerre: S. Fofana - Out (Groin Injury)",
+     "Auxerre: D. Namaso - Out (Ankle Injury)",
+     "Auxerre: L. Sy - Out (Knee Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Lorient: 8º com 22 pts (rodada 14/34) - brigando por vaga (Play-offs): 1 pts do 6º",
+     "Auxerre: 16º com 13 pts (rodada 14/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Lorient em casa (7 jogos): 1.14 gols feitos e 1.00 sofridos por jogo (no geral 1.00 x 0.79) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 25% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)",
+     "AJ Auxerre fora de casa (7 jogos): 1.43 gols feitos e 2.86 sofridos por jogo (no geral 1.14 x 2.07) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 14%) | 10% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Guillaume Paradis (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Lorient em casa, últimos 7 (liga e copas): gols 1.14x1.0, chutes 14.7x12.4, no gol 4.3x3.1, escanteios 5.0x4.1, faltas 10.1x14.1, posse 49%",
+     "AJ Auxerre fora, últimos 7 (liga e copas): gols 1.43x2.86, chutes 9.0x19.3, no gol 3.6x6.9, escanteios 3.4x7.0, faltas 16.7x11.3, posse 39%"
+    ],
+    "xg": [
+     "Lorient (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.89 pró e 1.42 contra",
+     "Auxerre (últimos 6 jogos): 0.67 gols pró e 1.83 contra por jogo; xG 0.83 pró e 2.48 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Yahoo] PREVIEW | FC Lorient vs Auxerre: team news, lineups, predictions (Ligue 1 02/01)",
+     "[alta] [02/01 | BBC] Lorient vs Auxerre: French Ligue 1 stats & head-to-head",
+     "[média] [02/01 | Diario AS] Lorient 2-0 Lille: results, summary and goals",
+     "[média] [02/01 | Diario AS] Lorient vs Auxerre: previous stats | Ligue 1 2026/2027",
+     "[média] [02/01 | Sports Illustrated] Game Status Revealed for Finley Bizjack, Brenen Lorient, Javan Buchanan & Amir Jenkins",
+     "[média] [02/01 | Yahoo Sports] Auxerre and Rennes express interest in Torino winger Zakaria Aboukhlal",
+     "[média] [02/01 | Yahoo] Auxerre vs. Lyon: Live game updates, stats, play-by-play",
+     "[média] [31/12 | Diario AS] Line up Lorient vs Auxerre, Ligue 1 2026/2027",
+     "[média] [31/12 | Yahoo Sports] PROFILE | Cameron Archer gets his career back on track at Auxerre"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Auxerre tem 4 titulares confirmados fora (lesões ESPN)",
+      "Lorient média de 5 cantos por jogo em casa (ESPN)",
+      "Lorient luta por vaga nos play‑offs enquanto Auxerre tenta fugir do rebaixamento (ESPN)"
+     ],
+     "analise": "Os dois times apresentam estilos que geram poucos escanteios, especialmente o Auxerre que chega ao jogo com quatro titulares importantes indisponíveis. A ausência de jogadores ofensivos e defensivos do Auxerre reduz ainda mais a probabilidade de ataques que originam cantos. Apesar das odds parecerem atrativas, o ajuste pela desfalque pesada deixa o EV negativo.",
+     "desfalques": {
+      "Lorient": [
+       "N. Adjei",
+       "I. Balde"
+      ],
+      "Auxerre": [
+       "A. Diousse",
+       "S. Fofana",
+       "D. Namaso",
+       "L. Sy"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "lorient",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.85,
+     "prob_final": 0.3,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Desfalques pesados no Auxerre deixam o EV negativo; não apostar.",
+     "fato_contra": "Auxerre com 4 titulares fora (lesões ESPN) reduz a probabilidade de muitos cantos",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T16:17:19.647439+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0223
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Oklahoma City Thunder x Utah Jazz",
+   "inicio": "2027-01-03T01:00:00Z",
+   "casa": "Novibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718421",
+   "sport_key": "basketball_nba",
+   "casa_time": "Oklahoma City Thunder",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 229.5",
+   "odd": 1.8696,
+   "odd_justa": 1.808,
+   "prob": 0.5532,
+   "ev": 0.0343,
+   "stake": 98.57,
+   "stake_pct": 0.0099,
+   "unidades": 0.99,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 229.5": 2.08,
+     "Under 229.5": 1.8065
+    },
+    "prob_justa": {
+     "Over 229.5": 0.4636,
+     "Under 229.5": 0.5364
+    },
+    "melhores": {
+     "Over 229.5": {
+      "odd": 2.05,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 229.5": {
+      "odd": 1.8696,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 225.5,
+     "prob_over_perfil": 0.4075
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": 0.0028,
+   "analise": {
+    "p_mercado": 0.5364,
+    "p_modelo": null,
+    "p_final": 0.5364,
+    "ev_ajustado": 0.0028,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Oklahoma City Thunder: Cason Wallace - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Jalen Williams - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Chet Holmgren - Out (volta prevista: 2027-01-07)",
+     "Oklahoma City Thunder: Thomas Sorber - Out (volta prevista: 2027-01-31)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (volta prevista: 2027-10-01)",
+     "Utah Jazz: Josh Green - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Darryn Peterson - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Jusuf Nurkic - Out (volta prevista: 2027-01-02)",
+     "Utah Jazz: Jaxson Hayes - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Harrison Ingram - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Chucky Hepburn - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Airious Bailey - Day-To-Day (volta prevista: 2027-01-02)"
+    ],
+    "basq_principais": [
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)",
+     "Utah Jazz: Keyonte George (20.2 pontos; 7.1 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Oklahoma City Thunder (em casa, 15 jogos): marca Q1 28.4 Q2 27.4 Q3 30.6 Q4 27.7 | sofre Q1 26.5 Q2 26.5 Q3 28.3 Q4 27.3 | melhor quarto Q3 (+2.3 de saldo), pior Q4 (+0.4) | 1º tempo 55.8 x 2º tempo 58.3 pts (liga: 56.3 x 55.7)",
+     "Utah Jazz (fora, 17 jogos): marca Q1 27.4 Q2 26.8 Q3 28.0 Q4 28.9 | sofre Q1 28.3 Q2 31.3 Q3 29.7 Q4 27.4 | melhor quarto Q4 (+1.6 de saldo), pior Q2 (-4.5) | 1º tempo 54.2 x 2º tempo 56.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Oklahoma City Thunder, últimos 10: 8V, ritmo 97.2 (temporada 99.8), ataque 117.9 (113.7), defesa 112.2 (110.4) por 100 posses, eFG 56.5% (sofre 53.9%), total médio 223.6 pts",
+     "Utah Jazz, últimos 10: 2V, ritmo 102.7 (temporada 102.1), ataque 112.8 (108.7), defesa 120.2 (114.3) por 100 posses, eFG 55.0% (sofre 58.8%), total médio 239.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo Sports] What channel is Thunder vs Jazz on TV tonight? Time, NBA schedule, injury report",
+     "[média] [02/01 | Yahoo Sports] Chet Holmgren injury update: Will OKC Thunder star return vs Jazz?",
+     "[média] [01/01 | Sports Illustrated] OKC Thunder Announce Starting Lineup vs. Miami Heat to End 2026",
+     "[média] [31/12 | Yahoo Sports] Report: OKC Thunder apply for NBA DPE following Ajay Mitchell's injury",
+     "[média] [31/12 | Yahoo Sports] Oklahoma City Thunder Announce Injury Report vs. Miami Heat (Dec. 31)",
+     "[média] [02/01 | Yahoo Sports] Paul George explains what happened with late-game injury in Celtics win vs. Jazz",
+     "[média] [02/01 | Yahoo Sports] Celtics Land Unusual Injury Report News Before Jazz Game as 5 Key Players Ruled Out",
+     "[média] [01/01 | Sports Illustrated] Celtics Rest Two Key Players vs. Banged-Up Jazz: 3 Things That Matter Most, Injury Report",
+     "[média] [01/01 | Yahoo Sports] Boston Celtics Announce Disappointing Injury Report Before Utah Jazz Matchup",
+     "[média] [01/01 | Sports Illustrated] Jazz Injury Report vs. Celtics Rules Out Ace Bailey, Four Others"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Oklahoma City Thunder desfalcado de Ajay Mitchell, Chet Holmgren e Jalen Williams [alta]",
+      "Utah Jazz sem o segundo maior pontuador Darryn Peterson e Jusuf Nurkic [alta]",
+      "Jazz registra ritmo acelerado de 102.7 posses nos últimos 10 jogos, enquanto OKC opera a 97.2 [alta]"
+     ],
+     "analise": "O confronto apresenta elevado número de ausências relevantes em ambos os lados, reduzindo a eficiência ofensiva dos times. Contudo, as probabilidades de mercado já precificam estes fatores no total de pontos. Com o EV das opções de Under variando entre -1,3% e +0,3%, nenhuma das linhas oferece margem mínima exigida de +2,0% de valor esperado nas odds atuais.",
+     "desfalques": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell",
+       "Chet Holmgren",
+       "Jalen Williams",
+       "Cason Wallace",
+       "Thomas Sorber"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green",
+       "Jusuf Nurkic"
+      ]
+     },
+     "desfalques_principais": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.8696,
+     "prob_final": 0.536,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.91,
+     "resumo": "Sem valor nesta odd (prob. 53.6%, EV +0.3%, Marginal).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-02T16:20:15.558807+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Indiana Pacers x Minnesota Timberwolves",
+   "inicio": "2027-01-03T00:00:00Z",
+   "casa": "1xBet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718416",
+   "sport_key": "basketball_nba",
+   "casa_time": "Indiana Pacers",
+   "fora_time": "Minnesota Timberwolves",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 227.5",
+   "odd": 1.9259,
+   "odd_justa": 1.862,
+   "prob": 0.537,
+   "ev": 0.0342,
+   "stake": 92.32,
+   "stake_pct": 0.0092,
+   "unidades": 0.92,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 227.5": 1.9434,
+     "Under 227.5": 1.9259
+    },
+    "prob_justa": {
+     "Over 227.5": 0.4977,
+     "Under 227.5": 0.5023
+    },
+    "melhores": {
+     "Over 227.5": {
+      "odd": 1.9524,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 227.5": {
+      "odd": 1.9259,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 222.4,
+     "prob_over_perfil": 0.3821
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0325,
+   "analise": {
+    "p_mercado": 0.5023,
+    "p_modelo": null,
+    "p_final": 0.5023,
+    "ev_ajustado": -0.0325,
+    "selo": "descartada"
    }
   },
   {
@@ -1306,13 +1820,367 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0264,
    "analise": {
     "p_mercado": 0.5446,
     "p_modelo": null,
     "p_final": 0.5446,
     "ev_ajustado": 0.0306,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/fra.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Lorient: N. Adjei - Out (Foot Injury)",
+     "Lorient: I. Balde - Out (Heel Injury)",
+     "Auxerre: A. Diousse - Out (Knee Injury)",
+     "Auxerre: S. Fofana - Out (Groin Injury)",
+     "Auxerre: D. Namaso - Out (Ankle Injury)",
+     "Auxerre: L. Sy - Out (Knee Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Lorient: 8º com 22 pts (rodada 14/34) - brigando por vaga (Play-offs): 1 pts do 6º",
+     "Auxerre: 16º com 13 pts (rodada 14/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Lorient em casa (7 jogos): 1.14 gols feitos e 1.00 sofridos por jogo (no geral 1.00 x 0.79) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 25% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)",
+     "AJ Auxerre fora de casa (7 jogos): 1.43 gols feitos e 2.86 sofridos por jogo (no geral 1.14 x 2.07) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 14%) | 10% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Guillaume Paradis (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Lorient em casa, últimos 7 (liga e copas): gols 1.14x1.0, chutes 14.7x12.4, no gol 4.3x3.1, escanteios 5.0x4.1, faltas 10.1x14.1, posse 49%",
+     "AJ Auxerre fora, últimos 7 (liga e copas): gols 1.43x2.86, chutes 9.0x19.3, no gol 3.6x6.9, escanteios 3.4x7.0, faltas 16.7x11.3, posse 39%"
+    ],
+    "xg": [
+     "Lorient (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.89 pró e 1.42 contra",
+     "Auxerre (últimos 6 jogos): 0.67 gols pró e 1.83 contra por jogo; xG 0.83 pró e 2.48 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Yahoo] PREVIEW | FC Lorient vs Auxerre: team news, lineups, predictions (Ligue 1 02/01)",
+     "[alta] [02/01 | BBC] Lorient vs Auxerre: French Ligue 1 stats & head-to-head",
+     "[média] [02/01 | Diario AS] Lorient 2-0 Lille: results, summary and goals",
+     "[média] [02/01 | Diario AS] Lorient vs Auxerre: previous stats | Ligue 1 2026/2027",
+     "[média] [02/01 | Sports Illustrated] Game Status Revealed for Finley Bizjack, Brenen Lorient, Javan Buchanan & Amir Jenkins",
+     "[média] [02/01 | Yahoo Sports] Auxerre and Rennes express interest in Torino winger Zakaria Aboukhlal",
+     "[média] [02/01 | Yahoo] Auxerre vs. Lyon: Live game updates, stats, play-by-play",
+     "[média] [31/12 | Diario AS] Line up Lorient vs Auxerre, Ligue 1 2026/2027",
+     "[média] [31/12 | Yahoo Sports] PROFILE | Cameron Archer gets his career back on track at Auxerre"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Auxerre tem 4 titulares confirmados fora (lesões ESPN)",
+      "Lorient média de 5 cantos por jogo em casa (ESPN)",
+      "Lorient luta por vaga nos play‑offs enquanto Auxerre tenta fugir do rebaixamento (ESPN)"
+     ],
+     "analise": "Os dois times apresentam estilos que geram poucos escanteios, especialmente o Auxerre que chega ao jogo com quatro titulares importantes indisponíveis. A ausência de jogadores ofensivos e defensivos do Auxerre reduz ainda mais a probabilidade de ataques que originam cantos. Apesar das odds parecerem atrativas, o ajuste pela desfalque pesada deixa o EV negativo.",
+     "desfalques": {
+      "Lorient": [
+       "N. Adjei",
+       "I. Balde"
+      ],
+      "Auxerre": [
+       "A. Diousse",
+       "S. Fofana",
+       "D. Namaso",
+       "L. Sy"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "lorient",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.9,
+     "prob_final": 0.45,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Desfalques pesados no Auxerre deixam o EV negativo; não apostar.",
+     "fato_contra": "Auxerre com 4 titulares fora (lesões ESPN) reduz a probabilidade de muitos cantos",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T16:17:19.647455+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0264
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Dallas Mavericks",
+   "inicio": "2027-01-03T00:30:00Z",
+   "casa": "1xBet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718418",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Dallas Mavericks",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 224.5",
+   "odd": 1.9259,
+   "odd_justa": 1.873,
+   "prob": 0.5338,
+   "ev": 0.0281,
+   "stake": 75.85,
+   "stake_pct": 0.0076,
+   "unidades": 0.76,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 224.5": 1.9259,
+     "Under 224.5": 1.9434
+    },
+    "prob_justa": {
+     "Over 224.5": 0.5023,
+     "Under 224.5": 0.4977
+    },
+    "melhores": {
+     "Over 224.5": {
+      "odd": 1.9259,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 224.5": {
+      "odd": 1.9259,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 229.1,
+     "prob_over_perfil": 0.6073
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0325,
+   "analise": {
+    "p_mercado": 0.5023,
+    "p_modelo": null,
+    "p_final": 0.5023,
+    "ev_ajustado": -0.0325,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Oklahoma City Thunder x Utah Jazz",
+   "inicio": "2027-01-03T01:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718421",
+   "sport_key": "basketball_nba",
+   "casa_time": "Oklahoma City Thunder",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 228.5",
+   "odd": 1.9346,
+   "odd_justa": 1.884,
+   "prob": 0.5307,
+   "ev": 0.0268,
+   "stake": 71.63,
+   "stake_pct": 0.0072,
+   "unidades": 0.72,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 228.5": 2.0,
+     "Under 228.5": 1.8929
+    },
+    "prob_justa": {
+     "Over 228.5": 0.4859,
+     "Under 228.5": 0.5141
+    },
+    "melhores": {
+     "Over 228.5": {
+      "odd": 1.9615,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 228.5": {
+      "odd": 1.9346,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 225.5,
+     "prob_over_perfil": 0.4305
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0053,
+   "analise": {
+    "p_mercado": 0.5141,
+    "p_modelo": null,
+    "p_final": 0.5141,
+    "ev_ajustado": -0.0053,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Oklahoma City Thunder: Cason Wallace - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Jalen Williams - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Chet Holmgren - Out (volta prevista: 2027-01-07)",
+     "Oklahoma City Thunder: Thomas Sorber - Out (volta prevista: 2027-01-31)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (volta prevista: 2027-10-01)",
+     "Utah Jazz: Josh Green - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Darryn Peterson - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Jusuf Nurkic - Out (volta prevista: 2027-01-02)",
+     "Utah Jazz: Jaxson Hayes - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Harrison Ingram - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Chucky Hepburn - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Airious Bailey - Day-To-Day (volta prevista: 2027-01-02)"
+    ],
+    "basq_principais": [
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)",
+     "Utah Jazz: Keyonte George (20.2 pontos; 7.1 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Oklahoma City Thunder (em casa, 15 jogos): marca Q1 28.4 Q2 27.4 Q3 30.6 Q4 27.7 | sofre Q1 26.5 Q2 26.5 Q3 28.3 Q4 27.3 | melhor quarto Q3 (+2.3 de saldo), pior Q4 (+0.4) | 1º tempo 55.8 x 2º tempo 58.3 pts (liga: 56.3 x 55.7)",
+     "Utah Jazz (fora, 17 jogos): marca Q1 27.4 Q2 26.8 Q3 28.0 Q4 28.9 | sofre Q1 28.3 Q2 31.3 Q3 29.7 Q4 27.4 | melhor quarto Q4 (+1.6 de saldo), pior Q2 (-4.5) | 1º tempo 54.2 x 2º tempo 56.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Oklahoma City Thunder, últimos 10: 8V, ritmo 97.2 (temporada 99.8), ataque 117.9 (113.7), defesa 112.2 (110.4) por 100 posses, eFG 56.5% (sofre 53.9%), total médio 223.6 pts",
+     "Utah Jazz, últimos 10: 2V, ritmo 102.7 (temporada 102.1), ataque 112.8 (108.7), defesa 120.2 (114.3) por 100 posses, eFG 55.0% (sofre 58.8%), total médio 239.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo Sports] What channel is Thunder vs Jazz on TV tonight? Time, NBA schedule, injury report",
+     "[média] [02/01 | Yahoo Sports] Chet Holmgren injury update: Will OKC Thunder star return vs Jazz?",
+     "[média] [01/01 | Sports Illustrated] OKC Thunder Announce Starting Lineup vs. Miami Heat to End 2026",
+     "[média] [31/12 | Yahoo Sports] Report: OKC Thunder apply for NBA DPE following Ajay Mitchell's injury",
+     "[média] [31/12 | Yahoo Sports] Oklahoma City Thunder Announce Injury Report vs. Miami Heat (Dec. 31)",
+     "[média] [02/01 | Yahoo Sports] Paul George explains what happened with late-game injury in Celtics win vs. Jazz",
+     "[média] [02/01 | Yahoo Sports] Celtics Land Unusual Injury Report News Before Jazz Game as 5 Key Players Ruled Out",
+     "[média] [01/01 | Sports Illustrated] Celtics Rest Two Key Players vs. Banged-Up Jazz: 3 Things That Matter Most, Injury Report",
+     "[média] [01/01 | Yahoo Sports] Boston Celtics Announce Disappointing Injury Report Before Utah Jazz Matchup",
+     "[média] [01/01 | Sports Illustrated] Jazz Injury Report vs. Celtics Rules Out Ace Bailey, Four Others"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Oklahoma City Thunder desfalcado de Ajay Mitchell, Chet Holmgren e Jalen Williams [alta]",
+      "Utah Jazz sem o segundo maior pontuador Darryn Peterson e Jusuf Nurkic [alta]",
+      "Jazz registra ritmo acelerado de 102.7 posses nos últimos 10 jogos, enquanto OKC opera a 97.2 [alta]"
+     ],
+     "analise": "O confronto apresenta elevado número de ausências relevantes em ambos os lados, reduzindo a eficiência ofensiva dos times. Contudo, as probabilidades de mercado já precificam estes fatores no total de pontos. Com o EV das opções de Under variando entre -1,3% e +0,3%, nenhuma das linhas oferece margem mínima exigida de +2,0% de valor esperado nas odds atuais.",
+     "desfalques": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell",
+       "Chet Holmgren",
+       "Jalen Williams",
+       "Cason Wallace",
+       "Thomas Sorber"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green",
+       "Jusuf Nurkic"
+      ]
+     },
+     "desfalques_principais": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.9346,
+     "prob_final": 0.514,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.98,
+     "resumo": "Sem valor nesta odd (prob. 51.4%, Sem valor).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-02T16:20:15.558821+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Dallas Mavericks",
+   "inicio": "2027-01-03T00:30:00Z",
+   "casa": "Betway",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718418",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Dallas Mavericks",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 226.5",
+   "odd": 2.1,
+   "odd_justa": 2.047,
+   "prob": 0.4886,
+   "ev": 0.0261,
+   "stake": 59.23,
+   "stake_pct": 0.0059,
+   "unidades": 0.59,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 226.5": 2.1,
+     "Under 226.5": 1.7812
+    },
+    "prob_justa": {
+     "Over 226.5": 0.4574,
+     "Under 226.5": 0.5426
+    },
+    "melhores": {
+     "Over 226.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 226.5": {
+      "odd": 1.7752,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 229.1,
+     "prob_over_perfil": 0.5614
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0395,
+   "analise": {
+    "p_mercado": 0.4574,
+    "p_modelo": null,
+    "p_final": 0.4574,
+    "ev_ajustado": -0.0395,
+    "selo": "descartada"
    }
   },
   {
@@ -1364,13 +2232,1069 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0188,
    "analise": {
     "p_mercado": 0.6331,
     "p_modelo": 0.63,
     "p_final": 0.6322,
     "ev_ajustado": 0.0241,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Bournemouth: R. Christie - Out (Yellow Cards)",
+     "Bournemouth: B. Gannon-Doak - Out (Concussion)",
+     "Bournemouth: J. Hill - Out (Head Injury)",
+     "Bournemouth: J. Sanchez - Out (Ankle Injury)",
+     "Bournemouth: A. Toth - Out (Hamstring Injury)",
+     "Bournemouth: A. Adli - Day-To-Day (Illness)",
+     "Aston Villa: L. Goretzka - Out (Muscle Injury)",
+     "Aston Villa: T. Mings - Out (Red Card)",
+     "Aston Villa: A. Onana - Out (Knee Injury - ACL)",
+     "Aston Villa: L. Lynch - Day-To-Day (Inactive)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Bournemouth: 10º com 26 pts (rodada 18/38) - meio de tabela",
+     "Aston Villa: 8º com 28 pts (rodada 18/38) - meio de tabela"
+    ],
+    "mando": [
+     "AFC Bournemouth em casa (9 jogos): 1.11 gols feitos e 0.78 sofridos por jogo (no geral 1.33 x 1.28) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 11%) | 10% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Aston Villa fora de casa (8 jogos): 2.25 gols feitos e 1.50 sofridos por jogo (no geral 1.83 x 1.56) | saiu atrás 1x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 22% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Simon Hooper (7 jogos na temporada): 23.1 faltas, 5.7 cartões e 3.00 gols por jogo (liga: 23.3 / 4.4 / 2.82) - padrão"
+    ],
+    "base_stats": [
+     "AFC Bournemouth em casa, últimos 10 (liga e copas): gols 1.8x0.6, chutes 20.0x9.4, no gol 6.5x2.2, escanteios 7.2x3.4, faltas 13.1x13.5, posse 59%",
+     "Aston Villa fora, últimos 10 (liga e copas): gols 2.1x1.6, chutes 13.7x16.8, no gol 4.9x4.9, escanteios 4.0x5.6, faltas 12.6x13.7, posse 47%"
+    ],
+    "xg": [
+     "Bournemouth (últimos 6 jogos): 0.67 gols pró e 1.33 contra por jogo; xG 1.76 pró e 1.49 contra",
+     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.50 contra por jogo; xG 2.08 pró e 1.49 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [02/01 | BBC] Bournemouth vs Aston Villa: Premier League preview, team news, stats & head-to-head",
+     "[alta] [02/01 | Sky Sports] Bournemouth vs Aston Villa LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
+     "[média] [02/01 | Yahoo Sports] Aston Villa Starting XI vs Bournemouth: Confirmed Team News and Predicted Lineup",
+     "[alta] [30/12 | BBC] Bournemouth pier-to-pier swim set to return with new organiser",
+     "[média] [02/01 | Yahoo Sports] Bournemouth vs Aston Villa – Predicted lineup and team news",
+     "[alta] [02/01 | The New York Times] Aston Villa’s Jackson-Manzambi duo is one of the Premier League’s most dangerous - The Athletic",
+     "[alta] [31/12 | BBC] Match of the Day - Aston Villa v Liverpool Highlights",
+     "[alta] [30/12 | BBC] Premier League highlights: Aston Villa 2-5 Liverpool",
+     "[alta] [31/12 | Sky Sports] Liverpool come from behind to win at Aston Villa, but Jamie Carragher still concerned about Andoni Iraola's side",
+     "[alta] [31/12 | The Guardian] Aston Villa launch appeal against Tyrone Mings’ red card in Liverpool game"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Bournemouth apresenta defesa sólida em casa sofrendo apenas 0.78 gols por jogo (ESPN)",
+      "Aston Villa chega com desfalques na defesa e meio-campo (Mings e Onana suspensos/lesionados - ESPN)",
+      "Ambas as equipes estão em posição intermediária na tabela sem urgência extrema de pontuação (ESPN)"
+     ],
+     "analise": "O Bournemouth costuma adotar postura mais contida atuando em casa, mantendo média baixa de gols sofridos na Premier League. O Aston Villa vem de jogos movimentados fora, porém conta com ausências relevantes no setor defensivo e de marcação. Com probabilidades combinadas indicando valor positivo acima de 2% em ambas as linhas, há valor nas entradas em Under.",
+     "desfalques": {
+      "Bournemouth": [
+       "R. Christie",
+       "B. Gannon-Doak",
+       "J. Hill",
+       "J. Sanchez",
+       "A. Toth"
+      ],
+      "Aston Villa": [
+       "T. Mings",
+       "A. Onana",
+       "L. Goretzka"
+      ]
+     },
+     "desfalques_principais": {
+      "Bournemouth": [
+       "R. Christie"
+      ],
+      "Aston Villa": [
+       "T. Mings",
+       "A. Onana"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "pequena",
+      "superior": "",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.62,
+     "prob_final": 0.632,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.61,
+     "resumo": "Valor encontrado no Under 3.5 com EV +2.4%, sustentado pela solidez caseira do Bournemouth.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-02T16:19:13.972034+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0188
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Indiana Pacers x Minnesota Timberwolves",
+   "inicio": "2027-01-03T00:00:00Z",
+   "casa": "Superbet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718416",
+   "sport_key": "basketball_nba",
+   "casa_time": "Indiana Pacers",
+   "fora_time": "Minnesota Timberwolves",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 228.5",
+   "odd": 1.8333,
+   "odd_justa": 1.789,
+   "prob": 0.5591,
+   "ev": 0.0249,
+   "stake": 74.75,
+   "stake_pct": 0.0075,
+   "unidades": 0.75,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 228.5": 2.03,
+     "Under 228.5": 1.8475
+    },
+    "prob_justa": {
+     "Over 228.5": 0.4757,
+     "Under 228.5": 0.5243
+    },
+    "melhores": {
+     "Over 228.5": {
+      "odd": 2.01,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 228.5": {
+      "odd": 1.8333,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 222.4,
+     "prob_over_perfil": 0.3599
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0387,
+   "analise": {
+    "p_mercado": 0.5243,
+    "p_modelo": null,
+    "p_final": 0.5243,
+    "ev_ajustado": -0.0387,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Denver Nuggets x New York Knicks",
+   "inicio": "2027-01-02T22:00:00Z",
+   "casa": "1xBet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718415",
+   "sport_key": "basketball_nba",
+   "casa_time": "Denver Nuggets",
+   "fora_time": "New York Knicks",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 226.5",
+   "odd": 1.9091,
+   "odd_justa": 1.864,
+   "prob": 0.5366,
+   "ev": 0.0244,
+   "stake": 67.07,
+   "stake_pct": 0.0067,
+   "unidades": 0.67,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 226.5": 1.9615,
+     "Under 226.5": 1.9091
+    },
+    "prob_justa": {
+     "Over 226.5": 0.493,
+     "Under 226.5": 0.507
+    },
+    "melhores": {
+     "Over 226.5": {
+      "odd": 1.9524,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 226.5": {
+      "odd": 1.9091,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 221.9,
+     "prob_over_perfil": 0.3944
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0321,
+   "analise": {
+    "p_mercado": 0.507,
+    "p_modelo": null,
+    "p_final": 0.507,
+    "ev_ajustado": -0.0321,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Denver Nuggets: Spencer Jones - Out (volta prevista: 2027-01-05)",
+     "Denver Nuggets: Rui Hachimura - Out (volta prevista: 2027-01-03)",
+     "Denver Nuggets: Derrick Jones Jr. - Out (volta prevista: 2027-01-03)",
+     "Denver Nuggets: Kris Dunn - Out (volta prevista: 2027-01-03)",
+     "New York Knicks: Miles McBride - Out (volta prevista: 2027-01-09)",
+     "New York Knicks: Mohamed Diawara - Out (volta prevista: 2027-01-06)",
+     "New York Knicks: OG Anunoby - Questionable (volta prevista: 2027-01-02)",
+     "New York Knicks: Landry Shamet - Doubtful (volta prevista: 2027-01-02)",
+     "New York Knicks: Jordan Clarkson - Out (volta prevista: 2027-01-04)"
+    ],
+    "basq_principais": [
+     "Denver Nuggets: Jamal Murray (26.1 pontos), Nikola Jokic (23.2 pontos; 9.1 assistências; 10.1 rebotes)",
+     "New York Knicks: Jalen Brunson (25.7 pontos; 6.0 assistências), Karl-Anthony Towns (21.1 pontos; 13.4 rebotes)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Denver Nuggets (em casa, 13 jogos): marca Q1 29.2 Q2 27.5 Q3 29.9 Q4 27.5 | sofre Q1 26.9 Q2 31.4 Q3 29.1 Q4 28.2 | melhor quarto Q1 (+2.3 de saldo), pior Q2 (-3.9) | 1º tempo 56.7 x 2º tempo 57.5 pts (liga: 56.3 x 55.7)",
+     "New York Knicks (fora, 18 jogos): marca Q1 28.3 Q2 25.7 Q3 26.2 Q4 27.0 | sofre Q1 28.4 Q2 26.8 Q3 28.3 Q4 24.4 | melhor quarto Q4 (+2.6 de saldo), pior Q3 (-2.1) | 1º tempo 54.1 x 2º tempo 53.2 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Denver Nuggets, últimos 10: 7V, ritmo 103.9 (temporada 101.5), ataque 115.6 (113.7), defesa 106.3 (111.8) por 100 posses, eFG 56.2% (sofre 51.6%), total médio 230.6 pts",
+     "New York Knicks, últimos 10: 4V, ritmo 98.0 (temporada 98.1), ataque 108.8 (110.6), defesa 111.9 (109.1) por 100 posses, eFG 52.3% (sofre 51.6%), total médio 216.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Sports Illustrated] Nuggets vs. Knicks Packed Injury Report Lists 9 Total Players",
+     "[média] [02/01 | Yahoo Sports] Nuggets guard Kris Dunn suspended one game for shoving Timberwolves' Rudy Gobert, NBA announces",
+     "[média] [31/12 | Sports Illustrated] Nuggets vs. Timberwolves Injury Report Rules Out 10 Players",
+     "[média] [30/12 | Sports Illustrated] Nuggets Dodge a Bullet With Optimistic Derrick Jones Jr. Injury Update",
+     "[alta] [02/01 | NBA.com] Nuggets host Knicks on Saturday",
+     "[média] [31/12 | UOL] Técnico dos Knicks acusa árbitro após expulsão em vitória: 'Desrespeito'",
+     "[alta] [02/01 | NBA.com] All Possessions: New York Knicks @ Phoenix Suns",
+     "[alta] [01/01 | NBA.com] Knicks on the Court: Thursday, December 31 vs. Phoenix Suns",
+     "[alta] [01/01 | ESPN Brasil] New York Knicks - Elenco na NBA",
+     "[média] [02/01 | Diario AS] Utah Jazz vs New York Knicks: previous stats | NBA 2026/2027"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Nuggets com 4 titulares confirmados fora (Spencer Jones, Rui Hachimura, Derrick Jones Jr., Kris Dunn) - NBA.com (alta)",
+      "Knicks com 3 jogadores fora (Miles McBride, Mohamed Diawara, Jordan Clarkson) - NBA.com (alta)",
+      "Ritmo: Nuggets 103.9 vs Knicks 98.0, favorecendo menor total - ESPN (alta)"
+     ],
+     "analise": "Nuggets chega com quatro ausências importantes, reduzindo ritmo e produção ofensiva. Knicks também perde três jogadores, mas sem titulares chave. O ritmo mais lento do confronto e a defesa forte dos Nuggets apontam para um total abaixo de 226.5.",
+     "desfalques": {
+      "Denver Nuggets": [
+       "Spencer Jones",
+       "Rui Hachimura",
+       "Derrick Jones Jr.",
+       "Kris Dunn"
+      ],
+      "New York Knicks": [
+       "Miles McBride",
+       "Mohamed Diawara",
+       "Jordan Clarkson"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "denver nuggets",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.9091,
+     "prob_final": 0.55,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.9091,
+     "resumo": "Under 226.5 tem EV +5% – aposta recomendada",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T16:19:33.048614+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Dallas Mavericks",
+   "inicio": "2027-01-03T00:30:00Z",
+   "casa": "Betway",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718418",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Dallas Mavericks",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 222.5",
+   "odd": 1.7692,
+   "odd_justa": 1.727,
+   "prob": 0.5789,
+   "ev": 0.0242,
+   "stake": 78.59,
+   "stake_pct": 0.0079,
+   "unidades": 0.79,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 222.5": 1.7634,
+     "Under 222.5": 2.12
+    },
+    "prob_justa": {
+     "Over 222.5": 0.5477,
+     "Under 222.5": 0.4523
+    },
+    "melhores": {
+     "Over 222.5": {
+      "odd": 1.7692,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 222.5": {
+      "odd": 2.1,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 229.1,
+     "prob_over_perfil": 0.6517
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.031,
+   "analise": {
+    "p_mercado": 0.5477,
+    "p_modelo": null,
+    "p_final": 0.5477,
+    "ev_ajustado": -0.031,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Oklahoma City Thunder x Utah Jazz",
+   "inicio": "2027-01-03T01:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718421",
+   "sport_key": "basketball_nba",
+   "casa_time": "Oklahoma City Thunder",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 226.5",
+   "odd": 2.12,
+   "odd_justa": 2.071,
+   "prob": 0.4829,
+   "ev": 0.0237,
+   "stake": 53.0,
+   "stake_pct": 0.0053,
+   "unidades": 0.53,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 226.5": 1.813,
+     "Under 226.5": 2.07
+    },
+    "prob_justa": {
+     "Over 226.5": 0.5342,
+     "Under 226.5": 0.4658
+    },
+    "melhores": {
+     "Over 226.5": {
+      "odd": 1.8,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 226.5": {
+      "odd": 2.12,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 225.5,
+     "prob_over_perfil": 0.4771
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0126,
+   "analise": {
+    "p_mercado": 0.4658,
+    "p_modelo": null,
+    "p_final": 0.4658,
+    "ev_ajustado": -0.0126,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Oklahoma City Thunder: Cason Wallace - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Jalen Williams - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Chet Holmgren - Out (volta prevista: 2027-01-07)",
+     "Oklahoma City Thunder: Thomas Sorber - Out (volta prevista: 2027-01-31)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (volta prevista: 2027-10-01)",
+     "Utah Jazz: Josh Green - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Darryn Peterson - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Jusuf Nurkic - Out (volta prevista: 2027-01-02)",
+     "Utah Jazz: Jaxson Hayes - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Harrison Ingram - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Chucky Hepburn - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Airious Bailey - Day-To-Day (volta prevista: 2027-01-02)"
+    ],
+    "basq_principais": [
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)",
+     "Utah Jazz: Keyonte George (20.2 pontos; 7.1 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Oklahoma City Thunder (em casa, 15 jogos): marca Q1 28.4 Q2 27.4 Q3 30.6 Q4 27.7 | sofre Q1 26.5 Q2 26.5 Q3 28.3 Q4 27.3 | melhor quarto Q3 (+2.3 de saldo), pior Q4 (+0.4) | 1º tempo 55.8 x 2º tempo 58.3 pts (liga: 56.3 x 55.7)",
+     "Utah Jazz (fora, 17 jogos): marca Q1 27.4 Q2 26.8 Q3 28.0 Q4 28.9 | sofre Q1 28.3 Q2 31.3 Q3 29.7 Q4 27.4 | melhor quarto Q4 (+1.6 de saldo), pior Q2 (-4.5) | 1º tempo 54.2 x 2º tempo 56.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Oklahoma City Thunder, últimos 10: 8V, ritmo 97.2 (temporada 99.8), ataque 117.9 (113.7), defesa 112.2 (110.4) por 100 posses, eFG 56.5% (sofre 53.9%), total médio 223.6 pts",
+     "Utah Jazz, últimos 10: 2V, ritmo 102.7 (temporada 102.1), ataque 112.8 (108.7), defesa 120.2 (114.3) por 100 posses, eFG 55.0% (sofre 58.8%), total médio 239.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo Sports] What channel is Thunder vs Jazz on TV tonight? Time, NBA schedule, injury report",
+     "[média] [02/01 | Yahoo Sports] Chet Holmgren injury update: Will OKC Thunder star return vs Jazz?",
+     "[média] [01/01 | Sports Illustrated] OKC Thunder Announce Starting Lineup vs. Miami Heat to End 2026",
+     "[média] [31/12 | Yahoo Sports] Report: OKC Thunder apply for NBA DPE following Ajay Mitchell's injury",
+     "[média] [31/12 | Yahoo Sports] Oklahoma City Thunder Announce Injury Report vs. Miami Heat (Dec. 31)",
+     "[média] [02/01 | Yahoo Sports] Paul George explains what happened with late-game injury in Celtics win vs. Jazz",
+     "[média] [02/01 | Yahoo Sports] Celtics Land Unusual Injury Report News Before Jazz Game as 5 Key Players Ruled Out",
+     "[média] [01/01 | Sports Illustrated] Celtics Rest Two Key Players vs. Banged-Up Jazz: 3 Things That Matter Most, Injury Report",
+     "[média] [01/01 | Yahoo Sports] Boston Celtics Announce Disappointing Injury Report Before Utah Jazz Matchup",
+     "[média] [01/01 | Sports Illustrated] Jazz Injury Report vs. Celtics Rules Out Ace Bailey, Four Others"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Oklahoma City Thunder desfalcado de Ajay Mitchell, Chet Holmgren e Jalen Williams [alta]",
+      "Utah Jazz sem o segundo maior pontuador Darryn Peterson e Jusuf Nurkic [alta]",
+      "Jazz registra ritmo acelerado de 102.7 posses nos últimos 10 jogos, enquanto OKC opera a 97.2 [alta]"
+     ],
+     "analise": "O confronto apresenta elevado número de ausências relevantes em ambos os lados, reduzindo a eficiência ofensiva dos times. Contudo, as probabilidades de mercado já precificam estes fatores no total de pontos. Com o EV das opções de Under variando entre -1,3% e +0,3%, nenhuma das linhas oferece margem mínima exigida de +2,0% de valor esperado nas odds atuais.",
+     "desfalques": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell",
+       "Chet Holmgren",
+       "Jalen Williams",
+       "Cason Wallace",
+       "Thomas Sorber"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green",
+       "Jusuf Nurkic"
+      ]
+     },
+     "desfalques_principais": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 2.12,
+     "prob_final": 0.466,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.19,
+     "resumo": "Sem valor nesta odd (prob. 46.6%, Sem valor).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-02T16:20:15.558839+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Dallas Mavericks",
+   "inicio": "2027-01-03T00:30:00Z",
+   "casa": "Betway",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718418",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Dallas Mavericks",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 225.5",
+   "odd": 2.0,
+   "odd_justa": 1.954,
+   "prob": 0.5116,
+   "ev": 0.0233,
+   "stake": 58.21,
+   "stake_pct": 0.0058,
+   "unidades": 0.58,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 225.5": 2.0,
+     "Under 225.5": 1.8547
+    },
+    "prob_justa": {
+     "Over 225.5": 0.4804,
+     "Under 225.5": 0.5196
+    },
+    "melhores": {
+     "Over 225.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 225.5": {
+      "odd": 1.8475,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 229.1,
+     "prob_over_perfil": 0.5845
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0392,
+   "analise": {
+    "p_mercado": 0.4804,
+    "p_modelo": null,
+    "p_final": 0.4804,
+    "ev_ajustado": -0.0392,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Oklahoma City Thunder x Utah Jazz",
+   "inicio": "2027-01-03T01:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718421",
+   "sport_key": "basketball_nba",
+   "casa_time": "Oklahoma City Thunder",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 227.5",
+   "odd": 2.02,
+   "odd_justa": 1.974,
+   "prob": 0.5066,
+   "ev": 0.0233,
+   "stake": 56.99,
+   "stake_pct": 0.0057,
+   "unidades": 0.57,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 227.5": 1.8929,
+     "Under 227.5": 1.9709
+    },
+    "prob_justa": {
+     "Over 227.5": 0.5105,
+     "Under 227.5": 0.4895
+    },
+    "melhores": {
+     "Over 227.5": {
+      "odd": 1.885,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 227.5": {
+      "odd": 2.02,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 225.5,
+     "prob_over_perfil": 0.4537
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0111,
+   "analise": {
+    "p_mercado": 0.4895,
+    "p_modelo": null,
+    "p_final": 0.4895,
+    "ev_ajustado": -0.0111,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Oklahoma City Thunder: Cason Wallace - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Jalen Williams - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Chet Holmgren - Out (volta prevista: 2027-01-07)",
+     "Oklahoma City Thunder: Thomas Sorber - Out (volta prevista: 2027-01-31)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (volta prevista: 2027-10-01)",
+     "Utah Jazz: Josh Green - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Darryn Peterson - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Jusuf Nurkic - Out (volta prevista: 2027-01-02)",
+     "Utah Jazz: Jaxson Hayes - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Harrison Ingram - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Chucky Hepburn - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Airious Bailey - Day-To-Day (volta prevista: 2027-01-02)"
+    ],
+    "basq_principais": [
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)",
+     "Utah Jazz: Keyonte George (20.2 pontos; 7.1 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Oklahoma City Thunder (em casa, 15 jogos): marca Q1 28.4 Q2 27.4 Q3 30.6 Q4 27.7 | sofre Q1 26.5 Q2 26.5 Q3 28.3 Q4 27.3 | melhor quarto Q3 (+2.3 de saldo), pior Q4 (+0.4) | 1º tempo 55.8 x 2º tempo 58.3 pts (liga: 56.3 x 55.7)",
+     "Utah Jazz (fora, 17 jogos): marca Q1 27.4 Q2 26.8 Q3 28.0 Q4 28.9 | sofre Q1 28.3 Q2 31.3 Q3 29.7 Q4 27.4 | melhor quarto Q4 (+1.6 de saldo), pior Q2 (-4.5) | 1º tempo 54.2 x 2º tempo 56.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Oklahoma City Thunder, últimos 10: 8V, ritmo 97.2 (temporada 99.8), ataque 117.9 (113.7), defesa 112.2 (110.4) por 100 posses, eFG 56.5% (sofre 53.9%), total médio 223.6 pts",
+     "Utah Jazz, últimos 10: 2V, ritmo 102.7 (temporada 102.1), ataque 112.8 (108.7), defesa 120.2 (114.3) por 100 posses, eFG 55.0% (sofre 58.8%), total médio 239.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo Sports] What channel is Thunder vs Jazz on TV tonight? Time, NBA schedule, injury report",
+     "[média] [02/01 | Yahoo Sports] Chet Holmgren injury update: Will OKC Thunder star return vs Jazz?",
+     "[média] [01/01 | Sports Illustrated] OKC Thunder Announce Starting Lineup vs. Miami Heat to End 2026",
+     "[média] [31/12 | Yahoo Sports] Report: OKC Thunder apply for NBA DPE following Ajay Mitchell's injury",
+     "[média] [31/12 | Yahoo Sports] Oklahoma City Thunder Announce Injury Report vs. Miami Heat (Dec. 31)",
+     "[média] [02/01 | Yahoo Sports] Paul George explains what happened with late-game injury in Celtics win vs. Jazz",
+     "[média] [02/01 | Yahoo Sports] Celtics Land Unusual Injury Report News Before Jazz Game as 5 Key Players Ruled Out",
+     "[média] [01/01 | Sports Illustrated] Celtics Rest Two Key Players vs. Banged-Up Jazz: 3 Things That Matter Most, Injury Report",
+     "[média] [01/01 | Yahoo Sports] Boston Celtics Announce Disappointing Injury Report Before Utah Jazz Matchup",
+     "[média] [01/01 | Sports Illustrated] Jazz Injury Report vs. Celtics Rules Out Ace Bailey, Four Others"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Oklahoma City Thunder desfalcado de Ajay Mitchell, Chet Holmgren e Jalen Williams [alta]",
+      "Utah Jazz sem o segundo maior pontuador Darryn Peterson e Jusuf Nurkic [alta]",
+      "Jazz registra ritmo acelerado de 102.7 posses nos últimos 10 jogos, enquanto OKC opera a 97.2 [alta]"
+     ],
+     "analise": "O confronto apresenta elevado número de ausências relevantes em ambos os lados, reduzindo a eficiência ofensiva dos times. Contudo, as probabilidades de mercado já precificam estes fatores no total de pontos. Com o EV das opções de Under variando entre -1,3% e +0,3%, nenhuma das linhas oferece margem mínima exigida de +2,0% de valor esperado nas odds atuais.",
+     "desfalques": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell",
+       "Chet Holmgren",
+       "Jalen Williams",
+       "Cason Wallace",
+       "Thomas Sorber"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green",
+       "Jusuf Nurkic"
+      ]
+     },
+     "desfalques_principais": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 2.02,
+     "prob_final": 0.489,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 2.09,
+     "resumo": "Sem valor nesta odd (prob. 48.9%, Sem valor).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-02T16:20:15.558834+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Oklahoma City Thunder x Utah Jazz",
+   "inicio": "2027-01-03T01:00:00Z",
+   "casa": "Unibet",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718421",
+   "sport_key": "basketball_nba",
+   "casa_time": "Oklahoma City Thunder",
+   "fora_time": "Utah Jazz",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 230.5",
+   "odd": 1.7752,
+   "odd_justa": 1.735,
+   "prob": 0.5764,
+   "ev": 0.0232,
+   "stake": 74.98,
+   "stake_pct": 0.0075,
+   "unidades": 0.75,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 230.5": 2.19,
+     "Under 230.5": 1.7353
+    },
+    "prob_justa": {
+     "Over 230.5": 0.4402,
+     "Under 230.5": 0.5598
+    },
+    "melhores": {
+     "Over 230.5": {
+      "odd": 2.15,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 230.5": {
+      "odd": 1.7752,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 225.5,
+     "prob_over_perfil": 0.3849
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0062,
+   "analise": {
+    "p_mercado": 0.5598,
+    "p_modelo": null,
+    "p_final": 0.5598,
+    "ev_ajustado": -0.0062,
+    "selo": "descartada",
+    "fonte": "balldontlie",
+    "lesoes": [
+     "Oklahoma City Thunder: Cason Wallace - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Jalen Williams - Out (volta prevista: 2027-03-02)",
+     "Oklahoma City Thunder: Chet Holmgren - Out (volta prevista: 2027-01-07)",
+     "Oklahoma City Thunder: Thomas Sorber - Out (volta prevista: 2027-01-31)",
+     "Oklahoma City Thunder: Ajay Mitchell - Out (volta prevista: 2027-10-01)",
+     "Utah Jazz: Josh Green - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Darryn Peterson - Out (volta prevista: 2027-01-04)",
+     "Utah Jazz: Jusuf Nurkic - Out (volta prevista: 2027-01-02)",
+     "Utah Jazz: Jaxson Hayes - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Harrison Ingram - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Chucky Hepburn - Day-To-Day (volta prevista: 2027-01-02)",
+     "Utah Jazz: Airious Bailey - Day-To-Day (volta prevista: 2027-01-02)"
+    ],
+    "basq_principais": [
+     "Oklahoma City Thunder: Shai Gilgeous-Alexander (30.7 pontos; 5.2 assistências), Ajay Mitchell (17.2 pontos), Isaiah Hartenstein (11.0 rebotes)",
+     "Utah Jazz: Keyonte George (20.2 pontos; 7.1 assistências), Darryn Peterson (15.6 pontos), Jaxson Hayes (6.3 rebotes)"
+    ],
+    "contexto_tabela": [],
+    "basq_quartos": [
+     "Oklahoma City Thunder (em casa, 15 jogos): marca Q1 28.4 Q2 27.4 Q3 30.6 Q4 27.7 | sofre Q1 26.5 Q2 26.5 Q3 28.3 Q4 27.3 | melhor quarto Q3 (+2.3 de saldo), pior Q4 (+0.4) | 1º tempo 55.8 x 2º tempo 58.3 pts (liga: 56.3 x 55.7)",
+     "Utah Jazz (fora, 17 jogos): marca Q1 27.4 Q2 26.8 Q3 28.0 Q4 28.9 | sofre Q1 28.3 Q2 31.3 Q3 29.7 Q4 27.4 | melhor quarto Q4 (+1.6 de saldo), pior Q2 (-4.5) | 1º tempo 54.2 x 2º tempo 56.9 pts (liga: 56.3 x 55.7)"
+    ],
+    "base_stats": [
+     "Oklahoma City Thunder, últimos 10: 8V, ritmo 97.2 (temporada 99.8), ataque 117.9 (113.7), defesa 112.2 (110.4) por 100 posses, eFG 56.5% (sofre 53.9%), total médio 223.6 pts",
+     "Utah Jazz, últimos 10: 2V, ritmo 102.7 (temporada 102.1), ataque 112.8 (108.7), defesa 120.2 (114.3) por 100 posses, eFG 55.0% (sofre 58.8%), total médio 239.4 pts"
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo Sports] What channel is Thunder vs Jazz on TV tonight? Time, NBA schedule, injury report",
+     "[média] [02/01 | Yahoo Sports] Chet Holmgren injury update: Will OKC Thunder star return vs Jazz?",
+     "[média] [01/01 | Sports Illustrated] OKC Thunder Announce Starting Lineup vs. Miami Heat to End 2026",
+     "[média] [31/12 | Yahoo Sports] Report: OKC Thunder apply for NBA DPE following Ajay Mitchell's injury",
+     "[média] [31/12 | Yahoo Sports] Oklahoma City Thunder Announce Injury Report vs. Miami Heat (Dec. 31)",
+     "[média] [02/01 | Yahoo Sports] Paul George explains what happened with late-game injury in Celtics win vs. Jazz",
+     "[média] [02/01 | Yahoo Sports] Celtics Land Unusual Injury Report News Before Jazz Game as 5 Key Players Ruled Out",
+     "[média] [01/01 | Sports Illustrated] Celtics Rest Two Key Players vs. Banged-Up Jazz: 3 Things That Matter Most, Injury Report",
+     "[média] [01/01 | Yahoo Sports] Boston Celtics Announce Disappointing Injury Report Before Utah Jazz Matchup",
+     "[média] [01/01 | Sports Illustrated] Jazz Injury Report vs. Celtics Rules Out Ace Bailey, Four Others"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Oklahoma City Thunder desfalcado de Ajay Mitchell, Chet Holmgren e Jalen Williams [alta]",
+      "Utah Jazz sem o segundo maior pontuador Darryn Peterson e Jusuf Nurkic [alta]",
+      "Jazz registra ritmo acelerado de 102.7 posses nos últimos 10 jogos, enquanto OKC opera a 97.2 [alta]"
+     ],
+     "analise": "O confronto apresenta elevado número de ausências relevantes em ambos os lados, reduzindo a eficiência ofensiva dos times. Contudo, as probabilidades de mercado já precificam estes fatores no total de pontos. Com o EV das opções de Under variando entre -1,3% e +0,3%, nenhuma das linhas oferece margem mínima exigida de +2,0% de valor esperado nas odds atuais.",
+     "desfalques": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell",
+       "Chet Holmgren",
+       "Jalen Williams",
+       "Cason Wallace",
+       "Thomas Sorber"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson",
+       "Josh Green",
+       "Jusuf Nurkic"
+      ]
+     },
+     "desfalques_principais": {
+      "Oklahoma City Thunder": [
+       "Ajay Mitchell"
+      ],
+      "Utah Jazz": [
+       "Darryn Peterson"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "sem dado"
+     },
+     "odd_analisada": 1.7752,
+     "prob_final": 0.56,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 1.82,
+     "resumo": "Sem valor nesta odd (prob. 56.0%, Marginal).",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-02T16:20:15.558828+00:00",
+    "com_escalacao": false
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New Orleans Pelicans x Miami Heat",
+   "inicio": "2027-01-03T00:00:00Z",
+   "casa": "Betway",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718417",
+   "sport_key": "basketball_nba",
+   "casa_time": "New Orleans Pelicans",
+   "fora_time": "Miami Heat",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 229.5",
+   "odd": 2.15,
+   "odd_justa": 2.103,
+   "prob": 0.4756,
+   "ev": 0.0225,
+   "stake": 48.85,
+   "stake_pct": 0.0049,
+   "unidades": 0.49,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 229.5": 1.7463,
+     "Under 229.5": 2.16
+    },
+    "prob_justa": {
+     "Over 229.5": 0.5548,
+     "Under 229.5": 0.4452
+    },
+    "melhores": {
+     "Over 229.5": {
+      "odd": 1.8,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 229.5": {
+      "odd": 2.15,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 227.5,
+     "prob_over_perfil": 0.4535
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0429,
+   "analise": {
+    "p_mercado": 0.4452,
+    "p_modelo": null,
+    "p_final": 0.4452,
+    "ev_ajustado": -0.0429,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New Orleans Pelicans x Miami Heat",
+   "inicio": "2027-01-03T00:00:00Z",
+   "casa": "Betway",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718417",
+   "sport_key": "basketball_nba",
+   "casa_time": "New Orleans Pelicans",
+   "fora_time": "Miami Heat",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 230.5",
+   "odd": 2.05,
+   "odd_justa": 2.006,
+   "prob": 0.4985,
+   "ev": 0.0219,
+   "stake": 52.12,
+   "stake_pct": 0.0052,
+   "unidades": 0.52,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 230.5": 1.8197,
+     "Under 230.5": 2.06
+    },
+    "prob_justa": {
+     "Over 230.5": 0.5321,
+     "Under 230.5": 0.4679
+    },
+    "melhores": {
+     "Over 230.5": {
+      "odd": 1.8696,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 230.5": {
+      "odd": 2.05,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 227.5,
+     "prob_over_perfil": 0.4303
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0407,
+   "analise": {
+    "p_mercado": 0.4679,
+    "p_modelo": null,
+    "p_final": 0.4679,
+    "ev_ajustado": -0.0407,
+    "selo": "descartada"
+   }
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "Atlanta Hawks x Dallas Mavericks",
+   "inicio": "2027-01-03T00:30:00Z",
+   "casa": "Betway",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718418",
+   "sport_key": "basketball_nba",
+   "casa_time": "Atlanta Hawks",
+   "fora_time": "Dallas Mavericks",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Over 223.5",
+   "odd": 1.8333,
+   "odd_justa": 1.794,
+   "prob": 0.5574,
+   "ev": 0.0219,
+   "stake": 65.71,
+   "stake_pct": 0.0066,
+   "unidades": 0.66,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 223.5": 1.8333,
+     "Under 223.5": 2.03
+    },
+    "prob_justa": {
+     "Over 223.5": 0.5264,
+     "Under 223.5": 0.4736
+    },
+    "melhores": {
+     "Over 223.5": {
+      "odd": 1.8333,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 223.5": {
+      "odd": 2.0,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 229.1,
+     "prob_over_perfil": 0.6297
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0349,
+   "analise": {
+    "p_mercado": 0.5264,
+    "p_modelo": null,
+    "p_final": 0.5264,
+    "ev_ajustado": -0.0349,
+    "selo": "descartada"
    }
   },
   {
@@ -1423,13 +3347,170 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0136,
    "analise": {
     "p_mercado": 0.6115,
     "p_modelo": null,
     "p_final": 0.6115,
     "ev_ajustado": 0.0213,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/eng.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Bournemouth: R. Christie - Out (Yellow Cards)",
+     "Bournemouth: B. Gannon-Doak - Out (Concussion)",
+     "Bournemouth: J. Hill - Out (Head Injury)",
+     "Bournemouth: J. Sanchez - Out (Ankle Injury)",
+     "Bournemouth: A. Toth - Out (Hamstring Injury)",
+     "Bournemouth: A. Adli - Day-To-Day (Illness)",
+     "Aston Villa: L. Goretzka - Out (Muscle Injury)",
+     "Aston Villa: T. Mings - Out (Red Card)",
+     "Aston Villa: A. Onana - Out (Knee Injury - ACL)",
+     "Aston Villa: L. Lynch - Day-To-Day (Inactive)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Bournemouth: 10º com 26 pts (rodada 18/38) - meio de tabela",
+     "Aston Villa: 8º com 28 pts (rodada 18/38) - meio de tabela"
+    ],
+    "mando": [
+     "AFC Bournemouth em casa (9 jogos): 1.11 gols feitos e 0.78 sofridos por jogo (no geral 1.33 x 1.28) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 11%) | 10% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Aston Villa fora de casa (8 jogos): 2.25 gols feitos e 1.50 sofridos por jogo (no geral 1.83 x 1.56) | saiu atrás 1x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 22% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro Simon Hooper (7 jogos na temporada): 23.1 faltas, 5.7 cartões e 3.00 gols por jogo (liga: 23.3 / 4.4 / 2.82) - padrão"
+    ],
+    "base_stats": [
+     "AFC Bournemouth em casa, últimos 10 (liga e copas): gols 1.8x0.6, chutes 20.0x9.4, no gol 6.5x2.2, escanteios 7.2x3.4, faltas 13.1x13.5, posse 59%",
+     "Aston Villa fora, últimos 10 (liga e copas): gols 2.1x1.6, chutes 13.7x16.8, no gol 4.9x4.9, escanteios 4.0x5.6, faltas 12.6x13.7, posse 47%"
+    ],
+    "xg": [
+     "Bournemouth (últimos 6 jogos): 0.67 gols pró e 1.33 contra por jogo; xG 1.76 pró e 1.49 contra",
+     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.50 contra por jogo; xG 2.08 pró e 1.49 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [02/01 | BBC] Bournemouth vs Aston Villa: Premier League preview, team news, stats & head-to-head",
+     "[alta] [02/01 | Sky Sports] Bournemouth vs Aston Villa LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
+     "[média] [02/01 | Yahoo Sports] Aston Villa Starting XI vs Bournemouth: Confirmed Team News and Predicted Lineup",
+     "[alta] [30/12 | BBC] Bournemouth pier-to-pier swim set to return with new organiser",
+     "[média] [02/01 | Yahoo Sports] Bournemouth vs Aston Villa – Predicted lineup and team news",
+     "[alta] [02/01 | The New York Times] Aston Villa’s Jackson-Manzambi duo is one of the Premier League’s most dangerous - The Athletic",
+     "[alta] [31/12 | BBC] Match of the Day - Aston Villa v Liverpool Highlights",
+     "[alta] [30/12 | BBC] Premier League highlights: Aston Villa 2-5 Liverpool",
+     "[alta] [31/12 | Sky Sports] Liverpool come from behind to win at Aston Villa, but Jamie Carragher still concerned about Andoni Iraola's side",
+     "[alta] [31/12 | The Guardian] Aston Villa launch appeal against Tyrone Mings’ red card in Liverpool game"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Bournemouth apresenta defesa sólida em casa sofrendo apenas 0.78 gols por jogo (ESPN)",
+      "Aston Villa chega com desfalques na defesa e meio-campo (Mings e Onana suspensos/lesionados - ESPN)",
+      "Ambas as equipes estão em posição intermediária na tabela sem urgência extrema de pontuação (ESPN)"
+     ],
+     "analise": "O Bournemouth costuma adotar postura mais contida atuando em casa, mantendo média baixa de gols sofridos na Premier League. O Aston Villa vem de jogos movimentados fora, porém conta com ausências relevantes no setor defensivo e de marcação. Com probabilidades combinadas indicando valor positivo acima de 2% em ambas as linhas, há valor nas entradas em Under.",
+     "desfalques": {
+      "Bournemouth": [
+       "R. Christie",
+       "B. Gannon-Doak",
+       "J. Hill",
+       "J. Sanchez",
+       "A. Toth"
+      ],
+      "Aston Villa": [
+       "T. Mings",
+       "A. Onana",
+       "L. Goretzka"
+      ]
+     },
+     "desfalques_principais": {
+      "Bournemouth": [
+       "R. Christie"
+      ],
+      "Aston Villa": [
+       "T. Mings",
+       "A. Onana"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "pequena",
+      "superior": "",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.67,
+     "prob_final": 0.612,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.67,
+     "resumo": "Entrada validada no Under 1.5 1T com EV +2.1% no limite da odd mínima.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Gemini (gemini-3.6-flash)",
+    "analisado_em": "2027-01-02T16:19:13.972050+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0136
+  },
+  {
+   "esporte": "Basquete",
+   "liga": "NBA",
+   "jogo": "New Orleans Pelicans x Miami Heat",
+   "inicio": "2027-01-03T00:00:00Z",
+   "casa": "Betway",
+   "referencia": "Pinnacle 70% + perfil por quarto 30%",
+   "n_casas": 2,
+   "e_melhor_odd": true,
+   "evento_id": "k21718417",
+   "sport_key": "basketball_nba",
+   "casa_time": "New Orleans Pelicans",
+   "fora_time": "Miami Heat",
+   "origem": "coletor",
+   "mercado": "totals",
+   "selecao": "Under 233.5",
+   "odd": 1.8,
+   "odd_justa": 1.764,
+   "prob": 0.5668,
+   "ev": 0.0202,
+   "stake": 63.07,
+   "stake_pct": 0.0063,
+   "unidades": 0.63,
+   "mercado_info": {
+    "referencia": "Pinnacle 70% + perfil por quarto 30%",
+    "n_casas": 2,
+    "odds_referencia": {
+     "Over 233.5": 2.08,
+     "Under 233.5": 1.8065
+    },
+    "prob_justa": {
+     "Over 233.5": 0.4636,
+     "Under 233.5": 0.5364
+    },
+    "melhores": {
+     "Over 233.5": {
+      "odd": 2.15,
+      "casa": "Unibet (Kambi)"
+     },
+     "Under 233.5": {
+      "odd": 1.8,
+      "casa": "Unibet (Kambi)"
+     }
+    },
+    "perfil_quartos": {
+     "pontos_esperados": 227.5,
+     "prob_over_perfil": 0.3624
+    }
+   },
+   "desajustada": false,
+   "por_modelo": false,
+   "versao_modelo": "",
+   "preco_pin": "copia",
+   "ev_pinnacle": -0.0345,
+   "analise": {
+    "p_mercado": 0.5364,
+    "p_modelo": null,
+    "p_final": 0.5364,
+    "ev_ajustado": -0.0345,
+    "selo": "descartada"
    }
   }
  ],
@@ -1437,10 +3518,10 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2027-01-02T15:01:06.452771+00:00",
-  "revisao": false,
-  "analisadas": 7,
-  "confirmadas": 15,
-  "descartadas": 0
+  "rodou": "2027-01-02T16:16:18.616819+00:00",
+  "revisao": true,
+  "analisadas": 20,
+  "confirmadas": 14,
+  "descartadas": 16
  }
 }
