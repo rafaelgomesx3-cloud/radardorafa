@@ -5051,10 +5051,10 @@
   "ev_ajustado": 0.0372,
   "veredito_ia": "NAO APOSTAR",
   "ia_modelo": "Groq (openai/gpt-oss-120b)",
-  "ia_em": "2027-01-01T20:16:20.773522+00:00",
+  "ia_em": "2027-01-02T00:10:57.144908+00:00",
   "ia_confianca": "media",
   "ia_barrou": true,
-  "ia_fato": "Raptors com 4 titulares fora (Barnes, Leonard, Jackson-Davis, Key) – fonte: ESPN",
+  "ia_fato": "Raptors com 4 titulares importantes fora (Kawhi Leonard, Scottie Barnes, Jakob Poeltl, Trayce Jackson-Davis) – fonte: ESPN lesões",
   "origem": "coletor",
   "desajustada": false,
   "ev_pinnacle": 0.0372,
@@ -5062,7 +5062,11 @@
   "preco_pin": "copia",
   "stake_kelly": 103.29,
   "stake_pct": 0.0103,
-  "extra": false
+  "extra": false,
+  "odd_fech": 1.887,
+  "clv": 0.0074,
+  "fech_min_antes": 19,
+  "clv_estimado": false
  },
  {
   "evento_id": "k21718411",
