@@ -4,7 +4,9 @@ esporte, com escanteios, e o preço é de agora. Só mede: nenhum alerta, aposta
 Por que aqui e não ao vivo (usuário: "administre de forma inteligente"): ao vivo a Pinnapi dá conta (63 de 145 no dia mais cheio até 01/01). O que faltava era preço fresco ANTES do jogo:
 (1) FECHAMENTO: o do futebol vinha da API-Football, que relê as odds a cada ~4 h, e o do basquete não existia desde 29/12. Agora, 1 ou 2 consultas por horário de jogo, só com aposta pendente;
 (2) NO ALERTA: até 25 min depois de a aposta entrar, a odd justa de agora ao lado da que o alerta usou, para saber quantos alertas do futebol saíram com preço justo velho.
-O fechamento tem prioridade: a medida (2) para em TETO_ALERTA. Resposta velha, recusa ou erro = nada anotado, e a captura de antes continua valendo."""
+(3) ALERTA DE GOLS AO VIVO (ok do usuário, 02/01/2027, depois de "a pinacle nao pode ser a referencia de gols?"; config "pinn_gols"): logo antes do envio, diz na mensagem se ela confirma o valor.
+Só opina: não barra nem muda a aposta. Em 1.349 jogos-casa ela acertou a chance tanto quanto o robô, e exigir o valor dela quase zeraria os alertas (backtest/pinnacle_referencia_gols.py).
+O fechamento tem prioridade: a medida (2) para em TETO_ALERTA e a (3) em TETO_VIVO. Resposta velha, recusa ou erro = nada anotado, e a captura de antes continua valendo."""
 import json
 import os
 import time
@@ -18,6 +20,9 @@ import coletor
 ARQ = Path(__file__).resolve().parent / "dados" / "pinnradar.json"
 URL, PRAZO = "https://pinnradar.com/kit/v1/prematch/fixtures?sport_id=", 8
 ESPORTE = {"Futebol": 1, "Basquete": 3}
+VIVO, PRAZO_VIVO = "https://pinnradar.com/kit/v1/markets?event_type=live&sport_id=1", 3      # o alerta espera por ela no máximo isto (segundos)
+TETO_VIVO, SERVE, VELHA_VIVO = 80, 15, 20 * 1000     # consultas por dia; segundos em que a mesma resposta serve aos alertas da volta; ms
+_VIVO = [-1e9, None]                 # (relógio, jogos) da última resposta ao vivo
 TETO, TETO_ALERTA = 95, 60           # consultas por dia (UTC): no total; a partir daqui só o fechamento consulta
 JANELA_FECH = 6                      # minutos antes do jogo: o monitor passa a cada 5
 JANELA_ALERTA, TENTATIVAS = 25, 2    # minutos depois de a aposta entrar; consultas por aposta
@@ -50,9 +55,9 @@ def _gravar(d):
     ARQ.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def _abrir(esporte):
-    req = urllib.request.Request(f"{URL}{esporte}", headers={"x-portal-apikey": os.environ["PINNRADAR_KEY"].strip(), "User-Agent": "python-client"})
-    with urllib.request.urlopen(req, timeout=PRAZO) as r:
+def _abrir(esporte, vivo=False):
+    req = urllib.request.Request(VIVO if vivo else f"{URL}{esporte}", headers={"x-portal-apikey": os.environ["PINNRADAR_KEY"].strip(), "User-Agent": "python-client"})
+    with urllib.request.urlopen(req, timeout=PRAZO_VIVO if vivo else PRAZO) as r:
         return json.loads(r.read()), r.headers.get("X-Data-Status"), r.headers.get("X-Data-Age-Ms")
 
 
@@ -91,19 +96,21 @@ def quadro(eventos, em):
     return ligas
 
 
-def consultar(esporte, teto):
-    """O pré-jogo inteiro do esporte, ou None. A chave vai no cabeçalho e nunca aparece no log. Toda consulta conta na cota, mesmo a que falha."""
+def consultar(esporte, teto, vivo=False):
+    """O pré-jogo inteiro do esporte (vivo: a lista dos jogos ao vivo, como ela vem), ou None. A chave vai no cabeçalho e nunca aparece no log. Toda consulta conta na cota, mesmo a que falha."""
     d = _ler()
     if not os.environ.get("PINNRADAR_KEY", "").strip() or d["n"] >= teto or time.monotonic() < _ATE[0]:
         return None
     d["n"] += 1
     _gravar(d)
     try:
-        r, estado, idade = _abrir(ESPORTE[esporte])
+        r, estado, idade = _abrir(ESPORTE[esporte], vivo=True) if vivo else _abrir(ESPORTE[esporte])
         idade = int(idade)                  # sem a idade não dá para provar que é fresco: cai no erro
-        if estado != "fresh" or idade > VELHA:
+        if estado != "fresh" or idade > (VELHA_VIVO if vivo else VELHA):
             print(f"PinnRadar: quadro velho ({estado}, {idade} ms)", flush=True)
             return None
+        if vivo:
+            return [e for e in r["events"] if e.get("event_type") == "live" and not e.get("special")]
         return quadro(r["events"], (_agora() - timedelta(milliseconds=idade)).isoformat(timespec="seconds"))
     except urllib.error.HTTPError as ex:
         _ATE[0] = time.monotonic() + (3600 if ex.code in (401, 403, 429) else 600)
@@ -154,3 +161,44 @@ def no_alerta(pendentes, agora):
     d["alertas"] = {k: v for k, v in d["alertas"].items() if v["registrada"] >= corte}
     _gravar(d)
     return sum(bot.chave_fech(p) in med for p in novas)
+
+
+def _gols_vivo(linha, jogos):
+    """(odd do Over, odd do Under) da Pinnacle para este alerta de gols, ou o motivo de não servir."""
+    from analista import casar
+    perto = lambda e: abs((_hora(e["starts"]) - _hora(linha["inicio"])).total_seconds()) <= 5400
+    # os escanteios e cartões vêm como jogos à parte, com o nome do time seguido de "(Corners)" ou "(Bookings)"
+    achou = [e for e in jogos if "(" not in e["home"] + e["away"] and perto(e) and casar(linha["casa_time"], [e["home"]], .6) and casar(linha["fora_time"], [e["away"]], .6)]
+    if len(achou) != 1:
+        return "sem o jogo" if not achou else "jogo em dúvida"
+    ps = achou[0].get("periods") or {}
+    p = ps.get("num_1" if linha["mercado"] == "gols_1t" else "num_0") or {}
+    est = achou[0].get("state") or {}
+    placar = [(est.get(x) or {}).get("score") for x in ("home", "away")]
+    if f"{placar[0]} x {placar[1]}" != linha.get("placar_alerta"):
+        return "placar diferente"            # um dos dois está atrasado: a comparação enganaria
+    if p.get("status") != "open":
+        return "mercado fechado"
+    return next(((v["over"], v["under"]) for v in (p.get("totals") or {}).values() if v.get("points") == float(linha["selecao"].split()[-1]) and v.get("over") and v.get("under")), "sem a linha")
+
+
+def confirma_gols(cfg, linha, linhas):
+    """A mensagem do alerta de gols ao vivo com a opinião da Pinnacle no fim; sem resposta útil, a mesma de antes. Anota em linha["pinn_vivo"] para medir confirmados x negados."""
+    if not cfg.get("pinn_gols", False) or linha.get("esporte") != "Futebol" or linha.get("mercado") not in ("totals", "gols_1t") or not linha["selecao"].startswith("Over ") or not linha.get("odd"):
+        return linhas
+    try:
+        if time.monotonic() - _VIVO[0] > SERVE:
+            _VIVO[1] = consultar("Futebol", TETO_VIVO, vivo=True)
+            _VIVO[0] = time.monotonic()
+        v = _gols_vivo(linha, _VIVO[1]) if _VIVO[1] is not None else "sem resposta"
+        if isinstance(v, str):
+            linha["pinn_vivo"] = {"motivo": v}
+            return linhas
+        p = coletor._shin({"Over": v[0], "Under": v[1]})["Over"]
+        ev = p * linha["odd"] - 1
+        linha["pinn_vivo"] = {"confirma": ev >= 0, "ev": round(ev, 4), "justa": round(1 / p, 3), "over": v[0], "under": v[1]}
+        fica = [x for x in linhas if "Sem a Pinnacle: ela não confirmou" not in x[0]]     # aviso antigo, de quando não havia preço dela ao vivo
+        return fica + [(f"{'✅ A Pinnacle confirma' if ev >= 0 else '⚠️ A Pinnacle não confirma'} o valor (odd justa dela {1 / p:.2f})", False)]
+    except Exception as ex:                   # a opinião nunca segura o alerta
+        print(f"PinnRadar, alerta de gols: {type(ex).__name__}", flush=True)
+        return linhas

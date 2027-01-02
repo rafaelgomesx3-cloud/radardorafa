@@ -2718,6 +2718,7 @@ def despachar(cfg, al, avisados):
                 linhas = list(linhas) + [(bot.aviso_contra_pre(linha, contra), False)]
         if linhas:  # linhas extras do mesmo mercado vão só para a planilha (já citadas no alerta principal)
             linhas = movi.confirmar(cfg, linha, linhas)   # NBA e EuroLeague: a bet365 confirma? Só avisa, não segura
+            linhas = pinnradar.confirma_gols(cfg, linha, linhas)   # gols ao vivo: a Pinnacle confirma? Só avisa, não segura
             try:
                 bot.enviar(cfg, linhas, push=4)
             except Exception as ex:       # uma falha no envio não pode levar junto os outros alertas da volta nem a anotação dos que já saíram

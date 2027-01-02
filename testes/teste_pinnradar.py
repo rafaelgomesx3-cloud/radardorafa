@@ -46,6 +46,7 @@ class Radar(unittest.TestCase):
     def setUp(self):
         self.lidas, self.resp, self.agora, self.t = [], (EV, "fresh", "6000"), AGORA, 100.0
         p._ATE[0] = 0.0
+        p._VIVO[:] = [-1e9, None]
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
         for m in (mock.patch.object(p, "ARQ", Path(d.name) / "r.json"), mock.patch.object(bot, "FECHAMENTO", Path(d.name) / "f.json"), mock.patch.object(p, "_agora", lambda: self.agora),
@@ -57,8 +58,8 @@ class Radar(unittest.TestCase):
         c.__enter__()
         self.addCleanup(c.__exit__, None, None, None)
 
-    def abrir(self, esporte):
-        self.lidas.append(esporte)
+    def abrir(self, esporte, vivo=False):
+        self.lidas.append("vivo" if vivo else esporte)
         if isinstance(self.resp, Exception):
             raise self.resp
         ev, s, i = self.resp
@@ -144,6 +145,66 @@ class Radar(unittest.TestCase):
         bot.FECHAMENTO.unlink()
         self.resp = TimeoutError()
         self.assertGreater(1.7, self.capturar(velho)[CH]["odd_justa"])                            # fica a captura de antes
+
+    # ---- alerta de gols ao vivo (usuário, 02/01/2027): a Pinnacle confirma? só opina
+    G = {**A, "inicio": Z(AGORA - timedelta(hours=1)), "selecao": "Over 3.5", "odd": 2.1, "placar_alerta": "1 x 1"}
+    MSG = [("Over 3.5 gols @ 2.10", True), ("⚠️ Sem a Pinnacle: ela não confirmou o valor; vale a nossa conta", False)]
+
+    def vivo(self, over=2.0, under=2.0, placar=(1, 1), linha=None, estado="open", periodo="num_0", **ev):
+        e = {**evento(50, "Arsenal", "Chelsea", PID, "x", 1, **{periodo: {**per(0, [(3.5, over, under), (2.5, 1.2, 4.5)]), "status": estado}}), "starts": Z(AGORA - timedelta(hours=1)),
+             "event_type": "live", "state": {"home": {"score": placar[0]}, "away": {"score": placar[1]}}, **ev}
+        canto = {**e, "event_id": 51, "home": "Arsenal (Corners)", "away": "Chelsea (Corners)"}
+        if not isinstance(self.resp, Exception):
+            self.resp = ([canto, e], "fresh", "0")
+        p._VIVO[:] = [-1e9, None]
+        x = dict(linha or self.G)
+        return x, p.confirma_gols({"pinn_gols": True}, x, list(self.MSG))
+
+    def test_gols_confirma_e_nega(self):
+        x, m = self.vivo()
+        self.assertEqual((x["pinn_vivo"]["confirma"], x["pinn_vivo"]["ev"], m[-1][0]), (True, .05, "✅ A Pinnacle confirma o valor (odd justa dela 2.00)"))
+        self.assertEqual(len(m), 2)                                                              # o aviso antigo dá lugar à resposta
+        x, m = self.vivo(2.3, 1.7)
+        self.assertFalse(x["pinn_vivo"]["confirma"])
+        self.assertTrue(m[-1][0].startswith("⚠️ A Pinnacle não confirma o valor"))
+        x, _ = self.vivo(linha={**self.G, "mercado": "gols_1t"}, periodo="num_1")
+        self.assertTrue(x["pinn_vivo"]["confirma"])
+
+    def test_gols_sem_resposta_util_a_mensagem_nao_muda(self):
+        outro = {**self.G, "casa_time": "Outro Time", "fora_time": "Mais Um"}
+        for k, motivo in (({"placar": (2, 1)}, "placar diferente"), ({"estado": "closed"}, "mercado fechado"), ({"linha": {**self.G, "selecao": "Over 4.5"}}, "sem a linha"),
+                          ({"linha": outro}, "sem o jogo"), ({"starts": Z(AGORA - timedelta(hours=5))}, "sem o jogo")):
+            x, m = self.vivo(**k)
+            self.assertEqual((x["pinn_vivo"], m), ({"motivo": motivo}, self.MSG))
+        for r in (TimeoutError(), ValueError()):
+            self.resp = r
+            x, m = self.vivo()
+            self.assertEqual((x["pinn_vivo"], m), ({"motivo": "sem resposta"}, self.MSG))
+
+    def test_gols_velho_cota_e_uma_consulta_por_volta(self):
+        self.vivo()
+        n = len(self.lidas)
+        p.confirma_gols({"pinn_gols": True}, dict(self.G), [])
+        self.assertEqual(len(self.lidas), n)                                                     # 2º alerta da mesma volta: a mesma resposta
+        self.t += p.SERVE + 1
+        p.confirma_gols({"pinn_gols": True}, dict(self.G), [])
+        self.assertEqual((len(self.lidas), self.lidas[-1]), (n + 1, "vivo"))
+        self.t += p.SERVE + 1
+        self.resp = (self.resp[0], "fresh", "30000")
+        x = dict(self.G)
+        self.assertEqual((p.confirma_gols({"pinn_gols": True}, x, self.MSG), x["pinn_vivo"]), (self.MSG, {"motivo": "sem resposta"}))
+        self.t += p.SERVE + 1
+        p.ARQ.write_text(json.dumps({"dia": "2027-01-02", "n": p.TETO_VIVO}))
+        n = len(self.lidas)
+        p.confirma_gols({"pinn_gols": True}, dict(self.G), self.MSG)
+        self.assertEqual(len(self.lidas), n)                                                     # o resto do dia fica para o fechamento
+
+    def test_gols_so_over_do_futebol_e_ligado(self):
+        for k, cfg in (({"esporte": "Basquete"}, True), ({"mercado": "escanteios"}, True), ({"selecao": "Under 3.5"}, True), ({}, False)):
+            x = {**self.G, **k}
+            self.assertEqual(p.confirma_gols({"pinn_gols": cfg}, x, self.MSG), self.MSG)
+            self.assertNotIn("pinn_vivo", x)
+        self.assertEqual(self.lidas, [])
 
 
 if __name__ == "__main__":
