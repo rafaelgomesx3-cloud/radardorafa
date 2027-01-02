@@ -6375,5 +6375,60 @@
   "odd_propria": true,
   "odd_alta": "pressão forte: 2 chutes no gol nos últimos minutos",
   "extra": false
+ },
+ {
+  "detectada": "2027-01-02T14:13:32+00:00",
+  "inicio": "2027-01-02T12:30:00Z",
+  "esporte": "Futebol",
+  "liga": "Premiership (Escócia)",
+  "sport_key": "soccer_spl",
+  "evento_id": "k1556754",
+  "jogo": "Dundee x Dundee Utd",
+  "casa_time": "Dundee",
+  "fora_time": "Dundee Utd",
+  "selecao": "Over 9.5",
+  "odd": 2.31,
+  "odd_justa": 1.366,
+  "ev": 0.6908,
+  "minuto": 84,
+  "placar_alerta": "2 x 1",
+  "tipo": "Canto limite",
+  "mercado": "escanteios",
+  "casa": "",
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "idade_justa": null,
+  "momento": "⏱️ acréscimo previsto: 5 min; 9 cantos até agora; quem perde por 1 pressiona; chance 73%; briga contra o rebaixamento; ⚠️ valor muito alto: confira a linha e a odd na casa antes de entrar",
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "odd_origem": "atraso",
+  "odd_lida": 2.25,
+  "ev_alto": true,
+  "contexto_canto": 1,
+  "canto_novo": true,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    39.0,
+    61.0
+   ],
+   "gol": [
+    0,
+    0
+   ],
+   "chutes": [
+    1.0,
+    3.0
+   ],
+   "posse_jogo": [
+    39.0,
+    61.0
+   ]
+  },
+  "odd_alta": "acréscimo do canto limite",
+  "canto_e_gol": true,
+  "extra": false
  }
 ]
