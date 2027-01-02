@@ -1,124 +1,9 @@
 {
  "atualizado": "2027-01-02T09:01:29.615567+00:00",
  "demo": false,
- "eventos_analisados": 58,
+ "eventos_analisados": 86,
  "esportes": [],
  "apostas": [
-  {
-   "esporte": "Futebol",
-   "liga": "Liga Saudita",
-   "jogo": "Al-Faisaly FC x Al Riyadh",
-   "inicio": "2027-01-02T13:30:00Z",
-   "casa": "Betfair",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1603119",
-   "sport_key": "soccer_saudi_arabia_pro_league",
-   "casa_time": "Al-Faisaly FC",
-   "fora_time": "Al Riyadh",
-   "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "Al-Faisaly FC -1.5",
-   "odd": 4.5,
-   "odd_justa": 3.933,
-   "prob": 0.2543,
-   "ev": 0.1442,
-   "stake": 103.02,
-   "stake_pct": 0.0103,
-   "unidades": 1.03,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Al-Faisaly FC -1.5": 3.6,
-     "Al Riyadh +1.5": 1.3
-    },
-    "fator_ev": 1.0,
-    "prob_justa": {
-     "Al-Faisaly FC -1.5": 0.2543,
-     "Al Riyadh +1.5": 0.7457
-    },
-    "melhores": {
-     "Al-Faisaly FC -1.5": {
-      "odd": 4.5,
-      "casa": "Unibet (Kambi)"
-     },
-     "Al Riyadh +1.5": {
-      "odd": 1.37,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": true,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.1172,
-   "analise": {
-    "p_mercado": 0.2543,
-    "p_modelo": null,
-    "p_final": 0.2543,
-    "ev_ajustado": 0.1442,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
-      "Ambas equipes lutam contra o rebaixamento; Al-Faisaly 14º (14 pts) vs Al Riyadh 16º (13 pts) [alta]",
-      "Al Riyadh sofre 1.88 gols fora de casa por jogo, indicando defesa vulnerável [alta]"
-     ],
-     "analise": "Al Faisaly tem leve vantagem em casa e ambos os times precisam pontuar para fugir da zona de rebaixamento, o que favorece jogos com mais gols e spreads favoráveis ao mandante.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "media",
-      "superior": "al-faisaly fc",
-      "importancia": "alta"
-     },
-     "odd_analisada": 4.5,
-     "prob_final": 0.254,
-     "veredito": "APOSTAR",
-     "odd_minima": 4.5,
-     "resumo": "Spread Al-Faisaly -1.5 @4.5: EV +14.3%, aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T10:17:29.810822+00:00",
-    "com_escalacao": false
-   }
-  },
   {
    "esporte": "Futebol",
    "liga": "Liga Saudita",
@@ -169,43 +54,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.1264,
    "analise": {
     "p_mercado": 0.3848,
     "p_modelo": null,
     "p_final": 0.3848,
     "ev_ajustado": 0.1327,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -231,8 +85,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810837+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.1264
   },
   {
    "esporte": "Futebol",
@@ -428,43 +312,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.1085,
    "analise": {
     "p_mercado": 0.4611,
     "p_modelo": null,
     "p_final": 0.4611,
     "ev_ajustado": 0.1099,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -490,8 +343,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810843+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.1085
   },
   {
    "esporte": "Futebol",
@@ -543,43 +426,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.1012,
    "analise": {
     "p_mercado": 0.5471,
     "p_modelo": null,
     "p_final": 0.5471,
     "ev_ajustado": 0.1046,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -605,8 +457,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810849+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.1012
   },
   {
    "esporte": "Futebol",
@@ -654,43 +536,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0935,
    "analise": {
     "p_mercado": 0.6127,
     "p_modelo": null,
     "p_final": 0.6127,
     "ev_ajustado": 0.1029,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -716,8 +567,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810853+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.0935
   },
   {
    "esporte": "Futebol",
@@ -774,46 +655,6 @@
     "p_final": 0.3828,
     "ev_ajustado": 0.1024,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/esp.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Levante: N. Perez - Out (Red Card)",
-     "Levante: M. Sanchez - Out (Knee Injury)",
-     "Valencia: S. Canos - Out (Transfer Negotiations)",
-     "Valencia: A. Danjuma - Out (Foot Injury)",
-     "Valencia: M. Diakhaby - Out (Illness)",
-     "Valencia: A. Dieng - Out (Hamstring Injury)",
-     "Valencia: D. Lopez - Out (Knee Injury)",
-     "Valencia: J. Vazquez - Out (Thigh Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
-     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
-    ],
-    "mando": [
-     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
-     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
-     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
-    ],
-    "xg": [
-     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
-     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
-     "[média] [30/12 | Yahoo Sports] Valencia ready to pay part of Dovbyk loan fee to convince Roma",
-     "[baixa] [31/12 | Transfermarkt] Club Eagles - Record vs Club Valencia (Detailed view)",
-     "[baixa] [30/12 | Transfermarkt] Valencia CF"
-    ],
     "parecer": {
      "fatos_chave": [
       "Levante é o 18º colocado na zona de rebaixamento e precisa da vitória em casa [alta]",
@@ -852,7 +693,46 @@
     },
     "ia": "Gemini (gemini-3.5-flash)",
     "analisado_em": "2027-01-02T10:19:38.067483+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Levante: N. Perez - Out (Red Card)",
+     "Levante: M. Sanchez - Out (Knee Injury)",
+     "Valencia: S. Canos - Out (Transfer Negotiations)",
+     "Valencia: A. Danjuma - Out (Foot Injury)",
+     "Valencia: M. Diakhaby - Out (Illness)",
+     "Valencia: A. Dieng - Out (Hamstring Injury)",
+     "Valencia: D. Lopez - Out (Knee Injury)",
+     "Valencia: J. Vazquez - Out (Thigh Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
+     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
+     "[média] [30/12 | Yahoo Sports] Valencia ready to pay part of Dovbyk loan fee to convince Roma",
+     "[baixa] [31/12 | Transfermarkt] Club Eagles - Record vs Club Valencia (Detailed view)",
+     "[baixa] [30/12 | Transfermarkt] Valencia CF"
+    ],
+    "contexto_tabela": [
+     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
+     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
+    ],
+    "mando": [
+     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
+     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
+     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
+    ]
    },
    "ev_min_metodos": 0.0913
   },
@@ -906,47 +786,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0525,
    "analise": {
     "p_mercado": 0.2002,
     "p_modelo": null,
     "p_final": 0.2002,
     "ev_ajustado": 0.1009,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/por.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Sporting CP: 3º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Champions League (Qualification))",
-     "Santa Clara: 4º com 29 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Europa League (Qualification))"
-    ],
-    "mando": [
-     "Sporting CP em casa (8 jogos): 2.25 gols feitos e 1.25 sofridos por jogo (no geral 2.19 x 1.19) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 0% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)",
-     "Santa Clara fora de casa (7 jogos): 1.29 gols feitos e 0.57 sofridos por jogo (no geral 1.56 x 0.81) | saiu atrás 2x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 22% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Joao Goncalves (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Sporting CP em casa, últimos 10 (liga e copas): gols 2.8x1.4, chutes 16.8x10.2, no gol 4.9x3.5, escanteios 5.8x3.2, faltas 12.0x12.4, posse 60%",
-     "Santa Clara fora, últimos 7 (liga e copas): gols 1.29x0.57, chutes 13.3x10.6, no gol 3.6x3.0, escanteios 4.7x5.7, faltas 15.7x13.6, posse 47%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [30/12 | The New York Times] Jesse Derry to have Sporting CP loan terminated and return to Chelsea - The Athletic",
-     "[alta] [30/12 | The New York Times] Nottingham Forest make contact with Sporting CP over Maxi Araujo",
-     "[alta] [29/12 | ESPN] Benfica vs. Sporting (29 Dec, 2026) Live Score - ESPN (UK)",
-     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
-     "[média] [30/12 | Yahoo Sports] Chelsea set to terminate Jesse Derry’s Sporting CP loan in January",
-     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
-     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
-     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
-     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
-     "[média] [01/01 | Diario AS] CD Santa Clara 4-0 Estrela Amadora: results, summary and goals"
-    ],
     "parecer": {
      "fatos_chave": [
       "Sporting CP marca 2,8 gols por jogo em casa e sofre 1,25 gols (ESPN)",
@@ -972,8 +817,42 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:20:15.504314+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [30/12 | The New York Times] Jesse Derry to have Sporting CP loan terminated and return to Chelsea - The Athletic",
+     "[alta] [30/12 | The New York Times] Nottingham Forest make contact with Sporting CP over Maxi Araujo",
+     "[alta] [29/12 | ESPN] Benfica vs. Sporting (29 Dec, 2026) Live Score - ESPN (UK)",
+     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
+     "[média] [30/12 | Yahoo Sports] Chelsea set to terminate Jesse Derry’s Sporting CP loan in January",
+     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
+     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
+     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
+     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
+     "[média] [01/01 | Diario AS] CD Santa Clara 4-0 Estrela Amadora: results, summary and goals"
+    ],
+    "contexto_tabela": [
+     "Sporting CP: 3º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Champions League (Qualification))",
+     "Santa Clara: 4º com 29 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Europa League (Qualification))"
+    ],
+    "mando": [
+     "Sporting CP em casa (8 jogos): 2.25 gols feitos e 1.25 sofridos por jogo (no geral 2.19 x 1.19) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 0% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)",
+     "Santa Clara fora de casa (7 jogos): 1.29 gols feitos e 0.57 sofridos por jogo (no geral 1.56 x 0.81) | saiu atrás 2x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 22% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Joao Goncalves (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Sporting CP em casa, últimos 10 (liga e copas): gols 2.8x1.4, chutes 16.8x10.2, no gol 4.9x3.5, escanteios 5.8x3.2, faltas 12.0x12.4, posse 60%",
+     "Santa Clara fora, últimos 7 (liga e copas): gols 1.29x0.57, chutes 13.3x10.6, no gol 3.6x3.0, escanteios 4.7x5.7, faltas 15.7x13.6, posse 47%"
+    ]
+   },
+   "ev_min_metodos": 0.0525
   },
   {
    "esporte": "Futebol",
@@ -1169,54 +1048,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0759,
    "analise": {
     "p_mercado": 0.4242,
     "p_modelo": null,
     "p_final": 0.4242,
     "ev_ajustado": 0.0818,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/fra.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Estac Troyes: I. Boura - Out (Muscle Injury)",
-     "Estac Troyes: N. Donkor - Out (Injury)",
-     "Estac Troyes: Y. Kone - Out (Knee Injury)",
-     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
-     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
-     "Rennes: Q. Merlin - Out (Groin Injury)",
-     "Rennes: B. Samba - Out (Hip Injury)",
-     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
-    ],
-    "mando": [
-     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
-     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
-    ],
-    "xg": [
-     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
-     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[baixa] [30/12 | Transfermarkt] ESTAC Troyes - Stade Rennais prediction & tips 02.01.2027",
-     "[média] [02/01 | Yahoo] TA Rennes Injuries",
-     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
-     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
-     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
-    ],
     "parecer": {
      "fatos_chave": [
       "Troyes possui média de 6.7 escanteios a favor em casa e o Rennes registra 5.9 como visitante [alta]",
@@ -1254,8 +1091,49 @@
     },
     "ia": "Gemini (gemini-3.5-flash)",
     "analisado_em": "2027-01-02T10:21:35.684045+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Estac Troyes: I. Boura - Out (Muscle Injury)",
+     "Estac Troyes: N. Donkor - Out (Injury)",
+     "Estac Troyes: Y. Kone - Out (Knee Injury)",
+     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
+     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
+     "Rennes: Q. Merlin - Out (Groin Injury)",
+     "Rennes: B. Samba - Out (Hip Injury)",
+     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
+     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[baixa] [30/12 | Transfermarkt] ESTAC Troyes - Stade Rennais prediction & tips 02.01.2027",
+     "[média] [02/01 | Yahoo] TA Rennes Injuries",
+     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
+     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
+     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
+    ],
+    "contexto_tabela": [
+     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
+    ],
+    "mando": [
+     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
+     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
+    ]
+   },
+   "ev_min_metodos": 0.0759
   },
   {
    "esporte": "Futebol",
@@ -1311,124 +1189,76 @@
     "p_modelo": null,
     "p_final": 0.3605,
     "ev_ajustado": 0.0815,
-    "selo": "confirmada"
-   },
-   "ev_min_metodos": 0.0679
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Liga Saudita",
-   "jogo": "Al-Faisaly FC x Al Riyadh",
-   "inicio": "2027-01-02T13:30:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1603119",
-   "sport_key": "soccer_saudi_arabia_pro_league",
-   "casa_time": "Al-Faisaly FC",
-   "fora_time": "Al Riyadh",
-   "origem": "coletor",
-   "mercado": "spreads",
-   "selecao": "Al Riyadh +0.75",
-   "odd": 1.6,
-   "odd_justa": 1.473,
-   "prob": 0.6791,
-   "ev": 0.0808,
-   "stake": 300.0,
-   "stake_pct": 0.03,
-   "unidades": 3.0,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Al-Faisaly FC -0.75": 2.89,
-     "Al Riyadh +0.75": 1.42
-    },
-    "fator_ev": 0.9335,
-    "prob_justa": {
-     "Al-Faisaly FC -0.75": 0.3209,
-     "Al Riyadh +0.75": 0.6791
-    },
-    "melhores": {
-     "Al-Faisaly FC -0.75": {
-      "odd": 2.72,
-      "casa": "Unibet (Kambi)"
-     },
-     "Al Riyadh +0.75": {
-      "odd": 1.6,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": true,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.068,
-   "analise": {
-    "p_mercado": 0.6791,
-    "p_modelo": null,
-    "p_final": 0.6791,
-    "ev_ajustado": 0.0808,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
+    "fonte": "API-Football (soccer/ita.1)",
     "ultimos_5": [],
     "tabela": [],
-    "lesoes": [],
+    "lesoes": [
+     "AS Roma: M. Hermoso - Out (Leg Injury)",
+     "AS Roma: G. Mancini - Out (Ankle Injury)",
+     "AS Roma: N. Molina - Day-To-Day (Muscle Injury)",
+     "Frosinone: O. Fayed - Out (Muscle Injury)",
+     "Frosinone: A. Oyono - Out (Ankle Injury)"
+    ],
     "escalacoes": [],
     "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+     "AS Roma: 4º com 33 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)",
+     "Frosinone: 7º com 27 pts (rodada 16/38) - brigando por vaga (Play-offs): 0 pts do 6º"
     ],
     "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+     "AS Roma em casa (8 jogos): 2.62 gols feitos e 1.00 sofridos por jogo (no geral 2.56 x 1.06) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 50%) | 29% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
+     "Frosinone fora de casa (7 jogos): 1.71 gols feitos e 2.29 sofridos por jogo (no geral 2.31 x 2.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 17% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "arbitro": [],
+    "arbitro": [
+     "Árbitro: Michael Fabbri (sem histórico grátis desta liga)"
+    ],
     "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+     "AS Roma em casa, últimos 10 (liga e copas): gols 2.4x1.2, chutes 20.5x11.7, no gol 6.9x4.2, escanteios 7.2x3.6, faltas 11.2x9.8, posse 62%",
+     "Frosinone fora, últimos 7 (liga e copas): gols 1.71x2.29, chutes 20.3x18.3, no gol 6.6x6.1, escanteios 7.9x5.9, faltas 15.0x10.3, posse 51%"
     ],
-    "xg": [],
+    "xg": [
+     "Roma (últimos 6 jogos): 2.17 gols pró e 1.17 contra por jogo; xG 2.55 pró e 1.47 contra",
+     "Frosinone (últimos 6 jogos): 2.17 gols pró e 3.00 contra por jogo; xG 2.06 pró e 1.82 contra"
+    ],
     "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
+    "noticias": [],
     "parecer": {
      "fatos_chave": [
-      "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
-      "Ambas equipes lutam contra o rebaixamento; Al-Faisaly 14º (14 pts) vs Al Riyadh 16º (13 pts) [alta]",
-      "Al Riyadh sofre 1.88 gols fora de casa por jogo, indicando defesa vulnerável [alta]"
+      "Média de escanteios das equipes: Roma 7.2/partida (casa) + Frosinone 5.9/partida (fora) ≈13.1, muito acima de 9.5 (fonte: ESPN, alta)",
+      "Roma tem necessidade baixa de ponto (já assegurada vaga) e tende a jogar menos ofensivo nos minutos finais (fonte: ESPN, alta)",
+      "Desfalques confirmados são defensores/médios, não afetam diretamente a geração de escanteios (fonte: ESPN, alta)"
      ],
-     "analise": "Al Faisaly tem leve vantagem em casa e ambos os times precisam pontuar para fugir da zona de rebaixamento, o que favorece jogos com mais gols e spreads favoráveis ao mandante.",
-     "desfalques": {},
+     "analise": "Roma domina a posse e cria mais finalizações, mas já tem vaga garantida e pode reduzir ritmo. Frosinone busca ataque, porém ambas as equipes costumam gerar muitos cantos. A soma esperada de escanteios supera a linha de 9.5, tornando o Under pouco provável.",
+     "desfalques": {
+      "AS Roma": [
+       "M. Hermoso",
+       "G. Mancini"
+      ],
+      "Frosinone": [
+       "O. Fayed",
+       "A. Oyono"
+      ]
+     },
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "nenhum",
+      "desfalques": "leve",
       "diferenca_tecnica": "media",
-      "superior": "al-faisaly fc",
-      "importancia": "alta"
+      "superior": "as roma",
+      "importancia": "media"
      },
-     "odd_analisada": 1.6,
-     "prob_final": 0.679,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.6,
-     "resumo": "Spread Al Riyadh +0.75 @1.6: EV +8.6%, aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "alta"
+     "odd_analisada": 3.0,
+     "prob_final": 0.3,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Under 9.5 não tem valor; probabilidade ajustada ~30% contra odd 3.0",
+     "fato_contra": "Média de escanteios das equipes indica total ≈13, bem acima de 9.5 (fonte: ESPN, alta)",
+     "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T10:17:29.810858+00:00",
+    "analisado_em": "2027-01-02T12:17:47.898355+00:00",
     "com_escalacao": false
-   }
+   },
+   "ev_min_metodos": 0.0679
   },
   {
    "esporte": "Futebol",
@@ -1479,54 +1309,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0706,
    "analise": {
     "p_mercado": 0.543,
     "p_modelo": null,
     "p_final": 0.543,
     "ev_ajustado": 0.0751,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/fra.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Estac Troyes: I. Boura - Out (Muscle Injury)",
-     "Estac Troyes: N. Donkor - Out (Injury)",
-     "Estac Troyes: Y. Kone - Out (Knee Injury)",
-     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
-     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
-     "Rennes: Q. Merlin - Out (Groin Injury)",
-     "Rennes: B. Samba - Out (Hip Injury)",
-     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
-    ],
-    "mando": [
-     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
-     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
-    ],
-    "xg": [
-     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
-     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[baixa] [30/12 | Transfermarkt] ESTAC Troyes - Stade Rennais prediction & tips 02.01.2027",
-     "[média] [02/01 | Yahoo] TA Rennes Injuries",
-     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
-     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
-     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
-    ],
     "parecer": {
      "fatos_chave": [
       "Troyes possui média de 6.7 escanteios a favor em casa e o Rennes registra 5.9 como visitante [alta]",
@@ -1564,8 +1352,49 @@
     },
     "ia": "Gemini (gemini-3.5-flash)",
     "analisado_em": "2027-01-02T10:21:35.684058+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Estac Troyes: I. Boura - Out (Muscle Injury)",
+     "Estac Troyes: N. Donkor - Out (Injury)",
+     "Estac Troyes: Y. Kone - Out (Knee Injury)",
+     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
+     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
+     "Rennes: Q. Merlin - Out (Groin Injury)",
+     "Rennes: B. Samba - Out (Hip Injury)",
+     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
+     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[baixa] [30/12 | Transfermarkt] ESTAC Troyes - Stade Rennais prediction & tips 02.01.2027",
+     "[média] [02/01 | Yahoo] TA Rennes Injuries",
+     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
+     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
+     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
+    ],
+    "contexto_tabela": [
+     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
+    ],
+    "mando": [
+     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
+     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
+    ]
+   },
+   "ev_min_metodos": 0.0706
   },
   {
    "esporte": "Futebol",
@@ -1622,53 +1451,6 @@
     "p_final": 0.5598,
     "ev_ajustado": 0.0637,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ita.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Torino: R. Belghali - Out (Shoulder Injury)",
-     "Torino: A. Ismajli - Out (Thigh Injury)",
-     "Torino: F. Israel - Out (Shoulder Injury)",
-     "Torino: R. Mandragora - Out (Thigh Injury)",
-     "Torino: R. Rodriguez - Out (Inactive)",
-     "Torino: D. Zapata - Out (Muscle Injury)",
-     "Venezia: Juan Jesus - Out (Yellow Cards)",
-     "Venezia: S. Sohm - Out (Muscle Injury)",
-     "Venezia: M. Sverko - Out (Hip Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Torino: 11º com 19 pts (rodada 16/38) - meio de tabela",
-     "Venezia: 19º com 11 pts (rodada 16/38) - na zona de rebaixamento, 1 pts para sair"
-    ],
-    "mando": [
-     "Torino em casa (8 jogos): 1.25 gols feitos e 1.62 sofridos por jogo (no geral 1.38 x 1.56) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 25%) | 10% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
-     "Venezia fora de casa (7 jogos): 0.43 gols feitos e 2.00 sofridos por jogo (no geral 0.69 x 1.75) | saiu atrás 6x: buscou 0 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 14%) | 0% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Claudio Giuseppe Allegretta (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Torino em casa, últimos 10 (liga e copas): gols 1.1x1.4, chutes 11.7x13.8, no gol 3.7x3.9, escanteios 4.0x5.5, faltas 10.9x11.0, posse 49%",
-     "Venezia fora, últimos 8 (liga e copas): gols 0.5x2.0, chutes 13.0x15.1, no gol 2.8x6.5, escanteios 4.1x5.5, faltas 10.0x12.4, posse 51%"
-    ],
-    "xg": [
-     "Torino (últimos 6 jogos): 1.33 gols pró e 1.50 contra por jogo; xG 1.06 pró e 1.51 contra",
-     "Venezia (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.51 pró e 1.20 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [31/12 | Yahoo Sports] PREVIEW | Torino vs Venezia: team news, lineups, predictions (Serie A 02/01)",
-     "[média] [02/01 | La Gazzetta dello Sport] Venezia seek redemption against Torino: former boss Nicola starts Yeboah",
-     "[alta] [31/12 | The New York Times] Lazio vs Torino Box Score - April 10, 2027 - The Athletic",
-     "[média] [02/01 | LANCE!] Tempo Real | Torino x Venezia",
-     "[média] [30/12 | Diario AS] Torino vs Venezia: previous stats | Serie A 2026/2027",
-     "[alta] [02/01 | BBC] San Giuliano - Venezia",
-     "[baixa] [02/01 | Transfermarkt] Venezia FC - AS Roma prediction & tips 05.01.2027",
-     "[média] [31/12 | Diario AS] Line up Torino vs Venezia, Serie A 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Torino FC - Venezia FC prediction & tips 02.01.2027",
-     "[baixa] [30/12 | Transfermarkt] Venezia FC - Most expensive departures (Gallery) | Page 2"
-    ],
     "parecer": {
      "fatos_chave": [
       "Torino tem 6 titulares confirmados fora (Belghali, Ismajli, Israel, Mandragora, Rodriguez, Zapata) – fonte: ESPN lesões (alta)",
@@ -1708,7 +1490,53 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:19:57.098138+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Torino: R. Belghali - Out (Shoulder Injury)",
+     "Torino: A. Ismajli - Out (Thigh Injury)",
+     "Torino: F. Israel - Out (Shoulder Injury)",
+     "Torino: R. Mandragora - Out (Thigh Injury)",
+     "Torino: R. Rodriguez - Out (Inactive)",
+     "Torino: D. Zapata - Out (Muscle Injury)",
+     "Venezia: Juan Jesus - Out (Yellow Cards)",
+     "Venezia: S. Sohm - Out (Muscle Injury)",
+     "Venezia: M. Sverko - Out (Hip Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Torino (últimos 6 jogos): 1.33 gols pró e 1.50 contra por jogo; xG 1.06 pró e 1.51 contra",
+     "Venezia (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.51 pró e 1.20 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Torino vs Venezia: team news, lineups, predictions (Serie A 02/01)",
+     "[média] [02/01 | La Gazzetta dello Sport] Venezia seek redemption against Torino: former boss Nicola starts Yeboah",
+     "[alta] [31/12 | The New York Times] Lazio vs Torino Box Score - April 10, 2027 - The Athletic",
+     "[média] [02/01 | LANCE!] Tempo Real | Torino x Venezia",
+     "[média] [30/12 | Diario AS] Torino vs Venezia: previous stats | Serie A 2026/2027",
+     "[alta] [02/01 | BBC] San Giuliano - Venezia",
+     "[baixa] [02/01 | Transfermarkt] Venezia FC - AS Roma prediction & tips 05.01.2027",
+     "[média] [31/12 | Diario AS] Line up Torino vs Venezia, Serie A 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Torino FC - Venezia FC prediction & tips 02.01.2027",
+     "[baixa] [30/12 | Transfermarkt] Venezia FC - Most expensive departures (Gallery) | Page 2"
+    ],
+    "contexto_tabela": [
+     "Torino: 11º com 19 pts (rodada 16/38) - meio de tabela",
+     "Venezia: 19º com 11 pts (rodada 16/38) - na zona de rebaixamento, 1 pts para sair"
+    ],
+    "mando": [
+     "Torino em casa (8 jogos): 1.25 gols feitos e 1.62 sofridos por jogo (no geral 1.38 x 1.56) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 25%) | 10% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
+     "Venezia fora de casa (7 jogos): 0.43 gols feitos e 2.00 sofridos por jogo (no geral 0.69 x 1.75) | saiu atrás 6x: buscou 0 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 14%) | 0% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Claudio Giuseppe Allegretta (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Torino em casa, últimos 10 (liga e copas): gols 1.1x1.4, chutes 11.7x13.8, no gol 3.7x3.9, escanteios 4.0x5.5, faltas 10.9x11.0, posse 49%",
+     "Venezia fora, últimos 8 (liga e copas): gols 0.5x2.0, chutes 13.0x15.1, no gol 2.8x6.5, escanteios 4.1x5.5, faltas 10.0x12.4, posse 51%"
+    ]
    },
    "ev_min_metodos": 0.0583
   },
@@ -1770,11 +1598,11 @@
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Hearts tem forte ataque em casa (2.4 gols/jogo) – fonte: ESPN (alta)",
-      "Kilmarnock marca 1.1 gols em média fora de casa – fonte: ESPN (alta)",
-      "Kilmarnock luta por vaga de promoção, pressão para buscar ponto – fonte: ESPN (alta)"
+      "Heart of Midlothian tem média de 2.80 gols marcados e 1.10 sofridos em casa (ESPN, alta)",
+      "Kilmarnock marca 1.10 gols e sofre 1.60 fora de casa (ESPN, alta)",
+      "Kilmarnock luta por vaga de promoção, enquanto Hearts está confortável (ESPN, alta)"
      ],
-     "analise": "Heart of Midlothian chega ao jogo com um dos melhores ataques da liga e joga em casa, enquanto Kilmarnock tem necessidade de ponto e costuma marcar ao menos um gol fora. As estatísticas de gols sugerem partida com bastante movimentação ofensiva, favorecendo tanto o Under 0.5 de Kilmarnock quanto o Over 4 de gols totais.",
+     "analise": "O Kilmarnock tem baixa produção ofensiva fora e enfrenta um Hearts que costuma sofrer poucos gols em casa; a probabilidade de o visitante não marcar (Under 0.5) está em torno de 42,4%, gerando EV positivo.",
      "desfalques": {},
      "desfalques_principais": {},
      "peso_elenco": {
@@ -1786,13 +1614,13 @@
      "odd_analisada": 2.5,
      "prob_final": 0.424,
      "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 0.5 Kilmarnock tem EV +6% (prob 42.4% x odd 2.5) – aposta recomendada.",
+     "odd_minima": 2.41,
+     "resumo": "EV +5.9% → aposta recomendada; sem desfalques relevantes; probabilidade Under 0.5 de 42,4%.",
      "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T09:02:16.663406+00:00",
+    "analisado_em": "2027-01-02T12:20:08.570976+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
@@ -1800,14 +1628,7 @@
     "escalacoes": [],
     "xg": [],
     "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN] Heart of Midlothian 2026-27 UEFA Conference League Squad",
-     "[alta] [01/01 | BBC] Hearts v Kilmarnock: team news",
-     "[alta] [29/12 | BBC] Kilmarnock: Gray urges side to 'return to basics'",
-     "[alta] [30/12 | BBC] Kilmarnock 2-1 Falkirk: What Gray said",
-     "[alta] [30/12 | BBC] Kilmarnock v Falkirk: Pick of the stats",
-     "[alta] [31/12 | Sky Sports] Kilmarnock 2-1 Falkirk: Joe Hugill scores twice in the first half to earn Killie victory at Rugby Park"
-    ],
+    "noticias": [],
     "contexto_tabela": [
      "Heart Of Midlothian: 3º com 39 pts (rodada 20/22) - confortável na zona de vaga (Promotion - Premiership (Championship Group))",
      "Kilmarnock: 11º com 21 pts (rodada 21/22) - brigando por vaga (Promotion - Premiership (Championship Group)): 2 pts do 6º; na zona de rebaixamento, 2 pts para sair"
@@ -1820,7 +1641,8 @@
     "base_stats": [
      "Heart of Midlothian em casa, últimos 10 (liga e copas): gols 2.4x1.3, chutes 18.6x11.7, no gol 7.1x3.6, escanteios 5.4x5.0, faltas 12.9x16.6, posse 50%",
      "Kilmarnock fora, últimos 10 (liga e copas): gols 1.1x1.6, chutes 12.0x16.7, no gol 4.5x5.0, escanteios 4.5x7.4, faltas 12.1x9.2, posse 43%"
-    ]
+    ],
+    "fonte": "API-Football (soccer/sco.1)"
    },
    "ev_min_metodos": 0.0556
   },
@@ -1874,43 +1696,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0548,
    "analise": {
     "p_mercado": 0.4606,
     "p_modelo": null,
     "p_final": 0.4606,
     "ev_ajustado": 0.056,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -1936,159 +1727,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810875+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Premier League",
-   "jogo": "Liverpool x Coventry",
-   "inicio": "2027-01-02T15:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1557553",
-   "sport_key": "soccer_epl",
-   "casa_time": "Liverpool",
-   "fora_time": "Coventry",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 10.5",
-   "odd": 1.95,
-   "odd_justa": 1.847,
-   "prob": 0.5414,
-   "ev": 0.0557,
-   "stake": 146.52,
-   "stake_pct": 0.0147,
-   "unidades": 1.47,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 10.5": 1.76,
-     "Under 10.5": 2.06
-    },
-    "prob_justa": {
-     "Over 10.5": 0.5414,
-     "Under 10.5": 0.4586
-    },
-    "melhores": {
-     "Over 10.5": {
-      "odd": 1.95,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 10.5": {
-      "odd": 2.0,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.5414,
-    "p_modelo": null,
-    "p_final": 0.5414,
-    "ev_ajustado": 0.0557,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Liverpool tem média de 7.6 escanteios em casa (ESPN)",
-      "Coventry tem média de 3.2 escanteios fora (ESPN)",
-      "Desfalques de jogadores que costumam cobrar escanteios (Bradley) e ausência de titulares reduzem a probabilidade de muitos cantos (ESPN lesões)"
-     ],
-     "analise": "A média combinada de cantos (10.8) está próxima do limite de 10.5, mas as ausências de jogadores que cobram escanteios no Liverpool diminuem a expectativa. Para mais de 11.5 cantos a probabilidade já é baixa e fica ainda menor com os desfalques.",
-     "desfalques": {
-      "Liverpool": [
-       "C. Bradley",
-       "H. Ekitike",
-       "W. Endo",
-       "V. Munoz",
-       "A. Nallo"
-      ],
-      "Coventry": [
-       "T. Awoniyi",
-       "T. Eccles",
-       "F. Onyeka",
-       "H. Wright"
-      ]
-     },
-     "desfalques_principais": {
-      "Coventry": [
-       "T. Awoniyi"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "sem dado",
-      "superior": "liverpool",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.95,
-     "prob_final": 0.52,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "EV 1.4% abaixo do limite; desfalques reduzem cantos esperados – não vale a aposta.",
-     "fato_contra": "Desfalques de jogadores que costumam cobrar escanteios (Bradley) e ausência de titulares reduzem a expectativa de mais de 10.5 cantos. Fonte: ESPN (lesões).",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T09:02:36.467154+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
-    "lesoes": [
-     "Liverpool: C. Bradley - Out (Knee Injury)",
-     "Liverpool: H. Ekitike - Out (Achilles Tendon Injury)",
-     "Liverpool: W. Endo - Out (Calf Injury)",
-     "Liverpool: V. Munoz - Out (Illness)",
-     "Liverpool: A. Nallo - Out (Leg Injury)",
-     "Liverpool: C. Gakpo - Day-To-Day (Injury)",
-     "Liverpool: R. Gravenberch - Day-To-Day (Heel Injury)",
-     "Liverpool: V. van Dijk - Day-To-Day (Knee Injury)",
-     "Coventry: T. Awoniyi - Out (Ankle Injury)",
-     "Coventry: J. Eccles - Out (Ankle Injury)",
-     "Coventry: F. Onyeka - Out (Red Card)",
-     "Coventry: H. Wright - Out (Muscle Injury)"
-    ],
+    "lesoes": [],
     "escalacoes": [],
-    "xg": [
-     "Liverpool (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 2.28 pró e 1.63 contra",
-     "Coventry (últimos 6 jogos): 1.00 gols pró e 2.67 contra por jogo; xG 1.31 pró e 2.17 contra"
-    ],
+    "xg": [],
     "elo": [],
     "noticias": [
-     "[alta] [02/01 | BBC] Liverpool vs Coventry City: Premier League preview, team news, stats & head-to-head",
-     "[alta] [31/12 | ESPN Brasil] Liverpool x Coventry City: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-     "[baixa] [02/01 | Liverpool Echo] Liverpool line-ups vs Coventry as Trey Nyoni rested and Jeremie Frimpong move made",
-     "[baixa] [02/01 | Liverpool Echo] Everything we know about Virgil van Dijk injury as Liverpool star absent again",
-     "[baixa] [01/01 | Liverpool Echo] Bradley Barcola, Virgil van Dijk and Cody Gakpo injury latest as Andoni Iraola offers Liverpool update",
-     "[alta] [01/01 | BBC] Coventry woman finds fitness and friendship with walking football",
-     "[média] [02/01 | Yahoo Sports] Coventry City XI vs Liverpool – Predicted lineup and team news",
-     "[alta] [30/12 | Sky Sports] Coventry vs Brentford LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[média] [01/01 | Sports Illustrated] Liverpool vs. Coventry Predicted Lineups: Iraola Navigates Worrying Injury List",
-     "[baixa] [01/01 | Liverpool Echo] Five players guaranteed to miss Liverpool vs Coventry and new doubt after illness ravages squad"
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
     ],
     "contexto_tabela": [
-     "Liverpool: 5º com 33 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Europa League (League phase))",
-     "Coventry: 17º com 16 pts (rodada 18/38) - ameaçado pelo rebaixamento: só 3 pts acima da zona"
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
     ],
     "mando": [
-     "Liverpool em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.61 x 1.06) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "Coventry City fora de casa (8 jogos): 0.62 gols feitos e 2.12 sofridos por jogo (no geral 1.06 x 2.22) | saiu atrás 7x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 20% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "arbitro": [
-     "Árbitro Tony Harrington (8 jogos na temporada): 22.6 faltas, 4.4 cartões e 2.50 gols por jogo (liga: 23.3 / 4.4 / 2.82) - padrão"
-    ],
+    "arbitro": [],
     "base_stats": [
-     "Liverpool em casa, últimos 10 (liga e copas): gols 1.9x1.3, chutes 19.7x14.3, no gol 6.1x3.6, escanteios 7.6x3.8, faltas 14.3x9.4, posse 51%",
-     "Coventry City fora, últimos 9 (liga e copas): gols 1.0x2.11, chutes 10.0x18.9, no gol 3.2x6.0, escanteios 3.2x6.0, faltas 11.2x12.1, posse 40%"
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
     ]
    },
-   "ev_min_metodos": 0.0516
+   "ev_min_metodos": 0.0548
   },
   {
    "esporte": "Futebol",
@@ -2140,47 +1810,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0344,
    "analise": {
     "p_mercado": 0.626,
     "p_modelo": null,
     "p_final": 0.626,
     "ev_ajustado": 0.0454,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/por.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Sporting CP: 3º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Champions League (Qualification))",
-     "Santa Clara: 4º com 29 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Europa League (Qualification))"
-    ],
-    "mando": [
-     "Sporting CP em casa (8 jogos): 2.25 gols feitos e 1.25 sofridos por jogo (no geral 2.19 x 1.19) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 0% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)",
-     "Santa Clara fora de casa (7 jogos): 1.29 gols feitos e 0.57 sofridos por jogo (no geral 1.56 x 0.81) | saiu atrás 2x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 22% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Joao Goncalves (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Sporting CP em casa, últimos 10 (liga e copas): gols 2.8x1.4, chutes 16.8x10.2, no gol 4.9x3.5, escanteios 5.8x3.2, faltas 12.0x12.4, posse 60%",
-     "Santa Clara fora, últimos 7 (liga e copas): gols 1.29x0.57, chutes 13.3x10.6, no gol 3.6x3.0, escanteios 4.7x5.7, faltas 15.7x13.6, posse 47%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [30/12 | The New York Times] Jesse Derry to have Sporting CP loan terminated and return to Chelsea - The Athletic",
-     "[alta] [30/12 | The New York Times] Nottingham Forest make contact with Sporting CP over Maxi Araujo",
-     "[alta] [29/12 | ESPN] Benfica vs. Sporting (29 Dec, 2026) Live Score - ESPN (UK)",
-     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
-     "[média] [30/12 | Yahoo Sports] Chelsea set to terminate Jesse Derry’s Sporting CP loan in January",
-     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
-     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
-     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
-     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
-     "[média] [01/01 | Diario AS] CD Santa Clara 4-0 Estrela Amadora: results, summary and goals"
-    ],
     "parecer": {
      "fatos_chave": [
       "Sporting CP marca 2,8 gols por jogo em casa e sofre 1,25 gols (ESPN)",
@@ -2206,8 +1841,42 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:20:15.504327+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [30/12 | The New York Times] Jesse Derry to have Sporting CP loan terminated and return to Chelsea - The Athletic",
+     "[alta] [30/12 | The New York Times] Nottingham Forest make contact with Sporting CP over Maxi Araujo",
+     "[alta] [29/12 | ESPN] Benfica vs. Sporting (29 Dec, 2026) Live Score - ESPN (UK)",
+     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
+     "[média] [30/12 | Yahoo Sports] Chelsea set to terminate Jesse Derry’s Sporting CP loan in January",
+     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
+     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
+     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
+     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
+     "[média] [01/01 | Diario AS] CD Santa Clara 4-0 Estrela Amadora: results, summary and goals"
+    ],
+    "contexto_tabela": [
+     "Sporting CP: 3º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Champions League (Qualification))",
+     "Santa Clara: 4º com 29 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Europa League (Qualification))"
+    ],
+    "mando": [
+     "Sporting CP em casa (8 jogos): 2.25 gols feitos e 1.25 sofridos por jogo (no geral 2.19 x 1.19) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 0% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)",
+     "Santa Clara fora de casa (7 jogos): 1.29 gols feitos e 0.57 sofridos por jogo (no geral 1.56 x 0.81) | saiu atrás 2x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 22% dos gols feitos e 25% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Joao Goncalves (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Sporting CP em casa, últimos 10 (liga e copas): gols 2.8x1.4, chutes 16.8x10.2, no gol 4.9x3.5, escanteios 5.8x3.2, faltas 12.0x12.4, posse 60%",
+     "Santa Clara fora, últimos 7 (liga e copas): gols 1.29x0.57, chutes 13.3x10.6, no gol 3.6x3.0, escanteios 4.7x5.7, faltas 15.7x13.6, posse 47%"
+    ]
+   },
+   "ev_min_metodos": 0.0344
   },
   {
    "esporte": "Futebol",
@@ -2226,22 +1895,22 @@
    "mercado": "escanteios",
    "selecao": "Over 9.5",
    "odd": 1.85,
-   "odd_justa": 1.772,
-   "prob": 0.5644,
-   "ev": 0.0441,
-   "stake": 129.7,
-   "stake_pct": 0.013,
-   "unidades": 1.3,
+   "odd_justa": 1.774,
+   "prob": 0.5637,
+   "ev": 0.0429,
+   "stake": 126.03,
+   "stake_pct": 0.0126,
+   "unidades": 1.26,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 9.5": 1.69,
-     "Under 9.5": 2.16
+     "Over 9.5": 1.7,
+     "Under 9.5": 2.17
     },
     "prob_justa": {
-     "Over 9.5": 0.5644,
-     "Under 9.5": 0.4356
+     "Over 9.5": 0.5637,
+     "Under 9.5": 0.4363
     },
     "melhores": {
      "Over 9.5": {
@@ -2259,18 +1928,18 @@
    "versao_modelo": "",
    "preco_pin": "copia",
    "analise": {
-    "p_mercado": 0.5644,
+    "p_mercado": 0.5637,
     "p_modelo": null,
-    "p_final": 0.5644,
-    "ev_ajustado": 0.0441,
+    "p_final": 0.5637,
+    "ev_ajustado": 0.0429,
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Arsenal é líder da Premier League (41 pts) com apenas 0.88 gol sofrido por jogo em casa, enquanto o Ipswich (20º, 13 pts) marcou 0.17 gol por jogo nas últimas 6 partidas [alta - ESPN]",
-      "Volume de escanteios favorável: Arsenal gera 6.6 escanteios a favor em casa e Ipswich cede 5.9 escanteios fora por jogo [alta - ESPN]",
-      "Árbitro Robert Jones apita em média 27.1 faltas por jogo, acima da média da liga, tendendo a jogo com mais paradas [alta - football-data]"
+      "Arsenal tem média de 6.6 escanteios por jogo em casa (ESPN) [alta]",
+      "Ipswich tem média de 5.9 escanteios por jogo fora (ESPN) [alta]",
+      "Árbitro Robert Jones costuma gerar jogos picados com muitas faltas, favorecendo escanteios (football-data) [alta]"
      ],
-     "analise": "O Arsenal entra como amplo favorito atuando no Emirates contra o lanterna Ipswich Town. O ataque do Ipswich vive fase péssima, marcando raramente nos últimos jogos, enquanto a defesa do Arsenal em casa é extremamente sólida. Além disso, a pressão do Arsenal deve gerar alto volume de escanteios ao longo do confronto.",
+     "analise": "Arsenal gera muitos cantos em casa e ainda tem a vantagem de jogar contra um time que costuma conceder escanteios fora. Ipswich, apesar da luta contra o rebaixamento, também produz cantos em seus jogos como visitante. O árbitro tende a interromper o jogo com frequência, o que costuma aumentar o número de escanteios.",
      "desfalques": {
       "Arsenal": [
        "K. Arrizabalaga"
@@ -2280,7 +1949,11 @@
        "E. Palacios"
       ]
      },
-     "desfalques_principais": {},
+     "desfalques_principais": {
+      "Ipswich": [
+       "D. Furlong"
+      ]
+     },
      "peso_elenco": {
       "desfalques": "leve",
       "diferenca_tecnica": "grande",
@@ -2290,13 +1963,13 @@
      "odd_analisada": 1.85,
      "prob_final": 0.564,
      "veredito": "APOSTAR",
-     "odd_minima": 1.81,
-     "resumo": "EV positivo de 4.4% em escanteios sustentado pelo forte volume ofensivo do Arsenal e cussão de cantos do Ipswich.",
+     "odd_minima": 1.809,
+     "resumo": "EV +4,3% – Over 9.5 escanteios a 1.85 tem valor positivo.",
      "fato_contra": "",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2027-01-02T09:04:40.375201+00:00",
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T12:21:03.437604+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
@@ -2312,18 +1985,7 @@
      "Ipswich (últimos 6 jogos): 0.17 gols pró e 2.50 contra por jogo; xG 0.81 pró e 1.70 contra"
     ],
     "elo": [],
-    "noticias": [
-     "[alta] [02/01 | BBC] 'I'm a dreamer' - Fabregas' rise from Arsenal teenager to exciting coach",
-     "[alta] [02/01 | BBC] Arsenal vs Ipswich Town: Premier League preview, team news, stats & head-to-head",
-     "[alta] [01/01 | Sky Sports] Bukayo Saka: Arsenal boss Mikel Arteta reveals England forward could return from injury against Ipswich on Saturday",
-     "[alta] [01/01 | The New York Times] Bukayo Saka in contention to make Arsenal return vs Ipswich – Arteta",
-     "[média] [02/01 | Yahoo Sports] Arsenal vs Ipswich Town – Predicted lineup and team news",
-     "[alta] [31/12 | Sky Sports] Ipswich 0-4 Chelsea: Blues thrash managerless strugglers as Moises Caicedo nets first career brace",
-     "[alta] [30/12 | Sky Sports] Ipswich vs Chelsea LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[alta] [29/12 | BBC] Ipswich news: Next manager faces 'big ask'",
-     "[baixa] [01/01 | Football London] Every word Mikel Arteta said on Ipswich, Saka return, Rice body language and fixture chaos",
-     "[alta] [01/01 | The New York Times] Nottingham Forest have £20m bid rejected for Ipswich Town defender Leif Davis - The Athletic"
-    ],
+    "noticias": [],
     "contexto_tabela": [
      "Arsenal: 1º com 41 pts (rodada 18/38) - líder, só 6 pts à frente do 2º",
      "Ipswich: 20º com 13 pts (rodada 18/38) - na zona de rebaixamento, 3 pts para sair"
@@ -2338,9 +2000,10 @@
     "base_stats": [
      "Arsenal em casa, últimos 10 (liga e copas): gols 2.2x1.2, chutes 17.0x11.6, no gol 6.3x3.9, escanteios 6.6x3.8, faltas 11.1x12.8, posse 57%",
      "Ipswich Town fora, últimos 9 (liga e copas): gols 1.11x2.56, chutes 10.3x18.7, no gol 3.4x6.1, escanteios 3.7x5.9, faltas 12.9x9.2, posse 44%"
-    ]
+    ],
+    "fonte": "API-Football (soccer/eng.1)"
    },
-   "ev_min_metodos": 0.0379
+   "ev_min_metodos": 0.0373
   },
   {
    "esporte": "Futebol",
@@ -2396,7 +2059,101 @@
     "p_modelo": null,
     "p_final": 0.6227,
     "ev_ajustado": 0.0399,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
+    ],
+    "mando": [
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem 5 titulares confirmados fora (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) - fonte alta",
+      "AC Milan tem 5 titulares confirmados fora (Chukwueze, Gabbia, Gila, Rabiot, Saelemaekers) - fonte alta",
+      "Milan tem melhor eficiência ofensiva/defensiva, mas joga fora; Monza tem média baixa de escanteios (3.8/3.4) - fonte alta"
+     ],
+     "analise": "Monza entra em casa com várias ausências, mas ainda tem vantagem de mando; Milan, apesar das lesões, mantém superioridade técnica. O número esperado de escanteios fica próximo a 7‑8, favorecendo os mercados de Under. O total de gols tem baixa expectativa de valor devido ao EV negativo.",
+     "desfalques": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.67,
+     "prob_final": 0.623,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.67,
+     "resumo": "Under 9.5 escanteios com EV +4% - aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T12:18:37.010863+00:00",
+    "com_escalacao": false
    },
    "ev_min_metodos": 0.028
   },
@@ -2546,140 +2303,6 @@
   },
   {
    "esporte": "Futebol",
-   "liga": "Premier League",
-   "jogo": "Arsenal x Ipswich",
-   "inicio": "2027-01-02T15:00:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1557547",
-   "sport_key": "soccer_epl",
-   "casa_time": "Arsenal",
-   "fora_time": "Ipswich",
-   "origem": "coletor",
-   "mercado": "gols_time",
-   "selecao": "Ipswich Under 0.5",
-   "odd": 1.73,
-   "odd_justa": 1.665,
-   "prob": 0.6006,
-   "ev": 0.0391,
-   "stake": 133.9,
-   "stake_pct": 0.0134,
-   "unidades": 1.34,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Ipswich Over 0.5": 2.36,
-     "Ipswich Under 0.5": 1.6
-    },
-    "fator_ev": 1.0,
-    "prob_justa": {
-     "Ipswich Over 0.5": 0.3994,
-     "Ipswich Under 0.5": 0.6006
-    },
-    "melhores": {
-     "Ipswich Over 0.5": {
-      "odd": 2.2,
-      "casa": "Unibet (Kambi)"
-     },
-     "Ipswich Under 0.5": {
-      "odd": 1.73,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.6006,
-    "p_modelo": null,
-    "p_final": 0.6006,
-    "ev_ajustado": 0.0391,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Arsenal é líder da Premier League (41 pts) com apenas 0.88 gol sofrido por jogo em casa, enquanto o Ipswich (20º, 13 pts) marcou 0.17 gol por jogo nas últimas 6 partidas [alta - ESPN]",
-      "Volume de escanteios favorável: Arsenal gera 6.6 escanteios a favor em casa e Ipswich cede 5.9 escanteios fora por jogo [alta - ESPN]",
-      "Árbitro Robert Jones apita em média 27.1 faltas por jogo, acima da média da liga, tendendo a jogo com mais paradas [alta - football-data]"
-     ],
-     "analise": "O Arsenal entra como amplo favorito atuando no Emirates contra o lanterna Ipswich Town. O ataque do Ipswich vive fase péssima, marcando raramente nos últimos jogos, enquanto a defesa do Arsenal em casa é extremamente sólida. Além disso, a pressão do Arsenal deve gerar alto volume de escanteios ao longo do confronto.",
-     "desfalques": {
-      "Arsenal": [
-       "K. Arrizabalaga"
-      ],
-      "Ipswich": [
-       "D. Furlong",
-       "E. Palacios"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "arsenal",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.73,
-     "prob_final": 0.601,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.7,
-     "resumo": "EV de 3.9% para o Ipswich não marcar diante do ataque nulo recente do visitante e sólida defesa dos Gunners.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2027-01-02T09:04:40.375220+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Arsenal: K. Arrizabalaga - Out (Personal Reasons)",
-     "Ipswich: D. Furlong - Out (Knee Injury)",
-     "Ipswich: E. Palacios - Out (Hamstring Injury)",
-     "Ipswich: S. Lukic - Day-To-Day (Hamstring Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Arsenal (últimos 6 jogos): 2.00 gols pró e 1.17 contra por jogo; xG 2.15 pró e 1.53 contra",
-     "Ipswich (últimos 6 jogos): 0.17 gols pró e 2.50 contra por jogo; xG 0.81 pró e 1.70 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [02/01 | BBC] 'I'm a dreamer' - Fabregas' rise from Arsenal teenager to exciting coach",
-     "[alta] [02/01 | BBC] Arsenal vs Ipswich Town: Premier League preview, team news, stats & head-to-head",
-     "[alta] [01/01 | Sky Sports] Bukayo Saka: Arsenal boss Mikel Arteta reveals England forward could return from injury against Ipswich on Saturday",
-     "[alta] [01/01 | The New York Times] Bukayo Saka in contention to make Arsenal return vs Ipswich – Arteta",
-     "[média] [02/01 | Yahoo Sports] Arsenal vs Ipswich Town – Predicted lineup and team news",
-     "[alta] [31/12 | Sky Sports] Ipswich 0-4 Chelsea: Blues thrash managerless strugglers as Moises Caicedo nets first career brace",
-     "[alta] [30/12 | Sky Sports] Ipswich vs Chelsea LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[alta] [29/12 | BBC] Ipswich news: Next manager faces 'big ask'",
-     "[baixa] [01/01 | Football London] Every word Mikel Arteta said on Ipswich, Saka return, Rice body language and fixture chaos",
-     "[alta] [01/01 | The New York Times] Nottingham Forest have £20m bid rejected for Ipswich Town defender Leif Davis - The Athletic"
-    ],
-    "contexto_tabela": [
-     "Arsenal: 1º com 41 pts (rodada 18/38) - líder, só 6 pts à frente do 2º",
-     "Ipswich: 20º com 13 pts (rodada 18/38) - na zona de rebaixamento, 3 pts para sair"
-    ],
-    "mando": [
-     "Arsenal em casa (8 jogos): 2.38 gols feitos e 0.88 sofridos por jogo (no geral 1.72 x 0.89) | saiu atrás 3x: buscou 3 (virou 2) | gol depois dos 70' em 38% dos jogos (marcou em 38%) | 5% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
-     "Ipswich Town fora de casa (9 jogos): 1.11 gols feitos e 2.56 sofridos por jogo (no geral 1.00 x 2.17) | saiu atrás 9x: buscou 2 (virou 1) | gol depois dos 70' em 78% dos jogos (marcou em 44%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Robert Jones (10 jogos na temporada): 27.1 faltas, 3.7 cartões e 3.40 gols por jogo (liga: 23.3 / 4.4 / 2.82) - apita muito (jogo picado, mais paradas)"
-    ],
-    "base_stats": [
-     "Arsenal em casa, últimos 10 (liga e copas): gols 2.2x1.2, chutes 17.0x11.6, no gol 6.3x3.9, escanteios 6.6x3.8, faltas 11.1x12.8, posse 57%",
-     "Ipswich Town fora, últimos 9 (liga e copas): gols 1.11x2.56, chutes 10.3x18.7, no gol 3.4x6.1, escanteios 3.7x5.9, faltas 12.9x9.2, posse 44%"
-    ]
-   },
-   "ev_min_metodos": 0.031
-  },
-  {
-   "esporte": "Futebol",
    "liga": "Liga Saudita",
    "jogo": "Al-Faisaly FC x Al Riyadh",
    "inicio": "2027-01-02T13:30:00Z",
@@ -2728,43 +2351,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0259,
    "analise": {
     "p_mercado": 0.3377,
     "p_modelo": null,
     "p_final": 0.3377,
     "ev_ajustado": 0.0369,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -2790,8 +2382,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810882+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.0259
   },
   {
    "esporte": "Futebol",
@@ -2847,7 +2469,75 @@
     "p_modelo": null,
     "p_final": 0.3636,
     "ev_ajustado": 0.0364,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/fra.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Lorient: I. Balde - Out (Heel Injury)",
+     "Auxerre: A. Diousse - Out (Knee Injury)",
+     "Auxerre: S. Fofana - Out (Groin Injury)",
+     "Auxerre: D. Namaso - Out (Ankle Injury)",
+     "Auxerre: L. Sy - Out (Knee Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Lorient: 8º com 22 pts (rodada 14/34) - brigando por vaga (Play-offs): 1 pts do 6º",
+     "Auxerre: 16º com 13 pts (rodada 14/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Lorient em casa (7 jogos): 1.14 gols feitos e 1.00 sofridos por jogo (no geral 1.00 x 0.79) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 25% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)",
+     "AJ Auxerre fora de casa (7 jogos): 1.43 gols feitos e 2.86 sofridos por jogo (no geral 1.14 x 2.07) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 14%) | 10% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Guillaume Paradis (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Lorient em casa, últimos 7 (liga e copas): gols 1.14x1.0, chutes 14.7x12.4, no gol 4.3x3.1, escanteios 5.0x4.1, faltas 10.1x14.1, posse 49%",
+     "AJ Auxerre fora, últimos 7 (liga e copas): gols 1.43x2.86, chutes 9.0x19.3, no gol 3.6x6.9, escanteios 3.4x7.0, faltas 16.7x11.3, posse 39%"
+    ],
+    "xg": [
+     "Lorient (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.89 pró e 1.42 contra",
+     "Auxerre (últimos 6 jogos): 0.67 gols pró e 1.83 contra por jogo; xG 0.83 pró e 2.48 contra"
+    ],
+    "elo": [],
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Média de escanteios: Lorient 5.0 em casa e Auxerre 7.0 fora (ESPN)",
+      "Auxerre tem 4 jogadores lesionados (I. Diousse, S. Fofana, D. Namaso, L. Sy) (ESPN)",
+      "Lorient luta por vaga nos play‑offs (8º, 22 pts) (ESPN)"
+     ],
+     "analise": "Lorient tem boa produção de escanteios em casa e ainda conta com vantagem técnica sobre um Auxerre que já chega com quatro ausências. A soma das médias (12 escanteios) indica alta probabilidade de superar tanto 9 quanto 10,5 escanteios. O contexto de luta por posição na tabela aumenta a intensidade de ambos os lados.",
+     "desfalques": {
+      "Lorient": [
+       "I. Balde"
+      ],
+      "Auxerre": [
+       "A. Diousse",
+       "S. Fofana",
+       "D. Namaso",
+       "L. Sy"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "lorient",
+      "importancia": "alta"
+     },
+     "odd_analisada": 2.85,
+     "prob_final": 0.4,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.55,
+     "resumo": "Over 10.5 escanteios a 2.85 tem EV +14%, aproveite.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T12:19:18.564046+00:00",
+    "com_escalacao": false
    },
    "ev_min_metodos": 0.0223
   },
@@ -2900,14 +2590,108 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0359,
    "analise": {
     "p_mercado": 0.4934,
     "p_modelo": 0.3393,
     "p_final": 0.4472,
     "ev_ajustado": -0.0609,
-    "selo": "descartada"
-   }
+    "selo": "descartada",
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
+    ],
+    "mando": [
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem 5 titulares confirmados fora (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) - fonte alta",
+      "AC Milan tem 5 titulares confirmados fora (Chukwueze, Gabbia, Gila, Rabiot, Saelemaekers) - fonte alta",
+      "Milan tem melhor eficiência ofensiva/defensiva, mas joga fora; Monza tem média baixa de escanteios (3.8/3.4) - fonte alta"
+     ],
+     "analise": "Monza entra em casa com várias ausências, mas ainda tem vantagem de mando; Milan, apesar das lesões, mantém superioridade técnica. O número esperado de escanteios fica próximo a 7‑8, favorecendo os mercados de Under. O total de gols tem baixa expectativa de valor devido ao EV negativo.",
+     "desfalques": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.1,
+     "prob_final": 0.447,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "sem valor nesta odd",
+     "fato_contra": "",
+     "confianca": "alta"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T12:18:37.010887+00:00",
+    "com_escalacao": false
+   },
+   "ev_min_metodos": 0.0359
   },
   {
    "esporte": "Futebol",
@@ -2964,7 +2748,101 @@
     "p_modelo": null,
     "p_final": 0.5778,
     "ev_ajustado": 0.0358,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
+    ],
+    "mando": [
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem 5 titulares confirmados fora (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) - fonte alta",
+      "AC Milan tem 5 titulares confirmados fora (Chukwueze, Gabbia, Gila, Rabiot, Saelemaekers) - fonte alta",
+      "Milan tem melhor eficiência ofensiva/defensiva, mas joga fora; Monza tem média baixa de escanteios (3.8/3.4) - fonte alta"
+     ],
+     "analise": "Monza entra em casa com várias ausências, mas ainda tem vantagem de mando; Milan, apesar das lesões, mantém superioridade técnica. O número esperado de escanteios fica próximo a 7‑8, favorecendo os mercados de Under. O total de gols tem baixa expectativa de valor devido ao EV negativo.",
+     "desfalques": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.8,
+     "prob_final": 0.578,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.8,
+     "resumo": "Under 9 escanteios com EV +4% - aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T12:18:37.010877+00:00",
+    "com_escalacao": false
    },
    "ev_min_metodos": 0.0291
   },
@@ -3022,121 +2900,103 @@
     "p_modelo": null,
     "p_final": 0.5177,
     "ev_ajustado": 0.0355,
-    "selo": "confirmada"
-   },
-   "ev_min_metodos": 0.0339
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Premiership (Escócia)",
-   "jogo": "Heart Of Midlothian x Kilmarnock",
-   "inicio": "2027-01-02T15:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1556756",
-   "sport_key": "soccer_spl",
-   "casa_time": "Heart Of Midlothian",
-   "fora_time": "Kilmarnock",
-   "origem": "coletor",
-   "mercado": "totals",
-   "selecao": "Over 4",
-   "odd": 2.9,
-   "odd_justa": 2.785,
-   "prob": 0.359,
-   "ev": 0.0332,
-   "stake": 43.75,
-   "stake_pct": 0.0044,
-   "unidades": 0.44,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 4": 2.66,
-     "Under 4": 1.52
-    },
-    "prob_justa": {
-     "Over 4": 0.359,
-     "Under 4": 0.641
-    },
-    "melhores": {
-     "Over 4": {
-      "odd": 2.9,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 4": {
-      "odd": 1.44,
-      "casa": "Unibet (Kambi)"
-     }
-    },
-    "fator_ev": 0.8077
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.359,
-    "p_modelo": null,
-    "p_final": 0.359,
-    "ev_ajustado": 0.0332,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Hearts tem forte ataque em casa (2.4 gols/jogo) – fonte: ESPN (alta)",
-      "Kilmarnock marca 1.1 gols em média fora de casa – fonte: ESPN (alta)",
-      "Kilmarnock luta por vaga de promoção, pressão para buscar ponto – fonte: ESPN (alta)"
-     ],
-     "analise": "Heart of Midlothian chega ao jogo com um dos melhores ataques da liga e joga em casa, enquanto Kilmarnock tem necessidade de ponto e costuma marcar ao menos um gol fora. As estatísticas de gols sugerem partida com bastante movimentação ofensiva, favorecendo tanto o Under 0.5 de Kilmarnock quanto o Over 4 de gols totais.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "heart of midlothian",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.9,
-     "prob_final": 0.359,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Over 4 gols tem EV +4% (prob 35.9% x odd 2.9) – aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T09:02:16.663423+00:00",
-    "com_escalacao": false,
+    "fonte": "API-Football (soccer/ita.1)",
     "ultimos_5": [],
     "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN] Heart of Midlothian 2026-27 UEFA Conference League Squad",
-     "[alta] [01/01 | BBC] Hearts v Kilmarnock: team news",
-     "[alta] [29/12 | BBC] Kilmarnock: Gray urges side to 'return to basics'",
-     "[alta] [30/12 | BBC] Kilmarnock 2-1 Falkirk: What Gray said",
-     "[alta] [30/12 | BBC] Kilmarnock v Falkirk: Pick of the stats",
-     "[alta] [31/12 | Sky Sports] Kilmarnock 2-1 Falkirk: Joe Hugill scores twice in the first half to earn Killie victory at Rugby Park"
+    "lesoes": [
+     "Monza: S. Birindelli - Out (Broken Foot)",
+     "Monza: P. Ciurria - Out (Injury)",
+     "Monza: M. Folorunsho - Out (Injury)",
+     "Monza: L. Lucchesi - Out (Knee Injury)",
+     "Monza: C. Ngonge - Out (Injury)",
+     "AC Milan: S. Chukwueze - Out (Hip Injury)",
+     "AC Milan: M. Gabbia - Out (Thigh Injury)",
+     "AC Milan: M. Gila - Out (Knee Injury)",
+     "AC Milan: A. Rabiot - Out (Thigh Injury)",
+     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
+     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
     ],
+    "escalacoes": [],
     "contexto_tabela": [
-     "Heart Of Midlothian: 3º com 39 pts (rodada 20/22) - confortável na zona de vaga (Promotion - Premiership (Championship Group))",
-     "Kilmarnock: 11º com 21 pts (rodada 21/22) - brigando por vaga (Promotion - Premiership (Championship Group)): 2 pts do 6º; na zona de rebaixamento, 2 pts para sair"
+     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
+     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
     ],
     "mando": [
-     "Heart of Midlothian em casa (10 jogos): 2.80 gols feitos e 1.10 sofridos por jogo (no geral 2.55 x 1.40) | saiu atrás 4x: buscou 3 (virou 2) | gol depois dos 70' em 70% dos jogos (marcou em 60%) | 14% dos gols feitos e 9% dos sofridos depois dos 75' (com acréscimos)",
-     "Kilmarnock fora de casa (10 jogos): 1.10 gols feitos e 1.60 sofridos por jogo (no geral 1.29 x 2.05) | saiu atrás 6x: buscou 0 (virou 0) | gol depois dos 70' em 30% dos jogos (marcou em 20%) | 9% dos gols feitos e 19% dos sofridos depois dos 75' (com acréscimos)"
+     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
+     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
     ],
-    "arbitro": [],
+    "arbitro": [
+     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
+    ],
     "base_stats": [
-     "Heart of Midlothian em casa, últimos 10 (liga e copas): gols 2.4x1.3, chutes 18.6x11.7, no gol 7.1x3.6, escanteios 5.4x5.0, faltas 12.9x16.6, posse 50%",
-     "Kilmarnock fora, últimos 10 (liga e copas): gols 1.1x1.6, chutes 12.0x16.7, no gol 4.5x5.0, escanteios 4.5x7.4, faltas 12.1x9.2, posse 43%"
-    ]
+     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
+     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
+    ],
+    "xg": [
+     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
+     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
+    ],
+    "elo": [],
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Monza tem 5 titulares confirmados fora (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) - fonte alta",
+      "AC Milan tem 5 titulares confirmados fora (Chukwueze, Gabbia, Gila, Rabiot, Saelemaekers) - fonte alta",
+      "Milan tem melhor eficiência ofensiva/defensiva, mas joga fora; Monza tem média baixa de escanteios (3.8/3.4) - fonte alta"
+     ],
+     "analise": "Monza entra em casa com várias ausências, mas ainda tem vantagem de mando; Milan, apesar das lesões, mantém superioridade técnica. O número esperado de escanteios fica próximo a 7‑8, favorecendo os mercados de Under. O total de gols tem baixa expectativa de valor devido ao EV negativo.",
+     "desfalques": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "desfalques_principais": {
+      "Monza": [
+       "Birindelli",
+       "Ciurria",
+       "Folorunsho",
+       "Lucchesi",
+       "Ngonge"
+      ],
+      "AC Milan": [
+       "Chukwueze",
+       "Gabbia",
+       "Gila",
+       "Rabiot",
+       "Saelemaekers"
+      ]
+     },
+     "peso_elenco": {
+      "desfalques": "pesado",
+      "diferenca_tecnica": "media",
+      "superior": "ac milan",
+      "importancia": "media"
+     },
+     "odd_analisada": 2.0,
+     "prob_final": 0.518,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.0,
+     "resumo": "Under 8.5 escanteios com EV +3.6% - aposta recomendada",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T12:18:37.010883+00:00",
+    "com_escalacao": false
    },
-   "ev_min_metodos": 0.0279
+   "ev_min_metodos": 0.0339
   },
   {
    "esporte": "Futebol",
@@ -3193,7 +3053,75 @@
     "p_modelo": null,
     "p_final": 0.5446,
     "ev_ajustado": 0.0306,
-    "selo": "confirmada"
+    "selo": "confirmada",
+    "fonte": "API-Football (soccer/fra.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Lorient: I. Balde - Out (Heel Injury)",
+     "Auxerre: A. Diousse - Out (Knee Injury)",
+     "Auxerre: S. Fofana - Out (Groin Injury)",
+     "Auxerre: D. Namaso - Out (Ankle Injury)",
+     "Auxerre: L. Sy - Out (Knee Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Lorient: 8º com 22 pts (rodada 14/34) - brigando por vaga (Play-offs): 1 pts do 6º",
+     "Auxerre: 16º com 13 pts (rodada 14/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Lorient em casa (7 jogos): 1.14 gols feitos e 1.00 sofridos por jogo (no geral 1.00 x 0.79) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 25% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)",
+     "AJ Auxerre fora de casa (7 jogos): 1.43 gols feitos e 2.86 sofridos por jogo (no geral 1.14 x 2.07) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 14%) | 10% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Guillaume Paradis (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Lorient em casa, últimos 7 (liga e copas): gols 1.14x1.0, chutes 14.7x12.4, no gol 4.3x3.1, escanteios 5.0x4.1, faltas 10.1x14.1, posse 49%",
+     "AJ Auxerre fora, últimos 7 (liga e copas): gols 1.43x2.86, chutes 9.0x19.3, no gol 3.6x6.9, escanteios 3.4x7.0, faltas 16.7x11.3, posse 39%"
+    ],
+    "xg": [
+     "Lorient (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.89 pró e 1.42 contra",
+     "Auxerre (últimos 6 jogos): 0.67 gols pró e 1.83 contra por jogo; xG 0.83 pró e 2.48 contra"
+    ],
+    "elo": [],
+    "noticias": [],
+    "parecer": {
+     "fatos_chave": [
+      "Média de escanteios: Lorient 5.0 em casa e Auxerre 7.0 fora (ESPN)",
+      "Auxerre tem 4 jogadores lesionados (I. Diousse, S. Fofana, D. Namaso, L. Sy) (ESPN)",
+      "Lorient luta por vaga nos play‑offs (8º, 22 pts) (ESPN)"
+     ],
+     "analise": "Lorient tem boa produção de escanteios em casa e ainda conta com vantagem técnica sobre um Auxerre que já chega com quatro ausências. A soma das médias (12 escanteios) indica alta probabilidade de superar tanto 9 quanto 10,5 escanteios. O contexto de luta por posição na tabela aumenta a intensidade de ambos os lados.",
+     "desfalques": {
+      "Lorient": [
+       "I. Balde"
+      ],
+      "Auxerre": [
+       "A. Diousse",
+       "S. Fofana",
+       "D. Namaso",
+       "L. Sy"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "lorient",
+      "importancia": "alta"
+     },
+     "odd_analisada": 1.9,
+     "prob_final": 0.65,
+     "veredito": "APOSTAR",
+     "odd_minima": 1.57,
+     "resumo": "Over 9 escanteios a 1.9 tem EV +23%, aposta recomendada.",
+     "fato_contra": "",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T12:19:18.564060+00:00",
+    "com_escalacao": false
    },
    "ev_min_metodos": 0.0264
   },
@@ -3243,43 +3171,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0161,
    "analise": {
     "p_mercado": 0.6871,
     "p_modelo": null,
     "p_final": 0.6871,
     "ev_ajustado": 0.0306,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -3305,8 +3202,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810888+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.0161
   },
   {
    "esporte": "Futebol",
@@ -3358,43 +3285,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0219,
    "analise": {
     "p_mercado": 0.6026,
     "p_modelo": null,
     "p_final": 0.6026,
     "ev_ajustado": 0.0288,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -3420,8 +3316,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810895+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.0219
   },
   {
    "esporte": "Futebol",
@@ -3479,46 +3405,6 @@
     "p_final": 0.6633,
     "ev_ajustado": 0.028,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/esp.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Levante: N. Perez - Out (Red Card)",
-     "Levante: M. Sanchez - Out (Knee Injury)",
-     "Valencia: S. Canos - Out (Transfer Negotiations)",
-     "Valencia: A. Danjuma - Out (Foot Injury)",
-     "Valencia: M. Diakhaby - Out (Illness)",
-     "Valencia: A. Dieng - Out (Hamstring Injury)",
-     "Valencia: D. Lopez - Out (Knee Injury)",
-     "Valencia: J. Vazquez - Out (Thigh Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
-     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
-    ],
-    "mando": [
-     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
-     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
-     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
-    ],
-    "xg": [
-     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
-     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
-     "[média] [30/12 | Yahoo Sports] Valencia ready to pay part of Dovbyk loan fee to convince Roma",
-     "[baixa] [31/12 | Transfermarkt] Club Eagles - Record vs Club Valencia (Detailed view)",
-     "[baixa] [30/12 | Transfermarkt] Valencia CF"
-    ],
     "parecer": {
      "fatos_chave": [
       "Levante é o 18º colocado na zona de rebaixamento e precisa da vitória em casa [alta]",
@@ -3557,142 +3443,48 @@
     },
     "ia": "Gemini (gemini-3.5-flash)",
     "analisado_em": "2027-01-02T10:19:38.067498+00:00",
-    "com_escalacao": false
-   },
-   "ev_min_metodos": 0.0175
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Premier League",
-   "jogo": "Arsenal x Ipswich",
-   "inicio": "2027-01-02T15:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1557547",
-   "sport_key": "soccer_epl",
-   "casa_time": "Arsenal",
-   "fora_time": "Ipswich",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 10.5",
-   "odd": 2.35,
-   "odd_justa": 2.29,
-   "prob": 0.4367,
-   "ev": 0.0262,
-   "stake": 48.6,
-   "stake_pct": 0.0049,
-   "unidades": 0.49,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 10.5": 2.15,
-     "Under 10.5": 1.69
-    },
-    "prob_justa": {
-     "Over 10.5": 0.4367,
-     "Under 10.5": 0.5633
-    },
-    "melhores": {
-     "Over 10.5": {
-      "odd": 2.35,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 10.5": {
-      "odd": 1.64,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.4367,
-    "p_modelo": null,
-    "p_final": 0.4367,
-    "ev_ajustado": 0.0262,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Arsenal é líder da Premier League (41 pts) com apenas 0.88 gol sofrido por jogo em casa, enquanto o Ipswich (20º, 13 pts) marcou 0.17 gol por jogo nas últimas 6 partidas [alta - ESPN]",
-      "Volume de escanteios favorável: Arsenal gera 6.6 escanteios a favor em casa e Ipswich cede 5.9 escanteios fora por jogo [alta - ESPN]",
-      "Árbitro Robert Jones apita em média 27.1 faltas por jogo, acima da média da liga, tendendo a jogo com mais paradas [alta - football-data]"
-     ],
-     "analise": "O Arsenal entra como amplo favorito atuando no Emirates contra o lanterna Ipswich Town. O ataque do Ipswich vive fase péssima, marcando raramente nos últimos jogos, enquanto a defesa do Arsenal em casa é extremamente sólida. Além disso, a pressão do Arsenal deve gerar alto volume de escanteios ao longo do confronto.",
-     "desfalques": {
-      "Arsenal": [
-       "K. Arrizabalaga"
-      ],
-      "Ipswich": [
-       "D. Furlong",
-       "E. Palacios"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "grande",
-      "superior": "arsenal",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.35,
-     "prob_final": 0.437,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.33,
-     "resumo": "EV de 2.6% no Over 10.5 cantos aproveitando odd esticada em jogo de alta pressão do mandante.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2027-01-02T09:04:40.375226+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
-     "Arsenal: K. Arrizabalaga - Out (Personal Reasons)",
-     "Ipswich: D. Furlong - Out (Knee Injury)",
-     "Ipswich: E. Palacios - Out (Hamstring Injury)",
-     "Ipswich: S. Lukic - Day-To-Day (Hamstring Injury)"
+     "Levante: N. Perez - Out (Red Card)",
+     "Levante: M. Sanchez - Out (Knee Injury)",
+     "Valencia: S. Canos - Out (Transfer Negotiations)",
+     "Valencia: A. Danjuma - Out (Foot Injury)",
+     "Valencia: M. Diakhaby - Out (Illness)",
+     "Valencia: A. Dieng - Out (Hamstring Injury)",
+     "Valencia: D. Lopez - Out (Knee Injury)",
+     "Valencia: J. Vazquez - Out (Thigh Injury)"
     ],
     "escalacoes": [],
     "xg": [
-     "Arsenal (últimos 6 jogos): 2.00 gols pró e 1.17 contra por jogo; xG 2.15 pró e 1.53 contra",
-     "Ipswich (últimos 6 jogos): 0.17 gols pró e 2.50 contra por jogo; xG 0.81 pró e 1.70 contra"
+     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
+     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
     ],
     "elo": [],
     "noticias": [
-     "[alta] [02/01 | BBC] 'I'm a dreamer' - Fabregas' rise from Arsenal teenager to exciting coach",
-     "[alta] [02/01 | BBC] Arsenal vs Ipswich Town: Premier League preview, team news, stats & head-to-head",
-     "[alta] [01/01 | Sky Sports] Bukayo Saka: Arsenal boss Mikel Arteta reveals England forward could return from injury against Ipswich on Saturday",
-     "[alta] [01/01 | The New York Times] Bukayo Saka in contention to make Arsenal return vs Ipswich – Arteta",
-     "[média] [02/01 | Yahoo Sports] Arsenal vs Ipswich Town – Predicted lineup and team news",
-     "[alta] [31/12 | Sky Sports] Ipswich 0-4 Chelsea: Blues thrash managerless strugglers as Moises Caicedo nets first career brace",
-     "[alta] [30/12 | Sky Sports] Ipswich vs Chelsea LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[alta] [29/12 | BBC] Ipswich news: Next manager faces 'big ask'",
-     "[baixa] [01/01 | Football London] Every word Mikel Arteta said on Ipswich, Saka return, Rice body language and fixture chaos",
-     "[alta] [01/01 | The New York Times] Nottingham Forest have £20m bid rejected for Ipswich Town defender Leif Davis - The Athletic"
+     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
+     "[média] [30/12 | Yahoo Sports] Valencia ready to pay part of Dovbyk loan fee to convince Roma",
+     "[baixa] [31/12 | Transfermarkt] Club Eagles - Record vs Club Valencia (Detailed view)",
+     "[baixa] [30/12 | Transfermarkt] Valencia CF"
     ],
     "contexto_tabela": [
-     "Arsenal: 1º com 41 pts (rodada 18/38) - líder, só 6 pts à frente do 2º",
-     "Ipswich: 20º com 13 pts (rodada 18/38) - na zona de rebaixamento, 3 pts para sair"
+     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
+     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
     ],
     "mando": [
-     "Arsenal em casa (8 jogos): 2.38 gols feitos e 0.88 sofridos por jogo (no geral 1.72 x 0.89) | saiu atrás 3x: buscou 3 (virou 2) | gol depois dos 70' em 38% dos jogos (marcou em 38%) | 5% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
-     "Ipswich Town fora de casa (9 jogos): 1.11 gols feitos e 2.56 sofridos por jogo (no geral 1.00 x 2.17) | saiu atrás 9x: buscou 2 (virou 1) | gol depois dos 70' em 78% dos jogos (marcou em 44%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
+     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
     ],
     "arbitro": [
-     "Árbitro Robert Jones (10 jogos na temporada): 27.1 faltas, 3.7 cartões e 3.40 gols por jogo (liga: 23.3 / 4.4 / 2.82) - apita muito (jogo picado, mais paradas)"
+     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
     ],
     "base_stats": [
-     "Arsenal em casa, últimos 10 (liga e copas): gols 2.2x1.2, chutes 17.0x11.6, no gol 6.3x3.9, escanteios 6.6x3.8, faltas 11.1x12.8, posse 57%",
-     "Ipswich Town fora, últimos 9 (liga e copas): gols 1.11x2.56, chutes 10.3x18.7, no gol 3.4x6.1, escanteios 3.7x5.9, faltas 12.9x9.2, posse 44%"
+     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
+     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
     ]
    },
-   "ev_min_metodos": 0.022
+   "ev_min_metodos": 0.0175
   },
   {
    "esporte": "Futebol",
@@ -3833,44 +3625,44 @@
   {
    "esporte": "Futebol",
    "liga": "Premier League",
-   "jogo": "Liverpool x Coventry",
+   "jogo": "Arsenal x Ipswich",
    "inicio": "2027-01-02T15:00:00Z",
    "casa": "Betano",
    "referencia": "Pinnacle",
    "n_casas": 2,
    "e_melhor_odd": true,
-   "evento_id": "k1557553",
+   "evento_id": "k1557547",
    "sport_key": "soccer_epl",
-   "casa_time": "Liverpool",
-   "fora_time": "Coventry",
+   "casa_time": "Arsenal",
+   "fora_time": "Ipswich",
    "origem": "coletor",
    "mercado": "escanteios",
-   "selecao": "Over 11.5",
-   "odd": 2.47,
-   "odd_justa": 2.413,
-   "prob": 0.4145,
-   "ev": 0.0238,
-   "stake": 40.46,
-   "stake_pct": 0.004,
-   "unidades": 0.4,
+   "selecao": "Over 10.5",
+   "odd": 2.35,
+   "odd_justa": 2.292,
+   "prob": 0.4363,
+   "ev": 0.0253,
+   "stake": 46.85,
+   "stake_pct": 0.0047,
+   "unidades": 0.47,
    "mercado_info": {
     "referencia": "Pinnacle",
     "n_casas": 2,
     "odds_referencia": {
-     "Over 11.5": 2.26,
-     "Under 11.5": 1.63
+     "Over 10.5": 2.17,
+     "Under 10.5": 1.7
     },
     "prob_justa": {
-     "Over 11.5": 0.4145,
-     "Under 11.5": 0.5855
+     "Over 10.5": 0.4363,
+     "Under 10.5": 0.5637
     },
     "melhores": {
-     "Over 11.5": {
-      "odd": 2.47,
+     "Over 10.5": {
+      "odd": 2.35,
       "casa": "Unibet (Kambi)"
      },
-     "Under 11.5": {
-      "odd": 1.61,
+     "Under 10.5": {
+      "odd": 1.64,
       "casa": "Unibet (Kambi)"
      }
     }
@@ -3880,106 +3672,82 @@
    "versao_modelo": "",
    "preco_pin": "copia",
    "analise": {
-    "p_mercado": 0.4145,
+    "p_mercado": 0.4363,
     "p_modelo": null,
-    "p_final": 0.4145,
-    "ev_ajustado": 0.0238,
+    "p_final": 0.4363,
+    "ev_ajustado": 0.0253,
     "selo": "confirmada",
     "parecer": {
      "fatos_chave": [
-      "Liverpool tem média de 7.6 escanteios em casa (ESPN)",
-      "Coventry tem média de 3.2 escanteios fora (ESPN)",
-      "Desfalques de jogadores que costumam cobrar escanteios (Bradley) e ausência de titulares reduzem a probabilidade de muitos cantos (ESPN lesões)"
+      "Arsenal tem média de 6.6 escanteios por jogo em casa (ESPN) [alta]",
+      "Ipswich tem média de 5.9 escanteios por jogo fora (ESPN) [alta]",
+      "Árbitro Robert Jones costuma gerar jogos picados com muitas faltas, favorecendo escanteios (football-data) [alta]"
      ],
-     "analise": "A média combinada de cantos (10.8) está próxima do limite de 10.5, mas as ausências de jogadores que cobram escanteios no Liverpool diminuem a expectativa. Para mais de 11.5 cantos a probabilidade já é baixa e fica ainda menor com os desfalques.",
+     "analise": "Arsenal gera muitos cantos em casa e ainda tem a vantagem de jogar contra um time que costuma conceder escanteios fora. Ipswich, apesar da luta contra o rebaixamento, também produz cantos em seus jogos como visitante. O árbitro tende a interromper o jogo com frequência, o que costuma aumentar o número de escanteios.",
      "desfalques": {
-      "Liverpool": [
-       "C. Bradley",
-       "H. Ekitike",
-       "W. Endo",
-       "V. Munoz",
-       "A. Nallo"
+      "Arsenal": [
+       "K. Arrizabalaga"
       ],
-      "Coventry": [
-       "T. Awoniyi",
-       "T. Eccles",
-       "F. Onyeka",
-       "H. Wright"
+      "Ipswich": [
+       "D. Furlong",
+       "E. Palacios"
       ]
      },
      "desfalques_principais": {
-      "Coventry": [
-       "T. Awoniyi"
+      "Ipswich": [
+       "D. Furlong"
       ]
      },
      "peso_elenco": {
       "desfalques": "leve",
-      "diferenca_tecnica": "sem dado",
-      "superior": "liverpool",
-      "importancia": "media"
+      "diferenca_tecnica": "grande",
+      "superior": "arsenal",
+      "importancia": "alta"
      },
-     "odd_analisada": 2.47,
-     "prob_final": 0.38,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "EV negativo; falta de cantos devido a ausências – aposta sem valor.",
-     "fato_contra": "Desfalques de jogadores que costumam cobrar escanteios (Bradley) e ausência de titulares diminuem ainda mais a chance de mais de 11.5 cantos. Fonte: ESPN (lesões).",
+     "odd_analisada": 2.35,
+     "prob_final": 0.436,
+     "veredito": "APOSTAR",
+     "odd_minima": 2.339,
+     "resumo": "EV +2,5% – Over 10.5 escanteios a 2.35 também apresenta valor.",
+     "fato_contra": "",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T09:02:36.467169+00:00",
+    "analisado_em": "2027-01-02T12:21:03.437620+00:00",
     "com_escalacao": false,
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
-     "Liverpool: C. Bradley - Out (Knee Injury)",
-     "Liverpool: H. Ekitike - Out (Achilles Tendon Injury)",
-     "Liverpool: W. Endo - Out (Calf Injury)",
-     "Liverpool: V. Munoz - Out (Illness)",
-     "Liverpool: A. Nallo - Out (Leg Injury)",
-     "Liverpool: C. Gakpo - Day-To-Day (Injury)",
-     "Liverpool: R. Gravenberch - Day-To-Day (Heel Injury)",
-     "Liverpool: V. van Dijk - Day-To-Day (Knee Injury)",
-     "Coventry: T. Awoniyi - Out (Ankle Injury)",
-     "Coventry: J. Eccles - Out (Ankle Injury)",
-     "Coventry: F. Onyeka - Out (Red Card)",
-     "Coventry: H. Wright - Out (Muscle Injury)"
+     "Arsenal: K. Arrizabalaga - Out (Personal Reasons)",
+     "Ipswich: D. Furlong - Out (Knee Injury)",
+     "Ipswich: E. Palacios - Out (Hamstring Injury)",
+     "Ipswich: S. Lukic - Day-To-Day (Hamstring Injury)"
     ],
     "escalacoes": [],
     "xg": [
-     "Liverpool (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 2.28 pró e 1.63 contra",
-     "Coventry (últimos 6 jogos): 1.00 gols pró e 2.67 contra por jogo; xG 1.31 pró e 2.17 contra"
+     "Arsenal (últimos 6 jogos): 2.00 gols pró e 1.17 contra por jogo; xG 2.15 pró e 1.53 contra",
+     "Ipswich (últimos 6 jogos): 0.17 gols pró e 2.50 contra por jogo; xG 0.81 pró e 1.70 contra"
     ],
     "elo": [],
-    "noticias": [
-     "[alta] [02/01 | BBC] Liverpool vs Coventry City: Premier League preview, team news, stats & head-to-head",
-     "[alta] [31/12 | ESPN Brasil] Liverpool x Coventry City: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-     "[baixa] [02/01 | Liverpool Echo] Liverpool line-ups vs Coventry as Trey Nyoni rested and Jeremie Frimpong move made",
-     "[baixa] [02/01 | Liverpool Echo] Everything we know about Virgil van Dijk injury as Liverpool star absent again",
-     "[baixa] [01/01 | Liverpool Echo] Bradley Barcola, Virgil van Dijk and Cody Gakpo injury latest as Andoni Iraola offers Liverpool update",
-     "[alta] [01/01 | BBC] Coventry woman finds fitness and friendship with walking football",
-     "[média] [02/01 | Yahoo Sports] Coventry City XI vs Liverpool – Predicted lineup and team news",
-     "[alta] [30/12 | Sky Sports] Coventry vs Brentford LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[média] [01/01 | Sports Illustrated] Liverpool vs. Coventry Predicted Lineups: Iraola Navigates Worrying Injury List",
-     "[baixa] [01/01 | Liverpool Echo] Five players guaranteed to miss Liverpool vs Coventry and new doubt after illness ravages squad"
-    ],
+    "noticias": [],
     "contexto_tabela": [
-     "Liverpool: 5º com 33 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Europa League (League phase))",
-     "Coventry: 17º com 16 pts (rodada 18/38) - ameaçado pelo rebaixamento: só 3 pts acima da zona"
+     "Arsenal: 1º com 41 pts (rodada 18/38) - líder, só 6 pts à frente do 2º",
+     "Ipswich: 20º com 13 pts (rodada 18/38) - na zona de rebaixamento, 3 pts para sair"
     ],
     "mando": [
-     "Liverpool em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.61 x 1.06) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "Coventry City fora de casa (8 jogos): 0.62 gols feitos e 2.12 sofridos por jogo (no geral 1.06 x 2.22) | saiu atrás 7x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 20% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
+     "Arsenal em casa (8 jogos): 2.38 gols feitos e 0.88 sofridos por jogo (no geral 1.72 x 0.89) | saiu atrás 3x: buscou 3 (virou 2) | gol depois dos 70' em 38% dos jogos (marcou em 38%) | 5% dos gols feitos e 0% dos sofridos depois dos 75' (com acréscimos)",
+     "Ipswich Town fora de casa (9 jogos): 1.11 gols feitos e 2.56 sofridos por jogo (no geral 1.00 x 2.17) | saiu atrás 9x: buscou 2 (virou 1) | gol depois dos 70' em 78% dos jogos (marcou em 44%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
     ],
     "arbitro": [
-     "Árbitro Tony Harrington (8 jogos na temporada): 22.6 faltas, 4.4 cartões e 2.50 gols por jogo (liga: 23.3 / 4.4 / 2.82) - padrão"
+     "Árbitro Robert Jones (10 jogos na temporada): 27.1 faltas, 3.7 cartões e 3.40 gols por jogo (liga: 23.3 / 4.4 / 2.82) - apita muito (jogo picado, mais paradas)"
     ],
     "base_stats": [
-     "Liverpool em casa, últimos 10 (liga e copas): gols 1.9x1.3, chutes 19.7x14.3, no gol 6.1x3.6, escanteios 7.6x3.8, faltas 14.3x9.4, posse 51%",
-     "Coventry City fora, últimos 9 (liga e copas): gols 1.0x2.11, chutes 10.0x18.9, no gol 3.2x6.0, escanteios 3.2x6.0, faltas 11.2x12.1, posse 40%"
-    ]
+     "Arsenal em casa, últimos 10 (liga e copas): gols 2.2x1.2, chutes 17.0x11.6, no gol 6.3x3.9, escanteios 6.6x3.8, faltas 11.1x12.8, posse 57%",
+     "Ipswich Town fora, últimos 9 (liga e copas): gols 1.11x2.56, chutes 10.3x18.7, no gol 3.4x6.1, escanteios 3.7x5.9, faltas 12.9x9.2, posse 44%"
+    ],
+    "fonte": "API-Football (soccer/eng.1)"
    },
-   "ev_min_metodos": 0.0179
+   "ev_min_metodos": 0.0217
   },
   {
    "esporte": "Futebol",
@@ -4031,43 +3799,12 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
-   "ev_min_metodos": 0.0158,
    "analise": {
     "p_mercado": 0.3907,
     "p_modelo": null,
     "p_final": 0.3907,
     "ev_ajustado": 0.0237,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ksa.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
-     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
-     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
-    ],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
-     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
-     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
-     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
-     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
-     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
-     "[média] [01/01 | Diario AS] Al Riyadh SC"
-    ],
     "parecer": {
      "fatos_chave": [
       "Al-Faisaly tem forte vantagem de mando de campo (27% dos gols marcados após 75') [alta]",
@@ -4093,8 +3830,38 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:17:29.810901+00:00",
-    "com_escalacao": false
-   }
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [],
+    "escalacoes": [],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | The New York Times] Al-Faisaly FC vs Al-Fateh SC Box Score - January 21, 2027 - The Athletic",
+     "[média] [31/12 | Diario AS] Al Faisaly vs Al Riyadh: previous stats | Liga Saudí 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Al-Faisaly FC",
+     "[alta] [02/01 | BBC] Al Faisaly vs Al Riyadh: Saudi Pro League stats & head-to-head",
+     "[alta] [01/01 | The New York Times] Al-Ittihad Club vs Al-Riyadh SC Box Score - December 03, 2026 - The Athletic",
+     "[alta] [01/01 | ESPN] Khaled Ali - Al Riyadh Midfielder",
+     "[média] [02/01 | LANCE!] Tempo Real | Al Faysaly Al Majmaah x Al Riyadh",
+     "[média] [01/01 | Diario AS] Al Riyadh SC"
+    ],
+    "contexto_tabela": [
+     "Al-Faisaly FC: 14º com 14 pts (rodada 16/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Al Riyadh: 16º com 13 pts (rodada 16/34) - na zona de rebaixamento, 0 pts para sair"
+    ],
+    "mando": [
+     "Al Faisaly em casa (8 jogos): 1.38 gols feitos e 1.75 sofridos por jogo (no geral 1.19 x 1.94) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 62% dos jogos (marcou em 50%) | 27% dos gols feitos e 7% dos sofridos depois dos 75' (com acréscimos)",
+     "Al Riyadh fora de casa (8 jogos): 0.75 gols feitos e 1.88 sofridos por jogo (no geral 0.81 x 2.38) | saiu atrás 5x: buscou 1 (virou 0) | gol depois dos 70' em 50% dos jogos (marcou em 12%) | 17% dos gols feitos e 27% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [],
+    "base_stats": [
+     "Al Faisaly em casa, últimos 8 (liga e copas): gols 1.38x1.75, chutes 10.9x14.4, no gol 3.9x5.1, escanteios 3.8x4.9, faltas 9.0x14.1, posse 49%",
+     "Al Riyadh fora, últimos 8 (liga e copas): gols 0.75x1.88, chutes 11.6x16.6, no gol 2.8x6.2, escanteios 5.1x6.5, faltas 11.4x9.2, posse 43%"
+    ]
+   },
+   "ev_min_metodos": 0.0158
   },
   {
    "esporte": "Futebol",
@@ -4151,53 +3918,6 @@
     "p_final": 0.3651,
     "ev_ajustado": 0.0222,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ita.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Torino: R. Belghali - Out (Shoulder Injury)",
-     "Torino: A. Ismajli - Out (Thigh Injury)",
-     "Torino: F. Israel - Out (Shoulder Injury)",
-     "Torino: R. Mandragora - Out (Thigh Injury)",
-     "Torino: R. Rodriguez - Out (Inactive)",
-     "Torino: D. Zapata - Out (Muscle Injury)",
-     "Venezia: Juan Jesus - Out (Yellow Cards)",
-     "Venezia: S. Sohm - Out (Muscle Injury)",
-     "Venezia: M. Sverko - Out (Hip Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Torino: 11º com 19 pts (rodada 16/38) - meio de tabela",
-     "Venezia: 19º com 11 pts (rodada 16/38) - na zona de rebaixamento, 1 pts para sair"
-    ],
-    "mando": [
-     "Torino em casa (8 jogos): 1.25 gols feitos e 1.62 sofridos por jogo (no geral 1.38 x 1.56) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 25%) | 10% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
-     "Venezia fora de casa (7 jogos): 0.43 gols feitos e 2.00 sofridos por jogo (no geral 0.69 x 1.75) | saiu atrás 6x: buscou 0 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 14%) | 0% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Claudio Giuseppe Allegretta (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Torino em casa, últimos 10 (liga e copas): gols 1.1x1.4, chutes 11.7x13.8, no gol 3.7x3.9, escanteios 4.0x5.5, faltas 10.9x11.0, posse 49%",
-     "Venezia fora, últimos 8 (liga e copas): gols 0.5x2.0, chutes 13.0x15.1, no gol 2.8x6.5, escanteios 4.1x5.5, faltas 10.0x12.4, posse 51%"
-    ],
-    "xg": [
-     "Torino (últimos 6 jogos): 1.33 gols pró e 1.50 contra por jogo; xG 1.06 pró e 1.51 contra",
-     "Venezia (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.51 pró e 1.20 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [31/12 | Yahoo Sports] PREVIEW | Torino vs Venezia: team news, lineups, predictions (Serie A 02/01)",
-     "[média] [02/01 | La Gazzetta dello Sport] Venezia seek redemption against Torino: former boss Nicola starts Yeboah",
-     "[alta] [31/12 | The New York Times] Lazio vs Torino Box Score - April 10, 2027 - The Athletic",
-     "[média] [02/01 | LANCE!] Tempo Real | Torino x Venezia",
-     "[média] [30/12 | Diario AS] Torino vs Venezia: previous stats | Serie A 2026/2027",
-     "[alta] [02/01 | BBC] San Giuliano - Venezia",
-     "[baixa] [02/01 | Transfermarkt] Venezia FC - AS Roma prediction & tips 05.01.2027",
-     "[média] [31/12 | Diario AS] Line up Torino vs Venezia, Serie A 2026/2027",
-     "[baixa] [30/12 | Transfermarkt] Torino FC - Venezia FC prediction & tips 02.01.2027",
-     "[baixa] [30/12 | Transfermarkt] Venezia FC - Most expensive departures (Gallery) | Page 2"
-    ],
     "parecer": {
      "fatos_chave": [
       "Torino tem 6 titulares confirmados fora (Belghali, Ismajli, Israel, Mandragora, Rodriguez, Zapata) – fonte: ESPN lesões (alta)",
@@ -4237,7 +3957,53 @@
     },
     "ia": "Groq (openai/gpt-oss-120b)",
     "analisado_em": "2027-01-02T10:19:57.098152+00:00",
-    "com_escalacao": false
+    "com_escalacao": false,
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Torino: R. Belghali - Out (Shoulder Injury)",
+     "Torino: A. Ismajli - Out (Thigh Injury)",
+     "Torino: F. Israel - Out (Shoulder Injury)",
+     "Torino: R. Mandragora - Out (Thigh Injury)",
+     "Torino: R. Rodriguez - Out (Inactive)",
+     "Torino: D. Zapata - Out (Muscle Injury)",
+     "Venezia: Juan Jesus - Out (Yellow Cards)",
+     "Venezia: S. Sohm - Out (Muscle Injury)",
+     "Venezia: M. Sverko - Out (Hip Injury)"
+    ],
+    "escalacoes": [],
+    "xg": [
+     "Torino (últimos 6 jogos): 1.33 gols pró e 1.50 contra por jogo; xG 1.06 pró e 1.51 contra",
+     "Venezia (últimos 6 jogos): 0.83 gols pró e 1.33 contra por jogo; xG 1.51 pró e 1.20 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Torino vs Venezia: team news, lineups, predictions (Serie A 02/01)",
+     "[média] [02/01 | La Gazzetta dello Sport] Venezia seek redemption against Torino: former boss Nicola starts Yeboah",
+     "[alta] [31/12 | The New York Times] Lazio vs Torino Box Score - April 10, 2027 - The Athletic",
+     "[média] [02/01 | LANCE!] Tempo Real | Torino x Venezia",
+     "[média] [30/12 | Diario AS] Torino vs Venezia: previous stats | Serie A 2026/2027",
+     "[alta] [02/01 | BBC] San Giuliano - Venezia",
+     "[baixa] [02/01 | Transfermarkt] Venezia FC - AS Roma prediction & tips 05.01.2027",
+     "[média] [31/12 | Diario AS] Line up Torino vs Venezia, Serie A 2026/2027",
+     "[baixa] [30/12 | Transfermarkt] Torino FC - Venezia FC prediction & tips 02.01.2027",
+     "[baixa] [30/12 | Transfermarkt] Venezia FC - Most expensive departures (Gallery) | Page 2"
+    ],
+    "contexto_tabela": [
+     "Torino: 11º com 19 pts (rodada 16/38) - meio de tabela",
+     "Venezia: 19º com 11 pts (rodada 16/38) - na zona de rebaixamento, 1 pts para sair"
+    ],
+    "mando": [
+     "Torino em casa (8 jogos): 1.25 gols feitos e 1.62 sofridos por jogo (no geral 1.38 x 1.56) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 62% dos jogos (marcou em 25%) | 10% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
+     "Venezia fora de casa (7 jogos): 0.43 gols feitos e 2.00 sofridos por jogo (no geral 0.69 x 1.75) | saiu atrás 6x: buscou 0 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 14%) | 0% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Claudio Giuseppe Allegretta (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Torino em casa, últimos 10 (liga e copas): gols 1.1x1.4, chutes 11.7x13.8, no gol 3.7x3.9, escanteios 4.0x5.5, faltas 10.9x11.0, posse 49%",
+     "Venezia fora, últimos 8 (liga e copas): gols 0.5x2.0, chutes 13.0x15.1, no gol 2.8x6.5, escanteios 4.1x5.5, faltas 10.0x12.4, posse 51%"
+    ]
    },
    "ev_min_metodos": 0.0099
   },
@@ -4391,10 +4157,10 @@
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2027-01-02T10:16:41.080266+00:00",
+  "rodou": "2027-01-02T12:16:34.826289+00:00",
   "revisao": true,
-  "analisadas": 31,
-  "confirmadas": 37,
+  "analisadas": 32,
+  "confirmadas": 31,
   "descartadas": 1
  }
 }
