@@ -1,7 +1,7 @@
 """Over à frente (MAIS 2 gols a partir do placar do momento, 2º tempo, 46 a 65') por campeonato. É isto que o usuário chama de "over 1.5" (02/01/2027); mais 1 gol é over limite.
 1) saiu x conta por liga no intervalo, 3 épocas; 2) odd justa por minuto; 3) odds reais (gols_odd_real): retorno por faixa de valor. Só mede.
 Uso: python backtest/over_frente_campeonato.py <pasta dados do backtest> <radar-stats/dados/futebol/jogos>"""
-import collections, json, math, sys
+import collections, json, sys
 from pathlib import Path
 from statistics import fmean, pstdev
 A = Path(__file__).resolve().parent
