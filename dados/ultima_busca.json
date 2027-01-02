@@ -1,7 +1,7 @@
 {
- "atualizado": "2027-01-02T09:01:29.615567+00:00",
+ "atualizado": "2027-01-02T15:01:06.441146+00:00",
  "demo": false,
- "eventos_analisados": 106,
+ "eventos_analisados": 12,
  "esportes": [],
  "apostas": [
   {
@@ -40,7 +40,7 @@
     },
     "melhores": {
      "Over 2.5": {
-      "odd": 1.28,
+      "odd": 1.27,
       "casa": "Unibet (Kambi)"
      },
      "Under 2.5": {
@@ -53,55 +53,14 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0746,
    "analise": {
     "p_mercado": 0.2565,
     "p_modelo": 0.362,
     "p_final": 0.2881,
     "ev_ajustado": 0.2476,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Barcelona apresenta alta média ofensiva fora de casa (4,38 gols/jogo) e conta com o retorno de Lamine Yamal (ge [alta])",
-      "Barcelona possui desfalques importantes no setor defensivo e meio-campo (Christensen e Frenkie de Jong) (ESPN [alta])",
-      "Espanyol ocupa o meio da tabela (10º com 21 pts) e apresenta média de 14,1 chutes por jogo em casa (ESPN [alta])"
-     ],
-     "analise": "O clássico catalão traz um Barcelona líder absoluto com altíssimo poder de fogo fora de casa, porém desfalcado de peças centrais no meio de campo como De Jong. O Espanyol tenta se impor como mandante onde finaliza bastante, mas enfrenta um momento muito superior do rival. As linhas precificadas pela Pinnacle abrem margem de valor estatístico positivo em mercados de Over/Under e cantos.",
-     "desfalques": {
-      "Espanyol": [
-       "A. Calatrava",
-       "E. Exposito",
-       "G. Moscardo"
-      ],
-      "Barcelona": [
-       "R. Bardghji",
-       "A. Christensen",
-       "F. de Jong",
-       "G. Martin"
-      ]
-     },
-     "desfalques_principais": {
-      "Barcelona": [
-       "A. Christensen",
-       "F. de Jong"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "barcelona",
-      "importancia": "alta"
-     },
-     "odd_analisada": 4.33,
-     "prob_final": 0.288,
-     "veredito": "APOSTAR",
-     "odd_minima": 3.55,
-     "resumo": "Valor encontrado pelo modelo Dixon-Coles com EV ajustado de +24.8% frente à odd 4.33.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2027-01-02T14:18:35.661213+00:00",
-    "com_escalacao": false,
+    "fonte": "API-Football (soccer/esp.1)",
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
@@ -114,23 +73,6 @@
      "Barcelona: G. Martin - Out (Red Card)"
     ],
     "escalacoes": [],
-    "xg": [
-     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
-     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
-     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
-     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
-     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
-     "[alta] [01/01 | BBC] Espanyol vs Barcelona: Spanish La Liga stats & head-to-head",
-     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
-     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
-     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
-     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’",
-     "[média] [02/01 | Yahoo Sports] Barcelona consider €90m-rated Man City defender as ideal target; see Eric Abidal qualities in him – report"
-    ],
     "contexto_tabela": [
      "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
      "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
@@ -146,10 +88,62 @@
      "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
      "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
     ],
-    "fonte": "API-Football (soccer/esp.1)",
-    "mudou_de": "NAO APOSTAR"
-   },
-   "ev_min_metodos": 0.0746
+    "xg": [
+     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
+     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
+     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
+     "[média] [02/01 | Mundo Deportivo] Barcelona’s predicted lineup against Espanyol as Lamine Yamal returns after a month out",
+     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
+     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
+     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
+     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
+     "[alta] [02/01 | The New York Times] How to watch Barcelona vs. Espanyol in the U.S.: TV channel and streaming options for January 2",
+     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
+     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Barcelona alta média de gols fora (4.38) – fonte ESPN alta",
+      "Espanyol baixa produção ofensiva em casa (0.88) – fonte ESPN alta",
+      "Desfalques confirmados: Barcelona 4 jogadores, Espanyol 3 – fonte ESPN alta"
+     ],
+     "analise": "Barcelona chega como grande favorito ofensivo, enquanto Espanyol tem produção limitada. O número de gols esperado supera em muito 2,5, tornando o Under improvável. Além disso, a probabilidade de Barcelona marcar menos de 1,5 gol é muito baixa. Desfalques não alteram significativamente a superioridade do Barça.",
+     "desfalques": {
+      "Espanyol": [
+       "A. Calatrava",
+       "E. Exposito",
+       "G. Moscardo"
+      ],
+      "Barcelona": [
+       "R. Bardghji",
+       "A. Christensen",
+       "F. de Jong",
+       "G. Martin"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "barcelona",
+      "importancia": "media"
+     },
+     "odd_analisada": 4.33,
+     "prob_final": 0.15,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Under 2.5 sem valor; EV negativo",
+     "fato_contra": "Baixa probabilidade de Under 2.5 devido à alta média de gols do Barcelona fora (4.38) e baixa produção do Espanyol (0.88) – ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T15:02:01.732325+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -200,19 +194,65 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0913,
    "analise": {
     "p_mercado": 0.3828,
     "p_modelo": null,
     "p_final": 0.3828,
     "ev_ajustado": 0.1024,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/esp.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Levante: N. Perez - Out (Red Card)",
+     "Levante: M. Sanchez - Out (Knee Injury)",
+     "Valencia: S. Canos - Out (Transfer Negotiations)",
+     "Valencia: A. Danjuma - Out (Foot Injury)",
+     "Valencia: M. Diakhaby - Out (Illness)",
+     "Valencia: A. Dieng - Out (Hamstring Injury)",
+     "Valencia: D. Lopez - Out (Knee Injury)",
+     "Valencia: J. Vazquez - Out (Thigh Injury)"
+    ],
+    "escalacoes": [
+     "Levante (titulares confirmados): M. Ryan, Dela, A. Mandi, D. Prpić, M. Santos, Brugui, Jon Ander Olasagasti, Oriol Rey, Reque, Iván Romero, Etta Eyong",
+     "Valencia (titulares confirmados): S. Dimitrievski, Arnau Martínez, César Tárrega, Copete, José Gayà, Dani Raba, G. Rodríguez, Pepelu, Luis Rioja, Javi Guerra, U. Sadiq"
+    ],
+    "contexto_tabela": [
+     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
+     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
+    ],
+    "mando": [
+     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
+     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
+     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
+    ],
+    "xg": [
+     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
+     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [02/01 | The New York Times] How to watch Valencia vs. Levante in the U.S.: TV channel and streaming options for January 2 - The Athletic",
+     "[média] [02/01 | LANCE!] Tempo Real | Levante x Valencia",
+     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
+     "[média] [02/01 | Yahoo Sports] Dovbyk expected in Valencia today",
+     "[média] [02/01 | Yahoo] Hull City lead race for Harvey Elliott as Liverpool consider Valencia loan termination",
+     "[baixa] [30/12 | Transfermarkt] Valencia CF"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Valencia tem 6 jogadores ausentes, incluindo principais atacantes (Danjuma, Diakhaby, Dieng)",
-      "Levante tem média de 4.8 escanteios por jogo em casa, mas a ausência de atacantes reduz a probabilidade de cantos",
-      "Ambas as equipes lutam contra o rebaixamento, aumentando a importância do confronto"
+      "Média de escanteios: Levante 4.8 em casa e Valencia 3.9 fora (ESPN)",
+      "Valencia tem 6 titulares confirmados fora, entre eles atacantes Danjuma e Dieng (ESPN)",
+      "Prob. de mercado 38.3% indica over 10.5, mas dados de canto sugerem probabilidade bem menor"
      ],
-     "analise": "O mercado de escanteios superestima o número de cantos; com muitas ausências ofensivas de Valencia e médias de cantos abaixo de 10,5, a probabilidade de Over 10,5 é menor que a indicada, tornando a aposta sem valor. Já o Under 1,5 de Levante tem alta probabilidade, reforçada pelos desfalques de atacantes de Valencia e baixa produção ofensiva de Levante, justificando a aposta.",
+     "analise": "Levante costuma gerar poucos escanteios em casa (4.8) e Valencia, mesmo fora, tem média de 3.9. A ausência de vários titulares ofensivos de Valencia reduz ainda mais a chance de muitos cantos. Assim, a probabilidade real de mais de 10.5 cantos está bem abaixo da estimada pelo mercado.",
      "desfalques": {
       "Levante": [
        "N. Perez",
@@ -236,66 +276,22 @@
      },
      "peso_elenco": {
       "desfalques": "pesado",
-      "diferenca_tecnica": "pequena",
-      "superior": "",
+      "diferenca_tecnica": "media",
+      "superior": "levante",
       "importancia": "alta"
      },
      "odd_analisada": 2.88,
      "prob_final": 0.3,
      "veredito": "NAO APOSTAR",
      "odd_minima": 0.0,
-     "resumo": "Escanteios Over 10.5 sem valor; probabilidade ajustada abaixo do mercado.",
-     "fato_contra": "Escanteios esperados ~8,7; desfalques ofensivos de Valencia reduzem cantos, probabilidade ajustada ~30%",
+     "resumo": "Escanteios acima de 10.5 sem valor; odds 2.88 não compensam o risco",
+     "fato_contra": "Média baixa de escanteios (4.8+3.9) e 6 ausências de Valencia, incluindo atacantes chave, reduzem a probabilidade real de >10.5 cantos (fonte ESPN)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T14:18:54.635329+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Levante: N. Perez - Out (Red Card)",
-     "Levante: M. Sanchez - Out (Knee Injury)",
-     "Valencia: S. Canos - Out (Transfer Negotiations)",
-     "Valencia: A. Danjuma - Out (Foot Injury)",
-     "Valencia: M. Diakhaby - Out (Illness)",
-     "Valencia: A. Dieng - Out (Hamstring Injury)",
-     "Valencia: D. Lopez - Out (Knee Injury)",
-     "Valencia: J. Vazquez - Out (Thigh Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
-     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [02/01 | The New York Times] How to watch Valencia vs. Levante in the U.S.: TV channel and streaming options for January 2 - The Athletic",
-     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
-     "[média] [02/01 | Yahoo Sports] Dovbyk expected in Valencia today",
-     "[média] [02/01 | Yahoo] Hull City lead race for Harvey Elliott as Liverpool consider Valencia loan termination",
-     "[baixa] [31/12 | Transfermarkt] Club Eagles - Record vs Club Valencia (Detailed view)",
-     "[baixa] [30/12 | Transfermarkt] Valencia CF"
-    ],
-    "contexto_tabela": [
-     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
-     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
-    ],
-    "mando": [
-     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
-     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
-     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
-    ],
-    "fonte": "API-Football (soccer/esp.1)",
-    "mudou_de": "APOSTAR"
-   },
-   "ev_min_metodos": 0.0913
+    "analisado_em": "2027-01-02T15:02:19.006503+00:00",
+    "com_escalacao": true
+   }
   },
   {
    "esporte": "Futebol",
@@ -347,55 +343,14 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0292,
    "analise": {
     "p_mercado": 0.1977,
     "p_modelo": null,
     "p_final": 0.1977,
     "ev_ajustado": 0.0876,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Barcelona apresenta alta média ofensiva fora de casa (4,38 gols/jogo) e conta com o retorno de Lamine Yamal (ge [alta])",
-      "Barcelona possui desfalques importantes no setor defensivo e meio-campo (Christensen e Frenkie de Jong) (ESPN [alta])",
-      "Espanyol ocupa o meio da tabela (10º com 21 pts) e apresenta média de 14,1 chutes por jogo em casa (ESPN [alta])"
-     ],
-     "analise": "O clássico catalão traz um Barcelona líder absoluto com altíssimo poder de fogo fora de casa, porém desfalcado de peças centrais no meio de campo como De Jong. O Espanyol tenta se impor como mandante onde finaliza bastante, mas enfrenta um momento muito superior do rival. As linhas precificadas pela Pinnacle abrem margem de valor estatístico positivo em mercados de Over/Under e cantos.",
-     "desfalques": {
-      "Espanyol": [
-       "A. Calatrava",
-       "E. Exposito",
-       "G. Moscardo"
-      ],
-      "Barcelona": [
-       "R. Bardghji",
-       "A. Christensen",
-       "F. de Jong",
-       "G. Martin"
-      ]
-     },
-     "desfalques_principais": {
-      "Barcelona": [
-       "A. Christensen",
-       "F. de Jong"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "barcelona",
-      "importancia": "alta"
-     },
-     "odd_analisada": 5.5,
-     "prob_final": 0.198,
-     "veredito": "APOSTAR",
-     "odd_minima": 5.16,
-     "resumo": "EV positivo de +8.8% na Betfair cobrindo probabilidade ajustada de mercado.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2027-01-02T14:18:35.661232+00:00",
-    "com_escalacao": false,
+    "fonte": "API-Football (soccer/esp.1)",
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [
@@ -408,23 +363,6 @@
      "Barcelona: G. Martin - Out (Red Card)"
     ],
     "escalacoes": [],
-    "xg": [
-     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
-     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
-     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
-     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
-     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
-     "[alta] [01/01 | BBC] Espanyol vs Barcelona: Spanish La Liga stats & head-to-head",
-     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
-     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
-     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
-     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’",
-     "[média] [02/01 | Yahoo Sports] Barcelona consider €90m-rated Man City defender as ideal target; see Eric Abidal qualities in him – report"
-    ],
     "contexto_tabela": [
      "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
      "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
@@ -440,10 +378,62 @@
      "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
      "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
     ],
-    "fonte": "API-Football (soccer/esp.1)",
-    "mudou_de": "NAO APOSTAR"
-   },
-   "ev_min_metodos": 0.0292
+    "xg": [
+     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
+     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
+     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
+     "[média] [02/01 | Mundo Deportivo] Barcelona’s predicted lineup against Espanyol as Lamine Yamal returns after a month out",
+     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
+     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
+     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
+     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
+     "[alta] [02/01 | The New York Times] How to watch Barcelona vs. Espanyol in the U.S.: TV channel and streaming options for January 2",
+     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
+     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Barcelona alta média de gols fora (4.38) – fonte ESPN alta",
+      "Espanyol baixa produção ofensiva em casa (0.88) – fonte ESPN alta",
+      "Desfalques confirmados: Barcelona 4 jogadores, Espanyol 3 – fonte ESPN alta"
+     ],
+     "analise": "Barcelona chega como grande favorito ofensivo, enquanto Espanyol tem produção limitada. O número de gols esperado supera em muito 2,5, tornando o Under improvável. Além disso, a probabilidade de Barcelona marcar menos de 1,5 gol é muito baixa. Desfalques não alteram significativamente a superioridade do Barça.",
+     "desfalques": {
+      "Espanyol": [
+       "A. Calatrava",
+       "E. Exposito",
+       "G. Moscardo"
+      ],
+      "Barcelona": [
+       "R. Bardghji",
+       "A. Christensen",
+       "F. de Jong",
+       "G. Martin"
+      ]
+     },
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "medio",
+      "diferenca_tecnica": "media",
+      "superior": "barcelona",
+      "importancia": "media"
+     },
+     "odd_analisada": 5.5,
+     "prob_final": 0.1,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Barcelona Under 1.5 sem valor; EV negativo",
+     "fato_contra": "Barcelona costuma marcar >3 gols fora; probabilidade de menos de 1.5 gol muito inferior ao mercado – ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T15:02:01.732360+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -494,19 +484,63 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0679,
    "analise": {
     "p_mercado": 0.3605,
     "p_modelo": null,
     "p_final": 0.3605,
     "ev_ajustado": 0.0815,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/ita.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "AS Roma: M. Hermoso - Out (Leg Injury)",
+     "AS Roma: G. Mancini - Out (Ankle Injury)",
+     "AS Roma: N. Molina - Day-To-Day (Muscle Injury)",
+     "Frosinone: O. Fayed - Out (Muscle Injury)",
+     "Frosinone: A. Oyono - Out (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "AS Roma: 4º com 33 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)",
+     "Frosinone: 7º com 27 pts (rodada 16/38) - brigando por vaga (Play-offs): 0 pts do 6º"
+    ],
+    "mando": [
+     "AS Roma em casa (8 jogos): 2.62 gols feitos e 1.00 sofridos por jogo (no geral 2.56 x 1.06) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 50%) | 29% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
+     "Frosinone fora de casa (7 jogos): 1.71 gols feitos e 2.29 sofridos por jogo (no geral 2.31 x 2.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 17% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Michael Fabbri (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "AS Roma em casa, últimos 10 (liga e copas): gols 2.4x1.2, chutes 20.5x11.7, no gol 6.9x4.2, escanteios 7.2x3.6, faltas 11.2x9.8, posse 62%",
+     "Frosinone fora, últimos 7 (liga e copas): gols 1.71x2.29, chutes 20.3x18.3, no gol 6.6x6.1, escanteios 7.9x5.9, faltas 15.0x10.3, posse 51%"
+    ],
+    "xg": [
+     "Roma (últimos 6 jogos): 2.17 gols pró e 1.17 contra por jogo; xG 2.55 pró e 1.47 contra",
+     "Frosinone (últimos 6 jogos): 2.17 gols pró e 3.00 contra por jogo; xG 2.06 pró e 1.82 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo Sports] AS Roma vs Frosinone -Predicted lineup and team news",
+     "[média] [02/01 | Yahoo Sports] Roma launch talks for Boca Juniors’ Milton Delgado",
+     "[média] [02/01 | Yahoo Sports] Roma confident they can close Garnacho deal",
+     "[média] [01/01 | Yahoo Sports] Roma continue to make progress in Garnacho talks",
+     "[média] [01/01 | Yahoo Sports] Romano and Jacobs confirm Roma interest in Chelsea winger as January window opens",
+     "[média] [31/12 | Yahoo Sports] PREVIEW | Roma vs Frosinone: team news, lineups, predictions (Serie A 02/01)",
+     "[média] [30/12 | Yahoo Sports] Hermoso, Molina and Mancini ruled out vs Frosinone",
+     "[alta] [02/01 | BBC] Roma vs Frosinone: Italian Serie A stats & head-to-head",
+     "[alta] [31/12 | The New York Times] Frosinone vs Genoa Box Score - April 10, 2027 - The Athletic",
+     "[média] [02/01 | Yahoo Sports] Wesley and Pellegrini called up for Frosinone clash"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Média de escanteios das equipes: Roma 7.2/partida (casa) + Frosinone 5.9/partida (fora) ≈13.1, muito acima de 9.5 (fonte: ESPN, alta)",
-      "Roma tem necessidade baixa de ponto (já assegurada vaga) e tende a jogar menos ofensivo nos minutos finais (fonte: ESPN, alta)",
-      "Desfalques confirmados são defensores/médios, não afetam diretamente a geração de escanteios (fonte: ESPN, alta)"
+      "Roma tem média de 7.2 escanteios por jogo em casa (ESPN, alta)",
+      "Frosinone tem média de 5.9 escanteios por jogo fora (ESPN, alta)",
+      "Ambas as equipes apresentam ataques que geram muitos cantos; nenhum dos desfalques é atacante chave (ESPN, alta)"
      ],
-     "analise": "Roma domina a posse e cria mais finalizações, mas já tem vaga garantida e pode reduzir ritmo. Frosinone busca ataque, porém ambas as equipes costumam gerar muitos cantos. A soma esperada de escanteios supera a linha de 9.5, tornando o Under pouco provável.",
+     "analise": "A probabilidade de menos de 9.5 cantos está subestimada pelo mercado. As médias de escanteios das duas equipes somam cerca de 13, indicando que o Under tem pouca chance. Desfalques confirmados são defensores e não afetam a geração de cantos. Portanto, a aposta no Under não tem valor.",
      "desfalques": {
       "AS Roma": [
        "M. Hermoso",
@@ -527,152 +561,15 @@
      "odd_analisada": 3.0,
      "prob_final": 0.3,
      "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 9.5 não tem valor; probabilidade ajustada ~30% contra odd 3.0",
-     "fato_contra": "Média de escanteios das equipes indica total ≈13, bem acima de 9.5 (fonte: ESPN, alta)",
+     "odd_minima": 0.0,
+     "resumo": "Under 9.5 tem baixa probabilidade; evite a aposta.",
+     "fato_contra": "Médias de escanteios altas (Roma 7.2 em casa + Frosinone 5.9 fora) indicam mais de 9.5 cantos; fonte: ESPN (alta)",
      "confianca": "media"
     },
     "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T12:17:47.898355+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "AS Roma: M. Hermoso - Out (Leg Injury)",
-     "AS Roma: G. Mancini - Out (Ankle Injury)",
-     "AS Roma: N. Molina - Day-To-Day (Muscle Injury)",
-     "Frosinone: O. Fayed - Out (Muscle Injury)",
-     "Frosinone: A. Oyono - Out (Ankle Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Roma (últimos 6 jogos): 2.17 gols pró e 1.17 contra por jogo; xG 2.55 pró e 1.47 contra",
-     "Frosinone (últimos 6 jogos): 2.17 gols pró e 3.00 contra por jogo; xG 2.06 pró e 1.82 contra"
-    ],
-    "elo": [],
-    "noticias": [],
-    "contexto_tabela": [
-     "AS Roma: 4º com 33 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)",
-     "Frosinone: 7º com 27 pts (rodada 16/38) - brigando por vaga (Play-offs): 0 pts do 6º"
-    ],
-    "mando": [
-     "AS Roma em casa (8 jogos): 2.62 gols feitos e 1.00 sofridos por jogo (no geral 2.56 x 1.06) | saiu atrás 3x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 50%) | 29% dos gols feitos e 38% dos sofridos depois dos 75' (com acréscimos)",
-     "Frosinone fora de casa (7 jogos): 1.71 gols feitos e 2.29 sofridos por jogo (no geral 2.31 x 2.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 43% dos jogos (marcou em 29%) | 17% dos gols feitos e 6% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Michael Fabbri (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "AS Roma em casa, últimos 10 (liga e copas): gols 2.4x1.2, chutes 20.5x11.7, no gol 6.9x4.2, escanteios 7.2x3.6, faltas 11.2x9.8, posse 62%",
-     "Frosinone fora, últimos 7 (liga e copas): gols 1.71x2.29, chutes 20.3x18.3, no gol 6.6x6.1, escanteios 7.9x5.9, faltas 15.0x10.3, posse 51%"
-    ]
-   },
-   "ev_min_metodos": 0.0679
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Premiership (Escócia)",
-   "jogo": "Heart Of Midlothian x Kilmarnock",
-   "inicio": "2027-01-02T15:00:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1556756",
-   "sport_key": "soccer_spl",
-   "casa_time": "Heart Of Midlothian",
-   "fora_time": "Kilmarnock",
-   "origem": "coletor",
-   "mercado": "gols_time",
-   "selecao": "Kilmarnock Under 0.5",
-   "odd": 2.5,
-   "odd_justa": 2.361,
-   "prob": 0.4236,
-   "ev": 0.059,
-   "stake": 98.42,
-   "stake_pct": 0.0098,
-   "unidades": 0.98,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Kilmarnock Over 0.5": 1.68,
-     "Kilmarnock Under 0.5": 2.26
-    },
-    "fator_ev": 1.0,
-    "prob_justa": {
-     "Kilmarnock Over 0.5": 0.5764,
-     "Kilmarnock Under 0.5": 0.4236
-    },
-    "melhores": {
-     "Kilmarnock Over 0.5": {
-      "odd": 1.62,
-      "casa": "Unibet (Kambi)"
-     },
-     "Kilmarnock Under 0.5": {
-      "odd": 2.5,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.4236,
-    "p_modelo": null,
-    "p_final": 0.4236,
-    "ev_ajustado": 0.059,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Heart of Midlothian tem média de 2.80 gols marcados e 1.10 sofridos em casa (ESPN, alta)",
-      "Kilmarnock marca 1.10 gols e sofre 1.60 fora de casa (ESPN, alta)",
-      "Kilmarnock luta por vaga de promoção, enquanto Hearts está confortável (ESPN, alta)"
-     ],
-     "analise": "O Kilmarnock tem baixa produção ofensiva fora e enfrenta um Hearts que costuma sofrer poucos gols em casa; a probabilidade de o visitante não marcar (Under 0.5) está em torno de 42,4%, gerando EV positivo.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "sem dado",
-      "superior": "heart of midlothian",
-      "importancia": "media"
-     },
-     "odd_analisada": 2.5,
-     "prob_final": 0.424,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.41,
-     "resumo": "EV +5.9% → aposta recomendada; sem desfalques relevantes; probabilidade Under 0.5 de 42,4%.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T12:20:08.570976+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [],
-    "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [],
-    "contexto_tabela": [
-     "Heart Of Midlothian: 3º com 39 pts (rodada 20/22) - confortável na zona de vaga (Promotion - Premiership (Championship Group))",
-     "Kilmarnock: 11º com 21 pts (rodada 21/22) - brigando por vaga (Promotion - Premiership (Championship Group)): 2 pts do 6º; na zona de rebaixamento, 2 pts para sair"
-    ],
-    "mando": [
-     "Heart of Midlothian em casa (10 jogos): 2.80 gols feitos e 1.10 sofridos por jogo (no geral 2.55 x 1.40) | saiu atrás 4x: buscou 3 (virou 2) | gol depois dos 70' em 70% dos jogos (marcou em 60%) | 14% dos gols feitos e 9% dos sofridos depois dos 75' (com acréscimos)",
-     "Kilmarnock fora de casa (10 jogos): 1.10 gols feitos e 1.60 sofridos por jogo (no geral 1.29 x 2.05) | saiu atrás 6x: buscou 0 (virou 0) | gol depois dos 70' em 30% dos jogos (marcou em 20%) | 9% dos gols feitos e 19% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [],
-    "base_stats": [
-     "Heart of Midlothian em casa, últimos 10 (liga e copas): gols 2.4x1.3, chutes 18.6x11.7, no gol 7.1x3.6, escanteios 5.4x5.0, faltas 12.9x16.6, posse 50%",
-     "Kilmarnock fora, últimos 10 (liga e copas): gols 1.1x1.6, chutes 12.0x16.7, no gol 4.5x5.0, escanteios 4.5x7.4, faltas 12.1x9.2, posse 43%"
-    ]
-   },
-   "ev_min_metodos": 0.0556
+    "analisado_em": "2027-01-02T15:02:37.289401+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -730,102 +627,7 @@
     "p_final": 0.384,
     "ev_ajustado": 0.0561,
     "selo": "confirmada",
-    "fonte": "API-Football (soccer/ita.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Monza: S. Birindelli - Out (Broken Foot)",
-     "Monza: P. Ciurria - Out (Injury)",
-     "Monza: M. Folorunsho - Out (Injury)",
-     "Monza: L. Lucchesi - Out (Knee Injury)",
-     "Monza: C. Ngonge - Out (Injury)",
-     "AC Milan: S. Chukwueze - Out (Hip Injury)",
-     "AC Milan: M. Gabbia - Out (Thigh Injury)",
-     "AC Milan: M. Gila - Out (Knee Injury)",
-     "AC Milan: A. Rabiot - Out (Thigh Injury)",
-     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
-     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
-     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
-    ],
-    "mando": [
-     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
-     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
-     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
-    ],
-    "xg": [
-     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
-     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
-     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
-     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
-     "[média] [02/01 | Yahoo Sports] MONZA vs. AC MILAN: MATCH PREVIEW",
-     "[alta] [31/12 | The New York Times] Bologna vs Monza Box Score - March 20, 2027 - The Athletic",
-     "[média] [01/01 | Record] Lesão de Endrick muda tudo no Milan: Amorim redefine ataque ao mercado com muitos nomes em cima da mesa",
-     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
-     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
-     "[média] [02/01 | Sports Illustrated] Man Utd ‘Set Surprising Amad Diallo Price’ to Attract AC Milan Offer",
-     "[média] [02/01 | Yahoo] Manchester United set €50m price for Amad Diallo as AC Milan make January move"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-      "Monza tem 5 jogadores lesionados (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) – fonte alta",
-      "Milan busca vitória para consolidar vaga na Champions, mas desfalques podem aumentar número de escanteios – fonte alta"
-     ],
-     "analise": "Com várias ausências importantes, sobretudo no Milan, a tendência é de mais ataques e, portanto, mais escanteios. O mercado indica under de 7,5 a 9 escanteios, mas o ajuste pelos desfalques reduz a probabilidade de under, anulando o valor positivo das odds. Assim, nenhuma das linhas apresenta EV ≥ 2 %.",
-     "desfalques": {
-      "Monza": [
-       "S. Birindelli",
-       "P. Ciurria",
-       "M. Folorunsho",
-       "L. Lucchesi",
-       "C. Ngonge"
-      ],
-      "AC Milan": [
-       "S. Chukwueze",
-       "M. Gabbia",
-       "M. Gila",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "desfalques_principais": {
-      "AC Milan": [
-       "S. Chukwueze",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "sem dado",
-      "superior": "ac milan",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.75,
-     "prob_final": 0.33,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Desfalques importantes aumentam a chance de mais escanteios; under 7.5 sem valor.",
-     "fato_contra": "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T14:16:53.832951+00:00",
-    "com_escalacao": false
+    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
    }
   },
   {
@@ -877,111 +679,15 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.037,
    "analise": {
     "p_mercado": 0.6281,
     "p_modelo": null,
     "p_final": 0.6281,
     "ev_ajustado": 0.049,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-      "Monza tem 5 jogadores lesionados (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) – fonte alta",
-      "Milan busca vitória para consolidar vaga na Champions, mas desfalques podem aumentar número de escanteios – fonte alta"
-     ],
-     "analise": "Com várias ausências importantes, sobretudo no Milan, a tendência é de mais ataques e, portanto, mais escanteios. O mercado indica under de 7,5 a 9 escanteios, mas o ajuste pelos desfalques reduz a probabilidade de under, anulando o valor positivo das odds. Assim, nenhuma das linhas apresenta EV ≥ 2 %.",
-     "desfalques": {
-      "Monza": [
-       "S. Birindelli",
-       "P. Ciurria",
-       "M. Folorunsho",
-       "L. Lucchesi",
-       "C. Ngonge"
-      ],
-      "AC Milan": [
-       "S. Chukwueze",
-       "M. Gabbia",
-       "M. Gila",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "desfalques_principais": {
-      "AC Milan": [
-       "S. Chukwueze",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "sem dado",
-      "superior": "ac milan",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.67,
-     "prob_final": 0.58,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Desfalques elevam o risco de mais de 9,5 escanteios; aposta sem valor.",
-     "fato_contra": "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T14:16:53.832974+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Monza: S. Birindelli - Out (Broken Foot)",
-     "Monza: P. Ciurria - Out (Injury)",
-     "Monza: M. Folorunsho - Out (Injury)",
-     "Monza: L. Lucchesi - Out (Knee Injury)",
-     "Monza: C. Ngonge - Out (Injury)",
-     "AC Milan: S. Chukwueze - Out (Hip Injury)",
-     "AC Milan: M. Gabbia - Out (Thigh Injury)",
-     "AC Milan: M. Gila - Out (Knee Injury)",
-     "AC Milan: A. Rabiot - Out (Thigh Injury)",
-     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
-     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
-     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
-     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
-     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
-     "[média] [02/01 | Yahoo Sports] MONZA vs. AC MILAN: MATCH PREVIEW",
-     "[alta] [31/12 | The New York Times] Bologna vs Monza Box Score - March 20, 2027 - The Athletic",
-     "[média] [01/01 | Record] Lesão de Endrick muda tudo no Milan: Amorim redefine ataque ao mercado com muitos nomes em cima da mesa",
-     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
-     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
-     "[média] [02/01 | Sports Illustrated] Man Utd ‘Set Surprising Amad Diallo Price’ to Attract AC Milan Offer",
-     "[média] [02/01 | Yahoo] Manchester United set €50m price for Amad Diallo as AC Milan make January move"
-    ],
-    "contexto_tabela": [
-     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
-     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
-    ],
-    "mando": [
-     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
-     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
-     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
-    ],
-    "fonte": "API-Football (soccer/ita.1)",
-    "mudou_de": "APOSTAR"
-   },
-   "ev_min_metodos": 0.037
+    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
+   }
   },
   {
    "esporte": "Futebol",
@@ -1032,111 +738,15 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0442,
    "analise": {
     "p_mercado": 0.523,
     "p_modelo": null,
     "p_final": 0.523,
     "ev_ajustado": 0.046,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-      "Monza tem 5 jogadores lesionados (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) – fonte alta",
-      "Milan busca vitória para consolidar vaga na Champions, mas desfalques podem aumentar número de escanteios – fonte alta"
-     ],
-     "analise": "Com várias ausências importantes, sobretudo no Milan, a tendência é de mais ataques e, portanto, mais escanteios. O mercado indica under de 7,5 a 9 escanteios, mas o ajuste pelos desfalques reduz a probabilidade de under, anulando o valor positivo das odds. Assim, nenhuma das linhas apresenta EV ≥ 2 %.",
-     "desfalques": {
-      "Monza": [
-       "S. Birindelli",
-       "P. Ciurria",
-       "M. Folorunsho",
-       "L. Lucchesi",
-       "C. Ngonge"
-      ],
-      "AC Milan": [
-       "S. Chukwueze",
-       "M. Gabbia",
-       "M. Gila",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "desfalques_principais": {
-      "AC Milan": [
-       "S. Chukwueze",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "sem dado",
-      "superior": "ac milan",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.0,
-     "prob_final": 0.47,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Ajuste de probabilidade elimina o EV positivo para under 8,5.",
-     "fato_contra": "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T14:16:53.832984+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Monza: S. Birindelli - Out (Broken Foot)",
-     "Monza: P. Ciurria - Out (Injury)",
-     "Monza: M. Folorunsho - Out (Injury)",
-     "Monza: L. Lucchesi - Out (Knee Injury)",
-     "Monza: C. Ngonge - Out (Injury)",
-     "AC Milan: S. Chukwueze - Out (Hip Injury)",
-     "AC Milan: M. Gabbia - Out (Thigh Injury)",
-     "AC Milan: M. Gila - Out (Knee Injury)",
-     "AC Milan: A. Rabiot - Out (Thigh Injury)",
-     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
-     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
-     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
-     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
-     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
-     "[média] [02/01 | Yahoo Sports] MONZA vs. AC MILAN: MATCH PREVIEW",
-     "[alta] [31/12 | The New York Times] Bologna vs Monza Box Score - March 20, 2027 - The Athletic",
-     "[média] [01/01 | Record] Lesão de Endrick muda tudo no Milan: Amorim redefine ataque ao mercado com muitos nomes em cima da mesa",
-     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
-     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
-     "[média] [02/01 | Sports Illustrated] Man Utd ‘Set Surprising Amad Diallo Price’ to Attract AC Milan Offer",
-     "[média] [02/01 | Yahoo] Manchester United set €50m price for Amad Diallo as AC Milan make January move"
-    ],
-    "contexto_tabela": [
-     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
-     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
-    ],
-    "mando": [
-     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
-     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
-     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
-    ],
-    "fonte": "API-Football (soccer/ita.1)",
-    "mudou_de": "APOSTAR"
-   },
-   "ev_min_metodos": 0.0442
+    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
+   }
   },
   {
    "esporte": "Futebol",
@@ -1188,111 +798,15 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0385,
    "analise": {
     "p_mercado": 0.5836,
     "p_modelo": null,
     "p_final": 0.5836,
     "ev_ajustado": 0.0452,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-      "Monza tem 5 jogadores lesionados (Birindelli, Ciurria, Folorunsho, Lucchesi, Ngonge) – fonte alta",
-      "Milan busca vitória para consolidar vaga na Champions, mas desfalques podem aumentar número de escanteios – fonte alta"
-     ],
-     "analise": "Com várias ausências importantes, sobretudo no Milan, a tendência é de mais ataques e, portanto, mais escanteios. O mercado indica under de 7,5 a 9 escanteios, mas o ajuste pelos desfalques reduz a probabilidade de under, anulando o valor positivo das odds. Assim, nenhuma das linhas apresenta EV ≥ 2 %.",
-     "desfalques": {
-      "Monza": [
-       "S. Birindelli",
-       "P. Ciurria",
-       "M. Folorunsho",
-       "L. Lucchesi",
-       "C. Ngonge"
-      ],
-      "AC Milan": [
-       "S. Chukwueze",
-       "M. Gabbia",
-       "M. Gila",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "desfalques_principais": {
-      "AC Milan": [
-       "S. Chukwueze",
-       "A. Rabiot",
-       "A. Saelemaekers"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "sem dado",
-      "superior": "ac milan",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.8,
-     "prob_final": 0.53,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Desfalques tornam under 9 não lucrativo.",
-     "fato_contra": "5 titulares do Milan fora (Rabiot, Saelemaekers, Chukwueze, Gabbia, Gila) – fonte alta",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T14:16:53.832992+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Monza: S. Birindelli - Out (Broken Foot)",
-     "Monza: P. Ciurria - Out (Injury)",
-     "Monza: M. Folorunsho - Out (Injury)",
-     "Monza: L. Lucchesi - Out (Knee Injury)",
-     "Monza: C. Ngonge - Out (Injury)",
-     "AC Milan: S. Chukwueze - Out (Hip Injury)",
-     "AC Milan: M. Gabbia - Out (Thigh Injury)",
-     "AC Milan: M. Gila - Out (Knee Injury)",
-     "AC Milan: A. Rabiot - Out (Thigh Injury)",
-     "AC Milan: A. Saelemaekers - Out (Ankle Injury)",
-     "AC Milan: P. Terracciano - Day-To-Day (Shoulder Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Monza (últimos 6 jogos): 1.50 gols pró e 1.17 contra por jogo; xG 1.18 pró e 1.68 contra",
-     "Milan (últimos 6 jogos): 1.83 gols pró e 0.67 contra por jogo; xG 1.41 pró e 1.10 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[média] [02/01 | La Gazzetta dello Sport] Moreira and Pulisic are not injured, but will be on the bench against Monza: Amorim's strategy",
-     "[média] [31/12 | Yahoo Sports] PREVIEW | Monza vs AC Milan: team news, lineups, predictions (Serie A 02/01)",
-     "[alta] [02/01 | BBC] Monza vs AC Milan: Italian Serie A stats & head-to-head",
-     "[média] [02/01 | Yahoo Sports] MONZA vs. AC MILAN: MATCH PREVIEW",
-     "[alta] [31/12 | The New York Times] Bologna vs Monza Box Score - March 20, 2027 - The Athletic",
-     "[média] [01/01 | Record] Lesão de Endrick muda tudo no Milan: Amorim redefine ataque ao mercado com muitos nomes em cima da mesa",
-     "[alta] [01/01 | ESPN] Milan boss Ruben Amorim warns players to end club's two-year trophy drought",
-     "[média] [02/01 | Yahoo Sports] Diallo left out by Manchester United as Milan learn January asking price",
-     "[média] [02/01 | Sports Illustrated] Man Utd ‘Set Surprising Amad Diallo Price’ to Attract AC Milan Offer",
-     "[média] [02/01 | Yahoo] Manchester United set €50m price for Amad Diallo as AC Milan make January move"
-    ],
-    "contexto_tabela": [
-     "Monza: 12º com 19 pts (rodada 16/38) - meio de tabela",
-     "AC Milan: 3º com 35 pts (rodada 16/38) - confortável na zona de vaga (Champions League league stage)"
-    ],
-    "mando": [
-     "Monza em casa (7 jogos): 2.00 gols feitos e 1.29 sofridos por jogo (no geral 1.62 x 1.94) | saiu atrás 3x: buscou 0 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 7% dos gols feitos e 11% dos sofridos depois dos 75' (com acréscimos)",
-     "AC Milan fora de casa (8 jogos): 1.50 gols feitos e 0.88 sofridos por jogo (no geral 2.00 x 1.00) | saiu atrás 1x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 0%) | 0% dos gols feitos e 43% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Marco Guida (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Monza em casa, últimos 8 (liga e copas): gols 2.12x1.12, chutes 15.5x14.2, no gol 5.4x5.6, escanteios 3.8x4.0, faltas 11.4x10.1, posse 44%",
-     "AC Milan fora, últimos 10 (liga e copas): gols 1.8x1.1, chutes 11.2x13.9, no gol 5.0x5.0, escanteios 3.4x4.0, faltas 12.1x12.4, posse 54%"
-    ],
-    "fonte": "API-Football (soccer/ita.1)",
-    "mudou_de": "APOSTAR"
-   },
-   "ev_min_metodos": 0.0385
+    "parecer_erro": "groq: HTTP Error 429: Too Many Requests; gemini: Gemini falhou: HTTP Error 503: Service Unavailable"
+   }
   },
   {
    "esporte": "Futebol",
@@ -1343,19 +857,61 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0343,
    "analise": {
     "p_mercado": 0.4087,
     "p_modelo": null,
     "p_final": 0.4087,
     "ev_ajustado": 0.0423,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/fra.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Estac Troyes: I. Boura - Out (Muscle Injury)",
+     "Estac Troyes: N. Donkor - Out (Injury)",
+     "Estac Troyes: Y. Kone - Out (Knee Injury)",
+     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
+     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
+     "Rennes: Q. Merlin - Out (Groin Injury)",
+     "Rennes: B. Samba - Out (Hip Injury)",
+     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
+    ],
+    "mando": [
+     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
+     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
+    ],
+    "xg": [
+     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
+     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo] TA Rennes Injuries",
+     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
+     "[média] [02/01 | Yahoo Sports] Rennes rule out winter move for Manchester United target Mahamadou Nagida, but…",
+     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
+     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Troyes possui média de 6.7 escanteios a favor em casa e o Rennes registra 5.9 como visitante [alta]",
-      "Troyes está a apenas 1 ponto da zona de rebaixamento e o Rennes defende vaga em competições europeias [alta]",
-      "Troyes tem 5 desfalques confirmados por lesão (Boura, Donkor, Kone, Le Douaron e Titi) [alta]"
+      "Troyes tem 5 titulares confirmados fora (Boura, Donkor, Kone, Le Douaron, Titi) – fonte ESPN",
+      "Rennes tem 2 jogadores fora (Merlin, Samba) – fonte ESPN",
+      "Média de escanteios: Troyes 6.7 em casa, Rennes 5.9 fora – fonte ESPN"
      ],
-     "analise": "O Troyes precisa somar pontos em casa para se afastar do z-4 e apresenta alto volume de finalizações em seus domínios (16.0 por jogo), o que se reflete na média de 6.7 escanteios a favor. Do outro lado, o Rennes finaliza 17.9 vezes por jogo fora de casa e gera 5.9 cantos em média. O contexto de necessidade para ambos os lados favorece um jogo movimentado nas áreas, sustentando o valor nas linhas de escanteios.",
+     "analise": "Troyes entra em campo com várias ausências importantes, o que deve reduzir seu volume de ataque e, consequentemente, a quantidade de escanteios. Rennes, apesar de ter dois ausentes, mantém boa produção ofensiva fora de casa. A combinação de desfalques em Troyes e a média histórica de escanteios indica que as odds oferecidas não compensam o risco.",
      "desfalques": {
       "Estac Troyes": [
        "I. Boura",
@@ -1371,64 +927,23 @@
      },
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
       "superior": "rennes",
       "importancia": "alta"
      },
      "odd_analisada": 2.55,
-     "prob_final": 0.424,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.41,
-     "resumo": "EV+ de +8,2% sustentado pelo alto volume de cantos das equipes e urgência na tabela.",
-     "fato_contra": "",
+     "prob_final": 0.35,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Sem valor nesta odd devido a 5 ausências confirmadas em Troyes que reduzem a probabilidade de muitos escanteios.",
+     "fato_contra": "Troyes tem 5 titulares confirmados fora (Boura, Donkor, Kone, Le Douaron, Titi) – fonte ESPN",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2027-01-02T10:21:35.684045+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Estac Troyes: I. Boura - Out (Muscle Injury)",
-     "Estac Troyes: N. Donkor - Out (Injury)",
-     "Estac Troyes: Y. Kone - Out (Knee Injury)",
-     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
-     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
-     "Rennes: Q. Merlin - Out (Groin Injury)",
-     "Rennes: B. Samba - Out (Hip Injury)",
-     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
-     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[baixa] [30/12 | Transfermarkt] ESTAC Troyes - Stade Rennais prediction & tips 02.01.2027",
-     "[média] [02/01 | Yahoo] TA Rennes Injuries",
-     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
-     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
-     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
-    ],
-    "contexto_tabela": [
-     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
-    ],
-    "mando": [
-     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
-     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
-    ]
-   },
-   "ev_min_metodos": 0.0343
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T15:05:53.065646+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -1479,19 +994,61 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0394,
    "analise": {
     "p_mercado": 0.5262,
     "p_modelo": null,
     "p_final": 0.5262,
     "ev_ajustado": 0.042,
     "selo": "confirmada",
+    "fonte": "API-Football (soccer/fra.1)",
+    "ultimos_5": [],
+    "tabela": [],
+    "lesoes": [
+     "Estac Troyes: I. Boura - Out (Muscle Injury)",
+     "Estac Troyes: N. Donkor - Out (Injury)",
+     "Estac Troyes: Y. Kone - Out (Knee Injury)",
+     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
+     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
+     "Rennes: Q. Merlin - Out (Groin Injury)",
+     "Rennes: B. Samba - Out (Hip Injury)",
+     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
+    ],
+    "escalacoes": [],
+    "contexto_tabela": [
+     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
+     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
+    ],
+    "mando": [
+     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
+     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
+    ],
+    "arbitro": [
+     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
+    ],
+    "base_stats": [
+     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
+     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
+    ],
+    "xg": [
+     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
+     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
+    ],
+    "elo": [],
+    "noticias": [
+     "[média] [02/01 | Yahoo] TA Rennes Injuries",
+     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
+     "[média] [02/01 | Yahoo Sports] Rennes rule out winter move for Manchester United target Mahamadou Nagida, but…",
+     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
+     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
+    ],
     "parecer": {
      "fatos_chave": [
-      "Troyes possui média de 6.7 escanteios a favor em casa e o Rennes registra 5.9 como visitante [alta]",
-      "Troyes está a apenas 1 ponto da zona de rebaixamento e o Rennes defende vaga em competições europeias [alta]",
-      "Troyes tem 5 desfalques confirmados por lesão (Boura, Donkor, Kone, Le Douaron e Titi) [alta]"
+      "Troyes tem 5 titulares confirmados fora (Boura, Donkor, Kone, Le Douaron, Titi) – fonte ESPN",
+      "Rennes tem 2 jogadores fora (Merlin, Samba) – fonte ESPN",
+      "Média de escanteios: Troyes 6.7 em casa, Rennes 5.9 fora – fonte ESPN"
      ],
-     "analise": "O Troyes precisa somar pontos em casa para se afastar do z-4 e apresenta alto volume de finalizações em seus domínios (16.0 por jogo), o que se reflete na média de 6.7 escanteios a favor. Do outro lado, o Rennes finaliza 17.9 vezes por jogo fora de casa e gera 5.9 cantos em média. O contexto de necessidade para ambos os lados favorece um jogo movimentado nas áreas, sustentando o valor nas linhas de escanteios.",
+     "analise": "Troyes entra em campo com várias ausências importantes, o que deve reduzir seu volume de ataque e, consequentemente, a quantidade de escanteios. Rennes, apesar de ter dois ausentes, mantém boa produção ofensiva fora de casa. A combinação de desfalques em Troyes e a média histórica de escanteios indica que as odds oferecidas não compensam o risco.",
      "desfalques": {
       "Estac Troyes": [
        "I. Boura",
@@ -1507,211 +1064,23 @@
      },
      "desfalques_principais": {},
      "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
+      "desfalques": "pesado",
+      "diferenca_tecnica": "sem dado",
       "superior": "rennes",
       "importancia": "alta"
      },
      "odd_analisada": 1.98,
-     "prob_final": 0.543,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.88,
-     "resumo": "EV+ de +7,5% em linha com boa probabilidade devido à média conjunta superior a 12 cantos.",
-     "fato_contra": "",
+     "prob_final": 0.45,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0,
+     "resumo": "Sem valor nesta odd devido a 5 ausências confirmadas em Troyes que reduzem a probabilidade de muitos escanteios.",
+     "fato_contra": "Troyes tem 5 titulares confirmados fora (Boura, Donkor, Kone, Le Douaron, Titi) – fonte ESPN",
      "confianca": "media"
     },
-    "ia": "Gemini (gemini-3.5-flash)",
-    "analisado_em": "2027-01-02T10:21:35.684058+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Estac Troyes: I. Boura - Out (Muscle Injury)",
-     "Estac Troyes: N. Donkor - Out (Injury)",
-     "Estac Troyes: Y. Kone - Out (Knee Injury)",
-     "Estac Troyes: J. Le Douaron - Out (Calf Injury)",
-     "Estac Troyes: Y. Titi - Out (Muscle Injury)",
-     "Rennes: Q. Merlin - Out (Groin Injury)",
-     "Rennes: B. Samba - Out (Hip Injury)",
-     "Rennes: H. Do Marcolino - Day-To-Day (Ankle Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Troyes (últimos 6 jogos): 1.33 gols pró e 1.33 contra por jogo; xG 1.58 pró e 1.46 contra",
-     "Rennes (últimos 6 jogos): 2.33 gols pró e 2.67 contra por jogo; xG 1.97 pró e 1.76 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[baixa] [30/12 | Transfermarkt] ESTAC Troyes - Stade Rennais prediction & tips 02.01.2027",
-     "[média] [02/01 | Yahoo] TA Rennes Injuries",
-     "[média] [31/12 | Yahoo] PREVIEW | Troyes vs Rennes: team news, lineups, predictions (Ligue 1 02/01)",
-     "[média] [02/01 | Yahoo] TA Rennes Team Roster",
-     "[média] [31/12 | Yahoo] Rennes tells Juventus how much Mahamadou Nagida will cost them"
-    ],
-    "contexto_tabela": [
-     "Estac Troyes: 14º com 14 pts (rodada 14/34) - ameaçado pelo rebaixamento: só 1 pts acima da zona",
-     "Rennes: 6º com 23 pts (rodada 14/34) - defendendo a última vaga (Play-offs), 1 pts à frente"
-    ],
-    "mando": [
-     "Troyes em casa (7 jogos): 1.29 gols feitos e 2.00 sofridos por jogo (no geral 0.93 x 1.71) | saiu atrás 5x: buscou 1 (virou 1) | gol depois dos 70' em 71% dos jogos (marcou em 57%) | 22% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Stade Rennais fora de casa (6 jogos): 1.67 gols feitos e 3.00 sofridos por jogo (no geral 2.29 x 2.14) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 67% dos jogos (marcou em 33%) | 30% dos gols feitos e 17% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Abdelatif Kherradji (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Troyes em casa, últimos 7 (liga e copas): gols 1.29x2.0, chutes 16.0x9.4, no gol 5.1x3.7, escanteios 6.7x1.7, faltas 12.4x15.6, posse 41%",
-     "Stade Rennais fora, últimos 10 (liga e copas): gols 1.9x2.3, chutes 17.9x13.5, no gol 6.5x4.8, escanteios 5.9x4.4, faltas 12.3x12.3, posse 54%"
-    ]
-   },
-   "ev_min_metodos": 0.0394
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "La Liga",
-   "jogo": "Espanyol x Barcelona",
-   "inicio": "2027-01-02T20:00:00Z",
-   "casa": "Bet365",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1570505",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Espanyol",
-   "fora_time": "Barcelona",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 9.5",
-   "odd": 1.73,
-   "odd_justa": 1.664,
-   "prob": 0.6009,
-   "ev": 0.0396,
-   "stake": 135.7,
-   "stake_pct": 0.0136,
-   "unidades": 1.36,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 9.5": 1.58,
-     "Under 9.5": 2.32
-    },
-    "prob_justa": {
-     "Over 9.5": 0.6009,
-     "Under 9.5": 0.3991
-    },
-    "melhores": {
-     "Over 9.5": {
-      "odd": 1.73,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 9.5": {
-      "odd": 2.4,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.6009,
-    "p_modelo": null,
-    "p_final": 0.6009,
-    "ev_ajustado": 0.0396,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Barcelona apresenta alta média ofensiva fora de casa (4,38 gols/jogo) e conta com o retorno de Lamine Yamal (ge [alta])",
-      "Barcelona possui desfalques importantes no setor defensivo e meio-campo (Christensen e Frenkie de Jong) (ESPN [alta])",
-      "Espanyol ocupa o meio da tabela (10º com 21 pts) e apresenta média de 14,1 chutes por jogo em casa (ESPN [alta])"
-     ],
-     "analise": "O clássico catalão traz um Barcelona líder absoluto com altíssimo poder de fogo fora de casa, porém desfalcado de peças centrais no meio de campo como De Jong. O Espanyol tenta se impor como mandante onde finaliza bastante, mas enfrenta um momento muito superior do rival. As linhas precificadas pela Pinnacle abrem margem de valor estatístico positivo em mercados de Over/Under e cantos.",
-     "desfalques": {
-      "Espanyol": [
-       "A. Calatrava",
-       "E. Exposito",
-       "G. Moscardo"
-      ],
-      "Barcelona": [
-       "R. Bardghji",
-       "A. Christensen",
-       "F. de Jong",
-       "G. Martin"
-      ]
-     },
-     "desfalques_principais": {
-      "Barcelona": [
-       "A. Christensen",
-       "F. de Jong"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "barcelona",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.73,
-     "prob_final": 0.601,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.7,
-     "resumo": "Volume de chutes do Espanyol em casa e ataque do Barça sustentam EV positivo de +4.0%.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2027-01-02T14:18:35.661242+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Espanyol: A. Calatrava - Out (Knee Injury - ACL)",
-     "Espanyol: E. Exposito - Out (Shoulder Injury)",
-     "Espanyol: G. Moscardo - Out (Knee Injury - ACL)",
-     "Barcelona: R. Bardghji - Out (Knee Injury - ACL)",
-     "Barcelona: A. Christensen - Out (Calf Injury)",
-     "Barcelona: F. de Jong - Out (Calf Injury)",
-     "Barcelona: G. Martin - Out (Red Card)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
-     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
-     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
-     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
-     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
-     "[alta] [01/01 | BBC] Espanyol vs Barcelona: Spanish La Liga stats & head-to-head",
-     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
-     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
-     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
-     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’",
-     "[média] [02/01 | Yahoo Sports] Barcelona consider €90m-rated Man City defender as ideal target; see Eric Abidal qualities in him – report"
-    ],
-    "contexto_tabela": [
-     "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
-     "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
-    ],
-    "mando": [
-     "Espanyol em casa (8 jogos): 0.88 gols feitos e 1.00 sofridos por jogo (no geral 1.12 x 1.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 38%) | 29% dos gols feitos e 62% dos sofridos depois dos 75' (com acréscimos)",
-     "Barcelona fora de casa (8 jogos): 4.38 gols feitos e 0.88 sofridos por jogo (no geral 3.94 x 1.00) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 29% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Javier Alberola Rojas (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
-     "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
-    ],
-    "fonte": "API-Football (soccer/esp.1)",
-    "mudou_de": "NAO APOSTAR"
-   },
-   "ev_min_metodos": 0.0291
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T15:05:53.065663+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -1763,56 +1132,18 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0267,
    "analise": {
     "p_mercado": 0.6284,
     "p_modelo": null,
     "p_final": 0.6284,
     "ev_ajustado": 0.0368,
     "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Sporting CP marca 2,8 gols por jogo em casa e sofre 1,25 gols (ESPN)",
-      "Santa Clara tem média de 1,29 gols marcados fora de casa (ESPN)",
-      "Ambas equipes já garantiram vaga europeia e jogam sem urgência (ESPN)"
-     ],
-     "analise": "Sporting tem ataque potente e defesa razoável em casa, enquanto Santa Clara tem produção ofensiva modesta fora. Nenhum desfalque relevante foi confirmado, e a motivação é baixa, o que tende a reduzir o ritmo ofensivo. O mercado parece subestimar a dificuldade de Santa Clara marcar dois gols, mas ainda oferece valor. O primeiro tempo tende a ser pouco movimentado, favorecendo o under 1.5.",
-     "desfalques": {},
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "nenhum",
-      "diferenca_tecnica": "media",
-      "superior": "sporting cp",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.67,
-     "prob_final": 0.626,
-     "veredito": "APOSTAR",
-     "odd_minima": 0,
-     "resumo": "Under 1.5 no primeiro tempo tem EV +4,5%; aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T10:20:15.504327+00:00",
-    "com_escalacao": false,
+    "fonte": "API-Football (soccer/por.1)",
     "ultimos_5": [],
     "tabela": [],
     "lesoes": [],
     "escalacoes": [],
-    "xg": [],
-    "elo": [],
-    "noticias": [
-     "[alta] [30/12 | The New York Times] Jesse Derry to have Sporting CP loan terminated and return to Chelsea - The Athletic",
-     "[alta] [30/12 | The New York Times] Nottingham Forest make contact with Sporting CP over Maxi Araujo",
-     "[alta] [29/12 | ESPN] Benfica vs. Sporting (29 Dec, 2026) Live Score - ESPN (UK)",
-     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
-     "[média] [30/12 | Yahoo Sports] Chelsea set to terminate Jesse Derry’s Sporting CP loan in January",
-     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
-     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
-     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
-     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
-     "[média] [01/01 | Diario AS] CD Santa Clara 4-0 Estrela Amadora: results, summary and goals"
-    ],
     "contexto_tabela": [
      "Sporting CP: 3º com 33 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Champions League (Qualification))",
      "Santa Clara: 4º com 29 pts (rodada 16/34) - confortável na zona de vaga (Promotion - Europa League (Qualification))"
@@ -1827,9 +1158,45 @@
     "base_stats": [
      "Sporting CP em casa, últimos 10 (liga e copas): gols 2.8x1.4, chutes 16.8x10.2, no gol 4.9x3.5, escanteios 5.8x3.2, faltas 12.0x12.4, posse 60%",
      "Santa Clara fora, últimos 7 (liga e copas): gols 1.29x0.57, chutes 13.3x10.6, no gol 3.6x3.0, escanteios 4.7x5.7, faltas 15.7x13.6, posse 47%"
-    ]
-   },
-   "ev_min_metodos": 0.0267
+    ],
+    "xg": [],
+    "elo": [],
+    "noticias": [
+     "[alta] [29/12 | ESPN Brasil] Benfica 3-1 Sporting (29 de dez, 2026) Estatísticas dos times",
+     "[média] [30/12 | A Bola] Benfica B-Sporting B: agora o dérbi em ponto pequeno",
+     "[alta] [02/01 | ESPN] Santa Clara vs. Seattle U",
+     "[alta] [02/01 | ESPN] Saint Mary's vs. Santa Clara",
+     "[alta] [01/01 | ESPN] VCU Rams vs. Santa Clara Broncos: Game Highlights",
+     "[alta] [31/12 | ESPN] Santa Clara Broncos vs. Denver Pioneers: Game Highlights",
+     "[média] [02/01 | Record] Revolução no ataque: Paulo Fonseca altera todo o quarteto para defrontar Santa Clara"
+    ],
+    "parecer": {
+     "fatos_chave": [
+      "Sporting CP marca 2.8 gols por jogo em casa (ESPN)",
+      "Santa Clara marca 1.29 gols por jogo fora (ESPN)",
+      "Média total de gols das duas equipes ≈3.7 por partida (ESPN)"
+     ],
+     "analise": "Ambas as equipes têm histórico ofensivo elevado e concedem poucos gols, tornando improvável um total de até 1.5 gol. O mercado está superestimando o Under. Não há desfalques relevantes que justifiquem a linha.",
+     "desfalques": {},
+     "desfalques_principais": {},
+     "peso_elenco": {
+      "desfalques": "nenhum",
+      "diferenca_tecnica": "sem dado",
+      "superior": "",
+      "importancia": "media"
+     },
+     "odd_analisada": 1.65,
+     "prob_final": 0.4,
+     "veredito": "NAO APOSTAR",
+     "odd_minima": 0.0,
+     "resumo": "Under 1.5 sem valor; alta média de gols reduz probabilidade.",
+     "fato_contra": "Média alta de gols (Sporting 2.8 marcados, Santa Clara 1.29) indica baixa probabilidade de Under 1.5; fonte: ESPN",
+     "confianca": "media"
+    },
+    "ia": "Groq (openai/gpt-oss-120b)",
+    "analisado_em": "2027-01-02T15:06:10.978166+00:00",
+    "com_escalacao": false
+   }
   },
   {
    "esporte": "Futebol",
@@ -1880,81 +1247,14 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0223,
    "analise": {
     "p_mercado": 0.3636,
     "p_modelo": null,
     "p_final": 0.3636,
     "ev_ajustado": 0.0364,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Média de escanteios: Lorient 5.0 em casa e Auxerre 7.0 fora (ESPN)",
-      "Auxerre tem 4 jogadores lesionados (I. Diousse, S. Fofana, D. Namaso, L. Sy) (ESPN)",
-      "Lorient luta por vaga nos play‑offs (8º, 22 pts) (ESPN)"
-     ],
-     "analise": "Lorient tem boa produção de escanteios em casa e ainda conta com vantagem técnica sobre um Auxerre que já chega com quatro ausências. A soma das médias (12 escanteios) indica alta probabilidade de superar tanto 9 quanto 10,5 escanteios. O contexto de luta por posição na tabela aumenta a intensidade de ambos os lados.",
-     "desfalques": {
-      "Lorient": [
-       "I. Balde"
-      ],
-      "Auxerre": [
-       "A. Diousse",
-       "S. Fofana",
-       "D. Namaso",
-       "L. Sy"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
-      "superior": "lorient",
-      "importancia": "alta"
-     },
-     "odd_analisada": 2.85,
-     "prob_final": 0.4,
-     "veredito": "APOSTAR",
-     "odd_minima": 2.55,
-     "resumo": "Over 10.5 escanteios a 2.85 tem EV +14%, aproveite.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T12:19:18.564046+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Lorient: I. Balde - Out (Heel Injury)",
-     "Auxerre: A. Diousse - Out (Knee Injury)",
-     "Auxerre: S. Fofana - Out (Groin Injury)",
-     "Auxerre: D. Namaso - Out (Ankle Injury)",
-     "Auxerre: L. Sy - Out (Knee Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Lorient (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.89 pró e 1.42 contra",
-     "Auxerre (últimos 6 jogos): 0.67 gols pró e 1.83 contra por jogo; xG 0.83 pró e 2.48 contra"
-    ],
-    "elo": [],
-    "noticias": [],
-    "contexto_tabela": [
-     "Lorient: 8º com 22 pts (rodada 14/34) - brigando por vaga (Play-offs): 1 pts do 6º",
-     "Auxerre: 16º com 13 pts (rodada 14/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Lorient em casa (7 jogos): 1.14 gols feitos e 1.00 sofridos por jogo (no geral 1.00 x 0.79) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 25% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)",
-     "AJ Auxerre fora de casa (7 jogos): 1.43 gols feitos e 2.86 sofridos por jogo (no geral 1.14 x 2.07) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 14%) | 10% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Guillaume Paradis (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Lorient em casa, últimos 7 (liga e copas): gols 1.14x1.0, chutes 14.7x12.4, no gol 4.3x3.1, escanteios 5.0x4.1, faltas 10.1x14.1, posse 49%",
-     "AJ Auxerre fora, últimos 7 (liga e copas): gols 1.43x2.86, chutes 9.0x19.3, no gol 3.6x6.9, escanteios 3.4x7.0, faltas 16.7x11.3, posse 39%"
-    ]
-   },
-   "ev_min_metodos": 0.0223
+    "selo": "confirmada"
+   }
   },
   {
    "esporte": "Futebol",
@@ -2006,227 +1306,14 @@
    "por_modelo": false,
    "versao_modelo": "",
    "preco_pin": "copia",
+   "ev_min_metodos": 0.0264,
    "analise": {
     "p_mercado": 0.5446,
     "p_modelo": null,
     "p_final": 0.5446,
     "ev_ajustado": 0.0306,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Média de escanteios: Lorient 5.0 em casa e Auxerre 7.0 fora (ESPN)",
-      "Auxerre tem 4 jogadores lesionados (I. Diousse, S. Fofana, D. Namaso, L. Sy) (ESPN)",
-      "Lorient luta por vaga nos play‑offs (8º, 22 pts) (ESPN)"
-     ],
-     "analise": "Lorient tem boa produção de escanteios em casa e ainda conta com vantagem técnica sobre um Auxerre que já chega com quatro ausências. A soma das médias (12 escanteios) indica alta probabilidade de superar tanto 9 quanto 10,5 escanteios. O contexto de luta por posição na tabela aumenta a intensidade de ambos os lados.",
-     "desfalques": {
-      "Lorient": [
-       "I. Balde"
-      ],
-      "Auxerre": [
-       "A. Diousse",
-       "S. Fofana",
-       "D. Namaso",
-       "L. Sy"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "media",
-      "superior": "lorient",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.9,
-     "prob_final": 0.65,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.57,
-     "resumo": "Over 9 escanteios a 1.9 tem EV +23%, aposta recomendada.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T12:19:18.564060+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Lorient: I. Balde - Out (Heel Injury)",
-     "Auxerre: A. Diousse - Out (Knee Injury)",
-     "Auxerre: S. Fofana - Out (Groin Injury)",
-     "Auxerre: D. Namaso - Out (Ankle Injury)",
-     "Auxerre: L. Sy - Out (Knee Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Lorient (últimos 6 jogos): 1.17 gols pró e 0.83 contra por jogo; xG 1.89 pró e 1.42 contra",
-     "Auxerre (últimos 6 jogos): 0.67 gols pró e 1.83 contra por jogo; xG 0.83 pró e 2.48 contra"
-    ],
-    "elo": [],
-    "noticias": [],
-    "contexto_tabela": [
-     "Lorient: 8º com 22 pts (rodada 14/34) - brigando por vaga (Play-offs): 1 pts do 6º",
-     "Auxerre: 16º com 13 pts (rodada 14/34) - na zona de rebaixamento, 0 pts para sair"
-    ],
-    "mando": [
-     "Lorient em casa (7 jogos): 1.14 gols feitos e 1.00 sofridos por jogo (no geral 1.00 x 0.79) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 29% dos jogos (marcou em 14%) | 25% dos gols feitos e 14% dos sofridos depois dos 75' (com acréscimos)",
-     "AJ Auxerre fora de casa (7 jogos): 1.43 gols feitos e 2.86 sofridos por jogo (no geral 1.14 x 2.07) | saiu atrás 4x: buscou 0 (virou 0) | gol depois dos 70' em 71% dos jogos (marcou em 14%) | 10% dos gols feitos e 30% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Guillaume Paradis (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Lorient em casa, últimos 7 (liga e copas): gols 1.14x1.0, chutes 14.7x12.4, no gol 4.3x3.1, escanteios 5.0x4.1, faltas 10.1x14.1, posse 49%",
-     "AJ Auxerre fora, últimos 7 (liga e copas): gols 1.43x2.86, chutes 9.0x19.3, no gol 3.6x6.9, escanteios 3.4x7.0, faltas 16.7x11.3, posse 39%"
-    ]
-   },
-   "ev_min_metodos": 0.0264
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "La Liga",
-   "jogo": "Levante x Valencia",
-   "inicio": "2027-01-02T15:15:00Z",
-   "casa": "Marathonbet",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1570506",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Levante",
-   "fora_time": "Valencia",
-   "origem": "coletor",
-   "mercado": "gols_time",
-   "selecao": "Levante Under 1.5",
-   "odd": 1.55,
-   "odd_justa": 1.508,
-   "prob": 0.6633,
-   "ev": 0.028,
-   "stake": 127.47,
-   "stake_pct": 0.0127,
-   "unidades": 1.27,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Levante Over 1.5": 2.79,
-     "Levante Under 1.5": 1.46
-    },
-    "fator_ev": 1.0,
-    "prob_justa": {
-     "Levante Over 1.5": 0.3367,
-     "Levante Under 1.5": 0.6633
-    },
-    "melhores": {
-     "Levante Over 1.5": {
-      "odd": 2.75,
-      "casa": "Unibet (Kambi)"
-     },
-     "Levante Under 1.5": {
-      "odd": 1.55,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.6633,
-    "p_modelo": null,
-    "p_final": 0.6633,
-    "ev_ajustado": 0.028,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Valencia tem 6 jogadores ausentes, incluindo principais atacantes (Danjuma, Diakhaby, Dieng)",
-      "Levante tem média de 4.8 escanteios por jogo em casa, mas a ausência de atacantes reduz a probabilidade de cantos",
-      "Ambas as equipes lutam contra o rebaixamento, aumentando a importância do confronto"
-     ],
-     "analise": "O mercado de escanteios superestima o número de cantos; com muitas ausências ofensivas de Valencia e médias de cantos abaixo de 10,5, a probabilidade de Over 10,5 é menor que a indicada, tornando a aposta sem valor. Já o Under 1,5 de Levante tem alta probabilidade, reforçada pelos desfalques de atacantes de Valencia e baixa produção ofensiva de Levante, justificando a aposta.",
-     "desfalques": {
-      "Levante": [
-       "N. Perez",
-       "M. Sanchez"
-      ],
-      "Valencia": [
-       "S. Canos",
-       "A. Danjuma",
-       "M. Diakhaby",
-       "A. Dieng",
-       "D. Lopez",
-       "J. Vazquez"
-      ]
-     },
-     "desfalques_principais": {
-      "Valencia": [
-       "A. Danjuma",
-       "M. Diakhaby",
-       "A. Dieng"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "pequena",
-      "superior": "",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.55,
-     "prob_final": 0.7,
-     "veredito": "APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Under 1.5 de Levante tem EV >2% e é suportado pelos desfalques ofensivos de Valencia.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T14:18:54.635379+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Levante: N. Perez - Out (Red Card)",
-     "Levante: M. Sanchez - Out (Knee Injury)",
-     "Valencia: S. Canos - Out (Transfer Negotiations)",
-     "Valencia: A. Danjuma - Out (Foot Injury)",
-     "Valencia: M. Diakhaby - Out (Illness)",
-     "Valencia: A. Dieng - Out (Hamstring Injury)",
-     "Valencia: D. Lopez - Out (Knee Injury)",
-     "Valencia: J. Vazquez - Out (Thigh Injury)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Levante (últimos 6 jogos): 1.00 gols pró e 1.67 contra por jogo; xG 0.93 pró e 2.01 contra",
-     "Valencia (últimos 6 jogos): 1.17 gols pró e 1.33 contra por jogo; xG 0.92 pró e 1.14 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [02/01 | The New York Times] How to watch Valencia vs. Levante in the U.S.: TV channel and streaming options for January 2 - The Athletic",
-     "[baixa] [30/12 | Transfermarkt] Levante UD - Valencia CF prediction & tips 02.01.2027",
-     "[média] [02/01 | Yahoo Sports] Dovbyk expected in Valencia today",
-     "[média] [02/01 | Yahoo] Hull City lead race for Harvey Elliott as Liverpool consider Valencia loan termination",
-     "[baixa] [31/12 | Transfermarkt] Club Eagles - Record vs Club Valencia (Detailed view)",
-     "[baixa] [30/12 | Transfermarkt] Valencia CF"
-    ],
-    "contexto_tabela": [
-     "Levante: 18º com 13 pts (rodada 17/38) - na zona de rebaixamento, 1 pts para sair",
-     "Valencia: 15º com 17 pts (rodada 17/38) - ameaçado pelo rebaixamento: só 4 pts acima da zona"
-    ],
-    "mando": [
-     "Levante em casa (8 jogos): 2.25 gols feitos e 2.38 sofridos por jogo (no geral 1.29 x 1.82) | saiu atrás 6x: buscou 3 (virou 1) | gol depois dos 70' em 88% dos jogos (marcou em 62%) | 39% dos gols feitos e 26% dos sofridos depois dos 75' (com acréscimos)",
-     "Valencia fora de casa (8 jogos): 1.38 gols feitos e 1.00 sofridos por jogo (no geral 0.88 x 1.47) | saiu atrás 4x: buscou 2 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 18% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Alejandro Quintero Gonzalez (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Levante em casa, últimos 8 (liga e copas): gols 2.25x2.38, chutes 17.5x13.8, no gol 5.8x5.0, escanteios 4.8x4.4, faltas 11.4x12.1, posse 44%",
-     "Valencia fora, últimos 10 (liga e copas): gols 2.0x0.6, chutes 9.2x15.5, no gol 3.4x4.4, escanteios 3.9x5.3, faltas 14.4x10.5, posse 49%"
-    ],
-    "fonte": "API-Football (soccer/esp.1)"
-   },
-   "ev_min_metodos": 0.0175
+    "selo": "confirmada"
+   }
   },
   {
    "esporte": "Futebol",
@@ -2283,246 +1370,7 @@
     "p_modelo": 0.63,
     "p_final": 0.6322,
     "ev_ajustado": 0.0241,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Bournemouth: R. Christie - Out (Yellow Cards)",
-     "Bournemouth: B. Gannon-Doak - Out (Concussion)",
-     "Bournemouth: J. Hill - Out (Head Injury)",
-     "Bournemouth: J. Sanchez - Out (Ankle Injury)",
-     "Bournemouth: A. Toth - Out (Hamstring Injury)",
-     "Bournemouth: A. Adli - Day-To-Day (Illness)",
-     "Aston Villa: L. Goretzka - Out (Muscle Injury)",
-     "Aston Villa: T. Mings - Out (Red Card)",
-     "Aston Villa: A. Onana - Out (Knee Injury - ACL)",
-     "Aston Villa: L. Lynch - Day-To-Day (Inactive)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Bournemouth: 10º com 26 pts (rodada 18/38) - meio de tabela",
-     "Aston Villa: 8º com 28 pts (rodada 18/38) - meio de tabela"
-    ],
-    "mando": [
-     "AFC Bournemouth em casa (9 jogos): 1.11 gols feitos e 0.78 sofridos por jogo (no geral 1.33 x 1.28) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 11%) | 10% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Aston Villa fora de casa (8 jogos): 2.25 gols feitos e 1.50 sofridos por jogo (no geral 1.83 x 1.56) | saiu atrás 1x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 22% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Simon Hooper (7 jogos na temporada): 23.1 faltas, 5.7 cartões e 3.00 gols por jogo (liga: 23.3 / 4.4 / 2.82) - padrão"
-    ],
-    "base_stats": [
-     "AFC Bournemouth em casa, últimos 10 (liga e copas): gols 1.8x0.6, chutes 20.0x9.4, no gol 6.5x2.2, escanteios 7.2x3.4, faltas 13.1x13.5, posse 59%",
-     "Aston Villa fora, últimos 10 (liga e copas): gols 2.1x1.6, chutes 13.7x16.8, no gol 4.9x4.9, escanteios 4.0x5.6, faltas 12.6x13.7, posse 47%"
-    ],
-    "xg": [
-     "Bournemouth (últimos 6 jogos): 0.67 gols pró e 1.33 contra por jogo; xG 1.76 pró e 1.49 contra",
-     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.50 contra por jogo; xG 2.08 pró e 1.49 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [02/01 | BBC] Bournemouth vs Aston Villa: Premier League preview, team news, stats & head-to-head",
-     "[alta] [30/12 | BBC] Bournemouth pier-to-pier swim set to return with new organiser",
-     "[média] [02/01 | Yahoo Sports] Bournemouth vs Aston Villa – Predicted lineup and team news",
-     "[alta] [02/01 | Sky Sports] Premier League predictions & Jones Knows' best bets: Bournemouth vs Aston Villa, Chelsea vs Newcastle and more!",
-     "[alta] [02/01 | The Guardian] Retention and rotation the challenges for Marco Rose as Bournemouth end year on a high",
-     "[média] [02/01 | Yahoo Sports] Aston Villa XI vs Bournemouth – Predicted lineup and team news",
-     "[alta] [30/12 | Sky Sports] Aston Villa vs Liverpool LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[alta] [02/01 | The New York Times] Aston Villa’s Jackson-Manzambi duo is one of the Premier League’s most dangerous - The Athletic",
-     "[alta] [31/12 | BBC] Match of the Day - Aston Villa v Liverpool Highlights",
-     "[alta] [30/12 | BBC] Premier League highlights: Aston Villa 2-5 Liverpool"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Bournemouth apresenta postura defensiva consistente em casa com 0.78 gols sofridos por jogo (ESPN)",
-      "ambos os times estão no meio da tabela (10º e 8º), com necessidade moderada de pontos (ESPN)",
-      "árbitro Simon Hooper apita em média 23.1 faltas por jogo, mantendo padrão de fluidez normal da liga (football-data)"
-     ],
-     "analise": "O confronto coloca frente a frente um Bournemouth forte defensivamente em casa e um Aston Villa movimentado como visitante. Com ambos em posição intermediária na tabela, não há desespero imediato por pontuação que force postura excessivamente exposta. A Precificação da Pinnacle aliada às estatísticas combinadas garante margem de EV positivo superior a +2% em ambas as linhas Under selecionadas.",
-     "desfalques": {
-      "Bournemouth": [
-       "R. Christie",
-       "B. Gannon-Doak",
-       "J. Hill",
-       "J. Sanchez",
-       "A. Toth"
-      ],
-      "Aston Villa": [
-       "L. Goretzka",
-       "T. Mings",
-       "A. Onana"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.62,
-     "prob_final": 0.632,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.61,
-     "resumo": "EV ajustado de +2.4% no Under 3.5 com validação de método forte da Pinnacle.",
-     "fato_contra": "",
-     "confianca": "alta"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2027-01-02T14:17:43.284631+00:00",
-    "com_escalacao": false
-   }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "Premier League",
-   "jogo": "Liverpool x Coventry",
-   "inicio": "2027-01-02T15:00:00Z",
-   "casa": "Betano",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1557553",
-   "sport_key": "soccer_epl",
-   "casa_time": "Liverpool",
-   "fora_time": "Coventry",
-   "origem": "coletor",
-   "mercado": "escanteios",
-   "selecao": "Over 10.5",
-   "odd": 1.85,
-   "odd_justa": 1.808,
-   "prob": 0.5532,
-   "ev": 0.0234,
-   "stake": 68.71,
-   "stake_pct": 0.0069,
-   "unidades": 0.69,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Over 10.5": 1.73,
-     "Under 10.5": 2.12
-    },
-    "prob_justa": {
-     "Over 10.5": 0.5532,
-     "Under 10.5": 0.4468
-    },
-    "melhores": {
-     "Over 10.5": {
-      "odd": 1.85,
-      "casa": "Unibet (Kambi)"
-     },
-     "Under 10.5": {
-      "odd": 2.04,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "ev_min_metodos": 0.0187,
-   "analise": {
-    "p_mercado": 0.5532,
-    "p_modelo": null,
-    "p_final": 0.5532,
-    "ev_ajustado": 0.0234,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Liverpool: C. Bradley - Out (Knee Injury)",
-     "Liverpool: H. Ekitike - Out (Achilles Tendon Injury)",
-     "Liverpool: W. Endo - Out (Calf Injury)",
-     "Liverpool: V. Munoz - Out (Illness)",
-     "Liverpool: A. Nallo - Out (Leg Injury)",
-     "Liverpool: C. Gakpo - Day-To-Day (Injury)",
-     "Liverpool: R. Gravenberch - Day-To-Day (Heel Injury)",
-     "Liverpool: V. van Dijk - Day-To-Day (Knee Injury)",
-     "Coventry: T. Awoniyi - Out (Ankle Injury)",
-     "Coventry: J. Eccles - Out (Ankle Injury)",
-     "Coventry: F. Onyeka - Out (Red Card)",
-     "Coventry: H. Wright - Out (Muscle Injury)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Liverpool: 5º com 33 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Europa League (League phase))",
-     "Coventry: 17º com 16 pts (rodada 18/38) - ameaçado pelo rebaixamento: só 3 pts acima da zona"
-    ],
-    "mando": [
-     "Liverpool em casa (9 jogos): 1.33 gols feitos e 0.89 sofridos por jogo (no geral 1.61 x 1.06) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 56% dos jogos (marcou em 44%) | 33% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)",
-     "Coventry City fora de casa (8 jogos): 0.62 gols feitos e 2.12 sofridos por jogo (no geral 1.06 x 2.22) | saiu atrás 7x: buscou 1 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 12%) | 20% dos gols feitos e 12% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Tony Harrington (8 jogos na temporada): 22.6 faltas, 4.4 cartões e 2.50 gols por jogo (liga: 23.3 / 4.4 / 2.82) - padrão"
-    ],
-    "base_stats": [
-     "Liverpool em casa, últimos 10 (liga e copas): gols 1.9x1.3, chutes 19.7x14.3, no gol 6.1x3.6, escanteios 7.6x3.8, faltas 14.3x9.4, posse 51%",
-     "Coventry City fora, últimos 9 (liga e copas): gols 1.0x2.11, chutes 10.0x18.9, no gol 3.2x6.0, escanteios 3.2x6.0, faltas 11.2x12.1, posse 40%"
-    ],
-    "xg": [
-     "Liverpool (últimos 6 jogos): 1.67 gols pró e 1.33 contra por jogo; xG 2.28 pró e 1.63 contra",
-     "Coventry (últimos 6 jogos): 1.00 gols pró e 2.67 contra por jogo; xG 1.31 pró e 2.17 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [02/01 | BBC] Liverpool vs Coventry City: Premier League preview, team news, stats & head-to-head",
-     "[alta] [02/01 | Sky Sports] Liverpool vs Coventry LIVE! Premier League score updates, news, prediction and line-ups",
-     "[alta] [31/12 | ESPN Brasil] Liverpool x Coventry City: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo da Premier League",
-     "[baixa] [02/01 | Liverpool Echo] Rafa Benitez appointed Ipswich Town manager as ex-Liverpool and Everton boss makes shock return",
-     "[baixa] [02/01 | Liverpool Echo] Liverpool line-ups vs Coventry as Trey Nyoni rested and Jeremie Frimpong move made",
-     "[alta] [01/01 | BBC] Coventry woman finds fitness and friendship with walking football",
-     "[alta] [30/12 | Sky Sports] Coventry vs Brentford LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[baixa] [01/01 | Liverpool Echo] Twelve players could miss Liverpool vs Coventry City as injuries and illness continue",
-     "[alta] [02/01 | Sky Sports] Coventry transfers, latest news, rumours and gossip: Live updates, goals and highlights",
-     "[alta] [31/12 | BBC] Match of the Day analysis: Coventry can't afford defensive errors to continue - Warnock"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Liverpool tem 5 titulares confirmados fora (C. Bradley, H. Ekitike, W. Endo, V. Munoz, A. Nallo) – fonte ESPN",
-      "Coventry tem 4 titulares confirmados fora (T. Awoniyi, T. Eccles, F. Onyeka, H. Wright) – fonte ESPN",
-      "Média de escanteios: Liverpool 7.6 em casa, Coventry 3.2 fora → total médio 10.8, porém ausências podem reduzir"
-     ],
-     "analise": "Liverpool chega ao confronto com várias ausências de titulares, principalmente na defesa e no ataque, o que pode diminuir a geração de escanteios. Coventry também joga com quatro jogadores importantes fora, reduzindo ainda mais as oportunidades ofensivas. Apesar da média histórica de 10,8 cantos, o conjunto de desfalques pesa contra o Over 10.5. O risco não compensa o retorno oferecido.",
-     "desfalques": {
-      "Liverpool": [
-       "C. Bradley",
-       "H. Ekitike",
-       "W. Endo",
-       "V. Munoz",
-       "A. Nallo"
-      ],
-      "Coventry": [
-       "T. Awoniyi",
-       "T. Eccles",
-       "F. Onyeka",
-       "H. Wright"
-      ]
-     },
-     "desfalques_principais": {
-      "Coventry": [
-       "T. Awoniyi"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "pesado",
-      "diferenca_tecnica": "grande",
-      "superior": "liverpool",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.85,
-     "prob_final": 0.5,
-     "veredito": "NAO APOSTAR",
-     "odd_minima": 0.0,
-     "resumo": "Sem valor nesta odd devido a múltiplas ausências de titulares que reduzem a probabilidade de mais de 10,5 escanteios.",
-     "fato_contra": "Múltiplas ausências de titulares (5 no Liverpool, 4 no Coventry) – fonte ESPN",
-     "confianca": "media"
-    },
-    "ia": "Groq (openai/gpt-oss-120b)",
-    "analisado_em": "2027-01-02T14:18:01.960247+00:00",
-    "com_escalacao": false
+    "selo": "confirmada"
    }
   },
   {
@@ -2581,253 +1429,18 @@
     "p_modelo": null,
     "p_final": 0.6115,
     "ev_ajustado": 0.0213,
-    "selo": "confirmada",
-    "fonte": "API-Football (soccer/eng.1)",
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Bournemouth: R. Christie - Out (Yellow Cards)",
-     "Bournemouth: B. Gannon-Doak - Out (Concussion)",
-     "Bournemouth: J. Hill - Out (Head Injury)",
-     "Bournemouth: J. Sanchez - Out (Ankle Injury)",
-     "Bournemouth: A. Toth - Out (Hamstring Injury)",
-     "Bournemouth: A. Adli - Day-To-Day (Illness)",
-     "Aston Villa: L. Goretzka - Out (Muscle Injury)",
-     "Aston Villa: T. Mings - Out (Red Card)",
-     "Aston Villa: A. Onana - Out (Knee Injury - ACL)",
-     "Aston Villa: L. Lynch - Day-To-Day (Inactive)"
-    ],
-    "escalacoes": [],
-    "contexto_tabela": [
-     "Bournemouth: 10º com 26 pts (rodada 18/38) - meio de tabela",
-     "Aston Villa: 8º com 28 pts (rodada 18/38) - meio de tabela"
-    ],
-    "mando": [
-     "AFC Bournemouth em casa (9 jogos): 1.11 gols feitos e 0.78 sofridos por jogo (no geral 1.33 x 1.28) | saiu atrás 3x: buscou 1 (virou 0) | gol depois dos 70' em 33% dos jogos (marcou em 11%) | 10% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)",
-     "Aston Villa fora de casa (8 jogos): 2.25 gols feitos e 1.50 sofridos por jogo (no geral 1.83 x 1.56) | saiu atrás 1x: buscou 0 (virou 0) | gol depois dos 70' em 38% dos jogos (marcou em 25%) | 22% dos gols feitos e 33% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro Simon Hooper (7 jogos na temporada): 23.1 faltas, 5.7 cartões e 3.00 gols por jogo (liga: 23.3 / 4.4 / 2.82) - padrão"
-    ],
-    "base_stats": [
-     "AFC Bournemouth em casa, últimos 10 (liga e copas): gols 1.8x0.6, chutes 20.0x9.4, no gol 6.5x2.2, escanteios 7.2x3.4, faltas 13.1x13.5, posse 59%",
-     "Aston Villa fora, últimos 10 (liga e copas): gols 2.1x1.6, chutes 13.7x16.8, no gol 4.9x4.9, escanteios 4.0x5.6, faltas 12.6x13.7, posse 47%"
-    ],
-    "xg": [
-     "Bournemouth (últimos 6 jogos): 0.67 gols pró e 1.33 contra por jogo; xG 1.76 pró e 1.49 contra",
-     "Aston Villa (últimos 6 jogos): 2.83 gols pró e 1.50 contra por jogo; xG 2.08 pró e 1.49 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [02/01 | BBC] Bournemouth vs Aston Villa: Premier League preview, team news, stats & head-to-head",
-     "[alta] [30/12 | BBC] Bournemouth pier-to-pier swim set to return with new organiser",
-     "[média] [02/01 | Yahoo Sports] Bournemouth vs Aston Villa – Predicted lineup and team news",
-     "[alta] [02/01 | Sky Sports] Premier League predictions & Jones Knows' best bets: Bournemouth vs Aston Villa, Chelsea vs Newcastle and more!",
-     "[alta] [02/01 | The Guardian] Retention and rotation the challenges for Marco Rose as Bournemouth end year on a high",
-     "[média] [02/01 | Yahoo Sports] Aston Villa XI vs Bournemouth – Predicted lineup and team news",
-     "[alta] [30/12 | Sky Sports] Aston Villa vs Liverpool LIVE! Premier League score updates, news, prediction, line-ups and how to watch or stream",
-     "[alta] [02/01 | The New York Times] Aston Villa’s Jackson-Manzambi duo is one of the Premier League’s most dangerous - The Athletic",
-     "[alta] [31/12 | BBC] Match of the Day - Aston Villa v Liverpool Highlights",
-     "[alta] [30/12 | BBC] Premier League highlights: Aston Villa 2-5 Liverpool"
-    ],
-    "parecer": {
-     "fatos_chave": [
-      "Bournemouth apresenta postura defensiva consistente em casa com 0.78 gols sofridos por jogo (ESPN)",
-      "ambos os times estão no meio da tabela (10º e 8º), com necessidade moderada de pontos (ESPN)",
-      "árbitro Simon Hooper apita em média 23.1 faltas por jogo, mantendo padrão de fluidez normal da liga (football-data)"
-     ],
-     "analise": "O confronto coloca frente a frente um Bournemouth forte defensivamente em casa e um Aston Villa movimentado como visitante. Com ambos em posição intermediária na tabela, não há desespero imediato por pontuação que force postura excessivamente exposta. A Precificação da Pinnacle aliada às estatísticas combinadas garante margem de EV positivo superior a +2% em ambas as linhas Under selecionadas.",
-     "desfalques": {
-      "Bournemouth": [
-       "R. Christie",
-       "B. Gannon-Doak",
-       "J. Hill",
-       "J. Sanchez",
-       "A. Toth"
-      ],
-      "Aston Villa": [
-       "L. Goretzka",
-       "T. Mings",
-       "A. Onana"
-      ]
-     },
-     "desfalques_principais": {},
-     "peso_elenco": {
-      "desfalques": "leve",
-      "diferenca_tecnica": "pequena",
-      "superior": "",
-      "importancia": "media"
-     },
-     "odd_analisada": 1.67,
-     "prob_final": 0.612,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.66,
-     "resumo": "EV ajustado de +2.2% no Under 1.5 1T em mercado secundário validado.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2027-01-02T14:17:43.284650+00:00",
-    "com_escalacao": false
+    "selo": "confirmada"
    }
-  },
-  {
-   "esporte": "Futebol",
-   "liga": "La Liga",
-   "jogo": "Espanyol x Barcelona",
-   "inicio": "2027-01-02T20:00:00Z",
-   "casa": "Marathonbet",
-   "referencia": "Pinnacle",
-   "n_casas": 2,
-   "e_melhor_odd": true,
-   "evento_id": "k1570505",
-   "sport_key": "soccer_spain_la_liga",
-   "casa_time": "Espanyol",
-   "fora_time": "Barcelona",
-   "origem": "coletor",
-   "mercado": "gols_time",
-   "selecao": "Barcelona Under 3.5",
-   "odd": 1.6,
-   "odd_justa": 1.567,
-   "prob": 0.638,
-   "ev": 0.0208,
-   "stake": 86.81,
-   "stake_pct": 0.0087,
-   "unidades": 0.87,
-   "mercado_info": {
-    "referencia": "Pinnacle",
-    "n_casas": 2,
-    "odds_referencia": {
-     "Barcelona Over 3.5": 2.56,
-     "Barcelona Under 3.5": 1.5
-    },
-    "fator_ev": 1.0,
-    "prob_justa": {
-     "Barcelona Over 3.5": 0.362,
-     "Barcelona Under 3.5": 0.638
-    },
-    "melhores": {
-     "Barcelona Over 3.5": {
-      "odd": 2.42,
-      "casa": "Unibet (Kambi)"
-     },
-     "Barcelona Under 3.5": {
-      "odd": 1.6,
-      "casa": "Unibet (Kambi)"
-     }
-    }
-   },
-   "desajustada": false,
-   "por_modelo": false,
-   "versao_modelo": "",
-   "preco_pin": "copia",
-   "analise": {
-    "p_mercado": 0.638,
-    "p_modelo": null,
-    "p_final": 0.638,
-    "ev_ajustado": 0.0208,
-    "selo": "confirmada",
-    "parecer": {
-     "fatos_chave": [
-      "Barcelona apresenta alta média ofensiva fora de casa (4,38 gols/jogo) e conta com o retorno de Lamine Yamal (ge [alta])",
-      "Barcelona possui desfalques importantes no setor defensivo e meio-campo (Christensen e Frenkie de Jong) (ESPN [alta])",
-      "Espanyol ocupa o meio da tabela (10º com 21 pts) e apresenta média de 14,1 chutes por jogo em casa (ESPN [alta])"
-     ],
-     "analise": "O clássico catalão traz um Barcelona líder absoluto com altíssimo poder de fogo fora de casa, porém desfalcado de peças centrais no meio de campo como De Jong. O Espanyol tenta se impor como mandante onde finaliza bastante, mas enfrenta um momento muito superior do rival. As linhas precificadas pela Pinnacle abrem margem de valor estatístico positivo em mercados de Over/Under e cantos.",
-     "desfalques": {
-      "Espanyol": [
-       "A. Calatrava",
-       "E. Exposito",
-       "G. Moscardo"
-      ],
-      "Barcelona": [
-       "R. Bardghji",
-       "A. Christensen",
-       "F. de Jong",
-       "G. Martin"
-      ]
-     },
-     "desfalques_principais": {
-      "Barcelona": [
-       "A. Christensen",
-       "F. de Jong"
-      ]
-     },
-     "peso_elenco": {
-      "desfalques": "medio",
-      "diferenca_tecnica": "grande",
-      "superior": "barcelona",
-      "importancia": "alta"
-     },
-     "odd_analisada": 1.6,
-     "prob_final": 0.638,
-     "veredito": "APOSTAR",
-     "odd_minima": 1.6,
-     "resumo": "Probabilidade ajustada de 63.8% garante EV positivo justo no limite a 1.60.",
-     "fato_contra": "",
-     "confianca": "media"
-    },
-    "ia": "Gemini (gemini-3.6-flash)",
-    "analisado_em": "2027-01-02T14:18:35.661249+00:00",
-    "com_escalacao": false,
-    "ultimos_5": [],
-    "tabela": [],
-    "lesoes": [
-     "Espanyol: A. Calatrava - Out (Knee Injury - ACL)",
-     "Espanyol: E. Exposito - Out (Shoulder Injury)",
-     "Espanyol: G. Moscardo - Out (Knee Injury - ACL)",
-     "Barcelona: R. Bardghji - Out (Knee Injury - ACL)",
-     "Barcelona: A. Christensen - Out (Calf Injury)",
-     "Barcelona: F. de Jong - Out (Calf Injury)",
-     "Barcelona: G. Martin - Out (Red Card)"
-    ],
-    "escalacoes": [],
-    "xg": [
-     "Espanol (últimos 6 jogos): 1.00 gols pró e 0.50 contra por jogo; xG 1.26 pró e 1.15 contra",
-     "Barcelona (últimos 6 jogos): 3.83 gols pró e 0.83 contra por jogo; xG 3.27 pró e 0.90 contra"
-    ],
-    "elo": [],
-    "noticias": [
-     "[alta] [01/01 | ESPN Brasil] Espanyol x Barcelona: onde assistir ao vivo, horário, palpite e prováveis escalações do jogo de LALIGA",
-     "[alta] [01/01 | ge] Yamal se recupera de lesão e volta ao Barcelona contra o Espanyol",
-     "[média] [01/01 | Yahoo Sports] Espanyol coach praises Flick’s Barcelona ahead of derby: ‘It’s going to be a great match’",
-     "[média] [01/01 | Sports Illustrated] Barcelona Predicted Lineup vs. Espanyol: Yamal Returns for New Year Derby Clash",
-     "[alta] [01/01 | BBC] Espanyol vs Barcelona: Spanish La Liga stats & head-to-head",
-     "[média] [02/01 | Sports Illustrated] Barcelona Join Tributes After Brazilian Striker Dies Following Head Injury",
-     "[alta] [02/01 | BBC] Premier League: Why former Arsenal star Cesc Fabregas left Barcelona for Chelsea",
-     "[alta] [31/12 | BBC] Barcelona kicks off 2027 with drones and fireworks",
-     "[média] [02/01 | Yahoo Sports] Barcelona told Lamine Yamal and Ebrima Tunkara can ‘co-exist perfectly’",
-     "[média] [02/01 | Yahoo Sports] Barcelona consider €90m-rated Man City defender as ideal target; see Eric Abidal qualities in him – report"
-    ],
-    "contexto_tabela": [
-     "Espanyol: 10º com 21 pts (rodada 17/38) - meio de tabela",
-     "Barcelona: 1º com 51 pts (rodada 18/38) - confortável na zona de vaga (Promotion - Champions League (League phase))"
-    ],
-    "mando": [
-     "Espanyol em casa (8 jogos): 0.88 gols feitos e 1.00 sofridos por jogo (no geral 1.12 x 1.00) | saiu atrás 4x: buscou 1 (virou 0) | gol depois dos 70' em 75% dos jogos (marcou em 38%) | 29% dos gols feitos e 62% dos sofridos depois dos 75' (com acréscimos)",
-     "Barcelona fora de casa (8 jogos): 4.38 gols feitos e 0.88 sofridos por jogo (no geral 3.94 x 1.00) | saiu atrás 2x: buscou 2 (virou 2) | gol depois dos 70' em 75% dos jogos (marcou em 75%) | 29% dos gols feitos e 29% dos sofridos depois dos 75' (com acréscimos)"
-    ],
-    "arbitro": [
-     "Árbitro: Javier Alberola Rojas (sem histórico grátis desta liga)"
-    ],
-    "base_stats": [
-     "Espanyol em casa, últimos 8 (liga e copas): gols 0.88x1.0, chutes 14.1x11.0, no gol 3.9x3.9, escanteios 4.0x5.4, faltas 15.5x11.0, posse 54%",
-     "Barcelona fora, últimos 10 (liga e copas): gols 3.8x1.3, chutes 19.1x9.8, no gol 8.7x4.9, escanteios 4.8x3.0, faltas 10.3x11.9, posse 69%"
-    ],
-    "fonte": "API-Football (soccer/esp.1)",
-    "mudou_de": "NAO APOSTAR"
-   },
-   "ev_min_metodos": 0.0089
   }
  ],
  "cota_restante": null,
  "cota_usada": null,
  "erros": [],
  "analista": {
-  "rodou": "2027-01-02T14:16:07.147136+00:00",
-  "revisao": true,
-  "analisadas": 20,
-  "confirmadas": 20,
+  "rodou": "2027-01-02T15:01:06.452771+00:00",
+  "revisao": false,
+  "analisadas": 7,
+  "confirmadas": 15,
   "descartadas": 0
  }
 }

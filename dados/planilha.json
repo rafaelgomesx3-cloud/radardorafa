@@ -5187,7 +5187,10 @@
   "stake_kelly": 98.42,
   "stake_pct": 0.0096,
   "extra": false,
-  "fech_velho": true
+  "odd_fech": 2.54,
+  "clv": -0.0157,
+  "fech_min_antes": 3,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1557553",
@@ -5227,7 +5230,10 @@
   "stake_kelly": 146.52,
   "stake_pct": 0.0143,
   "extra": false,
-  "fech_velho": true
+  "odd_fech": 1.798,
+  "clv": 0.0845,
+  "fech_min_antes": 3,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1570509",
@@ -5248,10 +5254,10 @@
   "stake": 68.22,
   "detectada": "2027-01-02T09:01:29.615567+00:00",
   "registrada": "2027-01-02T09:05:38.049576+00:00",
-  "placar": "",
-  "resultado": "pendente",
-  "lucro": 0.0,
-  "lucro_unidade": 0.0,
+  "placar": "1 x 2 | escanteios: 11",
+  "resultado": "perdeu",
+  "lucro": -68.22,
+  "lucro_unidade": -1.0,
   "selo": "confirmada",
   "ev_ajustado": 0.0257,
   "veredito_ia": "APOSTAR",
@@ -5310,7 +5316,10 @@
   "stake_kelly": 129.7,
   "stake_pct": 0.0127,
   "extra": false,
-  "fech_velho": true
+  "odd_fech": 1.792,
+  "clv": 0.0324,
+  "fech_min_antes": 3,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1570505",
