@@ -840,6 +840,8 @@ def candidatos_novos(casa, fora, pj, of, casa_nome):
         if suf and ph and len(of["h2h_1t"]) == 3:
             junta("h2h_1t", {casa: h["home"], "Draw": h["draw"], fora: h["away"]}, of["h2h_1t"])
         cobre = {-l: _shin(x)["home"] for l, x in pj["spreads" + suf].items() if l % 1 == 0.5}
+        if not suf:  # linha torta já tirada: a chance que as vizinhas dão a ela, só para a devolução
+            cobre.update({-l: p for l, p in (pj.get("_prevista") or {}).get("spreads", {}).items() if l % 1 == 0.5})
         if ph:  # vencer = handicap -0,5; não perder = +0,5
             cobre.setdefault(0.5, ph["home"])
             cobre.setdefault(-0.5, 1 - ph["away"])
@@ -1144,7 +1146,8 @@ def buscar_gratis(cfg, so_hoje=True, limite_seg=300, so_ligas=None, ate_min=None
                             "prob_justa": {f"{l} {linha:g}": round(p, 4) for l, p in pj_.items()},
                             "melhores": {f"{l} {linha:g}": {"odd": o, "casa": casa_nome} for l, o in k.items()}}
                     if esporte == "Futebol" and linha % 1 != .5:  # asiática (9, 9,25...): devolve parte da aposta (pedido do usuário, 28/12/2026)
-                        fator = _fator_ev(linha, {l: _shin({"o": x["over"], "u": x["under"]})["o"] for l, x in pj[campo].items() if l % 1 == .5 and len(x) == 2})
+                        fator = _fator_ev(linha, {**{l: p for l, p in (pj.get("_prevista") or {}).get(campo, {}).items() if l % 1 == .5},
+                                                  **{l: _shin({"o": x["over"], "u": x["under"]})["o"] for l, x in pj[campo].items() if l % 1 == .5 and len(x) == 2}})
                         if fator is None:
                             continue
                         info["fator_ev"] = round(fator, 4)

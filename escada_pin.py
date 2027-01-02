@@ -15,11 +15,11 @@ def _chances(linhas, a, b, justa):
 
 
 def _tortas(ps, ajustar, corte, folga, fixas=()):
-    """Linhas que contradizem as outras. ajustar(linha, chance) = a distribuição que aquela linha sozinha pede, calculada uma vez só.
+    """{linha que contradiz as outras: chance que as que ficaram preveem para ela}. ajustar(linha, chance) = a distribuição que aquela linha sozinha pede, calculada uma vez só.
     fixas = só servem de comparação (o 1x2 no lugar do handicap de meio gol)."""
     if len(ps) <= OUTRAS:
-        return []
-    dist, fora = {m: ajustar(m, q) for m, q in ps.items()}, []
+        return {}
+    dist, fora = {m: ajustar(m, q) for m, q in ps.items()}, {}
     preve = {(m, l): clv._q(dist[m], corte(l)) for m in ps for l in ps if m != l and l not in fixas}
     while True:
         dif = {}
@@ -29,8 +29,8 @@ def _tortas(ps, ajustar, corte, folga, fixas=()):
                 dif[l] = abs(median(outras) - ps[l])
         pior = max(dif, key=dif.get, default=None)
         if pior is None or dif[pior] <= folga:
-            return fora
-        fora.append(pior)
+            return {l: median(x for m in ps if m not in fora and (x := preve.get((m, l))) is not None) for l in fora}
+        fora[pior] = None
 
 
 def _soma_de(l, p):
@@ -43,9 +43,9 @@ def _dif_de(l, p, gols):
 
 
 def tortas(pj, justa, folga=FOLGA):
-    """{"totals": [linhas], "spreads": [linhas]} que contradizem as vizinhas no jogo pj (formato de coletor.pinnacle)."""
+    """{"totals": {linha: chance prevista do Over}, "spreads": {linha: a do mandante}} das que contradizem as vizinhas no jogo pj (formato de coletor.pinnacle)."""
     tot = _chances(pj.get("totals") or {}, "over", "under", justa)
-    fora = {"totals": _tortas(tot, _soma_de, lambda l: l, folga), "spreads": []}
+    fora = {"totals": _tortas(tot, _soma_de, lambda l: l, folga), "spreads": {}}
     bons = {l: p for l, p in tot.items() if l not in fora["totals"]}
     gols = 2.6
     if bons:
@@ -64,6 +64,8 @@ def tortas(pj, justa, folga=FOLGA):
 
 
 def limpar(pj, justa, folga=FOLGA):
-    """(o jogo sem as linhas tortas, {mercado: linhas tiradas}). Não muda o pj recebido: a cópia dele serve a outras contas."""
+    """(o jogo sem as linhas tortas, {mercado: linhas tiradas}). Não muda o pj recebido: a cópia dele serve a outras contas.
+    "_prevista" guarda a chance que as outras linhas dão às tiradas: serve só para a devolução das linhas de quarto e inteiras vizinhas (coletor._fator_ev). Sem isso
+    o corte do Al-Faisaly -1.5 levava junto o Al Riyadh +0.75, que tinha valor de verdade (ok do usuário, 02/01/2027: "faça hj")."""
     fora = {m: ls for m, ls in tortas(pj, justa, folga).items() if ls}
-    return ({**pj, **{m: {l: d for l, d in pj[m].items() if l not in ls} for m, ls in fora.items()}} if fora else pj), fora
+    return ({**pj, **{m: {l: d for l, d in pj[m].items() if l not in ls} for m, ls in fora.items()}, "_prevista": fora} if fora else pj), {m: list(ls) for m, ls in fora.items()}
