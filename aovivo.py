@@ -47,6 +47,7 @@ import odd_alta
 import relogio
 import pausa as pausa_robos
 import pinnodds
+import pinnradar
 import placa
 import posse
 import sincronia
@@ -2294,7 +2295,7 @@ def guardar_no_github():
     import subprocess
     if not os.environ.get("GITHUB_ACTIONS"):
         return
-    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, canto_confere.ARQ, movi.ARQ, sem_preco.ARQ, PLAN_SO, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
+    arqs = [str(p) for p in (FAVORITOS, AVISADOS, PLAN_AV, PLAN_AV_CSV, PLAN_QUASE, tenis.PLAN_AV, tenis.PRE, bot.FECHAMENTO, bot.DISPONIBILIDADE, PUSH_ESTADO, SAUDE, barradas.ARQ, barradas.ARQ_AV, confirmar.ARQ, economia.ARQ, ferias.ARQ, sombra_espn.ARQ, gatilho.ARQ, fonte_stats.ARQ, gols_fontes.ARQ, canto_limite.ARQ, canto_confere.ARQ, movi.ARQ, pinnradar.ARQ, sem_preco.ARQ, PLAN_SO, sombra_nba.ARQ, cs2.JOGOS, cs2.FORCA) if p.exists()]
     sh = lambda *a: subprocess.run(list(a), cwd=RAIZ, capture_output=True, text=True)
     sh("git", "config", "user.name", "github-actions[bot]")
     sh("git", "config", "user.email", "41898733+github-actions[bot]@users.noreply.github.com")
@@ -2339,11 +2340,20 @@ def capturar_fechamento(janela_min=15):
     Regrava a cada volta até o jogo começar, então fica a captura mais perto do início. Só este arquivo é gravado aqui."""
     from datetime import timedelta
     agora = datetime.now(timezone.utc)
-    alvo = [p for p in _planilha_pre() if p.get("resultado") == "pendente"
-            and agora < datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) <= agora + timedelta(minutes=janela_min)]
+    pend = [p for p in _planilha_pre() if p.get("resultado") == "pendente"]
+    try:
+        if n := pinnradar.no_alerta(pend, agora):
+            print(f"PinnRadar: odd justa de agora em {n} aposta(s) que acabaram de entrar", flush=True)
+    except Exception as e:
+        print(f"PinnRadar, no alerta: {type(e).__name__}", flush=True)
+    alvo = [p for p in pend if agora < datetime.fromisoformat(p["inicio"].replace("Z", "+00:00")) <= agora + timedelta(minutes=janela_min)]
     if not alvo:
         return 0
     novos = coletor.fechamento(alvo)
+    try:
+        novos.update(pinnradar.fechamento(alvo, agora))         # preço de agora: vale mais que o da API-Football, de até 4 h
+    except Exception as e:
+        print(f"PinnRadar, fechamento: {type(e).__name__}", flush=True)
     if novos:
         fech = _ler(bot.FECHAMENTO, {})
         fech.update(novos)

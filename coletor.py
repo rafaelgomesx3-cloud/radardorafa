@@ -1352,8 +1352,8 @@ def _idade_preco(pj, ini):
         return {"preco_min": None}
 
 
-def fechamento(apostas):
-    """Odd justa da Pinnacle agora (perto do início) para cada aposta: {chave: {odd_justa, prob, capturada, min_antes}}."""
+def fechamento(apostas, ler=None):
+    """Odd justa da Pinnacle agora (perto do início) para cada aposta: {chave: {odd_justa, prob, capturada, min_antes}}. ler = outra fonte dos jogos da liga (pinnradar.py)."""
     from analista import casar
     import bot
     liga_de = {sk: pid for _, pid, _, sk, _ in LIGAS + LIGAS_BASQ}
@@ -1365,7 +1365,7 @@ def fechamento(apostas):
             continue
         if pid not in cache:
             try:
-                cache[pid] = pinnacle(pid)
+                cache[pid] = (ler or pinnacle)(pid)
             except Exception as e:
                 if not isinstance(e, SemLeitura):  # o do basquete no modelo novo sai do robô (nba_pre.guardar_fechamento)
                     print(f"fechamento pinnacle {p.get('liga')}: {e}", flush=True)
