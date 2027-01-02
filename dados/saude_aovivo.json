@@ -568,10 +568,10 @@
    "poupadas": 0,
    "nba_frente": {
     "até 2 s": 16,
-    "até 1 s": 1075,
+    "até 1 s": 1115,
     "até 5 s": 12,
-    "até 3 s": 3,
-    "até 8 s": 1
+    "até 3 s": 4,
+    "até 8 s": 2
    },
    "alertas": {
     "Basquete, sem Pinnacle": 2,
@@ -579,30 +579,30 @@
    }
   },
   "PinnOdds": {
-   "ok": 25,
+   "ok": 26,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "PropLine": {
-   "ok": 332,
+   "ok": 344,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "balldontlie": {
-   "ok": 1899,
+   "ok": 1929,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "API-Football": {
-   "ok": 1941,
+   "ok": 1947,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0,
    "tipos": {
-    "fixtures": 1056,
+    "fixtures": 1062,
     "odds": 247,
     "standings": 19,
     "odds/live": 619
@@ -615,13 +615,19 @@
    "poupadas": 0
   },
   "MoviOdds": {
-   "ok": 6,
+   "ok": 7,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
   },
   "MoviOdds (cantos)": {
    "ok": 110,
+   "recusas": 0,
+   "falhas": 0,
+   "poupadas": 0
+  },
+  "The Odds API (NBA)": {
+   "ok": 2,
    "recusas": 0,
    "falhas": 0,
    "poupadas": 0
