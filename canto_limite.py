@@ -402,7 +402,7 @@ def rodar(cfg, fotos, momento):
                 print(f"canto limite, aviso antes da odd: {type(ex).__name__} {ex}", flush=True)
         if a and a["boa"]:
             import cantos_movi
-            dela = cantos_movi.contagem(cfg, v["jogo"])
+            dela = cantos_movi.confirmar(cfg, v["jogo"], sum(v["cantos"]), (a["evento_id"], a["tempo"]))
             if dela is not None:
                 a["cantos_movi"] = dela
                 if dela < sum(v["cantos"]):        # o nosso último canto pode não existir: só anota e olha de novo na próxima volta

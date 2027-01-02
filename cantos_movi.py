@@ -30,6 +30,7 @@ MARCAS = ("(W)", "Women", "U19", "U20", "U21", "U23", "II", "Reserves")      # f
 _EST = {"t": -1e9, "ate": 0.0, "fio": None}
 PRAZO_ALERTA, SERVE, VELHA = 3, 10, 90              # segundos: o alerta espera no máximo isto; a resposta serve aos outros alertas da volta; idade máxima da contagem dela
 _ALERTA = [-1e9, None]
+_INSISTIU = set()
 
 
 def na_janela(per, minuto, corre):
@@ -117,14 +118,14 @@ def rodar(cfg, eventos, liga_de, historico):
         return False
 
 
-def contagem(cfg, jogo):
+def contagem(cfg, jogo, nova=False):
     """Quantos cantos a MoviOdds conta AGORA neste jogo ("Casa x Fora"), ou None (sem chave, cota, jogo, resposta ou contagem nova). Chamada só quando um canto limite vai alertar.
     Usuário, 02/01/2027: "tem que ajustar isso" (Dundee x Dundee Utd: alertamos Over 9.5 com 9 cantos na nossa fonte e 8 nela; Sofascore e Resultados fecharam em 9).
     Em 436 leituras de 26 jogos ela estava à frente de nós em 81 e atrás em 12: quando conta MENOS, o nosso canto é suspeito."""
     try:
         if not cfg.get("canto_confere_movi", False) or not movi._chave() or time.monotonic() < _EST["ate"]:
             return None
-        if time.monotonic() - _ALERTA[0] > SERVE:
+        if nova or time.monotonic() - _ALERTA[0] > SERVE:
             _ALERTA[:] = [time.monotonic(), None]
             if not movi.gastar_futebol():
                 return None
@@ -140,6 +141,21 @@ def contagem(cfg, jogo):
             _EST["ate"] = time.monotonic() + 1800
         print(f"{NOME}, conferência do alerta: {type(ex).__name__}", flush=True)
         return None
+
+
+def confirmar(cfg, jogo, nossos, chave):
+    """contagem() com pressa (usuário, 02/01/2027: "essa confirmação tem que ser rápida"): ela responde em 1,3 s, mas a volta seguinte do monitor só vem em uns 53 s.
+    Se ela ainda conta menos, pergunta de novo em 4 e em 8 s, uma vez por jogo e tempo; depois disso, uma vez por volta."""
+    n = contagem(cfg, jogo)
+    if n is not None and n < nossos and chave not in _INSISTIU:
+        _INSISTIU.add(chave)
+        for _ in range(2):
+            time.sleep(4)
+            outra = contagem(cfg, jogo, nova=True)
+            n = n if outra is None else outra
+            if n >= nossos:
+                break
+    return n
 
 
 def resumo():

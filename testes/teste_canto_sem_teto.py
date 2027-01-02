@@ -51,15 +51,26 @@ class SemTeto(unittest.TestCase):
                 mock.patch.object(cl, "favorito", lambda v: None), mock.patch.object(cl, "contexto_jogo", lambda *a: []):
             for dela, saem in ((8, 0), (8, 0), (9, 1), (9, 0)):
                 cl.FILA.clear()
-                with mock.patch.object(cantos_movi, "contagem", lambda c, j: dela):
+                with mock.patch.object(cantos_movi, "confirmar", lambda c, j, n, k: dela):
                     cl.rodar(CFG, [(v, {"x": 1})], lambda i: None)
                 self.assertEqual(len(cl.alertas(CFG, aovivo._msg)), saem)
             self.assertEqual([(x["boa"], x["cantos_movi"]) for x in plan], [(False, 8), (True, 9)])
             for dela in (None, 10):
                 plan.clear()
-                with mock.patch.object(cantos_movi, "contagem", lambda c, j: dela):
+                with mock.patch.object(cantos_movi, "confirmar", lambda c, j, n, k: dela):
                     cl.rodar(CFG, [(v, {"x": 1})], lambda i: None)
                 self.assertTrue(plan[0]["boa"])
+
+    def test_confirma_em_segundos(self):
+        """Ela ainda conta menos: pergunta de novo em 4 e 8 s, uma vez por jogo; confirmou, sai na hora."""
+        for seq, quer, esperas in (([9], 9, 0), ([8, 9], 9, 1), ([8, 8, 9], 9, 2), ([8, 8, 8], 8, 2), ([8, None, None], 8, 2), ([None], None, 0)):
+            cantos_movi._INSISTIU.clear()
+            with mock.patch.object(cantos_movi, "contagem", mock.Mock(side_effect=seq)), mock.patch.object(cantos_movi.time, "sleep") as dorme:
+                self.assertEqual(cantos_movi.confirmar(CFG, "A x B", 9, ("k7", "FT")), quer)
+                self.assertEqual(dorme.call_count, esperas)
+        with mock.patch.object(cantos_movi, "contagem", mock.Mock(side_effect=[8])), mock.patch.object(cantos_movi.time, "sleep") as dorme:
+            cantos_movi._INSISTIU.add(("k7", "FT"))
+            self.assertEqual((cantos_movi.confirmar(CFG, "A x B", 9, ("k7", "FT")), dorme.call_count), (8, 0))
 
     def test_contagem_da_outra_fonte(self):
         agora = datetime.now(timezone.utc)
