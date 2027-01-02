@@ -150,15 +150,24 @@
  },
  "2027-01-02": {
   "chave grátis": {
-   "lidas": 361,
+   "lidas": 367,
    "leria": {
     "primeira leitura": 7,
     "minuto do canto limite": 84,
-    "segurança (1 por minuto)": 100,
+    "segurança (1 por minuto)": 102,
     "gol ou vermelho": 12
    },
-   "alertas": 1,
-   "em risco": []
+   "alertas": 2,
+   "em risco": [
+    {
+     "jogo": "Fiorentina x Lazio",
+     "tipo": "Gols 1º tempo",
+     "selecao": "Over 2.5",
+     "odd": 1.615,
+     "minuto": 24,
+     "detectada": "2027-01-02T14:25:20.008391+00:00"
+    }
+   ]
   }
  }
 }
