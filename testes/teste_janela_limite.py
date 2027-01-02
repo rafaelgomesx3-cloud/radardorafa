@@ -108,8 +108,24 @@ class Janela(unittest.TestCase):
         for minuto in (70, 75, 80):
             self.assertEqual([len(r(o, minuto=minuto)) for o in (1.69, 1.70)], [0, 1], minuto)
         self.assertIn("mín 1.7", "\n".join(a for a, _ in r(1.75, minuto=78)[0][1]))
-        self.assertEqual(r(1.70, mom=FORTE, placar=(1, 0), minuto=78), [])                     # favorito ganhando: a que sobe
+        self.assertEqual(r(1.70, mom=FORTE, placar=(1, 0), minuto=78), [])                     # favorito ganhando: a que sobe, com os gols da liga
         self.assertEqual(r(1.70, mom=FORTE, odds=(2.4, 3.0), minuto=78), [])                   # sem favorito: a que sobe
+
+    def test_liverpool_e_arsenal(self):
+        """Odds e minutos gravados em 02/01/2027: os dois tinham de alertar; o mesmo jogo sem favorito segue com a mínima de antes."""
+        def r(linha, odd, under, o25, **k):
+            self.K["gols"][linha], s = {"Over": odd, "Under": under}, []
+            def f(c, d, fav, a):
+                fav["x"]["over25"] = o25
+                aovivo._janela_limite(c, d, fav, a, s)
+            self.rodar(cfg=REAL, mom=FORTE, f=f, **k)
+            return len(s)
+        arsenal = dict(linha=1.5, odd=1.55, under=2.375, o25=.6636, minuto=70, placar=(1, 0))
+        liverpool = dict(linha=2.5, odd=1.615, under=2.3, o25=.7343, minuto=78, placar=(1, 1))
+        for j, fav in ((arsenal, (1.193, 12.3)), (liverpool, (1.26, 10.59))):
+            self.assertEqual(r(**j, odds=fav), 1)
+            self.assertEqual(r(**j, odds=(2.4, 3.0)), 0)
+            self.assertEqual(r(**j, odds=fav, liga="Liga Saudita") if j is arsenal else 0, 0)   # liga sem ajuste: a de antes
 
     def test_um_por_tempo(self):
         av = []

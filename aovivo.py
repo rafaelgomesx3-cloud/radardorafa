@@ -1791,6 +1791,17 @@ def _minima_fav(cfg, mom, atras, lado, igual, gc, gf):
     return cfg.get("limite_fav_odd_minima") if favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf) else None
 
 
+def _ajuste_fav(cfg, liga, lado, igual, atras, gc, gf):
+    """(gols do campeonato, folga da mínima) do over limite do 2º tempo (usuário, 02/01/2027, depois de Liverpool 1x1 e Arsenal 1x0: "tinha que alertar os dois jogos";
+    "cada campeonato a odd tem um valor"). Favorito ganhando: a mínima usa os gols do campeonato. Favorito empatando: isso e folga de 22%. Perdendo (mínima fixa) e
+    sem favorito: como antes. Em jogos com odd real (nba-calibragem/arsenal.py; bet365/Unibet/Pinnacle): ganhando 20/11/41 ap, -3,0/+0,8/-1,0 un (antes 13/7/30,
+    -0,8/-0,5/-3,0); empatando 43/42/59 ap, +0,3/+2,5/+2,0 (antes 8/4/13, -3,1/-0,6/-2,6): perto do empate, lucro não provado."""
+    folga = cfg.get("janela_folga", 0.12)
+    if not cfg.get("limite_fav_liga", False) or not lado or igual or atras == lado:
+        return 1, folga
+    return gols_da_liga(cfg, liga), cfg.get("limite_fav_empate_folga", folga) if gc == gf else folga
+
+
 def _janela_limite(cfg, d, fav, avisados, saida=None):
     """Aviso de JANELA de over limite (aprovado pelo usuário em 28/12/2026: é o mercado preferido dele, e a odd de valor quase não aparece na hora).
     O jogo está na faixa (15-33' ou 70-80') com pressão ou contexto: sai a odd mínima, sem valor confirmado; a pessoa espera o preço. Só no modelo de 30/12.
@@ -1838,7 +1849,8 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
         if not forte and not comum and not favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf):
             continue
         linha = gc + gf + 0.5
-        chance = lambda m: favorito_atras_preco(cfg, chance_1t(m, o25) if t1 else chance_mais(1, m, o25), atras, lado, igual)
+        fator, folga = (1, cfg.get("janela_folga", 0.12)) if t1 or not metodo else _ajuste_fav(cfg, liga, lado, igual, atras, gc, gf)
+        chance = lambda m: favorito_atras_preco(cfg, chance_1t(m, o25) if t1 else chance_mais(1, m, o25, fator=fator), atras, lado, igual)
         p = chance(minuto)
         minima = max(cfg.get("aovivo_odd_minima", 1.5), odd_de_entrada(p, cfg.get("odd_propria_ev", 0.03)))
         reg = _linha(cfg, e, liga, "Over limite", merc, f"Over {linha:g}", minima, p, 0.03, minuto, gc, gf, mom)
@@ -1848,7 +1860,7 @@ def _janela_limite(cfg, d, fav, avisados, saida=None):
         _contexto_over(reg, extra, casa, fora, atras, lado, igual)
         camp = prioridade.campeonato_over(reg)
         agora = (kambi_totais_ao_vivo(ev["id"]).get("gols_1t" if t1 else "gols") or {}).get(linha) or {}
-        lida, folga = agora.get("Over", 0), cfg.get("janela_folga", 0.12)
+        lida = agora.get("Over", 0)
         fixa = None if t1 or not metodo else _minima_fav(cfg, mom, atras, lado, igual, gc, gf)
         if lida and not (fixa or minima * (1 - folga)) <= lida <= minima * (1 + folga):
             continue                       # longe da mínima (ou alta demais: preço velho); olha de novo na próxima volta
@@ -1979,8 +1991,8 @@ def _anotar_gols(cfg, d, fav, avisados):
             o25 = o25 if o25 and 0 < o25 < 1 else None
             lado, _, igual = lado_favorito(cfg, pre, gc, gf, SPORT.get(liga, ""), casa, fora) if pre else (None, None, False)
             atras = "casa" if gc < gf else "fora" if gf < gc else None
-            p = favorito_atras_preco(cfg, chance_mais(1, minuto, o25), atras, lado, igual) if o25 else None
-            piso, folga = cfg.get("aovivo_odd_minima", 1.5), cfg.get("janela_folga", 0.12)
+            fator, folga = _ajuste_fav(cfg, liga, lado, igual, atras, gc, gf)
+            p, piso = favorito_atras_preco(cfg, chance_mais(1, minuto, o25, fator=fator), atras, lado, igual) if o25 else None, cfg.get("aovivo_odd_minima", 1.5)
             minima = max(piso, odd_de_entrada(p, cfg.get("odd_propria_ev", 0.03))) if p else None
             fixa = _minima_fav(cfg, mom, atras, lado, igual, gc, gf)
             menor = (fixa or round(max(piso, minima * (1 - folga)), 3)) if minima else None
