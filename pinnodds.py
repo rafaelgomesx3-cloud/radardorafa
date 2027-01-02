@@ -20,7 +20,6 @@ import threading
 import time
 import urllib.request
 from datetime import datetime
-from statistics import NormalDist
 
 import coletor
 import fluxo
@@ -175,14 +174,14 @@ def _centros(js, casa, fora, dec):
     j = _achar(js or [], casa, fora)
     if not j:
         return None
-    centro = lambda c, merc: c[0] + odd_propria.margem(merc, 4 * dec / nba_creditos.TOT) * NormalDist().inv_cdf((1 / c[1]) / (1 / c[1] + 1 / c[2]))
+    centro = lambda c, merc: odd_propria.centro(merc, *c, 4 * dec / nba_creditos.TOT)
     cs = [j[1].get(k) for k in ("time_casa", "time_fora")]
     if all(cs):
         return tuple(centro(c, "time") for c in cs)
     t, h = j[1].get("totals"), j[1].get("spreads")
     if not t or not h:
         return None
-    t, h = centro(t, "total"), centro([-h[0], *h[1:]], "hcp")       # h = vantagem do mandante
+    t, h = centro(t, "total"), centro(h, "hcp")       # h = vantagem do mandante
     return (t + h) / 2, (t - h) / 2
 
 

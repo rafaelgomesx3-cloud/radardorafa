@@ -14,6 +14,7 @@ import math
 import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from statistics import NormalDist
 
 import linhas_nba
 
@@ -50,6 +51,11 @@ def chance_basquete(merc, centro, linha, quartos, el=False):
     centro += MAIS_EL[merc] if el else 0
     folga = centro - linha if merc != "hcp" else centro + linha
     return min(.97, max(.03, .5 + .5 * math.erf(folga / margem(merc, quartos, el) / math.sqrt(2))))
+
+
+def centro(merc, linha, a, b, quartos):
+    """O que a casa espera, pela linha e pelas duas odds dela sem a margem (o contrário de chance_basquete). hcp: linha = handicap do mandante; devolve a vantagem dele."""
+    return (-linha if merc == "hcp" else linha) + margem(merc, quartos) * NormalDist().inv_cdf((1 / a) / (1 / a + 1 / b))
 
 
 def mista(nossa, a, b, peso=.5):

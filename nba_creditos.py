@@ -12,6 +12,7 @@ com a odd mínima da nossa conta (10% de valor), em planilha própria (sem_preco
 Os créditos do mês são primeiro da NBA: a EuroLeague (el_vivo.py) para quando só resta a parte guardada aqui."""
 import calendar
 import math
+import statistics
 import time
 from datetime import datetime, timezone
 
@@ -26,6 +27,7 @@ import linha_pre
 import nba_perfil
 import odd_propria
 import projecao
+import linhas_nba
 import propline
 import sem_preco
 import turno
@@ -224,6 +226,22 @@ def _quando(dec):
     return f"Q{q} {int(falta)}:{int(falta % 1 * 60):02d}"
 
 
+POUCAS_CASAS, TORTA = 3, .12          # menos casas que isto: só com a Pinnacle confirmando; lado com chance mais longe de 50% que isto = não é a linha principal
+
+
+def pontos_pelas_casas(ofertas, dec):
+    """([pontos do mandante, do visitante] que as casas esperam, quantas casas): o do meio entre as casas, pelo total e handicap com as odds. 01/01/2027, Pistons Over 116.5: valia só a 1ª casa da
+    lista e só a linha, sem as odds. Nas gravações de 30/12 a 01/01, dos 36 aos 44 min, contra a Pinnacle: por uma casa o erro chegou a 8,8 pontos; pelo meio de 3 ou mais, 60 leituras, típico 0,6 e pior 2,0."""
+    q, cs = 4 * dec / TOT, []
+    for g in ofertas:
+        novas = {m: {l: o for l, o in g[m].items() if not propline.atrasada(g, m, l)} for m in ("totals", "spreads")}
+        t, h = linhas_nba._principal(novas["totals"], "over", "under"), linhas_nba._principal(novas["spreads"], "home", "away")
+        if t and h and all(min(a, b) > 1 and abs((1 / a) / (1 / a + 1 / b) - .5) <= TORTA for _, a, b in (t, h)):
+            t, h = odd_propria.centro("total", *t, q), odd_propria.centro("hcp", *h, q)
+            cs.append(((t + h) / 2, (t - h) / 2))
+    return [statistics.median(x) for x in zip(*cs)], len(cs)
+
+
 def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
     """A PropLine não diz de qual time é o total: a linha sai do total e do handicap da casa, e o alerta traz a odd mínima. Um por jogo (aovivo_nba._time_sem_preco)."""
     # espera o relógio parar, como o total e o handicap (usuário, 30/12/2026, Bulls Over 103.5 com o jogo correndo). Temporada, a linha ainda pagava a mínima 32 s depois:
@@ -232,15 +250,13 @@ def pontos_de_um_time(cfg, e, dec, pc, pf, pts, vale):
         return False
     import pinnodds
     casa, fora = e["homeName"], e["awayName"]
-    sair = lambda of, casas: aovivo_nba._time_sem_preco(cfg, e, NOME, SK, of, dec, pc, pf, pts, TOT, _quando(dec), sem_preco.enviar, casas,
-                                                         lambda: pinnodds.time_agora(cfg, e["id"], casa, fora, dec, not casas))
-    for _, g in el_vivo.precos(casa, fora, False, _ODDS, SK, "totals", NOME, None, vale) if vale and propline.ativa() else ():
-        novo = {m: {l: o for l, o in g[m].items() if not propline.atrasada(g, m, l)} for m in ("totals", "spreads")}
-        if novo["totals"] and novo["spreads"]:
-            of = {"totals": {l: {"Over": o["over"], "Under": o["under"]} for l, o in novo["totals"].items()}, "spreads": novo["spreads"]}
-            return sair(of, None)
+    sair = lambda casas, bastam: aovivo_nba._time_sem_preco(cfg, e, NOME, SK, None, dec, pc, pf, pts, TOT, _quando(dec), sem_preco.enviar, casas,
+                                                             lambda: pinnodds.time_agora(cfg, e["id"], casa, fora, dec, bastam))
+    delas, n = pontos_pelas_casas([g for _, g in el_vivo.precos(casa, fora, False, _ODDS, SK, "totals", NOME, None, vale)] if vale and propline.ativa() else [], dec)
+    if n:
+        return sair(delas, n >= POUCAS_CASAS)
     dela = pinnodds.time_antes(casa, fora, dec) if cfg.get("pinn_time", False) else None      # sem a PropLine, a própria Pinnacle acha o candidato
-    return sair(None, dela) if dela else False
+    return sair(dela, False) if dela else False
 
 
 def sem_odd(cfg, e, dec, pc, pf, pts, vez="fim", hcp=True):

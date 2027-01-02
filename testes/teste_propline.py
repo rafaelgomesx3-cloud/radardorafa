@@ -319,8 +319,8 @@ class ComChave(base.Vivo):
             self.joga(20, 50, 46)
             f.assert_not_called()                                              # só dos 24 aos 44
             self.joga(38, 90, 88)
-        of = f.call_args[0][4]
-        self.assertEqual((list(of["totals"]), list(of["spreads"]), sorted(of["totals"][224.5])), ([224.5], [-2.5], ["Over", "Under"]))
+        for x, quer in zip(f.call_args[0][12], (113.5, 111)):                 # total 224,5 e -2,5, odds iguais
+            self.assertAlmostEqual(x, quer)
 
     def test_linha_de_antes_do_jogo(self):
         ini = datetime.now(timezone.utc) + timedelta(minutes=15)
