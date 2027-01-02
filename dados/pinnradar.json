@@ -1,6 +1,6 @@
 {
  "dia": "2027-01-02",
- "n": 1,
+ "n": 2,
  "alertas": {
   "k1556756|gols_time|Kilmarnock Under 0.5": {
    "registrada": "2027-01-02T09:05:38.049576+00:00",
@@ -60,6 +60,46 @@
    "justa_agora": 1.719,
    "ev_agora": -0.0284,
    "min": 5,
+   "estimado": false
+  },
+  "k1603119|spreads|Al-Faisaly FC -1.5": {
+   "registrada": "2027-01-02T10:21:35.721485+00:00",
+   "vezes": 1,
+   "odd": 4.5,
+   "justa_alerta": 3.933,
+   "justa_agora": 5.216,
+   "ev_agora": -0.1373,
+   "min": 0,
+   "estimado": true
+  },
+  "k1603119|spreads_1t|Al Riyadh +0": {
+   "registrada": "2027-01-02T10:21:35.721485+00:00",
+   "vezes": 1,
+   "odd": 2.38,
+   "justa_alerta": 2.171,
+   "justa_agora": 2.185,
+   "ev_agora": 0.0893,
+   "min": 0,
+   "estimado": false
+  },
+  "k1550255|escanteios|Under 9.5": {
+   "registrada": "2027-01-02T10:21:35.721485+00:00",
+   "vezes": 1,
+   "odd": 1.9,
+   "justa_alerta": 1.786,
+   "justa_agora": 1.859,
+   "ev_agora": 0.0218,
+   "min": 0,
+   "estimado": false
+  },
+  "k1603119|spreads_1t|Al Riyadh +0.25": {
+   "registrada": "2027-01-02T10:21:35.721485+00:00",
+   "vezes": 1,
+   "odd": 1.72,
+   "justa_alerta": 1.659,
+   "justa_agora": 1.663,
+   "ev_agora": 0.0346,
+   "min": 0,
    "estimado": false
   }
  }
