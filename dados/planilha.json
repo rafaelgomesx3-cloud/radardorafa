@@ -5426,7 +5426,10 @@
   "stake_kelly": 103.02,
   "stake_pct": 0.0101,
   "extra": false,
-  "fech_velho": true
+  "odd_fech": 4.892,
+  "clv": -0.0801,
+  "fech_min_antes": 2,
+  "clv_estimado": true
  },
  {
   "evento_id": "k1603119",
@@ -5467,7 +5470,10 @@
   "stake_kelly": 101.44,
   "stake_pct": 0.0099,
   "extra": false,
-  "fech_velho": true
+  "odd_fech": 2.258,
+  "clv": 0.054,
+  "fech_min_antes": 2,
+  "clv_estimado": false
  },
  {
   "evento_id": "k1550255",
@@ -5546,6 +5552,9 @@
   "stake_kelly": 100.13,
   "stake_pct": 0.0098,
   "extra": true,
-  "fech_velho": true
+  "odd_fech": 1.697,
+  "clv": 0.0136,
+  "fech_min_antes": 2,
+  "clv_estimado": false
  }
 ]
