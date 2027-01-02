@@ -1785,9 +1785,9 @@ def odd_de_entrada(p, minimo=.03, margem=1.08):
 
 
 def _minima_fav(cfg, mom, atras, lado, igual, gc, gf):
-    """Odd mínima fixa do over limite do 2º tempo com o favorito perdendo (usuário, 02/01/2027: 1,61), no lugar da que sobe por minuto; None nos outros jogos.
-    Em 725 jogos, odd real (nba-calibragem/limite161.py): favorito perdendo bet365 61 ap -0,8 un, Unibet 72 +0,2, Pinnacle 77 +3,9; nos outros jogos a fixa
-    perderia 22 a 28 un, e por isso ficam com a de antes."""
+    """Odd mínima fixa do over limite do 2º tempo com o favorito perdendo (usuário, 02/01/2027: 1,61 e, no mesmo dia, 1,70), no lugar da que sobe por minuto; None nos outros jogos.
+    Em 725 jogos, odd real (nba-calibragem/qual_odd.py): a 1,70, bet365 52 ap +1,3 un, Unibet 66 +4,7, Pinnacle 75 +7,7; a 1,61, -0,8, +1,2 e +5,6. Nos outros jogos a 1,61 fixa
+    perderia 23 a 30 un, e por isso ficam com a de antes."""
     return cfg.get("limite_fav_odd_minima") if favorito_atras_ok(cfg, mom, atras, lado, igual, gc, gf) else None
 
 
