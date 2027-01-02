@@ -108,7 +108,7 @@ class Janela(unittest.TestCase):
         for minuto in (70, 75, 80):
             self.assertEqual([len(r(o, minuto=minuto)) for o in (1.69, 1.70)], [0, 1], minuto)
         self.assertIn("mín 1.7", "\n".join(a for a, _ in r(1.75, minuto=78)[0][1]))
-        self.assertEqual(r(1.70, mom=FORTE, placar=(1, 0), minuto=78), [])                     # favorito ganhando: a que sobe, com os gols da liga
+        self.assertEqual(r(1.70, mom=FORTE, placar=(1, 0), minuto=78), [])                     # favorito ganhando: a que sobe
         self.assertEqual(r(1.70, mom=FORTE, odds=(2.4, 3.0), minuto=78), [])                   # sem favorito: a que sobe
 
     def test_liverpool_e_arsenal(self):
@@ -125,7 +125,7 @@ class Janela(unittest.TestCase):
         for j, fav in ((arsenal, (1.193, 12.3)), (liverpool, (1.26, 10.59))):
             self.assertEqual(r(**j, odds=fav), 1)
             self.assertEqual(r(**j, odds=(2.4, 3.0)), 0)
-            self.assertEqual(r(**j, odds=fav, liga="Liga Saudita") if j is arsenal else 0, 0)   # liga sem ajuste: a de antes
+            self.assertEqual(r(**dict(j, odd=j["odd"] - .05), odds=fav), 0)                     # 5 centavos a menos: não sai
 
     def test_o_metodo_vem_primeiro(self):
         """Usuário, 02/01/2027: "jamais esquecer o método". Times e campeonato só mudam a odd mínima: fora do método nada sai, nem com a odd boa."""
