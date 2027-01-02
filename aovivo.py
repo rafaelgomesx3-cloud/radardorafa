@@ -1177,6 +1177,7 @@ def checar(cfg, fav, avisados):
         _janela_limite(cfg, d, fav, reais[0], reais[1])  # por último: quem já teve alerta com valor não repete
     except Exception as ex:
         print(f"sem a Pinnacle: {type(ex).__name__} {ex}", flush=True)
+    _guardar_teste_valor(reais[0])
     _anotar_gols(cfg, d, fav, reais[0])
     barradas.FILA += [x[0] for x in sombra[1]]
     barradas.CANDS += [x for x in sombra[1] if x[0]["tipo"] != linha_baixa.TIPO]  # a Pinnacle não tem essa linha: não gasta crédito
@@ -1388,6 +1389,55 @@ def gols_recentes(eid, minuto, gols, janela=15):
 
 
 SO_NOSSA = "valor só pela nossa conta, sem a odd da casa concordar"
+FRENTE_TESTE = "over à frente com valor de 0 a 3% (teste)"
+LIMITE_TESTE = "over limite com valor de 0 a 3%, sem alerta (teste)"
+_TESTE_VALOR = []   # over limite a anotar no fim da volta, se nenhuma regra alertou
+
+
+def _teste_valor(cfg, e, liga, casos, minuto, gc, gf, o25, mom, avisados):
+    """TESTE SILENCIOSO (ok do usuário, 02/01/2027: "pode programar e publicar o teste silencioso"; "faça o mesmo com o over limite dentro da regra dos 70 a 80
+    minutos"). Dentro dos critérios de sempre, com valor de 0% até o mínimo do alerta na nossa conta junto com a da casa:
+    over à frente: mais 2 gols, 46 a 65' (é o que ele chama de "over 1.5"). Com 3%+ quase nada passa: 3, 6 e 26 apostas em 746 jogos; com 0%+, 10, 39 e 111
+    (backtest/over_frente_campeonato.py). over limite: mais 1 gol, 70 a 80'. O alerta pelo método (_janela_limite) já aceita essa faixa: anota só o que ele deixou passar.
+    SÓ ANOTA nas quase entradas, uma vez por placar: nenhum alerta muda, nenhuma consulta nova (a odd é a que as regras leem nesta volta). Desligar: "teste_valor_0_3": false."""
+    if not cfg.get("teste_valor_0_3", False):
+        return
+    if cfg.get("over15_espera_ate", 46) <= minuto <= cfg.get("over15_minuto_max", 65):
+        gols = 2
+    elif cfg.get("quente_minuto_max", 70) <= minuto <= cfg.get("limite_minuto_max", 80):
+        gols = 1
+    else:
+        return
+    linha = gc + gf + gols - 0.5
+    caso = next((c for c in casos if c[2] == linha), None)
+    if not caso or (gols == 2 and linha == 1.5 and not cfg.get("over15_zero_a_zero", False)):
+        return
+    k = kambi_totais_ao_vivo(e["event"]["id"])["gols"].get(linha) or {}
+    if len(k) != 2 or not cfg.get("aovivo_odd_minima", 1.5) <= k["Over"] <= cfg.get("odd_maxima", 3.5):
+        return
+    propria = chance_mais(gols, minuto, o25)
+    if gols == 1:                               # mesma conta do alerta: favorito perdendo tem preço próprio
+        atras = "casa" if gc < gf else "fora" if gf < gc else None
+        propria = favorito_atras_preco(cfg, propria, atras, *caso[4])
+    p = odd_propria.mista(propria, k["Over"], k["Under"])
+    valor = p * k["Over"] - 1
+    if not 0 <= valor < cfg.get("odd_propria_ev", 0.03):
+        return
+    reg = _linha(cfg, e, liga, caso[0], "totals", f"Over {linha:g}", k["Over"], p, valor, minuto, gc, gf, mom)
+    reg.update(idade_justa=None, over25_pre=o25, chance_propria=round(propria, 4), odd_under=k["Under"])
+    chave = f"{e['event']['id']}|gols|Over|{gc}-{gf}"
+    if gols == 2:
+        quase(avisados, f"{chave}|frente_teste", reg, FRENTE_TESTE)
+    else:
+        _TESTE_VALOR.append((chave, reg))
+
+
+def _guardar_teste_valor(avisados):
+    """Fim da volta: anota os over limites de 0 a 3% que nenhuma regra alertou."""
+    while _TESTE_VALOR:
+        chave, reg = _TESTE_VALOR.pop(0)
+        if chave not in avisados:
+            quase(avisados, f"{chave}|limite_teste", reg, LIMITE_TESTE)
 
 
 def _sem_pinnacle(cfg, d, fav, pin, avisados):
@@ -1450,6 +1500,10 @@ def _sem_pinnacle(cfg, d, fav, pin, avisados):
             casos += [("Gols", _motivo_mom(mom, "Over"), gols + x, bool(lado and not igual and atras in (None, lado))) for x in (0.5, 1.5)]
         if not casos:
             continue
+        try:
+            _teste_valor(cfg, e, liga, [(*c, (lado, igual)) for c in casos], minuto, gc, gf, o25, mom, avisados)
+        except Exception as ex:             # um teste nunca derruba os alertas
+            print(f"teste de valor de 0 a 3%: {type(ex).__name__}", flush=True)
         g1 = no_gol_1t(ev["id"])
         for i, (tipo, motivo, linha, fav_sem_vencer) in enumerate(casos):
             # modelo de 30/12 (pedido do usuário, 28/12/2026): todo Over precisa de valor na nossa conta junto com a odd da casa. Só pela nossa, perdeu nas

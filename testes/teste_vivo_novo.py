@@ -104,6 +104,45 @@ class Vivo(unittest.TestCase):
                     self.assertEqual([(a["selecao"], a["odd_propria"]) for a, _ in al], [("Over 1.5", True)])
                     self.assertGreaterEqual(al[0][0]["ev"], .03)
 
+    def _valor(self, alvo, gols, minuto, placar=(1, 1), under=1.8, cfg=None, forca=(10, 7), no_gol=(4, 3)):
+        """Uma volta com a odd de mais `gols` que dá o valor `alvo`; devolve (alertas, anotações do teste)."""
+        p, q = aovivo.chance_mais(gols, minuto, .58), []
+        o = min((abs(aovivo.odd_propria.mista(p, x / 100, under) * x / 100 - 1 - alvo), x / 100) for x in range(150, 351))[1]
+        aovivo.HIST.clear()
+        aovivo._GOLS_VISTOS.clear()       # "jogo louco" de outro teste
+        self.avisados = []
+        self.jogo(minuto - 10, gols=placar)
+        self.volta()
+        self.jogo(minuto, gols=placar, chutes=forca, no_gol=no_gol)
+        self.odds = [odd("Over/Under Line", sum(placar) + gols - .5, o, under)]
+        with mock.patch.object(aovivo, "quase", lambda av, ch, l, m: q.append((l["selecao"], m, round(l["ev"], 2)))), mock.patch.dict(CFG, cfg or {}):
+            al = [a["selecao"] for a, _ in self.volta()]
+        return al, [x[:2] for x in q if "(teste)" in x[1] and "0 a 3%" in x[1]]
+
+    def test_over_a_frente_de_0_a_3_so_anota(self):
+        """Teste silencioso (usuário, 02/01/2027): mais 2 gols, 46 a 65', valor de 0 a 3%: anota e não alerta."""
+        sim = [("Over 3.5", aovivo.FRENTE_TESTE)]
+        self.assertEqual(self._valor(.015, 2, 56), ([], sim))
+        self.assertEqual(self._valor(-.02, 2, 56), ([], []))
+        self.assertEqual(self._valor(.05, 2, 56), (["Over 3.5"], []))                                   # 3%+: o alerta de sempre
+        self.assertEqual(self._valor(.015, 2, 56, cfg={"teste_valor_0_3": False}), ([], []))
+        self.assertEqual(self._valor(.015, 2, 56, forca=(5, 4), no_gol=(2, 1)), ([], []))                               # sem pressão: fora dos critérios
+        self.assertEqual(self._valor(.015, 2, 67, under=1.3)[1], [])                                     # depois dos 65'
+        self.assertEqual(self._valor(.015, 2, 56, placar=(0, 0))[1], [])                                 # 0 x 0 segue barrado
+
+    def test_over_limite_de_0_a_3_anota_so_sem_alerta(self):
+        """Mesmo teste no over limite, 70 a 80': o alerta pelo método já aceita essa faixa; o que ele manda não é anotado de novo."""
+        sem = {"over_limite_metodo": False}
+        self.assertEqual(self._valor(.015, 1, 74), (["Over 2.5"], []))
+        self.assertEqual(self._valor(.015, 1, 74, cfg=sem), ([], [("Over 2.5", aovivo.LIMITE_TESTE)]))
+        self.assertEqual(self._valor(-.02, 1, 74, cfg=sem), ([], []))
+        self.assertEqual(self._valor(.015, 1, 68, cfg=sem)[1], [])
+        self.assertEqual(aovivo._TESTE_VALOR, [])
+
+    def test_erro_no_teste_nao_derruba_o_alerta(self):
+        with mock.patch.object(aovivo, "_teste_valor", side_effect=ValueError):
+            self.assertEqual(self._valor(.05, 2, 56)[0], ["Over 3.5"])
+
     def test_limite_do_primeiro_tempo(self):
         """A odd do 1º tempo vem do API-Football e precisa concordar com a nossa conta."""
         p, q = aovivo.chance_1t(25, .58), []
