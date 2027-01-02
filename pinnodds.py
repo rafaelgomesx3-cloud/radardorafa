@@ -169,14 +169,21 @@ def opinar(cfg, linha):
 
 
 def _centros(js, casa, fora, dec):
-    """(pontos do mandante, do visitante) que a Pinnacle espera no fim, sem a margem dela, ou None."""
+    """(pontos do mandante, do visitante) que a Pinnacle espera no fim, sem a margem dela, ou None. No fim do jogo ela fecha os pontos de um time e deixa o total e o
+    handicap: a linha sai deles (Pistons x Magic, 01/01/2027: a estimada pela outra fonte dizia ~116,7, a Pinnacle ~119,5, e o Over 116.5 pagava 1,28 com mínima de 1,68)."""
     import odd_propria
     j = _achar(js or [], casa, fora)
-    cs = [j[1].get(k) for k in ("time_casa", "time_fora")] if j else [None]
-    if not all(cs):
+    if not j:
         return None
-    m = odd_propria.margem("time", 4 * dec / nba_creditos.TOT)
-    return tuple(l + m * NormalDist().inv_cdf((1 / a) / (1 / a + 1 / b)) for l, a, b in cs)
+    centro = lambda c, merc: c[0] + odd_propria.margem(merc, 4 * dec / nba_creditos.TOT) * NormalDist().inv_cdf((1 / c[1]) / (1 / c[1] + 1 / c[2]))
+    cs = [j[1].get(k) for k in ("time_casa", "time_fora")]
+    if all(cs):
+        return tuple(centro(c, "time") for c in cs)
+    t, h = j[1].get("totals"), j[1].get("spreads")
+    if not t or not h:
+        return None
+    t, h = centro(t, "total"), centro([-h[0], *h[1:]], "hcp")       # h = vantagem do mandante
+    return (t + h) / 2, (t - h) / 2
 
 
 def time_antes(casa, fora, dec):

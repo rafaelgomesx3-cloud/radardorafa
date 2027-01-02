@@ -138,6 +138,18 @@ class Pinn(unittest.TestCase):
         self.volta()
         self.assertEqual({r["merc"]: [r["linha"], r["odds"]] for r in self.regs if r["merc"].startswith("time")}, {"time_casa": [125.5, [1.9, 1.83]], "time_fora": [110.5, [1.9, 1.83]]})
 
+    def test_time_fechado_sai_do_total_e_do_handicap(self):
+        """Pistons x Magic, 01/01/2027, faltando 6:00: as odds de verdade da Pinnacle, já sem os pontos de um time."""
+        jogo = lambda **m: [({"home": "Detroit Pistons", "away": "Orlando Magic"}, m, 0)]
+        conta = lambda **m: p._centros(jogo(**m), "Detroit Pistons", "Orlando Magic", 42)
+        t, h = [227.5, 1.819, 1.917], [-11.5, 1.909, 1.833]
+        casa, fora = conta(totals=t, spreads=h)
+        self.assertAlmostEqual(casa, 119.5, delta=.1)
+        self.assertAlmostEqual(fora, 108.2, delta=.1)
+        self.assertAlmostEqual(conta(totals=t, spreads=[11.5, 1.833, 1.909])[1], casa, places=6)            # o visitante na frente: o espelho
+        self.assertEqual((conta(totals=t), conta(spreads=h), conta()), (None, None, None))
+        self.assertAlmostEqual(conta(totals=t, spreads=h, time_casa=[118.5, 1.9, 1.9], time_fora=[109.5, 1.9, 1.9])[0], 118.5)      # havendo a linha dela, vale a linha
+
     def test_rodada_cheia_chega_ao_ultimo_jogo(self):
         """12 jogos em 7 horários, uma volta do monitor a cada 18 s, com e sem alertas: nenhum jogo fica sem leitura na reta final."""
         ini = datetime(2026, 12, 30, 0, 5, tzinfo=timezone.utc)
@@ -337,7 +349,9 @@ class Junto(Pinn):
             self.assertEqual((self.time(), self.lidas), ([], quer))
 
     def test_sem_resposta_vale_a_estimada(self):
-        for resp in (OSError("fora"), (quadro(), "fresh", "0"), (quadro(), "stale", None)):
+        so_total = quadro()
+        del so_total["events"][0]["periods"]["num_0"]["spreads"]
+        for resp in (OSError("fora"), (so_total, "fresh", "0"), (quadro(), "stale", None)):
             self.limpa()
             p._EST["ate"] = 0.0
             self.resp = resp
@@ -346,6 +360,11 @@ class Junto(Pinn):
                 self.limpa()
                 p._EST["ate"] = 0.0
                 self.assertEqual(self.time(of=False, casas=(116, 104)), [])                           # só com leitura antiga dela, sem a nova não sai
+
+    def test_linha_do_time_fechada_vale_o_total_e_o_handicap_dela(self):
+        self.limpa()
+        self.resp = (quadro(), "fresh", "0")                                                          # 246,5 e -10,5: ela espera 128,5; nós, 122; a estimada dizia 116
+        self.assertEqual((self.time(), self.lidas), ([], 1))
 
     def test_sem_a_propline_ela_acha_sozinha(self):
         self.limpa()
