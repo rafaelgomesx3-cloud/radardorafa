@@ -6489,5 +6489,70 @@
   "ev_pinnacle": null,
   "contexto_over": 2,
   "extra": false
+ },
+ {
+  "detectada": "2027-01-02T19:01:28.111163+00:00",
+  "inicio": "2027-01-02T17:30:00Z",
+  "esporte": "Futebol",
+  "liga": "La Liga",
+  "sport_key": "soccer_spain_la_liga",
+  "evento_id": "k1570511",
+  "jogo": "Real Sociedad x Osasuna",
+  "casa_time": "Real Sociedad",
+  "fora_time": "Osasuna",
+  "tipo": "Gols",
+  "mercado": "totals",
+  "selecao": "Over 2.5",
+  "casa": "bet365",
+  "odd": 1.615,
+  "odd_justa": 1.714,
+  "ev": -0.0575,
+  "stake": 50.0,
+  "stake_pct": 0.005,
+  "minuto": 71,
+  "placar_alerta": "1 x 1",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Real Sociedad: 0 chutes, 0 no gol, 0 escanteios | Osasuna: 2 chutes, 2 no gol, 2 escanteios",
+  "pressao": {
+   "chutes": 2.0,
+   "gol": 2.0,
+   "cantos": 2.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    36.6,
+    63.4
+   ],
+   "gol": [
+    0,
+    2.0
+   ],
+   "chutes": [
+    0,
+    2.0
+   ],
+   "posse_jogo": [
+    61.0,
+    39.0
+   ]
+  },
+  "limite_metodo": true,
+  "sem_pinnacle": true,
+  "ev_pinnacle": null,
+  "chance_propria": 0.5796,
+  "criterio": 2,
+  "pinn_vivo": {
+   "confirma": false,
+   "ev": -0.0494,
+   "justa": 1.699,
+   "over": 1.649,
+   "under": 2.33
+  },
+  "extra": false
  }
 ]
