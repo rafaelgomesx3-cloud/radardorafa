@@ -1,5 +1,5 @@
 """ESTATÍSTICAS DE CANTOS ao vivo pela MoviOdds (plano Lite), usuário, 31/12/2026: "pode programar no pc com o teto de 500 pro futebol", "sem prejudicar o basket?".
-SÓ ANOTA: nenhum alerta muda. Serve para comparar com a nossa fonte: quem vê o canto antes e se os números batem. A odd de cantos NÃO vem neste plano.
+SÓ ANOTA, menos contagem(), que desde 02/01/2027 segura o canto limite quando ela conta menos cantos do que nós. Serve para comparar com a nossa fonte: quem vê o canto antes e se os números batem. A odd de cantos NÃO vem neste plano.
 
 Uma consulta traz TODOS os jogos ao vivo: cantos de cada time com o minuto, ataques, ataques perigosos, chutes e posse. Só com jogo das ligas do monitor. Usuário, 31/12/2026: "tem que ser inteligente, sem
 excessos": a cada PERTO segundos nos minutos da aposta de escanteio (38 a 44 e 83 a 89) e a cada ANTES nos que vêm antes (30 a 37 e 75 a 82), que o estudo de ataques perigosos -> canto
@@ -28,6 +28,8 @@ JANELA = {"FIRST_HALF": (30, 38, 44), "SECOND_HALF": (75, 83, 89)}      # começ
 CAMPOS = {"cantos": "corners", "ataques": "attacks", "perigosos": "dangerous_attacks", "chutes": "shots", "gol": "shots_on_target", "posse": "possession"}
 MARCAS = ("(W)", "Women", "U19", "U20", "U21", "U23", "II", "Reserves")      # feminino, base e time B só casam com o mesmo
 _EST = {"t": -1e9, "ate": 0.0, "fio": None}
+PRAZO_ALERTA, SERVE, VELHA = 3, 10, 90              # segundos: o alerta espera no máximo isto; a resposta serve aos outros alertas da volta; idade máxima da contagem dela
+_ALERTA = [-1e9, None]
 
 
 def na_janela(per, minuto, corre):
@@ -38,9 +40,9 @@ def na_janela(per, minuto, corre):
     return PERTO if minuto >= j[1] else ANTES
 
 
-def _abrir():
+def _abrir(prazo=PRAZO):
     req = urllib.request.Request(URL, headers={"X-API-Key": movi._chave(), "User-Agent": "python", "Accept-Encoding": "gzip"})
-    with urllib.request.urlopen(req, timeout=PRAZO) as r:
+    with urllib.request.urlopen(req, timeout=prazo) as r:
         b = r.read()
         return json.loads(gzip.decompress(b) if r.headers.get("Content-Encoding") == "gzip" else b)
 
@@ -113,6 +115,31 @@ def rodar(cfg, eventos, liga_de, historico):
     except Exception as ex:
         print(f"{NOME}: {type(ex).__name__}", flush=True)
         return False
+
+
+def contagem(cfg, jogo):
+    """Quantos cantos a MoviOdds conta AGORA neste jogo ("Casa x Fora"), ou None (sem chave, cota, jogo, resposta ou contagem nova). Chamada só quando um canto limite vai alertar.
+    Usuário, 02/01/2027: "tem que ajustar isso" (Dundee x Dundee Utd: alertamos Over 9.5 com 9 cantos na nossa fonte e 8 nela; Sofascore e Resultados fecharam em 9).
+    Em 436 leituras de 26 jogos ela estava à frente de nós em 81 e atrás em 12: quando conta MENOS, o nosso canto é suspeito."""
+    try:
+        if not cfg.get("canto_confere_movi", False) or not movi._chave() or time.monotonic() < _EST["ate"]:
+            return None
+        if time.monotonic() - _ALERTA[0] > SERVE:
+            _ALERTA[:] = [time.monotonic(), None]
+            if not movi.gastar_futebol():
+                return None
+            _ALERTA[1] = _abrir(PRAZO_ALERTA)
+        m = achar(_ALERTA[1] or {}, *jogo.split(" x ", 1))
+        n = numeros(m) if m else None
+        if not n or None in n["cantos"] or not n["lido"]:
+            return None
+        lido = datetime.fromisoformat(n["lido"][:19]).replace(tzinfo=timezone.utc)
+        return int(sum(n["cantos"])) if (datetime.now(timezone.utc) - lido).total_seconds() <= VELHA else None
+    except Exception as ex:                                            # a conferência nunca derruba o alerta
+        if getattr(ex, "code", None) in (401, 402, 403, 429):
+            _EST["ate"] = time.monotonic() + 1800
+        print(f"{NOME}, conferência do alerta: {type(ex).__name__}", flush=True)
+        return None
 
 
 def resumo():

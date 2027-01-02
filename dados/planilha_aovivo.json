@@ -6399,10 +6399,10 @@
   "stake_pct": 0.01,
   "idade_justa": null,
   "momento": "⏱️ acréscimo previsto: 5 min; 9 cantos até agora; quem perde por 1 pressiona; chance 73%; briga contra o rebaixamento; ⚠️ valor muito alto: confira a linha e a odd na casa antes de entrar",
-  "placar": "2 x 2 | escanteios: 10",
-  "resultado": "ganhou",
-  "lucro": 131.0,
-  "lucro_unidade": 1.31,
+  "placar": "2 x 2 | escanteios: 9",
+  "resultado": "perdeu",
+  "lucro": -100.0,
+  "lucro_unidade": -1.0,
   "odd_origem": "atraso",
   "odd_lida": 2.25,
   "ev_alto": true,
@@ -6429,7 +6429,8 @@
   },
   "odd_alta": "acréscimo do canto limite",
   "canto_e_gol": true,
-  "extra": false
+  "extra": false,
+  "correcao": "corrigido em 02/01/2027: o usuário viu 9 cantos no Sofascore e no Resultados; ESPN dizia 10, a nossa fonte 9 no apito"
  },
  {
   "detectada": "2027-01-02T14:25:20.008391+00:00",

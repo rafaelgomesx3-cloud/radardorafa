@@ -400,6 +400,16 @@ def rodar(cfg, fotos, momento):
                 avisar_antes(cfg, v, K, mom)
             except Exception as ex:
                 print(f"canto limite, aviso antes da odd: {type(ex).__name__} {ex}", flush=True)
+        if a and a["boa"]:
+            import cantos_movi
+            dela = cantos_movi.contagem(cfg, v["jogo"])
+            if dela is not None:
+                a["cantos_movi"] = dela
+                if dela < sum(v["cantos"]):        # o nosso último canto pode não existir: só anota e olha de novo na próxima volta
+                    a.update(boa=False, motivo_fora="outra fonte conta menos cantos")
+                    print(f"canto limite segurado: {a['jogo']} {a['minuto']}' temos {sum(v['cantos']):g} cantos, a outra fonte {dela}", flush=True)
+                    if any(x["evento_id"] == a["evento_id"] and x["tempo"] == a["tempo"] for x in plan):
+                        a = None                   # já anotada
         if a:
             try:
                 a["contexto"] = contexto_jogo(v, a["tempo"])

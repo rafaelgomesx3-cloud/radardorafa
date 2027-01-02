@@ -369,14 +369,15 @@
   "boa": true,
   "ev_alto": true,
   "placar_alerta": "2 x 1",
-  "resultado": "ganhou",
-  "lucro_unidade": 1.31,
+  "resultado": "perdeu",
+  "lucro_unidade": -1.0,
   "odd_origem": "atraso",
   "odd_lida": 2.25,
   "contexto": [
    "briga contra o rebaixamento"
   ],
   "alertada": true,
-  "cantos": 10
+  "cantos": 9,
+  "correcao": "corrigido em 02/01/2027: o usuário viu 9 cantos no Sofascore e no Resultados; ESPN dizia 10, a nossa fonte 9 no apito"
  }
 ]

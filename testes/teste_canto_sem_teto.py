@@ -2,12 +2,14 @@
 import json
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import aovivo  # noqa: E402
 import canto_limite as cl  # noqa: E402
+import cantos_movi  # noqa: E402
 
 CFG = json.loads((Path(__file__).resolve().parents[1] / "config.json").read_text(encoding="utf-8"))
 LIGA = next(iter(cl.SPORT))
@@ -39,6 +41,37 @@ class SemTeto(unittest.TestCase):
         self.assertTrue(self.avaliar("FT", 2.67, acr=4.0)["boa"])               # mínimo de 4 no fim (decisão do usuário, 31/12/2026)
         self.assertFalse(self.avaliar("FT", 2.67, acr=3.9)["boa"])              # acréscimo curto
         self.assertFalse(self.avaliar("FT", 2.67, canto_fim_sem_teto=False)["boa"])
+
+    def test_outra_fonte_com_menos_cantos_segura(self):
+        """Dundee x Dundee Utd, 02/01/2027: 9 cantos na nossa fonte e 8 na outra. Só anota; quando ela confirma, alerta. Sem resposta, alerta como antes."""
+        v, plan = {"id": 7, "jogo": "A x B", "cantos": [3, 6]}, []
+        boa = self.avaliar("FT", 2.67)
+        aval = lambda cfg, v, K, mom, p: None if any(x.get("boa") for x in p) else dict(boa)
+        with mock.patch.object(cl, "avaliar", aval), mock.patch.object(cl, "na_janela", lambda v: "FT"), mock.patch.object(cl, "ler", lambda: plan), mock.patch.object(cl, "_salvar", lambda p: None), \
+                mock.patch.object(cl, "favorito", lambda v: None), mock.patch.object(cl, "contexto_jogo", lambda *a: []):
+            for dela, saem in ((8, 0), (8, 0), (9, 1), (9, 0)):
+                cl.FILA.clear()
+                with mock.patch.object(cantos_movi, "contagem", lambda c, j: dela):
+                    cl.rodar(CFG, [(v, {"x": 1})], lambda i: None)
+                self.assertEqual(len(cl.alertas(CFG, aovivo._msg)), saem)
+            self.assertEqual([(x["boa"], x["cantos_movi"]) for x in plan], [(False, 8), (True, 9)])
+            for dela in (None, 10):
+                plan.clear()
+                with mock.patch.object(cantos_movi, "contagem", lambda c, j: dela):
+                    cl.rodar(CFG, [(v, {"x": 1})], lambda i: None)
+                self.assertTrue(plan[0]["boa"])
+
+    def test_contagem_da_outra_fonte(self):
+        agora = datetime.now(timezone.utc)
+        jogo = lambda idade=5, **k: {"matches": [{"home": "Dundee", "away": "Dundee Utd", "in_play": True, "league": "Scotland", "stats": {"home": {"corners": 4}, "away": {"corners": 4}, "clock": {"minute": 84},
+                                     "updated_at": f"{agora - timedelta(seconds=idade):%Y-%m-%dT%H:%M:%S}.123456789Z"}, **k}]}
+        for resp, gasta, quer in ((jogo(), True, 8), (jogo(200), True, None), (jogo(stats=None), True, None), ({}, True, None), (TimeoutError(), True, None), (jogo(), False, None)):
+            cantos_movi._ALERTA[:] = [-1e9, None]
+            with mock.patch.object(cantos_movi.movi, "_chave", lambda: "x"), mock.patch.object(cantos_movi.movi, "gastar_futebol", lambda: gasta), \
+                    mock.patch.object(cantos_movi, "_abrir", mock.Mock(side_effect=[resp])) as abrir, mock.patch.dict(cantos_movi._EST, ate=0.0):
+                self.assertEqual([cantos_movi.contagem(CFG, "Dundee x Dundee Utd") for _ in range(2)], [quer] * 2)
+                self.assertLessEqual(abrir.call_count, 1)
+                self.assertIsNone(cantos_movi.contagem({}, "Dundee x Dundee Utd"))
 
     def test_mensagem_avisa_so_quando_o_valor_e_alto(self):
         for odd, alto in ((2.67, True), (2.2, False)):
