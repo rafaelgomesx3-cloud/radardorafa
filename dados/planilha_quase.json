@@ -52150,5 +52150,58 @@
   "chance_propria": 0.3625,
   "odd_under": 1.375,
   "filtro": "over à frente com valor de 0 a 3% (teste)"
+ },
+ {
+  "detectada": "2027-01-02T16:32:00.944031+00:00",
+  "inicio": "2027-01-02T15:00:00Z",
+  "esporte": "Futebol",
+  "liga": "Premier League",
+  "sport_key": "soccer_epl",
+  "evento_id": "k1557549",
+  "jogo": "Brentford x Crystal Palace",
+  "casa_time": "Brentford",
+  "fora_time": "Crystal Palace",
+  "tipo": "Over limite",
+  "mercado": "totals",
+  "selecao": "Over 5.5",
+  "casa": "bet365",
+  "odd": 1.8,
+  "odd_justa": 1.718,
+  "ev": 0.048,
+  "stake": 100.0,
+  "stake_pct": 0.01,
+  "minuto": 74,
+  "placar_alerta": "3 x 2",
+  "idade_justa": null,
+  "momento": "Momento (últimos 10 min): Brentford: 5 chutes, 3 no gol, 1 escanteios | Crystal Palace: 1 chutes, 0 no gol, 1 escanteios",
+  "pressao": {
+   "chutes": 6.0,
+   "gol": 3.0,
+   "cantos": 2.0
+  },
+  "placar": "",
+  "resultado": "pendente",
+  "lucro": 0.0,
+  "lucro_unidade": 0.0,
+  "posse_efetiva": {
+   "minutos": 10,
+   "posse": [
+    49.2,
+    50.8
+   ],
+   "gol": [
+    3.0,
+    0
+   ],
+   "chutes": [
+    5.0,
+    1.0
+   ],
+   "posse_jogo": [
+    62.0,
+    38.0
+   ]
+  },
+  "filtro": "over limite pela pressão, sem Pinnacle (teste)"
  }
 ]
