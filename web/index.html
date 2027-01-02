@@ -161,11 +161,15 @@ const CAB = {pre: "<th>Início</th><th>Liga</th><th>Jogo</th><th>Aposta</th><th>
 const iaDe = p => { const v = (p.veredito_ia || "").toUpperCase().replace("Ã", "A"); return !v ? "-" : v.includes("NAO") ? "NAO" : "APOSTAR"; };
 
 const _lidas = {};  // a mesma planilha pedida duas vezes na mesma atualização vira um acesso só
-function lerArq(nome) { return nome === "planilha_aovivo" ? comNba() : umArq(nome); }
+function lerArq(nome) { return nome === "planilha_aovivo" ? comNba() : nome === "planilha" ? semErrados(nome) : umArq(nome); }
 // NBA ao vivo (usuário, 31/12/2026: "pode mostrar no site"): fica em arquivos próprios (o robô não a mistura nos limites do futebol) e a página junta.
 // Pontos de um time sai sem a odd da casa: mostra a odd mínima e conta no acerto, mas não no lucro (stake 0).
-// alertas com a conta errada: ficam só no Telegram (usuário, 01/01/2027: Pistons x Magic, Over 116.5). O registro continua no arquivo.
-const FORA_DO_SITE = new Set(["k21718408|Detroit Pistons Over 116.5"]);
+// alertas com a conta errada: ficam só no Telegram (usuário, 01/01/2027: Pistons x Magic, Over 116.5; 02/01/2027: Al-Faisaly -1.5, linha torta da Pinnacle). O registro continua no arquivo.
+const FORA_DO_SITE = new Set(["k21718408|Detroit Pistons Over 116.5", "k1603119|Al-Faisaly FC -1.5"]);
+async function semErrados(nome) {
+  const r = await umArq(nome);
+  return r.ok ? new Response(JSON.stringify((await r.json()).filter(p => !FORA_DO_SITE.has(`${p.evento_id}|${p.selecao}`))), {headers: {"Content-Type": "application/json"}}) : r;
+}
 async function comNba() {
   const lista = n => umArq(n).then(r => r.ok ? r.json() : []).catch(() => []);
   const [r, so, sem] = await Promise.all([umArq("planilha_aovivo"), lista("planilha_so_telegram"), lista("planilha_sem_preco")]);
